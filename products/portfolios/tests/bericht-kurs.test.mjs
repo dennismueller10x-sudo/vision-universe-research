@@ -20,11 +20,20 @@ test("Rückrechnung endet am 31.12.2026, danach zählt der Live-Teil getrennt; L
   const e = bauen(roh(3), usd, N); assert.equal(e.rueckrechnung.bis, "2026-12-31"); assert.deepEqual(e.live, { von: "2026-12-31", bis: "2027-01-29", depot: 10, sp500: 2 });
   const l = roh(3); l.kurve.splice(1, 1); assert.throws(() => bauen(l, usd, N), /Luecke/); const f = roh(2); f.firmen.ref_NVDA.depot[0][1] = T[2]; assert.throws(() => bauen(f, usd, N), /Bestand/);
 });
+test("Die zehn besten: eigene Kurve und eigener Bestand auf denselben Stichtagen; Fehler brechen ab", () => {
+  const z = (bis) => ({ kurve: T.slice(0, bis).map((t, i) => [t, T[i + 1], 0.2, 0.05, 0.02, 1]), wechsel: [[T[0], ["ref_NVDA"], []], [T[bis], [], []]] }), d = { ...roh(2), zehn: z(2) }, e = bauen(d, usd, N);
+  assert.deepEqual(e.zehn.depot, [10000, 15000, 18000]); assert.deepEqual(e.zehn.bestand, [["NVDA", 92, "2026-10-30"]]); assert.equal(e.zehn.live, null); assert.equal(e.zehn.jahreVorn, 1); assert.equal(bauen(roh(2), usd, N).zehn, null);
+  assert.equal(bauen({ ...roh(3), zehn: z(3) }, usd, N).zehn.live, 20); assert.throws(() => bauen({ ...roh(2), zehn: z(3) }, usd, N), /Stichtage/);
+  const h = P.render(P.collect({ bericht: e }), "#/bericht"); for (const x of ["Nur die 10 besten", "Der Preis dafür", "nicht bestanden", "Die 10 heute", "Alle Tests offen", "Keine dieser Varianten hat die strenge Prüfung bestanden", "Top 10", "erst einen Monat später"]) assert.ok(h.includes(x), x); assert.doesNotMatch(h, /undefined|NaN/);
+});
+test("Alle Tests: jede Zeile mit Endwert, Rendite und Rückgang; Grundregel passt zum Musterdepot", () => {
+  const t = JSON.parse(readFileSync(new URL("products/portfolios/producer/bericht-tests.json", root), "utf8")); assert.ok(t.gruppen.reduce((n, g) => n + g.zeilen.length, 0) >= 36); assert.ok(t.gruppen.every((g) => g.zeilen.every(([n, w, j, r]) => n && w > 0 && Number.isFinite(j) && r < 0))); assert.ok(t.gruppen.some((g) => g.zeilen.some((z) => z[1] < t.grundregel.endwert)));
+});
 test("Seite: Pflichtangaben, Gegenüberstellung, neutrale Worte; ohne Datei bleibt die Übersicht heil", () => {
   const f = new URL("portfolios/data/bericht-kurs-v1.json", root), alle = [bauen(roh(3), usd, N), ...(existsSync(f) ? [JSON.parse(readFileSync(f, "utf8"))] : [])];
   for (const d of alle) {
     assert.ok(B.valid(d)); const all = P.collect({ bericht: d }), h = P.render(all, "#/bericht");
-    for (const x of ["Rechenmodell", "Rückrechnung", "Forschung, nicht zertifiziert", "statistisch nicht gesichert", "S&amp;P 500", "Kosten je Trade", "delistete", "nicht Teil des Musterdepots", "Die beste von 9 getesteten Regeln", d.live ? "Live seit Januar 2027" : "Live ab Januar 2027"]) assert.ok(h.includes(x), x);
+    for (const x of ["Rechenmodell", "Rückrechnung", "Forschung, nicht zertifiziert", "statistisch nicht gesichert", "S&amp;P 500", "Kosten je Trade", "delistete", "Alle Tests offen", d.live ? "Live seit Januar 2027" : "Live ab Januar 2027"]) assert.ok(h.includes(x), x);
     assert.doesNotMatch(h, /undefined|NaN|\bkauf(en|t|e)?\b|verkauf(en|t|e)\b|schlägt den|signal/i); assert.match(P.render(all, "#/"), /Bericht plus Kurs/);
   }
   assert.doesNotMatch(P.render(P.collect({}), "#/"), /Bericht plus Kurs/);

@@ -9,8 +9,8 @@ import { createRequire } from "node:module";
 import { parseEcbHist } from "../../../scripts/vorsorge/lib/performance.mjs";
 const { securityIdForTicker } = createRequire(import.meta.url)("../../../core/identity.js");
 export const SCHEMA = "bericht-kurs-1.0.0", LIVE_AB = "2026-12-31", START = 10000, NAMEN = Object.freeze(["PLTR", "NVDA", "TSLA"]), MONATE_LISTE = 6;
-/* Abgeschlossene Studie mit festem Zeitraum (Folgetest S), nur als Hinweis neben dem Depot. */
-const { schema: _s, quelle: _q, ...VARIANTE } = JSON.parse(fs.readFileSync(new URL("./inflation-variante.json", import.meta.url), "utf8"));
+/* Alle uebrigen Tests (build-bericht-tests.mjs), abgeschlossene Studien mit festem Zeitraum. */
+const { schema: _t, quelle: _r, ...TESTS } = JSON.parse(fs.readFileSync(new URL("./bericht-tests.json", import.meta.url), "utf8"));
 const r1 = (x) => Math.round(x * 1000) / 10;
 /** Dollar je Euro am Tag oder am letzten Handelstag davor. */
 export function kursAm(reihe, tag) { let a = 0, b = reihe.length; while (a < b) { const c = (a + b) >> 1; if (reihe[c][0] <= tag) a = c + 1; else b = c; } if (!a) throw new Error("Kein EZB-Kurs vor " + tag); return reihe[a - 1][1]; }
@@ -29,13 +29,24 @@ export function bauen(d, usd, tickerVon) {
   const ab = d.wechsel.slice(-3).map((w) => w[0].slice(0, 7))[0], gedreht = Object.entries(d.firmen).flatMap(([k, f]) => f.wenden.filter((w) => w[0] >= ab).map((w) => [id(k), w[0], w[1], am(f, L)])).filter((x) => x[3] !== null).sort((x, y) => (x[1] < y[1] ? 1 : x[1] > y[1] ? -1 : y[3] - x[3]));
   const namen = NAMEN.map((t) => { const f = d.firmen[securityIdForTicker(t)]; if (!f) return null; const i = f.score.findIndex((x) => x !== null && x >= 80), [y, m] = f.ab.split("-").map(Number), e = i < 0 ? null : new Date(Date.UTC(y, m - 1 + i, 1)).toISOString().slice(0, 7); return { ticker: t, score: am(f, L), stark: e, zeiten: f.depot }; }).filter(Boolean);
   const live = T.length > n ? { von: T[n - 1], bis: T.at(-1), depot: r1(A.at(-1) / A[n - 1] - 1), sp500: r1(S.at(-1) / S[n - 1] - 1) } : null, da = d.wechsel.filter((w) => w[0] < tage.at(-1)), jj = (n - 1) / 12;
+  /* Die zehn hoechsten Scores aus derselben Regel (Folgetest U): eigene Kurve, eigener Bestand, gleiche Stichtage. */
+  let zehn = null;
+  if (d.zehn) {
+    const Z = d.zehn.kurve.filter((k) => k[1] && Number.isFinite(k[2])); if (Z.length !== K.length || Z.some((k, i) => k[0] !== K[i][0] || k[1] !== K[i][1])) throw new Error("Zehn: Stichtage passen nicht"); if (d.zehn.wechsel.at(-1)[0] !== L) throw new Error("Zehn: Bestand passt nicht zum Stand");
+    const w = [START]; for (const k of Z) w.push(w.at(-1) * (1 + k[2]) * kursAm(usd, k[0]) / kursAm(usd, k[1])); const b = w.slice(0, n), seit = new Map(); for (const [tag, rein, raus] of d.zehn.wechsel) { for (const x of raus) seit.delete(x); for (const x of rein) seit.set(x, tag); } if (seit.size > 10) throw new Error("Zehn: zu viele Aktien");
+    const jz = jahre.map(([y]) => { const i = tage.findIndex((t) => t.startsWith(String(y))), e = tage.findLastIndex((t) => t.startsWith(String(y))); return b[e] / b[Math.max(0, i - 1)]; }), js = jahre.map(([y]) => { const i = tage.findIndex((t) => t.startsWith(String(y))), e = tage.findLastIndex((t) => t.startsWith(String(y))); return s[e] / s[Math.max(0, i - 1)]; }), l = d.zehn.wechsel.at(-1);
+    zehn = { depot: b.map(Math.round), kennzahlen: bahn(b), jahreVorn: jz.filter((x, i) => x > js[i]).length, jahre: jz.map((x) => Math.round((x - 1) * 100)), aufnahmenJeJahr: Math.round(d.zehn.wechsel.filter((x) => x[0] < tage.at(-1)).slice(1).reduce((q, x) => q + x[1].length, 0) / jj), bestand: [...seit].map(([x, tag]) => [id(x), d.firmen[x] ? am(d.firmen[x], L) : null, tag]).sort((x, y) => (y[1] ?? 0) - (x[1] ?? 0) || (x[0] < y[0] ? -1 : 1)), raus: l[2].map(id).sort(), live: T.length > n ? r1(w.at(-1) / w[n - 1] - 1) : null };
+  }
   return { schemaVersion: SCHEMA, label: "Rechenmodell, kein echtes Geld", research: "Forschung, nicht zertifiziert", recommendation: false, asOf: L, waehrung: "EUR", liveAb: LIVE_AB, startwert: START,
     rueckrechnung: { von: tage[0], bis: tage.at(-1), monate: n - 1, tage, depot: a.map(Math.round), sp500: s.map(Math.round), kennzahlen: { depot: bahn(a), sp500: bahn(s), jahreVorn: jahre.filter((x) => x[3]).length, jahre: jahre.length, titel: Math.round(K.slice(0, n - 1).reduce((q, k) => q + k[5], 0) / (n - 1)), aufnahmenJeJahr: Math.round(da.slice(1).reduce((q, w) => q + w[1].length, 0) / jj) }, jahre: jahre.map((x) => x.slice(0, 3)) },
-    live, bestand, wechsel, gedreht, namen, variante: VARIANTE };
+    live, bestand, wechsel, gedreht, namen, zehn, tests: TESTS };
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
   const arg = (n, v) => (process.argv.find((x) => x.startsWith("--" + n + "=")) || "").slice(n.length + 3) || v, d = JSON.parse(fs.readFileSync(arg("ein"), "utf8")), usd = [...parseEcbHist(fs.readFileSync(arg("ecb"), "utf8")).get("USD")].sort((a, b) => (a[0] < b[0] ? -1 : 1));
   const zlib = await import("node:zlib"), liste = JSON.parse(zlib.gunzipSync(fs.readFileSync("quant/data/product/universe-list-v1.json.gz"))).entries, map = new Map(Object.keys(d.firmen).map((k) => [k, k.replace(/^ref_/, "")])); for (const e of liste) map.set(securityIdForTicker(e.s), e.s);
+  /* --zehn=wenige.json: die zehn besten aus einem eigenen Lauf zum selben Stand, wenn die Eingabe sie noch nicht enthaelt. */
+  if (!d.zehn && arg("zehn")) d.zehn = JSON.parse(fs.readFileSync(arg("zehn"), "utf8")).zehn;
+  for (const [x] of [...(d.zehn?.wechsel || [])].flatMap(([, a, b]) => [...a, ...b].map((y) => [y]))) if (!map.has(x)) map.set(x, x.replace(/^ref_/, ""));
   for (const [, rein, raus] of d.wechsel.slice(-MONATE_LISTE)) for (const x of [...rein, ...raus]) if (!map.has(x)) map.set(x, x.replace(/^ref_/, ""));
   const e = bauen(d, usd, map), out = arg("out", "portfolios/data/bericht-kurs-v1.json"); fs.mkdirSync(path.dirname(out), { recursive: true }); fs.writeFileSync(out, JSON.stringify(e) + "\n");
   console.log(`Musterdepot: ${e.bestand.length} Aktien, Stand ${e.asOf}, ${e.rueckrechnung.monate} Monate, ${e.rueckrechnung.depot.at(-1)} EUR gegen ${e.rueckrechnung.sp500.at(-1)} EUR`);
