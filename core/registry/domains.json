@@ -263,6 +263,22 @@
       "consumers": ["Frontend D3 (KI-Depots)"]
     },
     {
+      "id": "berichteScore",
+      "label": "Berichts-Score der Aktienseite",
+      "layer": "PRODUCT",
+      "group": "Aktie",
+      "critical": false,
+      "artifact": "/aktie/berichte-score/index.json",
+      "timestamp": ["asOf"],
+      "records": "count",
+      "role": "Platz 0 bis 100 je Aktie mit Berichtskarte: Schätzung des Wachstums im nächsten Jahr nur aus SEC-Berichten und gemeldeten Zahlen, ohne Kurs, unter den 1.000 meistgehandelten US-Aktien; Verlauf je Monat seit 2013, Wenden, größte Veränderungen zum Vorjahr. Keine Kursprognose, keine Empfehlung. Prüfung: scripts/research/gross/PROTOKOLL.md, Folgetest Q. Scherben je core/identity.js#shardKey.",
+      "producer": "products/aktie/producer/build-berichte-score.mjs",
+      "workflow": "research.yml (Teil berichte, phase these-mitlauf, Job berichte-score)",
+      "schedule": "monatlich am 6., 05:23 UTC, nach Berichten (5.) und Tafel (6.)",
+      "freshness": { "kind": "hours", "warnAfter": 1080, "staleAfter": 1680 },
+      "consumers": ["Aktienseite /aktie/ (Fenster Geschäftsbericht, aktie/bericht.js)"]
+    },
+    {
       "id": "modelDepots",
       "label": "Quant-Musterdepots",
       "layer": "PRODUCT",
