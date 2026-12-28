@@ -37,7 +37,7 @@ export function vorhersage(t, { baeume = 150, ab = 2013, h = 12, ziele = ["ttmUm
   return aus;
 }
 /** Depot je Monat: haelt bis zur Verkaufsregel. art: "beides", "kurs" (ohne Vorhersage) oder "bericht" (ohne Kurs). Kosten: halber Wechsel bei Kauf und bei Verkauf. */
-export function depot(t, rang, regel, art, [von, bis], { rein: REIN_ = REIN, raus: RAUS_ = RAUS, kosten: kf = 1, verzug = 0, feld = null, hoechstens = 0, wer = null } = {}) {
+export function depot(t, rang, regel, art, [von, bis], { rein: REIN_ = REIN, raus: RAUS_ = RAUS, kosten: kf = 1, verzug = 0, feld = null, hoechstens = 0, wer = null, sperre = null } = {}) {
   const { K, monate, spalten } = t.meta, H = t.meta.horizonte.length, h1 = t.meta.horizonte.indexOf(1), J = Object.fromEntries(spalten.map((k, j) => [k, j])), jv = J.lowVol, aus = [], warte = []; let o = 0, alt = new Map(), depotStand = null;
   for (const m of monate) {
     const zweig = new Map(); let neu = new Map(); const alle = [], felder = Array.from({ length: 5 }, () => []), gewaehlt = []; let kosten = 0, bereit = false;
@@ -45,7 +45,7 @@ export function depot(t, rang, regel, art, [von, bis], { rein: REIN_ = REIN, rau
       const w = (k) => t.P[r * K + J[k]], g = rang[r], s = t.S[r], x = t.R[r * H + h1], im = t.rang[r] >= von && t.rang[r] <= bis; if (ok(g)) bereit = true;
       const v = t.P[r * K + jv], f = ok(v) ? Math.min(4, Math.floor(v * 5)) : -1; if (im && ok(x)) { alle.push(x); if (f >= 0) felder[f].push(x); if (feld && feld[s] >= 0) (zweig.get(feld[s]) || zweig.set(feld[s], []).get(feld[s])).push(x); }
       if (art !== "kurs" && !ok(g)) continue;
-      const rein = im && (art === "kurs" || g >= REIN_) && (art === "bericht" || regel.kurs.rein(w)), raus = regel?.raus ? regel.raus(g, w) || t.rang[r] > 2000 : (art !== "kurs" && g < RAUS_) || (art !== "bericht" && regel.kurs.raus(w)) || t.rang[r] > 2000;
+      const rein = im && (art === "kurs" || g >= REIN_) && (art === "bericht" || regel.kurs.rein(w)), raus = regel?.raus ? regel.raus(g, w) || t.rang[r] > 2000 : (art !== "kurs" && g < RAUS_) || (art !== "bericht" && regel.kurs.raus(w)) || t.rang[r] > 2000 || (sperre !== null && sperre(r, m.date));
       if (alt.has(s) ? !raus : rein && !raus) neu.set(s, t.bps[r] / 1e4);
     }
     /* hoechstens: nur die besten Vorhersagen des Monats. verzug: Kauf und Verkauf erst so viele Monate nach dem Signal. */
@@ -166,8 +166,10 @@ export function produkt(t, sage, band = [1, 1000]) {
   q.bestanden = steigt(q.stufen) && steigt(q.bis2017) && steigt(q.ab2018) && Object.values(jahre).every((z) => z[4] > z[0]) && q.hoch.wachstumGegenAlle > 0 && q.runter.wachstumGegenAlle < 0;
   const tr = TREIBER.filter((k) => spalten.includes(k)), wert = (r) => (r === undefined ? null : tr.map((k) => { const x = t.P[r * K + spalten.indexOf(k)]; return ok(x) ? Math.round(x * 100) : null; })), L = monate.length - 1, wer = [];
   const d = depot(t, rang, REGELN["L1 Kurs dreht mit"], "beides", band, { wer }), firmen = {};
-  for (const [s, m] of reihe) { const e = Math.max(...m.keys()); if (L - e > 2) continue; const ab = Math.min(...m.keys()), w = wenden.filter((x) => x[0] === s); firmen[ids[s]] = { ab: monate[ab].date.slice(0, 7), score: Array.from({ length: e - ab + 1 }, (_, i) => m.get(ab + i) ?? null), wenden: w.map(([, x, r]) => [monate[x].date.slice(0, 7), r]), jetzt: wert(zeile[e].get(s)), vorJahr: wert(zeile[e - 12]?.get(s)), depot: wer.map((x, i) => (x.has(s) ? i : -1)).filter((i) => i >= 0 && (!wer[i - 1]?.has(s) || !wer[i + 1]?.has(s))).map((i) => monate[i].date) }; }
-  return { schema: "vu-berichts-score-1", label: "Forschung, nicht zertifiziert", stand: monate[L].date, treiber: tr, spalten, test: q, kurve: d.map((x, i) => x && [x.monat, monate[i + 1]?.date ?? null, x.netto, x.alle, x.spy, x.titel]).filter(Boolean), firmen };
+  for (const [s, m] of reihe) { const e = Math.max(...m.keys()); if (L - e > 2) continue; const ab = Math.min(...m.keys()), w = wenden.filter((x) => x[0] === s); firmen[ids[s]] = { ab: monate[ab].date.slice(0, 7), score: Array.from({ length: e - ab + 1 }, (_, i) => m.get(ab + i) ?? null), wenden: w.map(([, x, r]) => [monate[x].date.slice(0, 7), r]), jetzt: wert(zeile[e].get(s)), vorJahr: wert(zeile[e - 12]?.get(s)), depot: wer.map((x, i) => (x.has(s) ? i : -1)).filter((i) => i >= 0 && !wer[i - 1]?.has(s)).map((i) => { let k = i; while (k < wer.length && wer[k].has(s)) k++; return [monate[i].date, k < wer.length ? monate[k].date : null]; }) }; }
+  /* Musterdepot: Aufnahmen und Abgaben je Stichtag; der letzte Stichtag ist der heutige Bestand (Kurve endet einen Monat davor). */
+  const wechsel = monate.map((m, i) => (d[i] || (i === L && wer[i].size) ? [m.date, [...wer[i]].filter((s) => !(i && wer[i - 1].has(s))).map((s) => ids[s]).sort(), i ? [...wer[i - 1]].filter((s) => !wer[i].has(s)).map((s) => ids[s]).sort() : []] : null)).filter(Boolean);
+  return { schema: "vu-berichts-score-1", label: "Forschung, nicht zertifiziert", stand: monate[L].date, treiber: tr, spalten, test: q, kurve: d.map((x, i) => x && [x.monat, monate[i + 1]?.date ?? null, x.netto, x.alle, x.spy, x.titel]).filter(Boolean), wechsel, firmen };
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
   const arg = (n) => (process.argv.find((x) => x.startsWith("--" + n + "=")) || "").slice(n.length + 3), t = lesen(arg("tafel"));

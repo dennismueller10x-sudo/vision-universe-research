@@ -205,3 +205,13 @@ Anlass (Owner, 28.12.2026): Niemand liest 5.000 Berichte. Der Kunde soll sehen, 
 Die Reihenfolge stimmt in jedem der 13 Jahre (oberste vor unterster Stufe). Nach „dreht nach oben“ (1.379 Ereignisse) lag das spätere Wachstum 17 Rangpunkte über dem Durchschnitt, nach „dreht nach unten“ (1.208) 7 darunter. **Die Wende allein bringt aber kaum Rendite:** +1,7 Punkte in zwölf Monaten nach oben (Median −4,1, 46 % vorn), −1,1 nach unten (Median −7,0). Der Score sagt etwas über das Geschäft, nicht über den Kurs; genau so wird er beschriftet.
 
 **L1 in Euro (EZB-Referenzkurs, 31.01.2013 bis 30.11.2026, nach Handelskosten, vor Steuern, Dividenden enthalten):** aus 10.000 € wurden 104.453 € (18,5 % im Jahr, tiefster Rückgang −23,2 %), mit dem S&P 500 76.174 € (15,8 %, −20,1 %), mit allen Titeln 52.355 € (12,7 %, −29,7 %). In Dollar 83.979, 61.243 und 42.093. Ein Teil des Euro-Ergebnisses kommt vom stärkeren Dollar (1,355 auf 1,089). L1 lag in 9 von 14 Kalenderjahren vor dem S&P 500; der Abstand bleibt nicht belastbar (t 1,0).
+
+## Folgetest R: Zinswende und Ölpreis als Zusatz zu L1 (festgelegt am 28.12.2026, vor dem ersten Lauf)
+
+Anlass (Owner, 28.12.2026): 2021 lag L1 deutlich hinter dem S&P 500 (in Euro +24 % gegen +39 %); steigende Zinsen oder hohe Ölpreise könnten der Grund sein. `makro.mjs`, Rang 1 bis 1.000, L1 selbst unverändert. Reihen von FRED (DGS2, DFF, DCOILWTICO), je Stichtag nur Werte vom Vortag oder früher.
+
+- **Zinsen steigen:** Rendite zweijähriger US-Staatsanleihen mindestens 0,5 Punkte höher als vor sechs Monaten. **Öl steigt:** Ölpreis (WTI) mindestens 25 % höher als vor sechs Monaten.
+- **Acht Varianten.** In der Lage: R1/R3 halb Tagesgeld (Zins/Öl), R2/R4 ganz S&P 500 (Zins/Öl), R5 S&P 500 bei Zins oder Öl, R6/R7 ohne das Drittel (30 %) der Aktien, das in den 36 Monaten davor am meisten unter steigenden Zinsen bzw. steigendem Öl litt, R8 nur Aktien mit Cashflow-Marge in der oberen Hälfte. Umschichten kostet 0,2 % je ganzem Wechsel, Aktienwechsel wie bei L1.
+- **Bestanden** nur, wenn die Variante L1 selbst nach Kosten schlägt: t ≥ 2, p × 16 < 0,05 (acht Versuche der Reihe davor, acht neue), beide Hälften positiv, vorn in mindestens 60 % der Jahre mit Unterschied, und besser als dieselben Phasen zufällig im Kreis verschoben (p < 0,05).
+- Beschreibend: Vorsprung von L1 vor dem S&P 500 innerhalb und außerhalb der beiden Lagen.
+- Vorbehalt: Die Idee stammt aus einem bekannten schwachen Jahr derselben Daten, und solche Phasen sind selten. Auch ein Bestehen führt nur in den Mitlauf neben L1. Weitere Schwellen werden danach nicht gesucht.

@@ -48,5 +48,8 @@ test("Gewinner laufen lassen: haelt laenger als L1 und verkauft bei schwachem Be
 test("Berichts-Score: Stufen folgen dem spaeteren Wachstum, Wenden erkannt, ohne Zusammenhang nicht bestanden", () => {
   const t = welt(0.03), v = vorhersage(t, o), p = produkt(t, v, [1, 1500]); assert.ok(p.test.bestanden, JSON.stringify(p.test).slice(0, 700));
   const f = Object.values(p.firmen); assert.equal(f.length, 240); assert.ok(f.every((x) => x.score.every((y) => y === null || (y >= 0 && y <= 100)))); assert.ok(f.some((x) => x.wenden.length) && f.some((x) => x.depot.length)); assert.ok(p.kurve.length > 12 && p.kurve[0].length === 6);
+  /* Musterdepot: Aufnahmen und Abgaben fuehren genau zum Bestand; Abschnitte [von, bis] mit offenem Ende. */
+  const h = new Set(); for (const [, rein, raus] of p.wechsel) { for (const x of raus) assert.ok(h.delete(x)); for (const x of rein) { assert.ok(!h.has(x)); h.add(x); } }
+  assert.equal(p.wechsel.at(-1)[0], p.stand); assert.deepEqual([...h].sort(), Object.entries(p.firmen).filter(([, x]) => x.depot.length && x.depot.at(-1)[1] === null).map(([k]) => k).sort()); assert.ok(f.every((x) => x.depot.every(([a, b]) => b === null || a < b)));
   const z = zufall(3), n = produkt(t, v.map((x) => (x === x ? z() : x)), [1, 1500]); assert.ok(!n.test.bestanden);
 });
