@@ -402,8 +402,8 @@ export function build() {
   };
   const index = { schemaVersion: "vu-vorsorge-etf-index-2.0.0", build: VERSION, taxonomy: Tax.VERSION, analytics: A.VERSION, generatedAt: asOf, asOf, provider: "tiingo",
     scope: ingest ? "TIINGO_ETF_INGEST" : "REPOSITORY_DELIVERED_EXTRACT",
-    scopeNote: ingest ? "Aktive ETF-Ticker der Tiingo-Tickerliste mit Stammdaten und Kursreihen (Ingest " + (ingest.ingest || "") + ") plus bisheriger Repository-Auszug."
-      : "Repository-Auszug. Der volle Tiingo-Ingest läuft über .github/workflows/research.yml (Teil etf-universum).",
+    scopeNote: ingest ? "Aktive ETF-Ticker aus der Tickerliste des Kursdatenanbieters mit Stammdaten und Kursreihen (Ingest " + (ingest.ingest || "") + ") plus bisheriger Repository-Auszug."
+      : "Repository-Auszug. Der volle Ingest läuft über .github/workflows/research.yml (Teil etf-universum).",
     providerUniverseEtfRows: tryJson(join(OUT, "data/ingest/catalog-stats.json"))?.etfRows ?? tryJson(join(root, "quant/data/market/universe/summary.json"))?.totals?.byInstrumentType?.ETF ?? null,
     counts, fields: INDEX_FIELDS, rows: entries.map(row) };
   // Auslieferung in zwei Teilen: der Browser laedt zuerst nur Public + Komplex;
@@ -496,9 +496,9 @@ export function build() {
     isinAvailable: all.filter((e) => e.isin).length,
     examples: all.filter((e) => e.ucits || EU_EXCHANGES.has(String(e.exchange || "").toUpperCase())).slice(0, 20).map((e) => ({ symbol: e.symbol, name: e.name, exchange: e.exchange, currency: e.currency })),
     conclusion: (euEx.length + all.filter((e) => e.ucits).length) === 0
-      ? "Im gemessenen Tiingo-Bestand ist kein UCITS-Listing (europäische Börse, UCITS im Namen oder EUR/GBP/CHF-Handelswährung) enthalten. Für deutsche Privatanleger relevante UCITS-ETFs brauchen eine zweite Datenquelle."
+      ? "Im gemessenen Kursdatenbestand ist kein UCITS-Listing (europäische Börse, UCITS im Namen oder EUR/GBP/CHF-Handelswährung) enthalten. Für deutsche Privatanleger relevante UCITS-ETFs brauchen eine zweite Datenquelle."
       : euEx.length === 0
-        ? `Im US-Kursdatenbestand (Tiingo) erscheinen ${all.filter((e) => e.ucits).length} Zeilen mit „UCITS“ im Namen nur als US-Freiverkehrszeilen (OTC, in USD) – das sind keine europäischen Börsenlistings und sie werden nicht als solche gezeigt. Europäische Anteilklassen mit ISIN und Handelsplätzen kommen aus dem amtlichen ESMA-Register (Bereich Europa).`
+        ? `Im US-Kursdatenbestand (externer Anbieter) erscheinen ${all.filter((e) => e.ucits).length} Zeilen mit „UCITS“ im Namen nur als US-Freiverkehrszeilen (OTC, in USD) – das sind keine europäischen Börsenlistings und sie werden nicht als solche gezeigt. Europäische Anteilklassen mit ISIN und Handelsplätzen kommen aus dem amtlichen ESMA-Register (Bereich Europa).`
         : "Einzelne europäische Listings vorhanden; ISIN fehlt. Abdeckung für deutsche Privatanleger unzureichend.",
     ucitsByExchange: all.filter((e) => e.ucits).reduce((a, e) => { a[e.exchange] = (a[e.exchange] || 0) + 1; return a; }, {})
   }, null, 1));
@@ -508,8 +508,8 @@ export function build() {
   writeFileSync(join(OUT, "data/data-gaps.json"), JSON.stringify({
     schemaVersion: "vu-vorsorge-data-gaps-1.0.0", asOf,
     fields: [
-      ["US-Kurse", "Tiingo EOD", r4(quality.priceCoverage.ratio), "nein"],
-      ["Gesamtrendite", "Tiingo divCash + kanonische Rekonstruktion", r4(counts.withTotalReturn / Math.max(1, all.length)), "nein"],
+      ["US-Kurse", "Kursdatenanbieter: Tagesschluss", r4(quality.priceCoverage.ratio), "nein"],
+      ["Gesamtrendite", "Ausschüttungen des Kursdatenanbieters + kanonische Rekonstruktion", r4(counts.withTotalReturn / Math.max(1, all.length)), "nein"],
       ["UCITS-/EU-Kurse", "keine", 0, "ja – europäischer Kursanbieter"],
       ["US-Holdings", "SEC N-PORT (quartalsweise)", quality.intelligence.coverage.holdings.ratio, "aktuelle Tagesbestände nur über lizenzierte Emittentendaten"],
       ["UCITS-Holdings", "keine", 0, "ja – Lizenz eines Emittenten/Datenanbieters"],
@@ -522,7 +522,7 @@ export function build() {
       ["Laufende Kosten (EU)", "keine freigegebene Quelle", 0, "ja – lizenzierte Fonds- oder Referenzdaten"],
       ["Ertragsverwendung", "Ausschüttungen beobachtet (US) · CFI (EU)", r4(all.filter((e) => e.distributionPolicy).length / Math.max(1, all.length)), "thesaurierend (US) nicht belegbar"],
       ["Replikation", "keine", 0, "ja"], ["Index (verbindlich)", "aus Namen abgeleitet", cov("index"), "ja"], ["Tracking Difference", "nicht berechenbar ohne Indexstände", 0, "ja"],
-      ["NAV", "keine", 0, "ja"], ["Börse (US)", "Tiingo-Tickerliste", cov("exchange"), "nein"], ["Börsen (EU)", "ESMA FIRDS", euIdx ? 1 : 0, "nein"]
+      ["NAV", "keine", 0, "ja"], ["Börse (US)", "Tickerliste des Kursdatenanbieters", cov("exchange"), "nein"], ["Börsen (EU)", "ESMA FIRDS", euIdx ? 1 : 0, "nein"]
     ].map(([field, tiingo, coverage, secondProvider]) => ({ field, primarySource: tiingo, tiingo, coverage, gap: secondProvider, secondProviderNeeded: secondProvider }))
   }, null, 1));
 

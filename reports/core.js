@@ -270,11 +270,11 @@
 
   /* Europa: Herkunft der Zahlen und was fehlt (Methodik-Seite) */
   var EU_DEF = { rsPct: 'Rang der Kursstärke, 0 bis 100, gemessen gegen den DAX (ETF EXS1) über 3, 6 und 12 Monate.', rsi14: 'RSI nach Wilder, 14 Tage, Tagesschluss in Euro.',
-    divYield: 'Gezahlte Dividenden der letzten zwölf Monate, sonst des letzten Geschäftsjahres (Fiscal.ai, in Euro) / Börsenwert heute. Ein Strich steht auch, wenn die jüngste Ausschüttung noch nicht in den Daten ist.', mcap: 'Kurs in Euro × ausstehende Aktien laut letztem Geschäftsbericht.',
+    divYield: 'Gezahlte Dividenden der letzten zwölf Monate, sonst des letzten Geschäftsjahres (in Euro) / Börsenwert heute. Ein Strich steht auch, wenn die jüngste Ausschüttung noch nicht in den Daten ist.', mcap: 'Kurs in Euro × ausstehende Aktien laut letztem Geschäftsbericht.',
     repAgo: 'Für europäische Aktien liegen noch keine Meldetermine vor.', divYrs: 'Für europäische Aktien liegt noch keine Dividendenhistorie vor.', divGr: 'Für europäische Aktien liegt noch keine Dividendenhistorie vor.' };
   function euData(ids) {
     var fa = EUB.fundamentalsAsOf ? ', Stand ' + dateDe(EUB.fundamentalsAsOf) : '';
-    return 'Kurse: Tagesschluss vom ' + stand((ids || []).filter(isEU)) + ' in Euro; Notierungen in anderer Währung mit EZB-Referenzkursen umgerechnet. Geschäftszahlen: Fiscal.ai (Geschäftsberichte der Unternehmen)' + fa +
+    return 'Kurse: Tagesschluss vom ' + stand((ids || []).filter(isEU)) + ' in Euro; Notierungen in anderer Währung mit EZB-Referenzkursen umgerechnet. Geschäftszahlen: Geschäftsberichte der Unternehmen über einen lizenzierten Datenanbieter' + fa +
       '. Beträge in der Berichtswährung des Unternehmens werden mit EZB-Referenzkursen in Euro umgerechnet (Umsatz, Gewinn, Cashflow zum Durchschnitt des Zeitraums, Bilanzwerte zum Stichtag); Wachstumsraten in Euro enthalten den Wechselkurseffekt. ' +
       (REG === 'EUROPE' ? 'Gruppiert wird nach Börsenland; der Sektor steht, wo er vorliegt, hinter dem Kürzel. '
         : 'Europäische Aktien ohne Sektorangabe stehen unter Sonstige. ') +

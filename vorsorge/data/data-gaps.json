@@ -4,16 +4,16 @@
  "fields": [
   {
    "field": "US-Kurse",
-   "primarySource": "Tiingo EOD",
-   "tiingo": "Tiingo EOD",
+   "primarySource": "Kursdatenanbieter: Tagesschluss",
+   "tiingo": "Kursdatenanbieter: Tagesschluss",
    "coverage": 0.9987,
    "gap": "nein",
    "secondProviderNeeded": "nein"
   },
   {
    "field": "Gesamtrendite",
-   "primarySource": "Tiingo divCash + kanonische Rekonstruktion",
-   "tiingo": "Tiingo divCash + kanonische Rekonstruktion",
+   "primarySource": "Ausschüttungen des Kursdatenanbieters + kanonische Rekonstruktion",
+   "tiingo": "Ausschüttungen des Kursdatenanbieters + kanonische Rekonstruktion",
    "coverage": 0.9497,
    "gap": "nein",
    "secondProviderNeeded": "nein"
@@ -156,8 +156,8 @@
   },
   {
    "field": "Börse (US)",
-   "primarySource": "Tiingo-Tickerliste",
-   "tiingo": "Tiingo-Tickerliste",
+   "primarySource": "Tickerliste des Kursdatenanbieters",
+   "tiingo": "Tickerliste des Kursdatenanbieters",
    "coverage": 1,
    "gap": "nein",
    "secondProviderNeeded": "nein"

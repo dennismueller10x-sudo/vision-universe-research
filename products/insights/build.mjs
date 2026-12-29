@@ -134,7 +134,8 @@ export function datenBox(t, a) {
 // Fußzeile der Datenbox einer Europa-Aktie: Börse, Währung, Quelle der Geschäftszahlen, Rechenweg des Indexvergleichs, ehrlich „keine Daten“.
 function europaFuss(d, ohneZahlen) {
   const umgerechnet = d.originalWaehrung ? `, umgerechnet aus ${esc(d.originalWaehrung)} (EZB-Referenzkurs je Tag)` : d.waehrung !== 'EUR' ? `, in ${esc(d.waehrung)} (Umrechnung in Euro derzeit nicht möglich)` : '';
-  const zahlen = d.zahlenQuelle ? `, Geschäftszahlen von ${esc(d.zahlenQuelle)} bis ${ttm(d.ttmBis)}${d.zahlenWaehrung && d.zahlenWaehrung !== 'EUR' ? ` (in ${esc(d.zahlenWaehrung)}, Beträge daher nicht gezeigt)` : ''}` : '';
+  // Der Datenanbieter wird nicht genannt (Owner 29.12.2026, docs/legal/WORTWAHL.md Regel 5a): die Zeile nennt die Art der Quelle.
+  const zahlen = d.zahlenQuelle ? `, Geschäftszahlen aus den Unternehmensberichten bis ${ttm(d.ttmBis)}${d.zahlenWaehrung && d.zahlenWaehrung !== 'EUR' ? ` (in ${esc(d.zahlenWaehrung)}, Beträge daher nicht gezeigt)` : ''}` : '';
   return `Schlusskurse ${esc(d.boerse || '')} bis ${datumDE(d.kursStand)}${umgerechnet}${zahlen}.${ohneZahlen ? ' Für Umsatz, Marge und Bewertung liegen keine Geschäftszahlen vor.' : ''}${d.vergleich?.methode ? ` Vergleich: ${esc(d.vergleich.methode)}.` : d.vergleich?.index ? ` Vergleich mit dem ${esc(d.vergleich.index)}: keine Daten.` : ''}`;
 }
 

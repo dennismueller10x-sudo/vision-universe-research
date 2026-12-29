@@ -443,7 +443,7 @@
       s.theme = i === 0 || i === scenes.length - 1 || s.kind === "karte" || s.kind === "quellen" || s.kind === "verlauf" || s.kind === "weg" || s.kind === "graben" ? "dark" : n++ % 2 ? "white" : "lime";
     });
 
-    return { ticker: ticker, name: name, short: short, deep: !!c, fy: fy || null, asOf: f.asOf || d.asOf || null, stand: c ? c.stand : null, belege: c ? c.belege : [], scenes: scenes, kurs: ks.length > 0, quelle: d.geschaeftszahlen && d.geschaeftszahlen.quelle === "FISCAL_AI" ? "Zahlen aus den Geschäftsberichten des Unternehmens (Fiscal.ai)" : undefined };
+    return { ticker: ticker, name: name, short: short, deep: !!c, fy: fy || null, asOf: f.asOf || d.asOf || null, stand: c ? c.stand : null, belege: c ? c.belege : [], scenes: scenes, kurs: ks.length > 0, quelle: d.geschaeftszahlen && d.geschaeftszahlen.quelle === "FISCAL_AI" ? "Zahlen aus den Geschäftsberichten des Unternehmens" : undefined };
   }
 
   /* ------------------------------------------------------- Punkte, Sammlung */

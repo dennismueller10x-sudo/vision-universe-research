@@ -110,7 +110,7 @@ export async function forTicker(ctx) {
   const user = await requireUser(ctx);
   await ctx.limit('analysts', user.id);
   const rows = await ctx.sb.user.rpc(user.accessToken, 'analyst_ratings_for', {p_ticker: ticker});
-  return json(ctx.request, ctx.cfg, 200, {ticker, source: 'Benzinga', thirdParty: true, ...summarize(rows)}, {cookies: ctx.outCookies, headers: NO_STORE});
+  return json(ctx.request, ctx.cfg, 200, {ticker, source: 'licensed-provider', thirdParty: true, ...summarize(rows)}, {cookies: ctx.outCookies, headers: NO_STORE});
 }
 
 function requireOps(ctx) {

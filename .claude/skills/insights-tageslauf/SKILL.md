@@ -23,6 +23,10 @@ den Stand nennen („Schlusskurs vom …“) und die nächsten Termine. Grundlag
 `docs/publishing/HANDBUCH.md` Abschnitt 6 und 8, `docs/legal/WORTWAHL.md`. Vorlage für Aufbau und Ton: die Artikel in
 `products/insights/artikel/` (Nvidia, Take-Two).
 
+## Bezahlte Datenlieferanten nie nennen (Owner 29.12.2026)
+
+Bezahlte Datenlieferanten werden nie genannt: weder im Video noch im eingeblendeten Text, im Sprechtext, im Bildtext (Caption), im Artikel, auf der Karte, in der Story oder im Report. Gemeint ist jeder Anbieter, von dem Vision Universe Daten, Nachrichtenfeeds oder Werkzeuge bezieht und den es dafür bezahlt (Kurs-, Fundamental-, Analysten- und Nachrichtendaten, Abruf- und Medienwerkzeuge); die Liste der Namen steht in `scripts/quality/supplier-names.mjs`. Stattdessen neutral: „lizenzierter Datenanbieter“, „Geschäftsberichte des Unternehmens“, „Angabe Dritter, Stand …“ oder nur „Stand <Datum>“. Öffentliche Quellen dürfen genannt werden: Behörde (SEC, ESMA, EZB), Unternehmensmeldung oder Geschäftsbericht, Börse als Handelsplatz, Fondsgesellschaft, ein Medium als Urheber einer Meldung, ein öffentlicher Beitrag (z. B. auf X). Analystenhäuser bleiben Inhalt („Morgan Stanley hebt das Kursziel“). Regel: `docs/legal/WORTWAHL.md` 5a; Prüfung: `core/tests/supplier-names.test.mjs`, `products/aktie/producer/reel-check.mjs`, `products/social/producer/ig-reel.mjs`.
+
 ## Ablauf
 
 1. **Repo und Zweig.** Auf dem neuesten `main` arbeiten: `git fetch origin main` und den Arbeitszweig der Sitzung neu von
@@ -44,7 +48,7 @@ den Stand nennen („Schlusskurs vom …“) und die nächsten Termine. Grundlag
    Dollarumrechnung im Text. 13F-Fondsdaten gibt es für Europa nicht, also keine Fondsabsätze. `screens.mjs` nimmt
    App-Screens nur auf, wenn die Aktienseite die Europa-Aktie zeigt; sonst bleibt der Artikel ohne App-Screens dieser Aktie
    (Test IN-7 lässt das für `region: EUROPE` zu). `themen`: ein bis zwei passende Themenwelten in normaler Schreibweise
-   (z. B. „Software & Cloud“, „Rüstung & Verteidigung“). Die Datenbox nennt „Geschäftszahlen von Fiscal.ai“; den Bezug
+   (z. B. „Software & Cloud“, „Rüstung & Verteidigung“). Die Datenbox nennt „Geschäftszahlen aus den Unternehmensberichten“ (ohne Namen des Datenanbieters); den Bezug
    auf SEC-Meldungen im Text weglassen. Recherchierter Hintergrund steht oft schon im Reel-Inhalt
    `aktie/reel-content/europa/<Kürzel>.json` (Sparten, Belege).
 2b. **Themen wählen.** Zwei Quellen für Kandidaten, in dieser Reihenfolge:

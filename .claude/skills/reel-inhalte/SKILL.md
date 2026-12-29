@@ -9,6 +9,10 @@ Jede Aktie mit Geschäftszahlen hat schon ein automatisches Reel (`aktie/reel.js
 Lauf vertieft es: je Aktie eine recherchierte Datei `aktie/reel-content/<T>.json` (Schema `vu-reel-content-1`). Vorlage für
 Aufbau, Ton und Länge: `aktie/reel-content/AMZN.json`. Regeln: `docs/publishing/HANDBUCH.md` Abschnitt 12, `docs/legal/WORTWAHL.md`.
 
+## Bezahlte Datenlieferanten nie nennen (Owner 29.12.2026)
+
+Bezahlte Datenlieferanten werden nie genannt: weder im Video noch im eingeblendeten Text, im Sprechtext, im Bildtext (Caption), im Artikel, auf der Karte, in der Story oder im Report. Gemeint ist jeder Anbieter, von dem Vision Universe Daten, Nachrichtenfeeds oder Werkzeuge bezieht und den es dafür bezahlt (Kurs-, Fundamental-, Analysten- und Nachrichtendaten, Abruf- und Medienwerkzeuge); die Liste der Namen steht in `scripts/quality/supplier-names.mjs`. Stattdessen neutral: „lizenzierter Datenanbieter“, „Geschäftsberichte des Unternehmens“, „Angabe Dritter, Stand …“ oder nur „Stand <Datum>“. Öffentliche Quellen dürfen genannt werden: Behörde (SEC, ESMA, EZB), Unternehmensmeldung oder Geschäftsbericht, Börse als Handelsplatz, Fondsgesellschaft, ein Medium als Urheber einer Meldung, ein öffentlicher Beitrag (z. B. auf X). Analystenhäuser bleiben Inhalt („Morgan Stanley hebt das Kursziel“). Regel: `docs/legal/WORTWAHL.md` 5a; Prüfung: `core/tests/supplier-names.test.mjs`, `products/aktie/producer/reel-check.mjs`, `products/social/producer/ig-reel.mjs`.
+
 ## Ablauf
 
 1. **Zweig.** Auf dem neuesten `main` arbeiten (`git fetch origin main`, Arbeitszweig neu von `origin/main`).

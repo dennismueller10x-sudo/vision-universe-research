@@ -135,8 +135,9 @@ export function buildStoryboard(doc, meta = {}) {
   s.push(`[[s6]] ${name} findest du in der {Wischn Juniwörs|Vision Universe} App. Bald verfügbar.`);
   const script = s.join("\n") + "\n";
 
-  const quelleZahlen = doc.source?.provider === "FISCAL_AI" ? "Fiscal.ai (über Firecrawl), Stand " + datum(doc.asOf) : "SEC-Berichte des Unternehmens, Stand " + datum(doc.asOf || f.asOf);
-  const quelleKurs = doc.source?.provider === "FISCAL_AI" ? "Tagesschlusskurs " + (meta.venue || "Xetra") + " vom " + datum(price.date) + " (Marketstack), unbereinigt" : "Tagesschlusskurs vom " + datum(price.date);
+  // Bezahlte Datenlieferanten stehen in keinem Bildtext und keiner Quellenzeile (Owner 29.12.2026, docs/legal/WORTWAHL.md Regel 5a).
+  const quelleZahlen = doc.source?.provider === "FISCAL_AI" ? "Geschäftsberichte des Unternehmens, Stand " + datum(doc.asOf) : "SEC-Berichte des Unternehmens, Stand " + datum(doc.asOf || f.asOf);
+  const quelleKurs = doc.source?.provider === "FISCAL_AI" ? "Tagesschlusskurs " + (meta.venue || "Xetra") + " vom " + datum(price.date) + ", unbereinigt" : "Tagesschlusskurs vom " + datum(price.date);
   const caption = [
     `${name} (${ticker}): ${hookText}`,
     "",

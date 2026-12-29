@@ -18,8 +18,20 @@ Maschinenlesbar mit denselben Regeln: `assets/legal-notices.json`, Feld `wording
    erscheinen nur als „Zone laut Methode“ bzw. „Ungültig-Marke laut Methode“, nie als Kursziel oder Prognose.
 4. **Vergangenheit bleibt Vergangenheit.** Backtests heißen „Forschung, nicht zertifiziert“ und nennen Zeitraum, Kosten
    und Vergleich. Kein Futur bei Renditen.
-5. **Fremdes als fremd kennzeichnen.** „Kaufen/Halten/Verkaufen“ von Analysten nur mit „Angabe Dritter“, Quelle und
-   Datum.
+5. **Fremdes als fremd kennzeichnen.** „Kaufen/Halten/Verkaufen“ von Analysten nur mit „Angabe Dritter“ und Datum.
+   Genannt wird das Analystenhaus (z. B. „Morgan Stanley“), nicht der Datenlieferant, über den die Angabe kommt
+   (Owner 29.12.2026).
+
+   5a. **Bezahlte Datenlieferanten werden nie genannt (Owner 29.12.2026).** In der App, in Video, eingeblendetem Text,
+   Sprechtext, Bildtext (Caption), Artikel, Karte, Story, Report und Newsletter steht kein Name eines Anbieters, von dem
+   Vision Universe Daten, Nachrichtenfeeds oder Werkzeuge bezieht und den es dafür bezahlt (Kurs-, Fundamental-,
+   Analysten- und Nachrichtendaten, Abruf- und Medienwerkzeuge). Stattdessen neutral: „lizenzierter Datenanbieter“,
+   „Geschäftsberichte des Unternehmens“, „Angabe Dritter, Stand …“ oder nur „Stand <Datum>“. Öffentliche Quellen dürfen
+   genannt werden: Behörde (SEC, ESMA, EZB), Unternehmensmeldung oder Geschäftsbericht, Börse als Handelsplatz,
+   Fondsgesellschaft, ein Medium als Urheber einer Meldung, ein öffentlicher Beitrag (z. B. auf X). Analystenhäuser
+   bleiben Inhalt („Morgan Stanley hebt das Kursziel“). Die Liste der Namen und die Prüfung:
+   `scripts/quality/supplier-names.mjs`, Test `core/tests/supplier-names.test.mjs`; Reel-Inhalte prüft zusätzlich
+   `products/aktie/producer/reel-check.mjs`, Reel-Bildtexte `products/social/producer/ig-reel.mjs`.
 6. **Keine Versprechen.** Nicht verwenden: garantiert, sicher, risikolos, todsicher. Erlaubt ist „sicher“ nur im
    technischen Sinn (z. B. „sichere Verbindung“).
 
@@ -41,7 +53,7 @@ Worte dieser Seite zurück. Restrisiko (Anlageempfehlung nach Art. 3 Abs. 1 Nr. 
 | Kauf / Verkauf (Musterdepot-Protokoll) | Aufnahme / Abgabe (Musterdepot), Rein / Raus | Wirkt wie Order an die Nutzerin |
 | Empfehlung, wir empfehlen, empfohlen | Ergebnis der Methode, Treffer | Empfehlungsbegriff (erlaubt nur verneint: „keine Empfehlung“) |
 | Kursziel, Zielkurs, Kurspotenzial, Ziel 1/2 (eigene Werte) | weglassen; höchstens „Zone laut Methode“ ohne Kursziel-Charakter | Beurteilung des künftigen Kurses |
-| Kursziel, Kurspotenzial (Werte Dritter) | „Kursziel (Angabe Dritter, Quelle, Datum)“, „Abstand zum mittleren Analysten-Kursziel“ | Weitergabe Dritter erkennbar machen |
+| Kursziel, Kurspotenzial (Werte Dritter) | „Kursziel (Angabe Dritter, Analystenhaus, Datum)“ ohne Namen des Datenlieferanten, „Abstand zum mittleren Analysten-Kursziel“ | Weitergabe Dritter erkennbar machen |
 | Kaufzone, Einstiegszone, Einstiegsmarke, Einstiegschance, Kaufgelegenheit | Zone laut Methode | Handlungsvorschlag |
 | „Interessant ab“ | „Zone laut Methode“ | Wertung „interessant“ |
 | Chance/Risiko | weglassen | „Chance“ wirbt; Verhältnis zu einem Ziel ist ein Handelsvorschlag |

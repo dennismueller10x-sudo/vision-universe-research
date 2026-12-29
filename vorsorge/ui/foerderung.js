@@ -7,6 +7,12 @@
   "use strict";
   var VS = global.VS, V = global.VUVorsorge, Fd = V.Funding, M = V.Math, F = VS.fmt, esc = VS.esc;
 
+  /* Texte aus erzeugten Dateien nennen den Kursdatenanbieter noch beim Namen; angezeigt wird die Art der Quelle
+     (Owner 29.12.2026, docs/legal/WORTWAHL.md Regel 5a). Die Dateien selbst bleiben unverändert. */
+  function neutral(s) {
+    return typeof s === "string" ? s.replace(/\(Tiingo\)/g, "(externer Anbieter)").replace(/Tiingo-Universum/g, "Kursdatenbestand").replace(/der Tiingo-Tickerliste/g, "des Kursdatenanbieters").replace(/Tiingo-Tickerliste/g, "Tickerliste des Kursdatenanbieters").replace(/Tiingo[- ]/g, "Kursdatenanbieter: ").replace(/Tiingo/g, "Kursdatenanbieter") : s;
+  }
+
   function ruleBox(rule) {
     var st = { GESETZ_VERKUENDET: "Gesetz verkündet", BUNDESTAG_BESCHLUSS: "Bundestagsbeschluss", GELTENDES_RECHT: "Geltendes Recht", GESETZENTWURF: "Gesetzentwurf – noch nicht beschlossen", ANGEKUENDIGT: "Angekündigt" }[rule.legalStatus] || rule.legalStatus;
     var v = rule.verification || {};
@@ -376,7 +382,7 @@
         tile("Komplexe Produkte", n(L.complex), "Hebel, Short, Optionen, Krypto, Rohstoff, ETN") +
         tile("Archiv (inaktiv)", n(L.archive), "nicht gelöscht, nur ausgeblendet") +
         tile("In Prüfung", n(L.review), "Kollision, OTC, ohne Kurse/Name, unklar") + '</div>' +
-        '<div class="vs-note" style="margin-top:14px">' + esc(m.scopeNote) + '</div>' +
+        '<div class="vs-note" style="margin-top:14px">' + esc(neutral(m.scopeNote)) + '</div>' +
         '<div class="vs-grid g3" style="margin-top:14px">' +
         '<div class="vs-card"><p class="vs-label">Kurshistorie</p>' + [["mit Kursreihe", P.withAnyHistory], ["≥ 1 Jahr", P.y1], ["≥ 3 Jahre", P.y3], ["≥ 5 Jahre", P.y5], ["≥ 10 Jahre", P.y10], ["mit Gesamtrendite (Ausschüttungen)", P.totalReturn]].map(function (x) { return '<div class="vs-row"><span>' + x[0] + '</span><span class="num">' + n(x[1]) + '</span></div>'; }).join("") +
         '<p class="vs-fine" style="margin-top:8px">Abdeckung: ' + F.pct(P.ratio, 1) + ' aller Listings.</p></div>' +
@@ -388,10 +394,10 @@
         '<div class="vs-row"><span>Ticker an mehreren Börsen</span><span class="num">' + n(q.duplicates.duplicateTickers.length) + '</span></div><div class="vs-row"><span>Fonds mit mehreren Listings</span><span class="num">' + n(q.duplicates.multiListingFunds.length) + '</span></div>' +
         '<div class="vs-row"><span>Identitätskonflikte</span><span class="num">' + n(q.conflicts.length) + '</span></div><div class="vs-row"><span>Recycelte Ticker (Verdacht)</span><span class="num">' + n((q.tickerReuseSuspected || []).length) + '</span></div>' +
         '<div class="vs-row"><span>Auffällige Kursreihen</span><span class="num">' + n((q.priceAnomalies || []).length) + '</span></div><div class="vs-row"><span>Ohne Name / ohne Kurse</span><span class="num">' + n(q.missingName) + ' / ' + n(q.missingPrice) + '</span></div><div class="vs-row"><span>Klassifikation unbekannt</span><span class="num">' + n(q.unknownClassification) + '</span></div></div>' +
-        '<div class="vs-card"><p class="vs-label">UCITS im US-Kursdatenbestand (externer Anbieter)</p>' + (u ? '<div class="vs-row"><span>Kursdaten-Zeilen an europäischen Börsen</span><span class="num">' + n(u.catalogEtfRowsOnEuropeanExchanges) + '</span></div><div class="vs-row"><span>davon im US-Datenbestand</span><span class="num">' + n(u.listingsOnEuropeanExchanges) + '</span></div><div class="vs-row"><span>„UCITS“ im Namen (nur US-Freiverkehr)</span><span class="num">' + n(u.listingsNamedUcits) + '</span></div><div class="vs-row"><span>Handel in EUR/GBP/CHF</span><span class="num">' + n(u.listingsInEurGbpChf) + '</span></div><div class="vs-row"><span>mit ISIN</span><span class="num">' + n(u.isinAvailable) + '</span></div><p class="vs-fine" style="margin-top:8px">' + esc(u.conclusion) + '</p>' : VS.pending("Kein UCITS-Bericht", "Noch nicht erzeugt.")) + '</div></div>' +
+        '<div class="vs-card"><p class="vs-label">UCITS im US-Kursdatenbestand (externer Anbieter)</p>' + (u ? '<div class="vs-row"><span>Kursdaten-Zeilen an europäischen Börsen</span><span class="num">' + n(u.catalogEtfRowsOnEuropeanExchanges) + '</span></div><div class="vs-row"><span>davon im US-Datenbestand</span><span class="num">' + n(u.listingsOnEuropeanExchanges) + '</span></div><div class="vs-row"><span>„UCITS“ im Namen (nur US-Freiverkehr)</span><span class="num">' + n(u.listingsNamedUcits) + '</span></div><div class="vs-row"><span>Handel in EUR/GBP/CHF</span><span class="num">' + n(u.listingsInEurGbpChf) + '</span></div><div class="vs-row"><span>mit ISIN</span><span class="num">' + n(u.isinAvailable) + '</span></div><p class="vs-fine" style="margin-top:8px">' + esc(neutral(u.conclusion)) + '</p>' : VS.pending("Kein UCITS-Bericht", "Noch nicht erzeugt.")) + '</div></div>' +
         intelBlock(q.intelligence, n) +
         '<div class="vs-card" style="margin-top:14px"><p class="vs-label">Quellenstrategie je Feld</p>' + (g ? '<div class="vs-table-wrap" style="margin-top:10px"><table class="vs-table" style="min-width:640px"><thead><tr><th>Feld</th><th>Primärquelle</th><th>Abdeckung</th><th>Lücke / Bedarf</th></tr></thead><tbody>' +
-          g.fields.map(function (f) { return '<tr><td>' + esc(f.field) + '</td><td style="text-align:left;white-space:normal">' + esc(f.primarySource || f.tiingo) + '</td><td class="num">' + (f.coverage === null ? "–" : F.pct(f.coverage, 0)) + '</td><td style="text-align:left;white-space:normal">' + esc(f.gap || f.secondProviderNeeded) + '</td></tr>'; }).join("") + '</tbody></table></div><p class="vs-fine" style="margin-top:8px">Abdeckung bezogen auf das öffentliche Universum (Standard + Komplex) bzw. das EU-Register.</p>' : "") + '</div>';
+          g.fields.map(function (f) { return '<tr><td>' + esc(f.field) + '</td><td style="text-align:left;white-space:normal">' + esc(neutral(f.primarySource || f.tiingo)) + '</td><td class="num">' + (f.coverage === null ? "–" : F.pct(f.coverage, 0)) + '</td><td style="text-align:left;white-space:normal">' + esc(neutral(f.gap || f.secondProviderNeeded)) + '</td></tr>'; }).join("") + '</tbody></table></div><p class="vs-fine" style="margin-top:8px">Abdeckung bezogen auf das öffentliche Universum (Standard + Komplex) bzw. das EU-Register.</p>' : "") + '</div>';
     }).catch(function (e) { root.querySelector("#vs-dq").innerHTML = VS.pending("Datenbericht nicht erreichbar", String(e.message || e)); });
   };
 })(window);
