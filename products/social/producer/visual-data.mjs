@@ -30,8 +30,12 @@ export function symbolAus(topic) {
 
 /* Anzeigenamen der Datenquellen. Ein Bild ohne nachvollziehbare Quelle
    ist bei uns keines - und "tiingo" klein geschrieben ist ein
-   Schluesselwort, kein Quellenname. */
-export const QUELLENNAME = { tiingo: "Tiingo", "vu.technical": "Vision Universe" };
+   Schluesselwort, kein Quellenname. Bezahlte Datenlieferanten werden
+   auf Karte, im Video und im Bildtext nie beim Namen genannt (Owner
+   29.12.2026, docs/legal/WORTWAHL.md Regel 5a): die Quellenzeile nennt
+   die Art der Quelle und den Stand. */
+export const KURSDATENANBIETER = "Kursdatenanbieter";
+export const QUELLENNAME = { tiingo: KURSDATENANBIETER, "vu.technical": "Vision Universe" };
 
 /* -------------------------------------------------------------------
    NAMENSRAEUME STATT DREISSIG EINTRAEGE

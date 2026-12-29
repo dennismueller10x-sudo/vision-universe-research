@@ -90,7 +90,7 @@
   var SCHEMA = "vu-consumer-fundamentals-1.0.0";
   var LAG = Object.freeze({ QUARTER_DAYS: 60, ANNUAL_DAYS: 120 });
   var TTM_MAX_AGE_DAYS = 400;
-  var ASSUMPTION_TEXT = "Annahme: Geschäftszahlen gelten 60 Tage nach Quartalsende bzw. 120 Tage nach Geschäftsjahresende als veröffentlicht; nennt Fiscal.ai für ein Geschäftsjahr ein Veröffentlichungsdatum, gilt dieses. Fehlt ein Wert der letzten zwölf Monate, rechnet Quant mit dem letzten veröffentlichten Geschäftsjahr (Geschäftsjahr statt letzte zwölf Monate).";
+  var ASSUMPTION_TEXT = "Annahme: Geschäftszahlen gelten 60 Tage nach Quartalsende bzw. 120 Tage nach Geschäftsjahresende als veröffentlicht; nennt der Datenanbieter für ein Geschäftsjahr ein Veröffentlichungsdatum, gilt dieses. Fehlt ein Wert der letzten zwölf Monate, rechnet Quant mit dem letzten veröffentlichten Geschäftsjahr (Geschäftsjahr statt letzte zwölf Monate).";
   var TEMPLATE_BY_REPORTING = Object.freeze({
     "Financials": "BALANCE_SHEET_FINANCIAL",
     "Capital Markets": "BALANCE_SHEET_FINANCIAL",

@@ -235,7 +235,7 @@
       (v.changePct != null ? ' <i class="' + cls + '">' + escHtml(prozentDe(v.changePct)) + "</i>" : "") + " · " + escHtml(zeit) + "</span></div>" +
       '<svg viewBox="0 0 ' + W + " " + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="Kursverlauf außerhalb der Hauptsitzung ' + escHtml(zeit) + ', nur zur Anzeige">' +
       basis + '<path class="vu-ext-line" d="' + d + '"/>' + marks + "</svg>" +
-      '<p class="vu-ext-note">Kurse aus dem 24-Stunden-Handel (Tiingo, konsolidiert), nur zur Anzeige. Der Chart darüber, Kurs und Tagesveränderung beruhen auf der Hauptsitzung.' +
+      '<p class="vu-ext-note">Kurse aus dem 24-Stunden-Handel (konsolidiert), nur zur Anzeige. Der Chart darüber, Kurs und Tagesveränderung beruhen auf der Hauptsitzung.' +
       (v.base ? "" : " Ohne Prozentangabe: Der passende Schlusskurs ist noch nicht veröffentlicht.") + "</p>";
   }
 

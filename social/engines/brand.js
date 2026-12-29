@@ -220,6 +220,9 @@
    *
    * @returns { passed, score (0..100), blocking[], warnings[], explanation }
    */
+  /* Bezahlte Datenlieferanten (Anzeigeverbot, siehe check). Wortgrenzen, ohne Gross-/Kleinschreibung. */
+  var PAID_SUPPLIERS = /(?:^|[^A-Za-z0-9])(tiingo|marketstack|apilayer|twelve[ -]?data|finnhub|financial ?modeling ?prep|fmp|benzinga|fiscal\.?ai|fiscal ai|firecrawl|apify|heygen|hyperframes|higgsfield|eodhd|intrinio|polygon\.io|openfigi)(?![A-Za-z0-9])/i;
+
   function check(pkg, options) {
     options = options || {};
     var limits = Object.assign({}, LIMITS, options.limits || {});
@@ -258,6 +261,23 @@
       blocking.push({ id: "missing-disclaimer",
         message: "Der Beitrag nennt einen Einzelwert und ordnet ihm eine Zahl zu, " +
           "ohne Hinweis darauf, dass er keine Anlageberatung ist." });
+    }
+
+    /* -------------------------------------------------------------------
+       BEZAHLTE DATENLIEFERANTEN WERDEN NICHT GENANNT
+
+       Owner 29.12.2026 (docs/legal/WORTWAHL.md Regel 5a): in Bildtext,
+       Hook, Karte und Video steht kein Name eines Anbieters, den Vision
+       Universe fuer Daten, Feeds oder Werkzeuge bezahlt. Oeffentliche
+       Quellen (Behoerde, Unternehmensmeldung, Boerse, ein Medium als
+       Urheber einer Meldung, ein oeffentlicher Beitrag) bleiben erlaubt.
+       Dieselbe Liste wie scripts/quality/supplier-names.mjs; der Test
+       core/tests/supplier-names.test.mjs haelt beide gleich. ---------- */
+    var lieferant = PAID_SUPPLIERS.exec(all);
+    if (lieferant) {
+      blocking.push({ id: "paid-data-supplier",
+        message: "Der Beitrag nennt einen bezahlten Datenlieferanten beim Namen (" + lieferant[1] +
+          "). Neutral schreiben: \"Stand <Datum>\" oder \"lizenzierter Datenanbieter\"." });
     }
 
     /* -------------------------------------------------------------------
@@ -632,6 +652,7 @@
   var api = {
     topicFit: topicFit,
     LIMITS: LIMITS,
+    PAID_SUPPLIERS: PAID_SUPPLIERS,
     BLOCKING_TERMS: BLOCKING_TERMS.map(function (t) { return t.id; }),
     WARNING_TERMS: WARNING_TERMS.map(function (t) { return t.id; }),
     HOOK_PROMISES: HOOK_PROMISES.map(function (p) { return p.id; }),

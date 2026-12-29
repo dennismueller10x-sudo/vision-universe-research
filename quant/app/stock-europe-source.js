@@ -27,7 +27,7 @@
   var EU_ID = /^ref_[A-Z0-9_]+_[A-Z0-9]{4}$/;
   var FY_LABEL = "Geschäftsjahr statt letzte zwölf Monate";
   /* Wortgleich mit der Rangliste (page-ranking.js), Test EQ-12. */
-  var ASSUMPTION = "Annahme: Geschäftszahlen gelten 60 Tage nach Quartalsende bzw. 120 Tage nach Geschäftsjahresende als veröffentlicht; nennt Fiscal.ai für ein Geschäftsjahr ein Veröffentlichungsdatum, gilt dieses. Fehlt ein Wert der letzten zwölf Monate, rechnet Quant mit dem letzten veröffentlichten Geschäftsjahr (Geschäftsjahr statt letzte zwölf Monate).";
+  var ASSUMPTION = "Annahme: Geschäftszahlen gelten 60 Tage nach Quartalsende bzw. 120 Tage nach Geschäftsjahresende als veröffentlicht; nennt der Datenanbieter für ein Geschäftsjahr ein Veröffentlichungsdatum, gilt dieses. Fehlt ein Wert der letzten zwölf Monate, rechnet Quant mit dem letzten veröffentlichten Geschäftsjahr (Geschäftsjahr statt letzte zwölf Monate).";
   var REGION_NOTE = "Eingestuft im Vergleich zu US-Aktien derselben Branche";
   /* Namen der Kennzahlen (US-Artefakte tragen sie im Feld label; die Europa-Datei führt nur die Kennung). */
   var PART = {

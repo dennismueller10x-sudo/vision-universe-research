@@ -167,7 +167,9 @@
     return out;
   }
 
-  /** Geschäftszahlen aus der Aktiendatei (Form der US-Aktiendatei, Quelle Fiscal.ai). */
+  /** Geschäftszahlen aus der Aktiendatei (Form der US-Aktiendatei). Der Datenanbieter wird nicht beim Namen genannt
+      (Owner 29.12.2026, docs/legal/WORTWAHL.md Regel 5a); angezeigt wird die Art der Quelle. */
+  var SOURCE_LABEL = 'Unternehmensberichte über einen lizenzierten Datenanbieter';
   function fundamentals(doc) {
     var g = doc && doc.geschaeftszahlen, f = doc && doc.fundamentals;
     if (!g || !f || f.available === false) return { available: false, reason: MISSING_TEXT };
@@ -187,7 +189,7 @@
     var mcCurrency = mc ? (mc.currency || (unit && unit[0]) || null) : null;
     return {
       available: true, currency: currency, asOf: doc.asOf || f.asOf || null, status: g.status || null,
-      source: doc.source && doc.source.provider === 'FISCAL_AI' ? 'Fiscal.ai' : (doc.source && doc.source.provider) || null,
+      source: doc.source && doc.source.provider ? SOURCE_LABEL : null,
       period: g.zeitraum || null, ttmThrough: f.ttmThrough || null,
       revenueTTM: factor && num(g.umsatzTTM) !== null ? g.umsatzTTM * factor : null,
       netIncomeTTM: factor && num(g.gewinnTTM) !== null ? g.gewinnTTM * factor : null,

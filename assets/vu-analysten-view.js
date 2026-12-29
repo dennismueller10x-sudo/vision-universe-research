@@ -216,7 +216,7 @@
     cards = cards.filter(Boolean);
     var n = cards.length;
     cards = cards.map(function (h, i) { return h.replace("%NR%", "<span>" + (i + 1) + "/" + n + "</span>").replace("%FU%", !wide && i === 0 && n > 1 ? '<div class="vua-fu" aria-hidden="true">Wischen<b>›</b></div>' : ""); });
-    var note = '<p class="k-xs k-mut k-mt12">Angabe Dritter: Einstufungen und Kursziele von Analystenhäusern, Quelle Benzinga, letzte Meldung ' + de(d.asOf) +
+    var note = '<p class="k-xs k-mut k-mt12">Angabe Dritter: Einstufungen und Kursziele von Analystenhäusern, letzte Meldung ' + de(d.asOf) +
       ". Spanne, Mittel und Verteilung aus der jüngsten Meldung je Bank der letzten 12 Monate" + (t ? " (" + t.count + " Banken)" : "") + ". Keine Empfehlung, keine Anlageberatung.</p>";
     if (doc && doc.getElementById && root.setTimeout) root.setTimeout(function () { var el = doc.getElementById(my); wire(el); animate(el); }, 0);
     if (wide) return '<div class="vua wide" id="' + my + '">' + cards.join("") + "</div>" + note;

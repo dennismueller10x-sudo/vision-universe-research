@@ -9,6 +9,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 import { pruefe, bundle } from "./reel-fakten.mjs";
+import { supplierHitsInDoc } from "../../../scripts/quality/supplier-names.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 const R = createRequire(import.meta.url)(join(ROOT, "aktie", "reel.js"));
@@ -46,6 +47,9 @@ export function check(t) {
   if (!existsSync(p)) return ["Datei fehlt"];
   let c; try { c = JSON.parse(readFileSync(p, "utf8")); } catch (x) { return ["kein gültiges JSON: " + x.message]; }
   e.push(...R.validateContent(c));
+  /* Bezahlte Datenlieferanten werden nie genannt (Owner 29.12.2026, docs/legal/WORTWAHL.md Regel 5a); Behörde, Firmenmeldung, Börse bleiben. */
+  const lieferanten = supplierHitsInDoc(c);
+  if (lieferanten.length) e.push("nennt bezahlte Datenlieferanten beim Namen: " + lieferanten.join(", ") + " (Beleg neutral benennen oder die Firmenmeldung selbst verlinken)");
   if (c.ticker !== t) e.push("ticker passt nicht zum Dateinamen");
   /* Aktualität (Owner 09.12.2026): wer eine Datei schreibt, trägt den Datenstand ein (jüngster gelesener 10-Q/10-K). */
   if (!c.datenstand) e.push("datenstand fehlt: Periodenende des jüngsten gelesenen 10-Q/10-K (JJJJ-MM-TT)");
