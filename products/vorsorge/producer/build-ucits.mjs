@@ -307,6 +307,22 @@ export function isinLand(isin, klasse) {
   return /^[A-Z]{2}$/.test(c) && !SITZ_NICHT_GESCHAEFT.has(c) ? normLand(c) : null;
 }
 
+/** Land einer Position (29.12.2026). Vorher galt jede Aktie mit US-Ticker als "Vereinigte Staaten": TSMC, ASML und SK Hynix
+    standen so im VanEck Semiconductor als USA (99 %), obwohl der Anbieter Taiwan, Niederlande und Suedkorea liefert.
+    Reihenfolge: Angabe des Anbieters; bei US-ISINs der Mehrheitswert aller Anbieter vor der einzelnen Angabe (manche nennen bei
+    Hinterlegungsscheinen das Boersenland); sonst Mehrheitswert je ISIN, Sitzland, ISIN-Kennzeichen. Ein Hinterlegungsschein ohne
+    jede Angabe bleibt offen, statt als USA zu zaehlen. */
+const SCHEIN_RE = /\b(ADR|ADS|GDR|NY REG|DEPOSITA?RY|SPON(SORED)?)\b/i;
+export function positionsLand(p, { stamm = null, usTicker = false, euLand = null } = {}) {
+  const us = /^US/.test(p.isin || ""), eigen = normLand(p.land), mehrheit = (p.isin && stamm?.get(p.isin)?.l) || null;
+  const l = us ? mehrheit || eigen : eigen || mehrheit;
+  if (l) return l;
+  if (euLand) return normLand(euLand);
+  if (SCHEIN_RE.test(p.name || "")) return null;
+  if (usTicker && (us || !p.isin)) return "Vereinigte Staaten";
+  return (p.isin ? isinLand(p.isin, p.klasse) : null) || (usTicker ? "Vereinigte Staaten" : null);
+}
+
 /** fonds.json zweier Sammlerstaende feldweise: spaeterer Wert gewinnt, ausser er ist leer. */
 export function mergeFonds(a, b) {
   if (!a) return b;
@@ -432,11 +448,16 @@ async function main() {
     if (existsSync(q)) { try { const ser = J(q); jahrSetzen(f, kursJahrEuropa(ser, heute), ser.currency, p.isin); } catch { /* ohne Reihe kein Wert */ } }
     return f;
   };
+  /* Land und Branche je Wertpapier-ISIN aus allen Bestandslisten (Owner 23.12.2026, keine Luecken): manche Anbieter
+     (z. B. Invesco) liefern ausserhalb der USA weder Land noch Branche; dieselbe ISIN steht meist mit beidem in der
+     Liste eines anderen Anbieters. Mehrheitswert je ISIN; fuer das Land zuletzt das ISIN-Laenderkennzeichen, ausser
+     bei Sitzlaendern, die nicht das Geschaeftsland sind (Kaimaninseln, Bermuda u. a.). */
+  const isinStamm = stammAusBestaenden(best);
   const firmen = new Map(); // ticker -> Aktie mit Kennzahlen
   function aktie(t, p) {
     if (firmen.has(t)) return firmen.get(t);
     const e = usByTicker.get(t), rec = feSecurity(t);
-    const f = { t, n: e?.n || p.name, l: "Vereinigte Staaten", s: normSektor(p.sektor) };
+    const f = { t, n: e?.n || p.name, l: positionsLand(p, { stamm: isinStamm, usTicker: true }), s: normSektor(p.sektor) };
     if (rec) {
       f.q = rec.profileMean?.state === "AVAILABLE" ? r2(rec.profileMean.score) : null;
       f.fx = FACT.map((x) => (rec.factors?.[x]?.score == null ? null : Math.round(rec.factors[x].score)));
@@ -457,11 +478,6 @@ async function main() {
     return f;
   }
 
-  /* Land und Branche je Wertpapier-ISIN aus allen Bestandslisten (Owner 23.12.2026, keine Luecken): manche Anbieter
-     (z. B. Invesco) liefern ausserhalb der USA weder Land noch Branche; dieselbe ISIN steht meist mit beidem in der
-     Liste eines anderen Anbieters. Mehrheitswert je ISIN; fuer das Land zuletzt das ISIN-Laenderkennzeichen, ausser
-     bei Sitzlaendern, die nicht das Geschaeftsland sind (Kaimaninseln, Bermuda u. a.). */
-  const isinStamm = stammAusBestaenden(best);
   function analyse(isin) {
     const pos = (best[isin]?.positionen || []).filter((p) => p.gewicht > 0).sort((a, b) => b.gewicht - a.gewicht);
     if (!pos.length) return null;
@@ -475,9 +491,7 @@ async function main() {
       if (A?.q != null) { qw += w; qs += A.q * w; A.fx?.forEach((v, k) => { if (v != null) { fx[k][0] += v * w; fx[k][1] += w; } }); }
       if (A && (A.kgv != null || A.y)) fw += w;
       if (A?.y) for (const k of Object.keys(ys)) if (A.y[k] != null) { ys[k][0] += A.y[k] * w; ys[k][1] += w; }
-      let l = (p.isin && !p.isin.startsWith("US") ? normLand(p.land) : null) || A?.l || normLand(p.land), s = A?.s || normSektor(p.sektor);
-      if (!l && p.isin && euByIsin.has(p.isin)) l = normLand(euByIsin.get(p.isin).country);
-      if ((!l || !s) && p.isin) { const st = isinStamm.get(p.isin); l = l || st?.l || isinLand(p.isin, p.klasse); s = s || st?.s || null; }
+      let l = positionsLand(p, { stamm: isinStamm, usTicker: !!A, euLand: euByIsin.get(p.isin)?.country }), s = A?.s || normSektor(p.sektor) || isinStamm.get(p.isin)?.s || null;
       // Kasse, Forderungen, Margin, Devisengeschaefte (z. B. HSBC "Capital Cash Ctrl"): kein Land, aber auch keine Luecke
       if (!l && !p.isin && KASSE_RE.test(p.name || "")) { l = "Liquidität"; s = s || "Liquidität & Derivate"; }
       land[l || "Ohne Angabe"] = (land[l || "Ohne Angabe"] || 0) + w;
