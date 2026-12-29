@@ -1,4 +1,4 @@
-/* Interne Vorschau „Märkte rund um die Uhr“ (status/maerkte-live/): Bezugszeitpunkt, Phasen, fehlende Werte. */
+/* Interne Vorschau „Markt auf einen Blick“ (status/maerkte-live/): Bezugszeitpunkt, Phasen, fehlende Werte. */
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -40,6 +40,13 @@ test("Kurse: Zuordnung über den Namen, leere und eingestellte Märkte fallen we
   const meta = [{ universe: [{ name: "xyz:A" }, { name: "xyz:B" }, { name: "xyz:C", isDelisted: true }] }, [{ markPx: "1.5" }, { markPx: null }, { markPx: "2" }]];
   assert.deepEqual(L.prices(meta), { "xyz:A": 1.5 });
   assert.deepEqual(L.prices(null), {});
+});
+
+test("Listenschnitt nur, wenn jede Aktie einen Wert hat; höchstens 20 Aktien je Abruf des Kursdienstes", () => {
+  assert.equal(L.average([1, 3]), 2);
+  assert.equal(L.average([1, null]), null);
+  assert.equal(L.average([]), null);
+  assert.ok(L.STOCKS.length <= 20 && new Set(L.STOCKS).size === L.STOCKS.length);
 });
 
 test("Vorschau bleibt intern: noindex und nirgends verlinkt", () => {

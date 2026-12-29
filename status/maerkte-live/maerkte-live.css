@@ -2,12 +2,21 @@ html,body{margin:0;background:var(--vu-bg)}
 html{background:#fff}html[data-theme="dark"]{background:#000}
 .ml{max-width:640px;margin:0 auto;padding:20px 16px 140px}
 .ml h1{margin:4px 0 6px}
-.ml-list{display:grid;margin-top:14px}
-.ml-list>*+*{border-top:1px solid var(--vu-hair)}
-.ml-row{display:grid;grid-template-columns:minmax(0,1fr) 74px auto;gap:12px;align-items:center;padding:12px 0;min-height:44px}
-.ml-row__name b,.ml-row__name span{display:block}
-.ml-row__name b{font-size:15px}
-.ml-row__name span{font-size:12.5px;color:var(--vu-mute)}
-.ml-row__price{display:grid;justify-items:end;gap:4px;min-width:92px;font-weight:700;font-variant-numeric:tabular-nums}
+.ml-list{display:grid;gap:12px;margin-top:16px}
+.ml-card{background:var(--vu-card);border-radius:20px;padding:0 14px}
+.ml-card summary{display:flex;align-items:center;gap:10px;min-height:56px;cursor:pointer;list-style:none}
+.ml-card summary::-webkit-details-marker{display:none}
+.ml-card summary b{flex:1;font-size:17px}
+.ml-card summary svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;transition:transform .2s}
+.ml-card[open] summary svg{transform:rotate(180deg)}
+.ml-sum{display:flex;align-items:center;gap:8px}
+.ml-sum small{font-size:12.5px;color:var(--vu-mute)}
+.ml-row{display:grid;grid-template-columns:minmax(0,1fr) 74px minmax(92px,auto);gap:12px;align-items:center;padding:10px 0;min-height:44px;border-top:1px solid var(--vu-hair);color:inherit;text-decoration:none}
+.ml-row--gap{grid-template-columns:minmax(0,1fr) 0 auto;color:var(--vu-mute)}
+.ml-row__name{display:flex;align-items:center;gap:10px;min-width:0}
+.ml-row__name b{font-size:15px;overflow-wrap:anywhere}
+.ml-row__name .vu-logo-tile{width:32px;height:32px;flex:none}
+.ml-row__price{display:grid;justify-items:end;gap:4px;min-width:92px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
 .ml-note{margin:12px 0 0;padding:10px 14px;border-radius:14px;background:var(--vu-card);font-size:14px}
 .ml-foot{margin:14px 0 0;font-size:12.5px;line-height:1.5;color:var(--vu-mute)}
+@media(max-width:350px){.ml-sum small{display:none}.ml-row{gap:8px}.ml-row{grid-template-columns:minmax(0,1fr) auto}.ml-row>[aria-hidden]{display:none}}

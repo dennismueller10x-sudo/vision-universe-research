@@ -4,13 +4,25 @@
 (function (global) {
   'use strict';
   var API = 'https://api.hyperliquid.xyz/info', MIN = 60000, STEP = 15 * MIN, DAY = 24 * 60 * MIN;
-  var MARKETS = [
-    { coin: 'xyz:XYZ100', name: 'US-Tech 100', sub: 'XYZ100', digits: 0, unit: ' Pkt.' },
-    { coin: 'xyz:SP500', name: 'S&P 500', sub: 'Kontrakt auf den Index', digits: 0, unit: ' Pkt.' },
-    { coin: 'xyz:GOLD', name: 'Gold', sub: 'je Feinunze', digits: 2, unit: ' $' },
-    { coin: 'xyz:BRENTOIL', name: 'Öl (Brent)', sub: 'je Barrel', digits: 2, unit: ' $' },
-    { coin: 'xyz:EUR', name: 'EUR/USD', sub: 'Dollar je Euro', digits: 4, unit: '' }
+  var QUOTES = 'https://live.visionuniverse.de/quote?symbols=';
+  /* coin: Hyperliquid (rund um die Uhr). stock: eigener Kursdienst, derselbe wie auf der Aktienseite (Tiingo 24x5). gap: Quelle fehlt. */
+  var GROUPS = [
+    { id: 'indizes', name: 'Indizes', open: true, rows: [
+      { coin: 'xyz:XYZ100', name: 'US-Tech 100', digits: 0 }, { coin: 'xyz:SP500', name: 'S&P 500', digits: 0 },
+      { stock: 'DIA', name: 'Dow-Jones-Fonds', digits: 2, unit: ' $' }, { stock: 'IWM', name: 'Russell-2000-Fonds', digits: 2, unit: ' $' },
+      { gap: true, name: 'DAX' }, { coin: 'xyz:JP225', name: 'Nikkei 225', digits: 0 }] },
+    { id: 'mag7', name: 'Magnificent 7', open: true, average: true, rows: [
+      { stock: 'NVDA', name: 'NVIDIA' }, { stock: 'AAPL', name: 'Apple' }, { stock: 'MSFT', name: 'Microsoft' }, { stock: 'AMZN', name: 'Amazon' },
+      { stock: 'GOOGL', name: 'Alphabet' }, { stock: 'META', name: 'Meta' }, { stock: 'TSLA', name: 'Tesla' }] },
+    { id: 'rohstoffe', name: 'Rohstoffe und Währungen', rows: [
+      { coin: 'xyz:GOLD', name: 'Gold', digits: 2, unit: ' $' }, { coin: 'xyz:SILVER', name: 'Silber', digits: 2, unit: ' $' },
+      { coin: 'xyz:BRENTOIL', name: 'Öl (Brent)', digits: 2, unit: ' $' }, { coin: 'xyz:EUR', name: 'EUR/USD', digits: 4 }] },
+    { id: 'krypto', name: 'Krypto', rows: [{ coin: 'BTC', name: 'Bitcoin', digits: 0, unit: ' $' }, { coin: 'ETH', name: 'Ethereum', digits: 0, unit: ' $' }] },
+    { id: 'beispiel', name: 'Eigene Liste (Beispiel)', average: true, rows: [
+      { stock: 'AMD', name: 'AMD' }, { stock: 'AVGO', name: 'Broadcom' }, { stock: 'MU', name: 'Micron' }, { stock: 'TSM', name: 'TSMC' }] }
   ];
+  var ROWS = GROUPS.reduce(function (a, g) { return a.concat(g.rows); }, []);
+  var MARKETS = ROWS.filter(function (r) { return r.coin; }), STOCKS = ROWS.filter(function (r) { return r.stock; }).map(function (r) { return r.stock; });
   var FMT = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
   function ny(ms) {
     var o = {}; FMT.formatToParts(new Date(ms)).forEach(function (p) { o[p.type] = p.value; });
@@ -49,16 +61,24 @@
     meta[0].universe.forEach(function (u, i) { var v = meta[1][i] && Number(meta[1][i].markPx); if (v > 0 && !u.isDelisted) out[u.name] = v; });
     return out;
   }
-  var api = { MARKETS: MARKETS, lastClose: lastClose, phase: phase, reference: reference, change: change, prices: prices, pill: pill };
+  /* Mittelwert nur, wenn jede Aktie der Liste einen Wert hat. */
+  function average(values) {
+    return values.length && values.every(function (v) { return v != null; }) ? values.reduce(function (a, b) { return a + b; }, 0) / values.length : null;
+  }
+  var api = { GROUPS: GROUPS, STOCKS: STOCKS, average: average, MARKETS: MARKETS, lastClose: lastClose, phase: phase, reference: reference, change: change, prices: prices, pill: pill };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   if (!global.document) return;
 
   var doc = global.document, list = doc.getElementById('ml-list'), stand = doc.getElementById('ml-stand'), note = doc.getElementById('ml-phase');
-  var history = {}, last = null, busy = false;
-  function ask(body) {
-    return global.fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(8000) })
-      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+  var U = global.VUUI, esc = function (t) { return String(t).replace(/&/g, '&amp;'); };
+  var history = {}, days = {}, px = {}, quotes = {}, phaseLabel = '', at = {}, busy = false, quotesAt = 0;
+  list.innerHTML = GROUPS.map(function (g) {
+    return '<details class="ml-card" data-g="' + g.id + '"' + (g.open ? ' open' : '') + '><summary><b>' + g.name + '</b><span class="ml-sum"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="ml-rows"></div></details>';
+  }).join('');
+  function get(url, init) {
+    return global.fetch(url, Object.assign({ referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(8000) }, init)).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
   }
+  function ask(body) { return get(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); }
   /* Nacheinander, um das Anfragelimit zu schonen. Was fehlt, holt der nächste Takt nach; ein alter Verlauf bleibt so lange stehen. */
   async function loadHistory(now, ref) {
     for (var i = 0; i < MARKETS.length; i++) {
@@ -66,35 +86,54 @@
       if (h && h.ref === ref && now - h.at <= STEP) continue;
       try {
         var c = await ask({ type: 'candleSnapshot', req: { coin: coin, interval: '15m', startTime: Math.min(ref - 2 * 60 * MIN, now - DAY), endTime: now } });
-        if (Array.isArray(c) && c.length) history[coin] = { ref: ref, at: now, candles: c };
+        if (Array.isArray(c) && c.length) { history[coin] = { ref: ref, at: now, candles: c }; draw(ref); }
       } catch (_) {}
     }
   }
-  function draw(px, ref) {
-    list.innerHTML = MARKETS.map(function (m) {
-      var v = px[m.coin], c = history[m.coin] ? history[m.coin].candles : [], line = c.map(function (k) { return Number(k.c); });
-      if (v) line.push(v);
-      var step = Math.max(1, Math.ceil(line.length / 60)), thin = line.filter(function (_, i) { return (line.length - 1 - i) % step === 0; });
-      return '<div class="ml-row"><div class="ml-row__name"><b>' + m.name.replace('&', '&amp;') + '</b><span>' + m.sub + '</span></div><div aria-hidden="true">' +
-        (thin.length >= 5 && global.VUChart ? global.VUChart.sparkline(thin, { width: 74, height: 32 }) : '') + '</div><div class="ml-row__price"><span>' +
-        (v ? number(v, m.digits) + m.unit : 'Kein Kurs') + '</span>' + pill(v ? change(v, reference(c, ref)) : null) + '</div></div>';
-    }).join('');
+  /* Verlauf der Aktien: veröffentlichter Tagesverlauf der letzten Sitzung, dazu der aktuelle Kurs. */
+  async function loadDays(ref) {
+    await Promise.all(ROWS.filter(function (r) { return r.stock && r.digits == null; }).map(async function (r) {   // Fonds haben keinen veröffentlichten Tagesverlauf
+      var s = r.stock, q = quotes[s], day = q && q.prevDate; if (!day || (days[s] && days[s].day === day)) return;
+      try { var d = await get('/quant/data/market/intraday/' + day + '/ref_' + s + '.json'); days[s] = { day: day, closes: closes(d) }; } catch (_) { days[s] = { day: day, closes: [] }; }
+    }));
+    draw(ref);
+  }
+  function closes(d) { return (d.points || []).map(function (x) { return Number(x[1]); }).filter(function (v) { return v > 0; }); }
+  function row(m, ref) {
+    var v = null, pct = null, line = [];
+    if (m.coin) { var c = history[m.coin] ? history[m.coin].candles : []; v = px[m.coin] || null; pct = v ? change(v, reference(c, ref)) : null; line = c.map(function (k) { return Number(k.c); }); }
+    if (m.stock) { var q = quotes[m.stock]; v = q ? q.price : null; pct = q ? change(q.price, q.prevClose) : null; line = days[m.stock] ? days[m.stock].closes.slice() : []; }
+    if (v) line.push(v);
+    var step = Math.max(1, Math.ceil(line.length / 60)), thin = line.filter(function (_, i) { return (line.length - 1 - i) % step === 0; });
+    var head = '<span class="ml-row__name">' + (m.stock && m.digits == null && U ? U.logo(m.stock) : '') + '<b>' + esc(m.name) + '</b></span>';
+    var html = head + '<span aria-hidden="true">' + (thin.length >= 5 && global.VUChart ? global.VUChart.sparkline(thin, { width: 74, height: 32 }) : '') + '</span><span class="ml-row__price"><span>' +
+      (m.gap ? 'Quelle fehlt noch' : v ? number(v, m.digits == null ? 2 : m.digits) + (m.unit || (m.stock ? ' $' : '')) : 'Kein Kurs') + '</span>' + (m.gap ? '' : pill(pct)) + '</span>';
+    return { pct: pct, html: m.stock && m.digits == null ? '<a class="ml-row" href="/aktie/#/' + m.stock + '">' + html + '</a>' : '<div class="ml-row' + (m.gap ? ' ml-row--gap' : '') + '">' + html + '</div>' };
+  }
+  function draw(ref) {
+    GROUPS.forEach(function (g) {
+      var card = list.querySelector('[data-g="' + g.id + '"]'), r = g.rows.map(function (m) { return row(m, ref); });
+      card.querySelector('.ml-rows').innerHTML = r.map(function (x) { return x.html; }).join('');
+      card.querySelector('.ml-sum').innerHTML = g.average ? '<small>Schnitt</small>' + pill(average(r.map(function (x) { return x.pct; }))) : '';
+    });
   }
   async function tick() {
     if (busy || doc.hidden) return; busy = true;
-    var clock = function (ms) { return new Date(ms).toLocaleTimeString('de-DE', { timeZone: 'Europe/Berlin' }); };
-    try {
-      var now = Date.now(), ref = lastClose(now), px = prices(await ask({ type: 'metaAndAssetCtxs', dex: 'xyz' }));
-      if (!Object.keys(px).length) throw new Error('leer');
-      if (!last) draw(px, ref);
-      await loadHistory(now, ref);
-      last = now; draw(px, ref); stand.textContent = 'Stand ' + clock(now) + ' Uhr, aktualisiert sich alle 10 Sekunden.';
-      var ph = phase(now); note.hidden = ph === 'OPEN';
-      note.textContent = ph === 'WEEKEND' ? 'Wochenende: Die Börsen sind zu. Diese Kurse entstehen nur aus dem Handel bei Hyperliquid und können am Sonntagabend von den Futures abweichen.'
-        : 'Die Futures-Börsen machen gerade ihre tägliche Pause von einer Stunde. Die Kurse entstehen so lange nur bei Hyperliquid.';
-    } catch (_) {
-      stand.textContent = last ? 'Gerade keine neuen Kurse. Letzter Stand ' + clock(last) + ' Uhr.' : 'Die Kurse sind gerade nicht erreichbar.';
-    } finally { busy = false; }
+    var now = Date.now(), ref = lastClose(now), clock = function (ms) { return new Date(ms).toLocaleTimeString('de-DE', { timeZone: 'Europe/Berlin' }); };
+    var withStocks = now - quotesAt >= 20000;
+    var got = await Promise.allSettled([ask({ type: 'metaAndAssetCtxs', dex: 'xyz' }), ask({ type: 'metaAndAssetCtxs' }), withStocks ? get(QUOTES + STOCKS.slice().sort().join(',')) : Promise.resolve(null)]);
+    var a = prices(got[0].value), b = prices(got[1].value), q = got[2].value;
+    if (Object.keys(a).length) { Object.assign(px, a); at.markets = now; }
+    Object.assign(px, b);
+    if (q && Array.isArray(q.items) && q.items.length) { q.items.forEach(function (x) { quotes[x.symbol] = x; }); phaseLabel = q.phaseLabel || ''; at.stocks = quotesAt = now; }
+    draw(ref);
+    var late = [];
+    if (at.markets !== now) late.push('Märkte' + (at.markets ? ' zuletzt ' + clock(at.markets) + ' Uhr' : ' nicht erreichbar'));
+    if (withStocks && at.stocks !== now) late.push('Aktien' + (at.stocks ? ' zuletzt ' + clock(at.stocks) + ' Uhr' : ' nicht erreichbar'));
+    stand.textContent = late.length ? 'Gerade keine neuen Kurse: ' + late.join(', ') + '.' : 'Stand ' + clock(now) + ' Uhr' + (phaseLabel ? ' · US-Aktien: ' + phaseLabel : '');
+    var ph = phase(now); note.hidden = ph === 'OPEN';
+    note.textContent = ph === 'WEEKEND' ? 'Wochenende: Die Börsen sind zu. Kurse von Indizes, Rohstoffen und Währungen sind nur eine grobe Orientierung.' : 'Die Futures-Börsen machen gerade ihre tägliche Pause von einer Stunde.';
+    try { await Promise.all([at.markets ? loadHistory(now, ref) : null, at.stocks ? loadDays(ref) : null]); } finally { busy = false; }
   }
   tick(); global.setInterval(tick, 10000); doc.addEventListener('visibilitychange', tick);
 })(typeof globalThis !== 'undefined' ? globalThis : this);

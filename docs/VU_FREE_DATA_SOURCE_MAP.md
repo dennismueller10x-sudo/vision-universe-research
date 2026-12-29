@@ -381,7 +381,8 @@ Gesucht: Nasdaq-100-Kurs nahezu rund um die Uhr. Gemessen: Hyperliquid (`POST ht
 - XYZ100 ist ein eigener Index aus 100 großen US-Werten, **nicht** der Nasdaq-100; Anzeige als „US-Tech 100“ mit Quelle.
 - Veränderung immer gegen den letzten Werktagsschluss 17 Uhr New York, nicht gegen 24 Stunden. Am Wochenende eigener Hinweis: ohne Futures-Bezug, dünner Handel. Feiertage kennt die Phasenregel nicht.
 - **Vor einem öffentlichen Einbau offen:** Bedingungen zur Anzeige der Daten (keine gefunden → LICENSE_UNKNOWN), Datenschutz (Direktabruf überträgt die IP-Adresse der Besucher; Alternative: eigener Zwischenspeicher), Bezeichnung.
-- Interne Vorschau: `status/maerkte-live/` (noindex, nicht verlinkt). Empfohlener Ort danach: Discover → Märkte, ganz oben.
+- Interne Vorschau „Markt auf einen Blick“: `status/maerkte-live/` (noindex, nicht verlinkt), Klappkarten für Indizes, Magnificent 7, Rohstoffe und Währungen, Krypto und eine Beispielliste. Owner 29.12.2026: eigene Seite, Discover → Märkte bleibt vorerst unverändert, keine Untertitel je Zeile. Aktien und Fonds kommen aus dem eigenen Kursdienst (`/quote`, Tiingo 24x5) wie auf der Aktienseite, nicht von Hyperliquid (ADR-002).
+- **Lücke DAX:** weder bei Hyperliquid noch als freie Quelle; Euro Stoxx 50 ebenso. Zu prüfen: Bybit-CFD über Firecrawl Alexandria (`markets/tradfi_tickers`, 5 Credits je Abruf), Anzeigerecht offen. US-gehandelte DAX-Fonds taugen vormittags nicht (Spanne 38,85 zu 46,59 $ am 29.12.2026).
 - Reserve: CME-Futures 10 Minuten verzögert über Firecrawl Alexandria (`cmegroup-com`, 5 Credits je Abruf), Anzeigerecht ebenfalls offen.
 
 ## Zielzustand
