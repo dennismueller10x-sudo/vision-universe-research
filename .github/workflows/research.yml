@@ -351,7 +351,7 @@ jobs:
           if [ "$MODE" = merkmale-tafel ]; then
             [ -n "$SEC_USER_AGENT" ] || { echo "::error::Secret SEC_USER_AGENT fehlt"; exit 1; }
             curl -sSfL --retry 4 --retry-delay 10 -A "$SEC_USER_AGENT" -o "$RUNNER_TEMP/companyfacts.zip" https://www.sec.gov/Archives/edgar/daily-index/xbrl/companyfacts.zip
-            python3 scripts/quant/portfolio/build_pit_fundamentals.py --out "$RUNNER_TEMP/pit-fundamentals" --archive "$RUNNER_TEMP/companyfacts.zip" --workers 4
+            python3 scripts/quant/portfolio/build_pit_fundamentals.py --out "$RUNNER_TEMP/pit-fundamentals" --archive "$RUNNER_TEMP/companyfacts.zip" --workers 4 --nachfolger quant/config/sec-successor-issuers.json
             python3 scripts/research/gross/quartale.py --companyfacts "$RUNNER_TEMP/companyfacts.zip" --fund-index "$RUNNER_TEMP/pit-fundamentals/index.json" --out "$RUNNER_TEMP/quartale.json"
             # Breite Tafel (Folgetest V): zweiter Versuch fuer Banken, lange Quartale und auslaendische Jahresberichte.
             # Nachtrag W: Meldungen, die der Sammeldatei fehlen (Visa, Citigroup, TSMC), aus den Financial Statement Data Sets; ein fehlendes Quartal stoppt nichts.
@@ -2587,7 +2587,7 @@ jobs:
     if: needs.auswahl.outputs.berichte == 'true' && startsWith(inputs.phase, 'these')
     permissions: {contents: read}
     concurrency:
-      group: berichte-these-${{ github.ref_name }}
+      group: berichte-these-${{ inputs.phase == 'these-ergaenzt-haerte' && 'haerte-' || '' }}${{ github.ref_name }}
       cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 120

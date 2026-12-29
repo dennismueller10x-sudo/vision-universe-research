@@ -369,7 +369,8 @@ def _start(pfad, erw=False, zusatz=None, vorgaenger=None, erg=False):
 
 def _eine(name):
     try:
-        roh = json.loads(_Z.read(name))
+        # Eine neue Nummer ohne eigene Datei (Holding vor dem ersten Bericht) liest nur die alte.
+        roh = json.loads(_Z.read(name)) if name in _Z.NameToInfo else {"facts": {}}
         a, cik = firma(roh.get("facts") or {}), name[3:13]
         if not (_ERWEITERT or _ERGAENZT):
             return cik, a, None, None
@@ -408,10 +409,12 @@ def main(argv=None):
     if Path(a.out).resolve().is_relative_to(Path(__file__).resolve().parents[3]):
         sys.exit("OUT_INSIDE_REPOSITORY")
     ciks = {str(c).zfill(10) for c in json.loads(Path(a.fund_index).read_text(encoding="utf-8"))["issuers"]}
+    vorgaenger = {c: v["predecessors"] for c, v in json.loads(Path(a.nachfolger).read_text(encoding="utf-8"))["successors"].items()} if a.nachfolger else {}
     with zipfile.ZipFile(a.companyfacts) as z:
         namen = [n for n in z.namelist() if n.startswith("CIK") and n[3:13] in ciks]
+        da = set(z.namelist())
+        namen += [f"CIK{c}.json" for c in sorted(vorgaenger) if c in ciks and f"CIK{c}.json" not in da and any(f"CIK{p}.json" in da for p in vorgaenger[c])]
     zusatz = fsds.load_supplement([x for x in a.fsds.split(",") if x], ciks, concepts=konzepte()) if a.fsds else {}
-    vorgaenger = {c: v["predecessors"] for c, v in json.loads(Path(a.nachfolger).read_text(encoding="utf-8"))["successors"].items()} if a.nachfolger else {}
     firmen, fehler, gruppe, ergaenzt = {}, {}, {}, 0
     with ProcessPoolExecutor(a.workers, initializer=_start, initargs=(a.companyfacts, a.erweitert, zusatz, vorgaenger, a.ergaenzt)) as p:
         for cik, ev, g, w in p.map(_eine, namen, chunksize=16):
