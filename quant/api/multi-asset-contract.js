@@ -136,6 +136,13 @@
    *   historyPath  veroeffentlichter Pfad der Reihe oder null
    *   now, calendar, config
    */
+  /* Nennung fuer die Anzeige: oeffentliche Stellen (EZB, Bundesbank, Treasury, EIA, FRED) bleiben beim Namen; ein bezahlter
+     Datenanbieter wird nicht genannt (Owner 29.12.2026, docs/legal/WORTWAHL.md Regel 5a). Gilt auch fuer bereits erzeugte Staende. */
+  function publicAttribution(text) {
+    if (typeof text !== "string") return text || null;
+    return /^Quelle: /.test(text) ? text : "Daten: lizenzierter Kursdatenanbieter";
+  }
+
   function build(input) {
     var i = input.instrument;
     var src = input.source || null;
@@ -230,7 +237,7 @@
         provenance: {
           sourceId: i.source || null, provider: src ? src.provider : null, product: src ? src.product : null,
           licenseState: src ? src.licenseState : null, publicDisplay: src ? !!src.publicDisplay : false,
-          attribution: src ? src.attribution : null,
+          attribution: src ? publicAttribution(src.attribution) : null,
           priceSemantics: i.priceSemantics || null,
           fetchedAt: input.series ? input.series.fetchedAt || null : null
         }

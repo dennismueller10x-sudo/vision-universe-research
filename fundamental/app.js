@@ -8,7 +8,7 @@
   /* Europa (20.12.2026): EU_NOW gilt fuer die gezeichnete Aktie; Gruende ohne Wert nennen dann die Fiscal-Geschaeftszahlen
      statt der SEC-Meldungen. Fuer US-Aktien bleibt C.reason unveraendert. */
   var EU_NOW = false;
-  C = (function (C0) { var o = {}; Object.keys(C0).forEach(function (k) { o[k] = C0[k]; }); o.reason = function (code) { var t = C0.reason(code); return EU_NOW ? t.replace('nicht in den SEC-Meldungen', 'nicht in den Geschäftszahlen (Fiscal.ai)') : t; }; return o; })(C);
+  C = (function (C0) { var o = {}; Object.keys(C0).forEach(function (k) { o[k] = C0[k]; }); o.reason = function (code) { var t = C0.reason(code); return EU_NOW ? t.replace('nicht in den SEC-Meldungen', 'nicht in den Geschäftszahlen') : t; }; return o; })(C);
   var ID = global.VUCore && global.VUCore.Identity;
   var main = document.getElementById('fu-main');
   var EXAMPLES = [['NVDA', 'NVIDIA'], ['AAPL', 'Apple'], ['MSFT', 'Microsoft'], ['PLTR', 'Palantir'], ['JPM', 'JPMorgan Chase'], ['KO', 'Coca-Cola']];
@@ -163,7 +163,7 @@
   }
   /* Quelle und Waehrung einer europaeischen Aktie, ehrlich unter der Seite (statt des US-Hinweises auf die SEC-Historie). */
   function europeNote(co) {
-    var rc = co.reportingCurrency, parts = ['Geschäftszahlen aus Fiscal.ai (Geschäftsberichte des Unternehmens)' + (co.fiscalAsOf ? ', Stand ' + M.dateDe(co.fiscalAsOf) : '')];
+    var rc = co.reportingCurrency, parts = ['Geschäftszahlen aus den Geschäftsberichten des Unternehmens (über einen lizenzierten Datenanbieter)' + (co.fiscalAsOf ? ', Stand ' + M.dateDe(co.fiscalAsOf) : '')];
     parts.push(rc && rc !== 'EUR' ? 'Beträge in Euro, umgerechnet aus der Berichtswährung ' + rc + ' mit EZB-Referenzkursen (Durchschnitt des Geschäftsjahres, Bilanzwerte zum Stichtag); Wachstumsraten in Euro enthalten den Wechselkurseffekt' + (co.fxMissing ? '; ' + co.fxMissing + ' Werte ohne EZB-Kurs bleiben leer' : '') : 'Beträge in Euro, wie berichtet');
     parts.push('Bewertung zum Schlusskurs in Euro' + (co.quote ? ' vom ' + co.quote.at : '') + '; Jahreswerte ohne Quartale, keine Branchenvergleiche mit US-Unternehmen');
     /* Zurueckgehaltene Werte mit Grund (core/europe-plausibility.js), damit eine Luecke nicht wie „nicht gemeldet“ aussieht. */
@@ -1250,7 +1250,7 @@
       var notFound = e && e.status === 404, eu = e && e.europe;
       put(main, el('header', { class: 'fu-chead' }, [backLink('#/', 'Fundamental'), el('h1', { class: 'fu-h1', text: t })]),
         el('p', { class: 'vu-empty' }, [el('b', { text: eu ? 'Für diese europäische Aktie liegen keine Geschäftszahlen vor.' : notFound ? 'Diese Aktie ist nicht im US-Universum.' : 'Die Daten konnten gerade nicht geladen werden.' }),
-          eu && e.withheld ? 'Die Zahlen der Quelle passen nicht zueinander und werden deshalb zurückgehalten. Kurs und Chart stehen in Discover.' : eu ? 'Fiscal.ai führt für dieses Listing keine Geschäftsberichte. Kurs und Chart stehen in Discover.' : notFound ? 'Fundamental zeigt US-Unternehmen mit Pflichtmeldungen.' : 'Bitte später erneut versuchen.',
+          eu && e.withheld ? 'Die Zahlen der Quelle passen nicht zueinander und werden deshalb zurückgehalten. Kurs und Chart stehen in Discover.' : eu ? 'Für dieses Listing liegen keine Geschäftsberichte vor. Kurs und Chart stehen in Discover.' : notFound ? 'Fundamental zeigt US-Unternehmen mit Pflichtmeldungen.' : 'Bitte später erneut versuchen.',
           eu ? el('a', { class: 'fu-sec-link', href: '/discover/#/c/EUROPE/all' }, ['Europäische Aktien in Discover']) : null]),
         notFound ? el('div', { class: 'fu-retry' }, [searchBox(), exampleChips()]) : null);
       done();
@@ -2113,7 +2113,7 @@
           el('ul', { class: 'fu-legend' }, keys.map(function (k, i) { return el('li', {}, [el('i', { class: 'sw d' + i }), k[1] + ' ' + (L[k[0]] || 0)]); }))]) : null,
         a.history.length > 1 ? el('div', { class: 'fu-table-wrap' }, el('table', { class: 'fu-table' }, [el('thead', {}, el('tr', {}, [el('th', { text: 'Monat' })].concat(keys.map(function (k) { return el('th', { class: 'r', text: k[1] }); })))),
           el('tbody', {}, a.history.slice().reverse().map(function (h) { return el('tr', {}, [el('th', { scope: 'row', text: monthDe(h.period) })].concat(keys.map(function (k) { return el('td', { class: 'r fu-num', text: String(h[k[0]] || 0) }); }))); }))])) : null,
-        el('p', { class: 'fu-note', text: 'Quelle: ' + (a.provider || 'externe Analystendaten') + ' · Stand ' + M.dateDe((a.generatedAt || '').slice(0, 10)) + '. Einschätzungen Dritter, keine Empfehlung von Vision Universe.' }));
+        el('p', { class: 'fu-note', text: 'Angabe Dritter (Datenanbieter) · Stand ' + M.dateDe((a.generatedAt || '').slice(0, 10)) + '. Einschätzungen Dritter, keine Empfehlung von Vision Universe.' }));
     }).catch(function () { put(box, notice('Analystendaten gerade nicht verfügbar.')); });
     return box;
   }

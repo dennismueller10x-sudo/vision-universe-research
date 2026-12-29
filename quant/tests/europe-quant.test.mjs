@@ -157,7 +157,7 @@ function projection({ fyEnds = ['2021-12-31', '2022-12-31', '2023-12-31', '2024-
 }
 
 test('EQ-8 Annahme zum Veröffentlichungsdatum: Quartal/TTM +60 Tage, Geschäftsjahr +120 Tage; vorher unsichtbar', () => {
-  assert.equal(Doc.ASSUMPTION_TEXT, 'Annahme: Geschäftszahlen gelten 60 Tage nach Quartalsende bzw. 120 Tage nach Geschäftsjahresende als veröffentlicht; nennt Fiscal.ai für ein Geschäftsjahr ein Veröffentlichungsdatum, gilt dieses. Fehlt ein Wert der letzten zwölf Monate, rechnet Quant mit dem letzten veröffentlichten Geschäftsjahr (Geschäftsjahr statt letzte zwölf Monate).');
+  assert.equal(Doc.ASSUMPTION_TEXT, 'Annahme: Geschäftszahlen gelten 60 Tage nach Quartalsende bzw. 120 Tage nach Geschäftsjahresende als veröffentlicht; nennt der Datenanbieter für ein Geschäftsjahr ein Veröffentlichungsdatum, gilt dieses. Fehlt ein Wert der letzten zwölf Monate, rechnet Quant mit dem letzten veröffentlichten Geschäftsjahr (Geschäftsjahr statt letzte zwölf Monate).');
   assert.equal(Doc.knownQuarter('2026-09-30'), '2026-11-29');
   assert.equal(Doc.knownAnnual('2025-12-31'), '2026-04-30');
   const doc = Doc.toConsumerDoc(projection(), '2026-12-18');
@@ -260,7 +260,7 @@ test('EQ-11 Fundamentalfaktoren in der Grundgesamtheit EUROPE: generisch ab 200 
 test('EQ-12 · Eine Ansicht (Owner 21.12.2026): Europa in Rangliste und Aktienseite der Quant-App, Vorgabe Alle, US-Massstab genannt', async () => {
   const read = (p) => readFileSync(new URL(p, import.meta.url), 'utf8');
   const ranking = read('../app/page-ranking.js'), app = read('../app/app.js'), stock = read('../app/stock-europe-source.js'), page = read('../app/page-stock.js');
-  const ASSUMPTION = 'Annahme: Geschäftszahlen gelten 60 Tage nach Quartalsende bzw. 120 Tage nach Geschäftsjahresende als veröffentlicht; nennt Fiscal.ai für ein Geschäftsjahr ein Veröffentlichungsdatum, gilt dieses. Fehlt ein Wert der letzten zwölf Monate, rechnet Quant mit dem letzten veröffentlichten Geschäftsjahr (Geschäftsjahr statt letzte zwölf Monate).';
+  const ASSUMPTION = 'Annahme: Geschäftszahlen gelten 60 Tage nach Quartalsende bzw. 120 Tage nach Geschäftsjahresende als veröffentlicht; nennt der Datenanbieter für ein Geschäftsjahr ein Veröffentlichungsdatum, gilt dieses. Fehlt ein Wert der letzten zwölf Monate, rechnet Quant mit dem letzten veröffentlichten Geschäftsjahr (Geschäftsjahr statt letzte zwölf Monate).';
   // Filter Alle | USA | Europa | Deutschland; ohne Parameter „Alle“ (Owner 21.12.2026: Europa nicht gesondert, gemeinsamer Massstab).
   assert.match(ranking, /\["alle", "Alle"\], \["usa", "USA"\], \["europa", "Europa"\], \["deutschland", "Deutschland"\]/);
   assert.match(ranking, /: "alle"; \}/);

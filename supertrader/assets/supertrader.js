@@ -1277,7 +1277,7 @@
     }
     entries.forEach(function (e) { if (e.kind === 'partial') { var pc = sig.partialChecks[e.id]; dmAdd(stName(S[e.id]), 'Teilprüfung auf Basis von ' + pc.fundamentalsBasis + '. Kurse vom ' + dateDe(pc.asOf) + '.'); } });
     dmAdd('Anzeigewährung', fxHost);
-    dmAdd('Kurs im Kopf', 'Während der Handelszeit der letzte Kurs der Börse IEX (über Tiingo, verzögert), sonst der Tagesschluss. Er dient nur der Anzeige; Erkennung, Zonen und Ungültig-Marken rechnen auf Tagesschlusskursen.');
+    dmAdd('Kurs im Kopf', 'Während der Handelszeit der letzte Kurs der Börse IEX (verzögert), sonst der Tagesschluss. Er dient nur der Anzeige; Erkennung, Zonen und Ungültig-Marken rechnen auf Tagesschlusskursen.');
     mountTechnical(main, sym, kit, sig);
     main.appendChild(disclaimer(sig));
   }

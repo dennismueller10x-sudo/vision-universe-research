@@ -65,7 +65,7 @@
             "(15:30–22:00 deutscher Zeit, 09:30–16:00 New York). Die Kurse stammen aus dem IEX-Datenbestand (nur an der IEX gehandeltes Volumen; die Kursart nennt der Anbieter nicht). " +
             "Ein Workflow holt sie während der Sitzung im Takt von " + (intr.refreshMinutes || 5) + " Minuten; ein Lauf dauert rund fünf Minuten, die Auslieferung ein bis zwei. " +
             "„Markt geöffnet · Live“ heißt deshalb: laufende Sitzung, jüngster Stand höchstens rund zehn Minuten alt — die genaue Uhrzeit steht am Chart („Stand HH:MM“, deutsche Zeit). Sekundengenau ist das nicht, und es wird nicht behauptet. " +
-            "Außerhalb der Hauptsitzung (Vorbörse, Nachbörse, Nachthandel von Sonntag 20:00 bis Freitag 20:00 New Yorker Zeit) zeigen Aktienseite und Discover eine eigene, beschriftete Zeile mit dem jüngsten Kurs aus dem Tiingo-Feed „24x5 Consolidated“ samt Uhrzeit in deutscher Zeit (MEZ/MESZ); " +
+            "Außerhalb der Hauptsitzung (Vorbörse, Nachbörse, Nachthandel von Sonntag 20:00 bis Freitag 20:00 New Yorker Zeit) zeigen Aktienseite und Discover eine eigene, beschriftete Zeile mit dem jüngsten Kurs aus dem Feed „24x5 Consolidated“ unseres Kursdatenanbieters samt Uhrzeit in deutscher Zeit (MEZ/MESZ); " +
             "das ist nur Anzeige: Tagesverlauf, Schlusskurse, Renditen und alle Modelle bleiben auf der regulären Sitzung (09:30–16:00 New York, 15:30–22:00 deutscher Zeit)."
           : "Für dieses Universum wird kein Tagesverlauf ausgeliefert."),
         zeile("Verzögerung", "in der Regel fünf bis acht Minuten (Lauf plus Auslieferung), im Zeitplan alle " + (intr.refreshMinutes || 5) + " Minuten"),

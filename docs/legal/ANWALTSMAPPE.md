@@ -186,3 +186,37 @@ beiden Texten gleich; Wortwahl der Partner-Präsentation („Signale“, „Timi
 (Owner-Auftrag, LR-5; die alte Adresse leitet auf `/instagram/`). Offen beim Owner dazu: bestätigen, dass der Gewinn übergeben ist
 und die Daten der Teilnehmenden und der Gewinnerin bzw. des Gewinners wie in Ziffer 7 der Bedingungen zugesagt gelöscht sind
 (soweit keine Aufbewahrungspflicht besteht); der www-Datenschutz hatte dazu keinen eigenen Abschnitt.
+
+## 9. Kategorien statt Namen (Owner-Entscheidung 29.12.2026) und interne Liste der Dienstleister
+
+Owner 29.12.2026: Dienstleister und Datenlieferanten werden öffentlich nicht mit Namen genannt. Umgesetzt in www-Datenschutz
+(LR-6) und Konto-Texten (`vu-recht-2026-12-29-1`): Kategorie mit Sitzland, Zwecke, Rechtsgrundlagen, Speicherdauern und
+Drittlandhinweis unverändert. Namentlich bleiben Google Analytics (Einwilligung) sowie Stripe, PayPal und Klarna (sichtbare
+Zahlungsseite, auch eigene Verantwortliche). Beide Texte sagen neu: „Auf Anfrage nennen wir dir die konkreten Empfänger
+deiner Daten.“
+
+| # | Stelle | Sachverhalt | Frage |
+|---|---|---|---|
+| N19 | Art. 13 Abs. 1 lit. e, Art. 15 DSGVO | Kategorien genügen nach Art. 13 Abs. 1 lit. e; auf Auskunftsverlangen nach Art. 15 sind die konkreten Empfänger zu nennen (EuGH C-154/21); interne Liste der Dienstleister führen (unten) | Genügen die gewählten Kategorien samt Sitzland, auch für die Drittlandangabe nach lit. f (USA; Data Privacy Framework bzw. Standardvertragsklauseln ohne Namen des Empfängers)? Ist der Satz zur Auskunft so richtig? |
+| N20 | Quellen der Analystenangaben | **Entschieden (Owner 29.12.2026): Namen entfernt.** Die Datenlieferanten der Analystenangaben (Konsens auf `/infos/`, `/analysten/`, Fundamental; Einzelmeldungen, nur angemeldet) stehen nicht mehr mit Namen an der Angabe. Angezeigt wird „Angabe Dritter“, das Analystenhaus und das Datum (Wortwahl-Regel 5 und 5a, Prüfung `core/tests/supplier-names.test.mjs`). Die Lieferanten stehen intern weiter in `core/registry/domains.json` (`producer`) | Offen nur noch: Verlangt ein Liefervertrag (insb. Benzinga, Schedule C-1.1.0) eine Namensnennung? Die Verträge liegen nicht im Repository |
+| N21 | Fiscal.ai | **Entschieden (Owner 29.12.2026): Namen entfernt.** Der Lieferant der Geschäftszahlen europäischer Aktien wird nicht mehr genannt (Fundamental, Aktienseite, Vision Universe KI, Reports, Screener, Insights-Artikel, Reel-Bildtexte); angezeigt wird „Geschäftsberichte des Unternehmens“ bzw. „Unternehmensberichte über einen lizenzierten Datenanbieter“ mit Stand | Offen nur noch wie N20: Verlangt der Liefervertrag eine Namensnennung? Der Vertrag liegt nicht im Repository |
+
+**Interne Liste der Dienstleister (für Auskünfte nach Art. 15 DSGVO).** Stand 29.12.2026, aus dem Repository und den
+bisherigen Fassungen der Rechtstexte; Verträge selbst liegen nicht im Repository. `docs/` wird nicht auf
+research.visionuniverse.de ausgeliefert (`scripts/vu2/delivery-allowlist.json`), das Repository ist aber öffentlich.
+
+| Dienstleister | Zweck | Sitz | Grundlage der Übermittlung |
+|---|---|---|---|
+| Cloudflare, Inc. | Hosting www.visionuniverse.de (Pages), DNS, Schutz, Konto-Dienst und Datendienste (Workers), Formular-Cache | USA | Auftragsverarbeitung nach dem Data Processing Addendum; Standardvertragsklauseln bzw. EU-US Data Privacy Framework |
+| GitHub, Inc. | Hosting research.visionuniverse.de (GitHub Pages) | USA | EU-US Data Privacy Framework bzw. Standardvertragsklauseln |
+| Supabase, Inc. | Anmeldung und Datenbank der Konten, Datenspeicherung in Frankfurt am Main | USA | Auftragsverarbeitung; EU-US Data Privacy Framework bzw. Standardvertragsklauseln |
+| Brevo GmbH, Köpenicker Str. 126, 10179 Berlin | Newsletter, Bestätigungs- und Vertragsmails, Kontaktliste der Nutzer, Weiterleitung des Kontaktformulars | Deutschland | Auftragsverarbeitung (Anhang der Standardbedingungen); kein Drittland (N12) |
+| Anthropic (KI-Dienstleister der Vision Universe KI) | Beantwortung der Frage; Fragetext ohne Konto und IP-Adresse | USA | wie Konto-Datenschutz 10; Vertrag und Auftragsverarbeitung nicht im Repository belegt (N9) |
+| Google Ireland Limited / Google LLC | Google Analytics 4 auf www, nur mit Einwilligung (öffentlich genannt) | Irland / USA | Auftragsverarbeitung; EU-US Data Privacy Framework (Art. 45 DSGVO) |
+| Stripe Payments Europe, Ltd. | Zahlung, Rechnung, Umsatzsteuer (Stripe Tax); auch eigener Verantwortlicher (öffentlich genannt) | Irland, US-Konzern | EU-US Data Privacy Framework bzw. Standardvertragsklauseln |
+| PayPal (Europe) S.à r.l. et Cie, S.C.A.; Klarna Bank AB | nur bei gewählter Zahlungsart; eigene Verantwortliche (öffentlich genannt) | Luxemburg; Schweden | kein Drittland nach dem Text |
+| Firebase Cloud Messaging (Google), Apple | App-Mitteilungen, nur in der noch nicht veröffentlichten App (N11) | USA | vor dem App-Start festlegen |
+
+Datenlieferanten für Kurse und Geschäftszahlen (Tiingo, Marketstack, Finnhub, Financial Modeling Prep, Fiscal.ai über
+Firecrawl, Benzinga) erhalten nach dem Stand des Repositorys keine personenbezogenen Daten der Nutzer und sind deshalb keine
+Empfänger im Sinne der DSGVO; ob ihre Verträge eine Nennung verlangen, bleibt N17.
