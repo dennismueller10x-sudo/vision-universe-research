@@ -36,6 +36,34 @@ Einstieg für jede neue Sitzung, in der ein Reel entstehen soll. Stand 2026-10-2
 9. Sprache: Deutsch.
 10. **Schlussaufruf:** Vorerst immer die App (Entscheidung des Owners am 21.10.2026). Kein Schick-das-weiter-Satz im Sprechertext und keine Änderung an fertigen Reels (das Riester-Reel bleibt in der letzten Fassung). Teilen und Speichern wirken über den Inhalt, nicht über einen gesprochenen Aufruf.
 
+## Was funktioniert (Meta-Daten 17.10. bis 28.12.2026, 133 Reels)
+
+Quelle: Workflow `Social Instagram Check` mit `backup=true`, Branch `backup/instagram-20261229-0558`. Bei jeder neuen Auswertung diesen Abschnitt ersetzen, nicht anhängen.
+
+| Thema | Reels | Median-Reichweite | Median-Wiedergabe | Shares je Reichweite |
+|---|---|---|---|---|
+| Tesla FSD/Robotaxi | 19 | 25.669 | 21,4 s | 2,3 % |
+| Nvidia/Chips | 55 | 1.803 | 14,7 s | 0,4 % |
+| Tesla/Musk sonst (Optimus, SpaceX, Fusion) | 13 | 1.789 | 13,7 s | 0,5 % |
+| Makro/Zinsen | 4 | 1.722 | 14,7 s | 0,3 % |
+| sonstige Aktien | 20 | 734 | 10,4 s | 2,6 % |
+| KI allgemein | 22 | 192 | 9,4 s | 0,2 % |
+
+1. **Tesla FSD in Deutschland/Europa trägt den Kanal.** Seit dem 13.12. lag jedes FSD-Europa-Reel bei 10.000 bis 98.000 Reichweite, alles andere fast immer unter 8.000. Tesla ohne FSD-Bezug (Optimus, SpaceX, Fusion) läuft nur wie Nvidia.
+2. **Nachricht schlägt Analyse.** Die Top-Hooks melden ein Ereignis: „Es ist durch“, „Es ist offiziell“, „Es ist passiert“, „Am Dienstag stimmt Europa ab“. Deutscher Bezug verstärkt („Todesstoß für die deutschen Autobauer?“, Tagesschau-Reel).
+3. **Geteilt wird Bestätigung.** Shares bis 3,7 % der Reichweite bei FSD-Nachrichten; bei Nvidia und Makro unter 0,5 %.
+4. **Wiedergabezeit:** Das Tagesschau-Reel hielt 43,6 s im Schnitt (Konflikt mit deutschen Medien, durchgehend Bewegtbild). Reels mit langen Grafikstrecken und Zahlenkolonnen halten 9 bis 15 s.
+5. **Schwach:** KI-Allgemeinthemen (Median 192), Tagesrückblicke, Gewinnspiele (unter 6 s Wiedergabe). SpaceX-Kinderaktien (28.12.) nur 1.789 trotz gutem Inhalt: Musk-Thema ohne Tesla-FSD-Bezug.
+6. **Uhrzeit** zeigt keinen belastbaren Effekt; das Thema erklärt die Unterschiede.
+
+## Schnitt (Owner 29.12.2026)
+
+- Jede sichtbare Einstellung mindestens 2 s, keine Blitzer unter 1 s. Vor dem Senden harte Schnitte im Bildband prüfen (`select='gt(scene,0.3)'`).
+- Kein Herstellerlogo, keine Abspanntexte, keine Aufnahmen nur vom Heck. Ausschnitte nur aus Strecken ohne eigenen Schnitt im Quellvideo (vorher Szenen erkennen).
+- Hinter Grafiken läuft immer Video, abgedunkelt und leicht unscharf. Kein leerer Hintergrund.
+- Keine Quellenangaben im Bild (siehe Regel 3); „Keine Anlageberatung“ klein in der Fazit-Karte, Quellen in der Caption.
+- „Keine Anlageberatung“ nicht als gesprochenen Schlusssatz vor die Frage an die Zuschauer setzen.
+
 ## Marke
 
 Hintergrund `#08080a`, Text `#f4f5f1`, Akzent Lime `#c8f531`, Schrift Inter, minimaler Fintech-Look. Logo `assets/vision-universe-logo.png`, Schrift `assets/fonts/inter-latin.woff2`.
