@@ -28,8 +28,9 @@ concurrency:
 
 jobs:
   # Laeuft vor der Freigabe: eine zu niedrige Version faellt auf, bevor der Owner gefragt wird.
+  # Laeuft absichtlich auf demselben Mac-Typ wie der Bau: ist bei GitHub keiner frei, bricht der Lauf hier ab, ohne den Owner zu fragen.
   version:
-    runs-on: ubuntu-latest
+    runs-on: macos-26-intel
     timeout-minutes: 5
     env:
       MARKETING_VERSION: ${{ inputs.marketing_version }}
@@ -43,7 +44,7 @@ jobs:
 
   testflight:
     needs: version
-    runs-on: macos-26            # Xcode 26.x vorinstalliert (Apple verlangt seit 28.04.2026 Xcode 26 fuer Uploads); Image vor Aktivierung pruefen
+    runs-on: macos-26-intel      # Apple-Chip-Macs (macos-26) bekamen am 29.12.2026 dreimal keinen Platz. Xcode 26.6 vorinstalliert (Apple verlangt seit 28.04.2026 Xcode 26 fuer Uploads); Image vor Aktivierung pruefen
     timeout-minutes: 45
     environment: app-testflight  # erforderliche Pruefer = Owner; enthaelt die Geheimnisse unten
     if: github.ref == 'refs/heads/main'
