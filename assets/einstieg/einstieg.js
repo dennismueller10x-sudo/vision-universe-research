@@ -15,7 +15,7 @@
     at = Math.max(0, Math.min(N - 1, Math.round(x)));
     for (var i = 0; i < N; i++) bars[i].className = i <= at ? 'is-on' : '';
     tour.setAttribute('data-es-bild', at === N - 1 ? 'ende' : String(at));
-    bg.style.transform = tour.hidden ? '' : 'translateX(' + (-Math.max(0, bg.offsetWidth - root.clientWidth) * Math.min(1, x / (N - 1))) + 'px)';
+    if (bg) bg.style.transform = tour.hidden ? '' : 'translateX(' + (-Math.max(0, bg.offsetWidth - root.clientWidth) * Math.min(1, x / (N - 1))) + 'px)';
   }
   function to(i) { sl.scrollTo({ left: Math.max(0, Math.min(N - 1, i)) * sl.clientWidth, behavior: calm ? 'auto' : 'smooth' }); }
   function show(t) {

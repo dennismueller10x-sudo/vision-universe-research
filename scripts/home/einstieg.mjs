@@ -28,13 +28,14 @@ export const TOUR = [
   { k: 'Vorsorgen', h: 'Reicht das später für mich?', s: 'Wie viel musst du sparen, und was legt der Staat dazu?', n: [['sparplan', 'Sparplan'], ['etfs', 'ETFs'], ['foerderung', 'Förderung']], b: ['plan', 'foerderung'] }
 ];
 
-/** o.bild: Ordner der Bilder, o.logo: Logodatei, o.menue: Knopf für das zentrale Menü (nur im Web), o.ue: Überschrift der ersten Seite (h1/h2). */
-export function einstieg({ bild = '/assets/einstieg/', logo = '/assets/vision-universe-logo-web.png', menue = true, ue = 'h1' } = {}) {
-  const phone = (name, lazy) => `<span class="es-ip"><img src="${bild}${name}.webp" width="540" height="1168" alt="" decoding="async"${lazy ? ' loading="lazy"' : ''}></span>`;
+/** o.dunkel: auch die dunklen Bilder ausgeben (die native App zeigt den Einstieg vor jeder Wahl und damit immer hell). o.bild: Ordner der Bilder, o.logo: Logodatei, o.menue: Knopf für das zentrale Menü (nur im Web), o.ue: Überschrift der ersten Seite (h1/h2). */
+export function einstieg({ bild = '/assets/einstieg/', logo = '/assets/vision-universe-logo-web.png', menue = true, ue = 'h1', dunkel = true } = {}) {
+  /* Je Handy eine helle und eine dunkle Aufnahme; das CSS zeigt die passende. Dank loading="lazy" lädt der Browser die ausgeblendete nicht. */
+  const img = (datei, cls) => `<img${cls} src="${bild}${datei}.webp" width="540" height="1168" alt="" decoding="async" loading="lazy">`;
+  const phone = name => `<span class="es-ip">${img(name + '-hell', dunkel ? ' class="es-h"' : '')}${dunkel ? img(name, ' class="es-d"') : ''}</span>`;
   const logoImg = `<img src="${logo}" width="150" height="50" alt="Vision Universe">`;
   return `<div class="es" id="einstieg">
-  <img class="es-bg" src="${bild}erde.webp" alt="" decoding="async">
-  <section class="es-start" id="es-start" aria-labelledby="es-title">
+${dunkel ? `  <img class="es-bg" src="${bild}erde.webp" alt="" decoding="async" loading="lazy">\n` : ''}  <section class="es-start" id="es-start" aria-labelledby="es-title">
     <header class="hd es-hd">${menue ? `<a class="hd-logo" href="/?start" aria-label="Vision Universe Startseite">${logoImg}</a><button type="button" class="es-menu" data-vu-menu-toggle aria-label="Menü öffnen" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>` : `<span class="hd-logo">${logoImg}</span>`}</header>
     <div class="es-in">
       <div class="es-copy">
@@ -56,7 +57,7 @@ export function einstieg({ bild = '/assets/einstieg/', logo = '/assets/vision-un
     <div class="es-top"><div class="es-bars" aria-hidden="true"><i class="is-on"></i><i></i><i></i><i></i></div>
       <div class="es-row"><button type="button" class="es-logo" data-es="start" aria-label="Zurück zum Startbildschirm">${logoImg}</button><button type="button" class="es-skip" data-es="ende">Überspringen</button></div></div>
     <div class="es-slides" tabindex="0" role="group" aria-label="Vier Bilder zum Wischen">
-${TOUR.map(t => `      <div class="es-slide"><div class="es-t"><p class="es-k">${t.k}</p><h2>${t.h}</h2><p class="es-s">${t.s}</p><ul class="es-names es-n${t.n.length}">${t.n.map(([i, n]) => `<li>${icon(i)}${n}</li>`).join('')}</ul></div><div class="es-ph"><div class="es-pair">${t.b.map(b => phone(b, true)).join('')}</div></div></div>`).join('\n')}
+${TOUR.map(t => `      <div class="es-slide"><div class="es-t"><p class="es-k">${t.k}</p><h2>${t.h}</h2><p class="es-s">${t.s}</p><ul class="es-names es-n${t.n.length}">${t.n.map(([i, n]) => `<li>${icon(i)}${n}</li>`).join('')}</ul></div><div class="es-ph"><div class="es-pair">${t.b.map(b => phone(b)).join('')}</div></div></div>`).join('\n')}
     </div>
     <div class="es-foot es-foot--w"><button type="button" class="es-btn" data-es="weiter">Weiter ${PFEIL}</button><a class="es-has" href="/konto/anmelden/" data-es="anmelden">Ich habe schon ein Konto</a></div>
     <div class="es-foot es-foot--e"><a class="es-btn" href="/konto/registrieren/?plan=free" data-es="neu">Kostenlos starten ${PFEIL}</a><div class="es-two"><a class="es-btn es-btn--l" href="/konto/anmelden/" data-es="anmelden">Anmelden</a><a class="es-btn es-btn--l" href="/willkommen/" data-es="umsehen">Erst umsehen</a></div></div>
