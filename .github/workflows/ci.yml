@@ -999,7 +999,7 @@ jobs:
         run: |
           node scripts/ci/static-server.mjs --dir="$RUNNER_TEMP/discover-release" --port=8799 > /tmp/diag-server.log 2>&1 &
           sleep 3
-          for v in europe-continuity-live-qa qa-diag-noroute qa-diag-nowarm; do
+          for v in europe-continuity-live-qa; do
             QA_URL=http://127.0.0.1:8799 QA_ENGINE=webkit-iphone13 QA_OUT=/tmp/discover-evidence/$v node scripts/discover/$v.mjs > /tmp/$v.log 2>&1 || true
             for f in /tmp/discover-evidence/$v/*.json; do echo "CONTDIAG $v $(node -e "const d=require('$f');console.log(JSON.stringify({file:'$f',passed:d.passed,n:(d.pageErrors||[]).length,pageErrors:(d.pageErrors||[]).slice(0,6)}))")"; done || true
           done
