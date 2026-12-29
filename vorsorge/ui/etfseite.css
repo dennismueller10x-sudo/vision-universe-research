@@ -1,0 +1,69 @@
+/* ETF-Seite (vorsorge/ui/etfseite.js): Zusätze zu den Bausteinen der Aktienseite (assets/vu-stock-sheet.css, aktie/*.css).
+   Alles unter .es (Seite) und .es-b (Fenster). */
+main.vs-main:has(.es){padding-left:0;padding-right:0}
+main.vs-main:has(.es)>:not(#es-host):not(.vsp-tabs){margin-left:14px;margin-right:14px}
+.es .k-rail{scroll-padding-inline:14px}
+.es.ak{padding-bottom:30px;min-height:0}
+.es .er-slot{margin:16px 0 0}
+.vsk.es .es-quelle{margin:10px 0 0}
+@media(max-width:760px){.es .ak-rx-meta{max-width:calc(100% - 96px)}}
+.vsk .es-mono{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:#101318;color:#c8f531;font-weight:900;font-size:16px;flex:none}
+:root[data-theme=dark] .vsk .es-mono{background:#202022}
+.vsk .es-mono.big{width:60px;height:60px;border-radius:18px;font-size:22px}
+.vsk .es-ax{font:700 11px Inter,sans-serif;fill:var(--k-mut)}
+.es .vu-ranges{margin:6px -8px 0;border-radius:99px;background:var(--k-card)}
+.es .vu-ranges button{flex:1;min-height:44px;border-radius:99px;font:750 13px/1 Inter,sans-serif;color:var(--k-mut)}
+.es .vu-ranges button[aria-pressed=true]{background:var(--k-hi);color:var(--k-on-hi)}
+.vsk .es-cl{width:76px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vsk .k-bar.es-g i{background:var(--k-grey)}
+.vsk .es-under{display:block;max-width:100%}
+.vsk .es-under .a{fill:#ff7a66;opacity:.35}.vsk .es-under .l{fill:none;stroke:#e2452f;stroke-width:1.6;stroke-linejoin:round}
+/* Quant-Kachel ist neongrün: Radar dunkel */
+.vsk .ak-hs svg.es-on-lime{width:104px!important;height:104px!important;margin-right:26px!important}
+.es-on-lime .k-radar-g1,.es-on-lime .k-radar-g{stroke:rgba(16,19,24,.35)!important}.es-on-lime .k-radar-a{fill:rgba(16,19,24,.8)!important;stroke:#101318!important}
+.es .nw-te{background:var(--k-card)}
+.es .nw-te path{stroke:var(--k-grey);stroke-width:2}.es .nw-te path.g{stroke:#a9d41c}
+.es .nw-te circle{fill:var(--k-hi)}.es .nw-te circle.g{fill:#c8f531}.es .nw-te circle.b{fill:var(--k-card);stroke:var(--k-hi);stroke-width:2}.es .nw-te text{fill:var(--k-on-hi)}
+/* Module */
+.es-mods{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.vsk .es-mt{padding:13px;min-height:132px;display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.vsk .es-mg{width:100%;justify-content:center;padding:6px 0}
+.vsk .es-mt .es-cl{width:48px;font-size:11px}
+.vsk .k-hud.es-s{width:30px;height:30px;border-radius:9px}
+.vsk .es-kl{display:block;font:700 11px Inter,sans-serif;letter-spacing:0;color:var(--k-mut);margin-top:5px}
+.vsk .es-sri{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;width:100%}
+.vsk .es-sri i{font:800 11px/30px Inter,sans-serif;text-align:center;border-radius:7px;background:var(--k-track);color:var(--k-mut)}
+.vsk .es-sri .in{background:rgba(200,245,49,.45);color:var(--k-ink)}.vsk .es-sri .on{background:var(--k-hi);color:var(--k-on-hi)}
+.vsk .es-div path{stroke:var(--k-hi);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.vsk .es-div circle{fill:#c8f531;stroke:var(--k-hi);stroke-width:2}.vsk .es-div rect{fill:var(--k-hi)}
+.vsk .es-vn{display:flex;gap:6px}.vsk .es-vn i{width:29px;height:29px;border-radius:9px;display:grid;place-items:center;font:900 14px Inter,sans-serif;background:var(--k-track);color:var(--k-mut)}.vsk .es-vn .on{background:#c8f531;color:#101318}
+@media(max-width:1023px){.es-mods>:last-child:nth-child(odd){grid-column:1/-1}}
+@media(min-width:1024px){.es-mods{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* Entwicklung */
+.es #es-verl .k-tab[aria-pressed=false]{background:var(--k-dk)}
+.vsk .es-jb{width:100%;height:130px;display:block}
+.vsk .es-jl{display:flex;margin-top:6px}.vsk .es-jl i{flex:1;text-align:center;font:700 11px/1.3 Inter,sans-serif;color:var(--k-mut)}
+.es #es-verl .es-under{width:100%}
+.vsk .es-pl{height:38px}
+.vsk .es-ich{box-shadow:inset 0 0 0 2px var(--k-hi)}
+.vsk .es-lk{display:inline-flex;align-items:center;min-height:44px}
+.vsk .es-cut{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vsk .es-ink{color:var(--k-ink)}
+.vsk .es-hb{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 0;font-size:13.5px}
+.vsk .es-hb b{font-variant-numeric:tabular-nums;min-width:52px;text-align:right}
+/* Analyse */
+.es .ak-an-back{min-height:44px}
+.vsk.es .ak-an-nav button{flex:none;font:800 13.5px Inter,sans-serif;color:var(--k-mut);min-height:44px;margin:-10px 0}
+.vsk.es .ak-an-nav button:first-child{color:var(--k-ink)}
+.es .ak-an-s{scroll-margin-top:calc(var(--vu-navigation-height,56px) + 110px)}
+@media(min-width:761px){.es .ak-hs{max-width:none!important;display:flex;flex-wrap:wrap}.es .ak-hs>h2{width:100%}.es .ak-hs>div{flex:1 1 0;min-width:0}.es .ak-hs>.es-q{flex:2 1 0}.es .ak-hs>div>button{height:100%}}
+@media(min-width:761px){.es .ak-an{max-width:720px;margin:0 auto;width:100%}}
+/* Fenster */
+.es-sheet .vu-sheet-ui>.vu-mt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.es-b h3{font-size:15px;margin:18px 0 4px}
+.es-b .es-under{width:100%}
+/* Breit: wie die Aktienseite bis 1240 px */
+@media(min-width:761px){main.vs-main.vsp:has(.es){max-width:900px}}
+@media(min-width:1024px){main.vs-main.vsp:has(.es){max-width:1240px}}
+/* vu-ui setzt Knöpfe auf 44 px Mindesthöhe; die Reel-Bühne behält ihre Höhe wie auf der Aktienseite */
+.es .ak-an .ak-an-hero2{height:440px;min-height:440px}
+.es .ak-lime .k-bar{background:rgba(16,19,24,.16)}.es .ak-lime .k-bar.l i{background:#101318}.es .ak-lime .k-bar.es-g i{background:rgba(16,19,24,.5)}.es .ak-lime .k-mut{color:#2c3338}
