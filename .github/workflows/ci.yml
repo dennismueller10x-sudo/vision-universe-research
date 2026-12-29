@@ -999,7 +999,7 @@ jobs:
         run: |
           node scripts/ci/static-server.mjs --dir="$RUNNER_TEMP/discover-release" --port=8799 > /tmp/diag-server.log 2>&1 &
           sleep 3
-          node scripts/discover/warm-code-webkit-diag.mjs --url http://127.0.0.1:8799 --engine webkit || true
+          node scripts/discover/warm-code-webkit-diag.mjs --release "$RUNNER_TEMP/discover-release" --engine webkit || true
       - name: Preserve screenshot and test evidence
         if: always()
         uses: actions/upload-artifact@v4

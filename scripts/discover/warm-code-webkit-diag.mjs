@@ -1,31 +1,40 @@
-// DIAG (nicht mergen): Vorwaermen (assets/site-navigation.js#warmCode) auf WebKit/iPhone 13, Monitor-Lauf 52393707855:
-// 38 pageErrors "Fetch API cannot load ... due to access control checks". Varianten: mit/ohne page.route (wie die Europa-QA),
-// mit/ohne Service Worker; je Variante pageerror, console-Fehler, requestfailed und ein direkter fetch-Gegentest.
+// DIAG (nicht mergen): Vorwaermen (assets/site-navigation.js#warmCode) auf WebKit/iPhone 13, Monitor-Lauf 52393707855.
 import {createRequire} from 'node:module';
+import {createServer} from 'node:http';
+import {readFile,readdir,mkdir,copyFile,mkdtemp,stat} from 'node:fs/promises';
+import {join,dirname,relative,extname} from 'node:path';
+import {tmpdir} from 'node:os';
+import {randomBytes} from 'node:crypto';
+import {protectRelease,accessStateFor} from '../access-gate/build.mjs';
 const require=createRequire(import.meta.url),pw=require('playwright');
 const arg=n=>{const i=process.argv.indexOf(n);return i<0?null:process.argv[i+1];};
-const base=arg('--url')||'http://127.0.0.1:8765',engine=arg('--engine')||'webkit';
-const out=[];
-for(const [name,route,sw] of [['route+sw',true,'allow'],['route,ohne-sw',true,'block'],['ohne-route+sw',false,'allow']]){
-  const browser=await pw[engine].launch({headless:true});
-  const {defaultBrowserType,...dev}=pw.devices['iPhone 13'];
-  const ctx=await browser.newContext({...dev,serviceWorkers:sw});const page=await ctx.newPage();
-  const r={name,pageErrors:[],console:[],failed:[],probe:null,swControlled:null};
-  page.on('pageerror',e=>r.pageErrors.push(String(e).slice(0,200)));
-  page.on('console',m=>{if(m.type()==='error')r.console.push(m.text().slice(0,200));});
-  page.on('requestfailed',q=>r.failed.push([new URL(q.url()).pathname,q.failure()&&q.failure().errorText,q.resourceType()]));
+const release=arg('--release'),engine=arg('--engine')||'webkit';
+const work=await mkdtemp(join(tmpdir(),'warm-diag-')),gated=join(work,'gated');
+async function html(dir,base=dir){const f=[];for(const e of await readdir(dir,{withFileTypes:true})){const p=join(dir,e.name);if(e.isDirectory())f.push(...await html(p,base));else if(/\.html?$/i.test(e.name))f.push(relative(base,p));}return f;}
+for(const pre of ['discover','aktie','quant','technical','elliott','screener','vorsorge','portfolios'])for(const file of await html(join(release,pre),release)){await mkdir(dirname(join(gated,file)),{recursive:true});await copyFile(join(release,file),join(gated,file));}
+const password=randomBytes(32).toString('hex');await protectRelease({output:gated,password});
+const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.woff2':'font/woff2','.gz':'application/gzip'};
+const server=createServer(async(req,res)=>{let p=decodeURIComponent(new URL(req.url,'http://x').pathname);if(p.endsWith('/'))p+='index.html';
+ for(const root of [gated,release]){try{const f=join(root,p);if((await stat(f)).isFile()){res.writeHead(200,{'content-type':mime[extname(f)]||'application/octet-stream','cache-control':'no-cache'});res.end(await readFile(f));return;}}catch{}}
+ res.writeHead(404);res.end();});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port;
+const state=accessStateFor(password),out=[];
+for(const [name,route,sw,gate] of [['huelle+route+sw',true,'allow',true],['huelle+sw',false,'allow',true],['huelle+route,ohne-sw',true,'block',true],['ohne-huelle+route+sw',true,'allow',false]]){
+  const browser=await pw[engine].launch({headless:true});const {defaultBrowserType,...dev}=pw.devices['iPhone 13'];
+  const ctx=await browser.newContext({...dev,serviceWorkers:sw});
+  if(gate)await ctx.addInitScript(([k,v])=>{try{localStorage.setItem(k,v);}catch(e){}},['vu.research.access.v1',JSON.stringify(state)]);
+  const page=await ctx.newPage();const r={name,phase:'laden',errors:[],console:[],failed:[],warmReq:[]};
+  page.on('pageerror',e=>r.errors.push(r.phase+': '+String(e).slice(0,160)));
+  page.on('console',m=>{if(m.type()==='error')r.console.push(r.phase+': '+m.text().slice(0,160));});
+  page.on('requestfailed',q=>r.failed.push([r.phase,new URL(q.url()).pathname,q.failure()&&q.failure().errorText]));
+  page.on('request',q=>{const u=new URL(q.url());if(/[?]v=|^\/(quant|technical|elliott|screener|vorsorge|portfolios)\/$/.test(u.pathname+u.search)&&r.phase!=='laden')r.warmReq.push(r.phase+' '+u.pathname);});
   if(route)await page.route('**/*',x=>x.continue());
   try{
-    await page.goto(base+'/discover/',{waitUntil:'load'});await page.waitForTimeout(3000);
-    await page.goto(base+'/discover/',{waitUntil:'load'});await page.waitForTimeout(2000);
-    r.swControlled=await page.evaluate(()=>!!(navigator.serviceWorker&&navigator.serviceWorker.controller));
-    r.probe=await page.evaluate(async()=>{const t=async(u,o)=>{try{const x=await fetch(u,o);await x.arrayBuffer();return x.status;}catch(e){return String(e).slice(0,140);}};
-      const css=(document.querySelector('link[rel=stylesheet][href*="?v="]')||{}).getAttribute?.call(document.querySelector('link[rel=stylesheet][href*="?v="]'),'href');
-      return {quantPrio:await t('/quant/',{credentials:'same-origin',priority:'low'}),quant:await t('/quant/',{credentials:'same-origin'}),cssPrio:css?await t(css,{credentials:'same-origin',priority:'low'}):null,cssNoCors:css?await t(css,{credentials:'same-origin',mode:'no-cors'}):null};});
-    await page.evaluate(()=>{try{localStorage.removeItem('vu-warm-code-v1');}catch(e){}});
-    await page.touchscreen.tap(200,600);await page.mouse.wheel(0,300);
-    await page.waitForTimeout(16000);
+    await page.goto(base+'/discover/',{waitUntil:'load'});await page.waitForTimeout(4000);
+    r.phase='nach-aktion';await page.touchscreen.tap(195,700);await page.evaluate(()=>window.scrollBy(0,200));
+    await page.waitForTimeout(18000);
+    r.phase='nach-wechsel';await page.goto(base+'/discover/#/c/EUROPE/all',{waitUntil:'load'}).catch(()=>{});await page.goto(base+'/aktie/',{waitUntil:'load'});await page.waitForTimeout(4000);
   }catch(e){r.error=String(e).slice(0,300);}
-  out.push(r);await browser.close();
+  r.warmReq=r.warmReq.length;out.push(r);await browser.close();
 }
-console.log('WARMDIAG '+JSON.stringify(out));
+console.log('WARMDIAG '+JSON.stringify(out));server.close();
