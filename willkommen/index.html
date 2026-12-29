@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="de" data-theme="dark" data-theme-mode="dark" data-vu-bleed data-vu-tabs="inhalt">
+<html lang="de" data-theme="light" data-theme-mode="light" data-vu-bleed data-vu-tabs="inhalt">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:,">
 <title>Willkommen · Vision Universe®</title>
@@ -14,10 +14,11 @@
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site-navigation.css">
 <link rel="stylesheet" href="/assets/vu-ui.css?v=vu-ui-1.4.0">
-<!-- Home ist immer dunkel (Owner 28.12.2026): der Rahmen hat keinen Schalter, die gespeicherte Wahl der übrigen Seiten bleibt unberührt. -->
+<!-- Farbschema vor dem ersten Bild: dieselbe gemerkte Wahl wie die ganze Plattform, ohne Wahl hell (Owner 29.12.2026). -->
+<script>(function(){var w="light";try{var v=localStorage.getItem("vu-discover-theme-v1");if(v==="dark"||v==="light")w=v;}catch(e){}var h=document.documentElement;h.setAttribute("data-theme",w);h.setAttribute("data-theme-mode",w);var t=document.querySelector('meta[name="theme-color"]');if(t)t.setAttribute("content",w==="dark"?"#08080a":"#ffffff");})();</script>
 <link rel="stylesheet" href="/willkommen/app.css">
 </head>
-<body class="wk-body vu-ui"><vu-navigation theme="dark" no-preview></vu-navigation><script src="/assets/site-navigation.js"></script>
+<body class="wk-body vu-ui"><vu-navigation theme="light" theme-switch no-preview></vu-navigation><script>document.querySelector("vu-navigation").setAttribute("theme",document.documentElement.getAttribute("data-theme")||"light");</script><script src="/assets/site-navigation.js"></script>
 <a class="wk-skip" href="#wk-main">Zum Inhalt</a>
 <!-- Aufbau nach dem freigegebenen Prototyp „App-Einstieg“ (Owner 28.12.2026): Bühne mit Leitsatz, Alle Bereiche, Deine Aktien, Videos, Werkzeuge je Gruppe. -->
 <div class="wk-toast" id="wk-flash" role="status" hidden><span class="wk-toast-ok" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="wk-toast-text"><b id="wk-flash-title"></b><small id="wk-flash-sub"></small></span><button class="wk-toast-x" id="wk-flash-x" type="button" aria-label="Hinweis schließen">×</button></div>
@@ -25,7 +26,7 @@
   <section class="wk-stage" aria-label="Das kann die App">
     <div class="wk-stage-r" id="wk-stage">
       <div class="wk-slide wk-slide--1">
-        <div class="wk-dev wk-dev--3"><span class="wk-ip"><img src="/assets/einstieg/aktie.webp" width="540" height="1168" alt="" decoding="async"></span><span class="wk-ip"><img src="/assets/einstieg/screener.webp" width="540" height="1168" alt="" decoding="async"></span><span class="wk-ip"><img src="/assets/einstieg/plan.webp" width="540" height="1168" alt="" decoding="async"></span></div>
+        <div class="wk-dev wk-dev--3"><span class="wk-ip"><img class="wk-h" src="/assets/einstieg/aktie-hell.webp" width="540" height="1168" alt="" decoding="async" loading="lazy"><img class="wk-d" src="/assets/einstieg/aktie.webp" width="540" height="1168" alt="" decoding="async" loading="lazy"></span><span class="wk-ip"><img class="wk-h" src="/assets/einstieg/screener-hell.webp" width="540" height="1168" alt="" decoding="async" loading="lazy"><img class="wk-d" src="/assets/einstieg/screener.webp" width="540" height="1168" alt="" decoding="async" loading="lazy"></span><span class="wk-ip"><img class="wk-h" src="/assets/einstieg/plan-hell.webp" width="540" height="1168" alt="" decoding="async" loading="lazy"><img class="wk-d" src="/assets/einstieg/plan.webp" width="540" height="1168" alt="" decoding="async" loading="lazy"></span></div>
         <div class="wk-say"><h1>Mach mehr aus deinem Vermögen.</h1>
           <p class="wk-lead">Bau es mit System auf: Firmen verstehen, eigene Regeln prüfen, Sparplan durchrechnen. Alles in einer App.</p>
           <div class="wk-act"><button class="wk-btn wk-tap" id="wk-hero-play" type="button" data-story="start"><svg class="wk-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>Kurz erklärt</button><button class="wk-btn wk-btn--g wk-tap" id="wk-all" type="button" aria-haspopup="dialog">Übersicht</button></div>

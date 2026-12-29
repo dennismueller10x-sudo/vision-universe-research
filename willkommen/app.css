@@ -1,4 +1,5 @@
-/* Home (/willkommen/) nach dem freigegebenen Prototyp „App-Einstieg“ (Owner 28.12.2026). Immer dunkel (siehe index.html).
+/* Home (/willkommen/) nach dem freigegebenen Prototyp „App-Einstieg“ (Owner 28.12.2026). Hell ist der Standard (Abschnitt „Hell“), die
+   Grundregeln tragen Dunkel.
    Fenster und Logo kommen aus /assets/vu-ui.css, die Gerätebilder aus /assets/einstieg/. */
 @font-face{font-family:Inter;src:url(/assets/fonts/inter-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
 .wk-body{margin:0;background:#000;color:#fff;font:500 15px/1.4 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;--wk-mut:#a3a8af;--wk-gut:16px}
@@ -122,6 +123,31 @@
 .wk-toast-x{flex:none;width:44px;height:44px;margin:-12px -10px -12px 0;border:0;background:none;color:#fff;font-size:19px;cursor:pointer}
 .wk-toast-x:focus-visible{outline:2px solid var(--vu-lime);outline-offset:-6px}
 
+
+/* Hell (Standard, Owner 29.12.2026): weißer Grund, Neongrün als Kachel statt als Schrift. Dunkel gilt nur mit html[data-theme=dark]. */
+:root[data-theme=dark] .wk-h,:root:not([data-theme=dark]) .wk-d{display:none}
+:root:not([data-theme=dark]) .wk-body{background:#fff;color:#08080a;--wk-mut:#5d6268}
+:root:not([data-theme=dark]) :is(.wk,.wk-pop) :focus-visible{outline-color:#08080a}
+:root:not([data-theme=dark]) .wk-ip{background:#fff;box-shadow:0 0 0 1.5px #c9ced4,0 0 0 4px #14171c,0 0 0 5px #6f7780,0 18px 34px rgba(20,26,10,.24)}
+:root:not([data-theme=dark]) .wk-stage{background:#fff}:root:not([data-theme=dark]) .wk-slide{background:linear-gradient(#eaf5c4,#f8fbee 55%,#fff 94%)}
+:root:not([data-theme=dark]) .wk-kick{color:inherit}:root:not([data-theme=dark]) .wk-kick svg{width:26px;height:26px;padding:3px;border-radius:7px;background:#c8f531}
+:root:not([data-theme=dark]) .wk-lead{color:#33373c}
+:root:not([data-theme=dark]) .wk .wk-btn{background:#08080a;color:#fff}:root:not([data-theme=dark]) .wk .wk-btn--g{background:#e9e9e9;color:#08080a}
+:root:not([data-theme=dark]) .wk .wk-slide--1 #wk-hero-play{background:#c8f531;color:#000}
+:root:not([data-theme=dark]) .wk-dots i{background:rgba(0,0,0,.24)}:root:not([data-theme=dark]) .wk-dots [aria-current] i{background:#08080a}
+:root:not([data-theme=dark]) .wk-app span{background:#c8f531;color:#08080a;box-shadow:none}
+:root:not([data-theme=dark]) .wk .wk-st,:root:not([data-theme=dark]) .wk-tool{background:#f3f3f3}
+:root:not([data-theme=dark]) .wk-st .is-up{color:#3f6212}:root:not([data-theme=dark]) .wk-st .is-down{color:#b42318}
+:root:not([data-theme=dark]) .wk-tool-t svg{width:38px;height:38px;padding:5px;border-radius:11px;background:#c8f531;color:#08080a}:root:not([data-theme=dark]) .wk-tool-t small{color:#4d5258}
+:root:not([data-theme=dark]) .wk-sub a,:root:not([data-theme=dark]) .wk .wk-sub a{background:#fff;color:#08080a;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+:root:not([data-theme=dark]) .wk-pop .vu-sheet-ui{background:#fff;color:#08080a;--vu-ink:#08080a;--vu-inv:#fff;--vu-card:#f3f3f3;--vu-hair:rgb(0 0 0/.12);--vu-mute:#5d6268}
+:root:not([data-theme=dark]) .wk-pop :is(.wk-p-t,.wk-news-text){color:#33373c}
+:root:not([data-theme=dark]) .wk-pop .wk-sub a{background:#f3f3f3;box-shadow:none}
+:root:not([data-theme=dark]) .wk-pop .wk-p-act button.wk-btn{background:#e9e9e9;color:#08080a}
+:root:not([data-theme=dark]) .wk-all a{border-color:rgba(0,0,0,.1)}:root:not([data-theme=dark]) .wk-all small,:root:not([data-theme=dark]) .wk-news-meta{color:#5d6268}
+:root:not([data-theme=dark]) .wk-news-item{background:#f3f3f3}:root:not([data-theme=dark]) .wk-news-link{color:#08080a;text-decoration:underline;text-underline-offset:3px}
+:root:not([data-theme=dark]) .wk-pop .wk-btn--ol,:root:not([data-theme=dark]) .wk-pop button.wk-btn--ol{color:#08080a;box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.45)}
+:root:not([data-theme=dark]) .wk-s-act{background:#fff}
 
 /* Tablet und Rechner */
 @media(min-width:761px){
