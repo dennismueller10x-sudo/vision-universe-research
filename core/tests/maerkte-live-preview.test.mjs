@@ -42,11 +42,20 @@ test("Kurse: Zuordnung über den Namen, leere und eingestellte Märkte fallen we
   assert.deepEqual(L.prices(null), {});
 });
 
-test("Listenschnitt nur, wenn jede Aktie einen Wert hat; höchstens 20 Aktien je Abruf des Kursdienstes", () => {
+test("Listenschnitt nur, wenn jede Aktie einen Wert hat; höchstens 20 Aktien je Karte (Grenze des Kursdienstes), keine doppelt", () => {
   assert.equal(L.average([1, 3]), 2);
   assert.equal(L.average([1, null]), null);
   assert.equal(L.average([]), null);
-  assert.ok(L.STOCKS.length <= 20 && new Set(L.STOCKS).size === L.STOCKS.length);
+  for (const g of L.GROUPS) assert.ok(g.rows.filter((r) => r.stock).length <= 20, g.id);
+  assert.equal(new Set(L.STOCKS).size, L.STOCKS.length, "Aktie doppelt");
+});
+
+test("Ausreißer neben enger Geld-Brief-Spanne wird durch deren Mitte ersetzt, sonst gilt der letzte Kurs", () => {
+  assert.equal(L.shown({ price: 506.53, bid: 503.6, ask: 503.8 }).toFixed(2), "503.70");
+  assert.equal(L.shown({ price: 503.69, bid: 503.66, ask: 503.71 }), 503.69);
+  assert.equal(L.shown({ price: 43.59, bid: 38.85, ask: 46.58 }), 43.59);
+  assert.equal(L.shown({ price: 10, bid: null, ask: null }), 10);
+  assert.equal(L.shown(undefined), null);
 });
 
 test("Vorschau bleibt intern: noindex und nirgends verlinkt", () => {
