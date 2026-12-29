@@ -473,7 +473,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Index-Probe (hoechstens 8 Abrufe, keine Kurse in der Ausgabe)
+      - name: Index-Probe (hoechstens 7 Abrufe, keine Kurse in der Ausgabe)
         env:
           MARKETSTACK_API_KEY: ${{ secrets.MARKETSTACK_API_KEY }}
         run: node scripts/marketstack/index-probe.mjs
