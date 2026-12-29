@@ -19,18 +19,24 @@
 .vsk .gb-in .gb-za{font-size:76px;margin:10px 0 14px}
 .vsk .gb-in .gb-za.s2{font-size:62px}.vsk .gb-in .gb-za.s3{font-size:52px}.vsk .gb-in .gb-za.s4{font-size:42px}
 .gb-ov.vsk{position:fixed;inset:0;z-index:2147483000;overflow-y:auto;overscroll-behavior:contain;background:var(--k-bg)}
-.gb-ov .gb-stage{max-width:460px;margin:0 auto;padding-top:env(safe-area-inset-top)}
-.gb-ov .gb-oh{display:flex;justify-content:space-between;align-items:center;padding:12px 16px 8px}
+/* Ganzer Bildschirm (Owner 29.12.2026): Die Karte füllt alles, Name und Fortschritt liegen darüber und nehmen die Farbe der Karte an. */
+.gb-ov.vsk{overflow:hidden}
+.gb-ov .gb-stage{--gb-kopf:calc(env(safe-area-inset-top) + 92px);position:relative;height:100vh;height:100dvh;max-width:460px;margin:0 auto;color:var(--k-ink)}
+.gb-ov .gb-stage[data-ton=li],:root[data-theme=dark] .gb-ov .gb-stage[data-ton=du]{color:#101318}
+.gb-ov .gb-stage[data-ton=du]{color:#fff}
+.gb-ov .gb-oh,.gb-ov .gb-pg{position:absolute;z-index:2;left:0;right:0}
+.gb-ov .gb-pg{top:calc(env(safe-area-inset-top) + 72px)}
+.gb-ov .gb-oh{top:env(safe-area-inset-top);display:flex;justify-content:space-between;align-items:center;padding:12px 16px 8px}
 .gb-ov .gb-oh h2{font-size:20px;line-height:1.15;font-weight:900;letter-spacing:-.03em}
-.gb-ov .gb-oh span{font-size:12.5px;font-weight:600;color:var(--k-mut)}
-.gb-ov .gb-zu{flex:none;width:44px;height:44px;border-radius:99px;background:var(--k-card);font-size:16px;text-align:center}
-.gb-ov .gb-pg{display:flex;gap:4px;padding:4px 16px 12px}
-.gb-ov .gb-pg i{flex:1;height:4px;border-radius:9px;background:var(--k-track)}
-.gb-ov .gb-pg i.an{background:var(--k-ink)}
-.gb-ov .gb-de{position:relative;display:flex;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:0 16px;scrollbar-width:none}
+.gb-ov .gb-oh span{font-size:12.5px;font-weight:600;opacity:.75}
+.gb-ov .gb-zu{position:relative;flex:none;width:44px;height:44px;border-radius:99px;background:color-mix(in srgb,currentColor 12%,transparent);color:inherit;font-size:16px;text-align:center}
+.gb-ov .gb-pg{display:flex;gap:4px;padding:0 16px}
+.gb-ov .gb-pg i{flex:1;height:4px;border-radius:9px;background:currentColor;opacity:.22}
+.gb-ov .gb-pg i.an{opacity:1}
+.gb-ov .gb-de{position:relative;display:flex;height:100%;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
 .gb-ov .gb-de::-webkit-scrollbar{display:none}
-.gb-ov .gb-ka{flex:0 0 calc(100% - 22px);display:flex;scroll-snap-align:center;scroll-snap-stop:always;border-radius:30px;min-height:min(600px,calc(100dvh - 210px))}
-.gb-ov .gb-in{flex:1;min-width:0;display:flex;flex-direction:column;padding:22px 20px 18px}
+.gb-ov .gb-ka{flex:0 0 100%;display:flex;scroll-snap-align:center;scroll-snap-stop:always;height:100%;padding-top:var(--gb-kopf)}
+.gb-ov .gb-in{flex:1;min-width:0;display:flex;flex-direction:column;overflow-y:auto;padding:14px 20px calc(20px + env(safe-area-inset-bottom))}
 .gb-ov .gb-in[hidden]{display:none}
 .gb-ov .li{background:#c8f531;color:#101318}
 .gb-ov .du{background:#101112;color:#fff}
@@ -51,10 +57,11 @@
 .gb-ov .gb-bal .j u{opacity:1;background:#c8f531}
 .gb-ov .li .gb-bal .j u,:root[data-theme=dark] .gb-ov .du .gb-bal .j u{background:#101318}
 .gb-ov .gb-bal b{font-weight:800;font-variant-numeric:tabular-nums;text-align:right}
+.gb-ov a.gb-or{display:flex;align-items:center;justify-content:center;text-decoration:none}
 .gb-ov.vsk .gb-or{margin-top:auto;min-height:50px;flex:none;border-radius:99px;background:#101318;color:#fff;font-size:15px;font-weight:800;text-align:center}
 .gb-ov.vsk .du .gb-or{background:#c8f531;color:#101318}
 .gb-ov.vsk .gr .gb-or{background:var(--k-hi);color:var(--k-on-hi)}
-.gb-ov .gb-ps{overflow-y:auto;max-height:min(470px,calc(100dvh - 340px));margin:12px 0;border-radius:14px}
+.gb-ov .gb-ps{flex:0 1 auto;min-height:120px;overflow-y:auto;margin:12px 0;border-radius:14px}
 .gb-ov .gb-pa{margin-top:10px;padding:14px 16px 8px;border-radius:14px;background:#fffdf8;color:#1a1a1a}
 .gb-ov .gb-pa:first-child{margin-top:0}
 .gb-ov .gb-ph{display:flex;justify-content:space-between;gap:10px;margin-bottom:11px;padding-bottom:7px;border-bottom:1px solid #ddd8cb;font:600 11px Georgia,serif;color:#5d5a52}
@@ -62,10 +69,12 @@
 .gb-ov blockquote{margin:10px 0;font:500 15.5px/1.65 Georgia,"Times New Roman",serif;overflow-wrap:anywhere}
 .gb-ov mark{background:#d5fa52;color:inherit;padding:.12em .1em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .gb-ov .gb-pa a{display:inline-flex;align-items:center;min-height:44px;font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
-.gb-ov .gb-nv{display:flex;justify-content:center;gap:10px;padding:12px}
+/* Auf dem Handy wird gewischt; Pfeile nur neben dem Fenster am großen Bildschirm. */
+.gb-ov .gb-nv{display:none}
 .gb-ov .gb-nv button{width:52px;height:44px;border-radius:99px;background:var(--k-card);font-size:22px;text-align:center}
 .gb-ov .gb-nv button:disabled{opacity:.35;cursor:default}
-.gb-ov .gb-hin{padding:6px 16px calc(24px + env(safe-area-inset-bottom));font-size:12.5px;line-height:1.45;color:var(--k-mut)}
+.gb-ov .gb-in p.gb-hin{margin:12px 0 0;font-size:12.5px;line-height:1.4;font-weight:600;text-align:center;opacity:.75}
 .gb-ov :is(button,a,.gb-de,.gb-ps):focus-visible,.vsk .gb-te:focus-visible{outline:3px solid var(--k-hi);outline-offset:2px}
 .gb-ov .li :is(button,.gb-ps):focus-visible{outline-color:#101318}.gb-ov .du :is(button,.gb-ps):focus-visible{outline-color:currentColor}
-@media(min-width:760px){.vsk .ak-hs{max-width:588px}.gb-ov.vsk{background:rgba(0,0,0,.62);padding:24px 0}.gb-ov .gb-stage{background:var(--k-bg);border-radius:34px;padding-top:6px}}
+@media(min-width:760px){.vsk .ak-hs{max-width:588px}.gb-ov.vsk{background:rgba(0,0,0,.62);padding:24px 0}.gb-ov .gb-stage{--gb-kopf:92px;height:min(820px,calc(100dvh - 48px))}.gb-ov .gb-de{border-radius:34px}.gb-ov .gb-oh{top:6px}.gb-ov .gb-pg{top:76px}
+.gb-ov .gb-nv{display:block}.gb-ov .gb-nv button{position:absolute;top:50%;left:-68px;width:52px;height:52px;margin-top:-26px;color:var(--k-ink)}.gb-ov .gb-nv button+button{left:auto;right:-68px}}
