@@ -8,7 +8,7 @@ ist Fassung 4 aus #1449, ergänzt um die Owner-Angaben vom 06.11. (USt-IdNr., Ko
 Datenschutzbeauftragter). Die früheren **[[PRÜFEN: …]]**-Marken stehen nicht mehr im Text; jede Frage steht unverändert in
 [../legal/ANWALTSMAPPE.md](../legal/ANWALTSMAPPE.md), Abschnitt „Offen nach Freischaltung 06.11.“. **Die Anwaltsprüfung ist
 offen.** Die Freischaltung öffnet keine Zahlungen: Der Checkout bleibt `testers`, öffentliches Pro ist eine eigene
-Owner-Freigabe (Geld). Das Kontaktformular ist zusätzlich im Seitenfuß von research.visionuniverse.de (`legal-notices.json` → `footer`) und im Fuß der Startseite von visionuniverse.de verlinkt. **Offen:** Impressum und Datenschutz der Landingpage (`landing/impressum/`, `landing/datenschutz/`) sind durch die Designprüfung (`landing/scripts/compare-research.mjs`, eingefrorene Basis) gesperrt und nennen USt-IdNr. und Kontaktformular noch nicht; das braucht einen eigenen PR, der die Basis bewusst fortschreibt (erledigt: USt-IdNr. und Kontaktformular stehen seit LR-1 dort). **Änderungsweg Landingpage:** Jede Änderung an `landing/impressum/`, `landing/datenschutz/` und den beiden ausgelieferten Fassungen unter `landing/legal-drafts/newsletter-*.html` braucht eine neue Revision in `landing/review/legal-revisions.json` (Owner-Freigabe im Feld `approval`, SHA-256 je Datei); zuletzt LR-3 vom 25.12.2026 (Tatsachenkorrekturen: Speicher-Eintrag `vu-theme-v1` für Hell/Dunkel, Links, Aktienreports online und als PDF, Stand-Datum). Danach LR-4 vom 25.12.2026 (Gesamtprüfung aller Rechtstexte): Datenschutz Abschnitt 8 nennt, wo „Cookie-Einstellungen“ tatsächlich steht (Fuß der Seiten mit Cookie-Hinweis; neuer Link im Fuß von Datenschutz und Impressum, der die Auswahl auf der Startseite öffnet), Abschnitt 10 nennt den Eintrag `vu-reel-karten-v1` des Reel-Players; die Lesefassungen `landing/legal-drafts/newsletter-*.txt` sind wieder wortgleich mit der ausgelieferten Fassung. LR-4 enthält außerdem (Owner-Vorgabe vom selben Tag: so knapp wie möglich, nur in den Rechtstexten) im Impressum einen Satz zur KI-Unterstützung und die Erklärung zur Verbraucherschlichtung wortgleich mit dem Konto-Impressum. LR-5 vom 27.12.2026 (Owner: „Das Gewinnspiel, die Teilnahmebedingungen dann bitte runternehmen.“): die Seite `landing/instagram/teilnahmebedingungen/` des beendeten Gewinnspiels ist entfernt, die alte Adresse leitet auf `/instagram/`, und Datenschutz Abschnitt 8 nennt die Teilnahmebedingungen nicht mehr unter den Seiten ohne Cookie-Hinweis. Die Texte unter `konto.visionuniverse.de/rechtliches/` tragen seit 25.12.2026 die Fassung `vu-recht-2026-12-25-1` (siehe unten). Ersetzt die Liste in
+Owner-Freigabe (Geld). Das Kontaktformular ist zusätzlich im Seitenfuß von research.visionuniverse.de (`legal-notices.json` → `footer`) und im Fuß der Startseite von visionuniverse.de verlinkt. **Offen:** Impressum und Datenschutz der Landingpage (`landing/impressum/`, `landing/datenschutz/`) sind durch die Designprüfung (`landing/scripts/compare-research.mjs`, eingefrorene Basis) gesperrt und nennen USt-IdNr. und Kontaktformular noch nicht; das braucht einen eigenen PR, der die Basis bewusst fortschreibt (erledigt: USt-IdNr. und Kontaktformular stehen seit LR-1 dort). **Änderungsweg Landingpage:** Jede Änderung an `landing/impressum/`, `landing/datenschutz/` und den beiden ausgelieferten Fassungen unter `landing/legal-drafts/newsletter-*.html` braucht eine neue Revision in `landing/review/legal-revisions.json` (Owner-Freigabe im Feld `approval`, SHA-256 je Datei); zuletzt LR-3 vom 25.12.2026 (Tatsachenkorrekturen: Speicher-Eintrag `vu-theme-v1` für Hell/Dunkel, Links, Aktienreports online und als PDF, Stand-Datum). Danach LR-4 vom 25.12.2026 (Gesamtprüfung aller Rechtstexte): Datenschutz Abschnitt 8 nennt, wo „Cookie-Einstellungen“ tatsächlich steht (Fuß der Seiten mit Cookie-Hinweis; neuer Link im Fuß von Datenschutz und Impressum, der die Auswahl auf der Startseite öffnet), Abschnitt 10 nennt den Eintrag `vu-reel-karten-v1` des Reel-Players; die Lesefassungen `landing/legal-drafts/newsletter-*.txt` sind wieder wortgleich mit der ausgelieferten Fassung. LR-4 enthält außerdem (Owner-Vorgabe vom selben Tag: so knapp wie möglich, nur in den Rechtstexten) im Impressum einen Satz zur KI-Unterstützung und die Erklärung zur Verbraucherschlichtung wortgleich mit dem Konto-Impressum. LR-5 vom 27.12.2026 (Owner: „Das Gewinnspiel, die Teilnahmebedingungen dann bitte runternehmen.“): die Seite `landing/instagram/teilnahmebedingungen/` des beendeten Gewinnspiels ist entfernt, die alte Adresse leitet auf `/instagram/`, und Datenschutz Abschnitt 8 nennt die Teilnahmebedingungen nicht mehr unter den Seiten ohne Cookie-Hinweis. LR-6 vom 29.12.2026 (Owner-Entscheidung „Kategorien statt Namen“): der www-Datenschutz nennt Hosting und Newsletter-Versand als Kategorie mit Sitzland statt mit Namen; Google Analytics bleibt namentlich (Einwilligung). Die Texte unter `konto.visionuniverse.de/rechtliches/` tragen seit 29.12.2026 die Fassung `vu-recht-2026-12-29-1` (siehe unten). Ersetzt die Liste in
 [RECHTLICHE_PRUEFUNG_CHECKOUT.md](../archiv/accounts/RECHTLICHE_PRUEFUNG_CHECKOUT.md).
 
 ## Einordnung der offenen Punkte (Stand 02.11.2026)
@@ -160,3 +160,31 @@ Bestehende Konten müssen nicht neu zustimmen; eine solche Abfrage gibt es im Co
 
 **Nicht aufgenommen:** App-Mitteilungen (Geräte-Token, Versand über Google/Apple): nur in der App für iOS/Android erreichbar,
 die noch nicht in den Stores ist; vor dem App-Start ergänzen (N11). ManyChat: nicht im Einsatz (Owner 25.12.2026).
+
+## Fassung `vu-recht-2026-12-29-1` der Konto-Texte: Kategorien statt Namen (Owner 29.12.2026)
+
+Owner-Entscheidung 29.12.2026: Dienstleister werden in den Rechtstexten nicht mit Namen genannt, sondern als Kategorie mit
+Sitzland (Art. 13 Abs. 1 lit. e DSGVO: „Empfänger oder Kategorien von Empfängern“). Zwecke, Rechtsgrundlagen, Speicherdauern
+und der Hinweis auf Drittländer samt Grundlage bleiben. Geändert ist nur Text und Versionsnummer
+(`go-live-config.mjs --legal-version=vu-recht-2026-12-29-1 --tax=automatic --checkout=testers`).
+
+| Text | Vorher | Nachher |
+|---|---|---|
+| Datenschutz 3 | „Hosting: GitHub Pages (GitHub, Inc., USA) … Cloudflare, Inc. (USA) …“ | „zwei Hosting- und Infrastruktur-Dienstleister mit Sitz in den USA“ mit denselben Aufgaben |
+| Datenschutz 4 | „Supabase, Inc. als Auftragsverarbeiter mit Datenspeicherung in Frankfurt am Main (EU)“ | „ein Datenbank-Dienstleister mit Sitz in den USA als Auftragsverarbeiter mit Datenspeicherung in Frankfurt am Main (EU)“ |
+| Datenschutz 6, 7, Newsletter | „Brevo (Brevo GmbH, Deutschland)“ | „ein E-Mail-Versanddienstleister mit Sitz in Deutschland“ |
+| Datenschutz 10 | „(GitHub, Cloudflare, Supabase, Stripe, der KI-Dienstleister …)“ | Kategorien, Stripe weiter mit Namen; neuer Satz „Auf Anfrage nennen wir dir die konkreten Empfänger deiner Daten.“ |
+
+**Namentlich bleiben:** Stripe, PayPal und Klarna (Datenschutz 5, Bedingungen, Widerrufsbelehrung). Die Bestellung endet
+sichtbar auf der Zahlungsseite von Stripe („Weiter zur Zahlung bei Stripe“, `konto/tarife/`), Stripe schickt eigene E-Mails,
+und der Text nennt die drei als auch eigene Verantwortliche. Auf www bleibt Google Analytics namentlich (Einwilligung, LR-6).
+Die interne Liste der Dienstleister für Auskünfte nach Art. 15 DSGVO steht in
+[../legal/ANWALTSMAPPE.md](../legal/ANWALTSMAPPE.md) §9.
+
+**Was die neue Fassung auslöst:** dasselbe wie bei `vu-recht-2026-12-25-1`: neue Registrierungen speichern die neue
+`terms_version`, die Vertragsbestätigung nennt sie, die öffentlichen Seiten zeigen den neuen Text. Keine neue Zustimmung
+bestehender Konten, Checkout bleibt `testers`, Steuer `automatic`.
+
+**Datenquellen:** `/infos/#quellen` nennt lizenzierte Kursdatenanbieter nur noch als Kategorie; amtliche und öffentliche
+Quellen (SEC, ESMA, GLEIF, FRED, EZB, IEX als Börse) und die Quellen der Analystenangaben bleiben (Vertragstest
+`core/tests/legal-notices-frontend.test.mjs`).
