@@ -11,6 +11,9 @@ aufgelaufener Werte mit gleichem Beginn. Schreibt nur --out.
 bekommen einen zweiten Versuch: Quartale von 10 bis 18 Wochen, Zinsertrag und Provisionen statt Umsatz bei Banken, Ergebnis vor Steuern statt
 Betriebsgewinn, und Jahresberichte auslaendischer Firmen (20-F, 40-F, auch IFRS, je Firma eine Waehrung). Alle anderen Firmen bleiben Zeichen fuer
 Zeichen gleich. Zeilen aus Jahresberichten tragen am Ende die Marke "J" (gelten laenger, tafel.mjs#meldung).
+
+--fsds a.zip,b.zip (nur mit --erweitert, Nachtrag W): Meldungen, von denen companyfacts nichts enthaelt, kommen aus der zweiten SEC-Veroeffentlichung
+(scripts/quant/sec/fsds.py; ersetzt nie einen Wert). --nachfolger sec-successor-issuers.json: Zahlen der Vorgaenger-CIK dazu (Exxon).
 """
 import argparse
 import json
@@ -22,6 +25,10 @@ from bisect import bisect_right
 from concurrent.futures import ProcessPoolExecutor
 from datetime import date
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from quant.sec import fsds  # noqa: E402
+from quant.sec.consumer import merge_company_facts  # noqa: E402
 
 FORMS = {"10-Q", "10-K", "10-Q/A", "10-K/A", "10-KT", "10-K405"}
 DAUER = {
@@ -339,26 +346,42 @@ def erweitert(facts):
     return j if vergleich(j) else a
 
 
+def konzepte():
+    """Alle Posten, die oben gelesen werden: (Taxonomie, Name)."""
+    plan = [c for d in (DAUER, BESTAND) for cs in d.values() for c in cs] + EPS + AKTIEN + ERSATZ_UMSATZ + VOR_STEUERN + ["InterestIncomeExpenseNet", "NoninterestIncome"]
+    return {("us-gaap", c) for c in plan} | {("ifrs-full", c) for cs in IFRS.values() for c in cs}
+
+
 _Z = None
 _ERWEITERT = False
+_ZUSATZ = {}
+_VORGAENGER = {}
 
 
-def _start(pfad, erw=False):
-    global _Z, _ERWEITERT
-    _ERWEITERT = erw
+def _start(pfad, erw=False, zusatz=None, vorgaenger=None):
+    global _Z, _ERWEITERT, _ZUSATZ, _VORGAENGER
+    _ERWEITERT, _ZUSATZ, _VORGAENGER = erw, zusatz or {}, vorgaenger or {}
     _Z = zipfile.ZipFile(pfad)
 
 
 def _eine(name):
     try:
-        f = json.loads(_Z.read(name)).get("facts") or {}
-        a = firma(f)
+        roh = json.loads(_Z.read(name))
+        a, cik = firma(roh.get("facts") or {}), name[3:13]
         if not _ERWEITERT:
-            return name[3:13], a, None
+            return cik, a, None, None
+        voll, da = roh, set(_Z.NameToInfo)
+        alt = [json.loads(_Z.read(f"CIK{v}.json")) for v in _VORGAENGER.get(cik, []) if f"CIK{v}.json" in da]
+        if alt:
+            voll = merge_company_facts(roh, alt)
+        voll, neu = fsds.supplement_company_facts(voll, _ZUSATZ.get(cik))
+        f = voll.get("facts") or {}
+        b = firma(f) if alt or neu else a
         e = erweitert(f)
-        return name[3:13], e, None if e == a else "J" if e[-1][-1] == "J" else "B"
+        # Gruppe nur nach dem Verfahren: ein Quartal aus der zweiten Quelle bleibt ein normales Quartal.
+        return cik, e, None if e == b else "J" if e[-1][-1] == "J" else "B", bool(alt or neu) and e != erweitert(roh.get("facts") or {})
     except Exception as x:  # noqa: BLE001 - eine unlesbare Firma darf den Lauf nicht stoppen
-        return name[3:13], type(x).__name__, None
+        return name[3:13], type(x).__name__, None, None
 
 
 def main(argv=None):
@@ -367,19 +390,26 @@ def main(argv=None):
         ap.add_argument(x, required=True)
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--erweitert", action="store_true")
+    ap.add_argument("--fsds", default="")
+    ap.add_argument("--nachfolger", default="")
     a = ap.parse_args(argv)
+    if (a.fsds or a.nachfolger) and not a.erweitert:
+        sys.exit("ZWEITE_QUELLE_NUR_FUER_BREITE_TAFEL")
     if Path(a.out).resolve().is_relative_to(Path(__file__).resolve().parents[3]):
         sys.exit("OUT_INSIDE_REPOSITORY")
     ciks = {str(c).zfill(10) for c in json.loads(Path(a.fund_index).read_text(encoding="utf-8"))["issuers"]}
     with zipfile.ZipFile(a.companyfacts) as z:
         namen = [n for n in z.namelist() if n.startswith("CIK") and n[3:13] in ciks]
-    firmen, fehler, gruppe = {}, {}, {}
-    with ProcessPoolExecutor(a.workers, initializer=_start, initargs=(a.companyfacts, a.erweitert)) as p:
-        for cik, ev, g in p.map(_eine, namen, chunksize=16):
+    zusatz = fsds.load_supplement([x for x in a.fsds.split(",") if x], ciks, concepts=konzepte()) if a.fsds else {}
+    vorgaenger = {c: v["predecessors"] for c, v in json.loads(Path(a.nachfolger).read_text(encoding="utf-8"))["successors"].items()} if a.nachfolger else {}
+    firmen, fehler, gruppe, ergaenzt = {}, {}, {}, 0
+    with ProcessPoolExecutor(a.workers, initializer=_start, initargs=(a.companyfacts, a.erweitert, zusatz, vorgaenger)) as p:
+        for cik, ev, g, w in p.map(_eine, namen, chunksize=16):
             if isinstance(ev, str):
                 fehler[ev] = fehler.get(ev, 0) + 1
             elif ev:
                 firmen[cik] = ev
+                ergaenzt += bool(w)
                 if g:
                     gruppe[cik] = g
     Path(a.out).write_text(json.dumps({"schema": "vu-quartale-1", "merkmale": MERKMALE, "firmen": firmen, **({"gruppe": gruppe} if a.erweitert else {})}, separators=(",", ":")), encoding="utf-8")
@@ -389,7 +419,7 @@ def main(argv=None):
             for i, m in enumerate(MERKMALE):
                 belegt[m] += r[i + 2] is not None
     n = sum(len(v) for v in firmen.values())
-    print(json.dumps({"firmen": len(firmen), "gelesen": len(namen), "meldungen": n, "neu": {g: list(gruppe.values()).count(g) for g in "BJ"}, "fehler": fehler, "deckung": {k: round(v / max(1, n), 2) for k, v in belegt.items()}}))
+    print(json.dumps({"firmen": len(firmen), "gelesen": len(namen), "meldungen": n, "neu": {g: list(gruppe.values()).count(g) for g in "BJ"}, "ergaenzt": ergaenzt, "fehler": fehler, "deckung": {k: round(v / max(1, n), 2) for k, v in belegt.items()}}))
 
 
 if __name__ == "__main__":

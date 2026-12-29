@@ -354,8 +354,12 @@ jobs:
             python3 scripts/quant/portfolio/build_pit_fundamentals.py --out "$RUNNER_TEMP/pit-fundamentals" --archive "$RUNNER_TEMP/companyfacts.zip" --workers 4
             python3 scripts/research/gross/quartale.py --companyfacts "$RUNNER_TEMP/companyfacts.zip" --fund-index "$RUNNER_TEMP/pit-fundamentals/index.json" --out "$RUNNER_TEMP/quartale.json"
             # Breite Tafel (Folgetest V): zweiter Versuch fuer Banken, lange Quartale und auslaendische Jahresberichte.
-            python3 scripts/research/gross/quartale.py --erweitert --companyfacts "$RUNNER_TEMP/companyfacts.zip" --fund-index "$RUNNER_TEMP/pit-fundamentals/index.json" --out "$RUNNER_TEMP/quartale-breit.json"
-            rm -f "$RUNNER_TEMP/companyfacts.zip"; exit 0
+            # Nachtrag W: Meldungen, die der Sammeldatei fehlen (Visa, Citigroup, TSMC), aus den Financial Statement Data Sets; ein fehlendes Quartal stoppt nichts.
+            FSDS=""; for q in $(python3 -c 'import sys,datetime; sys.path.insert(0,"scripts"); from quant.sec import fsds; print(*fsds.recent_quarters(datetime.date.today(), 8))'); do
+              if curl -sSfL --retry 4 --retry-delay 10 -A "$SEC_USER_AGENT" -o "$RUNNER_TEMP/fsds-$q.zip" "https://www.sec.gov/files/dera/data/financial-statement-data-sets/$q.zip"; then FSDS="$FSDS,$RUNNER_TEMP/fsds-$q.zip"; else echo "::warning::Data Set $q fehlt"; fi
+            done
+            python3 scripts/research/gross/quartale.py --erweitert --fsds "${FSDS#,}" --nachfolger quant/config/sec-successor-issuers.json --companyfacts "$RUNNER_TEMP/companyfacts.zip" --fund-index "$RUNNER_TEMP/pit-fundamentals/index.json" --out "$RUNNER_TEMP/quartale-breit.json"
+            rm -f "$RUNNER_TEMP/companyfacts.zip" "$RUNNER_TEMP"/fsds-*.zip; exit 0
           fi
           python3 scripts/quant/portfolio/build_pit_fundamentals.py --out "$RUNNER_TEMP/pit-fundamentals" --bulk --workers 4
 

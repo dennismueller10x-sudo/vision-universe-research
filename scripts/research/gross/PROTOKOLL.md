@@ -300,3 +300,11 @@ Anlass (Owner, 28.12.2026): 2.087 von 4.887 Aktien mit Berichtskarte haben keine
 Die breite Prüfung aus T besteht wieder (36 → 62 %). Auf der Seite haben jetzt 3.621 statt 2.800 von 4.887 Aktien einen Score. Kein Score ging verloren; bei 36 kleineren Firmen aus T änderte er sich um mehr als 10 Punkte, weil jetzt der frischere Jahresbericht statt eines lückenhaften Quartals zählt oder das Feld größer ist. Für den Kurs sagt der Score auch hier nichts: Nach „dreht nach oben“ lagen Firmen der Gruppe J im Mittel 4 Punkte hinter allen, die der Gruppe B 1 Punkt davor.
 
 Offen bleiben 1.266 Aktien: 592 kosten unter 1 Dollar oder sind zu kurz an der Börse, 326 ohne verwertbare Meldung (darunter TSMC), 173 ohne Umsatz, 64 ohne Jahresvergleich, 56 ohne Kursreihe, 55 ohne SEC-Zuordnung.
+
+## Nachtrag W: zweite SEC-Quelle für fehlende Meldungen (festgelegt am 29.12.2026, vor dem ersten Lauf)
+
+Anlass: In der Sammeldatei der SEC (`companyfacts.zip`) fehlen ganze Meldungen, obwohl sie eingereicht sind (Visa, NextEra, Citigroup, TSMC). Exxon hat seit Juli 2026 eine neue SEC-Nummer, die Historie steht unter der alten. Diese Firmen haben deshalb keinen oder einen alten Score.
+
+- Die breite Tafel ergänzt solche Meldungen aus den Financial Statement Data Sets der SEC (letzte acht Quartale, `scripts/quant/sec/fsds.py`, seit Oktober im Einsatz bei Fundamental) und liest bei belegten Nachfolgern (`quant/config/sec-successor-issuers.json`) die alte Nummer mit. Kein vorhandener Wert wird ersetzt. Firmen, deren Quartale nicht am Monatsende enden, werden nicht ergänzt.
+- Merkmale, Modell und Regel bleiben gleich. Die Tafel der Studien und L1 lesen die Ergänzung nicht.
+- **Übernommen wird nur, wenn** die Prüfungen aus T und V auf der neuen Tafel wieder bestehen, die 1.580 Scores der Haupttafel gleich bleiben und keine Firma ihren Score verliert.
