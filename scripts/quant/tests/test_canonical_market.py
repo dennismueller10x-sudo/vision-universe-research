@@ -509,7 +509,7 @@ class AusnahmelistenSindVollstaendigTests(unittest.TestCase):
         self.assertFalse(set(weg) & raus)
         self.assertTrue(set(v["neu"]) <= heute_bezug_tickers | {t for _, t, _ in gewechselt})
         eignung_t = {d["ticker"]: d for d in lade(ROOT / "quant/data/market/security-master/eligibility.json")["decisions"]}
-        for t in weg:
+        for t in list(weg) + list(v.get("frueherAndererBeleg", [])):
             self.assertEqual(eignung_t[t]["product_eligibility"], "EXCLUDED", t + " ist nicht mehr ausgeschlossen")
         self.assertFalse((VERZEICHNIS_WIEDER_STAMMAKTIE | VERZEICHNIS_WIEDER_STAMMAKTIE_1111
                           | VERZEICHNIS_WIEDER_STAMMAKTIE_1911) & raus)
@@ -518,6 +518,7 @@ class AusnahmelistenSindVollstaendigTests(unittest.TestCase):
         etf = {x["ticker"] for x in bereinigung["leave"]}
         self.assertEqual(len(etf), VERZEICHNIS_ETF_0611)
         anderer_beleg = set((HERLEITUNG.get("verzeichnis") or {}).get("wegJetztAndererBeleg", []))
+        anderer_beleg |= set((HERLEITUNG.get("verzeichnis") or {}).get("frueherAndererBeleg", []))  # fruehere Abnahmen (29.12.2026)
         anderer_beleg |= {t for _, t, _ in gewechselt}  # seit der Abnahme belegt gewechselt (oben geprueft)
         self.assertTrue(etf - VERZEICHNIS_WIEDER_STAMMAKTIE_1111 - VERZEICHNIS_WIEDER_STAMMAKTIE_1911 - anderer_beleg <= raus,
                         "ETF der Bereinigung ohne Verzeichnisbeleg im Abgleich")

@@ -679,7 +679,7 @@
     box.hidden = !box.querySelector("button");
   }
   function reportSection() { backstage("ak-gb-slot", GB && state && state.report ? GB.tile(state.report) : ""); backstage("ak-bs-slot", BS && state && state.report && state.report.score ? BS.tile(state.report.score) : ""); }
-  /* Berichts-Score (aktie/score.js): eigene Kachel über Bericht und Netz, eigene Seite unter #/<T>/score. */
+  /* Bilanz-Score (aktie/score.js): eigene Kachel über Bericht und Netz, eigene Seite unter #/<T>/score. */
   function openScore() {
     var st = state, H = root.history, r0 = routeOfHash();
     if (!BS || !st || !st.report || !st.report.score) return null;
