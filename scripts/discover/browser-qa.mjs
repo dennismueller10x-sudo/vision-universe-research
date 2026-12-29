@@ -69,7 +69,7 @@ async function premiumMobileAudit(page,key){
   const luminance=value=>{const c=rgb(value);return c.length<3?null:(c[0]+c[1]+c[2])/3;};
   /* UI-Vereinheitlichung 10/2026: Kopf und Dock sind die gemeinsame
      Vision-Universe-Shell (vu-navigation, #vu-dock - beide im Shadow DOM). Rahmen nach App-Konzept 2 (11/2026):
-     das Dock ist Home · Discover · [Universe] · News · Ich; der aktive Platz traegt Lime als Schriftfarbe. */
+     das Dock ist Home · Discover · [Universe] · News; der aktive Platz ist lime gefuellt. */
   const body=css(document.body),main=css(document.querySelector('.v2-main')),bar=css(document.querySelector('vu-navigation').shadowRoot.querySelector('header'));
   const host=document.getElementById('vu-dock'),dock=host.shadowRoot.querySelector('nav'),ds=css(dock),db=dock.getBoundingClientRect();
   const active=dock.querySelector('[aria-current=page]'),as=active&&css(active);
@@ -81,11 +81,12 @@ async function premiumMobileAudit(page,key){
  });
  designEvidence.push({key,type:'premium-material',...material});
  assert(material.pureWhite,'Light neutral canvas/header must be pure white: '+JSON.stringify(material));
- assert.equal(material.dock.position,'fixed');assert(material.dock.left>=6&&material.dock.right>=6,'Dock must float inside viewport');assert(material.dock.bottom>=6&&material.dock.bottom<=16,'Dock must float just above the visible viewport edge: '+material.dock.bottom);assert(material.dock.borderRadius>=20,'Dock lacks capsule geometry');if(material.theme==='dark')assert(material.dock.luminance!==null&&material.dock.luminance<40,'Dock must be the solid near-black Vision Universe surface');
- else{/* Hell (Owner 16.11.2026): helle Leiste, Schrift mit Kontrast ≥ 4,5:1. */const lum=meanLum(material.dock.background,material.bodyBackground),ratio=contrast(material.dock.ink,material.dock.background,material.bodyBackground);
-  assert(lum>=230&&ratio>=4.5,'Light dock must be a light surface with readable labels: '+JSON.stringify({lum,ratio,dock:material.dock}));}/* Prototyp App-Konzept 2: das Dock hebt sich mit einer feinen hellen Kante (1 px) ab, nicht mit einem Schatten. */assert(!/^none$/.test(material.dock.boxShadow)||material.dock.border>=1,'Dock needs depth (shadow or hairline edge)');if(material.theme==='dark')assert(material.active.label==='Discover'&&material.active.luminance!==null&&material.active.luminance>80&&/^rgb\(200, 245, 49\)$/.test(material.active.color),'Active dock place must be Discover in the signal lime: '+JSON.stringify(material.active));
- /* Hell: aktiver Platz in dunklem Gruen #4f6b00 (Lime hat auf Weiss keinen lesbaren Kontrast). */
- else assert(material.active.label==='Discover'&&/^rgb\(0, 0, 0\)$/.test(material.active.color)&&contrast(material.active.color,material.dock.background,material.bodyBackground)>=4.5,'Active dock place must be Discover in black on the light dock (Owner 22.11.2026: kein Dunkelgrün): '+JSON.stringify(material.active));
+ assert.equal(material.dock.position,'fixed');assert(material.dock.left>=6&&material.dock.right>=6,'Dock must float inside viewport');assert(material.dock.bottom>=6&&material.dock.bottom<=16,'Dock must float just above the visible viewport edge: '+material.dock.bottom);assert(material.dock.borderRadius>=20,'Dock lacks capsule geometry');
+ /* Owner 29.12.2026: umgekehrter Kontrast. Helle Seite schwarze Leiste, dunkle Seite weisse; Schrift ≥ 4,5:1, aktiver Platz lime gefuellt mit dunkler Schrift. */
+ {const lum=meanLum(material.dock.background,material.bodyBackground),ratio=contrast(material.dock.ink,material.dock.background,material.bodyBackground);
+  assert(material.theme==='dark'?lum>=230:lum<40,'Dock must contrast with the page: '+JSON.stringify({lum,dock:material.dock}));assert(ratio>=4.5,'Dock labels must be readable: '+JSON.stringify({ratio,dock:material.dock}));}
+ assert(!/^none$/.test(material.dock.boxShadow)||material.dock.border>=1,'Dock needs depth (shadow or hairline edge)');
+ assert(material.active.label==='Discover'&&/^rgb\(200, 245, 49\)$/.test(material.active.background)&&contrast(material.active.color,material.active.background,material.bodyBackground)>=4.5,'Active dock place must be Discover, filled in lime with readable ink: '+JSON.stringify(material.active));
 
  /* App-Konzept 2 (Prototyp „v-discover“, Owner 15.11.2026 „1:1 wie im Prototyp“): oben die Aktie des Tages (Billboard), direkt danach die Reiter
     im Inhalt, dann in der Reihenfolge des Prototyps Top 10 heute, Themen, Neue Jahreshochs, Was sich heute bewegt, Langfristige Compounder
