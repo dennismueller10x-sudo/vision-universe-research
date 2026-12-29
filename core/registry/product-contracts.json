@@ -259,7 +259,8 @@
     },
     "vorsorge": {
       "paths": ["vorsorge/**", "products/vorsorge/**"],
-      "reads": ["aktie/reel.js", 
+      "reads": ["aktie/index.html",
+        "aktie/reel.js",
         ".github/workflows/research.yml",
         ".github/workflows/vorsorge-etf-welt.yml",
         "scripts/ci/overlay-data-branch.mjs",

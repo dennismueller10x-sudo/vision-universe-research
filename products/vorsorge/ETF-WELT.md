@@ -42,12 +42,15 @@ Vorbild Discover und Reports: dunkel, Lime als einzige Akzentfarbe, große Plaka
 7. **Stöbern**: Regionen, Anlageklassen, Anbieter.
 8. **Werkzeuge**: Depot-Röntgen, Vergleich, Förderrechner, Merkliste.
 
-**ETF-Seite** (ein Finger, ein Daumen-Scroll):
-Kopf mit Kurve und Zeitraum (1M bis 10J), Marken AV-Depot · Trade Republic · Scalable, Knöpfe Vergleichen · Merken · Röntgen →
-Kennzahlen (TER, Volumen, SRI, Replikation) → **Quant-Block** (Ring, Faktorprofil, Abdeckung, 50-%-Regel) →
-**Bewertung** (KGV, EV/Umsatz, EV/EBITDA, KBV, FCF) → **Top 10 Bestände** mit Quant-Chips und Link zur Aktienseite,
-„Alle N Positionen“ als Blatt → Länder und Branchen → Kosten und Aufbau (KID-Link) → Risiko (SRI-Skala, Schwankung,
-größter Verlust) → Wo handelbar → AV-Depot-Kasten (Förderung) → **Gleicher Index, andere Anbieter** → Datenquellen.
+**ETF-Seite** (seit 29.12.2026 im Aufbau der Aktienseite, Owner-Freigabe; `vorsorge/ui/etfseite.js`, `etfseite.css`, Bausteine aus
+`assets/vu-stock-sheet.css` und `aktie/*.css`):
+Kopf mit Merken → Verlauf aus 10.000 € (1M bis 10J, Max, Wert unter dem Finger) → Reel → „In drei Sätzen“ (Inhalt, Kosten, Schwankung) →
+„Was in … steckt“ (Quant-Gesamtwert, Länder und Branchen, Positionen) → Module als Kacheln mit Fenster (ETF-Analyse, Bewertung, Risiko,
+Kosten, Dividenden, Handelbar, Altersvorsorgedepot) → Entwicklung (Jahre, Sparplan, Rückgänge) → News zu den 15 größten Aktien (Insights) →
+gleicher Index bzw. gleiches Thema → Varianten → Vergleichen, In Mein Mix. `#/etf/<ISIN>/analyse` ist die ETF-Analyse mit Reel und Steckbrief,
+`…/reel` öffnet das Reel. Regeln: Fehlt ein Wert, fehlt die Kachel. Reihen in Fondswährung zeigen nur die Linie. Prozentwerte ohne geprüfte
+Kursreihe werden nicht gezeigt. Das Reel steht unter dem Verlauf und zusätzlich in der ETF-Analyse. Das Land einer Position kommt vom Anbieter
+(`positionsLand()`), ein US-Ticker macht eine Aktie nicht zur US-Aktie (TSMC, ASML, SK Hynix).
 
 **Depot-Röntgen**: mehrere ETFs mit Beträgen → zusammengeführte Bestände (Doppelungen mit „2×“), Quant-Durchschnitt
 (50-%-Regel), Faktorprofil, Länder, Branchen, gewichtete Kosten.
@@ -64,8 +67,7 @@ Nachtrag 20.12.2026 (Owner-Feedback): Die Charts starten mit „Stärkste“ (5 
 ## 3. Website (Desktop)
 
 Gleiche Reihenfolge, breiter: Bühne über volle Breite mit Kurve rechts; Reihen zeigen 5–7 Plakate; Index-Vergleich
-als Tabelle mit Kurven links; ETF-Seite zweispaltig ab 1024 px (links Kurve, Quant, Bestände; rechts Kennzahlen,
-Kosten, Handelsplätze, AV-Depot). Jede ETF-Seite hat eine eigene Adresse `#/etf/<ISIN>` zum Teilen.
+als Tabelle mit Kurven links; ETF-Seite bis 1240 px wie die Aktienseite, Module dreispaltig ab 1024 px. Jede ETF-Seite hat eine eigene Adresse `#/etf/<ISIN>` zum Teilen.
 
 ## 4. Was aus dem bisherigen Vorsorge-Bereich bleibt
 
