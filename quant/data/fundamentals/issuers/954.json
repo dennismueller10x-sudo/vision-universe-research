@@ -6,9 +6,9 @@
       "cik": "0000717954",
       "name": "UNIFIRST CORP",
       "sic": "7200",
-      "rawFacts": 19941,
-      "mappedFacts": 6583,
-      "unmappedFacts": 13747,
+      "rawFacts": 19942,
+      "mappedFacts": 6624,
+      "unmappedFacts": 13726,
       "calendarYears": 18,
       "industry": null,
       "industryMetrics": {},
@@ -79,11 +79,11 @@
           "historyYears": 17.0
         },
         "short_term_debt": {
-          "annualPeriods": 5,
-          "quarterlyPeriods": 20,
+          "annualPeriods": 13,
+          "quarterlyPeriods": 31,
           "firstAvailablePeriod": "2010-08-28",
-          "lastAvailablePeriod": "2014-08-30",
-          "historyYears": 4.0
+          "lastAvailablePeriod": "2022-08-27",
+          "historyYears": 12.0
         },
         "stockholders_equity": {
           "annualPeriods": 19,
@@ -100,11 +100,11 @@
           "historyYears": 17.0
         },
         "total_debt": {
-          "annualPeriods": 5,
-          "quarterlyPeriods": 17,
+          "annualPeriods": 6,
+          "quarterlyPeriods": 18,
           "firstAvailablePeriod": "2010-08-28",
-          "lastAvailablePeriod": "2014-08-30",
-          "historyYears": 4.0,
+          "lastAvailablePeriod": "2015-08-29",
+          "historyYears": 5.0,
           "derivedFrom": [
             [
               "total_debt"
@@ -117,46 +117,46 @@
         }
       },
       "quality": {
-        "HIGH": 629,
+        "HIGH": 648,
         "MEDIUM": 8
       },
       "pit": {
         "state": "PIT_READY",
-        "datableValues": 637,
-        "resolvedValues": 637
+        "datableValues": 656,
+        "resolvedValues": 656
       },
       "qualitySummary": {
         "rules_version": "1.1.0",
-        "total": 13911,
+        "total": 13890,
         "by_severity": {
-          "INFO": 13747,
+          "INFO": 13726,
           "WARNING": 164
         },
         "by_code": {
           "CONCEPT_DISAGREEMENT": 131,
           "RESTATEMENT_CONFLICT": 33,
-          "UNKNOWN_CONCEPT": 13747
+          "UNKNOWN_CONCEPT": 13726
         }
       },
       "latestFiling": {
-        "accession": "0001628280-26-067689",
-        "filing_date": "2026-10-28",
-        "form": "10-K",
-        "periodic_filings": 136,
-        "acceptance_datetime": "2026-10-27T23:28:04.000Z"
+        "accession": "0001628280-26-081265",
+        "filing_date": "2026-12-28",
+        "form": "10-K/A",
+        "periodic_filings": 137,
+        "acceptance_datetime": "2026-12-28T21:04:51.000Z"
       },
       "versions": {
         "normalization_schema": "1.0.0",
-        "normalization_logic": "1.14.0",
-        "formula": "1.2.0",
+        "normalization_logic": "1.20.0",
+        "formula": "1.6.0",
         "provider_adapter": "sec-edgar-1.0.0",
         "quality_rules": "1.1.0",
         "metric_registry": {
           "schema_version": 1,
-          "mapping_version": "1.7.0"
+          "mapping_version": "1.13.0"
         }
       },
-      "sourceDigest": "1e45988c385998f58ad25f9399cd8bb71b40571de2fe493deceb1e7540fece22",
+      "sourceDigest": "ba03c91c54c0a95ba9257ffec9fdaba8ff58abddf84c8f8a553bc2b34a89945c",
       "issuerId": "iss_cik_0000717954"
     },
     {

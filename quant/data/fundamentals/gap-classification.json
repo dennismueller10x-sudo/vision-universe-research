@@ -8,8 +8,8 @@
   "denominator": {
     "PRODUCT_TITLES": 5743
   },
-  "TITLES_WITH_SUFFICIENT_FUNDAMENTALS": 4822,
-  "TITLES_WITH_GAP": 921,
+  "TITLES_WITH_SUFFICIENT_FUNDAMENTALS": 4823,
+  "TITLES_WITH_GAP": 920,
   "byCause": [
     {
       "cause": "VERY_YOUNG_LISTING",
@@ -89,8 +89,8 @@
     },
     {
       "cause": "SEC_DATA_PRESENT_BUT_NOT_NORMALIZED",
-      "count": 106,
-      "percent": 1.8457,
+      "count": 107,
+      "percent": 1.8631,
       "recoverability": "SEC_RECOVERABLE",
       "examples": [
         {
@@ -127,8 +127,8 @@
     },
     {
       "cause": "INSUFFICIENT_HISTORY",
-      "count": 58,
-      "percent": 1.0099,
+      "count": 57,
+      "percent": 0.9925,
       "recoverability": "EXTERNAL_PROVIDER_CANDIDATE",
       "examples": [
         {
@@ -241,8 +241,8 @@
     },
     {
       "cause": "NO_SEC_COMPANY_FACTS",
-      "count": 4,
-      "percent": 0.0697,
+      "count": 3,
+      "percent": 0.0522,
       "recoverability": "SEC_RECOVERABLE",
       "examples": [
         {
@@ -262,27 +262,21 @@
           "cik": "0002020228",
           "form": null,
           "securityType": "COMMON_STOCK"
-        },
-        {
-          "symbol": "VRSA",
-          "cik": "0002100848",
-          "form": null,
-          "securityType": "COMMON_STOCK"
         }
       ]
     }
   ],
   "byRecoverability": {
     "SEC_RECOVERABLE": 2,
-    "EXTERNAL_PROVIDER_CANDIDATE": 97,
-    "RESOLVES_WITH_TIME": 441,
+    "EXTERNAL_PROVIDER_CANDIDATE": 96,
+    "RESOLVES_WITH_TIME": 442,
     "BY_DESIGN": 354,
-    "REQUIRES_REVIEW": 27
+    "REQUIRES_REVIEW": 26
   },
   "mainGroups": {
     "note": "\u00a77 verlangt zwei Hauptgruppen. Das sind diese beiden - und nur sie tragen die Anbieterfrage.",
     "SEC_RECOVERABLE": 2,
-    "EXTERNAL_PROVIDER_CANDIDATE": 97
+    "EXTERNAL_PROVIDER_CANDIDATE": 96
   },
   "recoverabilityNote": "REQUIRES_REVIEW ist keine dritte Meinung, sondern die Weigerung zu raten: Titel ohne CIK, deren Kuerzel auch die beiden SEC-Verzeichnisse nicht fuehren. Ob dort etwas liegt, ist von hier aus nicht entscheidbar. Sie in eine der beiden Hauptgruppen zu schieben hiesse, die Anbieterfrage per Rundung zu beantworten. RESOLVES_WITH_TIME und BY_DESIGN sind aus dem gleichen Grund eigene Zustaende: eine Notiz von 2026 hat keine drei Jahresabschluesse, und ein Vorzug meldet keinen eigenen - beides kann kein Anbieter liefern, und beides als Anbieterkandidat zu zaehlen wuerde den Einkauf begruenden, den diese Titel nicht brauchen. byRecoverability traegt die Gruppe NACH der Feinklassifikation (\u00a75): ein SPAC ohne Umsatz ist BY_DESIGN, eine junge Notierung RESOLVES_WITH_TIME, ein leeres companyfacts EXTERNAL_PROVIDER_CANDIDATE. byRecoverabilityCoarse ist die Zaehlung davor.",
   "secTickerDirectory": {
@@ -293,7 +287,7 @@
   "providerDecision": "OFFEN. Die Trennung oben ist die Entscheidungsgrundlage und nicht die Entscheidung (\u00a715). Solange die groesste Gruppe SEC_RECOVERABLE heisst, waere ein zugekaufter Anbieter Geld fuer Daten, die bereits bei der SEC liegen und nur nicht gemappt sind.",
   "byRecoverabilityCoarse": {
     "SEC_RECOVERABLE": 137,
-    "EXTERNAL_PROVIDER_CANDIDATE": 58,
+    "EXTERNAL_PROVIDER_CANDIDATE": 57,
     "RESOLVES_WITH_TIME": 402,
     "BY_DESIGN": 301,
     "REQUIRES_REVIEW": 23
@@ -319,8 +313,8 @@
       {
         "priority": "PRIORITY_1_TECHNICAL_WITHOUT_ANY_FUNDAMENTALS",
         "description": "Technisch gedeckt, aber keinerlei Fundamentaldaten",
-        "COUNT": 317,
-        "PERCENT": 5.5198,
+        "COUNT": 316,
+        "PERCENT": 5.5024,
         "TOP_CAUSES": [
           {
             "cause": "SPECIAL_SECURITY_STRUCTURE",
@@ -332,7 +326,7 @@
           },
           {
             "cause": "NO_SEC_COMPANY_FACTS",
-            "count": 2
+            "count": 1
           }
         ],
         "SEC_RECOVERABLE_COUNT": 0,
@@ -341,8 +335,8 @@
       {
         "priority": "PRIORITY_2_FUNDAMENTALS_WITHOUT_CORE_METRICS",
         "description": "Fundamentaldaten vorhanden, aber zentrale Kennzahlen fehlen",
-        "COUNT": 1030,
-        "PERCENT": 17.9349,
+        "COUNT": 1031,
+        "PERCENT": 17.9523,
         "TOP_CAUSES": [
           {
             "cause": "VERY_YOUNG_LISTING",
@@ -350,11 +344,11 @@
           },
           {
             "cause": "SEC_DATA_PRESENT_BUT_NOT_NORMALIZED",
-            "count": 106
+            "count": 107
           },
           {
             "cause": "INSUFFICIENT_HISTORY",
-            "count": 40
+            "count": 39
           },
           {
             "cause": "FOREIGN_ISSUER",
@@ -366,13 +360,13 @@
           }
         ],
         "SEC_RECOVERABLE_COUNT": 2,
-        "EXTERNAL_PROVIDER_CANDIDATE_COUNT": 79
+        "EXTERNAL_PROVIDER_CANDIDATE_COUNT": 78
       },
       {
         "priority": "PRIORITY_3_HISTORY_TOO_SHORT",
         "description": "Fundamentaldaten vorhanden, Historie zu kurz",
-        "COUNT": 453,
-        "PERCENT": 7.8879,
+        "COUNT": 452,
+        "PERCENT": 7.8705,
         "TOP_CAUSES": [
           {
             "cause": "VERY_YOUNG_LISTING",
@@ -380,21 +374,21 @@
           },
           {
             "cause": "INSUFFICIENT_HISTORY",
-            "count": 58
+            "count": 57
           }
         ],
         "SEC_RECOVERABLE_COUNT": 0,
-        "EXTERNAL_PROVIDER_CANDIDATE_COUNT": 58
+        "EXTERNAL_PROVIDER_CANDIDATE_COUNT": 57
       },
       {
         "priority": "PRIORITY_4_PIT_INSUFFICIENT",
         "description": "Nicht zeitpunktgenau abfragbar",
-        "COUNT": 135,
-        "PERCENT": 2.3507,
+        "COUNT": 136,
+        "PERCENT": 2.3681,
         "TOP_CAUSES": [
           {
             "cause": "SEC_DATA_PRESENT_BUT_NOT_NORMALIZED",
-            "count": 106
+            "count": 107
           },
           {
             "cause": "FOREIGN_ISSUER",
@@ -428,7 +422,7 @@
           },
           {
             "cause": "INSUFFICIENT_HISTORY",
-            "count": 24
+            "count": 23
           },
           {
             "cause": "NO_CIK",
@@ -436,9 +430,9 @@
           }
         ],
         "SEC_RECOVERABLE_COUNT": 0,
-        "EXTERNAL_PROVIDER_CANDIDATE_COUNT": 40
+        "EXTERNAL_PROVIDER_CANDIDATE_COUNT": 39
       }
     ]
   },
-  "generatedAtUtc": "2026-12-29T06:23:50+00:00"
+  "generatedAtUtc": "2026-12-29T06:30:12+00:00"
 }

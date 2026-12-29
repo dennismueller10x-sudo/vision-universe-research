@@ -479,9 +479,9 @@
       "cik": "0002000410",
       "name": "Eureka Acquisition Corp",
       "sic": "4400",
-      "rawFacts": 687,
-      "mappedFacts": 355,
-      "unmappedFacts": 358,
+      "rawFacts": 766,
+      "mappedFacts": 419,
+      "unmappedFacts": 401,
       "calendarYears": 3,
       "industry": null,
       "industryMetrics": {},
@@ -492,11 +492,11 @@
         "EURKU"
       ],
       "status": "INGESTED",
-      "annualPeriods": 3,
-      "quarterlyPeriods": 13,
+      "annualPeriods": 4,
+      "quarterlyPeriods": 14,
       "firstPeriodEnd": "2023-06-30",
-      "lastPeriodEnd": "2026-06-30",
-      "historyYears": 2.25,
+      "lastPeriodEnd": "2026-09-30",
+      "historyYears": 3.0,
       "metrics": {
         "capital_expenditures": {
           "annualPeriods": 0,
@@ -534,17 +534,17 @@
         },
         "net_income": {
           "annualPeriods": 3,
-          "quarterlyPeriods": 10,
-          "firstAvailablePeriod": "2023-06-30",
-          "lastAvailablePeriod": "2025-09-30",
-          "historyYears": 2.25
+          "quarterlyPeriods": 12,
+          "firstAvailablePeriod": "2024-09-30",
+          "lastAvailablePeriod": "2026-09-30",
+          "historyYears": 2.0
         },
         "operating_cash_flow": {
-          "annualPeriods": 2,
-          "quarterlyPeriods": 10,
+          "annualPeriods": 3,
+          "quarterlyPeriods": 12,
           "firstAvailablePeriod": "2024-09-30",
-          "lastAvailablePeriod": "2025-09-30",
-          "historyYears": 1.0
+          "lastAvailablePeriod": "2026-09-30",
+          "historyYears": 2.0
         },
         "revenue": {
           "annualPeriods": 0,
@@ -561,18 +561,18 @@
           "historyYears": 0.0
         },
         "stockholders_equity": {
-          "annualPeriods": 3,
-          "quarterlyPeriods": 12,
-          "firstAvailablePeriod": "2023-06-30",
-          "lastAvailablePeriod": "2025-09-30",
-          "historyYears": 2.25
+          "annualPeriods": 4,
+          "quarterlyPeriods": 14,
+          "firstAvailablePeriod": "2023-09-30",
+          "lastAvailablePeriod": "2026-09-30",
+          "historyYears": 3.0
         },
         "total_assets": {
-          "annualPeriods": 2,
-          "quarterlyPeriods": 9,
-          "firstAvailablePeriod": "2024-09-30",
-          "lastAvailablePeriod": "2025-09-30",
-          "historyYears": 1.0
+          "annualPeriods": 4,
+          "quarterlyPeriods": 11,
+          "firstAvailablePeriod": "2023-09-30",
+          "lastAvailablePeriod": "2026-09-30",
+          "historyYears": 3.0
         },
         "total_debt": {
           "annualPeriods": 0,
@@ -592,45 +592,45 @@
         }
       },
       "quality": {
-        "HIGH": 51
+        "HIGH": 63
       },
       "pit": {
         "state": "PIT_READY",
-        "datableValues": 51,
-        "resolvedValues": 51
+        "datableValues": 63,
+        "resolvedValues": 63
       },
       "qualitySummary": {
-        "rules_version": "1.0.0",
-        "total": 374,
+        "rules_version": "1.1.0",
+        "total": 409,
         "by_severity": {
-          "INFO": 358,
-          "WARNING": 16
+          "INFO": 401,
+          "WARNING": 8
         },
         "by_code": {
-          "CONCEPT_DISAGREEMENT": 2,
-          "RESTATEMENT_CONFLICT": 7,
           "UNEXPECTED_DURATION": 7,
-          "UNKNOWN_CONCEPT": 358
+          "UNKNOWN_CONCEPT": 401,
+          "UNPLACEABLE_PERIOD": 1
         }
       },
       "latestFiling": {
-        "accession": "0001213900-26-080549",
-        "filing_date": "2026-07-23",
-        "form": "10-Q",
-        "periodic_filings": 9
+        "accession": "0001213900-26-133106",
+        "filing_date": "2026-12-28",
+        "form": "10-K",
+        "periodic_filings": 10,
+        "acceptance_datetime": "2026-12-28T21:15:32.000Z"
       },
       "versions": {
         "normalization_schema": "1.0.0",
-        "normalization_logic": "1.9.0",
-        "formula": "1.2.0",
+        "normalization_logic": "1.20.0",
+        "formula": "1.6.0",
         "provider_adapter": "sec-edgar-1.0.0",
-        "quality_rules": "1.0.0",
+        "quality_rules": "1.1.0",
         "metric_registry": {
           "schema_version": 1,
-          "mapping_version": "1.5.0"
+          "mapping_version": "1.13.0"
         }
       },
-      "sourceDigest": "a35d5fadcc5ac53591826abc38af470d89c19c4b38cc5ed408f1d1c9c7e97796",
+      "sourceDigest": "fb909378f0f4aba9d60d0077bfe87ece5f8aa119c52fdb3fd499b0d2b875d263",
       "issuerId": "iss_cik_0002000410"
     },
     {
