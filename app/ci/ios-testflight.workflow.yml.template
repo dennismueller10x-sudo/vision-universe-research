@@ -4,14 +4,15 @@
 # Zweck: privater interner TestFlight-Upload von Hand, ohne eigenen Mac. Anleitung: docs/mobile/TESTFLIGHT_STEP_BY_STEP.md
 # Regeln aus CLAUDE.md / ADR-005: kein Commit-Push, Eingaben nur ueber env:, permissions contents: read, Concurrency mit Ref-Name.
 name: App - iOS TestFlight (intern, von Hand)
+run-name: "App - iOS TestFlight ${{ inputs.marketing_version }}${{ inputs.preflight_only && ' (nur Vorpruefung)' || '' }}"
 
 on:
   workflow_dispatch:
     inputs:
       marketing_version:
-        description: "Versionsnummer, z. B. 0.1.0"
+        description: "Versionsnummer, nie niedriger als app/ci/ios-version-min.txt"
         required: true
-        default: "0.1.0"
+        default: "0.2.2"
       preflight_only:
         description: "Nur Vorpruefung (Geheimnisse, Zertifikat, Profil, Umgebungsfreigabe). Kein Build, kein Upload."
         type: boolean
@@ -25,7 +26,22 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Laeuft vor der Freigabe: eine zu niedrige Version faellt auf, bevor der Owner gefragt wird.
+  version:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      MARKETING_VERSION: ${{ inputs.marketing_version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          persist-credentials: false
+      - name: Version nicht niedriger als die letzte
+        run: app/ci/check-ios-version.sh "$MARKETING_VERSION"
+
   testflight:
+    needs: version
     runs-on: macos-26            # Xcode 26.x vorinstalliert (Apple verlangt seit 28.04.2026 Xcode 26 fuer Uploads); Image vor Aktivierung pruefen
     timeout-minutes: 45
     environment: app-testflight  # erforderliche Pruefer = Owner; enthaelt die Geheimnisse unten
