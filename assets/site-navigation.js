@@ -46,7 +46,14 @@
        niedriger Prioritaet, nacheinander. Mit Service Worker bleiben gestempelte Dateien (?v=<Inhaltshash>) dauerhaft im
        Programmcache (sw.js), sonst im HTTP-Cache. Keine Daten, kein Konto; hoechstens einmal je 30 Minuten; nie bei
        Datensparen, 2G oder 3G. shell(): Seite samt Originaldokument (auch fuer das Vorladen beim Antippen). */
-    const quiet = u => fetch(u, {credentials: 'same-origin', priority: 'low'});
+    /* Seite verlassen (Monitor 28.12.2026, Europa-QA WebKit/iPhone: 38 Fehler „Fetch API cannot load … due to access control checks“):
+       WebKit bricht beim Seitenwechsel jeden noch laufenden Vorwaerm-Abruf ab und meldet ihn als Fehler der Seite. Beim Verlassen
+       (pagehide) bricht die Seite ihre Vorwaerm-Abrufe selbst ab und startet keinen weiteren; zurueck aus dem bfcache gilt ein neuer Zustand. */
+    let leave = globalThis.AbortController ? new AbortController() : null;
+    addEventListener('pagehide', () => { if (leave) leave.abort(); }, {capture: true});
+    addEventListener('pageshow', e => { if (e.persisted && globalThis.AbortController) leave = new AbortController(); });
+    const left = () => !!(leave && leave.signal.aborted);
+    const quiet = u => left() ? Promise.reject(new Error('VU_LEFT')) : fetch(u, {credentials: 'same-origin', priority: 'low', signal: leave ? leave.signal : undefined});
     /* Nur in einer Auslieferung (diese Datei traegt dort ?v=<Inhaltshash>): dort ist jede genannte Datei vorhanden. Ein
        Arbeitsstand oder Testserver ohne Stempel waermt nichts vor und erzeugt so keine 404-Anfragen. */
     const stamped = /[?&]v=[0-9a-f]{16}/.test((document.currentScript && document.currentScript.src) || '');
@@ -67,11 +74,12 @@
       try { if (Date.now() - Number(localStorage.getItem(WARM_KEY) || 0) < WARM_EVERY) return; localStorage.setItem(WARM_KEY, String(Date.now())); } catch (_) { return; }
       const seen = new Set(Array.from(document.querySelectorAll('script[src],link[rel="stylesheet"][href]')).map(n => n.getAttribute('src') || n.getAttribute('href')));
       for (const page of WARM_PAGES) {
+        if (left()) return;
         if (page === location.pathname || document.visibilityState === 'hidden') continue;
         const html = await shell(page);
         const refs = Array.from(html.matchAll(/\b(?:src|href)="(\/[^"#?]+\.(?:js|css)\?v=[0-9a-f]{16,})"/g)).map(m => m[1]).filter(u => !seen.has(u));
         refs.forEach(u => seen.add(u));
-        for (let i = 0; i < refs.length; i += 3) await Promise.all(refs.slice(i, i + 3).map(u => quiet(u).then(r => r.ok && r.arrayBuffer()).catch(() => {})));
+        for (let i = 0; i < refs.length && !left(); i += 3) await Promise.all(refs.slice(i, i + 3).map(u => quiet(u).then(r => r.ok && r.arrayBuffer()).catch(() => {})));
       }
     };
     /* Antippen laedt vor (Browser ohne Speculation Rules, z. B. Safari): beim Beruehren eines Links der eigenen Herkunft holt die
