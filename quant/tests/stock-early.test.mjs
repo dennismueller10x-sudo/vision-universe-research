@@ -15,10 +15,12 @@ function warmed(ticker,securityId){
 }
 test('Alle vorgeladenen Pfade stehen so in product-services.js und werden mit loadJSON bzw. loadCompressedJSON abgerufen',()=>{
  const c=warmed('NVDA','ref_NVDA');
- assert.equal(c.length,10);
+ assert.equal(c.length,9);
  for(const {o} of c)assert.equal(JSON.stringify(o),'{"cache":"no-cache","priority":"low"}','wie shell.js: cache no-cache, keine eigenen Anmeldedaten');
  const paths=c.map(x=>x.p);
- assert.equal(JSON.stringify(paths),JSON.stringify(['/quant/data/universe/instruments/NV.json','/quant/data/universe/capability-shards/NV.json','/quant/data/market/factors/product-shards/NV.json','/quant/data/product/universe-list-shards/NV.json','/quant/data/product/setup-observations-v1/NV.json.gz','/quant/data/product/radar-ticker-v1/NV.json.gz','/discover/data/stocks/US_REAL/NVDA.json','/quant/data/product/technical-signals-v1/by-ticker/NVDA.json.gz','/quant/data/product/pattern-match-v1/NV.json.gz','/quant/data/product/factor-evidence-v1/NV.json.gz']));
+ assert.equal(JSON.stringify(paths),JSON.stringify(['/quant/data/universe/instruments/NV.json','/quant/data/universe/capability-shards/NV.json','/quant/data/market/factors/product-shards/NV.json','/quant/data/product/universe-list-shards/NV.json','/quant/data/product/setup-observations-v1/NV.json.gz','/quant/data/product/radar-ticker-v1/NV.json.gz','/discover/data/stocks/US_REAL/NVDA.json','/quant/data/product/pattern-match-v1/NV.json.gz','/quant/data/product/factor-evidence-v1/NV.json.gz']));
+ /* Ladezeit 29.12.2026: die Signaldatei (~115 KB) holt die Seite selbst nach dem Bündel, nicht mehr vorab (Profil früh). */
+ assert.ok(!paths.some(p=>p.includes('technical-signals')),'Signaldatei nicht vorab');
  /* Gegenstellen: derselbe Pfadbau steht im Code, der sie abruft. */
  for(const frag of ["'/quant/data/universe/capability-shards/'+key","'/quant/data/market/factors/product-shards/'+Master.shardKey(ticker)","'/quant/data/product/universe-list-shards/'+key","'/discover/data/stocks/US_REAL/'+ticker","'/quant/data/product/technical-signals-v1/by-ticker/'+ticker+'.json.gz'","'/quant/data/product/pattern-match-v1/'+key+'.json.gz'","'/quant/data/product/factor-evidence-v1/'+key+'.json.gz'","'/quant/data/product/setup-observations-v1/'+key+'.json.gz'","'/quant/data/product/radar-ticker-v1/'+key+'.json.gz'"])
   assert.ok(services.includes(frag),'product-services.js ruft ab: '+frag);
