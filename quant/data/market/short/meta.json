@@ -1,13 +1,14 @@
 {
  "schemaVersion": "short-data-1.1.0",
- "generatedAt": "2026-12-26T02:21:11.667Z",
- "asOf": "2026-12-24",
+ "generatedAt": "2026-12-29T02:21:58.489Z",
+ "asOf": "2026-12-28",
  "shortInterestAsOf": "2026-12-15",
  "label": "Short-Daten (Angaben Dritter: FINRA, Nasdaq, NYSE). Keine Empfehlung.",
  "sources": {
   "shortVolume": {
    "name": "FINRA Reg SHO Daily Short Sale Volume",
    "dates": [
+    "2026-12-28",
     "2026-12-24",
     "2026-12-23",
     "2026-12-22",
@@ -26,8 +27,7 @@
     "2026-12-03",
     "2026-12-02",
     "2026-12-01",
-    "2026-11-30",
-    "2026-11-27"
+    "2026-11-30"
    ],
    "note": "Anteil der als Leerverkauf gemeldeten Umsätze an FINRA-Meldestellen; enthält Market-Maker-Geschäfte."
   },
@@ -46,6 +46,7 @@
   "threshold": {
    "name": "Reg SHO Threshold Lists (Nasdaq, NYSE, NYSE American, NYSE Arca)",
    "dates": [
+    "2026-12-28",
     "2026-12-24",
     "2026-12-23",
     "2026-12-22",
@@ -54,14 +55,13 @@
     "2026-12-17",
     "2026-12-16",
     "2026-12-15",
-    "2026-12-14",
-    "2026-12-11"
+    "2026-12-14"
    ],
    "lists": {
-    "nasdaq": 92,
+    "nasdaq": null,
     "nyse": 0,
-    "american": 2,
-    "arca": 26
+    "american": 0,
+    "arca": 0
    }
   },
   "shares": {
@@ -130,17 +130,17 @@
  },
  "shardBy": "core/identity.js#shardKey",
  "counts": {
-  "universe": 5267,
-  "withVolume": 5188,
-  "withShortInterest": 5250,
-  "withQuote": 3875,
-  "onThresholdList": 23,
+  "universe": 5266,
+  "withVolume": 5180,
+  "withShortInterest": 5249,
+  "withQuote": 3874,
+  "onThresholdList": 0,
   "quoteWithheld": {
-   "NO_SHARE_COUNT": 1226,
-   "SPLIT_AFTER_SHARE_COUNT": 148,
+   "NO_SHARE_COUNT": 1225,
+   "SPLIT_AFTER_SHARE_COUNT": 149,
    "IMPLAUSIBLE_ABOVE_SHARES": 1
   },
-  "withPressure": 3875,
+  "withPressure": 3874,
   "shards": 629
  }
 }
