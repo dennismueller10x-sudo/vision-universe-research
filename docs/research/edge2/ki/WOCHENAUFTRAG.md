@@ -16,6 +16,8 @@ Zeitplan: dienstags 07:17 UTC (vor der US-Eröffnung). Eingepreist wird zum Schl
 
 **Ausgefallene Läufe (ehrlich geführt, nicht nachgeholt):** Der Weckauftrag war vom 06.11. bis 22.12.2026 abgeschaltet. Vom 10.11. an weckte die Steuerung die Sitzung von Hand, danach gar nicht mehr. Deshalb fehlen die Kursmarken vom 17.11. bis 15.12.2026, und die Dezember-Entscheidung (erste Handelswoche, 01.12.2026) ist ausgefallen. Das Protokoll sieht eine Entscheidung je Monat in der ersten Handelswoche vor (BLIND_PROTOKOLL.json `forward`). Ein Nachholen ist nicht vorgesehen. Die Depots hielten den Bestand der Entscheidung vom 05.11. bis zur nächsten regulären Entscheidung in der ersten Januarwoche 2027. Der Tagesexport rechnet die Wertentwicklung aus den veröffentlichten Schlusskursen, die Kursmarken im Ledger sind nur Kontrollpunkte. Die Lücke verändert die gezeigte Wertentwicklung deshalb nicht. `ki-lauf-check.cjs` nennt ausgefallene Monate unter `missedMonths`.
 
+**Depot-Etikett in `ledger-B.jsonl`:** Die Zeilen seq 1–6 (bis zur Kursmarke vom 29.12.2026) tragen durch einen Fehler im Erzeuger `"depot": "EDGE2-KI-A-PAPER"`; sie gehören zu Depot B, maßgeblich ist die Ledger-Datei, und sie bleiben unverändert, damit die Hash-Kette hält. Ab seq 7 steht dort `EDGE2-KI-B-PAPER`.
+
 ## Ablauf je Lauf
 
 1. `main` aktuell holen, Zweig `claude/edge2-ki-<YYYY-MM-DD>` anlegen.

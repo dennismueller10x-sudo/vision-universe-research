@@ -8,8 +8,6 @@
   var start = document.getElementById('es-start'), tour = document.getElementById('tour'), sl = root.querySelector('.es-slides'), bg = root.querySelector('.es-bg');
   var bars = root.querySelectorAll('.es-bars i'), N = bars.length, at = 0, web = !!root.querySelector('[data-vu-menu-toggle]');
   var calm = false; try { calm = matchMedia('(prefers-reduced-motion:reduce)').matches; } catch (e) { /* alter Browser */ }
-  /* Gemerkt wird „gesehen“ außerhalb: die Webseite im Browser, die App in ihrem eigenen Speicher (Ereignis „es:gesehen“). */
-  function mark() { root.dispatchEvent(new CustomEvent('es:gesehen')); }
   function paint() {
     var w = sl.clientWidth || 1, x = sl.scrollLeft / w;
     at = Math.max(0, Math.min(N - 1, Math.round(x)));
@@ -40,7 +38,6 @@
     else if (z === 'weiter') to(at + 1);
     else if (z === 'ende') to(N - 1);
     else {
-      mark();
       if (!root.dispatchEvent(new CustomEvent('es:ziel', { detail: z, cancelable: true }))) e.preventDefault();
     }
   });
