@@ -374,6 +374,16 @@ Diese Zeitreihen wären deterministisch und methodisch offen dokumentierbar. →
 
 Nicht in den Top 10, weil die Lizenz zuerst geklärt werden muss: Short Interest (FINRA), S&P 500 und Russell 2000 über die Cboe-Tagesdateien, tagesaktuelle ETF-Bestände beim Emittenten.
 
+## 23. Kurse außerhalb der Börsenzeiten (29.12.2026)
+
+Gesucht: Nasdaq-100-Kurs nahezu rund um die Uhr. Gemessen: Hyperliquid (`POST https://api.hyperliquid.xyz/info`, `dex: "xyz"`, ohne Schlüssel, CORS offen, 1.200 Gewichtspunkte je IP und Minute) liefert XYZ100, SP500, GOLD, BRENTOIL und EUR auch am Wochenende. Ein Vergleich am 29.12.2026 um 13:35 Uhr: XYZ100 27.835, CFD „US Tech 100“ bei Investing.com 27.847,1 (0,04 %).
+
+- XYZ100 ist ein eigener Index aus 100 großen US-Werten, **nicht** der Nasdaq-100; Anzeige als „US-Tech 100“ mit Quelle.
+- Veränderung immer gegen den letzten Werktagsschluss 17 Uhr New York, nicht gegen 24 Stunden. Am Wochenende eigener Hinweis: ohne Futures-Bezug, dünner Handel. Feiertage kennt die Phasenregel nicht.
+- **Vor einem öffentlichen Einbau offen:** Bedingungen zur Anzeige der Daten (keine gefunden → LICENSE_UNKNOWN), Datenschutz (Direktabruf überträgt die IP-Adresse der Besucher; Alternative: eigener Zwischenspeicher), Bezeichnung.
+- Interne Vorschau: `status/maerkte-live/` (noindex, nicht verlinkt). Empfohlener Ort danach: Discover → Märkte, ganz oben.
+- Reserve: CME-Futures 10 Minuten verzögert über Firecrawl Alexandria (`cmegroup-com`, 5 Credits je Abruf), Anzeigerecht ebenfalls offen.
+
 ## Zielzustand
 
 | Ziel | Stand |
