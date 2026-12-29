@@ -38,7 +38,7 @@
       sub: [['Methoden', '/supertrader/strategies/'], ['Treffer', '/supertrader/treffer/'], ['Forschung', '/supertrader/forschung/'], ['Quellen', '/supertrader/sources/']] },
     hedgefonds: { name: 'Hedgefonds', href: '/hedgefonds/', frage: 'Was haben große Fonds gemeldet?', text: 'Große Investoren müssen ihre US-Aktien jedes Quartal melden. Hier kannst du nachsehen.', kurz: 'Was große Investoren gemeldet haben.', video: 'hedgefonds',
       sub: [['Investoren', '/hedgefonds/#/investoren'], ['Aktien', '/hedgefonds/#/aktien'], ['Datenbank', '/hedgefonds/#/datenbank'], ['Gruppen-Käufe', '/hedgefonds/#/gruppen-kaeufe']] },
-    portfolios: { name: 'Portfolios', href: '/portfolios/', frage: 'Halten Musterdepots ihre Regeln?', text: 'Depots ohne echtes Geld, die streng nach Regeln arbeiten. So siehst du eine Methode im Alltag.', kurz: 'Musterdepots, die streng nach Regeln arbeiten.', video: null,
+    portfolios: { name: 'Portfolios', href: '/portfolios/', frage: 'Halten Musterdepots ihre Regeln?', text: 'Depots ohne echtes Geld, die streng nach Regeln arbeiten. So siehst du eine Methode im Alltag.', kurz: 'Musterdepots, die streng nach Regeln arbeiten.', video: 'score',
       sub: [['Supertrader', '/portfolios/#/supertrader'], ['Quant', '/portfolios/#/quant'], ['KI-Depots', '/portfolios/#/ki'], ['Bericht plus Kurs', '/portfolios/#/bericht']] },
     vorsorge: { name: 'Vorsorge', href: '/vorsorge/#/', bild: 'plan', frage: 'Reicht das später für mich?', text: 'Sparplan, ETFs und Altersvorsorgedepot. Du rechnest mit deinen eigenen Zahlen.', kurz: 'Sparrate, ETFs und staatliche Förderung mit deinen Zahlen durchrechnen.', video: 'vorsorge',
       sub: [['Planer', '/vorsorge/#/plan'], ['ETFs', '/vorsorge/#/etfs'], ['Förderung', '/vorsorge/#/foerderung'], ['Portfolio', '/vorsorge/#/portfolio'], ['Vergleichen', '/vorsorge/#/vergleichen'], ['Wissen', '/vorsorge/#/wissen']] }
@@ -435,6 +435,7 @@
         v.addEventListener('ended', next);
         v.addEventListener('error', function () { if (state.video !== v) return; body.replaceChildren(card({ eyebrow: story.product, title: 'Video gerade nicht verfügbar.', text: 'Tippe rechts für weiter.' })); state.video = null; state.t = 0; state.duration = 4; });
         body.appendChild(v); state.video = v;
+        if (slide.cta) { var knopf = link(slide.cta); knopf.className += ' wk-story-cta--v'; body.appendChild(knopf); }
         var p = v.play(); if (p && p.catch) p.catch(function () { if (!v.muted) { v.muted = state.muted = true; paintSound(); v.play().catch(function () {}); } });
       } else body.appendChild(card(slide));
       live.textContent = story.product + ', Folie ' + (state.slide + 1) + ' von ' + story.slides.length;
@@ -447,9 +448,10 @@
       if (slide.eyebrow) c.appendChild(h('p', 'wk-story-eyebrow', slide.eyebrow));
       c.appendChild(h('h2', 'wk-story-title', slide.title));
       if (slide.text) c.appendChild(h('p', 'wk-story-text', slide.text));
-      if (slide.cta) { var a = h('a', 'wk-story-cta', slide.cta.label + ' →'); a.href = slide.cta.href; a.addEventListener('click', close); c.appendChild(a); }
+      if (slide.cta) c.appendChild(link(slide.cta));
       return c;
     }
+    function link(cta) { var a = h('a', 'wk-story-cta', cta.label + ' →'); a.href = cta.href; a.addEventListener('click', close); return a; }
     function tick(now) {
       var dt = (now - state.last) / 1000; state.last = now;
       if (!state.paused && !state.held) { if (state.video) state.t = state.video.currentTime || 0; else state.t += dt; }
