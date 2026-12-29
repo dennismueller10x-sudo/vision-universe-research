@@ -6,7 +6,6 @@
 <meta name="theme-color" content="#ffffff">
 <meta name="vu-navigation" content="none">
 <!-- Installierte Web-App: wer den Einstieg schon kennt oder angemeldet ist, landet direkt auf Home. Im Browser bleibt / immer der Startbildschirm. -->
-<script>(function(){try{var l=localStorage,a=window.navigator.standalone===true||matchMedia("(display-mode:standalone)").matches;if(a&&!/[?&]start\b/.test(location.search)&&!location.hash&&(l.getItem("vu-account-session-v1")==="1"||l.getItem("vu-einstieg-v1")==="1"))location.replace("/willkommen/");}catch(e){}})();</script>
 <!-- Hell ist der Standard, Dunkel nur nach einer Wahl in der App (Owner 29.12.2026). Ein "dark" ohne den Merker vu-theme-default-v3 stammt aus
      der Zeit vor der Umstellung auf Hell und belegt keine Wahl (Regel themeWanted in assets/site-navigation.js). -->
 <script>(function(){var w="light";try{var l=localStorage;if(l.getItem("vu-discover-theme-v1")==="dark"&&l.getItem("vu-theme-default-v3")==="1")w="dark";}catch(e){}var h=document.documentElement;h.setAttribute("data-theme",w);h.setAttribute("data-theme-mode",w);if(w==="dark")document.querySelector('meta[name="theme-color"]').setAttribute("content","#08080a");})();</script>
@@ -55,8 +54,8 @@
   <p>Bildschirme aus der App, Beispielstände. Foto der Erde: NASA. © Vision Universe®</p>
 </div></footer>
 <script>
-/* „Gesehen“ merken; wer angemeldet ist, kommt mit „Ich bin schon dabei“ direkt auf Home (Merker aus konto/account-api.js). */
-(function(){var e=document.getElementById("einstieg");e.addEventListener("es:gesehen",function(){try{localStorage.setItem("vu-einstieg-v1","1");}catch(x){}});
+/* Wer angemeldet ist, kommt mit „Ich bin schon dabei“ direkt auf Home (Merker aus konto/account-api.js). */
+(function(){var e=document.getElementById("einstieg");
 try{if(localStorage.getItem("vu-account-session-v1")==="1")e.querySelector("[data-es=dabei]").setAttribute("href","/willkommen/");}catch(x){}})();
 </script>
 <script src="/assets/einstieg/einstieg.js"></script>

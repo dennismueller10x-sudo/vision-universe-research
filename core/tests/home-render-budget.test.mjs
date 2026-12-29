@@ -44,17 +44,7 @@ test('Einstieg: drei Sätze, vier Bilder der Führung, Wege als normale Links', 
   assert.doesNotMatch(template, /\d+,\d\d\s*€/, 'kein fester Pro-Preis');
 });
 
-test('Nur die installierte Web-App springt für Wiederkehrer auf Home, der Browser zeigt immer den Startbildschirm', () => {
-  const m = html.match(/<script>(\(function\(\)\{try\{var l=localStorage[^<]+)<\/script>/);
-  assert.ok(m, 'Weiche im Kopf');
-  const run = ({ app = false, store = {}, search = '', hash = '' }) => {
-    let ziel = null;
-    new Function('localStorage', 'window', 'matchMedia', 'location', m[1])({ getItem: k => store[k] ?? null }, { navigator: {} }, () => ({ matches: app }), { search, hash, replace: u => { ziel = u; } });
-    return ziel;
-  };
-  assert.equal(run({ store: { 'vu-einstieg-v1': '1' } }), null);
-  assert.equal(run({ app: true }), null);
-  assert.equal(run({ app: true, store: { 'vu-einstieg-v1': '1' } }), '/willkommen/');
-  assert.equal(run({ app: true, store: { 'vu-account-session-v1': '1' } }), '/willkommen/');
-  assert.equal(run({ app: true, store: { 'vu-einstieg-v1': '1' }, search: '?start' }), null);
+test('Der Startbildschirm steht immer vorn, auch in der installierten Web-App und mit Sitzung (Owner 29.12.2026)', () => {
+  assert.doesNotMatch(html, /location\.replace|vu-einstieg-v1/, 'keine Weiche auf Home');
+  assert.match(html, /vu-account-session-v1"\)==="1"\)e\.querySelector\("\[data-es=dabei\]"\)\.setAttribute\("href","\/willkommen\/"\)/);
 });

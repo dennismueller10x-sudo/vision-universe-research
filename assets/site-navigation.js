@@ -122,13 +122,13 @@
   /* Mein Bereich im Menue (Mockup N3). */
   const MINE = [['Mein Dashboard','/mein-dashboard/','person'],['Watchlist','/konto/watchlist/','heart'],['Konto und Tarif','/konto/','gear']];
   /* Rahmen (Owner 14.11.2026, App-Konzept 2): EIN Dock auf jeder Seite, die eine Leiste anfordert:
-     Home · Discover · [Universe] · News · Ich (DOCK). Der runde Knopf in der Mitte oeffnet „Dein Universe“,
+     Home · Discover · [Universe] · News (DOCK), „Ich“ steht oben rechts im Kopf. Der runde Knopf in der Mitte oeffnet „Dein Universe“,
      das GLOBALE Menue dieser Komponente. Die Bereiche eines Produkts stehen als Reiter unter dem Kopf:
      zuerst die frueheren Leistenplaetze (items: [PRODUKT] [Funktion] [Funktion] [Funktion]; der erste traegt
      immer den Produktnamen, nie "Home"/"Start", und fuehrt zur Startseite des Produkts), danach die uebrigen
      Eintraege der Menueliste „In <Welt>“ (tabEntries). Ziele sind die bestehenden Routen der Produkte.
      active(loc) liefert die id des aktiven Platzes oder null; dann zeigt nur der Kopf, in welchem Produkt man ist.
-     dockPage(loc): Seiten ohne Produkt-Reiter, die das Dock ebenfalls anfordern duerfen (Insights).
+     dockPage(loc): Seiten ohne Produkt-Reiter, die das Dock ebenfalls anfordern duerfen (Insights) oder vom Rahmen bekommen (dockSelf).
      late(pfad): Seiten, die die Leiste nicht oder erst nach dem Laden anfordern; ueberall sonst steht die
      Reiterzeile vom ersten Zeichnen an (kein Sprung des Inhalts, wenn das Produkt die Leiste meldet). */
   const hashPart = (loc, i) => (loc.hash.replace(/^#\/?/, '').split('?')[0].split('/')[i] || '');
@@ -176,7 +176,7 @@
       active: loc => loc.pathname === '/fundamental/' ? ({'': 'fundamental', ranglisten: 'ranglisten', entdecken: 'ranglisten', branchen: 'branchen', methodik: 'methodik'}[hashPart(loc, 0)] || null) : null},
     /* Technical: eigenes Produkt. #/chart/<TICKER> ist das Chart Studio einer Aktie; ohne Kuerzel die Auswahl.
        Der Chart-Eintrag zeigt per dock({hrefs:{chart}}) auf die zuletzt geoeffnete Aktie (technical/app.js). */
-    {id: 'technical', label: 'Technical', match: p => p.startsWith('/technical/'),
+    {id: 'technical', label: 'Technical', match: p => p.startsWith('/technical/'), self: p => p.startsWith('/technical/ideen/'),
       items: [['technical','Technical','/technical/#/','technical'],['screener','Screener','/technical/#/screener','screener'],['chart','Chart','/technical/#/chart','signals','Chart Studio'],['muster','Muster','/technical/#/muster','table']],
       /* Redesign 2027 (T05): „Muster“ ersetzt „Methodik“; #/methodik zeigt dieselbe Seite. */
       active: loc => loc.pathname === '/technical/' ? ({'': 'technical', screener: 'screener', chart: 'chart', muster: 'muster', methodik: 'muster'}[hashPart(loc, 0)] || null) : null},
@@ -209,7 +209,7 @@
     {id: 'portfolios', label: 'Portfolios', match: p => p.startsWith('/portfolios/'),
       items: [['portfolios','Portfolios','/portfolios/#/','portfolios'],['bericht','Bericht','/portfolios/#/bericht','book'],['supertrader','Supertrader','/portfolios/#/supertrader','signals'],['quant','Quant','/portfolios/#/quant','grid'],['ki','KI','/portfolios/#/ki','spark']],
       active: loc => loc.pathname === '/portfolios/' ? ({'': 'portfolios', bericht: 'bericht', supertrader: 'supertrader', quant: 'quant', ki: 'ki'}[hashPart(loc, 0)] || null) : null},
-    /* Mein Bereich (Mockups E02, E07, E08): Start /willkommen/, Ich /mein-dashboard/ (im Dock „Ich“), lokal Gemerktes
+    /* Mein Bereich (Mockups E02, E07, E08): Start /willkommen/, Ich /mein-dashboard/ (im Kopf „Ich“), lokal Gemerktes
        /mein-dashboard/#/gespeichert, Konto /konto/ mit Einstellungen und Abonnement. Bestellweg (Tarife, Kuendigen), Anmeldung,
        Registrierung und Passwort tragen keine Leiste (kein Treffer in match): dort lenkt nichts ab.
        self: Seiten, auf denen der Rahmen Dock und Reiter selbst traegt, ohne dass die Seite sie anfordert (Einstellungen, Abonnement). */
@@ -223,10 +223,20 @@
         return hashPart(loc, 0) === 'gespeichert' ? 'gespeichert' : 'watchlist';
       }}
   ];
-  const DOCK = [['home','Home','/willkommen/','home'],['discover','Discover','/discover/#/','discover'],['news','News','/insights/','insights'],['ich','Ich','/mein-dashboard/','person']];
+  const DOCK = [['home','Home','/willkommen/','home'],['discover','Discover','/discover/#/','discover'],['news','News','/insights/','insights']];
   /* Seiten ausserhalb der Produkte, die das Dock tragen, wenn sie es anfordern (ohne Reiterzeile): Insights, das Ziel des Platzes „News“. */
-  const dockPage = loc => loc.pathname.startsWith('/insights/');
-  const dockActive = loc => { const p = loc.pathname; return p.startsWith('/willkommen/') ? 'home' : p.startsWith('/discover/') ? 'discover' : p.startsWith('/insights/') ? 'news' : p.startsWith('/mein-dashboard/') || p.startsWith('/konto/') ? 'ich' : null; };
+  const dockPage = loc => loc.pathname.startsWith('/insights/') || dockSelf(loc);
+  /* Grundregel (Owner 29.12.2026: „Wollen wir das nicht grundsätzlich so machen?“): jede Seite mit dem Kopf des Rahmens traegt das Dock.
+     Der Rahmen fordert es sofort an, nicht erst die Seite nach dem Laden ihrer Daten (Screener und Reports standen sonst ohne Leiste da,
+     wenn die Daten ausblieben); dock({active, hrefs, badges}) der Seite ergaenzt weiter. Ausgenommen:
+     Anmeldung, Bestellweg und Verwaltung unter /konto/ (Fokus; „Mein Bereich“ regelt es selbst), die oeffentliche Startseite mit Preisen
+     interne Seiten und das ETF-Archiv /etf/ (eigene Leiste am selben Platz). no-dock und menu-only gelten weiter. */
+  const dockSelf = loc => {
+    const p = loc.pathname, product = PRODUCTS.find(x => x.match(p, loc));
+    if (product) return product.id !== 'mein';
+    return !/^\/($|konto\/|preise\/|website2?\/|landing\/|brand-media\/|studio\/|social\/|status\/|etf\/|offline)/.test(p);
+  };
+  const dockActive = loc => { const p = loc.pathname; return p.startsWith('/willkommen/') ? 'home' : p.startsWith('/discover/') ? 'discover' : p.startsWith('/insights/') ? 'news' : null; };
   /* Reiter eines Produkts: Leistenplaetze in ihrer Reihenfolge, dann die uebrigen Eintraege der Menuegruppe; gleiches Ziel nur
      einmal (/quant/ und /quant/#/ sind dieselbe Seite). Reiter aus der Menuegruppe tragen keine id. */
   const routeKey = href => { const u = new URL(href, 'https://x'); return u.pathname + u.search + (/^#\/?$/.test(u.hash) ? '' : u.hash); };
@@ -338,41 +348,53 @@
     search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
     home: '<path d="M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-6h-6v6H4a1 1 0 01-1-1z"/>'
   };
-  /* Das Dock ist auf hellen und dunklen Flaechen dasselbe: ein ruhiges,
-     schwarzes Element; der aktive Platz traegt das Vision-Universe-Lime, der
-     runde Universe-Knopf in der Mitte ist lime und steht ueber der Leiste
-     (App-Konzept 2). Es liegt ueber dem Inhalt (z-index 900), aber unter
-     Produkt-Overlays (Suche, Sheets, Dialoge) und unter dem globalen Menue.
-     Abstand fuer den Inhalt: --vu-dock-space (site-navigation.css), damit
-     nichts Letztes dauerhaft verdeckt ist. Die Leiste ist deckend (12.12.2026):
-     bei 92 % schien Text darunter (Kartennamen, Kurse) unruhig durch. */
+  /* Umgekehrter Kontrast (Owner 29.12.2026: „wenn hell, dann schwarze Leiste, wenn dunkel, dann weisse Leiste“): vorher ging die
+     Leiste auf Weiss und auf Schwarz unter. Aktiver Platz und Suche sind immer im Vision-Universe-Lime, die Suche steht als eigener
+     Knopf rechts neben der Leiste (der im Kopf entfaellt dafuer). Die Leiste sitzt so tief wie moeglich: vom Abstand fuer den
+     iPhone-Strich bleiben 20px, in der App 4px, weil die Huelle ihn schon freihaelt (mountDock). Seitlich 14px: naeher am Rand
+     schneiden die runden Display-Ecken die Enden ab. z-index 900: ueber dem Inhalt, unter
+     Produkt-Overlays (Suche, Sheets, Dialoge) und unter dem globalen Menue. Abstand fuer den Inhalt: --vu-dock-space
+     (site-navigation.css), damit nichts Letztes dauerhaft verdeckt ist. Deckend (12.12.2026): Text darunter schien unruhig durch. */
+  /* Kraeftige Symbole der Leiste: Linie, am aktiven Platz ausgefuellt. */
+  const DOCK_ICONS = {
+    home: ['<path d="M3.2 10.8 12 3.2l8.8 7.6V19a2 2 0 0 1-2 2h-4.3v-6h-5v6H5.2a2 2 0 0 1-2-2z"/>', '<path fill="currentColor" d="M3.2 10.8 12 3.2l8.8 7.6V19a2 2 0 0 1-2 2h-4.3v-6h-5v6H5.2a2 2 0 0 1-2-2z"/>'],
+    discover: ['<circle cx="12" cy="12" r="9"/><path fill="currentColor" d="m15.8 8.2-2.2 5.4-5.4 2.2 2.2-5.4z"/>', '<path fill="currentColor" stroke="none" fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20m5.2 4.8-3 7.4-7.4 3 3-7.4z"/>'],
+    news: ['<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 8.5h4v4H7zM14.5 8.5H17M14.5 12.5H17M7 16.2h10"/>', '<path fill="currentColor" stroke="none" fill-rule="evenodd" d="M6 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3h12a3 3 0 0 0 3-3V6a3 3 0 0 0-3-3zm.5 4.5h5v5h-5zm7.5 0h3.5v2H14zm0 3.5h3.5v2H14zm-7.5 4h11v2h-11z"/>'],
+    universe: ['<path fill="currentColor" d="m12 2.8 9.2 4.9L12 12.6 2.8 7.7z"/><path d="m2.8 12.2 9.2 4.9 9.2-4.9M2.8 16.5l9.2 4.9 9.2-4.9"/>'],
+    suche: ['<circle cx="10.8" cy="10.8" r="6.8"/><path d="m20.5 20.5-4.8-4.8"/>']
+  };
+  const dockIcon = id => `<svg viewBox="0 0 24 24" aria-hidden="true"><g class="linie">${DOCK_ICONS[id][0]}</g>${DOCK_ICONS[id][1] ? `<g class="voll">${DOCK_ICONS[id][1]}</g>` : ''}</svg>`;
   const dockStyles = (t) => `
-        :host{position:fixed;left:0;right:0;bottom:0;z-index:900;display:flex;justify-content:center;padding:0 10px calc(10px + env(safe-area-inset-bottom));pointer-events:none;font:500 15px Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+        :host{--h:58px;--i:23px;--f:10.5px;--u:48px;--b:19px;position:fixed;left:0;right:0;bottom:0;z-index:900;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 14px max(8px,calc(env(safe-area-inset-bottom) - 14px));pointer-events:none;font:500 15px Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
         *{box-sizing:border-box}
-        nav{pointer-events:auto;display:flex;align-items:center;width:100%;max-width:520px;height:68px;padding:0 6px;border-radius:28px;background:${t.dockBg};-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid ${t.dockLine};color:${t.dockInk}}
+        nav{pointer-events:auto;display:flex;align-items:center;flex:1 1 0;min-width:0;max-width:440px;height:var(--h);padding:0 5px;border-radius:calc(var(--b) + 7px);background:${t.dockBg};border:1px solid ${t.dockLine};box-shadow:${t.dockShadow};color:${t.dockInk}}
         a,button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;border:0;font-family:inherit;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .15s,color .15s,transform .1s}
-        a{flex:1 1 0;gap:3px;min-width:0;height:56px;padding:0 3px;border-radius:20px;background:transparent;color:${t.dockMute};font-size:10.5px;font-weight:700;line-height:1.35;letter-spacing:0}
-        a:hover{color:${t.dockInk}}
+        nav a{flex:1 1 0;gap:1px;min-width:0;height:calc(var(--h) - 8px);padding:0;border-radius:var(--b);background:transparent;color:${t.dockMute};font-size:var(--f);font-weight:800;line-height:1.3;letter-spacing:-.01em}
+        nav a::after{content:"";position:absolute;inset:-4px 0}
+        nav a:hover{color:${t.dockInk}}
         a:active,button:active{transform:scale(.96)}
-        a:focus-visible,button:focus-visible{outline:2px solid ${t.accent};outline-offset:2px}
-        .label{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 2px}
-        a[aria-current=page],a[aria-current=page]:hover{color:${t.dockOn}}
-        svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-        svg.line{stroke-width:2.2}
-        a[data-id=ich] svg{width:17px;height:17px;margin:1.5px 0;stroke-width:2.4}
-        .uni{flex:none;width:62px;height:62px;margin:-22px 6px 0;padding:0;border-radius:99px;background:#c8f531;color:#101318;box-shadow:0 0 0 6px ${t.page},0 8px 30px rgba(200,245,49,.35)}
-        .uni svg{width:26px;height:26px}
-        .uni:focus-visible{outline-color:${t.dockInk};outline-offset:8px}
+        a:focus-visible,button:focus-visible{outline:2px solid ${t.dockInk};outline-offset:-4px}
+        .label{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+        nav a[aria-current=page],nav a[aria-current=page]:hover{background:#c8f531;color:#101318}
+        svg{width:var(--i);height:var(--i);flex:none;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+        .voll,a[aria-current=page] .linie{display:none}
+        a[aria-current=page] .voll{display:inline}
+        .uni{flex:none;width:var(--u);height:var(--u);margin:0 3px;padding:0;border-radius:99px;background:${t.dockUni};color:#c8f531}
+        .uni svg{width:calc(var(--i) + 5px);height:calc(var(--i) + 5px)}
+        .suche{pointer-events:auto;flex:none;width:var(--h);height:var(--h);border-radius:99px;background:#c8f531;color:#101318;box-shadow:${t.dockShadow}}
+        .suche svg{width:calc(var(--i) + 2px);height:calc(var(--i) + 2px);stroke-width:2.8}
+        .suche:focus-visible{outline-color:#101318}
         @media(min-width:761px){
-          :host{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
-          nav{width:auto;max-width:100%;height:56px;gap:2px;padding:0 5px;border-radius:999px}
-          a{flex:none;flex-direction:row;gap:8px;height:46px;padding:0 16px;border-radius:999px;font-size:13px}
+          :host{padding-bottom:max(10px,env(safe-area-inset-bottom))}
+          nav{flex:none;max-width:none;height:54px;gap:2px;padding:0 5px}
+          nav a{flex:none;flex-direction:row;gap:8px;height:46px;padding:0 17px;font-size:13.5px}
           .label{overflow:visible}
-          svg{width:19px;height:19px}
-          .uni{width:58px;height:58px;margin:-18px 8px 0}
-          .uni svg{width:24px;height:24px}
+          svg{width:21px;height:21px}
+          .uni{margin:0 6px;width:52px;height:46px}
+          .uni svg{width:26px;height:26px}
+          .suche{width:54px;height:54px}
         }
-        @media(max-width:350px){:host{padding-inline:6px}a{font-size:9.5px}}
+        @media(max-width:374px){:host{gap:6px;padding-inline:10px}nav{padding:0 3px}nav a{font-size:9.5px}.uni{width:44px;height:44px;margin:0 1px}.suche{width:50px;height:50px}}
         @media(prefers-reduced-motion:reduce){a,button{transition:none}a:active,button:active{transform:none}}
 `;
   /* OPT-IN: Ein Produkt fordert Dock und Reiterzeile mit window.VUNavigation.dock({})
@@ -563,11 +585,11 @@
   const THEMES = {
     light: {bg: 'rgba(255,255,255,.86)', border: '#e9e9e9', ink: '#000', inv: '#fff', card: '#f1f1f1', glass: 'rgba(238,238,238,.82)', mute: '#5d636b', ring: '#c8f531', me: 'rgba(238,238,238,.82)', meInk: '#000', on: '#000', onInk: '#fff', outline: '#101318',
       /* Hell vollstaendig hell (Owner 16.11.2026): Dock, Menue „Dein Universe“ und Modul-Symbol hell; dunkel = Prototyp, unveraendert */
-      page: '#fff', accent: '#101318', dockBg: '#fff', dockLine: 'rgba(0,0,0,.1)', dockInk: '#000', dockMute: '#5d636b', dockOn: '#000',
+      page: '#fff', accent: '#101318', dockBg: '#0c0d10', dockLine: 'rgba(255,255,255,.14)', dockInk: '#fff', dockMute: '#d3d7dd', dockUni: '#2b2f36', dockShadow: '0 8px 26px rgba(0,0,0,.28)',
       panel: '#fff', panelInk: '#000', panelMute: '#5d636b', field: '#f1f1f1', fieldHover: '#e9e9e9', grabBar: '#c9c9cc', hair: 'rgba(0,0,0,.1)', closeInk: '#000', fieldInk: '#000',
       icoBg: '#c8f531', icoLine: 'rgba(0,0,0,.08)', icoLineHead: 'rgba(0,0,0,.08)', icoInk: '#101318', current: '0 0 0 1.5px #000', accentLine: 'rgba(16,19,24,.5)', pressed: '#000', pressedInk: '#fff'},
     dark: {bg: 'rgba(0,0,0,.82)', border: '#262626', ink: '#f4f5f1', inv: '#000', card: '#151516', glass: 'rgba(20,20,22,.7)', mute: '#a1a7af', ring: '#c8f531', me: 'rgba(20,20,22,.7)', meInk: '#f4f5f1', on: '#fff', onInk: '#000', outline: '#c8f531',
-      page: '#000', accent: '#c8f531', dockBg: '#0c0c0d', dockLine: 'rgba(255,255,255,.14)', dockInk: '#fff', dockMute: '#a1a7af', dockOn: '#c8f531',
+      page: '#000', accent: '#c8f531', dockBg: '#fff', dockLine: 'rgba(0,0,0,.1)', dockInk: '#000', dockMute: '#3d434b', dockUni: '#101318', dockShadow: '0 8px 26px rgba(0,0,0,.6)',
       panel: '#151516', panelInk: '#f4f5f1', panelMute: '#a1a7af', field: '#202022', fieldHover: '#262628', grabBar: '#3a3a3d', hair: 'rgba(255,255,255,.09)', closeInk: '#fff', fieldInk: '#fff',
       icoBg: '#0e1013', icoLine: 'rgba(200,245,49,.25)', icoLineHead: 'rgba(200,245,49,.35)', icoInk: '#c8f531', current: '0 0 0 1px rgba(200,245,49,.5),0 0 28px rgba(200,245,49,.18)', accentLine: 'rgba(200,245,49,.5)', pressed: '#fff', pressedInk: '#000'}
   };
@@ -697,8 +719,8 @@
         .profile svg{stroke-width:2.4}
         :host([tight]) .mod .chev{display:none}:host([tighter]) .row{gap:6px}:host([tighter]) .tools{gap:6px}:host([tighter]) .mod{padding-right:10px}:host([tighter]) .ki{padding:0 11px 0 9px;gap:5px}:host([tighter]) .ki .ki-t small{font-size:7.5px;letter-spacing:.06em}:host([tightest]) .ki .ki-t small{display:none}:host([tightest]) .ki{padding:0 12px 0 10px}
         /* Menü im Kopf (Owner 22.11.2026, Variante 2): keine Reiterzeile. Links steht Modul und Bereich; ein Tipp öffnet die Bereiche
-           des Moduls. Rechts KI (ohne Dachzeile), der Rasterknopf (Hauptmenü, wie der Universe-Knopf im Dock) und die Suche; „Ich“
-           steht im Dock, das Profil im Kopf entfällt dort. */
+           des Moduls. Rechts KI (ohne Dachzeile) und „Ich“ (Owner 29.12.2026: oben statt im Dock); das Hauptmenü öffnet der
+           Universe-Knopf im Dock, die Suche steht daneben. */
         .world-t{display:flex;flex-direction:column;justify-content:center;min-width:0;line-height:1.05}
         .world-area{font-size:11.5px;font-weight:700;letter-spacing:0;color:${t.mute};overflow:hidden;text-overflow:ellipsis}
         .world-area:empty{display:none}
@@ -709,9 +731,8 @@
         :host([dock]) .hb:not(.ki){width:44px;height:44px}
         :host([dock]) .ki{height:44px}
         :host([dock]) .ki .ki-t small{display:none}
-        :host([dock]) .profile{display:none}
-        .grid{display:none}
-        :host([dock]) .grid{display:grid;background:${t.on};color:${t.on === '#000' ? '#c8f531' : '#000'};-webkit-backdrop-filter:none;backdrop-filter:none}
+        :host([dock]) .search{display:none}
+        .profile[aria-current=page]{background:#c8f531;color:#101318}
         .hint{position:absolute;z-index:3;left:12px;top:calc(100% + 2px);display:flex;align-items:center;gap:8px;max-width:min(300px,calc(100vw - 24px));padding:10px 8px 10px 14px;border-radius:16px;background:${t.on};color:${t.onInk};font-size:13.5px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.22)}
         .hint::before{content:"";position:absolute;left:28px;top:-6px;width:12px;height:12px;background:inherit;transform:rotate(45deg)}
         .hint button{flex:none;width:32px;height:32px;border:0;border-radius:99px;background:transparent;color:inherit;font-size:18px;line-height:1;cursor:pointer}
@@ -832,7 +853,7 @@
       const SPARK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2c.5 3.9 2.3 6.2 6.4 6.8-4.1.6-5.9 2.9-6.4 6.8-.5-3.9-2.3-6.2-6.4-6.8 4.1-.6 5.9-2.9 6.4-6.8z"/><path d="M18.6 14.6c.2 1.6.9 2.5 2.6 2.8-1.7.3-2.4 1.2-2.6 2.8-.2-1.6-.9-2.5-2.6-2.8 1.7-.3 2.4-1.2 2.6-2.8z"/></svg>';
       /* Kopfzeile nach Prototyp (shell.js .hdr): links der Welten-Wechsler (oeffnet das Menue) oder auf Seiten ausserhalb
          der Welten das Logo, rechts KI, Suche, Profil. Das Farbschema wechselt im Menue (Hell/Dunkel). */
-      root.innerHTML = `<style>${styles(t)}</style><header><a class="skip" href="#main" hidden>Zum Inhalt</a><div class="shell"><div class="row"><a class="brand" href="/" aria-label="Vision Universe Startseite"><img src="/assets/vision-universe-logo-web.png" alt="Vision Universe" width="190" height="63"></a><button class="world mod" type="button" hidden aria-haspopup="true" aria-expanded="false" aria-controls="site-panel"><span class="hud mi"></span><span class="world-t"><span class="world-name"></span> <small class="world-area"></small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg><span class="sr">: Bereiche öffnen</span></button><nav class="quick" aria-label="Direktzugriff"><a href="/discover/">Discover</a><a href="/quant/">Quant</a><a href="/technical/">Technical</a><a href="/elliott/">Elliott</a><a href="/screener/">Screener</a><a class="q-extra" href="/vorsorge/">Vorsorge</a><a class="q-extra" href="/portfolios/">Portfolios</a></nav><div class="tools"><a class="hb ki" href="/ask/?fokus=1" aria-label="Vision Universe KI fragen">${SPARK}<span class="ki-t" aria-hidden="true"><small>Vision Universe</small><b>KI</b></span></a><button class="hb grid" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="site-panel" aria-label="Hauptmenü: alle Module">${ico(dockIcons.grid)}</button><a class="hb search" href="/discover/#/suche" aria-label="Aktie suchen">${ico(dockIcons.search)}</a><a class="hb profile" href="/mein-dashboard/" aria-label="Mein Bereich">${ico(dockIcons.person)}</a><button class="toggle" type="button" aria-label="Menü öffnen" aria-controls="site-panel" aria-expanded="false">☰<span class="menu-label"> Menü</span></button></div></div></div><nav class="tabs" hidden></nav></header><div class="backdrop"></div><nav class="panel" id="site-panel" aria-label="Vision Universe Menü" aria-hidden="true"><span class="grab" aria-hidden="true"></span><div class="panel-head"><h2 class="uni-title">Dein Universe</h2><button class="close" type="button" aria-label="Menü schließen"><i>${ico(dockIcons.close)}</i></button></div><p class="uni-sub">Alle Module, von jeder Seite aus.</p><section class="areas" aria-label="Bereiche"><p class="areas-sub"></p><div class="areas-list"></div><button class="all-mods" type="button">Anderes Modul wählen${ico(dockIcons.next)}</button></section><div class="groups"></div><form class="find" role="search">${ico(dockIcons.search)}<input type="search" name="q" placeholder="Aktie, Produkt oder Frage …" aria-label="Aktie, Produkt oder Frage" autocomplete="off" enterkeyhint="search"><button type="submit" aria-label="Vision Universe KI fragen">${SPARK}</button></form><section class="here" hidden><h2 class="here-title"></h2><div class="links here-links"></div></section><h2>Mein Bereich</h2><div class="mine">${MINE.map(([label,href,icon])=>`<a href="${href}"><i>${ico(dockIcons[icon])}</i><b>${label}</b>${ico(dockIcons.next)}</a>`).join('')}</div><details class="more"><summary><span>Weitere Produkte</span></summary><div class="links more-links"></div></details><div class="settings" role="group" aria-label="Einstellungen"><div class="choices appearance" role="group" aria-label="Darstellung"></div><div class="choices currency" role="group" aria-label="Anzeigewährung"></div></div>${legalMenu()}</nav>`;
+      root.innerHTML = `<style>${styles(t)}</style><header><a class="skip" href="#main" hidden>Zum Inhalt</a><div class="shell"><div class="row"><a class="brand" href="/" aria-label="Vision Universe Startseite"><img src="/assets/vision-universe-logo-web.png" alt="Vision Universe" width="190" height="63"></a><button class="world mod" type="button" hidden aria-haspopup="true" aria-expanded="false" aria-controls="site-panel"><span class="hud mi"></span><span class="world-t"><span class="world-name"></span> <small class="world-area"></small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg><span class="sr">: Bereiche öffnen</span></button><nav class="quick" aria-label="Direktzugriff"><a href="/discover/">Discover</a><a href="/quant/">Quant</a><a href="/technical/">Technical</a><a href="/elliott/">Elliott</a><a href="/screener/">Screener</a><a class="q-extra" href="/vorsorge/">Vorsorge</a><a class="q-extra" href="/portfolios/">Portfolios</a></nav><div class="tools"><a class="hb ki" href="/ask/?fokus=1" aria-label="Vision Universe KI fragen">${SPARK}<span class="ki-t" aria-hidden="true"><small>Vision Universe</small><b>KI</b></span></a><a class="hb search" href="/discover/#/suche" aria-label="Aktie suchen">${ico(dockIcons.search)}</a><a class="hb profile" href="/mein-dashboard/" aria-label="Mein Bereich">${ico(dockIcons.person)}</a><button class="toggle" type="button" aria-label="Menü öffnen" aria-controls="site-panel" aria-expanded="false">☰<span class="menu-label"> Menü</span></button></div></div></div><nav class="tabs" hidden></nav></header><div class="backdrop"></div><nav class="panel" id="site-panel" aria-label="Vision Universe Menü" aria-hidden="true"><span class="grab" aria-hidden="true"></span><div class="panel-head"><h2 class="uni-title">Dein Universe</h2><button class="close" type="button" aria-label="Menü schließen"><i>${ico(dockIcons.close)}</i></button></div><p class="uni-sub">Alle Module, von jeder Seite aus.</p><section class="areas" aria-label="Bereiche"><p class="areas-sub"></p><div class="areas-list"></div><button class="all-mods" type="button">Anderes Modul wählen${ico(dockIcons.next)}</button></section><div class="groups"></div><form class="find" role="search">${ico(dockIcons.search)}<input type="search" name="q" placeholder="Aktie, Produkt oder Frage …" aria-label="Aktie, Produkt oder Frage" autocomplete="off" enterkeyhint="search"><button type="submit" aria-label="Vision Universe KI fragen">${SPARK}</button></form><section class="here" hidden><h2 class="here-title"></h2><div class="links here-links"></div></section><h2>Mein Bereich</h2><div class="mine">${MINE.map(([label,href,icon])=>`<a href="${href}"><i>${ico(dockIcons[icon])}</i><b>${label}</b>${ico(dockIcons.next)}</a>`).join('')}</div><details class="more"><summary><span>Weitere Produkte</span></summary><div class="links more-links"></div></details><div class="settings" role="group" aria-label="Einstellungen"><div class="choices appearance" role="group" aria-label="Darstellung"></div><div class="choices currency" role="group" aria-label="Anzeigewährung"></div></div>${legalMenu()}</nav>`;
       /* Menue „Dein Universe“ (Prototyp build.js T.universe): Titel und Schliessen, vier Gruppen mit je zwei Kacheln
          nebeneinander, darunter - was der Prototyp nicht zeigt, aber bleiben muss - Suche/KI, die Unterseiten der aktuellen
          Welt, Mein Bereich, Weitere Produkte, Darstellung, Rechtliches. Bis 760 px ein Sheet von unten (Griff, runde Ecken,
@@ -911,7 +932,6 @@
         this.openMenu(from);
       };
       world.onclick=()=>{hideHint();this.openAreas(world);};
-      root.querySelector('.grid').onclick=event=>this.openMenu(event.currentTarget);
       root.querySelector('.all-mods').onclick=()=>{this.removeAttribute('areas');root.querySelector('.uni-title').textContent='Dein Universe';syncActive();root.querySelector('.close').focus();};
       /* Einmaliger Hinweis am Knopf oben links (erster Besuch mit Dock). */
       let hint=null;
@@ -922,7 +942,7 @@
         let seen=true;try{seen=localStorage.getItem('vu-nav-kopf-hinweis')==='1';}catch(_){}
         /* Prüfung 29.11.2026: Auf Aktienseiten liegen Zurück-Pfeil und „Übersicht“ des Aktienkopfs (.vu-shead) direkt unter der
            Kopfzeile; der Hinweis verdeckte sie. Dort erscheint er nicht (und gilt nicht als gesehen): er kommt auf der nächsten Seite. */
-        const onStock=()=>!!document.querySelector('.vu-shead');
+        const onStock=()=>location.pathname.startsWith('/aktie/')||!!document.querySelector('.vu-shead');
         if(seen||hint||world.hidden||!this.hasAttribute('dock')||onStock())return;
         hint=document.createElement('p');hint.className='hint';hint.setAttribute('role','status');
         hint.innerHTML='<span>Hier findest du alle Bereiche.</span><button type="button" aria-label="Hinweis schließen">×</button>';
@@ -974,7 +994,7 @@
       /* Ein Menue fuer zwei Oeffner: den Knopf im Kopf (Seiten ohne Dock)
          und den Universe-Knopf im Dock („Alle Module“). Der Fokus kehrt zum Oeffner zurueck. */
       let opener=null;
-      const setExpanded=open=>{[button,this.dockMenuButton,opener].forEach(b=>{if(!b)return;b.setAttribute('aria-expanded',String(open));if(b!==this.dockMenuButton&&b!==world&&!b.classList.contains('grid'))b.setAttribute('aria-label',open?'Menü schließen':(b===button?'Menü öffnen':'Vision Universe Menü öffnen'));});};
+      const setExpanded=open=>{[button,this.dockMenuButton,opener].forEach(b=>{if(!b)return;b.setAttribute('aria-expanded',String(open));if(b!==this.dockMenuButton&&b!==world)b.setAttribute('aria-label',open?'Menü schließen':(b===button?'Menü öffnen':'Vision Universe Menü öffnen'));});};
       const close=()=>{if(!this.hasAttribute('open'))return;this.removeAttribute('open');setTimeout(()=>{if(!this.hasAttribute('open')){this.removeAttribute('areas');root.querySelector('.uni-title').textContent='Dein Universe';}},340);panel.inert=true;panel.setAttribute('aria-hidden','true');setExpanded(false);document.documentElement.classList.remove('vu-menu-open');if(this.dockHost)this.dockHost.inert=false;};
       const restore=()=>{const target=opener&&opener.isConnected&&opener.getClientRects().length?opener:(world.hidden?button:world);if(target&&target.focus)target.focus();};
       this.openMenu=from=>{if(this.hasAttribute('open')){close();restore();return;}opener=from||button;syncActive();root.querySelector('.uni-title').textContent=this.hasAttribute('areas')?this.areasTitle:'Dein Universe';root.querySelectorAll('.menu-product-icon use[data-href]').forEach(icon=>{icon.setAttribute('href',icon.getAttribute('data-href'));icon.removeAttribute('data-href');});this.setAttribute('open','');panel.inert=false;panel.removeAttribute('aria-hidden');setExpanded(true);document.documentElement.classList.add('vu-menu-open');if(this.dockHost)this.dockHost.inert=true;const focusClose=()=>{if(!this.hasAttribute('open'))return;if(getComputedStyle(panel).visibility!=='visible'){requestAnimationFrame(focusClose);return;}root.querySelector('.close').focus();};requestAnimationFrame(focusClose);};
@@ -1000,6 +1020,7 @@
       const early=PRODUCTS.find(p=>p.match(location.pathname,location));
       if(early&&!(early.late&&early.late(location.pathname)))this.mountTabs();
       /* Konto-Unterseiten (self): der Rahmen fordert das Dock selbst an. */
+      if(dockSelf(location))dockBus.requested=true;
       if(early&&early.self&&early.self(location.pathname))dockBus.requested=true;
       if(dockBus.requested)this.mountDock();
       setTimeout(()=>{if(this.showHint)this.showHint();},1200);
@@ -1075,7 +1096,7 @@
     /* Das Dock: ein eigener Knoten am Ende von <body> mit
        eigenem Shadow Root, damit es unabhaengig vom Kopf (z-index des
        Kopfes) unter Produkt-Overlays liegen kann. Auf jeder Seite dasselbe:
-       Home · Discover · [Universe] · News · Ich; aktiv ist der Platz, in dessen Bereich die Seite liegt (dockActive). */
+       Home · Discover · [Universe] · News; aktiv ist der Platz, in dessen Bereich die Seite liegt (dockActive). */
     mountDock(){
       const product=PRODUCTS.find(p=>p.match(location.pathname,location)),id=product?product.id:dockPage(location)?'page':null;
       if(!id||this.hasAttribute('no-dock')||document.getElementById('vu-dock'))return;
@@ -1086,17 +1107,20 @@
       const root=host.attachShadow({mode:'open'});
       root.innerHTML=`<style>${dockStyles(THEMES[this.getAttribute('theme')==='dark'?'dark':'light'])}</style><nav aria-label="Hauptnavigation"></nav>`;
       const nav=root.querySelector('nav');
-      const place=([id,label,href,icon])=>{
+      const place=([id,label,href])=>{
         const a=document.createElement('a');a.href=href;a.dataset.id=id;
-        a.innerHTML=`${dockProductIcon(icon)}<span class="label">${label}</span>`;
+        a.innerHTML=`${dockIcon(id)}<span class="label">${label}</span>`;
         nav.append(a);return a;
       };
       const links=DOCK.slice(0,2).map(place);
       const menu=document.createElement('button');menu.type='button';menu.className='menu uni';
       menu.setAttribute('aria-haspopup','true');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Alle Module');
-      menu.innerHTML=dockProductIcon('layers');
+      menu.innerHTML=dockIcon('universe');
       menu.onclick=()=>this.openMenu(menu);nav.append(menu);this.dockMenuButton=menu;
       links.push(...DOCK.slice(2).map(place));
+      const find=document.createElement('a');find.className='suche';find.href='/discover/#/suche';find.setAttribute('aria-label','Aktie suchen');
+      find.innerHTML=dockIcon('suche');root.append(find);
+      if(/VUApp\/1/.test(navigator.userAgent))host.style.paddingBottom='4px';
       const paint=()=>{const current=dockActive(location);links.forEach(a=>{if(a.dataset.id===current)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});};
       window.addEventListener('popstate',paint);
       paint();
