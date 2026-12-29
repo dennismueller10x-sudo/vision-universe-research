@@ -1,6 +1,6 @@
-/* Motor der Erklaervideos. Jedes Video (studio/stories/<id>/scenes.js) ruft Story.define({...}) mit sechs Szenen auf:
+/* Motor der Erklaervideos. Jedes Video (studio/stories/<id>/scenes.js) ruft Story.define({...}) mit sechs (oder mehr) Szenen auf:
    { hl: 'Schlagzeile mit <span class="lime">Wort</span>', html: 'Grafik', anim(t, k) {...} }.
-   Zeiten: window.TIMING (aus build_script.py): TM.sc = Szenenstarts s1..s6 + Ende, TM.ev = Ereignismarken, SUBS = Untertitel.
+   Zeiten: window.TIMING (aus build_script.py): TM.sc = Szenenstarts s1..s6 (oder mehr) + Ende, TM.ev = Ereignismarken, SUBS = Untertitel.
    Der Renderer ruft window.render(t) fuer jedes Bild auf (30 fps). */
 (function () {
   'use strict';
@@ -56,10 +56,10 @@
   }
   function render(t) {
     if (!DEF) return;
-    var end = SC[6], idx = 0;
-    for (var i = 0; i < 6; i++) if (t >= SC[i]) idx = i;
+    var n = SC.length - 1, end = SC[n], idx = 0;
+    for (var i = 0; i < n; i++) if (t >= SC[i]) idx = i;
     DEF.scenes.forEach(function (s, i) {
-      var el = $('s' + (i + 1)), a = SC[i], b = SC[i + 1], last = i === 5;
+      var el = $('s' + (i + 1)), a = SC[i], b = SC[i + 1], last = i === n - 1;
       var vin = i === 0 ? 1 : eo(seg(t, a - .05, a + .35)), vout = last ? 1 - seg(t, b - .05, b + .25) : 1 - eo(seg(t, b - .3, b));
       var on = t >= a - .1 && t < b + .3;
       el.style.display = on ? '' : 'none';

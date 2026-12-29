@@ -62,10 +62,12 @@
      P+'product/universe-list-shards/'+key+'.json',P+'product/setup-observations-v1/'+tech+'.json.gz',P+'product/radar-ticker-v1/'+tech+'.json.gz'].forEach(go);
     /* Ladezeit 11.12.2026: Die vier grossen Abrufe (Signale ~114 KB, Muster, Faktor-Belege, Discover-Seite; zusammen ~170 KB) liest erst
        das Aktienpaket (~4,4 s). Sie teilten sich die Leitung mit stock.css, auf das der Kurs im Kopf (LCP) wartet (Monitor 4x 2580-2600 ms,
-       stock.css 7,6 KB brauchte 530 ms). Sie starten jetzt, sobald Kopfdaten und Stile da sind (unten nach data). */
+       stock.css 7,6 KB brauchte 530 ms). Sie starten jetzt, sobald Kopfdaten und Stile da sind (unten nach data).
+       Ladezeit 29.12.2026 (Profil früh, page-stock.js#earlyProfile): die Signaldatei (~115 KB) holt die Seite selbst nach dem Bündel.
+       Vorab geladen teilte sie sich die Leitung mit Bündel und Aktienpaket, auf die das Profil wartet (lokal Profil 6,5 -> 5,95 s,
+       vollständige Seite +0,1 s). */
     warmLater=function(){
-      ['/discover/data/stocks/US_REAL/'+ticker+'.json',P+'product/technical-signals-v1/by-ticker/'+ticker+'.json.gz',
-       P+'product/pattern-match-v1/'+tech+'.json.gz',P+'product/factor-evidence-v1/'+tech+'.json.gz'].forEach(go);
+      ['/discover/data/stocks/US_REAL/'+ticker+'.json',P+'product/pattern-match-v1/'+tech+'.json.gz',P+'product/factor-evidence-v1/'+tech+'.json.gz'].forEach(go);
     };
   })();
   var data=fetch('/quant/data/product/stock-head-v1/'+key+'.json',{cache:'no-cache',credentials:'omit',priority:'high'}).then(function(r){if(!r.ok)throw Error('HEAD_UNAVAILABLE');return r.json();}).then(function(d){
@@ -103,7 +105,7 @@ function mount(){
     chart.setAttribute('aria-hidden','true');plot.style.height=narrow?'180px':'300px';box.appendChild(plot);ranges.style.height='44px';about.style.height='44px';chart.append(line,box,ranges,about);if(narrow)layout.append(card);else layout.append(chart,card);body.appendChild(layout);article.append(heroHost,body);main.replaceChildren(article);
     view={ticker:ticker,main:main,article:article,heroHost:heroHost,hero:hero,bodyHost:body,headApi:null,question:null,authoritative:false};
     Promise.all([data,api.styleReady]).then(function(values){
-      var record=values[0];if(!values[1]||!live||!article.isConnected||view.authoritative)return;
+      var record=values[0];if(!values[1]||!live||!article.isConnected||view.authoritative)return;view.record=record;/* page-stock.js#earlyProfile: Name, Branche, profile */
       var action=el('span','qx-boot-action');action.setAttribute('aria-hidden','true');action.style.cssText='display:block;width:46px;height:46px;border-radius:50%;background:var(--vu-hair)';
       var head=w.VUStockNavigator.head(hero,{ctx:parsed.ctx,current:'quant',name:record.name,price:record.price,back:{href:'#/aktien',label:'Aktien'},actions:action});view.headApi=head;
       /* Vorläufiger Sitzungskurs, solange der amtliche Schluss der Sitzung fehlt (Owner-Lesart 11.12.2026, core/session-quote.js); gilt auch für den Kopf, den page-stock.js übernimmt. */

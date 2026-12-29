@@ -241,14 +241,14 @@ async function main() {
       const m = await page.evaluate((NAMES) => { const strip = (t) => NAMES.reduce((x, n) => x.split(n).join(' '), String(t || '')); return {
         overflow: document.documentElement.scrollWidth - window.innerWidth,
         failedLoad: /konnte nicht geladen werden/.test(document.body.innerText),
-        // Gemeinsames Dock der Vision-Universe-Shell (#vu-dock, Shadow DOM): bei jeder Breite unten, Home · Discover · [Universe] · News · Ich; der Universe-Knopf oeffnet das globale Menue.
+        // Gemeinsames Dock der Vision-Universe-Shell (#vu-dock, Shadow DOM): bei jeder Breite unten, Home · Discover · [Universe] · News; der Universe-Knopf oeffnet das globale Menue.
         // Die Bereiche von Supertrader stehen als Reiter unter dem Kopf (vu-navigation, nav.tabs); der erste traegt den Produktnamen.
         // App-Konzept 2 (Prototyp #supertrader, Owner 15.11.2026): der Start traegt seine Reiter im Inhalt (<html data-vu-tabs="inhalt">):
         // Heute · Trader · Plan fertig · Musterdepots · Forschung (Sprungmarken), dahinter die uebrigen Bereiche; die Reiterzeile des Rahmens bleibt verborgen.
         // Menü im Kopf (Owner 22.11.2026): keine Reiterzeile und keine Reiter im Inhalt; oben links „Supertrader“ mit dem Bereich, das Dock unten wie überall.
         bottomNav: (() => { const n = document.querySelector('#vu-dock')?.shadowRoot?.querySelector('nav'), h = document.querySelector('vu-navigation')?.shadowRoot, t = h?.querySelector('nav.tabs'); if (!n || !t) return false;
           const r = n.getBoundingClientRect(), own = document.querySelector('main .stp-tabs'), vis = (x) => !!x && x.getClientRects().length > 0 && getComputedStyle(x).display !== 'none';
-          return t.hidden && !vis(own) && h.querySelector('.world-name')?.textContent.trim() === 'Supertrader' && r.height > 0 && r.bottom <= innerHeight + 1 && r.bottom >= innerHeight - 40 && [...n.querySelectorAll('a')].map((a) => a.textContent.trim()).join('|') === 'Home|Discover|News|Ich' && !!n.querySelector('button.menu'); })(),
+          return t.hidden && !vis(own) && h.querySelector('.world-name')?.textContent.trim() === 'Supertrader' && r.height > 0 && r.bottom <= innerHeight + 1 && r.bottom >= innerHeight - 40 && [...n.querySelectorAll('a')].map((a) => a.textContent.trim()).join('|') === 'Home|Discover|News' && !!n.querySelector('button.menu'); })(),
         homeB: location.pathname === '/supertrader/' ? [...document.querySelectorAll('.st-q[data-q="B"]')].filter((e) => e.textContent.trim() === 'B-Setup').length : 0,
         researchSection: !!document.querySelector('.st-research, .vu-research') || /Forschung, nicht zertifiziert/i.test(document.body.innerText),
         researchInNear: [...document.querySelectorAll('.st-sec')].filter((x) => /Am nächsten an der Zone/.test(x.querySelector('h2')?.textContent || '')).some((x) => x.querySelector('.st-note-tag.research')),
