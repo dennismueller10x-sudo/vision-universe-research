@@ -72,6 +72,8 @@ test('Gate-Hygiene: nur App-Pfade und ausdruecklich freigegebene Integrationen',
     // Startbildschirm bei jedem Start (Owner-Auftrag 29.12.2026): dieselbe Seite in der installierten Web-App.
     'assets/einstieg/einstieg.js', 'scripts/home/index.template.html', 'index.html', 'core/tests/home-render-budget.test.mjs', 'docs/accounts/NUTZERFUEHRUNG.md',
     'supabase/migrations/20261106000400_mobile_push.sql', 'supabase/tests/15_mobile_push.sql']);
+  // Handybilder des Einstiegs, mit der neuen Leiste neu aufgenommen (Owner-Auftrag 29.12.2026); die App packt sie ein.
+  for (const b of ['discover', 'screener', 'aktie', 'fundamental', 'supertrader', 'hedgefonds', 'plan', 'foerderung']) for (const m of ['', '-hell']) approved.add(`assets/einstieg/${b}${m}.webp`);
   const bad = files.filter(f => !approved.has(f) && !/^(app\/|docs\/architecture\/ADR-00[4-9]|docs\/mobile\/|docs\/handover\/)/.test(f));
   assert.deepEqual(bad, []);
 });
