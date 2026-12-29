@@ -15,7 +15,8 @@ Bereichsinterne Navigation und Datenaktualisierung bleiben unabhängig davon erh
 
 Der Rahmen ist auf jeder Seite derselbe und steht vollständig in `assets/site-navigation.js` und `assets/site-navigation.css`.
 
-- **Dock** (`#vu-dock`, unten): Home `/willkommen/` · Discover `/discover/#/` · runder Universe-Knopf · News `/insights/` · Ich `/mein-dashboard/` (Liste `DOCK`).
+- **Dock** (`#vu-dock`, unten): Home `/willkommen/` · Discover `/discover/#/` · runder Universe-Knopf · News `/insights/` · Ich `/mein-dashboard/` (Liste `DOCK`), rechts daneben die Suche als eigener runder Knopf (im Kopf entfällt sie dafür).
+  Umgekehrter Kontrast (Owner 29.12.2026): helle Seite = schwarze Leiste, dunkle Seite = weiße Leiste; aktiver Platz und Suche immer Lime. Die Leiste sitzt so tief wie möglich, in der App 4 px über dem unteren Rand der Hülle.
   Aktiv ist der Platz, in dessen Bereich die Seite liegt (`dockActive`); in den übrigen Produkten ist kein Platz aktiv.
   Das Dock bleibt Opt-in: Es erscheint, wenn die Seite `window.VUNavigation.dock({...})` ruft, und nie mit dem Attribut `no-dock`.
   Es steht auf Produktseiten und auf Insights (`dockPage`: Ziel des Platzes „News“, ohne Reiterzeile der Shell; die Zeile im Seitenkopf schreibt `products/insights/build.mjs`).

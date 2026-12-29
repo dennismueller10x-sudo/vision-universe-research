@@ -68,7 +68,7 @@ test('Gate-Hygiene: nur App-Pfade und ausdruecklich freigegebene Integrationen',
     'aktie/app.js', 'vorsorge/ui/etfwelt.js', 'mein-dashboard/dashboard.js', 'insights/marktbriefing/index.html', 'assets/stock-navigator.js',
     'docs/quality/ui-protection-revisions/zurueck-vor-assets-stock-navigator-js.json',
     // Leiste auf der Aktienseite und Zurück-Knopf im Kopf (Owner 29.12.2026).
-    'core/tests/shell-navigation.test.mjs', 'scripts/NAVIGATION.md', 'technical/ideen/index.html', 'scripts/quality/shell-browser-qa.mjs', 'docs/quality/ui-protection-revisions/dock-aktienzentrale-assets-site-navigation-js.json',
+    'core/tests/shell-navigation.test.mjs', 'scripts/NAVIGATION.md', 'technical/ideen/index.html', 'scripts/quality/shell-browser-qa.mjs', 'docs/quality/ui-protection-revisions/dock-aktienzentrale-assets-site-navigation-js.json', 'docs/quality/ui-protection-revisions/leiste-kontrast-suche-assets-site-navigation-js.json', 'docs/quality/ui-protection-revisions/leiste-kontrast-suche-assets-site-navigation-css.json', 'assets/site-navigation.css', 'scripts/discover/browser-qa.mjs',
     'supabase/migrations/20261106000400_mobile_push.sql', 'supabase/tests/15_mobile_push.sql']);
   const bad = files.filter(f => !approved.has(f) && !/^(app\/|docs\/architecture\/ADR-00[4-9]|docs\/mobile\/|docs\/handover\/)/.test(f));
   assert.deepEqual(bad, []);

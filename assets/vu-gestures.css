@@ -35,3 +35,5 @@
 [data-vu-gestures] .vu-back-float svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 /* Startseite: unten stehen ihre beiden Knoepfe, deshalb oben neben dem Menue. */
 [data-vu-gestures] .vu-back-float.is-start{left:auto;bottom:auto;right:72px;top:calc(16px + env(safe-area-inset-top));width:44px;height:44px}
+/* Leiste in der App so tief wie moeglich (Owner 29.12.2026): die Huelle haelt den iPhone-Strich schon frei, nicht noch einmal abziehen. */
+html[data-vu-gestures]{--vu-dock-space:calc(var(--vu-dock-height) + 24px)}

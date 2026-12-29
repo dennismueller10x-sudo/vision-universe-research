@@ -348,41 +348,52 @@
     search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
     home: '<path d="M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-6h-6v6H4a1 1 0 01-1-1z"/>'
   };
-  /* Das Dock ist auf hellen und dunklen Flaechen dasselbe: ein ruhiges,
-     schwarzes Element; der aktive Platz traegt das Vision-Universe-Lime, der
-     runde Universe-Knopf in der Mitte ist lime und steht ueber der Leiste
-     (App-Konzept 2). Es liegt ueber dem Inhalt (z-index 900), aber unter
-     Produkt-Overlays (Suche, Sheets, Dialoge) und unter dem globalen Menue.
-     Abstand fuer den Inhalt: --vu-dock-space (site-navigation.css), damit
-     nichts Letztes dauerhaft verdeckt ist. Die Leiste ist deckend (12.12.2026):
-     bei 92 % schien Text darunter (Kartennamen, Kurse) unruhig durch. */
+  /* Umgekehrter Kontrast (Owner 29.12.2026: „wenn hell, dann schwarze Leiste, wenn dunkel, dann weisse Leiste“): vorher ging die
+     Leiste auf Weiss und auf Schwarz unter. Aktiver Platz und Suche sind immer im Vision-Universe-Lime, die Suche steht als eigener
+     Knopf rechts neben der Leiste (der im Kopf entfaellt dafuer). Die Leiste sitzt so tief wie moeglich: vom Abstand fuer den
+     iPhone-Strich bleiben 20px, in der App 4px, weil die Huelle ihn schon freihaelt (mountDock). z-index 900: ueber dem Inhalt, unter
+     Produkt-Overlays (Suche, Sheets, Dialoge) und unter dem globalen Menue. Abstand fuer den Inhalt: --vu-dock-space
+     (site-navigation.css), damit nichts Letztes dauerhaft verdeckt ist. Deckend (12.12.2026): Text darunter schien unruhig durch. */
+  /* Kraeftige Symbole der Leiste: Linie, am aktiven Platz ausgefuellt. */
+  const DOCK_ICONS = {
+    home: ['<path d="M3.2 10.8 12 3.2l8.8 7.6V19a2 2 0 0 1-2 2h-4.3v-6h-5v6H5.2a2 2 0 0 1-2-2z"/>', '<path fill="currentColor" d="M3.2 10.8 12 3.2l8.8 7.6V19a2 2 0 0 1-2 2h-4.3v-6h-5v6H5.2a2 2 0 0 1-2-2z"/>'],
+    discover: ['<circle cx="12" cy="12" r="9"/><path fill="currentColor" d="m15.8 8.2-2.2 5.4-5.4 2.2 2.2-5.4z"/>', '<path fill="currentColor" stroke="none" fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20m5.2 4.8-3 7.4-7.4 3 3-7.4z"/>'],
+    news: ['<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 8.5h4v4H7zM14.5 8.5H17M14.5 12.5H17M7 16.2h10"/>', '<path fill="currentColor" stroke="none" fill-rule="evenodd" d="M6 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3h12a3 3 0 0 0 3-3V6a3 3 0 0 0-3-3zm.5 4.5h5v5h-5zm7.5 0h3.5v2H14zm0 3.5h3.5v2H14zm-7.5 4h11v2h-11z"/>'],
+    ich: ['<circle cx="12" cy="8" r="4.3"/><path d="M4 20.5c.8-4 4-6 8-6s7.2 2 8 6"/>', '<circle fill="currentColor" cx="12" cy="8" r="4.3"/><path fill="currentColor" d="M4 20.5c.8-4 4-6 8-6s7.2 2 8 6z"/>'],
+    universe: ['<path fill="currentColor" d="m12 2.8 9.2 4.9L12 12.6 2.8 7.7z"/><path d="m2.8 12.2 9.2 4.9 9.2-4.9M2.8 16.5l9.2 4.9 9.2-4.9"/>'],
+    suche: ['<circle cx="10.8" cy="10.8" r="6.8"/><path d="m20.5 20.5-4.8-4.8"/>']
+  };
+  const dockIcon = id => `<svg viewBox="0 0 24 24" aria-hidden="true"><g class="linie">${DOCK_ICONS[id][0]}</g>${DOCK_ICONS[id][1] ? `<g class="voll">${DOCK_ICONS[id][1]}</g>` : ''}</svg>`;
   const dockStyles = (t) => `
-        :host{position:fixed;left:0;right:0;bottom:0;z-index:900;display:flex;justify-content:center;padding:0 10px calc(10px + env(safe-area-inset-bottom));pointer-events:none;font:500 15px Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+        :host{position:fixed;left:0;right:0;bottom:0;z-index:900;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 8px max(8px,calc(env(safe-area-inset-bottom) - 14px));pointer-events:none;font:500 15px Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
         *{box-sizing:border-box}
-        nav{pointer-events:auto;display:flex;align-items:center;width:100%;max-width:520px;height:68px;padding:0 6px;border-radius:28px;background:${t.dockBg};-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid ${t.dockLine};color:${t.dockInk}}
+        nav{pointer-events:auto;display:flex;align-items:center;flex:1 1 0;min-width:0;max-width:440px;height:68px;padding:0 5px;border-radius:30px;background:${t.dockBg};border:1px solid ${t.dockLine};box-shadow:${t.dockShadow};color:${t.dockInk}}
         a,button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;border:0;font-family:inherit;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .15s,color .15s,transform .1s}
-        a{flex:1 1 0;gap:3px;min-width:0;height:56px;padding:0 3px;border-radius:20px;background:transparent;color:${t.dockMute};font-size:10.5px;font-weight:700;line-height:1.35;letter-spacing:0}
-        a:hover{color:${t.dockInk}}
+        nav a{flex:1 1 0;gap:2px;min-width:0;height:58px;padding:0;border-radius:22px;background:transparent;color:${t.dockMute};font-size:11px;font-weight:800;line-height:1.3;letter-spacing:-.01em}
+        nav a:hover{color:${t.dockInk}}
         a:active,button:active{transform:scale(.96)}
-        a:focus-visible,button:focus-visible{outline:2px solid ${t.accent};outline-offset:2px}
-        .label{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 2px}
-        a[aria-current=page],a[aria-current=page]:hover{color:${t.dockOn}}
-        svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-        svg.line{stroke-width:2.2}
-        a[data-id=ich] svg{width:17px;height:17px;margin:1.5px 0;stroke-width:2.4}
-        .uni{flex:none;width:62px;height:62px;margin:-22px 6px 0;padding:0;border-radius:99px;background:#c8f531;color:#101318;box-shadow:0 0 0 6px ${t.page},0 8px 30px rgba(200,245,49,.35)}
-        .uni svg{width:26px;height:26px}
-        .uni:focus-visible{outline-color:${t.dockInk};outline-offset:8px}
+        a:focus-visible,button:focus-visible{outline:2px solid ${t.dockInk};outline-offset:-4px}
+        .label{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+        nav a[aria-current=page],nav a[aria-current=page]:hover{background:#c8f531;color:#101318}
+        svg{width:26px;height:26px;flex:none;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+        .voll,a[aria-current=page] .linie{display:none}
+        a[aria-current=page] .voll{display:inline}
+        .uni{flex:none;width:56px;height:56px;margin:0 3px;padding:0;border-radius:99px;background:${t.dockUni};color:#c8f531}
+        .uni svg{width:31px;height:31px}
+        .suche{pointer-events:auto;flex:none;width:68px;height:68px;border-radius:99px;background:#c8f531;color:#101318;box-shadow:${t.dockShadow}}
+        .suche svg{width:29px;height:29px;stroke-width:3}
+        .suche:focus-visible{outline-color:#101318}
         @media(min-width:761px){
-          :host{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
-          nav{width:auto;max-width:100%;height:56px;gap:2px;padding:0 5px;border-radius:999px}
-          a{flex:none;flex-direction:row;gap:8px;height:46px;padding:0 16px;border-radius:999px;font-size:13px}
+          :host{padding-bottom:max(10px,env(safe-area-inset-bottom))}
+          nav{flex:none;max-width:none;height:60px;gap:2px;padding:0 5px}
+          nav a{flex:none;flex-direction:row;gap:8px;height:50px;padding:0 18px;font-size:14px}
           .label{overflow:visible}
-          svg{width:19px;height:19px}
-          .uni{width:58px;height:58px;margin:-18px 8px 0}
-          .uni svg{width:24px;height:24px}
+          svg{width:23px;height:23px}
+          .uni{margin:0 6px;width:56px;height:50px}
+          .uni svg{width:28px;height:28px}
+          .suche{width:60px;height:60px}
         }
-        @media(max-width:350px){:host{padding-inline:6px}a{font-size:9.5px}}
+        @media(max-width:374px){:host{gap:5px;padding-inline:5px}nav{padding:0 2px}nav a{font-size:10px}.uni{width:46px;height:46px;margin:0 1px}.suche{width:58px;height:58px}}
         @media(prefers-reduced-motion:reduce){a,button{transition:none}a:active,button:active{transform:none}}
 `;
   /* OPT-IN: Ein Produkt fordert Dock und Reiterzeile mit window.VUNavigation.dock({})
@@ -573,11 +584,11 @@
   const THEMES = {
     light: {bg: 'rgba(255,255,255,.86)', border: '#e9e9e9', ink: '#000', inv: '#fff', card: '#f1f1f1', glass: 'rgba(238,238,238,.82)', mute: '#5d636b', ring: '#c8f531', me: 'rgba(238,238,238,.82)', meInk: '#000', on: '#000', onInk: '#fff', outline: '#101318',
       /* Hell vollstaendig hell (Owner 16.11.2026): Dock, Menue „Dein Universe“ und Modul-Symbol hell; dunkel = Prototyp, unveraendert */
-      page: '#fff', accent: '#101318', dockBg: '#fff', dockLine: 'rgba(0,0,0,.1)', dockInk: '#000', dockMute: '#5d636b', dockOn: '#000',
+      page: '#fff', accent: '#101318', dockBg: '#0c0d10', dockLine: 'rgba(255,255,255,.14)', dockInk: '#fff', dockMute: '#d3d7dd', dockUni: '#2b2f36', dockShadow: '0 8px 26px rgba(0,0,0,.28)',
       panel: '#fff', panelInk: '#000', panelMute: '#5d636b', field: '#f1f1f1', fieldHover: '#e9e9e9', grabBar: '#c9c9cc', hair: 'rgba(0,0,0,.1)', closeInk: '#000', fieldInk: '#000',
       icoBg: '#c8f531', icoLine: 'rgba(0,0,0,.08)', icoLineHead: 'rgba(0,0,0,.08)', icoInk: '#101318', current: '0 0 0 1.5px #000', accentLine: 'rgba(16,19,24,.5)', pressed: '#000', pressedInk: '#fff'},
     dark: {bg: 'rgba(0,0,0,.82)', border: '#262626', ink: '#f4f5f1', inv: '#000', card: '#151516', glass: 'rgba(20,20,22,.7)', mute: '#a1a7af', ring: '#c8f531', me: 'rgba(20,20,22,.7)', meInk: '#f4f5f1', on: '#fff', onInk: '#000', outline: '#c8f531',
-      page: '#000', accent: '#c8f531', dockBg: '#0c0c0d', dockLine: 'rgba(255,255,255,.14)', dockInk: '#fff', dockMute: '#a1a7af', dockOn: '#c8f531',
+      page: '#000', accent: '#c8f531', dockBg: '#fff', dockLine: 'rgba(0,0,0,.1)', dockInk: '#000', dockMute: '#3d434b', dockUni: '#101318', dockShadow: '0 8px 26px rgba(0,0,0,.6)',
       panel: '#151516', panelInk: '#f4f5f1', panelMute: '#a1a7af', field: '#202022', fieldHover: '#262628', grabBar: '#3a3a3d', hair: 'rgba(255,255,255,.09)', closeInk: '#fff', fieldInk: '#fff',
       icoBg: '#0e1013', icoLine: 'rgba(200,245,49,.25)', icoLineHead: 'rgba(200,245,49,.35)', icoInk: '#c8f531', current: '0 0 0 1px rgba(200,245,49,.5),0 0 28px rgba(200,245,49,.18)', accentLine: 'rgba(200,245,49,.5)', pressed: '#fff', pressedInk: '#000'}
   };
@@ -719,7 +730,7 @@
         :host([dock]) .hb:not(.ki){width:44px;height:44px}
         :host([dock]) .ki{height:44px}
         :host([dock]) .ki .ki-t small{display:none}
-        :host([dock]) .profile{display:none}
+        :host([dock]) :is(.profile,.search){display:none}
         .grid{display:none}
         :host([dock]) .grid{display:grid;background:${t.on};color:${t.on === '#000' ? '#c8f531' : '#000'};-webkit-backdrop-filter:none;backdrop-filter:none}
         .hint{position:absolute;z-index:3;left:12px;top:calc(100% + 2px);display:flex;align-items:center;gap:8px;max-width:min(300px,calc(100vw - 24px));padding:10px 8px 10px 14px;border-radius:16px;background:${t.on};color:${t.onInk};font-size:13.5px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.22)}
@@ -1097,17 +1108,20 @@
       const root=host.attachShadow({mode:'open'});
       root.innerHTML=`<style>${dockStyles(THEMES[this.getAttribute('theme')==='dark'?'dark':'light'])}</style><nav aria-label="Hauptnavigation"></nav>`;
       const nav=root.querySelector('nav');
-      const place=([id,label,href,icon])=>{
+      const place=([id,label,href])=>{
         const a=document.createElement('a');a.href=href;a.dataset.id=id;
-        a.innerHTML=`${dockProductIcon(icon)}<span class="label">${label}</span>`;
+        a.innerHTML=`${dockIcon(id)}<span class="label">${label}</span>`;
         nav.append(a);return a;
       };
       const links=DOCK.slice(0,2).map(place);
       const menu=document.createElement('button');menu.type='button';menu.className='menu uni';
       menu.setAttribute('aria-haspopup','true');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Alle Module');
-      menu.innerHTML=dockProductIcon('layers');
+      menu.innerHTML=dockIcon('universe');
       menu.onclick=()=>this.openMenu(menu);nav.append(menu);this.dockMenuButton=menu;
       links.push(...DOCK.slice(2).map(place));
+      const find=document.createElement('a');find.className='suche';find.href='/discover/#/suche';find.setAttribute('aria-label','Aktie suchen');
+      find.innerHTML=dockIcon('suche');root.append(find);
+      if(/VUApp\/1/.test(navigator.userAgent))host.style.paddingBottom='4px';
       const paint=()=>{const current=dockActive(location);links.forEach(a=>{if(a.dataset.id===current)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});};
       window.addEventListener('popstate',paint);
       paint();

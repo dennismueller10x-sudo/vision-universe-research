@@ -16,8 +16,8 @@ const require = createRequire(import.meta.url);
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const source = readFileSync(join(root, 'assets/site-navigation.js'), 'utf8');
 const sandbox = { HTMLElement: class {}, URL, URLSearchParams, customElements: { define() {} } };
-vm.runInNewContext(source.replace(/\}\)\(\);\s*$/, 'globalThis.__nav = { styles, THEMES, PRODUCTS, dockStyles, groups, routeScore, menuState, productIcon, DOCK_PRODUCT_ICONS, dockProductIcon, DOCK, dockActive, dockPage, tabEntries, tabActive, dockIcons, worldOf, menuGroups, themeWanted, stockSheet, isoDate };})();'), sandbox);
-const { styles, THEMES, PRODUCTS, dockStyles, groups, routeScore, menuState, productIcon, DOCK_PRODUCT_ICONS, dockProductIcon, DOCK, dockActive, dockPage, tabEntries, tabActive, dockIcons, worldOf, menuGroups, themeWanted, stockSheet, isoDate } = sandbox.__nav;
+vm.runInNewContext(source.replace(/\}\)\(\);\s*$/, 'globalThis.__nav = { styles, THEMES, PRODUCTS, dockStyles, groups, routeScore, menuState, productIcon, DOCK_PRODUCT_ICONS, dockProductIcon, DOCK_ICONS, dockIcon, DOCK, dockActive, dockPage, tabEntries, tabActive, dockIcons, worldOf, menuGroups, themeWanted, stockSheet, isoDate };})();'), sandbox);
+const { styles, THEMES, PRODUCTS, dockStyles, groups, routeScore, menuState, productIcon, DOCK_PRODUCT_ICONS, dockProductIcon, DOCK_ICONS, dockIcon, DOCK, dockActive, dockPage, tabEntries, tabActive, dockIcons, worldOf, menuGroups, themeWanted, stockSheet, isoDate } = sandbox.__nav;
 
 const loc = (url) => { const u = new URL(url, 'https://research.visionuniverse.de'); return { pathname: u.pathname, hash: u.hash, search: u.search }; };
 
@@ -58,9 +58,14 @@ test('one global dock on every page with a dock: Home, Discover, Universe button
   // Zwei Plaetze links, der runde Knopf in der Mitte, zwei rechts; der Knopf traegt das Ebenen-Symbol und heisst „Alle Module“
   assert.match(source, /const links=DOCK\.slice\(0,2\)\.map\(place\);/);
   assert.match(source, /links\.push\(\.\.\.DOCK\.slice\(2\)\.map\(place\)\);/);
+  assert.deepEqual(Object.keys(DOCK_ICONS), ['home','discover','news','ich','universe','suche']);
+  for (const [id] of DOCK) assert.match(dockIcon(id), /<g class="linie">.*<g class="voll">/, id + ': Linie und ausgefuelltes Symbol');
+  // Suche: eigener Knopf neben der Leiste, im Kopf dafuer nicht (Owner 29.12.2026)
+  assert.match(source, /find\.href='\/discover\/#\/suche';find\.setAttribute\('aria-label','Aktie suchen'\)/);
+  assert.match(styles(THEMES.light), /:host\(\[dock\]\) :is\(\.profile,\.search\)\{display:none\}/);
   assert.match(source, /menu\.className='menu uni'/);
   assert.match(source, /menu\.setAttribute\('aria-label','Alle Module'\)/);
-  assert.match(source, /menu\.innerHTML=dockProductIcon\('layers'\)/);
+  assert.match(source, /menu\.innerHTML=dockIcon\('universe'\)/);
   assert.match(source, /if\(b!==this\.dockMenuButton&&b!==world&&!b\.classList\.contains\('grid'\)\)b\.setAttribute\('aria-label'/, 'der Name des Universe-Knopfs bleibt „Alle Module“, der des Welten-Wechslers auch');
   // Aktiv nach Ort; in den uebrigen Produkten ist kein Platz aktiv
   const on = url => dockActive(loc(url));
@@ -279,22 +284,19 @@ test('active dock state follows deep links after reload', () => {
 });
 
 test('the dock respects safe areas, keeps touch targets and sits below overlays and the menu', () => {
-  // Dunkel = Prototyp (unveraendert); Hell vollstaendig hell (Owner 16.11.2026): helle Leiste, aktiver Platz dunkles Gruen, Ring in Seitenweiss
+  // Umgekehrter Kontrast (Owner 29.12.2026): helle Seite = schwarze Leiste, dunkle Seite = weisse Leiste; aktiver Platz und Suche immer Lime
   const dockDark = dockStyles(THEMES.dark), dockLight = dockStyles(THEMES.light);
-  assert.match(dockDark, /env\(safe-area-inset-bottom\)/);
-  assert.match(dockDark, /nav\{[^}]*display:flex;align-items:center;[^}]*height:68px/, 'vier gleich breite Plaetze um den Knopf in der Mitte');
-  assert.match(dockDark, /a\{flex:1 1 0;/);
-  assert.match(dockDark, /nav\{[^}]*border-radius:28px;background:#0c0c0d;[^}]*border:1px solid rgba\(255,255,255,\.14\)/, 'Leiste deckend (Owner 12.12.2026: Inhalt darunter schien durch)');
-  assert.match(dockDark, /a\[aria-current=page\],a\[aria-current=page\]:hover\{color:#c8f531\}/, 'aktiver Platz in Lime (App-Konzept 2)');
-  // Universe-Knopf: rund, 62px, lime, ueber der Leiste
-  assert.match(dockDark, /\.uni\{flex:none;width:62px;height:62px;margin:-22px 6px 0;[^}]*border-radius:99px;background:#c8f531;color:#101318;box-shadow:0 0 0 6px #000,0 8px 30px rgba\(200,245,49,\.35\)\}/);
-  assert.match(dockDark, /a\{flex:1 1 0;gap:3px;min-width:0;height:56px;[^}]*color:#a1a7af;font-size:10\.5px;font-weight:700/);
-  assert.match(dockDark, /z-index:900/);
-  assert.match(dockLight, /nav\{[^}]*border-radius:28px;background:#fff;[^}]*border:1px solid rgba\(0,0,0,\.1\);color:#000\}/, 'Hell: helle, deckende Leiste');
-  assert.match(dockLight, /a\[aria-current=page\],a\[aria-current=page\]:hover\{color:#000\}/, 'Hell: aktiver Platz schwarz (Owner 22.11.2026: kein Dunkelgrün, nur Schwarz oder Neongrün)');
-  assert.match(dockLight, /box-shadow:0 0 0 6px #fff,0 8px 30px/, 'Hell: Ring um den Universe-Knopf in Seitenweiss');
-  assert.match(dockLight, /color:#5d636b;font-size:10\.5px/);
-  assert.doesNotMatch(dockLight, /rgba\(12,12,13|#a1a7af/, 'Hell: keine dunklen Werte in der Leiste');
+  for (const d of [dockDark, dockLight]) {
+    assert.match(d, /env\(safe-area-inset-bottom\)/);
+    assert.match(d, /nav\{[^}]*display:flex;align-items:center;[^}]*height:68px/, 'vier gleich breite Plaetze um den Knopf in der Mitte');
+    assert.match(d, /nav a\{flex:1 1 0;[^}]*height:58px/);
+    assert.match(d, /nav a\[aria-current=page\],nav a\[aria-current=page\]:hover\{background:#c8f531;color:#101318\}/, 'aktiver Platz gefuellt in Lime');
+    assert.match(d, /\.uni\{flex:none;width:56px;height:56px;[^}]*color:#c8f531\}/, 'Universe-Knopf in der Leiste');
+    assert.match(d, /\.suche\{[^}]*width:68px;height:68px;[^}]*background:#c8f531;color:#101318/, 'Suche immer Lime');
+    assert.match(d, /z-index:900/);
+  }
+  assert.match(dockLight, /nav\{[^}]*background:#0c0d10;[^}]*color:#fff\}/, 'Helle Seite: schwarze, deckende Leiste');
+  assert.match(dockDark, /nav\{[^}]*background:#fff;[^}]*color:#000\}/, 'Dunkle Seite: weisse, deckende Leiste');
   assert.match(dockDark, /:focus-visible/);
   assert.match(dockDark, /prefers-reduced-motion/);
   assert.match(styles(THEMES.light), /z-index:1000000/);
@@ -666,7 +668,7 @@ test('Kopf nach Prototyp: Welten-Wechsler als Pille, KI (neongrüner Funke), Suc
   // mit Dock entfällt das Profil im Kopf („Ich“ steht im Dock) und die Dachzeile der KI-Pille.
   assert.match(source, /world\.onclick=\(\)=>\{hideHint\(\);this\.openAreas\(world\);\};/);
   assert.match(source, /root\.querySelector\('\.grid'\)\.onclick=event=>this\.openMenu\(event\.currentTarget\);/);
-  for (const t of [THEMES.light, THEMES.dark]) { const st = styles(t); assert.ok(st.includes(':host([dock]) .profile{display:none}')); assert.ok(st.includes(':host([dock]) .ki .ki-t small{display:none}')); assert.ok(st.includes(':host([areas]) .panel>*:not(.grab):not(.panel-head):not(.areas){display:none!important}')); }
+  for (const t of [THEMES.light, THEMES.dark]) { const st = styles(t); assert.ok(st.includes(':host([dock]) :is(.profile,.search){display:none}')); assert.ok(st.includes(':host([dock]) .ki .ki-t small{display:none}')); assert.ok(st.includes(':host([areas]) .panel>*:not(.grab):not(.panel-head):not(.areas){display:none!important}')); }
   // Masse des Prototyps (shell.js .hdr/.mod/.mi/.hb/.live), in beiden Schemata dieselben
   for (const t of [THEMES.light, THEMES.dark]) {
     const st = styles(t), phone = st.slice(st.indexOf('@media(max-width:760px)'));

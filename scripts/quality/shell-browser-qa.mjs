@@ -97,6 +97,7 @@ async function state(page) {
       menuIconsDeferred: [...head.querySelectorAll('.menu-product-icon use')].every(n=>!n.hasAttribute('href')&&n.hasAttribute('data-href')),
       dockOriginalInline: !!nav.querySelector('a[data-id=discover] svg g')&&!nav.querySelector('svg use'),
       spriteRequested: performance.getEntriesByType('resource').some(r=>new URL(r.name).pathname==='/assets/product-icons.svg'),
+      suche: (() => { const f = nav.parentNode.querySelector('a.suche[href="/discover/#/suche"]'); if (!f) return null; const b = f.getBoundingClientRect(); return { left: b.left, right: b.right, w: b.width, h: b.height, bg: getComputedStyle(f).backgroundColor, kopf: vis(head.querySelector('.hb.search')) }; })(),
       dock: { top: r.top, bottom: r.bottom, left: r.left, right: r.right, width: r.width },
       head: { barBottom: bar.bottom, reserved: parseFloat(getComputedStyle(document.body).paddingTop), token: getComputedStyle(document.documentElement).getPropertyValue('--vu-navigation-height').trim(), bleed: document.documentElement.hasAttribute('data-vu-bleed') },
       toggle: getComputedStyle(head.querySelector('.toggle')).display,
@@ -158,13 +159,14 @@ for (const [vpName, width, height] of VIEWPORTS) {
         if (s.places.join('|') !== DOCK.join('|') || s.order !== 'AABUTTONAA' || !s.menu) fail(where, 'Dock ist nicht Home · Discover · [Universe] · News · Ich: ' + s.places.join('|') + ' ' + s.order);
         const place = DOCK_ACTIVE(new URL(page.url()).pathname);
         if ((s.place[0] || null) !== place || s.place.length > 1) fail(where, `Dock: aktiv ${s.place.join('|') || '-'} statt ${place || '-'}`);
-        if (!s.uni || s.uni.label !== 'Alle Module' || !s.uni.icon || s.uni.w < 56 || s.uni.h < 56 || s.uni.top >= s.dock.top) fail(where, 'Universe-Knopf falsch (Name, Symbol, Größe oder nicht über der Leiste): ' + JSON.stringify(s.uni));
+        if (!s.uni || s.uni.label !== 'Alle Module' || !s.uni.icon || s.uni.w < 46 || s.uni.h < 46 || s.uni.top < s.dock.top) fail(where, 'Universe-Knopf falsch (Name, Symbol, Größe oder nicht in der Leiste): ' + JSON.stringify(s.uni));
+        if (!s.suche || s.suche.w < 56 || s.suche.h < 56 || s.suche.left < s.dock.right || s.suche.right > s.vw || s.suche.bg !== 'rgb(200, 245, 49)' || s.suche.kopf) fail(where, 'Suchknopf neben der Leiste falsch oder doppelt im Kopf: ' + JSON.stringify(s.suche));
         if (s.head.token !== Math.round(s.head.barBottom) + 'px' || (!s.head.bleed && s.head.reserved < s.head.barBottom - 1)) fail(where, 'Inhalt beginnt nicht unter dem Kopf: ' + JSON.stringify(s.head));
         if(!s.menuIconsDeferred||!s.dockOriginalInline) fail(where,'Icon-Laden ist nicht menu-lazy bzw Dock inline');
         if(path==='/quant/#/screener'&&s.spriteRequested) fail(where,'Quant Screener lädt ungeöffneten Menü-Sprite');
         if (s.toggle !== 'none') fail(where, 'Menue-Knopf im Kopf doppelt');
         if (s.overflow > 1) fail(where, 'horizontaler Ueberlauf ' + s.overflow + ' px');
-        if (s.dock.left < 0 || s.dock.right > s.vw || s.dock.bottom > s.vh || s.dock.bottom < s.vh - 40) fail(where, 'Leiste ausserhalb ihres Platzes ' + JSON.stringify(s.dock));
+        if (s.dock.left < 0 || s.dock.right > s.vw || s.dock.bottom > s.vh || s.dock.bottom < s.vh - 24) fail(where, 'Leiste ausserhalb ihres Platzes ' + JSON.stringify(s.dock));
         if (s.small) fail(where, s.small + ' Ziele kleiner als 44 px');
         if (s.clipped.length) fail(where, 'abgeschnittene Beschriftung: ' + s.clipped.join(', '));
       }
@@ -258,12 +260,12 @@ for (const [vpName, width, height] of VIEWPORTS) {
       if (k.theme !== scheme) fail(where, 'Schema ' + k.theme + ' statt ' + scheme);
       if (k.info) fail(where, '„i“ oder Datums-Pille noch im Kopf');
       // Menü im Kopf (Owner 22.11.2026): auf Seiten mit Dock ist die KI-Pille 44 px hoch und trägt nur „KI“ (ohne Dachzeile);
-      // rechts folgen Rasterknopf (Hauptmenü) und Suche, das Profil steht als „Ich“ im Dock.
+      // rechts folgt der Rasterknopf (Hauptmenü); die Suche steht neben dem Dock, das Profil steht als „Ich“ im Dock.
       if (!k.ki || k.ki.h !== 44 || k.ki.w < 56 || k.ki.bg !== 'rgb(200, 245, 49)' || k.ki.ink !== 'rgb(16, 19, 24)' || k.ki.label !== 'Vision Universe KI fragen' || k.ki.href !== '/ask/?fokus=1') fail(where, 'KI-Pille falsch: ' + JSON.stringify(k.ki));
       if (!k.big || k.big.t !== 'KI' || k.big.fs < 15 || k.big.fs > 16 || k.big.fw < 800 || k.big.cut) fail(where, '„KI“ in der Pille fehlt, zu klein oder abgeschnitten: ' + JSON.stringify(k.big));
       if (k.small) fail(where, 'Dachzeile „VISION UNIVERSE“ steht mit Dock noch in der Pille');
       if (k.profile) fail(where, 'Profil im Kopf doppelt zu „Ich“ im Dock');
-      if (!k.grid || !k.search || !(k.ki && k.ki.x < k.grid.x && k.grid.x < k.search.x) || k.grid.w < 44 || k.grid.h < 44) fail(where, 'Reihenfolge KI · Menü · Suche falsch oder Rasterknopf zu klein');
+      if (!k.grid || k.search || !(k.ki && k.ki.x < k.grid.x) || k.grid.w < 44 || k.grid.h < 44) fail(where, 'Reihenfolge KI · Menü falsch, Rasterknopf zu klein oder Suche doppelt (steht unten neben der Leiste)');
       if (k.cut || k.toolsOver > 1 || (k.profile && k.profile.r > k.vw) || (k.world && k.world.x < 0)) fail(where, 'Kopf läuft über oder Name abgeschnitten: ' + JSON.stringify(k));
       checks.push({ where, kopf: k, pass: !findings.some((f) => f.where === where) });
     } catch (e) { fail(where, 'Abbruch: ' + e.message.split('\n')[0]); }
@@ -596,8 +598,8 @@ for (const [vpName, width, height] of VIEWPORTS) {
         dock: getComputedStyle(document.getElementById('vu-dock').shadowRoot.querySelector('nav')).backgroundColor, stored: localStorage.getItem('vu-discover-theme-v1'),
         head: document.querySelector('vu-navigation').getAttribute('theme') }));
       if (after.t === before || after.stored !== after.t || after.head !== after.t) fail(where, 'Theme-Wechsel greift nicht: ' + JSON.stringify({ before, after }));
-      // Dunkel: Flaeche des Prototyps (.dock); hell: helle Leiste (Owner 16.11.2026: im Hellen ist alles hell). Deckend seit Owner 12.12.2026. theme-color folgt.
-      const dockWant = after.t === 'dark' ? 'rgb(12, 12, 13)' : 'rgb(255, 255, 255)', barWant = after.t === 'dark' ? '#08080a' : '#ffffff';
+      // Umgekehrter Kontrast (Owner 29.12.2026): dunkle Seite = weisse Leiste, helle Seite = schwarze Leiste. Deckend seit Owner 12.12.2026. theme-color folgt.
+      const dockWant = after.t === 'dark' ? 'rgb(255, 255, 255)' : 'rgb(12, 13, 16)', barWant = after.t === 'dark' ? '#08080a' : '#ffffff';
       if (after.dock !== dockWant) fail(where, 'Leiste nicht in der Flaeche des Schemas (' + after.t + '): ' + after.dock);
       if (after.bar && after.bar.toLowerCase() !== barWant) fail(where, 'theme-color nicht ' + barWant + ': ' + after.bar);
       await pick(before === 'dark' ? 'Dunkel' : 'Hell');
