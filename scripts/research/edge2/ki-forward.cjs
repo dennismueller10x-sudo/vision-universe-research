@@ -33,12 +33,12 @@ function args(argv) {
   return a;
 }
 function ledger(file = LEDGER) { return fs.existsSync(file) ? fs.readFileSync(file, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)) : []; }
-/** Hängt einen Eintrag an; prüft vorher die ganze Kette. */
-function append(entry, file = LEDGER) {
+/** Hängt einen Eintrag an; prüft vorher die ganze Kette. `depot` ist das Etikett des Depots, dem `file` gehört. */
+function append(entry, file = LEDGER, depot = DEPOT) {
   const rows = ledger(file);
   let prev = 'GENESIS';
   for (const r of rows) { const { hash, ...body } = r; if (body.prevHash !== prev || sha(JSON.stringify(body)) !== hash) throw Error('LEDGER_CHAIN_BROKEN at ' + r.seq); prev = hash; }
-  const body = { seq: rows.length + 1, depot: DEPOT, prevHash: prev, recordedAt: new Date().toISOString(), ...entry };
+  const body = { seq: rows.length + 1, depot, prevHash: prev, recordedAt: new Date().toISOString(), ...entry };
   const row = { ...body, hash: sha(JSON.stringify(body)) };
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.appendFileSync(file, JSON.stringify(row) + '\n');
