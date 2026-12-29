@@ -5,7 +5,7 @@
    Das Marktbriefing öffnet weiter über /willkommen/#marktbriefing (Menü „Insights → Marktbriefing“).
    stories.json und news.json werden von Hand gepflegt; die Prüfregeln liegen in validateStories() und validateNews()
    und laufen in willkommen/tests. „Gesehen“ merkt sich der Browser je Video und Fassung (rev).
-   Home ist immer dunkel (kein theme-switch am Rahmen); die gespeicherte Wahl der übrigen Seiten bleibt unberührt. */
+   Home folgt der gemerkten Wahl Hell/Dunkel wie jede Seite, ohne Wahl hell. */
 (function (global) {
   'use strict';
   var BRIEFING = '/willkommen/config/marktbriefing.json', BRIEFING_BASE = 'https://www.visionuniverse.de/marktbriefing/';
@@ -212,7 +212,11 @@
     ACADEMY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9L12 4.5 21.5 9 12 13.5zM6 11v5c3.5 2.7 8.5 2.7 12 0v-5M21.5 9v5.5"/></svg>',
     ZEITUNG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-3 2M8 9h5M8 13h5"/></svg>';
   function glyph(id) { return id === 'atlas' ? SPARK : '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="' + ICONS + id + '"/></svg>'; }
-  function phone(id) { return '<span class="wk-ip"><img src="' + BILD + (AREAS[id].bild || id) + '.webp" width="540" height="1168" alt="" loading="lazy" decoding="async"></span>'; }
+  /* Helle und dunkle Aufnahme; das CSS zeigt die passende, die ausgeblendete lädt der Browser dank lazy nicht. */
+  function phone(id) {
+    var img = function (cls, end) { return '<img class="' + cls + '" src="' + BILD + (AREAS[id].bild || id) + end + '.webp" width="540" height="1168" alt="" loading="lazy" decoding="async">'; };
+    return '<span class="wk-ip">' + img('wk-h', '-hell') + img('wk-d', '') + '</span>';
+  }
   function subs(a) { return '<div class="wk-sub">' + a.sub.map(function (l) { return '<a class="wk-tap" href="' + esc(l[1]) + '">' + esc(l[0]) + CHEV + '</a>'; }).join('') + '</div>'; }
   function groupOf(id) { return GROUPS.filter(function (g) { return g.areas.indexOf(id) >= 0; })[0]; }
   /* Alles folgende Markup entsteht aus den festen Texten oben (AREAS), nichts davon aus fremden Daten. */

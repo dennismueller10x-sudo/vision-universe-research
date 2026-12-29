@@ -111,6 +111,14 @@ test('aktiver Workflow: gleicher Rumpf wie die Vorlage, nur von Hand, Vorpruefun
   assert.match(steps[0], /if:\s*\$\{\{\s*!inputs\.preflight_only\s*\}\}/, 'Upload nur ohne preflight_only');
 });
 
+test('iOS-Version: eine niedrigere als die letzte bricht vor der Freigabe ab, Standard ist zulaessig', () => {
+  const run = (...a) => { try { execFileSync(path.join(app, 'ci/check-ios-version.sh'), a, {stdio: 'pipe'}); return true; } catch { return false; } };
+  for (const [v, ok] of [['0.2.1', true], ['0.2.2', true], ['0.10.0', true], ['1.0.0', true], ['0.1.0', false], ['0.2.0', false], ['', false], ['0.2', false]]) assert.equal(run(v, '0.2.1'), ok, v);
+  const wf = read(path.join(app, 'ci/ios-testflight.workflow.yml.template'));
+  assert.ok(run(wf.match(/marketing_version:[\s\S]*?default: "([^"]+)"/)[1]), 'Standard im Formular');
+  assert.match(wf, /testflight:\s*\n\s+needs: version/);
+});
+
 test('Android: Projekt vorhanden, kein Backup, kein Klartext, Version aus der Pipeline, keine Schluessel', () => {
   const manifest = read(path.join(app, 'android/app/src/main/AndroidManifest.xml'));
   assert.match(manifest, /android:allowBackup="false"/, 'Sitzungs-Token duerfen nicht in Backups wandern');

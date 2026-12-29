@@ -59,7 +59,7 @@ test('Icons, Produktziele und lokale Medien existieren',()=>{
   }
   for(const [id,p] of Object.entries(W.AREAS)){
     if(id!=='atlas')assert(icons.includes('id="'+id+'"'),id+': Icon');
-    assert(existsSync(new URL('assets/einstieg/'+(p.bild||id)+'.webp',root)),id+': Bild der App');
+    for(const s of ['','-hell'])assert(existsSync(new URL('assets/einstieg/'+(p.bild||id)+s+'.webp',root)),id+': Bild der App'+s);
     if(p.video)assert(stories.stories.some(s=>s.id===p.video),id+': Video '+p.video);
     for(const href of [p.href,...p.sub.map(x=>x[1])])assert(existsSync(new URL(href.split(/[#?]/)[0].slice(1)+'index.html',root)),id+': '+href);
   }

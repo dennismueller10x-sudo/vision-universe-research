@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "generated": true,
-  "generated_at_utc": "2026-12-28T06:25:41.274Z",
+  "generated_at_utc": "2026-12-29T06:29:26.967Z",
   "generator": "scripts/universe/build-sec-universe.mjs",
   "description": "SEC-Universum aus dem kanonischen Company Master. NICHT von Hand pflegen - Aenderungen gehoeren in den Master oder in die CIK-Zuordnung. quant/config/sec-universe.json bleibt der handgepflegte Validierungssatz und steht hier an erster Stelle; eine Regression an diesen fuenf Titeln faellt damit weiterhin zuerst auf. Das Feld `cik` ist wie dort ein Hinweis: die Pipeline loest den Ticker gegen die SEC-Ticker-Map auf. Fuer ein generiertes Universum gehoert `--skip-unresolved` dazu - ein Kuerzel, das die SEC nicht kennt, ist hier der Normalfall und kein Konfigurationsfehler.",
   "sources": {
@@ -23,11 +23,11 @@
   "limit": null,
   "limitNote": "Keine Obergrenze. Die Groesse ergibt sich aus dem Master und der CIK-Zuordnung.",
   "totals": {
-    "instrumentsInMaster": 7841,
-    "candidates": 5478,
-    "companies": 5479,
+    "instrumentsInMaster": 7842,
+    "candidates": 5479,
+    "companies": 5480,
     "validationSet": 5,
-    "withDeliveredStockPage": 5170,
+    "withDeliveredStockPage": 5169,
     "excluded": {
       "noCik": 1199,
       "notUs": 0,
@@ -37,10 +37,10 @@
     }
   },
   "requestBudget": {
-    "submissionsRequests": 5479,
-    "companyFactsRequests": 5479,
+    "submissionsRequests": 5480,
+    "companyFactsRequests": 5480,
     "companyFactsRequestsWithBulk": 1,
-    "note": "Zwei Anfragen je Emittent auf dem Einzelweg. Mit --bulk wird die zweite zu EINER Anfrage fuer alle zusammen; die Einreichungsuebersicht bleibt je Emittent, weil es sie als Sammelform nicht gibt. Bei fuenf Anfragen je Sekunde sind 5479 Emittenten rund 18 Minuten reine Anfragezeit.",
+    "note": "Zwei Anfragen je Emittent auf dem Einzelweg. Mit --bulk wird die zweite zu EINER Anfrage fuer alle zusammen; die Einreichungsuebersicht bleibt je Emittent, weil es sie als Sammelform nicht gibt. Bei fuenf Anfragen je Sekunde sind 5480 Emittenten rund 18 Minuten reine Anfragezeit.",
     "rateLimit": "5 Anfragen/s (scripts/quant/sec/http_client.py), die Haelfte der von der SEC genannten Obergrenze."
   },
   "companies": [
@@ -27741,17 +27741,6 @@
       "role": "deliveredStockPage"
     },
     {
-      "ticker": "IRDM",
-      "name": "Iridium Communications Inc.",
-      "cik": "0001418819",
-      "instrumentId": "vu_4bfe432f7ea63e",
-      "exchange": "NASDAQ",
-      "active": true,
-      "cikSource": "sec:company_tickers_exchange",
-      "why": "Traegt heute eine Aktienseite.",
-      "role": "deliveredStockPage"
-    },
-    {
       "ticker": "IREN",
       "name": "IREN Ltd",
       "cik": "0001878848",
@@ -28269,17 +28258,6 @@
       "name": "Janux Therapeutics, Inc.",
       "cik": "0001817713",
       "instrumentId": "vu_744abf0459c802",
-      "exchange": "NASDAQ",
-      "active": true,
-      "cikSource": "sec:company_tickers_exchange",
-      "why": "Traegt heute eine Aktienseite.",
-      "role": "deliveredStockPage"
-    },
-    {
-      "ticker": "JATT",
-      "name": "Jatt II Acquisition",
-      "cik": "0002112446",
-      "instrumentId": "vu_4c253346177928",
       "exchange": "NASDAQ",
       "active": true,
       "cikSource": "sec:company_tickers_exchange",
@@ -33860,17 +33838,6 @@
       "role": "deliveredStockPage"
     },
     {
-      "ticker": "MKTX",
-      "name": "Marketaxess Holdings Inc",
-      "cik": "0001278021",
-      "instrumentId": "vu_4fff01bf9b2050",
-      "exchange": "NASDAQ",
-      "active": true,
-      "cikSource": "sec:company_tickers_exchange",
-      "why": "Traegt heute eine Aktienseite.",
-      "role": "deliveredStockPage"
-    },
-    {
       "ticker": "MKZR",
       "name": "MacKenzie Realty Capital, Inc.",
       "cik": "0001550913",
@@ -37695,6 +37662,17 @@
         "NTWOU",
         "NTWOW"
       ],
+      "role": "deliveredStockPage"
+    },
+    {
+      "ticker": "NTZ",
+      "name": "Natuzzi S P A",
+      "cik": "0000900391",
+      "instrumentId": "vu_913749dec65cda",
+      "exchange": "NYSE",
+      "active": true,
+      "cikSource": "sec:company_tickers_exchange",
+      "why": "Traegt heute eine Aktienseite.",
       "role": "deliveredStockPage"
     },
     {
@@ -55639,6 +55617,17 @@
       "role": "deliveredStockPage"
     },
     {
+      "ticker": "VRSA",
+      "name": "Versa Bancorp",
+      "cik": "0002100848",
+      "instrumentId": "vu_90ff15e730de99",
+      "exchange": "NASDAQ",
+      "active": true,
+      "cikSource": "sec:company_tickers_exchange",
+      "why": "Traegt heute eine Aktienseite.",
+      "role": "deliveredStockPage"
+    },
+    {
       "ticker": "VRSK",
       "name": "Verisk Analytics, Inc.",
       "cik": "0001442145",
@@ -60811,6 +60800,17 @@
       "role": "universe"
     },
     {
+      "ticker": "IRDM",
+      "name": "Iridium Communications Inc.",
+      "cik": "0001418819",
+      "instrumentId": "vu_4bfe432f7ea63e",
+      "exchange": "NASDAQ",
+      "active": true,
+      "cikSource": "sec:company_tickers_exchange",
+      "why": "Aus dem Company Master; US-Emittent mit CIK.",
+      "role": "universe"
+    },
+    {
       "ticker": "ITGR",
       "name": "Integer Holdings",
       "cik": "0001114483",
@@ -60827,6 +60827,17 @@
       "cik": "0002039058",
       "instrumentId": "vu_e73a29e7815e64",
       "exchange": "NYSE",
+      "active": true,
+      "cikSource": "sec:company_tickers_exchange",
+      "why": "Aus dem Company Master; US-Emittent mit CIK.",
+      "role": "universe"
+    },
+    {
+      "ticker": "JATT",
+      "name": "Jatt II Acquisition",
+      "cik": "0002112446",
+      "instrumentId": "vu_4c253346177928",
+      "exchange": "NASDAQ",
       "active": true,
       "cikSource": "sec:company_tickers_exchange",
       "why": "Aus dem Company Master; US-Emittent mit CIK.",
@@ -61218,6 +61229,17 @@
       "role": "universe"
     },
     {
+      "ticker": "MKTX",
+      "name": "Marketaxess Holdings Inc",
+      "cik": "0001278021",
+      "instrumentId": "vu_4fff01bf9b2050",
+      "exchange": "NASDAQ",
+      "active": true,
+      "cikSource": "sec:company_tickers_exchange",
+      "why": "Aus dem Company Master; US-Emittent mit CIK.",
+      "role": "universe"
+    },
+    {
       "ticker": "MLEC",
       "name": "Moolec Science",
       "cik": "0001937737",
@@ -61342,17 +61364,6 @@
       "cik": "0001881592",
       "instrumentId": "vu_312f41751f82ff",
       "exchange": "NASDAQ",
-      "active": true,
-      "cikSource": "sec:company_tickers_exchange",
-      "why": "Aus dem Company Master; US-Emittent mit CIK.",
-      "role": "universe"
-    },
-    {
-      "ticker": "NTZ",
-      "name": "Natuzzi S P A",
-      "cik": "0000900391",
-      "instrumentId": "vu_913749dec65cda",
-      "exchange": "NYSE",
       "active": true,
       "cikSource": "sec:company_tickers_exchange",
       "why": "Aus dem Company Master; US-Emittent mit CIK.",
