@@ -87,9 +87,9 @@ test('Insights and Portfolios carry the dock: News leads to a page with the glob
     assert.equal(dockActive(loc(url)), 'news', url);
     assert.equal(PRODUCTS.filter(p => p.match(loc(url).pathname, loc(url))).length, 0, url + ': kein Produkt, keine Reiterzeile der Shell');
   }
-  for (const url of ['/news/', '/', '/konto/anmelden/', '/konto/abo/', '/preise/', '/infos/', '/dashboard/']) assert.equal(dockPage(loc(url)), false, url);
-  // Aktienzentrale, Analysten und Reels: der Rahmen fordert das Dock selbst an (dockSelf, Owner 29.12.2026), keine Reiterzeile
-  for (const url of ['/aktie/#/NVDA', '/aktie/#/NVDA/analyse', '/analysten/', '/reels/']) { assert.equal(dockPage(loc(url)), true, url); assert.equal(dockActive(loc(url)), null, url); }
+  for (const url of ['/', '/konto/anmelden/', '/konto/tarife/', '/konto/abo/', '/konto/admin/tarife/', '/preise/', '/etf/', '/status/']) assert.equal(dockPage(loc(url)), false, url);
+  // Grundregel (Owner 29.12.2026): jede Seite mit dem Kopf des Rahmens traegt das Dock; wo keine Seite es anfordert, tut es der Rahmen (dockSelf)
+  for (const url of ['/aktie/#/NVDA', '/aktie/#/NVDA/analyse', '/analysten/', '/reels/', '/news/', '/ask/', '/academy/', '/infos/', '/dashboard/', '/screener/europa/']) { assert.equal(dockPage(loc(url)), true, url); assert.equal(dockActive(loc(url)), null, url); }
   assert.match(source, /if\(dockSelf\(location\)\)dockBus\.requested=true;/);
   // Jede erzeugte Insights-Seite laedt die Shell und fordert danach das Dock an; der Erzeuger schreibt die Zeile
   const request = '<script src="/assets/site-navigation.js"></script><script>if(window.VUNavigation)window.VUNavigation.dock({});</script>';

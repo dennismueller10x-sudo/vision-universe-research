@@ -139,14 +139,20 @@
       sie, meldet WebKit touchcancel. So loest nie beides zugleich aus. */
   function edgeSwipe(dx, dy, ms, width) { return dx > 0 && dx > Math.abs(dy) * 1.2 && (dx >= width * 0.35 || dx >= width * 0.1 && dx / Math.max(ms, 1) > 0.6); }
   /** Sichtbarer Zurueck-Knopf im Kopf (Owner 29.12.2026: Aktie und News boten in der App nur die Geste). Nicht auf Home. */
+  var ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
   function backButton() {
     var shell = w.document.querySelector('vu-navigation'), row = shell && shell.shadowRoot && shell.shadowRoot.querySelector('.row');
-    if (!row) return;
-    var b = row.querySelector('.vu-back'), show = !/^\/willkommen\/$/.test(w.location.pathname);
+    var show = !/^\/willkommen\/$/.test(w.location.pathname), kopf = row && w.getComputedStyle(shell.shadowRoot.querySelector('header')).display !== 'none';
+    if (!kopf) {   // Seiten ohne Kopf des Rahmens (Startseite, Preise): derselbe Knopf schwebt unten links
+      if (!show || w.document.querySelector('.vu-back-float')) return;
+      var f = w.document.createElement('button'); f.type = 'button'; f.className = 'vu-back-float' + (w.location.pathname === '/' ? ' is-start' : ''); f.setAttribute('aria-label', 'Zurück');
+      f.innerHTML = ARROW; f.addEventListener('click', function () { back(); changedLater(); }); w.document.body.append(f); return;
+    }
+    var b = row.querySelector('.vu-back');
     if (!b) {
       if (!show) return;
       b = w.document.createElement('button'); b.type = 'button'; b.className = 'hb vu-back'; b.setAttribute('aria-label', 'Zurück');
-      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+      b.innerHTML = ARROW;
       b.addEventListener('click', function () { back(); changedLater(); });
       var fit = w.document.createElement('style'); fit.textContent = '@media(max-width:520px){.vu-back~.brand img{width:min(104px,26vw)!important}}@media(max-width:350px){.vu-back~.mod .mi{display:none}.vu-back~.mod{padding-left:12px}}'; shell.shadowRoot.append(fit);
       row.prepend(b); w.document.documentElement.setAttribute('data-vu-back', '');

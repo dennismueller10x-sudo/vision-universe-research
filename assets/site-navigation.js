@@ -176,7 +176,7 @@
       active: loc => loc.pathname === '/fundamental/' ? ({'': 'fundamental', ranglisten: 'ranglisten', entdecken: 'ranglisten', branchen: 'branchen', methodik: 'methodik'}[hashPart(loc, 0)] || null) : null},
     /* Technical: eigenes Produkt. #/chart/<TICKER> ist das Chart Studio einer Aktie; ohne Kuerzel die Auswahl.
        Der Chart-Eintrag zeigt per dock({hrefs:{chart}}) auf die zuletzt geoeffnete Aktie (technical/app.js). */
-    {id: 'technical', label: 'Technical', match: p => p.startsWith('/technical/'),
+    {id: 'technical', label: 'Technical', match: p => p.startsWith('/technical/'), self: p => p.startsWith('/technical/ideen/'),
       items: [['technical','Technical','/technical/#/','technical'],['screener','Screener','/technical/#/screener','screener'],['chart','Chart','/technical/#/chart','signals','Chart Studio'],['muster','Muster','/technical/#/muster','table']],
       /* Redesign 2027 (T05): „Muster“ ersetzt „Methodik“; #/methodik zeigt dieselbe Seite. */
       active: loc => loc.pathname === '/technical/' ? ({'': 'technical', screener: 'screener', chart: 'chart', muster: 'muster', methodik: 'muster'}[hashPart(loc, 0)] || null) : null},
@@ -226,9 +226,16 @@
   const DOCK = [['home','Home','/willkommen/','home'],['discover','Discover','/discover/#/','discover'],['news','News','/insights/','insights'],['ich','Ich','/mein-dashboard/','person']];
   /* Seiten ausserhalb der Produkte, die das Dock tragen, wenn sie es anfordern (ohne Reiterzeile): Insights, das Ziel des Platzes „News“. */
   const dockPage = loc => loc.pathname.startsWith('/insights/') || dockSelf(loc);
-  /* Seiten ohne Produkt, auf denen der Rahmen das Dock selbst anfordert: Aktienzentrale, Analysten, Reels (Owner 29.12.2026: auf der
-     Aktienseite fehlte die Leiste, von dort fuehrte kein Knopf nach Hause). */
-  const dockSelf = loc => /^\/(aktie|analysten|reels)\//.test(loc.pathname);
+  /* Grundregel (Owner 29.12.2026: „Wollen wir das nicht grundsätzlich so machen?“): jede Seite mit dem Kopf des Rahmens traegt das Dock.
+     Der Rahmen fordert es sofort an, nicht erst die Seite nach dem Laden ihrer Daten (Screener und Reports standen sonst ohne Leiste da,
+     wenn die Daten ausblieben); dock({active, hrefs, badges}) der Seite ergaenzt weiter. Ausgenommen:
+     Anmeldung, Bestellweg und Verwaltung unter /konto/ (Fokus; „Mein Bereich“ regelt es selbst), die oeffentliche Startseite mit Preisen
+     interne Seiten und das ETF-Archiv /etf/ (eigene Leiste am selben Platz). no-dock und menu-only gelten weiter. */
+  const dockSelf = loc => {
+    const p = loc.pathname, product = PRODUCTS.find(x => x.match(p, loc));
+    if (product) return product.id !== 'mein';
+    return !/^\/($|konto\/|preise\/|website2?\/|landing\/|brand-media\/|studio\/|social\/|status\/|etf\/|offline)/.test(p);
+  };
   const dockActive = loc => { const p = loc.pathname; return p.startsWith('/willkommen/') ? 'home' : p.startsWith('/discover/') ? 'discover' : p.startsWith('/insights/') ? 'news' : p.startsWith('/mein-dashboard/') || p.startsWith('/konto/') ? 'ich' : null; };
   /* Reiter eines Produkts: Leistenplaetze in ihrer Reihenfolge, dann die uebrigen Eintraege der Menuegruppe; gleiches Ziel nur
      einmal (/quant/ und /quant/#/ sind dieselbe Seite). Reiter aus der Menuegruppe tragen keine id. */

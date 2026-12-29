@@ -9,7 +9,8 @@ import assert from 'node:assert/strict';
 const {chromium} = createRequire(import.meta.url)('playwright');
 const arg = (k, d) => process.argv.find(a => a.startsWith('--' + k + '='))?.slice(k.length + 3) || d;
 const root = fileURLToPath(new URL('../../', import.meta.url)), ORIGIN = 'https://research.visionuniverse.de', START = '/willkommen/';
-const ROUTES = arg('routes', '/discover/#/,/discover/#/welten,/quant/,/quant/#/aktie/NVDA,/technical/#/,/fundamental/#/ranglisten,/supertrader/strategies/,/elliott/#/NVDA,/hedgefonds/#/investoren,/screener/?view=results,/vorsorge/#/etfs,/portfolios/#/quant,/insights/,/insights/magazin/,/reports/#/themen,/reels/,/analysten/,/news/,/ask/,/aktie/#/NVDA').split(',');
+const ROUTES = arg('routes', '/discover/#/,/discover/#/welten,/quant/,/quant/#/aktie/NVDA,/technical/#/,/fundamental/#/ranglisten,/supertrader/strategies/,/elliott/#/NVDA,/hedgefonds/#/investoren,/screener/?view=results,/vorsorge/#/etfs,/portfolios/#/quant,/insights/,/insights/magazin/,/reports/#/themen,/reels/,/analysten/,/news/,/ask/,/aktie/#/NVDA,/academy/,/infos/,/technical/ideen/,/supertrader/,/preise/,/etf/,/,/konto/tarife/').split(',');
+const OHNE_LEISTE = /^\/(preise|etf|status|konto\/(tarife|kuendigen))\/|^\/$/;   // Ausnahmen der Grundregel, scripts/NAVIGATION.md
 const TYPES = {js: 'text/javascript', mjs: 'text/javascript', css: 'text/css', html: 'text/html; charset=utf-8', json: 'application/json', svg: 'image/svg+xml', png: 'image/png', webp: 'image/webp', woff2: 'font/woff2'};
 async function serve(route, base) {
   let path = decodeURIComponent(new URL(route.request().url()).pathname); if (path.endsWith('/')) path += 'index.html';
@@ -54,6 +55,9 @@ for (const api of [true, false]) {
   const mode = api ? 'api' : 'alt'; if (arg('only', mode) !== mode) continue;
   for (const route of ROUTES) jobs.push([`${mode} ${route}`, api, async t => {
     await t.open(route); const there = t.at(); assert.notEqual(there, START);
+    const knopf = t.frame.locator('vu-navigation .vu-back:visible, .vu-back-float:visible'); await knopf.first().waitFor(); assert.equal(await knopf.count(), 1, 'genau ein Zurueck-Knopf');
+    if (!OHNE_LEISTE.test(there)) await t.frame.locator('#vu-dock').waitFor({state: 'attached'});
+    await knopf.click(); await t.settle(); assert.equal(t.at(), START, 'Knopf zurueck'); await t.swipe('forward'); assert.equal(t.at(), there);
     await t.swipe('back'); assert.equal(t.at(), START, 'zurueck'); await t.swipe('forward'); assert.equal(t.at(), there, 'vor');
   }]);
   jobs.push([`${mode} vier Ebenen zurueck und vor`, api, async t => {

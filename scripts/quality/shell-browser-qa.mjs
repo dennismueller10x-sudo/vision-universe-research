@@ -282,7 +282,7 @@ for (const [vpName, width, height] of VIEWPORTS) {
     } catch (e) { fail(where, 'Abbruch: ' + e.message.split('\n')[0]); }
   }
   // Seiten ohne Dock: der Kopf traegt den Menue-Knopf selbst und passt in jede Breite.
-  for (const path of ['/news/', '/willkommen/', '/konto/', '/ask/']) {
+  for (const path of ['/konto/anmelden/', '/willkommen/', '/konto/']) {
     const where = `kopf ohne Leiste ${path} @${vpName}`;
     await fresh();
     try {
