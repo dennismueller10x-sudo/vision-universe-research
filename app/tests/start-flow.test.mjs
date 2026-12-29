@@ -1,4 +1,4 @@
-// Startablauf (Strang AA): ohne Sitzung die native Maske, mit Sitzung die Willkommensseite; Web-Anmeldeseite nie zuerst.
+// Startablauf (Strang AA): erst die Sitzung, dann immer der Einstieg (Owner 29.12.2026); von dort Home oder native Maske, Web-Anmeldeseite nie zuerst.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -16,22 +16,22 @@ const fakeAuth = ({saved = false, throws = false, hang = false, rejectRefresh = 
   }};
 };
 
-test('App ohne Sitzung: Maske zuerst (Tor), "Spaeter anmelden" moeglich', async () => {
-  assert.deepEqual(await startFlow({native: true, auth: fakeAuth()}), {signedIn: false, gate: true, view: 'account'});
+test('App ohne Sitzung: Einstieg, dahinter die Maske (Tor)', async () => {
+  assert.deepEqual(await startFlow({native: true, auth: fakeAuth()}), {signedIn: false, gate: true, view: 'einstieg'});
 });
-test('App mit gespeicherter Sitzung: Willkommensseite, kein Tor', async () => {
-  assert.deepEqual(await startFlow({native: true, auth: fakeAuth({saved: true})}), {signedIn: true, gate: false, view: 'start'});
+test('App mit gespeicherter Sitzung: Einstieg, kein Tor', async () => {
+  assert.deepEqual(await startFlow({native: true, auth: fakeAuth({saved: true})}), {signedIn: true, gate: false, view: 'einstieg'});
 });
-test('Biometrie an: Refresh wird erzwungen; abgelehnt -> Maske', async () => {
+test('Biometrie an: Refresh wird erzwungen; abgelehnt -> Tor', async () => {
   const a = fakeAuth({saved: true, rejectRefresh: true});
   const r = await startFlow({native: true, auth: a, biometricEnabled: true});
-  assert.deepEqual(a.calls, [{forceRefresh: true}]); assert.equal(r.view, 'account');
-  assert.equal((await startFlow({native: true, auth: fakeAuth({saved: true}), biometricEnabled: true})).view, 'start');
+  assert.deepEqual(a.calls, [{forceRefresh: true}]); assert.equal(r.gate, true);
+  assert.equal((await startFlow({native: true, auth: fakeAuth({saved: true}), biometricEnabled: true})).gate, false);
 });
-test('Speicherfehler oder haengender Speicher blockieren den Start nicht und fuehren zur Maske', async () => {
-  assert.equal((await startFlow({native: true, auth: fakeAuth({throws: true})})).view, 'account');
+test('Speicherfehler oder haengender Speicher blockieren den Start nicht und fuehren zum Tor', async () => {
+  assert.equal((await startFlow({native: true, auth: fakeAuth({throws: true})})).gate, true);
   const t = Date.now();
-  assert.equal((await startFlow({native: true, auth: fakeAuth({hang: true}), timeoutMs: 30})).view, 'account');
+  assert.equal((await startFlow({native: true, auth: fakeAuth({hang: true}), timeoutMs: 30})).gate, true);
   assert.ok(Date.now() - t < 1000);
 });
 test('Kein App-Kontext (Browser-Entwicklung): nie das Tor', async () => {
