@@ -54,6 +54,21 @@ class SuccessorMergeTest(unittest.TestCase):
         keys = [(r["accn"], r.get("start"), r["end"], r["fy"], r["fp"], r["form"], r["val"]) for r in rows]
         self.assertEqual(len(keys), len(set(keys)))
 
+    def test_pit_build_reads_the_old_number_when_the_new_one_has_no_report_yet(self):
+        # Sysco 16.12.2026: neue Nummer ohne Datei im Sammelarchiv; ohne Zusammenfuehrung fiel die Aktie aus der Tafel
+        from quant.portfolio.build_pit_fundamentals import build_one, mit_vorgaengern
+        alt, neu = "2000000066", "2000000067"
+        entry = {"tickers": ["SUCC"], "securityIds": ["ref_SUCC"], "name": "Successor"}
+        nur_alt = dict(mit_vorgaengern(iter([(alt, self.predecessor)]), {neu: [alt]}))
+        self.assertEqual(set(nur_alt), {alt, neu})
+        kind, text = build_one(neu, nur_alt[neu], entry, 25)
+        self.assertEqual(kind, "OK")
+        self.assertTrue(json.loads(text)["annual"]["revenue"])
+        beide = dict(mit_vorgaengern(iter([(neu, self.successor), (alt, self.predecessor)]), {neu: [alt]}))
+        self.assertEqual(beide[neu], consumer.merge_company_facts(self.successor, [self.predecessor]))
+        self.assertIs(beide[alt], self.predecessor)
+        self.assertEqual(dict(mit_vorgaengern(iter([]), {neu: [alt]})), {})
+
     def test_config_is_evidenced_and_loads(self):
         cfg = json.loads((ROOT / "quant/config/sec-successor-issuers.json").read_text(encoding="utf-8"))
         for successor, entry in cfg["successors"].items():
