@@ -1,4 +1,5 @@
-/* Einstieg: Startbildschirm und Führung (Prototyp vom Owner freigegeben, 28.12.2026). Immer dunkel, ein Foto der Erde als Grund.
+/* Einstieg: Startbildschirm und Führung (Prototyp vom Owner freigegeben, 28.12.2026). Hell ist der Standard (Abschnitt am
+   Ende), die Grundregeln tragen Dunkel mit dem Foto der Erde.
    Dieselbe Datei gilt unter / und in der nativen App (app/www/einstieg/, vom Build kopiert). */
 @font-face{font-family:Inter;src:url(/assets/fonts/inter-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
 .es,.es *{box-sizing:border-box}
@@ -100,4 +101,23 @@ html.es-tour-offen .es-ft{display:none}
   .es-ph{height:100%;margin:0;align-items:center}.es-pair{padding:0;--w:min(40cqw,calc((100cqh - 24px)*600/1298))}
   .es-top{padding-inline:32px}.es-tour .es-foot{max-width:520px;padding-bottom:28px}
 }
+/* Hell (Standard, Owner 29.12.2026): weißer Grund, der in zartes Grün läuft, schwarze Schrift; Neongrün nur als Fläche oder Strich.
+   Dunkel gilt nur mit html[data-theme=dark]. Die native App hat kein data-theme und zeigt den Einstieg hell. */
+:root[data-theme=dark] .es-h,:root:not([data-theme=dark]) :is(.es-d,.es-bg){display:none}
+:root:not([data-theme=dark]) .es{background:linear-gradient(#fff,#f4f6ee 60%,#e6f3b8);color:#08080a}
+:root:not([data-theme=dark]) .es :focus-visible{outline-color:#08080a}
+:root:not([data-theme=dark]) .es :is(.hd-logo,.es-logo) img{filter:brightness(0)}
+:root:not([data-theme=dark]) .es .es-menu{background:#ececec!important}
+:root:not([data-theme=dark]) .es-start :is(h1,h2){position:relative;z-index:0}
+:root:not([data-theme=dark]) .es-start :is(h1,h2) .es-neon{color:inherit}
+:root:not([data-theme=dark]) .es-neon svg{z-index:-1;top:72%;color:var(--es-neon)}:root:not([data-theme=dark]) .es-neon path{stroke-width:12px}
+:root:not([data-theme=dark]) .es-trio small{color:#4d5258}
+:root:not([data-theme=dark]) .es a.es-btn--l{background:#fff;color:#08080a;box-shadow:inset 0 0 0 1.5px #08080a}
+:root:not([data-theme=dark]) .es-bars i{background:rgba(0,0,0,.14)}:root:not([data-theme=dark]) .es-bars .is-on{background:#08080a}
+:root:not([data-theme=dark]) .es button.es-skip{color:#33373c}
+:root:not([data-theme=dark]) .es-k{width:max-content;padding:3px 11px!important;border-radius:99px;background:var(--es-neon);color:#08080a}
+:root:not([data-theme=dark]) .es-s{color:#3d4247}
+:root:not([data-theme=dark]) .es-names li{background:#fff;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}:root:not([data-theme=dark]) .es-names svg{color:inherit}
+:root:not([data-theme=dark]) .es-ip{background:#fff;box-shadow:0 0 0 1.5px #c9ced4,0 0 0 4px #14171c,0 0 0 5px #6f7780,0 18px 34px rgba(20,26,10,.24)}
+:root:not([data-theme=dark]) .es-ft{background:#f3f3f3;color:#3d4247}:root:not([data-theme=dark]) .es-ft :is(h2,a:hover){color:#08080a}
 @media(prefers-reduced-motion:reduce){.es *{animation:none!important;transition:none!important}}
