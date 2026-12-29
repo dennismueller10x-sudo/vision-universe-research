@@ -1,37 +1,37 @@
 {
  "schemaVersion": "geldfluss-1.1.0",
  "method": "geldfluss-m1",
- "generatedAt": "2026-12-26T05:02:14Z",
+ "generatedAt": "2026-12-29T05:02:06Z",
  "source": "SEC EDGAR XBRL (10-K, 20-F, 40-F, 10-Q): Rechenstruktur, Werte und Bezeichnungen der Berichte",
  "shardBy": "core/identity.js#shardKey",
  "rows": "rows/<shardKey>.json",
  "counts": {
-  "universe": 5267,
+  "universe": 5266,
   "withCik": 5251,
-  "withFlow": 3656,
-  "skipped": 1595,
-  "unchanged": 5024,
-  "rebuilt": 227,
+  "withFlow": 3654,
+  "skipped": 1597,
+  "unchanged": 5020,
+  "rebuilt": 231,
   "errors": 0,
   "deferred": 0,
-  "requests": 5311,
+  "requests": 5329,
   "labelsWithoutGerman": 628,
-  "latestFilings": 5185,
-  "latestFilingsAnnual": 5024,
-  "latestFilingsQuarter": 4190
+  "latestFilings": 5184,
+  "latestFilingsAnnual": 5023,
+  "latestFilingsQuarter": 4188
  },
  "validation": {
   "mode": "SEC-Frames",
-  "referenceValues": 83713,
+  "referenceValues": 83728,
   "tolerance": 0.02,
   "removed": 0,
   "mismatches": {}
  },
  "skippedReasons": {
-  "keine Jahreswerte nach US-GAAP (z. B. IFRS-Bericht)": 545,
+  "keine Jahreswerte nach US-GAAP (z. B. IFRS-Bericht)": 546,
   "Abgleich mit der SEC: Ergebnis weicht ab": 311,
   "Abgleich mit der SEC: Umsatz weicht ab": 252,
-  "kein Jahresbericht (10-K, 20-F, 40-F)": 227,
+  "kein Jahresbericht (10-K, 20-F, 40-F)": 228,
   "keine Jahreswerte (kein 10-K nach US-GAAP)": 115,
   "keine Berechnungsstruktur im Bericht": 78,
   "Einnahmenseite nur als Zwischensumme berichtet": 51,
@@ -6158,7 +6158,7 @@
   "MCRP": {
    "grund": "keine Jahreswerte nach US-GAAP (z. B. IFRS-Bericht)",
    "basis": {
-    "K0": "0001213900-25-040772"
+    "K0": "0001213900-26-132797"
    }
   },
   "MDA": {
@@ -6972,6 +6972,13 @@
     "K0": "0001493152-26-026334",
     "K2": "0001493152-24-035017",
     "Q": "0001437749-26-032722"
+   }
+  },
+  "NTZ": {
+   "grund": "keine Jahreswerte nach US-GAAP (z. B. IFRS-Bericht)",
+   "basis": {
+    "K0": "0001193125-26-226962",
+    "K2": "0000950170-24-050376"
    }
   },
   "NU": {
@@ -10477,6 +10484,10 @@
     "K0": "0001193125-26-295158",
     "K2": "0000950170-24-099115"
    }
+  },
+  "VRSA": {
+   "grund": "kein Jahresbericht (10-K, 20-F, 40-F)",
+   "basis": {}
   },
   "VRXA": {
    "grund": "keine Jahreswerte nach US-GAAP (z. B. IFRS-Bericht)",
