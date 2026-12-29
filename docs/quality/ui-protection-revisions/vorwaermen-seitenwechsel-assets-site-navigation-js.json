@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-29",
+  "pr": 3357,
+  "ownerApproval": "Owner 29.12.2026: Owner-Freigabe UI-Schutz für assets/site-navigation.js: Das Vorwärmen der Produktseiten (warmCode) hält beim Start eines Seitenwechsels an, bricht seine laufenden Hintergrund-Abrufe ab und startet keine weiteren; Navigation, Menü, Aussehen und alle übrigen Funktionen bleiben unverändert.",
+  "file": "assets/site-navigation.js",
+  "from": "409beb2a73d8ed532bc86c34547ea6c096561cd002af477fda019ba1ae9cf544",
+  "to": "5022d0338c7b664dfd114c51a73bcc0081aa709432b82e9591291338dfe66336",
+  "scope": "warmCode hält beim Start eines Seitenwechsels an (navigate/beforeunload, AbortController); behebt die Seitenfehler der Europa-QA auf WebKit/iPhone (Monitor-Lauf 52393707855). Keine Score- oder Bewertungslogik berührt."
+}

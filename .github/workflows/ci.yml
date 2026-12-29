@@ -999,6 +999,15 @@ jobs:
           node scripts/discover/browser-qa-direct.mjs --release "$RUNNER_TEMP/discover-release" --engine chromium --out /tmp/discover-evidence/direct || chromium_status=$?
           node scripts/discover/browser-qa-direct.mjs --release "$RUNNER_TEMP/discover-release" --engine webkit --out /tmp/discover-evidence/direct || webkit_status=$?
           test "$chromium_status" -eq 0 && test "$webkit_status" -eq 0
+      - name: Europa-Kontinuitaet auf WebKit/iPhone gegen den Release (kein Abruf endet als Seitenfehler)
+        # Monitor-Lauf 52393707855 (europe-discover, 38 Seitenfehler): Seitenwechsel mitten in site-navigation.js#warmCode.
+        # Dieselbe Pruefung wie der Monitor, lokal gegen den Release dieses PRs; ohne den Fix 11 Seitenfehler (Lauf 52496399479).
+        env:
+          NODE_PATH: /tmp/discover-qa-deps/node_modules
+        run: |
+          node scripts/ci/static-server.mjs --dir="$RUNNER_TEMP/discover-release" --port=8798 > /tmp/discover-evidence/warm-server.log 2>&1 &
+          sleep 2
+          QA_URL=http://127.0.0.1:8798 QA_ENGINE=webkit-iphone13 QA_OUT=/tmp/discover-evidence/europe-continuity node scripts/discover/europe-continuity-live-qa.mjs
       - name: Preserve screenshot and test evidence
         if: always()
         uses: actions/upload-artifact@v4
