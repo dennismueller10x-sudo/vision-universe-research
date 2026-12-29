@@ -94,7 +94,7 @@ async function main() {
           openDetailsWithContent: [...document.querySelectorAll('.sf-host details[open]')].filter((d) => d.querySelector('.vu-more-body')?.textContent.trim().length > 10).length,
           preview: !!document.querySelector('.sf-preview'), provenance: /Datenherkunft und Aktualität/.test(txt), limitsStrong: document.querySelectorAll('.sf-limits[data-strong="true"]').length,
           empty: !!document.querySelector('.sf-empty'), asOfVisible: /\d{2}\.\d{2}\.\d{4}/.test(txt),
-          dock: !!(r && r.height > 0 && r.bottom <= innerHeight + 1 && dock.querySelectorAll('a').length === 4), chart: !!document.querySelector('.sf-host .st-chart svg path'),
+          dock: !!(r && r.height > 0 && r.bottom <= innerHeight + 1 && dock.querySelectorAll('a').length === 3), chart: !!document.querySelector('.sf-host .st-chart svg path'),
         };
       }, mobile);
       if (m.overflow > 1) errors.push(`horizontaler Überlauf ${m.overflow}px`);
