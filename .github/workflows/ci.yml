@@ -999,8 +999,10 @@ jobs:
         run: |
           node scripts/ci/static-server.mjs --dir="$RUNNER_TEMP/discover-release" --port=8799 > /tmp/diag-server.log 2>&1 &
           sleep 3
-          QA_URL=http://127.0.0.1:8799 QA_ENGINE=webkit-iphone13 QA_OUT=/tmp/discover-evidence/continuity node scripts/discover/europe-continuity-live-qa.mjs 2>&1 | tail -5 || true
-          for f in /tmp/discover-evidence/continuity/*.json; do echo "CONTDIAG $f $(node -e "const d=require('$f');console.log(JSON.stringify({passed:d.passed,pageErrors:(d.pageErrors||[]).slice(0,40),providerRequests:d.providerRequests,failure:String(d.failure||'').slice(0,300)}))")"; done || true
+          for v in europe-continuity-live-qa qa-diag-noroute qa-diag-nowarm; do
+            QA_URL=http://127.0.0.1:8799 QA_ENGINE=webkit-iphone13 QA_OUT=/tmp/discover-evidence/$v node scripts/discover/$v.mjs > /tmp/$v.log 2>&1 || true
+            for f in /tmp/discover-evidence/$v/*.json; do echo "CONTDIAG $v $(node -e "const d=require('$f');console.log(JSON.stringify({file:'$f',passed:d.passed,n:(d.pageErrors||[]).length,pageErrors:(d.pageErrors||[]).slice(0,6)}))")"; done || true
+          done
       - name: Preserve screenshot and test evidence
         if: always()
         uses: actions/upload-artifact@v4
