@@ -31,11 +31,11 @@ I = np.zeros(n)
 def hit(at, g=1.0):
     x = impact(); i = int(max(0, at) * sr); m = max(0, min(len(x), n - i)); I[i:i + m] += g * x[:m]
 hit(0.0, 1.0)
-for e in SC[1:6]: hit(e, .7); add(whoosh(), e - .35, .5)
-hit(SC[6] + .05, 1.0)
+for e in SC[1:-1]: hit(e, .7); add(whoosh(), e - .35, .5)
+hit(SC[-1] + .05, 1.0)
 R = reverb(I[:n]); fx[:len(R)] += R[:n] * .8; fx += I * .5
 for e in (SC[1], SC[3]): add(riser(.9), e - .9, .3)
-add(riser(.8), SC[6] - .75, .42)
+add(riser(.8), SC[-1] - .75, .42)
 for name, at in EV.items(): add(tick(1300 + (sum(map(ord, name)) % 5) * 120), at, .5)
 fx *= .9 / max(1e-6, np.max(np.abs(fx)))
 w = wave.open(sys.argv[2], "w"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr)

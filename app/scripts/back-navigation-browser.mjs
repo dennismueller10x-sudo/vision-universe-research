@@ -9,7 +9,8 @@ import assert from 'node:assert/strict';
 const {chromium} = createRequire(import.meta.url)('playwright');
 const arg = (k, d) => process.argv.find(a => a.startsWith('--' + k + '='))?.slice(k.length + 3) || d;
 const root = fileURLToPath(new URL('../../', import.meta.url)), ORIGIN = 'https://research.visionuniverse.de', START = '/willkommen/';
-const ROUTES = arg('routes', '/discover/#/,/discover/#/welten,/quant/,/quant/#/aktie/NVDA,/technical/#/,/fundamental/#/ranglisten,/supertrader/strategies/,/elliott/#/NVDA,/hedgefonds/#/investoren,/screener/?view=results,/vorsorge/#/etfs,/portfolios/#/quant,/insights/,/insights/magazin/,/reports/#/themen,/reels/,/analysten/,/news/,/ask/,/aktie/#/NVDA').split(',');
+const ROUTES = arg('routes', '/discover/#/,/discover/#/welten,/quant/,/quant/#/aktie/NVDA,/technical/#/,/fundamental/#/ranglisten,/supertrader/strategies/,/elliott/#/NVDA,/hedgefonds/#/investoren,/screener/?view=results,/vorsorge/#/etfs,/portfolios/#/quant,/insights/,/insights/magazin/,/reports/#/themen,/reels/,/analysten/,/news/,/ask/,/aktie/#/NVDA,/academy/,/infos/,/technical/ideen/,/supertrader/,/preise/,/etf/,/,/konto/tarife/').split(',');
+const OHNE_LEISTE = /^\/(preise|etf|status|konto\/(tarife|kuendigen))\/|^\/$/;   // Ausnahmen der Grundregel, scripts/NAVIGATION.md
 const TYPES = {js: 'text/javascript', mjs: 'text/javascript', css: 'text/css', html: 'text/html; charset=utf-8', json: 'application/json', svg: 'image/svg+xml', png: 'image/png', webp: 'image/webp', woff2: 'font/woff2'};
 async function serve(route, base) {
   let path = decodeURIComponent(new URL(route.request().url()).pathname); if (path.endsWith('/')) path += 'index.html';
@@ -54,6 +55,9 @@ for (const api of [true, false]) {
   const mode = api ? 'api' : 'alt'; if (arg('only', mode) !== mode) continue;
   for (const route of ROUTES) jobs.push([`${mode} ${route}`, api, async t => {
     await t.open(route); const there = t.at(); assert.notEqual(there, START);
+    const knopf = t.frame.locator('vu-navigation .vu-back:visible, .vu-back-float:visible'); await knopf.first().waitFor(); assert.equal(await knopf.count(), 1, 'genau ein Zurueck-Knopf');
+    if (!OHNE_LEISTE.test(there)) await t.frame.locator('#vu-dock').waitFor({state: 'attached'});
+    await knopf.click(); await t.settle(); assert.equal(t.at(), START, 'Knopf zurueck'); await t.swipe('forward'); assert.equal(t.at(), there);
     await t.swipe('back'); assert.equal(t.at(), START, 'zurueck'); await t.swipe('forward'); assert.equal(t.at(), there, 'vor');
   }]);
   jobs.push([`${mode} vier Ebenen zurueck und vor`, api, async t => {
@@ -70,6 +74,25 @@ for (const api of [true, false]) {
     await t.open('/news/'); await t.page.evaluate(() => globalThis.__back()); await t.settle(); assert.equal(t.at(), START);
     assert.equal(await t.page.evaluate(() => globalThis.__min || 0), 0);
     await t.page.evaluate(() => globalThis.__back()); await t.page.waitForFunction(() => globalThis.__min === 1);
+  }]);
+  // Owner 29.12.2026: Home -> Suche -> NVIDIA -> News; Leiste unten und Knopf im Kopf muessen auf jedem Schritt tragen.
+  jobs.push([`${mode} Aktie und News: Leiste und Zurueck-Knopf`, api, async t => {
+    const knopf = t.frame.locator('vu-navigation .vu-back'), leiste = t.frame.locator('#vu-dock a[data-id=home]');
+    assert.equal(await knopf.count(), 0, 'kein Knopf auf Home');
+    await t.open('/aktie/#/NVDA'); await knopf.waitFor(); await leiste.waitFor();
+    await t.frame.evaluate(() => document.querySelector('#vu-dock').shadowRoot.querySelector('a[data-id=news]').click()); await t.settle();
+    assert.equal(t.at(), '/insights/'); await knopf.waitFor(); await leiste.waitFor();
+    await knopf.click(); await t.settle(); assert.equal(t.at(), '/aktie/#/NVDA');
+    await knopf.click(); await t.settle(); assert.equal(t.at(), START);
+    await t.swipe('forward'); assert.equal(t.at(), '/aktie/#/NVDA');
+    await t.frame.evaluate(() => document.querySelector('#vu-dock').shadowRoot.querySelector('a[data-id=home]').click()); await t.settle(); assert.equal(t.at(), START);
+  }]);
+  // Greift die native Geste nicht, erreicht die Beruehrung die Seite; bricht WebKit sie ab (touchcancel), hat die native gegriffen.
+  jobs.push([`${mode} Randwischen ohne native Geste`, api, async t => {
+    await t.open('/quant/#/'); const cdp = await t.page.context().newCDPSession(t.page), touch = (type, x) => cdp.send('Input.dispatchTouchEvent', {type, touchPoints: x === null ? [] : [{x, y: 420}]});
+    const here = t.at();
+    await touch('touchStart', 6); await touch('touchMove', 90); await touch('touchMove', 240); await touch('touchCancel', null); await t.settle(); assert.equal(t.at(), here, 'abgebrochen');
+    await touch('touchStart', 6); await touch('touchMove', 90); await touch('touchMove', 240); await touch('touchEnd', null); await t.settle(); assert.equal(t.at(), START, 'gewischt');
   }]);
   jobs.push([`${mode} Seite antwortet nicht: die Huelle holt den Nutzer zurueck`, api, async t => {
     await t.frame.evaluate(() => { location.href = '/gibt-es-nicht-xyz'; }); await t.frame.waitForURL('**/gibt-es-nicht-xyz');
