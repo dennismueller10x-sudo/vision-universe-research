@@ -346,7 +346,7 @@ for(const width of [1440,390]){
    /* Elliott ist ein eigenes Produkt: sein Aktienbild (/elliott/#/<T>, auch ueber die alten Technik-/Chartbild-Adressen) traegt die Elliott-Leiste, nicht die Quant-Leiste. */
    const elliottBild=/^\/elliott\/#\/|#\/elliott\/|#\/aktie\/[^/?]+\/(technik|chartbild)/.test(view);
    /* Konzept Quant 2026-11 (#1819): Strategien heißen Anlagestile. Rahmen nach App-Konzept 2 (11/2026): die Bereiche stehen als Reiter unter
-      dem Kopf (frühere Leistenplätze, dann die übrigen Einträge „In <Welt>“); das Dock unten ist Home · Discover · [Universe] · News · Ich. */
+      dem Kopf (frühere Leistenplätze, dann die übrigen Einträge „In <Welt>“); das Dock unten ist Home · Discover · [Universe] · News, „Ich“ oben rechts. */
    const sollBereiche=elliottBild?['Elliott','Zählbar','Neu','Suche','Aufwärts','Abwärts']:['Quant','Screener','Anlagestile','Aktien','Meldungen','Rangliste','Forschung','Methodik','Technische Lagen','Fundamentaldaten'];
    /* DISCOVER-ANGLEICHUNG (30.09.2026): Kopf- und Tab-Leiste sind EINE
       Leiste wie Discovers v2-dock - am Desktop oben mittig im Rahmen, am
@@ -368,7 +368,7 @@ for(const width of [1440,390]){
     const soll=elliottBild?'':/#\/aktie\/NVDA\/zahlen/.test(page.url())?'Fundamentaldaten':SECTION[route];
     if(soll!==undefined&&markiert.map(t=>t.trim()).join('|')!==soll)bad.push('NAV_MARKE:'+leiste+':'+markiert.join('|'));
     const plaetze=(await page.locator(dock+' a').allTextContents()).map(t=>t.trim());
-    if(plaetze.join('|')!=='Home|Discover|News|Ich'||await page.locator(dock+' button.menu').count()!==1)bad.push('DOCK:'+plaetze.join('|'));
+    if(plaetze.join('|')!=='Home|Discover|News'||await page.locator(dock+' button.menu').count()!==1)bad.push('DOCK:'+plaetze.join('|'));
     /* App-Konzept 2 (Prototyp #quant): der Quant-Start traegt seine Reiter im Inhalt (<html data-vu-tabs="inhalt">, nav.qp-tabs) -
        die fuenf Sprungmarken des Prototyps, dahinter die uebrigen Bereiche; die Reiterzeile des Rahmens ist dort ausgeblendet. */
     /* Klickentwurf Modul-Aktienseiten (Owner 17.11.2026): Aktienseiten (Quant #/aktie/<T>, Elliott-Bild) haben keine Reiter;

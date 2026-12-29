@@ -576,7 +576,7 @@ export async function buildUniverse({ root = process.cwd(), log = () => {} } = {
     generatedAt: new Date().toISOString(), count, excluded, sanitized,
     universeRule: 'Wertpapierstamm: screenerEligible (US-Stammaktien an der Primaerboerse); ETFs, separate Aktiengattungen und Titel in Pruefung sind ausgeschlossen.',
     sources: {
-      prices: 'Tiingo Tagesschluss (discover/data/stocks, quant/data/market/discover-series)',
+      prices: 'Tagesschluss des Kursdatenanbieters (discover/data/stocks, quant/data/market/discover-series)',
       fundamentals: 'SEC EDGAR companyfacts (fundamentals-1.2.0)',
       classification: 'SEC SIC-Code (sic-peer-taxonomy-1.0.0) + ' + SIC_SECTOR_VERSION,
       factors: factorMeta ? factorMeta.methodologyVersion : null,

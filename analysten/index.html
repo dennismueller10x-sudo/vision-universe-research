@@ -269,7 +269,7 @@
   <div class="rank-card" id="stockList"></div>
 
   <div class="info-note" id="infoNote">
-    Datenquelle: <a href="https://finnhub.io" target="_blank" rel="noopener">Analystendaten</a> (Analyst Recommendation Trends; für alle Aktien des Produktuniversums, rotierend täglich aktualisiert) und <a href="https://financialmodelingprep.com" target="_blank" rel="noopener">FMP</a> (Kursziel-Konsens), aggregiert aus veröffentlichten Analystenmeinungen — ohne Zuordnung zu einzelnen Banken oder Analysten. Aktualisierung jeden Sonntag automatisch. Diese Übersicht ist keine Anlageberatung.
+    Angaben Dritter über lizenzierte Datenanbieter: Einstufungen der Analysten (für alle Aktien des Produktuniversums, rotierend täglich aktualisiert) und Kursziel-Konsens, aggregiert aus veröffentlichten Analystenmeinungen — ohne Zuordnung zu einzelnen Banken oder Analysten. Aktualisierung jeden Sonntag automatisch. Diese Übersicht ist keine Anlageberatung.
   </div>
 
 </div>
@@ -629,7 +629,7 @@ function openStock(sym){
       '<div class="pt-marker mean" style="left:' + xPct(pt.targetMean) + '%" title="Ø Kursziel: ' + fmtUSD(pt.targetMean) + '"></div>' +
       '<div class="pt-marker current" style="left:' + xPct(price) + '%" title="Aktueller Kurs: ' + fmtUSD(price) + '"></div>'
     );
-    set("#d-pt-note", r.price_target_provider ? esc(r.price_target_provider) : "");
+    set("#d-pt-note", r.price_target_provider ? "Angabe Dritter (Datenanbieter)" : "");
   } else {
     set("#d-ptrange", '<div class="state-msg">' + (r.price_target ? "Kein aktueller Kurs hinterlegt." : "Kein Kursziel-Konsens verfügbar.") + '</div>');
     set("#d-pt-note", "");
@@ -654,8 +654,8 @@ function openStock(sym){
   }).join(""));
 
   var noteParts = ['Konsens-Rating (Angabe Dritter; Datenquellen unter /infos/#quellen) (Anzahl Analysten je Kategorie im jeweiligen Monat).'];
-  if(r.price_target_provider) noteParts.push('Kursziel-Konsens: ' + esc(r.price_target_provider) + '.');
-  noteParts.push('Keine Einzelnennung, welche Bank oder welcher Analyst welches Kursziel gesetzt hat — diese Detailtiefe ist bei keinem der beiden Anbieter kostenlos verfügbar.');
+  if(r.price_target_provider) noteParts.push('Kursziel-Konsens: Angabe Dritter (Datenanbieter).');
+  noteParts.push('Keine Einzelnennung, welche Bank oder welcher Analyst welches Kursziel gesetzt hat — diese Detailtiefe enthalten die Konsensdaten nicht.');
   set("#d-note", noteParts.join(' '));
 
   revealDetail();
@@ -741,17 +741,17 @@ loadData(false);
   }
   function render(e, t){
     if(!e){ return '<div class="u-note">Für '+esc(t)+' liegen noch keine Analystendaten vor (Titel nicht im Produktuniversum oder noch nicht abgerufen).</div>'; }
-    var head='<div class="u-head"><span class="u-name">'+esc(e.ticker)+'</span><span class="u-meta">Angabe Dritter · Quelle '+esc(e.source||"externe Analystendaten")+' · Stand '+month(e.asOf)+' · abgerufen '+day(e.fetchedAt)+'</span></div>';
+    var head='<div class="u-head"><span class="u-name">'+esc(e.ticker)+'</span><span class="u-meta">Angabe Dritter (Datenanbieter) · Stand '+month(e.asOf)+' · abgerufen '+day(e.fetchedAt)+'</span></div>';
     if(e.ratingsState!=="AVAILABLE") return head+'<div class="u-note">Keine Analysten-Einstufungen veröffentlicht.</div>';
     var max=Math.max.apply(null,LABELS.map(function(l){return e.counts[l[0]]||0;}))||1;
     var rows=LABELS.map(function(l){ var n=e.counts[l[0]]||0; return '<div class="u-row"><span>'+l[1]+'</span><span class="u-bar"><span style="width:'+Math.round(n/max*100)+'%"></span></span><span class="u-num">'+n+'</span></div>'; }).join("");
     var tgt = e.targetState==="AVAILABLE" && e.target
-      ? '<div class="u-note">Kursziel (Angabe Dritter, Quelle '+esc(e.target.source)+', geprüft '+day(e.targetCheckedAt)+'): Mittel '+usd(e.target.consensus)+' · Spanne '+usd(e.target.low)+' – '+usd(e.target.high)+'</div>'
+      ? '<div class="u-note">Kursziel (Angabe Dritter, geprüft '+day(e.targetCheckedAt)+'): Mittel '+usd(e.target.consensus)+' · Spanne '+usd(e.target.low)+' – '+usd(e.target.high)+'</div>'
       : '<div class="u-note">Kursziel: '+({NO_FREE_SOURCE:"keine freie Quelle für diesen Titel",NO_TARGET:"von der Quelle kein Kursziel veröffentlicht"}[e.targetState]||"noch nicht geprüft (rotierend)")+'.</div>';
     var hist = (e.history||[]).length>1 ? '<table class="u-hist"><thead><tr><th>Monat</th>'+LABELS.map(function(l){return '<th>'+l[1]+'</th>';}).join("")+'</tr></thead><tbody>'+
       e.history.map(function(h){ return '<tr><td>'+month(h.period)+'</td>'+LABELS.map(function(l){return '<td>'+(h[l[0]]||0)+'</td>';}).join("")+'</tr>'; }).join("")+'</tbody></table>' : "";
     return head+'<div class="u-meta" style="margin-top:6px">'+e.analysts+' Analysten mit Einstufung</div>'+rows+tgt+hist+
-      '<div class="u-note">Zusammengefasste Einschätzungen externer Analysten, unverändert mit Quelle und Datum. Keine Einschätzung von Vision Universe, keine Anlageberatung.</div>';
+      '<div class="u-note">Zusammengefasste Einschätzungen externer Analysten, unverändert mit Datum. Keine Einschätzung von Vision Universe, keine Anlageberatung.</div>';
   }
   function show(ev){
     if(ev) ev.preventDefault();
@@ -798,11 +798,11 @@ loadData(false);
     box.hidden=false; box.innerHTML='<div class="u-note">Einzelmeldungen der Banken werden geladen …</div>';
     A.load(t).then(function(st){
       if(el("uInput").value.trim().toUpperCase()!==t) return;
-      if(st.status==="signed-out"){ box.innerHTML='<div class="u-head"><span class="u-name">Einzelmeldungen der Banken</span><span class="u-meta">Angabe Dritter · Quelle Benzinga</span></div><a class="u-btn" href="'+esc(A.signInHref())+'">'+esc(A.SIGN_IN_TEXT)+'</a>'; return; }
+      if(st.status==="signed-out"){ box.innerHTML='<div class="u-head"><span class="u-name">Einzelmeldungen der Banken</span><span class="u-meta">Angabe Dritter</span></div><a class="u-btn" href="'+esc(A.signInHref())+'">'+esc(A.SIGN_IN_TEXT)+'</a>'; return; }
       if(st.status!=="ok"){ box.innerHTML=st.status==="empty" ? '<div class="u-note">Für '+esc(t)+' gibt es in den letzten 12 Monaten keine Einzelmeldungen von Banken.</div>' : ""; box.hidden=st.status!=="empty"; return; }
       /* Variante B „Tacho“ (Owner 23.12.2026): assets/vu-analysten-view.js; Kurslinie aus der kanonischen Tagesreihe. */
       var d=st.data, wide=window.matchMedia&&window.matchMedia("(min-width: 900px)").matches;
-      box.innerHTML='<div class="u-head"><span class="u-name">Einzelmeldungen der Banken · '+esc(t)+'</span><span class="u-meta">Angabe Dritter · Quelle Benzinga · '+d.ratings+' Meldungen von '+d.firms+' Banken in 12 Monaten</span></div><div class="u-note">Lädt Kurs …</div>';
+      box.innerHTML='<div class="u-head"><span class="u-name">Einzelmeldungen der Banken · '+esc(t)+'</span><span class="u-meta">Angabe Dritter · '+d.ratings+' Meldungen von '+d.firms+' Banken in 12 Monaten</span></div><div class="u-note">Lädt Kurs …</div>';
       json("/quant/data/market/discover-series/"+idOf(t)+".json").catch(function(){ return null; }).then(function(s){
         if(el("uInput").value.trim().toUpperCase()!==t) return;
         var pts=s&&s.status==="CALCULATED"&&Array.isArray(s.points)?s.points.filter(function(p){ return p&&typeof p[0]==="string"&&isFinite(p[1]); }):[];

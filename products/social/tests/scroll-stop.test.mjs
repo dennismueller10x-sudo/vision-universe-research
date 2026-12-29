@@ -324,7 +324,9 @@ test("SS21d · Ein Systemschluessel kommt nicht unter die Grafik", () => {
     ["discover.card", "Vision Universe"],
     ["discover.row.bekannte-namen", "Vision Universe"],
     ["Bloomberg", "Bloomberg"],
-    ["Tiingo, Stand 17.09.2026", "Tiingo, Stand 17.09.2026"]
+    /* Bezahlter Datenlieferant (Owner 29.12.2026, WORTWAHL Regel 5a): der Name kommt nicht auf die Karte. */
+    ["Tiingo, Stand 17.09.2026", "Kursdatenanbieter, Stand 17.09.2026"],
+    ["tiingo", "Kursdatenanbieter"]
   ];
   for (const [roh, name] of faelle) {
     const p = planKomposition(paket({ visualType: "CHART" }), KOMPO,

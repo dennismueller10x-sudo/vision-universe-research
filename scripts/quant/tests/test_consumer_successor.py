@@ -64,7 +64,8 @@ class SuccessorMergeTest(unittest.TestCase):
                          {"0002115436": ["0000034088"],    # ExxonMobil (XOM)
                           "0002119322": ["0001438231"],    # Digimarc (DMRC)
                           "0002058897": ["0001071371"],    # Grupo Cibest / Bancolombia (CIB)
-                          "0001973832": ["0001067428"]})   # AngloGold Ashanti (AU)
+                          "0001973832": ["0001067428"],    # AngloGold Ashanti (AU)
+                          "0002134688": ["0000096021"]})   # Sysco (SYY)
         with tempfile.TemporaryDirectory() as tmp:
             self.assertEqual(consumer.load_successor_issuers(Path(tmp, "missing.json")), {})
 

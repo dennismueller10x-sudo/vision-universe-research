@@ -1,18 +1,18 @@
 {
- "generatedAt": "2026-12-28T11:53:03.507Z",
+ "generatedAt": "2026-12-29T06:23:27.756Z",
  "gate": "ELIGIBLE_US_EQUITY",
  "derivedFrom": "quant/data/market/scale/universe-FULL_UNIVERSE.json",
- "derivedFromSha256": "7994a48191f4b08f8085735fb46832ed5b002ece1f569b1b5174dc433a3c4ce4",
+ "derivedFromSha256": "6b719633ca3225c091cc8c02b1b2c63d2f63dafff85be34d714595f6386fab65",
  "version": "us-security-master-1.3.0",
- "today": "2026-12-28",
+ "today": "2026-12-29",
  "method": "PRODUCT_ELIGIBILITY_LAYER",
  "provider": "tiingo",
- "actualSize": 5746,
+ "actualSize": 5743,
  "counts": {
-  "ELIGIBLE": 5028,
-  "SEPARATE_CLASS": 682,
+  "ELIGIBLE": 5026,
+  "SEPARATE_CLASS": 681,
   "REVIEW": 36,
-  "EXCLUDED_NOT_LISTED_HERE": 2090
+  "EXCLUDED_NOT_LISTED_HERE": 2093
  },
  "note": "Abgeleitet, nicht gepflegt. Die Mitgliedschaft steht in universe-FULL_UNIVERSE.json und bleibt dort vollstaendig. Verdachtsfaelle (REVIEW) sind enthalten und markiert.",
  "securities": [
@@ -58137,26 +58137,6 @@
    "productEligibility": "ELIGIBLE"
   },
   {
-   "securityId": "ref_RIME",
-   "ticker": "RIME",
-   "company": null,
-   "exchange": "NASDAQ",
-   "country": "US",
-   "currency": "USD",
-   "assetType": "Stock",
-   "instrumentType": "COMMON_STOCK",
-   "active": true,
-   "providerSymbol": "RIME",
-   "provider": "tiingo",
-   "sector": null,
-   "sectorStatus": "SOURCE_MISSING",
-   "industry": null,
-   "industryStatus": "SOURCE_MISSING",
-   "startDate": "2016-01-06",
-   "selection": "ruleBased",
-   "productEligibility": "ELIGIBLE"
-  },
-  {
    "securityId": "ref_NNDM",
    "ticker": "NNDM",
    "company": null,
@@ -109737,26 +109717,6 @@
    "productEligibility": "ELIGIBLE"
   },
   {
-   "securityId": "ref_RMSG",
-   "ticker": "RMSG",
-   "company": null,
-   "exchange": "NASDAQ",
-   "country": "US",
-   "currency": "USD",
-   "assetType": "Stock",
-   "instrumentType": "COMMON_STOCK",
-   "active": true,
-   "providerSymbol": "RMSG",
-   "provider": "tiingo",
-   "sector": null,
-   "sectorStatus": "SOURCE_MISSING",
-   "industry": null,
-   "industryStatus": "SOURCE_MISSING",
-   "startDate": "2024-11-20",
-   "selection": "appendedFrom:US_SECURITY_MASTER",
-   "productEligibility": "ELIGIBLE"
-  },
-  {
    "securityId": "ref_RNGT",
    "ticker": "RNGT",
    "company": null,
@@ -113555,26 +113515,6 @@
    "startDate": "2026-03-09",
    "selection": "appendedFrom:US_SECURITY_MASTER",
    "productEligibility": "ELIGIBLE"
-  },
-  {
-   "securityId": "ref_XHG",
-   "ticker": "XHG",
-   "company": null,
-   "exchange": "NASDAQ",
-   "country": "US",
-   "currency": "USD",
-   "assetType": "Stock",
-   "instrumentType": "ADR",
-   "active": true,
-   "providerSymbol": "XHG",
-   "provider": "tiingo",
-   "sector": null,
-   "sectorStatus": "SOURCE_MISSING",
-   "industry": null,
-   "industryStatus": "SOURCE_MISSING",
-   "startDate": "2024-05-29",
-   "selection": "appendedFrom:US_SECURITY_MASTER",
-   "productEligibility": "SEPARATE_CLASS"
   },
   {
    "securityId": "ref_XHLD",

@@ -177,7 +177,7 @@ function create(options){
    above200:m('priceTo200dma','percent',true),above50:m('priceTo50dma','percent',true),
    revenueGrowth:m('revenueGrowth','percent'),operatingMargin:m('operatingMargin','percent'),
    fcfMargin:m('fcfMargin','percent'),roic:m('roic','percent'),drawdown:m('maxDrawdown','percent',true),
-   provenance:{fundamentals:'SEC EDGAR',market:allowed?'Tiingo EOD':null,methodology:'/quant/data-inspector/',
+   provenance:{fundamentals:'SEC EDGAR',market:allowed?'Kursdatenanbieter EOD':null,methodology:'/quant/data-inspector/',
     marketMetricOwner:'quant/engines/factors.js',marketUnits:'percent; legacy definition, not market-factors ratio aliases'},
    workspaces:workspaces(ticker)};
  }
@@ -224,7 +224,7 @@ function create(options){
    drawdown:derived(choose(lf.maxDrawdown,v.maxDrawdown252d),'ratio'),
    above200:derived(choose(lf.priceTo200dma,v.distanceToSMA200),'ratio'),above50:derived(choose(lf.priceTo50dma,v.distanceToSMA50),'ratio'),
    revenueGrowth:derived(lf.revenueGrowth,'percent'),operatingMargin:derived(lf.operatingMargin,'percent'),fcfMargin:derived(lf.fcfMargin,'percent'),roic:derived(lf.roic,'percent'),
-   provenance:{market:f?'Tiingo EOD factor artifact':null,sourcePath:f?'/quant/data/market/factors/factors-FULL_UNIVERSE.json':null,
+   provenance:{market:f?'Kursdatenanbieter EOD factor artifact':null,sourcePath:f?'/quant/data/market/factors/factors-FULL_UNIVERSE.json':null,
     dataQuality:f&&f.dataQuality||'SOURCE_MISSING',fieldStatus:f&&f.fieldStatus||null,methodology:f&&f.basis||null},
    workspaces:workspaces(member.s)};
  }

@@ -30,6 +30,9 @@ test('K1: native edge flag only from the iOS app user agent', () => {
   assert.equal(G.nativeEdge('Mozilla/5.0 (iPhone) VUApp/1 VUEdge/1'), true);
   assert.equal(G.nativeEdge('Mozilla/5.0 (Linux; Android) VUApp/1'), false);
   assert.equal(G.nativeEdge(''), false);
+  // Ersatz, wenn die native Geste nicht greift: gleiche Regel wie VUEdgeRule (35 % oder schneller Wisch ab 10 %)
+  assert.equal(G.edgeSwipe(140, 10, 900, 390), true); assert.equal(G.edgeSwipe(60, 5, 80, 390), true);
+  for (const a of [[60, 5, 400, 390], [140, 200, 200, 390], [-140, 0, 100, 390], [20, 0, 10, 390]]) assert.equal(G.edgeSwipe(...a), false, a.join());
 });
 test('K1: nav state for the native gesture (Navigation API keys, home, sheet)', () => {
   const entries = [{key: 'a', index: 0}, {key: 'b', index: 1}, {key: 'c', index: 2}];

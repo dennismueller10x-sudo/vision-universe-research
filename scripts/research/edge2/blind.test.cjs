@@ -75,6 +75,18 @@ test('KI-Vorwärtsledger: Hash-Kette, Manipulation fällt auf; Antwortprüfung',
   assert.equal(K.ledger(f).length, 2);
   fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace('2026-11-10', '2026-11-11'));
   assert.throws(() => K.append({ type: 'MARK', asOf: 'x', closes: {} }, f), /LEDGER_CHAIN_BROKEN/);
+  // Etikett: jede Zeile trägt das Depot, dem ihr Ledger gehört (bis seq 6 stand in ledger-B.jsonl fälschlich EDGE2-KI-A-PAPER).
+  const fb = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'edge2-')), 'ledger-B.jsonl');
+  K.append({ type: 'MARK', asOf: '2026-12-29', closes: {} }, fb, K.DEPOTS.B.id);
+  assert.equal(K.ledger(fb)[0].depot, 'EDGE2-KI-B-PAPER');
+  K.append({ type: 'MARK', asOf: '2027-01-05', closes: {} }, fb, K.DEPOTS.B.id);
+  assert.equal(K.ledger(fb)[1].depot, 'EDGE2-KI-B-PAPER');
+  assert.equal(K.ledger(f)[0].depot, 'EDGE2-KI-A-PAPER');
+  // Die Kette bleibt über einen Etikettwechsel hinweg gültig: alte Zeilen mit dem A-Etikett, neue mit B.
+  const fm = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'edge2-')), 'ledger-B.jsonl');
+  K.append({ type: 'MARK', asOf: '2026-12-22', closes: {} }, fm, K.DEPOTS.A.id);
+  K.append({ type: 'MARK', asOf: '2026-12-29', closes: {} }, fm, K.DEPOTS.B.id);
+  assert.deepEqual(K.ledger(fm).map(r => r.depot), ['EDGE2-KI-A-PAPER', 'EDGE2-KI-B-PAPER']);
   const pk = { packetId: 'P1', candidates: Array.from({ length: 50 }, (_, i) => ({ label: 'K' + String(i + 1).padStart(2, '0'), group: 'ABCDEFGHIJ'[i % 10] })) };
   const pick = (ls, w) => ({ packetId: 'P1', picks: ls.map((label, i) => ({ label, weight: Array.isArray(w) ? w[i] : w })) });
   const ok = B.checkAnswer(pick(['K01', 'K02', 'K03', 'K04', 'K05'], 0.2), pk);

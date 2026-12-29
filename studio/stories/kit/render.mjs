@@ -18,6 +18,8 @@ const p = await b.newPage({viewport: {width: 1080, height: 1920}, deviceScaleFac
 await p.addInitScript(`window.TIMING=${JSON.stringify(T)};`);
 await p.goto(`${a.base || 'http://127.0.0.1:8765'}/studio/stories/kit/story.html?v=${a.v}${ovl ? '&ovl=1' : ''}`);
 await p.waitForFunction('window.__ready===true', null, {timeout: 30000});
+// Die Leiste der Webseite gehoert nicht ins Video (story.html traegt sie, weil jede Seite sie haben muss).
+await p.evaluate(() => { document.querySelectorAll('vu-navigation, [class*="vu-nav"], [id*="vu-nav"]').forEach(x => x.remove()); document.body.style.padding = '0'; });
 const t0 = Date.now();
 for (let i = i0; i < i1; i++) {
   await p.evaluate(t => window.render(t), i / fps);

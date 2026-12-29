@@ -67,7 +67,13 @@ test('Gate-Hygiene: nur App-Pfade und ausdruecklich freigegebene Integrationen',
     // Zurück/Vor (Owner-Auftrag 28.12.2026): Verlaufsfallen und Fenster der Seiten, die die App zeigt.
     'aktie/app.js', 'vorsorge/ui/etfwelt.js', 'mein-dashboard/dashboard.js', 'insights/marktbriefing/index.html', 'assets/stock-navigator.js',
     'docs/quality/ui-protection-revisions/zurueck-vor-assets-stock-navigator-js.json',
+    // Leiste auf der Aktienseite und Zurück-Knopf im Kopf (Owner 29.12.2026).
+    'core/tests/shell-navigation.test.mjs', 'scripts/NAVIGATION.md', 'technical/ideen/index.html', 'scripts/quality/shell-browser-qa.mjs', 'docs/quality/ui-protection-revisions/dock-aktienzentrale-assets-site-navigation-js.json', 'docs/quality/ui-protection-revisions/leiste-kontrast-suche-assets-site-navigation-js.json', 'docs/quality/ui-protection-revisions/leiste-kontrast-suche-assets-site-navigation-css.json', 'assets/site-navigation.css', 'scripts/discover/browser-qa.mjs',
+    // Startbildschirm bei jedem Start (Owner-Auftrag 29.12.2026): dieselbe Seite in der installierten Web-App.
+    'assets/einstieg/einstieg.js', 'scripts/home/index.template.html', 'index.html', 'core/tests/home-render-budget.test.mjs', 'docs/accounts/NUTZERFUEHRUNG.md',
     'supabase/migrations/20261106000400_mobile_push.sql', 'supabase/tests/15_mobile_push.sql']);
+  // Handybilder des Einstiegs, mit der neuen Leiste neu aufgenommen (Owner-Auftrag 29.12.2026); die App packt sie ein.
+  for (const b of ['discover', 'screener', 'aktie', 'fundamental', 'supertrader', 'hedgefonds', 'plan', 'foerderung']) for (const m of ['', '-hell']) approved.add(`assets/einstieg/${b}${m}.webp`);
   const bad = files.filter(f => !approved.has(f) && !/^(app\/|docs\/architecture\/ADR-00[4-9]|docs\/mobile\/|docs\/handover\/)/.test(f));
   assert.deepEqual(bad, []);
 });
@@ -107,6 +113,14 @@ test('aktiver Workflow: gleicher Rumpf wie die Vorlage, nur von Hand, Vorpruefun
   const steps = live.split('\n      - ').filter(s => /fastlane ios beta/.test(s));
   assert.equal(steps.length, 1);
   assert.match(steps[0], /if:\s*\$\{\{\s*!inputs\.preflight_only\s*\}\}/, 'Upload nur ohne preflight_only');
+});
+
+test('iOS-Version: eine niedrigere als die letzte bricht vor der Freigabe ab, Standard ist zulaessig', () => {
+  const run = (...a) => { try { execFileSync(path.join(app, 'ci/check-ios-version.sh'), a, {stdio: 'pipe'}); return true; } catch { return false; } };
+  for (const [v, ok] of [['0.2.1', true], ['0.2.2', true], ['0.10.0', true], ['1.0.0', true], ['0.1.0', false], ['0.2.0', false], ['', false], ['0.2', false]]) assert.equal(run(v, '0.2.1'), ok, v);
+  const wf = read(path.join(app, 'ci/ios-testflight.workflow.yml.template'));
+  assert.ok(run(wf.match(/marketing_version:[\s\S]*?default: "([^"]+)"/)[1]), 'Standard im Formular');
+  assert.match(wf, /testflight:\s*\n\s+needs: version/);
 });
 
 test('Android: Projekt vorhanden, kein Backup, kein Klartext, Version aus der Pipeline, keine Schluessel', () => {
@@ -194,7 +208,7 @@ test('Shell: das native Bundle wird vom richtigen Pfad geladen und das Startbild
   assert.equal(target, path.join(app, 'www/vendor/native.js'), 'Pfad ist relativ zu www/js/main.js');
   assert.match(main, /setTimeout\(hideSplash, 5000\)/, 'Startbild verschwindet spaetestens nach 5 s');
   const flow = read(path.join(app, 'www/js/start-flow.js'));   // Startablauf liegt in start-flow.js (Test: start-flow.test.mjs)
-  assert.match(main, /startFlow\(\{native, auth, biometricEnabled: Boolean\(biometric\?\.enabled\(\)\), bekannt: await einstiegBekannt\(\)\}\)/);
+  assert.match(main, /startFlow\(\{native, auth, biometricEnabled: Boolean\(biometric\?\.enabled\(\)\)\}\)/);
   assert.match(flow, /Promise\.race\(\[auth\.restore\(\)/, 'ein haengender Speicher blockiert den Start nicht');
   assert.match(flow, /if \(biometricEnabled\) await auth\.restore\(\{forceRefresh: true\}\)/, 'nur mit Biometrie: Pruefung und Refresh vor Sitzungsfreigabe abwarten');
 });

@@ -200,6 +200,7 @@ html.wk-story-open,html.wk-story-open body{overflow:hidden}
 .wk-story-title{margin:0 0 11px;font-size:clamp(23px,6.13vw,28.5px);line-height:1.04;letter-spacing:-.04em;font-weight:800;color:#f4f5f1}
 .wk-story-text{margin:0;max-width:30ch;font-size:15.5px;line-height:1.5;color:#c4c8bf}
 .wk-story-cta{position:relative;z-index:3;pointer-events:auto;align-self:flex-start;display:inline-flex;align-items:center;min-height:46px;margin-top:26px;padding:0 22px;border-radius:99px;background:#c8f531;color:#08080a;font-weight:800;font-size:13.5px;text-decoration:none}
+.wk-story-cta--v{position:absolute;left:50%;bottom:calc(28px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);margin:0;white-space:nowrap}
 .wk-story-card.is-animated>*{animation:wk-story-in .5s cubic-bezier(.2,.7,.2,1) both}
 .wk-story-card.is-animated>:nth-child(2){animation-delay:.06s}
 .wk-story-card.is-animated>:nth-child(3){animation-delay:.12s}
