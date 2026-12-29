@@ -64,5 +64,5 @@ test('Vorwaermen haelt beim Start eines Seitenwechsels an und haengt seine Zuhoe
   assert.match(body, /for \(const page of WARM_PAGES\) \{\n\s*if \(halted\(\)\) return;/, 'nach dem Halt keine weitere Seite');
   assert.match(body, /i < refs\.length && !halted\(\); i \+= 3/, 'nach dem Halt keine weiteren Dateien');
   const ci = readFileSync('.github/workflows/ci.yml', 'utf8');
-  assert.match(ci, /node scripts\/discover\/warm-code-navigation-qa\.mjs --url http:\/\/127\.0\.0\.1:8798 --engine webkit/, 'WebKit-Pruefung im Discover-Browserjob');
+  assert.match(ci, /QA_URL=http:\/\/127\.0\.0\.1:8798 QA_ENGINE=webkit-iphone13 QA_OUT=\S+ node scripts\/discover\/europe-continuity-live-qa\.mjs/, 'WebKit-Pruefung gegen den Release im Discover-Browserjob');
 });
