@@ -238,6 +238,26 @@
     if (!(U.q && U.bindHelp)) return U.help(text);
     return '<span class="qv3-profile-help-l">Profil lesen</span>' + U.q(text, "Wie das Profil gelesen wird");
   }
+  /* Ladezeit (Owner-Freigabe 29.12.2026, docs/quality/ui-protection-revisions/profil-frueh-quant-app-page-stock-js.json): Die
+     Profil-Karte steht, sobald die Faktordaten der Aktie geladen sind, statt auf Kursdaten, Signale, Muster und Fälle zu warten.
+     Dieselbe Karte (profileCard) aus denselben Faktordaten: VM.stock liest für Profil, Stufen und Quant Score nur die Faktoren
+     (und die Universumsverteilung, wenn ein älterer Shard keinen Nenner trägt - dann bleibt es beim bisherigen Weg). Sie ersetzt den
+     Platzhalter des Frühstarts (stock-boot.js, .qx-boot-profile); die vollständige Seite zeichnet sie danach unverändert neu.
+     Europa (Regionszusatz, eigene Rangliste) bleibt beim bisherigen Weg. */
+  function earlyProfile(early, api, ticker, cssReady) {
+    var rec = early.record;
+    if (!rec || !rec.profile || !early.article) return;
+    Promise.all([api.getFactorEvidence(ticker), cssReady]).then(function (r) {
+      var fx = r[0];
+      if (!r[1] || !fx || fx.state !== "AVAILABLE" || !Array.isArray(fx.factors)) return;
+      if (fx.factors.some(function (f) { return f.state === "AVAILABLE" && typeof f.position === "number" && isFinite(f.position) && !(typeof f.positionUniverse === "number" && isFinite(f.positionUniverse)); })) return;
+      var vm = VM.stock({ ticker: ticker, factors: fx });
+      if (vm.factorState !== "AVAILABLE" || !vm.overall || vm.overall.rated < 3) return;
+      var slot = early.article.querySelector(".qx-boot-profile");
+      if (!slot || !slot.isConnected || !slot.parentNode) return;
+      slot.parentNode.replaceWith(profileCard(vm, ticker, rec.name || null, rec.industry || null));
+    }).catch(function () { /* der bisherige Weg zeichnet die Karte */ });
+  }
   function profileCard(vm, ticker, displayName, industry) {
     var U = global.VUUI, rated = vm.factors.filter(function (f) { return f.state === "AVAILABLE"; });
     var total = Math.max.apply(null, [0].concat(rated.map(function (f) { return f.rank && f.rank.total; }).filter(function (n) { return typeof n === "number"; }))) || null;
@@ -1061,6 +1081,7 @@
     /* Stile der Aktienseite laden parallel zu den Daten (app.js#QXLoadStockCss); gezeichnet wird erst mit ihnen. */
     var cssReady = global.QXLoadStockCss ? global.QXLoadStockCss() : Promise.resolve(true);
     var early = global.VUQuantBoot && global.VUQuantBoot.get(ticker, main);
+    if (early && !EU) earlyProfile(early, api, ticker, cssReady);
     var page = early ? early.article : el("article", { class: "qx-stock q-stock qv-stock" });
     page.classList.add("qk");
     if (!early) main.append(page);

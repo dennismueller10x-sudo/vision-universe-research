@@ -98,7 +98,7 @@ Bevor ich die Pipeline aktiviere, gehen wir diese Punkte durch. Sie nennen mir n
 5. Der **Vorprüflauf** prüft auf dem macOS-Runner ohne Build und ohne Upload: alle Secrets vorhanden, `.p12` öffnet mit Passwort, Zertifikat ist „Apple Distribution“ und noch mindestens 30 Tage gültig, Profil passt zu Bundle-ID, Team und Zertifikat, Supabase-Schlüssel ist kein Geheimschlüssel. Er gibt **keine** Werte aus. **[Claude]** liest das Ergebnis.
 
 ## Phase 8: Erster Build und Upload [Sie lösen aus]
-1. **Run workflow**, `main`, Version `0.1.0`, **preflight_only** **aus**. Freigabe bestätigen. Dauer 20 bis 40 Minuten.
+1. **Run workflow**, `main`, Version nie niedriger als in `app/ci/ios-version-min.txt` (sonst bietet TestFlight kein Update an; der Lauf bricht vor der Freigabe ab), **preflight_only** **aus**. Freigabe bestätigen. Dauer 20 bis 40 Minuten.
 2. **[Claude]** liest die Logs und behebt Fehler in Folge-PRs. Typisch beim ersten Mal: Signiermodus der Pods, Info.plist-Angaben, Datenschutz-Manifest, Profil-Namen.
 3. Der Build erscheint nach 10 bis 30 Minuten Verarbeitung in App Store Connect, TestFlight.
 

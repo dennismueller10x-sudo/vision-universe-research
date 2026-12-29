@@ -1,6 +1,6 @@
 {
  "schemaVersion": "evidence-status-1.0.0",
- "generatedAt": "2026-12-29T01:15:11.302Z",
+ "generatedAt": "2026-12-29T07:37:58.407Z",
  "kinds": [
   {
    "id": "HISTORICAL_REPLAY",
@@ -35,13 +35,13 @@
     "outOfSample": "nicht anwendbar - beschreibt, prüft keine Regel"
    },
    "coverage": {
-    "universe": 5316,
-    "covered": 5028,
-    "available": 4028,
+    "universe": 5313,
+    "covered": 5025,
+    "available": 4025,
     "sufficient": {
-     "m1": 1929,
-     "m3": 1848,
-     "m6": 1793,
+     "m1": 1928,
+     "m3": 1847,
+     "m6": 1792,
      "m12": 1716
     },
     "broad": {
@@ -78,10 +78,10 @@
     }
    },
    "trust": {
-    "sample": 926562,
+    "sample": 926455,
     "period": [
      "1992-01-31",
-     "2026-12-24"
+     "2026-12-28"
     ],
     "costs": {
      "roundTripBps": 20,
@@ -116,7 +116,7 @@
      "id": "SURVIVORSHIP",
      "label": "Dekotierte Titel mit Kurshistorie, Überlebenden-Kontrolle",
      "required": "Kontrolle aktiv",
-     "measured": "225 Titel mit Historie, Kontrolle nicht aktiv",
+     "measured": "227 Titel mit Historie, Kontrolle nicht aktiv",
      "state": "FAIL"
     },
     {
@@ -130,7 +130,7 @@
      "id": "PIT_FUNDAMENTALS",
      "label": "Fundamentaldaten zeitpunktgenau",
      "required": "datierbar je Wert",
-     "measured": "4924 von 5746 Titeln",
+     "measured": "4921 von 5743 Titeln",
      "state": "PASS"
     },
     {
@@ -263,8 +263,8 @@
     {
      "id": "MOMENTUM_IMPROVED",
      "trust": "LIMITED",
-     "n": 87030,
-     "titles": 4844,
+     "n": 87104,
+     "titles": 4847,
      "displayAllowed": true,
      "failed": [
       "survivorship",
@@ -274,8 +274,8 @@
     {
      "id": "MOMENTUM_DETERIORATED",
      "trust": "LIMITED",
-     "n": 86814,
-     "titles": 4841,
+     "n": 86901,
+     "titles": 4848,
      "displayAllowed": true,
      "failed": [
       "oos",
@@ -287,8 +287,8 @@
     {
      "id": "TREND_UP",
      "trust": "LIMITED",
-     "n": 84325,
-     "titles": 4819,
+     "n": 84450,
+     "titles": 4822,
      "displayAllowed": true,
      "failed": [
       "survivorship",
@@ -298,8 +298,8 @@
     {
      "id": "TREND_DOWN",
      "trust": "LIMITED",
-     "n": 83875,
-     "titles": 4810,
+     "n": 83981,
+     "titles": 4815,
      "displayAllowed": true,
      "failed": [
       "oos",
@@ -312,8 +312,8 @@
     {
      "id": "NEW_52W_HIGH",
      "trust": "LIMITED",
-     "n": 55231,
-     "titles": 4618,
+     "n": 55361,
+     "titles": 4620,
      "displayAllowed": true,
      "failed": [
       "oos",
@@ -337,13 +337,13 @@
    "setupRules": 9
   },
   "HISTORICAL_REPLAY_COVERAGE": {
-   "universe": 5316,
-   "covered": 5028,
-   "available": 4028,
+   "universe": 5313,
+   "covered": 5025,
+   "available": 4025,
    "sufficient": {
-    "m1": 1929,
-    "m3": 1848,
-    "m6": 1793,
+    "m1": 1928,
+    "m3": 1847,
+    "m6": 1792,
     "m12": 1716
    },
    "broad": {
