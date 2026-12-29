@@ -58,6 +58,15 @@ test("Ausreißer neben enger Geld-Brief-Spanne wird durch deren Mitte ersetzt, s
   assert.equal(L.shown(undefined), null);
 });
 
+test("Renditen: Orakelwert statt dünn gehandeltem Kurs; Bundesbank-Werte ohne leere Tage; Indizes stehen oben und offen", () => {
+  assert.deepEqual(L.prices([{ universe: [{ name: "para:10Y" }] }, [{ markPx: "5.02", oraclePx: "5.057" }]]), { "para:10Y": 5.057 });
+  assert.deepEqual(L.bund("A;TIME_PERIOD;OBS_VALUE\nx;2026-12-24;3.38\nx;2026-12-25;\nx;2026-12-28;3.41\n"), [["2026-12-24", 3.38], ["2026-12-28", 3.41]]);
+  assert.deepEqual(L.bund("Fehler"), []);
+  assert.match(L.pill(0.03, " Pkt."), /\+0,03 Pkt\./);
+  assert.deepEqual(L.GROUPS.filter((g) => g.open).map((g) => g.id), ["indizes"]);
+  assert.equal(L.GROUPS[0].id, "indizes");
+});
+
 test("Vorschau bleibt intern: noindex und nirgends verlinkt", () => {
   const read = (p) => readFileSync(new URL("../../" + p, import.meta.url), "utf8");
   assert.match(read("status/maerkte-live/index.html"), /name="robots" content="noindex/);
