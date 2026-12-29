@@ -15,9 +15,10 @@ Bereichsinterne Navigation und Datenaktualisierung bleiben unabhängig davon erh
 
 Der Rahmen ist auf jeder Seite derselbe und steht vollständig in `assets/site-navigation.js` und `assets/site-navigation.css`.
 
-- **Dock** (`#vu-dock`, unten): Home `/willkommen/` · Discover `/discover/#/` · runder Universe-Knopf · News `/insights/` · Ich `/mein-dashboard/` (Liste `DOCK`), rechts daneben die Suche als eigener runder Knopf (im Kopf entfällt sie dafür).
+- **Dock** (`#vu-dock`, unten): Home `/willkommen/` · Discover `/discover/#/` · runder Universe-Knopf · News `/insights/` (Liste `DOCK`), rechts daneben die Suche als eigener runder Knopf (im Kopf entfällt sie dafür).
   Umgekehrter Kontrast (Owner 29.12.2026): helle Seite = schwarze Leiste, dunkle Seite = weiße Leiste; aktiver Platz und Suche immer Lime. Die Leiste sitzt so tief wie möglich, in der App 4 px über dem unteren Rand der Hülle.
-  Höhe 52 px (Standard „kompakt“). Bis zur Owner-Entscheidung lässt sich in der App durch Halten des runden Knopfs eine andere Größe ausprobieren (`dockGroesse`).
+  Höhe 58 px (Owner-Wahl „Mittel“), seitlich 14 px Abstand wegen der runden Display-Ecken.
+  „Ich“ (`/mein-dashboard/`) steht oben rechts im Kopf neben KI (Owner 29.12.2026); der Rasterknopf dort entfällt, das Hauptmenü öffnet der Universe-Knopf.
   Aktiv ist der Platz, in dessen Bereich die Seite liegt (`dockActive`); in den übrigen Produkten ist kein Platz aktiv.
   Das Dock bleibt Opt-in: Es erscheint, wenn die Seite `window.VUNavigation.dock({...})` ruft, und nie mit dem Attribut `no-dock`.
   Es steht auf Produktseiten und auf Insights (`dockPage`: Ziel des Platzes „News“, ohne Reiterzeile der Shell; die Zeile im Seitenkopf schreibt `products/insights/build.mjs`).
@@ -32,7 +33,7 @@ Der Rahmen ist auf jeder Seite derselbe und steht vollständig in `assets/site-n
 - **Platz im Dokument**: Mit Reitern ist `--vu-navigation-height` um 48 px höher (`html[data-vu-tabs]`). Klebendes und Sprungziele der Produkte rechnen mit `--vu-navigation-height`, nie mit festen 56/64 px.
   `--vu-dock-gap` enthält den Teil des Universe-Knopfs, der über die Leiste ragt.
 - **`late`** in `PRODUCTS`: Seiten, die das Dock nicht oder erst nach dem Laden anfordern (ETF-Seiten, Europa-Screener, Konto). Überall sonst steht die Reiterzeile vom ersten Zeichnen an, damit der Inhalt nicht springt. `core/tests/shell-navigation.test.mjs` hält das am Bestand der Seiten fest.
-- **Konto**: `/konto/einstellungen/` und `/konto/abo/` tragen Dock („Ich“) und die Reiter von „Mein Bereich“ („Konto“ aktiv); dort fordert der Rahmen beides selbst an (`self` in `PRODUCTS`), die Seite muss nichts rufen. Bestellweg (`/konto/tarife/`, `/konto/kuendigen/`), Anmeldung, Registrierung und Passwort bleiben ohne Leiste. Der Reiter für `/mein-dashboard/` heißt wie der Platz im Dock „Ich“ (vorher „Watchlist“); seine Kennung `watchlist` bleibt.
+- **Konto**: `/konto/einstellungen/` und `/konto/abo/` tragen Dock, „Ich“ oben und die Reiter von „Mein Bereich“ („Konto“ aktiv); dort fordert der Rahmen beides selbst an (`self` in `PRODUCTS`), die Seite muss nichts rufen. Bestellweg (`/konto/tarife/`, `/konto/kuendigen/`), Anmeldung, Registrierung und Passwort bleiben ohne Leiste. Der Reiter für `/mein-dashboard/` heißt wie der Platz im Dock „Ich“ (vorher „Watchlist“); seine Kennung `watchlist` bleibt.
 - **Menü „Dein Universe“**: bis 760 px ein Sheet von unten (Griff, höchstens 90 % hoch, Inhalt rollt darin), darüber die Seitenleiste rechts. Inhalt unverändert: Suche, Produkte, „In <Welt>“, Mein Bereich, Weitere Produkte, Darstellung und Währung, Rechtliches & Infos.
 
 Prüfungen: `core/tests/shell-navigation.test.mjs` (Vertrag), `scripts/quality/shell-browser-qa.mjs` (Browser, alle Produkte).

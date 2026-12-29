@@ -184,7 +184,7 @@ for(const width of (engine==='webkit'?[390]:[320,390,1440]))for(const colorSchem
   assert.equal(await nav.locator('a[href="/discover-v2/"]').count(),0);
   /* Gemeinsame Shell (Redesign C01): links die Welt (Discover), rechts „i“, Datenstand, Suche und Mein Bereich (atlas = rechtester Knopf); das
      globale Menue „Dein Universe“ oeffnet der runde Universe-Knopf in der Mitte des Docks (#vu-dock). */
-  const header=await nav.evaluate(n=>{const root=n.shadowRoot,world=root.querySelector('.world'),w=world.getBoundingClientRect(),atlas=root.querySelector('.hb.grid').getBoundingClientRect();return {viewport:innerWidth,world:w.toJSON(),worldName:world.querySelector('.world-name').textContent.trim(),worldHidden:world.hidden,atlas:atlas.toJSON(),toggle:getComputedStyle(root.querySelector('.toggle')).display};});
+  const header=await nav.evaluate(n=>{const root=n.shadowRoot,world=root.querySelector('.world'),w=world.getBoundingClientRect(),atlas=root.querySelector('.hb.profile').getBoundingClientRect();return {viewport:innerWidth,world:w.toJSON(),worldName:world.querySelector('.world-name').textContent.trim(),worldHidden:world.hidden,atlas:atlas.toJSON(),toggle:getComputedStyle(root.querySelector('.toggle')).display};});
   assert(!header.worldHidden&&header.worldName==='Discover','Header does not show the Discover world: '+JSON.stringify(header));
   assert(header.world.left>=0&&header.atlas.right<=header.viewport&&header.atlas.left>=header.world.right,'Header overflows: '+JSON.stringify(header));
   assert.equal(header.toggle,'none','Redundant header menu button on a page with product dock');
@@ -236,12 +236,12 @@ for(const width of (engine==='webkit'?[390]:[320,390,1440]))for(const colorSchem
  await page.evaluate(()=>scrollTo(0,innerHeight));await screenshot(page,key+'-discovery');
  await check(key+' responsive navigation remains reachable',async()=>{
   const nav=page.locator('#vu-dock nav');const state=await nav.evaluate(n=>({box:n.getBoundingClientRect().toJSON(),position:getComputedStyle(n.getRootNode().host).position,paddingBottom:parseFloat(getComputedStyle(n).paddingBottom),height:innerHeight,labels:Array.from(n.querySelectorAll('a,button')).map(a=>({label:a.textContent.trim()||a.getAttribute('aria-label'),width:a.getBoundingClientRect().width,height:a.getBoundingClientRect().height,current:a.getAttribute('aria-current')}))}));
-  assert.deepEqual(state.labels.map(i=>i.label),['Home','Discover','Alle Module','News','Ich']);assert.deepEqual(state.labels.filter(i=>i.current==='page').map(i=>i.label),['Discover'],'Dock must mark Discover inside Discover');
+  assert.deepEqual(state.labels.map(i=>i.label),['Home','Discover','Alle Module','News']);assert.deepEqual(state.labels.filter(i=>i.current==='page').map(i=>i.label),['Discover'],'Dock must mark Discover inside Discover');
   /* Owner 22.11.2026 (Menü im Kopf): keine Reiterzeile und keine Reiter im Inhalt. Oben links stehen Modul und Bereich; ein Tipp öffnet
      alle Bereiche von Discover, der aktuelle ist markiert. */
   const head=await page.evaluate(()=>{const r=document.querySelector('vu-navigation').shadowRoot,vis=n=>!!n&&!n.hidden&&n.getClientRects().length>0&&getComputedStyle(n).display!=='none';
-   return {name:r.querySelector('.world-name').textContent.trim(),area:r.querySelector('.world-area').textContent.trim(),strip:vis(r.querySelector('nav.tabs')),inTabs:document.querySelectorAll('.dp-tabs').length,grid:vis(r.querySelector('.hb.grid'))};});
-  assert.equal(head.name,'Discover');assert(head.area,'Bereich unter dem Modulnamen fehlt');assert(!head.strip&&!head.inTabs,'Reiter noch sichtbar: '+JSON.stringify(head));assert(head.grid,'Rasterknopf (Hauptmenü) fehlt');
+   return {name:r.querySelector('.world-name').textContent.trim(),area:r.querySelector('.world-area').textContent.trim(),strip:vis(r.querySelector('nav.tabs')),inTabs:document.querySelectorAll('.dp-tabs').length,grid:vis(r.querySelector('.hb.profile'))};});
+  assert.equal(head.name,'Discover');assert(head.area,'Bereich unter dem Modulnamen fehlt');assert(!head.strip&&!head.inTabs,'Reiter noch sichtbar: '+JSON.stringify(head));assert(head.grid,'„Ich“ oben rechts fehlt');
   await page.locator('vu-navigation').locator('button.world').click();await page.waitForTimeout(500);
   const areas=await page.evaluate(()=>[...document.querySelector('vu-navigation').shadowRoot.querySelectorAll('.areas-list a')].map(a=>({label:a.querySelector('span').textContent.trim(),current:a.getAttribute('aria-current'),w:a.getBoundingClientRect().width,h:a.getBoundingClientRect().height})));
   assert.deepEqual(areas.map(a=>a.label),['Start','Swipen','Themen','Strategien','Suchen','Märkte','Watchlist','Alle Reihen'],'Bereiche: '+areas.map(a=>a.label).join(' | '));

@@ -167,20 +167,20 @@ const me = page => page.evaluate(async b => (await fetch(b + '/v1/me', {credenti
   await page.waitForURL(/\/willkommen\/$/);
   check((await page.evaluate(() => JSON.parse(localStorage.getItem('vu-start-v1') || '{}').done)) === true, 'erster Start: uebersprungen gilt als erledigt');
   // E02: Mein Dashboard (Watchlist) und Konto liegen getrennt in den Reitern „Mein Bereich“ unter dem Kopf statt als eigene Knoepfe
-  // (Rahmen nach App-Konzept 2: das Dock traegt Home · Discover · Universe · News · Ich).
+  // (Rahmen nach App-Konzept 2: das Dock traegt Home · Discover · Universe · News, „Ich“ steht im Kopf).
   // App-Konzept 2 (Prototyp #home, Owner 14./15.11.2026): Home zeigt keine Reiterzeile; „Mein Bereich“ erreicht man ueber „Ich“
-  // im Dock und das Profil im Kopf, Watchlist und Konto stehen dort als getrennte Reiter (siehe Kontoseite weiter unten).
-  await page.waitForSelector('#vu-dock a[data-id=ich][href="/mein-dashboard/"]');
-  check(await page.isVisible('#vu-dock a[data-id=home][aria-current=page]') && await page.isVisible('#vu-dock a[data-id=ich][href="/mein-dashboard/"]')
-    && await page.isVisible('vu-navigation button.hb.grid') && !(await page.isVisible('vu-navigation nav.tabs')),
-    'Willkommensseite: Mein Bereich ueber „Ich“ im Dock, Hauptmenü im Kopf, keine Reiterzeile');
+  // oben rechts im Kopf, Watchlist und Konto stehen dort als getrennte Reiter (siehe Kontoseite weiter unten).
+  await page.waitForSelector('vu-navigation a.profile[href="/mein-dashboard/"]');
+  check(await page.isVisible('#vu-dock a[data-id=home][aria-current=page]') && await page.isVisible('vu-navigation a.profile[href="/mein-dashboard/"]')
+    && !(await page.isVisible('vu-navigation nav.tabs')),
+    'Willkommensseite: Mein Bereich ueber „Ich“ oben rechts, keine Reiterzeile');
   check(await page.isVisible('#wk-hero-play') && await page.isVisible('#wk-products'), 'Willkommensseite: Video und Produktwelten da');
   // E08: die persoenliche Begruessung steht jetzt auf Mein Bereich (/willkommen/), das Dashboard heisst „Watchlist“.
   await page.waitForFunction(() => document.getElementById('wk-title').textContent.includes('QA free'));
   check(true, 'Mein Bereich: persoenliche Begruessung');
   await audit(page, 'Mein Bereich');
   await shot(page, 'free-01-willkommen');
-  await page.click('#vu-dock a[data-id=ich]');
+  await page.click('vu-navigation a.profile');
   await page.waitForURL(/\/mein-dashboard\/$/);
   await page.waitForSelector('#md-app:not([hidden])');
   // Tarif-Marke „Free · 0 von 500“ neben dem Datum (Konzept mein-bereich-2026-11, Screen m-home).
@@ -234,10 +234,10 @@ const me = page => page.evaluate(async b => (await fetch(b + '/v1/me', {credenti
   await page.waitForSelector('#ka-account:not([hidden])');
   // App-Konzept 2 (Vorlage Prototyp #v-ich, Owner 16.11.2026): Watchlist und Konto sind getrennte Reiter von „Mein Bereich“, jetzt
   // im Inhalt wie auf /mein-dashboard/ (Ich · Gespeichert · Konto); die Reiterzeile des Rahmens bleibt verborgen.
-  await page.waitForSelector('#vu-dock a[data-id=ich][aria-current=page]');
+  await page.waitForSelector('vu-navigation a.profile[aria-current=page]');
   check(!(await page.$('main a[href="/konto/watchlist/"]')) && await page.isVisible('main .md-tabs a.md-tab[href="/mein-dashboard/"]')
     && await page.isVisible('main .md-tabs a.md-tab[href="/konto/"][aria-current=page]') && !(await page.isVisible('vu-navigation nav.tabs'))
-    && await page.isVisible('#vu-dock a[data-id=ich][aria-current=page]'),
+    && await page.isVisible('vu-navigation a.profile[aria-current=page]'),
     'Konto: Watchlist ueber Ich (Reiter im Inhalt), Konto aktiv');
   check(await page.isHidden('#ka-pro-pending'), 'Konto Free: kein Pro-Hinweis');
   await audit(page, 'Konto');

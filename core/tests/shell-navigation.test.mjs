@@ -34,7 +34,7 @@ test('the former dock places of every product start with the product name, never
     ['supertrader', ['Supertrader','Methoden','Treffer','Forschung']],
     ['hedgefonds', ['Hedgefonds','Investoren','Aktien','Gruppen-Käufe']],
     ['portfolios', ['Portfolios','Bericht','Supertrader','Quant','KI']], /* Owner 28.12.2026: Musterdepot „Bericht plus Kurs“ als eigener Reiter vorn */
-    ['mein', ['Mein Bereich','Ich','Gespeichert','Konto']] /* Reiter „Ich“ = Platz „Ich“ im Dock (vorher „Watchlist“) */
+    ['mein', ['Mein Bereich','Ich','Gespeichert','Konto']] /* Reiter „Ich“ = „Ich“ oben rechts (vorher „Watchlist“) */
   ]);
   for (const p of PRODUCTS) {
     assert.equal(p.items[0][1], p.label);
@@ -47,35 +47,35 @@ test('the former dock places of every product start with the product name, never
   assert.match(source, /menu\.onclick=\(\)=>this\.openMenu\(menu\)/);
 });
 
-test('one global dock on every page with a dock: Home, Discover, Universe button, News, Ich', () => {
-  assert.deepEqual(JSON.parse(JSON.stringify(DOCK)), [['home','Home','/willkommen/','home'],['discover','Discover','/discover/#/','discover'],['news','News','/insights/','insights'],['ich','Ich','/mein-dashboard/','person']]);
-  const files = { '/willkommen/': 'willkommen/index.html', '/discover/': 'discover/index.html', '/insights/': 'insights/index.html', '/mein-dashboard/': 'mein-dashboard/index.html' };
+test('one global dock on every page with a dock: Home, Discover, Universe button, News; Ich im Kopf', () => {
+  assert.deepEqual(JSON.parse(JSON.stringify(DOCK)), [['home','Home','/willkommen/','home'],['discover','Discover','/discover/#/','discover'],['news','News','/insights/','insights']]);
+  const files = { '/willkommen/': 'willkommen/index.html', '/discover/': 'discover/index.html', '/insights/': 'insights/index.html' };
   for (const [, , href, icon] of DOCK) {
     assert.match(readFileSync(join(root, files[new URL(href, 'https://x').pathname]), 'utf8'), /\/assets\/site-navigation\.js/, href + ' laedt die Shell');
     assert.ok(DOCK_PRODUCT_ICONS[icon] || dockIcons[icon], icon + ': Symbol ohne Sprite-Abruf');
     assert.doesNotMatch(dockProductIcon(icon), /use|href/);
   }
-  // Zwei Plaetze links, der runde Knopf in der Mitte, zwei rechts; der Knopf traegt das Ebenen-Symbol und heisst „Alle Module“
+  // Zwei Plaetze links, der runde Knopf in der Mitte, einer rechts; der Knopf traegt das Ebenen-Symbol und heisst „Alle Module“
   assert.match(source, /const links=DOCK\.slice\(0,2\)\.map\(place\);/);
   assert.match(source, /links\.push\(\.\.\.DOCK\.slice\(2\)\.map\(place\)\);/);
-  assert.deepEqual(Object.keys(DOCK_ICONS), ['home','discover','news','ich','universe','suche']);
+  assert.deepEqual(Object.keys(DOCK_ICONS), ['home','discover','news','universe','suche']);
   for (const [id] of DOCK) assert.match(dockIcon(id), /<g class="linie">.*<g class="voll">/, id + ': Linie und ausgefuelltes Symbol');
   // Suche: eigener Knopf neben der Leiste, im Kopf dafuer nicht (Owner 29.12.2026)
   assert.match(source, /find\.href='\/discover\/#\/suche';find\.setAttribute\('aria-label','Aktie suchen'\)/);
-  assert.match(styles(THEMES.light), /:host\(\[dock\]\) :is\(\.profile,\.search\)\{display:none\}/);
+  assert.match(styles(THEMES.light), /:host\(\[dock\]\) \.search\{display:none\}/);
   assert.match(source, /menu\.className='menu uni'/);
   assert.match(source, /menu\.setAttribute\('aria-label','Alle Module'\)/);
   assert.match(source, /menu\.innerHTML=dockIcon\('universe'\)/);
-  assert.match(source, /if\(b!==this\.dockMenuButton&&b!==world&&!b\.classList\.contains\('grid'\)\)b\.setAttribute\('aria-label'/, 'der Name des Universe-Knopfs bleibt „Alle Module“, der des Welten-Wechslers auch');
+  assert.match(source, /if\(b!==this\.dockMenuButton&&b!==world\)b\.setAttribute\('aria-label'/, 'der Name des Universe-Knopfs bleibt „Alle Module“, der des Welten-Wechslers auch');
   // Aktiv nach Ort; in den uebrigen Produkten ist kein Platz aktiv
   const on = url => dockActive(loc(url));
   assert.equal(on('/willkommen/'), 'home');
   assert.equal(on('/discover/#/welten'), 'discover');
   assert.equal(on('/insights/'), 'news');
   assert.equal(on('/insights/reports/'), 'news');
-  assert.equal(on('/mein-dashboard/#/gespeichert'), 'ich');
-  assert.equal(on('/konto/'), 'ich');
-  assert.equal(on('/konto/watchlist/'), 'ich');
+  assert.equal(on('/mein-dashboard/#/gespeichert'), null);
+  assert.equal(on('/konto/'), null);
+  assert.equal(on('/konto/watchlist/'), null);
   for (const url of ['/quant/', '/quant/#/screener', '/technical/#/', '/fundamental/#/', '/supertrader/treffer/', '/hedgefonds/', '/elliott/', '/screener/', '/vorsorge/#/', '/portfolios/']) assert.equal(on(url), null, url);
   // Das Dock haengt wie bisher an der Anforderung der Seite und an no-dock; ausserhalb der Produkte traegt es nur Insights (dockPage)
   assert.match(source, /const product=PRODUCTS\.find\(p=>p\.match\(location\.pathname,location\)\),id=product\?product\.id:dockPage\(location\)\?'page':null;\n      if\(!id\|\|this\.hasAttribute\('no-dock'\)\|\|document\.getElementById\('vu-dock'\)\)return;/);
@@ -293,13 +293,11 @@ test('the dock respects safe areas, keeps touch targets and sits below overlays 
     assert.match(d, /nav a\[aria-current=page\],nav a\[aria-current=page\]:hover\{background:#c8f531;color:#101318\}/, 'aktiver Platz gefuellt in Lime');
     assert.match(d, /\.uni\{flex:none;width:var\(--u\);height:var\(--u\);[^}]*color:#c8f531\}/, 'Universe-Knopf in der Leiste');
     assert.match(d, /\.suche\{[^}]*width:var\(--h\);height:var\(--h\);[^}]*background:#c8f531;color:#101318/, 'Suche immer Lime');
-    assert.match(d, /:host\{--h:52px;--i:20px;--f:10px;--u:44px;/, 'Standard kompakt, Ziele ab 44 px');
+    assert.match(d, /:host\{--h:58px;--i:23px;--f:10\.5px;--u:48px;/, 'Groesse „Mittel“ (Owner 29.12.2026)');
     assert.match(d, /z-index:900/);
   }
-  // Groessenvergleich nur in der App (Halten des runden Knopfs), Ziele nie unter 44 px
-  assert.match(source, /if\(\/VUApp\\\/1\/\.test\(navigator\.userAgent\)\)\{host\.style\.paddingBottom='4px';dockGroesse\(host,menu\);\}/);
-  assert.match(dockLight, /nav\{[^}]*background:#0c0d10;[^}]*color:#fff;/, 'Helle Seite: schwarze, deckende Leiste');
-  assert.match(dockDark, /nav\{[^}]*background:#fff;[^}]*color:#000;/, 'Dunkle Seite: weisse, deckende Leiste');
+  assert.match(dockLight, /nav\{[^}]*background:#0c0d10;[^}]*color:#fff\}/, 'Helle Seite: schwarze, deckende Leiste');
+  assert.match(dockDark, /nav\{[^}]*background:#fff;[^}]*color:#000\}/, 'Dunkle Seite: weisse, deckende Leiste');
   assert.match(dockDark, /:focus-visible/);
   assert.match(dockDark, /prefers-reduced-motion/);
   assert.match(styles(THEMES.light), /z-index:1000000/);
@@ -624,7 +622,7 @@ test('a product without its own menu group still gets its icon in the header', (
     assert.equal(mein.self(url), true, url + ': Rahmen traegt Dock und Reiter selbst');
     assert.equal(mein.late(url), false, url + ': Reiterzeile vom ersten Zeichnen an');
     assert.equal(mein.active(loc(url)), 'konto', url);
-    assert.equal(dockActive(loc(url)), 'ich', url);
+    assert.equal(dockActive(loc(url)), null, url);
   }
   for (const url of ohneLeiste) { assert.equal(PRODUCTS.filter(p => p.match(url, loc(url))).length, 0, url + ': keine Leiste (Fokus)'); assert.equal(mein.self(url), false, url); }
   for (const url of ['/willkommen/', '/mein-dashboard/', '/konto/', '/konto/watchlist/']) assert.equal(mein.self(url), false, url + ': fordert die Leiste selbst an');
@@ -660,18 +658,17 @@ test('Kopf nach Prototyp: Welten-Wechsler als Pille, KI (neongrüner Funke), Suc
   // Owner 16.11.2026: „das i würde ich rausmachen …“, „das Datum … auch ausblenden“; neuer Knopf KI vor Suche und Profil
   const order = ['<button class="world mod" type="button" hidden aria-haspopup="true" aria-expanded="false" aria-controls="site-panel"><span class="hud mi"></span><span class="world-t"><span class="world-name"></span> <small class="world-area"></small></span><svg class="chev"',
     '<a class="hb ki" href="/ask/?fokus=1" aria-label="Vision Universe KI fragen">${SPARK}<span class="ki-t" aria-hidden="true"><small>Vision Universe</small><b>KI</b></span></a>',
-    '<button class="hb grid" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="site-panel" aria-label="Hauptmenü: alle Module">',
     '<a class="hb search" href="/discover/#/suche" aria-label="Aktie suchen">', '<a class="hb profile" href="/mein-dashboard/" aria-label="Mein Bereich">'];
   let at = 0;
   for (const part of order) { const next = head.indexOf(part, at); assert.ok(next >= at && next >= 0, part); at = next + 1; }
   assert.doesNotMatch(head, /class="hb info"|class="live"|aria-label="Daten und Hinweise"/, '„i“ und Datums-Pille sind entfallen');
   assert.doesNotMatch(head, /Atlas/, 'sichtbarer Name ist Vision Universe KI');
   assert.doesNotMatch(source, /live\.onclick|root\.querySelector\('\.info'\)/);
-  // Menü im Kopf (Owner 22.11.2026): der Wechsler öffnet die Bereiche des Moduls, der Rasterknopf das Menü „Dein Universe“;
-  // mit Dock entfällt das Profil im Kopf („Ich“ steht im Dock) und die Dachzeile der KI-Pille.
+  // Menü im Kopf (Owner 22.11.2026): der Wechsler öffnet die Bereiche des Moduls, der Universe-Knopf im Dock das Menü „Dein Universe“;
+  // „Ich“ steht oben rechts (Owner 29.12.2026), der Rasterknopf und die Dachzeile der KI-Pille entfallen.
   assert.match(source, /world\.onclick=\(\)=>\{hideHint\(\);this\.openAreas\(world\);\};/);
-  assert.match(source, /root\.querySelector\('\.grid'\)\.onclick=event=>this\.openMenu\(event\.currentTarget\);/);
-  for (const t of [THEMES.light, THEMES.dark]) { const st = styles(t); assert.ok(st.includes(':host([dock]) :is(.profile,.search){display:none}')); assert.ok(st.includes(':host([dock]) .ki .ki-t small{display:none}')); assert.ok(st.includes(':host([areas]) .panel>*:not(.grab):not(.panel-head):not(.areas){display:none!important}')); }
+  assert.doesNotMatch(source, /class="hb grid"/);
+  for (const t of [THEMES.light, THEMES.dark]) { const st = styles(t); assert.ok(st.includes(':host([dock]) .search{display:none}') && !st.includes('.grid{') && st.includes('.profile[aria-current=page]{background:#c8f531')); assert.ok(st.includes(':host([dock]) .ki .ki-t small{display:none}')); assert.ok(st.includes(':host([areas]) .panel>*:not(.grab):not(.panel-head):not(.areas){display:none!important}')); }
   // Masse des Prototyps (shell.js .hdr/.mod/.mi/.hb/.live), in beiden Schemata dieselben
   for (const t of [THEMES.light, THEMES.dark]) {
     const st = styles(t), phone = st.slice(st.indexOf('@media(max-width:760px)'));

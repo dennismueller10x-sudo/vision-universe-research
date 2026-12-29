@@ -123,7 +123,7 @@ const ROUTES=[
 /* Konzept Quant 2026-11, Entscheidung 3: Quant · Screener · Anlagestile · Aktien. Rahmen nach App-Konzept 2 (11/2026): die Bereiche
    stehen als Reiter unter dem Kopf, danach die uebrigen Eintraege der Menueliste „In Quant“; das Dock ist auf jeder Seite dasselbe. */
 const SOLL_BEREICHE=['Quant','Screener','Anlagestile','Aktien','Meldungen','Rangliste','Forschung','Methodik','Technische Lagen','Fundamentaldaten'];
-const SOLL_DOCK=['Home','Discover','News','Ich'];
+const SOLL_DOCK=['Home','Discover','News'];
 async function bereit(page,view){
  await page.waitForFunction(v=>{const m=document.querySelector('main#qx-main');return !!m&&m.dataset.ready==='true'&&m.getAttribute('aria-busy')==='false'&&(!v||m.dataset.view===v)&&!m.querySelector('.qx-loading');},view||null,{timeout:45000});
  await page.waitForFunction(()=>{const c=document.querySelector('section.qc-chart');return !c||!!c.dataset.range||!/Chart wird geladen/.test(c.textContent);},null,{timeout:10000}).catch(()=>{});
@@ -209,7 +209,7 @@ try{for(const width of [1440,390]){const page=await browser.newPage({viewport:{w
    for(const fremdes of ['Discover','Research','Markets','Portfolio','Screener'])
     if(await page.locator(leiste).getByRole('link',{name:fremdes,exact:true}).count())befund(view,width,fremdes+' steht in der Quant-Navigation');
    const plaetze=(await page.locator(dock+' a').allTextContents()).map(t=>t.trim());
-   if(plaetze.join('|')!==SOLL_DOCK.join('|')||await page.locator(dock+' button.menu[aria-label="Alle Module"]').count()!==1)befund(view,width,'das Dock ist nicht Home · Discover · [Universe] · News · Ich: '+plaetze.join('|'));
+   if(plaetze.join('|')!==SOLL_DOCK.join('|')||await page.locator(dock+' button.menu[aria-label="Alle Module"]').count()!==1)befund(view,width,'das Dock ist nicht Home · Discover · [Universe] · News: '+plaetze.join('|'));
   }
   /* App-Konzept 2 (Prototyp #quant, Owner 14./15.11.2026): der Quant-Start traegt seine Reiter im Inhalt (<html data-vu-tabs="inhalt">,
      nav.qp-tabs: Heute · Landkarte · Anlagestile · Screener · Forschung, dahinter die uebrigen Quant-Bereiche der Rahmen-Reiterzeile);

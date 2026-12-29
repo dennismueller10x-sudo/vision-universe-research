@@ -40,7 +40,7 @@ body .q-tabs-wrap{top:var(--vu-navigation-height)}
    sichtbarer Abstand. Gesetzt nur, wenn die Seite eine Leiste traegt.
    --vu-dock-gap: Abstand der Leiste zum unteren Rand, damit Klebendes der Produkte (z. B. die Aktionsleiste im Screener) frei darueber
    steht. In der App haelt die Huelle die Safe Area frei: vu-gestures.css setzt --vu-dock-space dort ohne sie. */
-:root{--vu-dock-height:52px;--vu-dock-gap:10px;--vu-dock-space:calc(var(--vu-dock-height) + var(--vu-dock-gap) + 24px + env(safe-area-inset-bottom));--vu-accent:#c8f531;--vu-on-accent:#101318}
+:root{--vu-dock-height:58px;--vu-dock-gap:10px;--vu-dock-space:calc(var(--vu-dock-height) + var(--vu-dock-gap) + 24px + env(safe-area-inset-bottom));--vu-accent:#c8f531;--vu-on-accent:#101318}
 html[data-vu-dock]{scroll-padding-bottom:var(--vu-dock-space)}
 html[data-vu-dock] body{padding-bottom:var(--vu-dock-space)!important}
 html.vu-menu-open,html.vu-menu-open body{overflow:hidden}
