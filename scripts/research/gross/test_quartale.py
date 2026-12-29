@@ -1,5 +1,7 @@
 """Tests fuer quartale.py mit kuenstlichen Zahlen."""
+import json
 import sys
+import tempfile
 import unittest
 from datetime import date, timedelta
 from pathlib import Path
@@ -87,6 +89,38 @@ class T(unittest.TestCase):
         self.assertAlmostEqual(lies(ev[-1], "umsatz"), 0.2)
         self.assertAlmostEqual(lies(ev[-1], "ttmOp1"), 0.1)
         self.assertEqual(lies(ev[-1], "gewinnWende"), 1)
+
+    def test_zweite_quelle_und_vorgaenger(self):
+        import zipfile
+        u = lambda f, w="USD": {"units": {w: f}}  # noqa: E731
+        y = date.today().year - 3
+        def meld(l, ab=0):
+            r = bau(l, start=y)[ab:]
+            for i, x in enumerate(r):
+                x["accn"] = f"A{ab + i}"
+            return r
+        alles = {"facts": {"us-gaap": {"Revenues": u(meld([100, 110, 120, 130] * 3)), "NetIncomeLoss": u(meld([5] * 12))}}}
+        kurz = {"facts": {k: {c: u(b["units"]["USD"][:8]) for c, b in v.items()} for k, v in alles["facts"].items()}}
+        spaet = {}
+        for c in ("Revenues", "NetIncomeLoss"):
+            for x in alles["facts"]["us-gaap"][c]["units"]["USD"][8:]:
+                f = spaet.setdefault(x["accn"], Q.fsds.Filing("0000000001", x["accn"], x["form"], x["filed"], None, None))
+                f.values.append(("us-gaap", c, "USD", x["end"], x["start"], x["val"]))
+        with tempfile.TemporaryDirectory() as d:
+            p = f"{d}/cf.zip"
+            with zipfile.ZipFile(p, "w") as z:
+                z.writestr("CIK0000000001.json", json.dumps(kurz))
+                z.writestr("CIK0000000002.json", json.dumps({"facts": {}}))
+            soll = Q.firma(alles["facts"])
+            Q._start(p, True, {"0000000001": spaet})
+            self.assertEqual(Q._eine("CIK0000000001.json"), ("0000000001", soll, None, True))
+            Q._start(p, True)
+            self.assertFalse(Q._eine("CIK0000000001.json")[3])
+            Q._start(p, True, None, {"0000000002": ["0000000001"]})
+            self.assertEqual(Q._eine("CIK0000000002.json")[1], Q.firma(kurz["facts"]))
+            Q._start(p, False, {"0000000001": spaet})
+            self.assertEqual(Q._eine("CIK0000000001.json")[1], Q.firma(kurz["facts"]))  # Tafel der Studien bleibt gleich
+            Q._Z.close()
 
     def test_leer(self):
         self.assertEqual(Q.firma({}), [])
