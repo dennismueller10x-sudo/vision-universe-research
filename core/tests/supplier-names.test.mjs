@@ -21,7 +21,8 @@ test("SN-1 · Kein Name eines bezahlten Datenlieferanten in Auslieferung, Inhalt
 
 test("SN-2 · Ausnahmen: wenige, je Datei begründet, mit Höchstzahl", () => {
   const a = loadAllow();
-  assert.ok(a.allowed.length <= 9, "die Liste darf nur kleiner werden (heute 9)");
+  assert.ok(a.allowed.length <= 6, "die Liste darf nur kleiner werden (heute 6)");
+  assert.ok(!a.allowed.some((e) => /insights|landing\/news|artikel/.test(e.file)), "keine Ausnahme für Artikel: ein Lieferant ist auch als Medium keine Quelle (Owner 29.12.2026)");
   for (const e of a.allowed) {
     assert.ok(existsSync(e.file), e.file);
     assert.ok(Number.isInteger(e.max) && e.max > 0 && e.max <= 2, e.file + ": Höchstzahl");
@@ -42,7 +43,8 @@ test("SN-3 · Erkennung: Anzeigeform zählt, interne Kennungen, Kommentare und L
   assert.deepEqual(supplierHits("Quelle: HeyGen-Stimme, Kurse von Twelve Data und apify"), ["HeyGen", "Twelve Data", "Apify"]);
   assert.deepEqual(supplierHits("Morgan Stanley hebt das Kursziel. Quelle: SEC (Form 10-K), EZB-Referenzkurs, Schluss an der Nasdaq, Beitrag auf X."), [], "Analystenhaus, Behörde, Börse und öffentlicher Beitrag bleiben");
   assert.deepEqual(supplierHitsInDoc({ belege: [{ titel: "Ergebnisse (Benzinga)", url: "https://www.benzinga.com/node/1" }] }), ["Benzinga"]);
-  assert.deepEqual(supplierHitsInDoc({ belege: [{ titel: "Ergebnisse (Pressemitteilung)", url: "https://www.benzinga.com/node/1" }] }), []);
+  assert.deepEqual(supplierHitsInDoc({ belege: [{ titel: "Ergebnisse (Pressemitteilung)", url: "https://www.benzinga.com/node/1" }] }), ["Benzinga"], "auch der Link zählt");
+  assert.deepEqual(supplierHitsInDoc({ belege: [{ titel: "Ergebnisse (Form 6-K)", url: "https://www.sec.gov/Archives/x.htm" }] }), []);
   assert.equal(neutralizeSuppliers("Tiingo, Stand 17.09.2026", "Kursdatenanbieter"), "Kursdatenanbieter, Stand 17.09.2026");
 });
 
@@ -66,6 +68,17 @@ test("SN-4 · Social: Karte und Bildtext nennen keinen Lieferanten (Quellenname,
   assert.equal(buildRequest("prepare", { "content-id": "reel_x", "video-url": "https://example.org/v.mp4", caption: "Zahlen aus dem Geschäftsbericht, Stand 18.12.2026" }).body.caption, "Zahlen aus dem Geschäftsbericht, Stand 18.12.2026");
 });
 
+test("SN-7 · Artikelquellen: Pressequellen bleiben, ein Datenlieferant nie, auch nicht als Medium oder Link (Owner 29.12.2026)", async () => {
+  const { supplierSources } = await import("../../scripts/quality/supplier-names.mjs");
+  const { pruefeQuellen, loadArtikel } = await import("../../products/insights/build.mjs");
+  const presse = [{ medium: "CNBC", titel: "Report", url: "https://www.cnbc.com/x" }, { medium: "Bild", titel: "Bericht", url: "https://www.bild.de/x" }, { medium: "SEC", titel: "Form 8-K", url: "https://www.sec.gov/x" }, { medium: "X", titel: "Beitrag", url: "https://x.com/a/status/1" }];
+  assert.deepEqual(supplierSources(presse), []);
+  assert.deepEqual(supplierSources(presse.concat({ medium: "Benzinga", titel: "Movers", url: "https://www.benzinga.com/x" })), ["Benzinga"]);
+  assert.deepEqual(supplierSources([{ medium: "Marktbericht", titel: "Movers", url: "https://www.benzinga.com/x" }]), ["Marktbericht"], "Link zum Lieferanten zählt");
+  assert.throws(() => pruefeQuellen({ slug: "t", quellen: [{ medium: "Benzinga", titel: "x", url: "https://example.org" }] }), /Datenlieferant als Quelle/);
+  assert.ok(loadArtikel().length > 50, "alle veröffentlichten Artikel bestehen die Prüfung");
+});
+
 test("SN-5 · Die Regel steht dort, wo Inhalte entstehen (Skills, Studio, Handbuch, Wortwahl)", () => {
   const satz = "Bezahlte Datenlieferanten werden nie genannt";
   for (const f of [".claude/skills/reel-studio/SKILL.md", ".claude/skills/reel-inhalte/SKILL.md", ".claude/skills/insights-tageslauf/SKILL.md",
@@ -74,6 +87,7 @@ test("SN-5 · Die Regel steht dort, wo Inhalte entstehen (Skills, Studio, Handbu
     const t = readFileSync(f, "utf8");
     assert.ok(t.includes(satz), f);
     assert.ok(t.includes("Öffentliche Quellen dürfen genannt werden"), f);
+    assert.ok(t.includes("auch dann nicht genannt, wenn es zugleich Medium ist"), f);
   }
   const w = readFileSync("docs/legal/WORTWAHL.md", "utf8");
   assert.match(w, /5a\. \*\*Bezahlte Datenlieferanten werden nie genannt \(Owner 29\.12\.2026\)\.\*\*/);

@@ -11,6 +11,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import { createHash } from 'node:crypto';
+import { supplierSources } from '../../scripts/quality/supplier-names.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '../..');
@@ -34,8 +35,15 @@ const LEGAL = JSON.parse(fs.readFileSync(path.join(root, 'assets/legal-notices.j
 const VUUI = createRequire(import.meta.url)('../../assets/vu-ui.js');
 const DISCOVER = JSON.parse(fs.readFileSync(path.join(root, 'products/discover/module.json'), 'utf8')).navigation;
 
+// Quellen eines Artikels: Pressequellen (Medien, Agenturen, Unternehmensmeldungen, Behörden, öffentliche Beiträge) ja, unsere
+// Datenlieferanten nie - auch nicht, wenn der Lieferant zugleich Medium ist (Owner 29.12.2026, docs/legal/WORTWAHL.md Regel 5a).
+export function pruefeQuellen(a) {
+  const lieferanten = supplierSources(a.quellen);
+  if (lieferanten.length) throw new Error(`${a.slug}: Datenlieferant als Quelle (${lieferanten.join(', ')}). Quelle streichen und die Aussage mit einer Pressequelle, Unternehmensmeldung oder Behörde belegen, sonst den Satz streichen.`);
+  return a;
+}
 export function loadArtikel(dir = path.join(here, 'artikel')) {
-  return fs.readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')))
+  return fs.readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => pruefeQuellen(JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'))))
     .sort((a, b) => (a.datum < b.datum ? 1 : a.datum > b.datum ? -1 : a.slug < b.slug ? -1 : 1));
 }
 export const loadReports = () => JSON.parse(fs.readFileSync(path.join(here, 'reports.json'), 'utf8')).reports;

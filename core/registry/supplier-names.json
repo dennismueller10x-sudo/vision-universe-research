@@ -1,6 +1,6 @@
 {
   "schema": "vu-supplier-names-1",
-  "note": "Namen bezahlter Datenlieferanten stehen in nichts, was Besucher, Leser, Zuschauer oder Follower sehen (Owner 29.12.2026, docs/legal/WORTWAHL.md Regel 5a). Geprüft werden die Auslieferung der App (scripts/vu2/build-release.mjs#permitted) und die Quellen unter extraSources; in Skripten zählen nur Zeichenketten (Kommentare und Bezeichner sind interner Code), in JSON die Textwerte, in HTML der ganze Text. 'skip' nimmt erzeugte Daten und interne Register heraus (dort stehen Herkunftsschlüssel; die Anzeige benennt sie an der Darstellungsgrenze neutral). 'allowed' ist die kleine Liste begründeter Ausnahmen je Datei mit Höchstzahl; sie darf nur kleiner werden. Liste der Namen: scripts/quality/supplier-names.mjs#SUPPLIERS. Test: core/tests/supplier-names.test.mjs.",
+  "note": "Namen bezahlter Datenlieferanten stehen in nichts, was Besucher, Leser, Zuschauer oder Follower sehen (Owner 29.12.2026, docs/legal/WORTWAHL.md Regel 5a). Geprüft werden die Auslieferung der App (scripts/vu2/build-release.mjs#permitted) und die Quellen unter extraSources; in Skripten zählen nur Zeichenketten (Kommentare und Bezeichner sind interner Code), in JSON die Textwerte, in HTML der ganze Text. 'skip' nimmt erzeugte Daten und interne Register heraus (dort stehen Herkunftsschlüssel; die Anzeige benennt sie an der Darstellungsgrenze neutral). Pressequellen (Medien, Agenturen, Unternehmensmeldungen, Behörden, öffentliche Beiträge) dürfen in Artikeln als Quelle stehen; ein Unternehmen, das unser Datenlieferant ist, wird auch dann nicht genannt, wenn es zugleich Medium ist (Owner 29.12.2026) - in den Quellenlisten unter 'strictSources' zählen deshalb auch Medium und Link. 'allowed' ist die kleine Liste begründeter Ausnahmen je Datei mit Höchstzahl; sie darf nur kleiner werden. Liste der Namen: scripts/quality/supplier-names.mjs#SUPPLIERS. Test: core/tests/supplier-names.test.mjs.",
   "extraSources": [
     {
       "pattern": "^landing/",
@@ -21,6 +21,20 @@
     {
       "pattern": "^workers/(vu-ask|vu-account|vision-universe-social)/src/",
       "why": "Antworten und Texte der Worker (Vision Universe KI, Konto, Social)"
+    }
+  ],
+  "strictSources": [
+    {
+      "pattern": "^products/insights/artikel/",
+      "why": "Artikelquellen: Lieferant weder als Medium noch als Link"
+    },
+    {
+      "pattern": "^products/news/radar/",
+      "why": "Radar des Marktbriefings: Themen Dritter mit Quelle"
+    },
+    {
+      "pattern": "^aktie/reel-content/",
+      "why": "Belege der Reel-Inhalte: Lieferant weder im Titel noch als Link"
     }
   ],
   "skip": [
@@ -58,21 +72,6 @@
     }
   ],
   "allowed": [
-    {
-      "file": "products/insights/artikel/2026-12-28-rocket-lab-rekordjahr-iridium-neutron.json",
-      "max": 1,
-      "why": "Presse-Quelle: ein Medienbericht als Urheber einer Meldung (Quellenliste des Artikels), kein Datenlieferant"
-    },
-    {
-      "file": "insights/rocket-lab-rekordjahr-iridium-neutron/index.html",
-      "max": 2,
-      "why": "gebaute Fassung desselben Artikels (Quellenliste mit Link)"
-    },
-    {
-      "file": "landing/news/rocket-lab-rekordjahr-iridium-neutron/index.html",
-      "max": 2,
-      "why": "www-Fassung desselben Artikels (Quellenliste mit Link)"
-    },
     {
       "file": "fundamental/engine/catalog.js",
       "max": 1,

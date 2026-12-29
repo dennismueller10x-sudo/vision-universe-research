@@ -31,7 +31,8 @@ export const SUPPLIERS = Object.freeze([
   ["Higgsfield", "higgsfield"],
   ["EODHD", "eodhd"],
   ["Intrinio", "intrinio"],
-  ["Polygon", "polygon\\.io"]
+  ["Polygon", "polygon\\.io"],
+  ["OpenFIGI", "openfigi"]
 ]);
 const RX = new RegExp("(?<![A-Za-z0-9])(" + SUPPLIERS.map((s) => s[1]).join("|") + ")(?![A-Za-z0-9])", "gi");
 export function supplierOf(match) {
@@ -111,6 +112,11 @@ function hitsInText(text, line, strict) {
 export function supplierHits(text) {
   return [...new Set(hitsInText(String(text === null || text === undefined ? "" : text), 0, true).map((h) => h.supplier))];
 }
+/** Quellenliste eines Artikels oder Radars: Lieferanten als Medium, im Titel oder als Link (Host) - auch wenn der Lieferant zugleich Medium ist. */
+export function supplierSources(quellen) {
+  return (Array.isArray(quellen) ? quellen : []).filter((q) => scanSource("x.json", JSON.stringify(q || {}), { strict: true }).length)
+    .map((q) => (q && (q.medium || q.source || q.url)) || "?");
+}
 /** Ersetzt jeden Lieferantennamen in einem fertigen Text durch die neutrale Bezeichnung (Quellenzeile einer Karte). */
 export function neutralizeSuppliers(text, label = "Datenanbieter") {
   RX.lastIndex = 0;
@@ -118,20 +124,20 @@ export function neutralizeSuppliers(text, label = "Datenanbieter") {
 }
 /** Dasselbe für eine Inhaltsdatei (alle Textwerte; Links und interne Schlüssel zählen nicht). */
 export function supplierHitsInDoc(doc) {
-  return [...new Set(scanSource("x.json", JSON.stringify(doc)).map((h) => h.supplier))];
+  return [...new Set(scanSource("x.json", JSON.stringify(doc), { strict: true }).map((h) => h.supplier))];
 }
 
 function lineOf(src, index) { let l = 1; for (let i = 0; i < index; i++) if (src.charCodeAt(i) === 10) l++; return l; }
 
 /** Treffer einer Datei nach Art (Endung). */
-export function scanSource(path, src) {
-  const hits = [];
+export function scanSource(path, src, opts = {}) {
+  const hits = [], strict = !!opts.strict; // strict: Quellenlisten von Artikeln - auch Link und Medium zählen
   if (/\.(js|mjs|cjs)$/.test(path)) {
     for (const s of jsStrings(src)) hits.push(...hitsInText(s.text, s.line, false));
   } else if (/\.json$/.test(path)) {
     let doc; try { doc = JSON.parse(src); } catch { return hitsInText(src, 1, false); }
     const walk = (v, where) => {
-      if (typeof v === "string") hits.push(...hitsInText(v, where, false));
+      if (typeof v === "string") hits.push(...hitsInText(v, where, strict));
       else if (Array.isArray(v)) v.forEach((x, k) => walk(x, where + "[" + k + "]"));
       else if (v && typeof v === "object") for (const k of Object.keys(v)) walk(v[k], where ? where + "." + k : k);
     };
@@ -178,11 +184,11 @@ export async function scanRepo(root = ROOT, files = null) {
   const allow = loadAllow(root);
   const list = files || await scannedFiles(root, allow);
   const allowed = new Map(allow.allowed.map((a) => [a.file, a]));
-  const hits = [], unexpected = [], perFile = new Map();
+  const hits = [], unexpected = [], perFile = new Map(), strictRx = (allow.strictSources || []).map((s) => new RegExp(s.pattern));
   for (const file of list) {
     const abs = join(root, file);
     if (!existsSync(abs) || statSync(abs).size > 24 * 1024 * 1024) continue;
-    const found = scanSource(file, readFileSync(abs, "utf8"));
+    const found = scanSource(file, readFileSync(abs, "utf8"), { strict: strictRx.some((r) => r.test(file)) });
     if (!found.length) continue;
     perFile.set(file, found.length);
     const a = allowed.get(file);

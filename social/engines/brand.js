@@ -221,7 +221,7 @@
    * @returns { passed, score (0..100), blocking[], warnings[], explanation }
    */
   /* Bezahlte Datenlieferanten (Anzeigeverbot, siehe check). Wortgrenzen, ohne Gross-/Kleinschreibung. */
-  var PAID_SUPPLIERS = /(?:^|[^A-Za-z0-9])(tiingo|marketstack|apilayer|twelve[ -]?data|finnhub|financial ?modeling ?prep|fmp|benzinga|fiscal\.?ai|fiscal ai|firecrawl|apify|heygen|hyperframes|higgsfield|eodhd|intrinio|polygon\.io)(?![A-Za-z0-9])/i;
+  var PAID_SUPPLIERS = /(?:^|[^A-Za-z0-9])(tiingo|marketstack|apilayer|twelve[ -]?data|finnhub|financial ?modeling ?prep|fmp|benzinga|fiscal\.?ai|fiscal ai|firecrawl|apify|heygen|hyperframes|higgsfield|eodhd|intrinio|polygon\.io|openfigi)(?![A-Za-z0-9])/i;
 
   function check(pkg, options) {
     options = options || {};

@@ -28,7 +28,11 @@ Maschinenlesbar mit denselben Regeln: `assets/legal-notices.json`, Feld `wording
    Analysten- und Nachrichtendaten, Abruf- und Medienwerkzeuge). Stattdessen neutral: „lizenzierter Datenanbieter“,
    „Geschäftsberichte des Unternehmens“, „Angabe Dritter, Stand …“ oder nur „Stand <Datum>“. Öffentliche Quellen dürfen
    genannt werden: Behörde (SEC, ESMA, EZB), Unternehmensmeldung oder Geschäftsbericht, Börse als Handelsplatz,
-   Fondsgesellschaft, ein Medium als Urheber einer Meldung, ein öffentlicher Beitrag (z. B. auf X). Analystenhäuser
+   Fondsgesellschaft, ein Medium als Urheber einer Meldung, ein öffentlicher Beitrag (z. B. auf X).
+   Pressequellen (Medien, Agenturen, Unternehmensmeldungen, Behörden, öffentliche Beiträge) dürfen in Artikeln als Quelle
+   stehen; ein Unternehmen, das unser Datenlieferant ist, wird auch dann nicht genannt, wenn es zugleich Medium ist (weder
+   als Medium noch als Link in `quellen` oder `belege`; das gilt auch für kostenlose Datendienste). Stützt sich eine Aussage
+   nur auf eine solche Quelle: mit Pressequelle, Unternehmensmeldung oder Behörde belegen, sonst streichen. Analystenhäuser
    bleiben Inhalt („Morgan Stanley hebt das Kursziel“). Die Liste der Namen und die Prüfung:
    `scripts/quality/supplier-names.mjs`, Test `core/tests/supplier-names.test.mjs`; Reel-Inhalte prüft zusätzlich
    `products/aktie/producer/reel-check.mjs`, Reel-Bildtexte `products/social/producer/ig-reel.mjs`.
