@@ -28,3 +28,6 @@
 [data-vu-gestures] :is(a,button,summary,[role=tab],[role=button]){transition:opacity .18s ease-out}
 [data-vu-gestures] :is(input,textarea,[contenteditable=true]){-webkit-user-select:text;user-select:text}
 @media(prefers-reduced-motion:reduce){[data-vu-gestures] :is(a,button,summary,[role=tab],[role=button]){transition:none}}
+
+/* Der Kopf traegt in der App den Zurueck-Knopf (vu-gestures.js backButton); der Pfeil im Aktienkopf waere derselbe Knopf ein zweites Mal. */
+[data-vu-gestures][data-vu-back] .vu-shead-back{display:none!important}

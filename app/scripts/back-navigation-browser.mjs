@@ -71,6 +71,25 @@ for (const api of [true, false]) {
     assert.equal(await t.page.evaluate(() => globalThis.__min || 0), 0);
     await t.page.evaluate(() => globalThis.__back()); await t.page.waitForFunction(() => globalThis.__min === 1);
   }]);
+  // Owner 29.12.2026: Home -> Suche -> NVIDIA -> News; Leiste unten und Knopf im Kopf muessen auf jedem Schritt tragen.
+  jobs.push([`${mode} Aktie und News: Leiste und Zurueck-Knopf`, api, async t => {
+    const knopf = t.frame.locator('vu-navigation .vu-back'), leiste = t.frame.locator('#vu-dock a[data-id=home]');
+    assert.equal(await knopf.count(), 0, 'kein Knopf auf Home');
+    await t.open('/aktie/#/NVDA'); await knopf.waitFor(); await leiste.waitFor();
+    await t.frame.evaluate(() => document.querySelector('#vu-dock').shadowRoot.querySelector('a[data-id=news]').click()); await t.settle();
+    assert.equal(t.at(), '/insights/'); await knopf.waitFor(); await leiste.waitFor();
+    await knopf.click(); await t.settle(); assert.equal(t.at(), '/aktie/#/NVDA');
+    await knopf.click(); await t.settle(); assert.equal(t.at(), START);
+    await t.swipe('forward'); assert.equal(t.at(), '/aktie/#/NVDA');
+    await t.frame.evaluate(() => document.querySelector('#vu-dock').shadowRoot.querySelector('a[data-id=home]').click()); await t.settle(); assert.equal(t.at(), START);
+  }]);
+  // Greift die native Geste nicht, erreicht die Beruehrung die Seite; bricht WebKit sie ab (touchcancel), hat die native gegriffen.
+  jobs.push([`${mode} Randwischen ohne native Geste`, api, async t => {
+    await t.open('/quant/#/'); const cdp = await t.page.context().newCDPSession(t.page), touch = (type, x) => cdp.send('Input.dispatchTouchEvent', {type, touchPoints: x === null ? [] : [{x, y: 420}]});
+    const here = t.at();
+    await touch('touchStart', 6); await touch('touchMove', 90); await touch('touchMove', 240); await touch('touchCancel', null); await t.settle(); assert.equal(t.at(), here, 'abgebrochen');
+    await touch('touchStart', 6); await touch('touchMove', 90); await touch('touchMove', 240); await touch('touchEnd', null); await t.settle(); assert.equal(t.at(), START, 'gewischt');
+  }]);
   jobs.push([`${mode} Seite antwortet nicht: die Huelle holt den Nutzer zurueck`, api, async t => {
     await t.frame.evaluate(() => { location.href = '/gibt-es-nicht-xyz'; }); await t.frame.waitForURL('**/gibt-es-nicht-xyz');
     await t.page.evaluate(() => VUAppNav.go('back')); await t.frame.waitForURL(ORIGIN + START, {timeout: 8000});

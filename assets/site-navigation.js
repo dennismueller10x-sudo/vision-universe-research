@@ -128,7 +128,7 @@
      immer den Produktnamen, nie "Home"/"Start", und fuehrt zur Startseite des Produkts), danach die uebrigen
      Eintraege der Menueliste „In <Welt>“ (tabEntries). Ziele sind die bestehenden Routen der Produkte.
      active(loc) liefert die id des aktiven Platzes oder null; dann zeigt nur der Kopf, in welchem Produkt man ist.
-     dockPage(loc): Seiten ohne Produkt-Reiter, die das Dock ebenfalls anfordern duerfen (Insights).
+     dockPage(loc): Seiten ohne Produkt-Reiter, die das Dock ebenfalls anfordern duerfen (Insights) oder vom Rahmen bekommen (dockSelf).
      late(pfad): Seiten, die die Leiste nicht oder erst nach dem Laden anfordern; ueberall sonst steht die
      Reiterzeile vom ersten Zeichnen an (kein Sprung des Inhalts, wenn das Produkt die Leiste meldet). */
   const hashPart = (loc, i) => (loc.hash.replace(/^#\/?/, '').split('?')[0].split('/')[i] || '');
@@ -225,7 +225,10 @@
   ];
   const DOCK = [['home','Home','/willkommen/','home'],['discover','Discover','/discover/#/','discover'],['news','News','/insights/','insights'],['ich','Ich','/mein-dashboard/','person']];
   /* Seiten ausserhalb der Produkte, die das Dock tragen, wenn sie es anfordern (ohne Reiterzeile): Insights, das Ziel des Platzes „News“. */
-  const dockPage = loc => loc.pathname.startsWith('/insights/');
+  const dockPage = loc => loc.pathname.startsWith('/insights/') || dockSelf(loc);
+  /* Seiten ohne Produkt, auf denen der Rahmen das Dock selbst anfordert: Aktienzentrale, Analysten, Reels (Owner 29.12.2026: auf der
+     Aktienseite fehlte die Leiste, von dort fuehrte kein Knopf nach Hause). */
+  const dockSelf = loc => /^\/(aktie|analysten|reels)\//.test(loc.pathname);
   const dockActive = loc => { const p = loc.pathname; return p.startsWith('/willkommen/') ? 'home' : p.startsWith('/discover/') ? 'discover' : p.startsWith('/insights/') ? 'news' : p.startsWith('/mein-dashboard/') || p.startsWith('/konto/') ? 'ich' : null; };
   /* Reiter eines Produkts: Leistenplaetze in ihrer Reihenfolge, dann die uebrigen Eintraege der Menuegruppe; gleiches Ziel nur
      einmal (/quant/ und /quant/#/ sind dieselbe Seite). Reiter aus der Menuegruppe tragen keine id. */
@@ -922,7 +925,7 @@
         let seen=true;try{seen=localStorage.getItem('vu-nav-kopf-hinweis')==='1';}catch(_){}
         /* Prüfung 29.11.2026: Auf Aktienseiten liegen Zurück-Pfeil und „Übersicht“ des Aktienkopfs (.vu-shead) direkt unter der
            Kopfzeile; der Hinweis verdeckte sie. Dort erscheint er nicht (und gilt nicht als gesehen): er kommt auf der nächsten Seite. */
-        const onStock=()=>!!document.querySelector('.vu-shead');
+        const onStock=()=>location.pathname.startsWith('/aktie/')||!!document.querySelector('.vu-shead');
         if(seen||hint||world.hidden||!this.hasAttribute('dock')||onStock())return;
         hint=document.createElement('p');hint.className='hint';hint.setAttribute('role','status');
         hint.innerHTML='<span>Hier findest du alle Bereiche.</span><button type="button" aria-label="Hinweis schließen">×</button>';
@@ -1001,7 +1004,7 @@
       if(early&&!(early.late&&early.late(location.pathname)))this.mountTabs();
       /* Konto-Unterseiten (self): der Rahmen fordert das Dock selbst an. */
       if(early&&early.self&&early.self(location.pathname))dockBus.requested=true;
-      if(dockBus.requested)this.mountDock();
+      if(dockBus.requested||dockSelf(location))this.mountDock();
       setTimeout(()=>{if(this.showHint)this.showHint();},1200);
       this.renderSettings();
       document.addEventListener('vu-currency-change',()=>this.renderSettings());

@@ -45,6 +45,7 @@ TestFlight-Lauf 6 vom 07.11.2026 auf Commit `d871426`. Alles bleibt auf `main` g
 | #1605 | Menü „Rechtliches & Infos“ statt Seitenfuß in der App |
 | #1629 | Rechtstexte aus dem Menü öffnen im System-Browser (vorher still verworfen) |
 | Zurück/Vor 28.12.2026 | Eigener Verlauf für iOS ohne Navigation API (vor 26.2; vorher lud „Zurück“ nur dasselbe Produkt neu), Fenster/Menü/Reel schließen zuerst, Weiterleitungen (Konto, Mein Dashboard, Marktbriefing) ersetzen den Eintrag, Dateien und fremde Adressen öffnen außerhalb des Rahmens (`assets/vu-gestures.js`, `konto/konto.js`, `aktie/app.js`). Prüfung: `node app/scripts/back-navigation-browser.mjs` |
+| Zurück-Knopf 29.12.2026 | Sichtbarer Zurück-Knopf im Kopf jeder Seite außer Home; Leiste unten auch auf Aktie, Analysten, Reels; Randwischen der Website springt ein, wenn die native Geste nicht greift (`assets/vu-gestures.js`, `assets/site-navigation.js`). Wirkt ohne neuen Build |
 | #1630 (Website-Teil) | `/willkommen/` zählt als Einstieg für Zurück (`assets/vu-gestures.js`); im alten Build ohne Wirkung |
 
 **Website, ohne Build – aus der mobilen Bedienprüfung** (#1719, `docs/reports/app-bedienung-20261109.md`):

@@ -19,6 +19,8 @@ Der Rahmen ist auf jeder Seite derselbe und steht vollständig in `assets/site-n
   Aktiv ist der Platz, in dessen Bereich die Seite liegt (`dockActive`); in den übrigen Produkten ist kein Platz aktiv.
   Das Dock bleibt Opt-in: Es erscheint, wenn die Seite `window.VUNavigation.dock({...})` ruft, und nie mit dem Attribut `no-dock`.
   Es steht auf Produktseiten und auf Insights (`dockPage`: Ziel des Platzes „News“, ohne Reiterzeile der Shell; die Zeile im Seitenkopf schreibt `products/insights/build.mjs`).
+  Auf der Aktienzentrale, Analysten und Reels fordert der Rahmen das Dock selbst an (`dockSelf`, 29.12.2026).
+- **Zurück-Knopf** (nur in der App, `assets/vu-gestures.js` `backButton`): links im Kopf jeder Seite außer Home; dieselbe Regel wie Wischgeste und Android-Zurück.
 - **Reiter** (`nav.tabs` im Kopf, unter der Kopfzeile): die Bereiche des Produkts.
   Zuerst die früheren Leistenplätze (`PRODUCTS[].items`), danach die übrigen Einträge der Menügruppe des Produkts (`navigation.entries` im Steckbrief, dieselbe Liste wie „In <Welt>“ im Menü); gleiches Ziel nur einmal (`tabEntries`).
   Ein neuer Reiter entsteht also im Steckbrief `products/<id>/module.json` (danach `node scripts/core/build-modules.mjs`), nicht in `site-navigation.js`.

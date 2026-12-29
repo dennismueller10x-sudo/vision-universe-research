@@ -135,6 +135,26 @@
     w.location.replace(keep(parentPath(w.location.pathname)));
     return true;
   }
+  /** Randwischen als Ersatz fuer die native Geste: Faellt sie aus, kommt die Beruehrung vollstaendig bei der Seite an (touchend). Greift
+      sie, meldet WebKit touchcancel. So loest nie beides zugleich aus. */
+  function edgeSwipe(dx, dy, ms, width) { return dx > 0 && dx > Math.abs(dy) * 1.2 && (dx >= width * 0.35 || dx >= width * 0.1 && dx / Math.max(ms, 1) > 0.6); }
+  /** Sichtbarer Zurueck-Knopf im Kopf (Owner 29.12.2026: Aktie und News boten in der App nur die Geste). Nicht auf Home. */
+  function backButton() {
+    var shell = w.document.querySelector('vu-navigation'), row = shell && shell.shadowRoot && shell.shadowRoot.querySelector('.row');
+    if (!row) return;
+    var b = row.querySelector('.vu-back'), show = !/^\/willkommen\/$/.test(w.location.pathname);
+    if (!b) {
+      if (!show) return;
+      b = w.document.createElement('button'); b.type = 'button'; b.className = 'hb vu-back'; b.setAttribute('aria-label', 'Zurück');
+      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+      b.addEventListener('click', function () { back(); changedLater(); });
+      var fit = w.document.createElement('style'); fit.textContent = '@media(max-width:520px){.vu-back~.brand img{width:min(104px,26vw)!important}}@media(max-width:350px){.vu-back~.mod .mi{display:none}.vu-back~.mod{padding-left:12px}}'; shell.shadowRoot.append(fit);
+      row.prepend(b); w.document.documentElement.setAttribute('data-vu-back', '');
+      w.dispatchEvent(new w.Event('resize'));   // Kopf neu einpassen (site-navigation.js fit)
+    }
+    b.hidden = !show; b.style.display = show ? '' : 'none';
+  }
+  function changedLater() { w.setTimeout(function () { api.report(); }, 0); }
   function openSheet(el) {
     if (!ready || !el || active && active.el === el) return;
     if (active) closeSheet(active.el);
@@ -350,6 +370,18 @@
     }, {passive: true});
     // Rueckwaerts gewischt: keine Vorwaerts-Gleitanimation (K2) zum vorherigen Tab.
     w.addEventListener('pageswap', function (e) { if (swipePrev && e.viewTransition) e.viewTransition.skipTransition(); swipePrev = false; });
+    // Ersatz fuer die native Randgeste (siehe edgeSwipe); window + capture, damit keine Seite das Ereignis vorher anhaelt.
+    if (native) {
+      var rim = null;
+      w.addEventListener('touchstart', function (e) { var t = e.touches[0]; rim = e.touches.length === 1 && edgeStart(t.clientX) ? {x: t.clientX, y: t.clientY, t: Date.now()} : null; }, {passive: true, capture: true});
+      w.addEventListener('touchcancel', function () { rim = null; }, {passive: true, capture: true});
+      w.addEventListener('touchend', function (e) {
+        var r0 = rim, t = e.changedTouches[0]; rim = null;
+        if (!r0 || !t || e.touches.length || !edgeSwipe(t.clientX - r0.x, t.clientY - r0.y, Date.now() - r0.t, w.innerWidth)) return;
+        if (canBack() || overlay() || active || !isHome()) back();
+      }, {passive: true, capture: true});
+    }
+    backButton();
     changed();
     w.addEventListener('message', function (e) {
       if (e.source !== w.parent || PARENTS.indexOf(e.origin) < 0) return;
@@ -361,6 +393,6 @@
     var plugin = w.Capacitor && w.Capacitor.Plugins && w.Capacitor.Plugins.App;
     if (w.parent === w && plugin) plugin.addListener('backButton', function () { if (!back()) plugin.minimizeApp(); });
   }
-  api = {edgeStart: edgeStart, intent: intent, release: release, sheetTarget: sheetTarget, duration: duration, init: init, openSheet: openSheet, closeSheet: closeSheet, back: back, nativeEdge: nativeEdge, navState: navState, historyTracker: historyTracker, parentPath: parentPath, swipeTab: swipeTab, neighbour: neighbour, report: function () {}};
+  api = {edgeStart: edgeStart, intent: intent, release: release, sheetTarget: sheetTarget, duration: duration, init: init, openSheet: openSheet, closeSheet: closeSheet, back: back, nativeEdge: nativeEdge, edgeSwipe: edgeSwipe, navState: navState, historyTracker: historyTracker, parentPath: parentPath, swipeTab: swipeTab, neighbour: neighbour, report: function () {}};
   return api;
 });
