@@ -3,7 +3,7 @@
  "method": "market-briefing-1.0.0",
  "kind": "CLOSE",
  "session": "2026-12-28",
- "generatedAt": "2026-12-29T02:21:39.896Z",
+ "generatedAt": "2026-12-29T04:27:30.332Z",
  "fresh": {
   "ok": true,
   "session": "2026-12-28",
@@ -14,8 +14,8 @@
    "id": "overview",
    "type": "MARKET",
    "kicker": "Wall Street am Montag",
-   "title": "Wall Street kaum verändert",
-   "sub": null,
+   "title": "Angriff auf Kuba, der Markt zuckt nur",
+   "sub": "Die USA haben in der Nacht Ziele auf Kuba angegriffen. Die Aktien-Futures fielen, der Dollar stieg. Am Ende schloss der S&P 500 nur 0,2 % im Minus. Anleger nehmen die Weihnachtsgewinne ein Stück zurück, eine Flucht ist das nicht.",
    "stats": [
     {
      "label": "Nasdaq 100",
@@ -861,6 +861,43 @@
    "source": "Indizes über ETF-Proxies (QQQ, SPY) · Tagesverlauf in 5-Minuten-Schritten, verzögert"
   },
   {
+   "id": "third-1",
+   "type": "THIRD",
+   "kicker": "Geopolitik",
+   "title": "Kuba-Angriff: kurzer Schreck, kleiner Verlust",
+   "sub": "Präsident Trump ließ nach eigenen Worten das Drohnen- und Raketenprogramm Kubas angreifen. China verurteilte den Angriff, Kuba drohte mit einer Antwort. Die Futures fielen vor Handelsbeginn, der Dollar legte zu. Im Handel beruhigte sich das: Der S&P 500 verlor 0,2 %, die Nasdaq 100 0,3 %. Kuba fördert kaum Öl und liegt an keiner wichtigen Handelsroute, deshalb rechnen Anleger bislang mit wenig Folgen für die Wirtschaft.",
+   "columns": null,
+   "bars": null,
+   "quote": null,
+   "stats": [
+    {
+     "label": "S&P 500",
+     "value": -0.22,
+     "unit": "%",
+     "sub": "Montag, 28.12."
+    },
+    {
+     "label": "Nasdaq 100",
+     "value": -0.32,
+     "unit": "%",
+     "sub": "Montag, 28.12."
+    },
+    {
+     "label": "Dow Jones",
+     "value": -0.09,
+     "unit": "%",
+     "sub": "Montag, 28.12."
+    }
+   ],
+   "line": null,
+   "compare": null,
+   "speaker": null,
+   "lead": true,
+   "source": "X · @elerianm, bestätigt über @KobeissiLetter und eigene Kursdaten · 28.12.2026",
+   "url": "https://x.com/elerianm/status/2137523601922466159",
+   "publisher": "X"
+  },
+  {
    "id": "indices",
    "type": "MARKET",
    "kicker": "Indizes",
@@ -962,69 +999,43 @@
    "source": "Tagesschlüsse · Hoch = höchster Schluss in 12 Monaten"
   },
   {
-   "id": "valuation",
-   "type": "OWN",
-   "kicker": "Bewertung",
-   "title": "NVDA: KGV seit dem Kurshoch um 41 % gesunken",
-   "sub": "Kurs geteilt durch den Gewinn je Aktie der letzten vier gemeldeten Quartale. Am jeweiligen 12-Monats-Hoch und am 28.12. (NVDA: Hoch vor 12 Wochen).",
-   "columns": {
-    "legend": [
-     "am Kurshoch",
-     "28.12.2026"
-    ],
-    "rows": [
-     {
-      "label": "NVDA",
-      "values": [
-       25.7,
-       15.2
-      ]
-     },
-     {
-      "label": "GOOGL",
-      "values": [
-       21,
-       15.1
-      ]
-     },
-     {
-      "label": "MSFT",
-      "values": [
-       29,
-       24.2
-      ]
-     },
-     {
-      "label": "AVGO",
-      "values": [
-       51.7,
-       43.4
-      ]
-     },
-     {
-      "label": "META",
-      "values": [
-       26.5,
-       24.9
-      ]
-     },
-     {
-      "label": "AAPL",
-      "values": [
-       40,
-       38.3
-      ]
-     },
-     {
-      "label": "AMZN",
-      "values": [
-       23,
-       22.2
-      ]
-     }
-    ]
-   },
-   "source": "SEC EDGAR (Gewinn je Aktie, verwässert) · eigene Rechnung"
+   "id": "third-2",
+   "type": "THIRD",
+   "kicker": "Zinsen",
+   "title": "Die Notenbank senkte, die Zinsen stiegen",
+   "sub": "Präsident Trump fordert erneut niedrigere Leitzinsen. Jim Bianco erinnert daran, was beim letzten Mal geschah: Von September 2024 bis zur ersten Erhöhung im September 2026 senkte die Notenbank um 1,75 Prozentpunkte. Die Rendite zehnjähriger Staatsanleihen stieg im selben Zeitraum von 3,62 % auf 5,02 %. Laut Bianco war das der erste volle Senkungszyklus seit 50 Jahren mit steigenden Langfristzinsen. Für Anleger heißt das: Kredite, Hypotheken und Bewertungen hängen an den langen Zinsen, und die folgen der Notenbank nicht automatisch.",
+   "columns": null,
+   "bars": null,
+   "quote": null,
+   "stats": [
+    {
+     "label": "Leitzinssenkungen",
+     "value": -1.75,
+     "unit": "",
+     "text": "−1,75 Pkt.",
+     "sub": "Sep. 2024 bis Sep. 2026"
+    },
+    {
+     "label": "Rendite 10 Jahre",
+     "value": 1.4,
+     "unit": "",
+     "text": "+1,40 Pkt.",
+     "sub": "3,62 % → 5,02 %"
+    },
+    {
+     "label": "Rendite 10 Jahre heute",
+     "value": 5.04,
+     "unit": "%",
+     "sub": "US Treasury, 28.12."
+    }
+   ],
+   "line": null,
+   "compare": null,
+   "speaker": null,
+   "lead": false,
+   "source": "X · @biancoresearch, bestätigt über eigene Zinsdaten (US Treasury) · 28.12.2026",
+   "url": "https://x.com/biancoresearch/status/2137607564430839899",
+   "publisher": "X"
   },
   {
    "id": "breadth",
@@ -1277,6 +1288,24 @@
    "source": "Vision Universe Technical (S&P 500, Tagesschluss 28.12.)"
   },
   {
+   "id": "third-3",
+   "type": "THIRD",
+   "kicker": "Inflation 2027",
+   "title": "Goldman: Der Inflationsgipfel ist erreicht",
+   "sub": "Goldman Sachs erwartet, dass die Kerninflation PCE ihren Höhepunkt hinter sich hat und bis Ende 2027 auf 2,4 % fällt. Nach einem Preisschub im Januar sollen drei Treiber nachlassen: Zölle, der Energieschock durch den Iran-Krieg und teurere Vorleistungen durch KI. Jeder davon nehme 0,3 bis 0,4 Prozentpunkte weg. Für Anleger zählt: Sinkt die Inflation wie erwartet, kann die Notenbank ihre Zinserhöhungen früher beenden.",
+   "columns": null,
+   "bars": null,
+   "quote": "Nach einem Januar-Effekt erwarten wir, dass die Inflation 2027 nachlässt, weil drei Treiber verblassen: Zölle, der Energieschock durch den Iran-Krieg und KI-bedingter Preisdruck.",
+   "stats": null,
+   "line": null,
+   "compare": null,
+   "speaker": "Goldman Sachs (übersetzt)",
+   "lead": false,
+   "source": "X · @MikeZaccardi, Notiz von Goldman Sachs · 28.12.2026",
+   "url": "https://x.com/MikeZaccardi/status/2137533022438035866",
+   "publisher": "X"
+  },
+  {
    "kicker": "Thema · Heiß gelaufen",
    "title": "10 S&P-500-Aktien mit RSI über 70",
    "sub": "Über 70 gilt eine Aktie in der Charttechnik als überkauft: Sie ist in kurzer Zeit stark gestiegen. Das ist eine Beschreibung, keine Verkaufsempfehlung.",
@@ -1388,7 +1417,7 @@
      },
      {
       "label": "Bitcoin",
-      "value": -0.58,
+      "value": -0.57,
       "sub": "Woche −0,6 %"
      }
     ]
@@ -1450,6 +1479,24 @@
    "source": "Liquide US-Aktien (≥ 20 Mio. USD Umsatz, ≥ 5 USD) · Tagesschluss"
   },
   {
+   "id": "third-4",
+   "type": "THIRD",
+   "kicker": "Statistik",
+   "title": "Größte Kurslücke nach Weihnachten seit 1993",
+   "sub": "Der S&P-500-ETF SPY öffnete am Montag so weit unter dem Schluss vom Heiligabend wie noch nie nach Weihnachten seit seinem Start 1993, so Bespoke. Gleichzeitig nähert sich die Zahl der steigenden gegenüber den fallenden Aktien im S&P 500 laut Bespoke einem neuen Hoch. Für Anleger heißt das: Der Schreck kam über Nacht, die Breite des Marktes hält bislang.",
+   "columns": null,
+   "bars": null,
+   "quote": null,
+   "stats": null,
+   "line": null,
+   "compare": null,
+   "speaker": null,
+   "lead": false,
+   "source": "X · @bespokeinvest · 28.12.2026",
+   "url": "https://x.com/bespokeinvest/status/2137591658153676956",
+   "publisher": "X"
+  },
+  {
    "id": "picture",
    "type": "OWN",
    "kicker": "Unser Marktbild",
@@ -1498,9 +1545,52 @@
    ],
    "note": "Das Marktbild beschreibt den beobachteten Zustand aus festen Regeln. Es ist keine Prognose und keine Anlageberatung.",
    "source": "Vision Universe Market Pulse · Tagesschluss"
+  },
+  {
+   "id": "agenda",
+   "type": "AGENDA",
+   "kicker": "Ausblick",
+   "title": "Die nächsten Tage",
+   "sub": null,
+   "agenda": {
+    "days": [
+     {
+      "date": "2027-01-01",
+      "weekday": "Freitag",
+      "items": [
+       {
+        "kind": "markt",
+        "kindLabel": "Börsenkalender",
+        "label": "US-Börsen geschlossen (Neujahr)",
+        "time": null,
+        "sub": null,
+        "source": "NYSE",
+        "url": "https://www.nyse.com/markets/hours-calendars"
+       }
+      ]
+     }
+    ],
+    "counts": {
+     "markt": 1
+    }
+   },
+   "source": "Termine laut NYSE",
+   "sources": [
+    {
+     "label": "US-Börsen geschlossen (Neujahr)",
+     "source": "NYSE",
+     "url": "https://www.nyse.com/markets/hours-calendars"
+    }
+   ]
   }
  ],
- "dropped": [],
+ "dropped": [
+  {
+   "id": "valuation",
+   "title": "NVDA: KGV seit dem Kurshoch um 41 % gesunken",
+   "reason": "Redaktion: heute nicht im Heft"
+  }
+ ],
  "notes": {
   "forecast": "Beschreibung des beobachteten Zustands, keine Prognose, keine Anlageberatung.",
   "indices": "Indizes über ETF-Proxies; echte Indexstände sind eine Datenlücke (CAPABILITY_GAP)."
@@ -1555,12 +1645,13 @@
  },
  "counts": {
   "MARKET": 5,
-  "OWN": 5,
-  "THIRD": 0,
-  "AGENDA": 0
+  "OWN": 4,
+  "THIRD": 4,
+  "AGENDA": 1
  },
  "summary": [
   "Am Montag, 28. Dezember 2026 verloren der Nasdaq 100 0,3 %, der S&P 500 0,2 % und der Dow Jones 0,1 %.",
+  "Kuba-Angriff: kurzer Schreck, kleiner Verlust (X).",
   "Größte Bewegung unter den Schwergewichten: AVGO +1,4 %.",
   "58 % von 5.014 US-Aktien schlossen im Minus; 12 Aktien schlossen auf einem 52-Wochen-Tief, 6 auf einem 52-Wochen-Hoch.",
   "6 Golden Cross, 3 Death Cross."
