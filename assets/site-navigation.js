@@ -1003,8 +1003,9 @@
       const early=PRODUCTS.find(p=>p.match(location.pathname,location));
       if(early&&!(early.late&&early.late(location.pathname)))this.mountTabs();
       /* Konto-Unterseiten (self): der Rahmen fordert das Dock selbst an. */
+      if(dockSelf(location))dockBus.requested=true;
       if(early&&early.self&&early.self(location.pathname))dockBus.requested=true;
-      if(dockBus.requested||dockSelf(location))this.mountDock();
+      if(dockBus.requested)this.mountDock();
       setTimeout(()=>{if(this.showHint)this.showHint();},1200);
       this.renderSettings();
       document.addEventListener('vu-currency-change',()=>this.renderSettings());

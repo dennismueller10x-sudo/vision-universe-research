@@ -90,7 +90,7 @@ test('Insights and Portfolios carry the dock: News leads to a page with the glob
   for (const url of ['/news/', '/', '/konto/anmelden/', '/konto/abo/', '/preise/', '/infos/', '/dashboard/']) assert.equal(dockPage(loc(url)), false, url);
   // Aktienzentrale, Analysten und Reels: der Rahmen fordert das Dock selbst an (dockSelf, Owner 29.12.2026), keine Reiterzeile
   for (const url of ['/aktie/#/NVDA', '/aktie/#/NVDA/analyse', '/analysten/', '/reels/']) { assert.equal(dockPage(loc(url)), true, url); assert.equal(dockActive(loc(url)), null, url); }
-  assert.match(source, /if\(dockBus\.requested\|\|dockSelf\(location\)\)this\.mountDock\(\);/);
+  assert.match(source, /if\(dockSelf\(location\)\)dockBus\.requested=true;/);
   // Jede erzeugte Insights-Seite laedt die Shell und fordert danach das Dock an; der Erzeuger schreibt die Zeile
   const request = '<script src="/assets/site-navigation.js"></script><script>if(window.VUNavigation)window.VUNavigation.dock({});</script>';
   assert.ok(readFileSync(join(root, 'products/insights/build.mjs'), 'utf8').includes(request), 'products/insights/build.mjs');
@@ -626,7 +626,7 @@ test('a product without its own menu group still gets its icon in the header', (
   assert.equal(mein.late('/konto/'), true); assert.equal(mein.late('/konto/watchlist/'), true);
   const kontoSeiten = readdirSync(join(root, 'konto'), { withFileTypes: true }).filter(e => e.isDirectory() && existsSync(join(root, 'konto', e.name, 'index.html'))).map(e => '/konto/' + e.name + '/');
   for (const url of kontoSeiten) assert.ok(mitLeiste.includes(url) || ohneLeiste.includes(url) || url === '/konto/watchlist/', url + ': neue Konto-Seite ohne Einordnung (mit oder ohne Leiste)');
-  assert.match(source, /if\(early&&early\.self&&early\.self\(location\.pathname\)\)dockBus\.requested=true;\n      if\(dockBus\.requested\|\|dockSelf\(location\)\)this\.mountDock\(\);/);
+  assert.match(source, /if\(early&&early\.self&&early\.self\(location\.pathname\)\)dockBus\.requested=true;\n      if\(dockBus\.requested\)this\.mountDock\(\);/);
   assert.match(readFileSync(join(root, 'willkommen/app.js'), 'utf8'), /VUNavigation\.dock\(\{\}\)/);
   assert.match(readFileSync(join(root, 'mein-dashboard/dashboard.js'), 'utf8'), /VUNavigation\.dock\(\{\}\)/);
 });
