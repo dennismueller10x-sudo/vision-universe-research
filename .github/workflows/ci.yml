@@ -992,6 +992,11 @@ jobs:
           node scripts/discover/browser-qa-direct.mjs --release "$RUNNER_TEMP/discover-release" --engine chromium --out /tmp/discover-evidence/direct || chromium_status=$?
           node scripts/discover/browser-qa-direct.mjs --release "$RUNNER_TEMP/discover-release" --engine webkit --out /tmp/discover-evidence/direct || webkit_status=$?
           test "$chromium_status" -eq 0 && test "$webkit_status" -eq 0
+      - name: DIAG warmCode WebKit (nicht mergen)
+        if: always()
+        env:
+          NODE_PATH: /tmp/discover-qa-deps/node_modules
+        run: node scripts/discover/warm-code-webkit-diag.mjs --url http://127.0.0.1:8765 --engine webkit || true
       - name: Preserve screenshot and test evidence
         if: always()
         uses: actions/upload-artifact@v4
