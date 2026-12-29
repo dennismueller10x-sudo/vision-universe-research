@@ -12,7 +12,9 @@ bekommen einen zweiten Versuch: Quartale von 10 bis 18 Wochen, Zinsertrag und Pr
 Betriebsgewinn, und Jahresberichte auslaendischer Firmen (20-F, 40-F, auch IFRS, je Firma eine Waehrung). Alle anderen Firmen bleiben Zeichen fuer
 Zeichen gleich. Zeilen aus Jahresberichten tragen am Ende die Marke "J" (gelten laenger, tafel.mjs#meldung).
 
---fsds a.zip,b.zip (nur mit --erweitert, Nachtrag W): Meldungen, von denen companyfacts nichts enthaelt, kommen aus der zweiten SEC-Veroeffentlichung
+--ergaenzt (Nachtrag X): Verfahren der Haupttafel, aber mit --fsds und --nachfolger; eine Meldung ohne Umsatz (gemeinsame Meldung mehrerer
+Gesellschaften, etwa Duke oder NextEra) zaehlt dabei nicht, weil sie den Vergleich verfaelschen wuerde.
+--fsds a.zip,b.zip (nur mit --erweitert oder --ergaenzt, Nachtrag W): Meldungen, von denen companyfacts nichts enthaelt, kommen aus der zweiten SEC-Veroeffentlichung
 (scripts/quant/sec/fsds.py; ersetzt nie einen Wert). --nachfolger sec-successor-issuers.json: Zahlen der Vorgaenger-CIK dazu (Exxon).
 """
 import argparse
@@ -354,13 +356,14 @@ def konzepte():
 
 _Z = None
 _ERWEITERT = False
+_ERGAENZT = False
 _ZUSATZ = {}
 _VORGAENGER = {}
 
 
-def _start(pfad, erw=False, zusatz=None, vorgaenger=None):
-    global _Z, _ERWEITERT, _ZUSATZ, _VORGAENGER
-    _ERWEITERT, _ZUSATZ, _VORGAENGER = erw, zusatz or {}, vorgaenger or {}
+def _start(pfad, erw=False, zusatz=None, vorgaenger=None, erg=False):
+    global _Z, _ERWEITERT, _ERGAENZT, _ZUSATZ, _VORGAENGER
+    _ERWEITERT, _ERGAENZT, _ZUSATZ, _VORGAENGER = erw, erg, zusatz or {}, vorgaenger or {}
     _Z = zipfile.ZipFile(pfad)
 
 
@@ -368,14 +371,20 @@ def _eine(name):
     try:
         roh = json.loads(_Z.read(name))
         a, cik = firma(roh.get("facts") or {}), name[3:13]
-        if not _ERWEITERT:
+        if not (_ERWEITERT or _ERGAENZT):
             return cik, a, None, None
         voll, da = roh, set(_Z.NameToInfo)
         alt = [json.loads(_Z.read(f"CIK{v}.json")) for v in _VORGAENGER.get(cik, []) if f"CIK{v}.json" in da]
         if alt:
             voll = merge_company_facts(roh, alt)
-        voll, neu = fsds.supplement_company_facts(voll, _ZUSATZ.get(cik))
+        zusatz = _ZUSATZ.get(cik) or {}
+        if _ERGAENZT:
+            zusatz = {k: m for k, m in zusatz.items() if any(v[1] in DAUER["rev"] for v in m.values)}
+        voll, neu = fsds.supplement_company_facts(voll, zusatz)
         f = voll.get("facts") or {}
+        if _ERGAENZT:
+            e = firma(f) if alt or neu else a
+            return cik, e, None, e != a
         b = firma(f) if alt or neu else a
         e = erweitert(f)
         # Gruppe nur nach dem Verfahren: ein Quartal aus der zweiten Quelle bleibt ein normales Quartal.
@@ -390,11 +399,12 @@ def main(argv=None):
         ap.add_argument(x, required=True)
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--erweitert", action="store_true")
+    ap.add_argument("--ergaenzt", action="store_true")
     ap.add_argument("--fsds", default="")
     ap.add_argument("--nachfolger", default="")
     a = ap.parse_args(argv)
-    if (a.fsds or a.nachfolger) and not a.erweitert:
-        sys.exit("ZWEITE_QUELLE_NUR_FUER_BREITE_TAFEL")
+    if (a.fsds or a.nachfolger) and not (a.erweitert or a.ergaenzt) or a.erweitert and a.ergaenzt:
+        sys.exit("ZWEITE_QUELLE_NUR_MIT_ERWEITERT_ODER_ERGAENZT")
     if Path(a.out).resolve().is_relative_to(Path(__file__).resolve().parents[3]):
         sys.exit("OUT_INSIDE_REPOSITORY")
     ciks = {str(c).zfill(10) for c in json.loads(Path(a.fund_index).read_text(encoding="utf-8"))["issuers"]}
@@ -403,7 +413,7 @@ def main(argv=None):
     zusatz = fsds.load_supplement([x for x in a.fsds.split(",") if x], ciks, concepts=konzepte()) if a.fsds else {}
     vorgaenger = {c: v["predecessors"] for c, v in json.loads(Path(a.nachfolger).read_text(encoding="utf-8"))["successors"].items()} if a.nachfolger else {}
     firmen, fehler, gruppe, ergaenzt = {}, {}, {}, 0
-    with ProcessPoolExecutor(a.workers, initializer=_start, initargs=(a.companyfacts, a.erweitert, zusatz, vorgaenger)) as p:
+    with ProcessPoolExecutor(a.workers, initializer=_start, initargs=(a.companyfacts, a.erweitert, zusatz, vorgaenger, a.ergaenzt)) as p:
         for cik, ev, g, w in p.map(_eine, namen, chunksize=16):
             if isinstance(ev, str):
                 fehler[ev] = fehler.get(ev, 0) + 1

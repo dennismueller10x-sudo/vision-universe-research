@@ -120,6 +120,12 @@ class T(unittest.TestCase):
             self.assertEqual(Q._eine("CIK0000000002.json")[1], Q.firma(kurz["facts"]))
             Q._start(p, False, {"0000000001": spaet})
             self.assertEqual(Q._eine("CIK0000000001.json")[1], Q.firma(kurz["facts"]))  # Tafel der Studien bleibt gleich
+            Q._start(p, False, {"0000000001": spaet}, None, True)
+            self.assertEqual(Q._eine("CIK0000000001.json"), ("0000000001", soll, None, True))
+            for f in spaet.values():
+                f.values = [v for v in f.values if v[1] != "Revenues"]
+            Q._start(p, False, {"0000000001": spaet}, None, True)
+            self.assertEqual(Q._eine("CIK0000000001.json"), ("0000000001", Q.firma(kurz["facts"]), None, False))  # Meldung ohne Umsatz zaehlt nicht
             Q._Z.close()
 
     def test_leer(self):
