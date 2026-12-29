@@ -24,22 +24,21 @@ execFileSync('openssl',['req','-x509','-newkey','rsa:2048','-nodes','-days','1',
 const tls=createHttps({key:await readFile(join(work,'k.pem')),cert:await readFile(join(work,'c.pem'))},(req,res)=>server.emit('request',req,res));
 await new Promise(r=>tls.listen(0,'127.0.0.1',r));const httpsBase='https://localhost:'+tls.address().port;
 const state=accessStateFor(password),out=[];
-for(const [name,route,sw,gate,base] of [['https+huelle+route+sw',true,'allow',true,httpsBase],['https+huelle+sw',false,'allow',true,httpsBase],['https+huelle+route,ohne-sw',true,'block',true,httpsBase],['https+ohne-huelle+route+sw',true,'allow',false,httpsBase],['http+huelle+route+sw',true,'allow',true,httpBase]]){
-  const browser=await pw[engine].launch({headless:true});const {defaultBrowserType,...dev}=pw.devices['iPhone 13'];
-  const ctx=await browser.newContext({...dev,serviceWorkers:sw,ignoreHTTPSErrors:true});
-  if(gate)await ctx.addInitScript(([k,v])=>{try{localStorage.setItem(k,v);}catch(e){}},['vu.research.access.v1',JSON.stringify(state)]);
-  const page=await ctx.newPage();const r={name,phase:'laden',errors:[],console:[],failed:[],warmReq:[]};
+for(const eng of ['webkit','chromium'])for(const [name,base] of [['https+huelle',httpsBase]]){
+  const browser=await pw[eng].launch({headless:true});const {defaultBrowserType,...dev}=pw.devices['iPhone 13'];
+  const ctx=await browser.newContext({...(eng==='webkit'?dev:{viewport:{width:390,height:844},isMobile:false}),ignoreHTTPSErrors:true});
+  await ctx.addInitScript(([k,v])=>{try{localStorage.setItem(k,v);}catch(e){};addEventListener('pageshow',e=>{if(e.persisted)sessionStorage.setItem('vu-diag-bf','1');});},['vu.research.access.v1',JSON.stringify(state)]);
+  const page=await ctx.newPage();const r={name:eng+' '+name,phase:'laden',errors:[],console:[],failed:[],warmReq:0,bfcache:null};
   page.on('pageerror',e=>r.errors.push(r.phase+': '+String(e).slice(0,160)));
-  page.on('console',m=>{if(m.type()==='error')r.console.push(r.phase+': '+m.text().slice(0,160));});
   page.on('requestfailed',q=>r.failed.push([r.phase,new URL(q.url()).pathname,q.failure()&&q.failure().errorText]));
-  page.on('request',q=>{const u=new URL(q.url());if(/[?]v=|^\/(quant|technical|elliott|screener|vorsorge|portfolios)\/$/.test(u.pathname+u.search)&&r.phase!=='laden')r.warmReq.push(r.phase+' '+u.pathname);});
-  if(route)await page.route('**/*',x=>x.continue());
+  page.on('request',q=>{const u=new URL(q.url());if(r.phase==='nach-aktion'&&/[?]v=|^\/(quant|technical|elliott|screener|vorsorge|portfolios)\/$/.test(u.pathname+u.search))r.warmReq++;});
   try{
     await page.goto(base+'/discover/',{waitUntil:'load'});await page.waitForTimeout(4000);
-    r.phase='nach-aktion';await page.touchscreen.tap(195,700);await page.evaluate(()=>window.scrollBy(0,200));
-    await page.waitForTimeout(18000);
-    r.phase='nach-wechsel';await page.goto(base+'/discover/#/c/EUROPE/all',{waitUntil:'load'}).catch(()=>{});await page.goto(base+'/aktie/',{waitUntil:'load'});await page.waitForTimeout(4000);
+    r.phase='nach-aktion';if(eng==='webkit')await page.touchscreen.tap(195,700);else await page.mouse.click(195,700);await page.evaluate(()=>window.scrollBy(0,200));
+    await page.waitForTimeout(20000);
+    r.phase='bfcache';await page.goto(base+'/quant/',{waitUntil:'load'});await page.waitForTimeout(1500);await page.goBack({waitUntil:'load'});await page.waitForTimeout(1500);
+    r.bfcache=await page.evaluate(()=>sessionStorage.getItem('vu-diag-bf')==='1');
   }catch(e){r.error=String(e).slice(0,300);}
-  r.warmReq=r.warmReq.length;out.push(r);await browser.close();
+  out.push(r);await browser.close();
 }
 console.log('WARMDIAG '+JSON.stringify(out.map(r=>({...r,console:r.console.filter(c=>!/Prefetch request denied/.test(c)).slice(0,20),errors:r.errors.slice(0,40),failed:r.failed.slice(0,40)}))));server.close();tls.close();
