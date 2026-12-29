@@ -363,38 +363,77 @@
     universe: ['<path fill="currentColor" d="m12 2.8 9.2 4.9L12 12.6 2.8 7.7z"/><path d="m2.8 12.2 9.2 4.9 9.2-4.9M2.8 16.5l9.2 4.9 9.2-4.9"/>'],
     suche: ['<circle cx="10.8" cy="10.8" r="6.8"/><path d="m20.5 20.5-4.8-4.8"/>']
   };
+  /* Vergleich der Leistengroesse in der App (Owner 29.12.2026: „Kannst du mir das nicht mal kurz in der App zeigen“): den runden Knopf
+     gedrueckt halten, Groesse waehlen; sie gilt auf jeder Seite, bis eine andere gewaehlt ist. Nur App und nur bis zur Entscheidung:
+     danach bleibt eine Groesse, dockGroesse und die uebrigen Groessen in dockStyles entfallen. */
+  const DOCK_GROESSEN = [['mittel','Mittel',58],['kompakt','Kompakt',52],['symbole','Nur Symbole',48],['mitdenkend','Mitdenkend',56]];
+  const dockGroesse = (host, menu) => {
+    const key = 'vu-leiste-groesse', html = document.documentElement, last = new WeakMap();
+    const set = id => { const g = DOCK_GROESSEN.find(x => x[0] === id) || DOCK_GROESSEN[1]; host.setAttribute('groesse', g[0]); host.removeAttribute('klein'); if (matchMedia('(max-width:760px)').matches) html.style.setProperty('--vu-dock-height', g[2] + 'px'); return g[0]; };
+    let now = 'kompakt'; try { now = localStorage.getItem(key) || now; } catch (_) { /* ohne Speicher */ }
+    now = set(now);
+    // Runterrollen: klein; ein Stueck hoch oder oben angekommen: normal. capture, weil manche Seiten in einem eigenen Behaelter rollen.
+    document.addEventListener('scroll', e => {
+      if (now !== 'mitdenkend') return;
+      const n = e.target === document ? document.scrollingElement : e.target, y = Math.min(n.scrollTop, n.scrollHeight - n.clientHeight), before = last.has(n) ? last.get(n) : 0;
+      if (Math.abs(y - before) < 6) return;
+      last.set(n, y); host.toggleAttribute('klein', y > 20 && y > before);
+    }, {capture: true, passive: true});
+    let timer = 0, held = false, box = null;
+    const zu = () => { if (box) box.remove(); box = null; };
+    const auf = () => {
+      held = true; zu(); box = document.createElement('div'); box.className = 'wahl'; box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Größe der Leiste');
+      box.style.cssText = 'position:absolute;left:8px;right:8px;bottom:calc(100% + 8px);display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px;border-radius:22px;background:#c8f531;pointer-events:auto;box-shadow:0 8px 26px rgba(0,0,0,.35)';
+      const paint = () => [...box.children].forEach(b => { const on = b.dataset.id === now; b.setAttribute('aria-pressed', on); b.style.background = on ? '#101318' : '#fff'; b.style.color = on ? '#c8f531' : '#101318'; });
+      DOCK_GROESSEN.forEach(([id, label]) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.id = id; b.textContent = label; b.style.cssText = 'height:44px;border-radius:15px;font-weight:800;font-size:14px'; b.onclick = () => { now = set(id); try { localStorage.setItem(key, id); } catch (_) { /* ohne Speicher */ } paint(); }; box.append(b); });
+      paint(); host.shadowRoot.append(box);
+    };
+    menu.addEventListener('pointerdown', () => { held = false; clearTimeout(timer); timer = setTimeout(auf, 550); });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => menu.addEventListener(t, () => clearTimeout(timer)));
+    menu.addEventListener('contextmenu', e => e.preventDefault());
+    menu.addEventListener('click', e => { if (held) { held = false; e.stopImmediatePropagation(); } }, true);
+    document.addEventListener('pointerdown', e => { if (box && !e.composedPath().includes(host)) zu(); }, true);
+  };
   const dockIcon = id => `<svg viewBox="0 0 24 24" aria-hidden="true"><g class="linie">${DOCK_ICONS[id][0]}</g>${DOCK_ICONS[id][1] ? `<g class="voll">${DOCK_ICONS[id][1]}</g>` : ''}</svg>`;
   const dockStyles = (t) => `
-        :host{position:fixed;left:0;right:0;bottom:0;z-index:900;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 8px max(8px,calc(env(safe-area-inset-bottom) - 14px));pointer-events:none;font:500 15px Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+        :host{--h:52px;--i:20px;--f:10px;--u:44px;--b:17px;position:fixed;left:0;right:0;bottom:0;z-index:900;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 8px max(8px,calc(env(safe-area-inset-bottom) - 14px));pointer-events:none;font:500 15px Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
         *{box-sizing:border-box}
-        nav{pointer-events:auto;display:flex;align-items:center;flex:1 1 0;min-width:0;max-width:440px;height:68px;padding:0 5px;border-radius:30px;background:${t.dockBg};border:1px solid ${t.dockLine};box-shadow:${t.dockShadow};color:${t.dockInk}}
+        nav{pointer-events:auto;display:flex;align-items:center;flex:1 1 0;min-width:0;max-width:440px;height:var(--h);padding:0 5px;border-radius:calc(var(--b) + 7px);background:${t.dockBg};border:1px solid ${t.dockLine};box-shadow:${t.dockShadow};color:${t.dockInk};transition:height .2s,max-width .2s}
         a,button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;border:0;font-family:inherit;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .15s,color .15s,transform .1s}
-        nav a{flex:1 1 0;gap:2px;min-width:0;height:58px;padding:0;border-radius:22px;background:transparent;color:${t.dockMute};font-size:11px;font-weight:800;line-height:1.3;letter-spacing:-.01em}
+        nav a{flex:1 1 0;gap:1px;min-width:0;height:calc(var(--h) - 8px);padding:0;border-radius:var(--b);background:transparent;color:${t.dockMute};font-size:var(--f);font-weight:800;line-height:1.3;letter-spacing:-.01em}
+        nav a::after{content:"";position:absolute;inset:-4px 0}
         nav a:hover{color:${t.dockInk}}
         a:active,button:active{transform:scale(.96)}
         a:focus-visible,button:focus-visible{outline:2px solid ${t.dockInk};outline-offset:-4px}
-        .label{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+        .label{display:block;max-width:100%;max-height:16px;transition:max-height .2s,opacity .15s;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
         nav a[aria-current=page],nav a[aria-current=page]:hover{background:#c8f531;color:#101318}
-        svg{width:26px;height:26px;flex:none;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+        svg{width:var(--i);height:var(--i);flex:none;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
         .voll,a[aria-current=page] .linie{display:none}
         a[aria-current=page] .voll{display:inline}
-        .uni{flex:none;width:56px;height:56px;margin:0 3px;padding:0;border-radius:99px;background:${t.dockUni};color:#c8f531}
-        .uni svg{width:31px;height:31px}
-        .suche{pointer-events:auto;flex:none;width:68px;height:68px;border-radius:99px;background:#c8f531;color:#101318;box-shadow:${t.dockShadow}}
-        .suche svg{width:29px;height:29px;stroke-width:3}
+        .uni{flex:none;width:var(--u);height:var(--u);margin:0 3px;padding:0;border-radius:99px;background:${t.dockUni};color:#c8f531}
+        .uni svg{width:calc(var(--i) + 5px);height:calc(var(--i) + 5px)}
+        .suche{pointer-events:auto;flex:none;width:var(--h);height:var(--h);border-radius:99px;background:#c8f531;color:#101318;box-shadow:${t.dockShadow}}
+        .suche svg{width:calc(var(--i) + 2px);height:calc(var(--i) + 2px);stroke-width:2.8}
+        /* Groessen zum Vergleichen in der App (dockGroesse); Standard ist „kompakt“. */
+        :host([groesse=mittel]){--h:58px;--i:23px;--f:10.5px;--u:48px;--b:19px}
+        :host([groesse=symbole]){--h:48px;--i:25px;--b:18px}
+        :host([groesse=mitdenkend]){--h:56px;--i:22px;--f:10.5px;--u:46px;--b:18px}
+        :host([groesse=mitdenkend][klein]){--h:46px;--i:23px;--u:44px}
+        :host([groesse=mitdenkend][klein]) nav{max-width:262px}
+        :host([groesse=symbole]) .label,:host([groesse=mitdenkend][klein]) .label{max-height:0;opacity:0}
         .suche:focus-visible{outline-color:#101318}
         @media(min-width:761px){
           :host{padding-bottom:max(10px,env(safe-area-inset-bottom))}
-          nav{flex:none;max-width:none;height:60px;gap:2px;padding:0 5px}
-          nav a{flex:none;flex-direction:row;gap:8px;height:50px;padding:0 18px;font-size:14px}
+          nav{flex:none;max-width:none;height:54px;gap:2px;padding:0 5px}
+          nav a{flex:none;flex-direction:row;gap:8px;height:46px;padding:0 17px;font-size:13.5px}
           .label{overflow:visible}
-          svg{width:23px;height:23px}
-          .uni{margin:0 6px;width:56px;height:50px}
-          .uni svg{width:28px;height:28px}
-          .suche{width:60px;height:60px}
+          svg{width:21px;height:21px}
+          .uni{margin:0 6px;width:52px;height:46px}
+          .uni svg{width:26px;height:26px}
+          .suche{width:54px;height:54px}
         }
-        @media(max-width:374px){:host{gap:5px;padding-inline:5px}nav{padding:0 2px}nav a{font-size:10px}.uni{width:46px;height:46px;margin:0 1px}.suche{width:58px;height:58px}}
-        @media(prefers-reduced-motion:reduce){a,button{transition:none}a:active,button:active{transform:none}}
+        @media(max-width:374px){:host{gap:5px;padding-inline:5px}nav{padding:0 3px}.uni{margin:0 1px}}
+        @media(prefers-reduced-motion:reduce){nav,.label,a,button{transition:none}a:active,button:active{transform:none}}
 `;
   /* OPT-IN: Ein Produkt fordert Dock und Reiterzeile mit window.VUNavigation.dock({})
      an (spaetestens nach seinem ersten Rendern); Seiten ohne diesen Aufruf
@@ -1121,7 +1160,7 @@
       links.push(...DOCK.slice(2).map(place));
       const find=document.createElement('a');find.className='suche';find.href='/discover/#/suche';find.setAttribute('aria-label','Aktie suchen');
       find.innerHTML=dockIcon('suche');root.append(find);
-      if(/VUApp\/1/.test(navigator.userAgent))host.style.paddingBottom='4px';
+      if(/VUApp\/1/.test(navigator.userAgent)){host.style.paddingBottom='4px';dockGroesse(host,menu);}
       const paint=()=>{const current=dockActive(location);links.forEach(a=>{if(a.dataset.id===current)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});};
       window.addEventListener('popstate',paint);
       paint();

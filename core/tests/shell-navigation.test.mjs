@@ -288,15 +288,18 @@ test('the dock respects safe areas, keeps touch targets and sits below overlays 
   const dockDark = dockStyles(THEMES.dark), dockLight = dockStyles(THEMES.light);
   for (const d of [dockDark, dockLight]) {
     assert.match(d, /env\(safe-area-inset-bottom\)/);
-    assert.match(d, /nav\{[^}]*display:flex;align-items:center;[^}]*height:68px/, 'vier gleich breite Plaetze um den Knopf in der Mitte');
-    assert.match(d, /nav a\{flex:1 1 0;[^}]*height:58px/);
+    assert.match(d, /nav\{[^}]*display:flex;align-items:center;[^}]*height:var\(--h\)/, 'vier gleich breite Plaetze um den Knopf in der Mitte');
+    assert.match(d, /nav a\{flex:1 1 0;[^}]*height:calc\(var\(--h\) - 8px\)/);
     assert.match(d, /nav a\[aria-current=page\],nav a\[aria-current=page\]:hover\{background:#c8f531;color:#101318\}/, 'aktiver Platz gefuellt in Lime');
-    assert.match(d, /\.uni\{flex:none;width:56px;height:56px;[^}]*color:#c8f531\}/, 'Universe-Knopf in der Leiste');
-    assert.match(d, /\.suche\{[^}]*width:68px;height:68px;[^}]*background:#c8f531;color:#101318/, 'Suche immer Lime');
+    assert.match(d, /\.uni\{flex:none;width:var\(--u\);height:var\(--u\);[^}]*color:#c8f531\}/, 'Universe-Knopf in der Leiste');
+    assert.match(d, /\.suche\{[^}]*width:var\(--h\);height:var\(--h\);[^}]*background:#c8f531;color:#101318/, 'Suche immer Lime');
+    assert.match(d, /:host\{--h:52px;--i:20px;--f:10px;--u:44px;/, 'Standard kompakt, Ziele ab 44 px');
     assert.match(d, /z-index:900/);
   }
-  assert.match(dockLight, /nav\{[^}]*background:#0c0d10;[^}]*color:#fff\}/, 'Helle Seite: schwarze, deckende Leiste');
-  assert.match(dockDark, /nav\{[^}]*background:#fff;[^}]*color:#000\}/, 'Dunkle Seite: weisse, deckende Leiste');
+  // Groessenvergleich nur in der App (Halten des runden Knopfs), Ziele nie unter 44 px
+  assert.match(source, /if\(\/VUApp\\\/1\/\.test\(navigator\.userAgent\)\)\{host\.style\.paddingBottom='4px';dockGroesse\(host,menu\);\}/);
+  assert.match(dockLight, /nav\{[^}]*background:#0c0d10;[^}]*color:#fff;/, 'Helle Seite: schwarze, deckende Leiste');
+  assert.match(dockDark, /nav\{[^}]*background:#fff;[^}]*color:#000;/, 'Dunkle Seite: weisse, deckende Leiste');
   assert.match(dockDark, /:focus-visible/);
   assert.match(dockDark, /prefers-reduced-motion/);
   assert.match(styles(THEMES.light), /z-index:1000000/);

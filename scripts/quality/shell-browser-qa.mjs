@@ -159,8 +159,8 @@ for (const [vpName, width, height] of VIEWPORTS) {
         if (s.places.join('|') !== DOCK.join('|') || s.order !== 'AABUTTONAA' || !s.menu) fail(where, 'Dock ist nicht Home · Discover · [Universe] · News · Ich: ' + s.places.join('|') + ' ' + s.order);
         const place = DOCK_ACTIVE(new URL(page.url()).pathname);
         if ((s.place[0] || null) !== place || s.place.length > 1) fail(where, `Dock: aktiv ${s.place.join('|') || '-'} statt ${place || '-'}`);
-        if (!s.uni || s.uni.label !== 'Alle Module' || !s.uni.icon || s.uni.w < 46 || s.uni.h < 46 || s.uni.top < s.dock.top) fail(where, 'Universe-Knopf falsch (Name, Symbol, Größe oder nicht in der Leiste): ' + JSON.stringify(s.uni));
-        if (!s.suche || s.suche.w < 56 || s.suche.h < 56 || s.suche.left < s.dock.right || s.suche.right > s.vw || s.suche.bg !== 'rgb(200, 245, 49)' || s.suche.kopf) fail(where, 'Suchknopf neben der Leiste falsch oder doppelt im Kopf: ' + JSON.stringify(s.suche));
+        if (!s.uni || s.uni.label !== 'Alle Module' || !s.uni.icon || s.uni.w < 44 || s.uni.h < 44 || s.uni.top < s.dock.top) fail(where, 'Universe-Knopf falsch (Name, Symbol, Größe oder nicht in der Leiste): ' + JSON.stringify(s.uni));
+        if (!s.suche || s.suche.w < 52 || s.suche.h < 52 || s.suche.left < s.dock.right || s.suche.right > s.vw || s.suche.bg !== 'rgb(200, 245, 49)' || s.suche.kopf) fail(where, 'Suchknopf neben der Leiste falsch oder doppelt im Kopf: ' + JSON.stringify(s.suche));
         if (s.head.token !== Math.round(s.head.barBottom) + 'px' || (!s.head.bleed && s.head.reserved < s.head.barBottom - 1)) fail(where, 'Inhalt beginnt nicht unter dem Kopf: ' + JSON.stringify(s.head));
         if(!s.menuIconsDeferred||!s.dockOriginalInline) fail(where,'Icon-Laden ist nicht menu-lazy bzw Dock inline');
         if(path==='/quant/#/screener'&&s.spriteRequested) fail(where,'Quant Screener lädt ungeöffneten Menü-Sprite');
