@@ -35,7 +35,7 @@
   }
   // Rule 12g-3 holding successions (quant/config/sec-successor-issuers.json; mirrored by core test): a successor issuer may
   // keep the predecessor's annual report as profile source, like scripts/company_intelligence/profiles.py#public_profile.
-  const SUCCESSOR_PREDECESSORS = { '0002115436': ['0000034088'], '0002119322': ['0001438231'], '0002058897': ['0001071371'], '0001973832': ['0001067428'] };
+  const SUCCESSOR_PREDECESSORS = { '0002115436': ['0000034088'], '0002119322': ['0001438231'], '0002058897': ['0001071371'], '0001973832': ['0001067428'], '0002134688': ['0000096021'] };
   function validProfile(p, companyId, generatedAt) {
     if (!p || p.schema !== 'company-profile-1.0.0' || p.state !== 'AVAILABLE' || p.companyId !== companyId ||
         typeof p.companyName !== 'string' || p.companyName.length > 200 || typeof p.description !== 'string' || p.description.length < 40 || p.description.length > 1200 ||
