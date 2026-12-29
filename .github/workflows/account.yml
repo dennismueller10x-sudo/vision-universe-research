@@ -586,6 +586,7 @@ jobs:
           SEC: ${{ secrets.VU_ACCOUNT_SUPABASE_SECRET_KEY }}
           BREVO: ${{ secrets.BREVO_API_KEY }}
           FCM_SERVICE_ACCOUNT: ${{ secrets.FCM_SERVICE_ACCOUNT }}
+          ANALYSTS_INGEST: ${{ secrets.VU_ANALYSTS_INGEST_KEY }}
         run: |
           set -euo pipefail
           put() { printf '%s' "$2" | npx --yes "$WRANGLER" secret put "$1" --env production > /dev/null 2>&1 && echo "$1 hinterlegt" || { echo "::error::$1 nicht hinterlegt"; exit 1; }; }
@@ -600,6 +601,9 @@ jobs:
           else
             echo "::warning::FCM_SERVICE_ACCOUNT fehlt - der Worker-Cron ueberspringt den Push-Versand (app/README.md E4)"
           fi
+          # Analysten-Ratings (Benzinga): Schluessel der Betriebswege /v1/internal/analysts/* (workers/vu-account/src/analysts.mjs);
+          # derselbe Wert als GitHub-Secret fuer benzinga-ratings.yml. Ohne ihn liefert der Abgleich nichts an (503).
+          if [ -n "${ANALYSTS_INGEST:-}" ]; then put VU_ANALYSTS_INGEST_KEY "$ANALYSTS_INGEST"; else echo "::warning::VU_ANALYSTS_INGEST_KEY fehlt - Analysten-Abgleich kann nicht anliefern"; fi
 
   # --- ausrollen: vormals account-production-deploy.yml, Job stripe
   ausrollen-stripe:

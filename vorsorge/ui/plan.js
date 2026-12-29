@@ -85,14 +85,9 @@
      Gerechnet nur mit Planer-Engine (requiredMonthly, mittleres Szenario) und Förder-Engine. */
   var heroRule = null;
   function eurN(v) { return F.eur(v).replace(/ €/, "\u00a0€"); }
-  /* Eigenanteil im AV-Depot: kleinster Eigenbeitrag m, für den m + Zulage/12 die nötige Sparrate erreicht. */
+  /* Eigenanteil im AV-Depot: Förder-Engine (ownShare), mit dem Höchstbetrag, der im Jahr eingezahlt werden darf. */
   function ownWithZulage(req) {
-    if (!heroRule || !V.Funding || !(req > 0)) return null;
-    var lo = 0, hi = Math.ceil(req);
-    var tot = function (m) { return m + V.Funding.altersvorsorgedepot(heroRule, { ownContribution: m * 12 }).total / 12; };
-    if (tot(hi) < req) return null;
-    while (hi - lo > 1) { var mid = Math.floor((lo + hi) / 2); if (tot(mid) >= req) hi = mid; else lo = mid; }
-    return hi;
+    return heroRule && V.Funding && req > 0 ? V.Funding.ownShare(heroRule, req) : null;
   }
   VS.needHero = function (p, base) {
     var pl = VS.state.plan, gap = Math.max(0, (pl.desiredIncome || 0) - (pl.existingIncome || 0));
@@ -108,7 +103,8 @@
       '<h1 class="vsp-lage vs-nh-h">im Monat für deinen Wunsch</h1>' +
       '<span class="vs-nh-bars">' + bar("Nötig", req, true) + bar("Du sparst", cur, false) + '</span>' +
       '<span class="vsp-sm vsp-b7 vs-nh-s">' + (ok ? "Deine Sparrate reicht, " + eurN(cur - req) + " Puffer im Monat." : "Es fehlen " + eurN(req - cur) + " im Monat.") + '</span>' +
-      (own !== null && own < req ? '<span class="vs-nh-z"><b>Im Altersvorsorgedepot: ' + eurN(own) + ' Eigenanteil</b><span>den Rest legt der Staat als Zulage dazu</span></span>' : "") +
+      (own && own.monthly === null ? '<span class="vs-nh-z"><b>Ins Altersvorsorgedepot passen höchstens ' + eurN(own.maxMonthly) + ' im Monat je Vertrag</b><span>Den Rest musst du außerhalb sparen, ohne Zulage</span></span>' :
+        own && own.monthly < req ? '<span class="vs-nh-z"><b>Im Altersvorsorgedepot: ' + eurN(own.monthly) + ' Eigenanteil</b><span>den Rest legt der Staat als Zulage dazu</span></span>' : "") +
       foot;
   };
   VS.startHero = function (rule) {
@@ -138,20 +134,20 @@
     var head = '<header class="vs-intro vsp-head"><div class="vsp-tile vsp-markt vs-st">' +
       '<span class="vsp-eb">Altersvorsorgedepot</span>' +
       '<span class="vs-st-in" id="vs-home-nh">' + VS.startHero(null) + '</span>' +
-      '<span class="vsp-mline">' + VS.area(path, 402, 56) + '</span></div>' +
+      '<span class="vsp-mline">' + VS.area(path, 402, 38) + '</span></div>' +
       '<p class="vsp-cap">' + VS.bsp("Beispielrechnung") + ' <span>Rechnen, verstehen, anfangen. Ohne Produktverkauf, mit amtlichen Regeln.</span></p></header>';
     /* Beispielrechnung: drei Kacheln wie „Heute im Markt“ (Zahl 34 px, Säulen; die Basis neongrün). */
     var reals = p.scenarios.map(function (s) { return s.real; });
     var calc = VS.sh(done ? "Dein Plan" : "Beispielrechnung", "#/plan", "Selbst rechnen") +
       '<div class="vsp-px vsp-today">' + p.scenarios.map(function (s, i) {
-        return '<a class="vsp-tile vsp-tap vsp-stat" href="#/plan"><span class="vsp-num' + (s.id === "basis" ? " vsp-lc" : "") + '" style="font-size:30px">' + F.eurK(s.real).replace(" Tsd. €", "").replace(" Mio. €", " Mio.").replace(" €", "") + '</span>' +
+        return '<a class="vsp-tile vsp-tap vsp-stat" href="#/plan"><span class="vsp-num' + (s.id === "basis" ? " vsp-lc" : "") + '" style="font-size:23px">' + F.eurK(s.real).replace(" Tsd. €", "").replace(" Mio. €", " Mio.").replace(" €", "") + '</span>' +
           '<span class="vsp-xs vsp-mut vsp-b7">' + (/Mio/.test(F.eurK(s.real)) ? "Mio. €" : /Tsd/.test(F.eurK(s.real)) ? "Tsd. €" : "€") + ' bei ' + F.pct(s.annualReturn, 0) + ' pro Jahr</span><span class="vsp-stat-b">' + VS.colBars(reals, 86, 34, i) + '</span></a>';
       }).join("") + '</div>' +
       '<p class="vsp-px vsp-xs vsp-mut vsp-b7 vsp-mt8">' + F.eur(pl.monthly) + ' im Monat · ' + p.input.age + ' → ' + p.input.targetAge + ' Jahre · Vermögen in heutiger Kaufkraft' + (done ? "" : " · Standardannahmen") + '</p>' +
       (done ? '<div class="vsp-px vsp-mt8">' + VS.trackVerdict(V.Monitor.onTrack(base.goalAttainment)) + '</div>' : "");
     /* Der Weg: Schiene aus drei Kacheln (Prototyp stil(): Zahl 46 px neongrün, Titel, Satz, Bereiche als Pillen). */
     var way = '<nav aria-label="Dein Weg in drei Schritten">' + VS.sh("Dein Weg in drei Schritten") + '<div class="vsp-rail">' + VS.WAY.map(function (w, i) {
-      return '<a class="vsp-tile vsp-tap vsp-step' + (i + 1 === cur ? " is-on" : "") + '" href="' + w[1] + '"' + (i + 1 === cur ? ' aria-current="step"' : "") + '><span class="vsp-num vsp-lc" style="font-size:46px">' + (i + 1) + '</span><b class="vsp-b8">' + VS.esc(w[0]) + '</b><span class="vsp-xs vsp-mut">' + VS.esc(w[2]) + '</span>' +
+      return '<a class="vsp-tile vsp-tap vsp-step' + (i + 1 === cur ? " is-on" : "") + '" href="' + w[1] + '"' + (i + 1 === cur ? ' aria-current="step"' : "") + '><span class="vsp-num vsp-lc" style="font-size:31.5px">' + (i + 1) + '</span><b class="vsp-b8">' + VS.esc(w[0]) + '</b><span class="vsp-xs vsp-mut">' + VS.esc(w[2]) + '</span>' +
         '<span class="vsp-pills">' + w[3].map(function (n) { return '<span class="vsp-pill vsp-pill--dk">' + VS.esc(n[2]) + '</span>'; }).join("") + '</span></a>';
     }).join("") + '</div></nav>';
     /* 10-Euro-Sparplan: neongrüne Kachel mit schwarzem Knopf (Prototyp #ich „Deine Woche“). */
@@ -164,7 +160,7 @@
 
     VS.rules().then(function (rules) {
       var avd = rules.filter(function (x) { return x.ruleId === "DE-ALTERSVORSORGEDEPOT"; })[0] || rules[0], mf = avd.maximumFunding || {};
-      var kt = function (v, l, lime) { return '<a class="vsp-tile vsp-tap vsp-stat" href="#/foerderung"><span class="vsp-num' + (lime ? " vsp-lc" : "") + '" style="font-size:30px">' + VS.esc(F.eur(v).replace(" €", "")) + '</span><span class="vsp-xs vsp-mut vsp-b7">€ ' + VS.esc(l) + '</span></a>'; };
+      var kt = function (v, l, lime) { return '<a class="vsp-tile vsp-tap vsp-stat" href="#/foerderung"><span class="vsp-num' + (lime ? " vsp-lc" : "") + '" style="font-size:23px">' + VS.esc(F.eur(v).replace(" €", "")) + '</span><span class="vsp-xs vsp-mut vsp-b7">€ ' + VS.esc(l) + '</span></a>'; };
       root.querySelector("#vs-home-fd").innerHTML = VS.sh("Was der Staat ab 2027 dazulegt", "#/foerderung", "Förderung") + '<div class="vsp-px vsp-today vs-kt3--fd">' + kt(mf.basicAllowancePerYear, "Grundzulage im Jahr", true) +
         kt(mf.childAllowancePerChildPerYear, "je Kind im Jahr") + kt(mf.careerStarterOneTime, "einmalig unter 25") + '</div>';
     }).catch(function () { root.querySelector("#vs-home-fd").innerHTML = VS.sh("Was der Staat ab 2027 dazulegt") + '<div class="vsp-px">' + U.blank("Die Förderregeln konnten nicht geladen werden.") + '</div>'; });
@@ -179,7 +175,7 @@
         return '<a class="vsp-row vsp-tap" href="' + (VS.indexHref ? VS.indexHref(e) : VS.etfHref(e)) + '" data-sym="' + VS.esc(e.symbol) + '">' + VS.logo(e.symbol) + '<span class="vsp-f1"><b class="vsp-b8">' + VS.esc(x[0][1]) + '</b><span class="vsp-xs vsp-mut">' + VS.esc(e.index || "") + '</span></span>' +
           '<span class="vsp-spark" aria-hidden="true"></span><span class="vsp-chgc"><small class="vsp-xs vsp-mut vsp-b7">12 Monate</small>' + VS.chg(v) + '</span></a>';
       }).join("") + '</div>' +
-        '<p class="vsp-xs vsp-mut vsp-b7 vsp-mt8">' + VS.esc("Gemessen an US-Fonds als Marktabbild" + (last ? ", Kurse bis " + F.date(last) : "") + ". Kaufbar in der EU sind UCITS-ETFs auf denselben Index.") + '</p></div>';
+        '<p class="vsp-xs vsp-mut vsp-b7 vsp-mt8">' + VS.esc("Gemessen an US-Fonds als Marktabbild" + (last ? ", Kurse bis " + F.date(last) : "") + ". Kaufbar in der EU sind UCITS-ETFs auf denselben Index." + " Veränderung in US-Dollar, ohne Ausschüttungen.") + '</p></div>';
       if (global.VUChart) [].forEach.call(world.querySelectorAll(".vsp-row[data-sym] .vsp-spark"), function (el) {
         VS.weekly(el.parentNode.getAttribute("data-sym")).then(function (w) { if (w && w.length > 2) el.innerHTML = global.VUChart.sparkline(w.slice(-53).map(function (q) { return q[1]; }), { width: 64, height: 30 }); });
       });
@@ -224,8 +220,8 @@
     }
     function draw() { drawZulage(root.querySelector("#vs-plan-zl")); drawPlan(root.querySelector("#vs-plan-out")); drawGap(root.querySelector("#vs-gap-out")); }
     root.querySelector("#vs-plan-zl").addEventListener("click", function (ev) {
-      var k = ev.target.closest && ev.target.closest("[data-kids]"); if (!k) return;
-      VS.state.plan.kids = Number(k.getAttribute("data-kids")); VS.save(); drawZulage(root.querySelector("#vs-plan-zl"));
+      var k = ev.target.closest && ev.target.closest("[data-kids],[data-ky]"); if (!k) return;
+      if (k.hasAttribute("data-ky")) VS.state.plan.kidYears = Number(k.getAttribute("data-ky")); else VS.state.plan.kids = Number(k.getAttribute("data-kids")); VS.save(); drawZulage(root.querySelector("#vs-plan-zl"));
     });
     form.addEventListener("input", function () { if (!started) { VS.analytics.track("planner_start", {}); started = true; } read(); draw(); });
     var take = root.querySelector("#vs-take-sp");
@@ -247,16 +243,16 @@
       var x = VS.state.plan;
       var el = VS.sheet("vs-ann", "Annahmen", '<div class="vs-row-sb">' + VS.bsp("Beispiel") + '</div><p class="vu-sm vu-mu" style="margin-top:6px">So rechnen wir. Alles änderbar, nichts davon ist versprochen.</p>' +
         '<form id="vs-ann-form" class="vs-form" style="margin-top:12px">' +
-        VS.field("existingIncome", "Rente und andere Einkünfte", x.existingIncome, { min: 0, unit: "€ / Monat, heutige Kaufkraft" }) +
-        VS.field("rk", "Rendite vorsichtig", (x.returns.konservativ * 100).toFixed(1), { step: 0.5, unit: "% pro Jahr vor Kosten" }) + VS.field("rb", "Rendite mittel", (x.returns.basis * 100).toFixed(1), { step: 0.5, unit: "% pro Jahr" }) +
-        VS.field("ro", "Rendite gut", (x.returns.optimistisch * 100).toFixed(1), { step: 0.5, unit: "% pro Jahr" }) + VS.field("cost", "Laufende Kosten (ETF + Depot)", (x.cost * 100).toFixed(2), { min: 0, max: 5, step: 0.05, unit: "% pro Jahr" }) +
-        VS.field("inflation", "Inflation", (x.inflation * 100).toFixed(1), { step: 0.1, unit: "% pro Jahr" }) + VS.field("lumpSum", "Einmalanlage", x.lumpSum, { min: 0, unit: "€ heute" }) +
+        VS.field("existingIncome", "Rente und andere Einkünfte", x.existingIncome, { min: 0, max: 100000, unit: "€ / Monat, heutige Kaufkraft" }) +
+        VS.field("rk", "Rendite vorsichtig", (x.returns.konservativ * 100).toFixed(1), { min: -20, max: 20, step: 0.5, unit: "% pro Jahr vor Kosten" }) + VS.field("rb", "Rendite mittel", (x.returns.basis * 100).toFixed(1), { min: -20, max: 20, step: 0.5, unit: "% pro Jahr" }) +
+        VS.field("ro", "Rendite gut", (x.returns.optimistisch * 100).toFixed(1), { min: -20, max: 20, step: 0.5, unit: "% pro Jahr" }) + VS.field("cost", "Laufende Kosten (ETF + Depot)", (x.cost * 100).toFixed(2), { min: 0, max: 5, step: 0.05, unit: "% pro Jahr" }) +
+        VS.field("inflation", "Inflation", (x.inflation * 100).toFixed(1), { min: -2, max: 10, step: 0.1, unit: "% pro Jahr" }) + VS.field("lumpSum", "Einmalanlage", x.lumpSum, { min: 0, max: 10000000, unit: "€ heute" }) +
         VS.field("payoutYears", "Auszahldauer", x.payoutYears, { min: 1, max: 50, unit: "Jahre" }) + '</form>' +
         VS.help("Rendite: wie stark das Geld im Jahr im Schnitt wächst. Auch Jahre mit Verlust sind möglich.") +
         '<button type="button" class="vu-btn vu-btn--block" id="vs-ann-ok" style="margin-top:14px">Übernehmen</button>');
       el.querySelector("#vs-ann-ok").onclick = function () {
         var f = el.querySelector("#vs-ann-form"), n = function (id, d, s) { return VS.readNum(f, id, d, s); };
-        Object.assign(VS.state.plan, { existingIncome: n("existingIncome", 0), cost: n("cost", 0.3, 0.01), inflation: n("inflation", 2, 0.01), lumpSum: n("lumpSum", 0), payoutYears: n("payoutYears", 25),
+        Object.assign(VS.state.plan, { existingIncome: n("existingIncome", 0), cost: n("cost", 0.3, 0.01), inflation: n("inflation", 2, 0.01), lumpSum: n("lumpSum", 0), payoutYears: Math.round(n("payoutYears", 25)),
           returns: { konservativ: n("rk", 3, 0.01), basis: n("rb", 5, 0.01), optimistisch: n("ro", 7, 0.01) } });
         VS.save(); VS.U.closeSheet(el); VS.views.plan(r);
       };
@@ -277,23 +273,26 @@
     if (zlRule === false) { el.innerHTML = ""; return; }
     var pl = VS.state.plan, p = VS.currentPlan(), base = p.scenarios[1], kids = Math.max(0, Math.min(3, pl.kids || 0));
     var calc = function (m) { return Fd.altersvorsorgedepot(zlRule, { ownContribution: m * 12, children: Array.from({ length: kids }, function () { return { hasChildBenefit: true }; }) }); };
+    var ky = pl.kidYears || Fd.DEFAULT_CHILD_YEARS, split = Fd.contractSplit(zlRule, pl.monthly);
     var z = calc(pl.monthly), cr = zlRule.contributionRules || {}, capM = cr.maximumSubsidizedOwnContribution ? cr.maximumSubsidizedOwnContribution / 12 : null;
-    var fvR = function (mo) { return M.inflationAdjustedValue(M.futureValue({ start: 0, lumpSum: 0, monthly: mo, years: p.years, annualReturn: base.annualReturn, annualCost: pl.cost }).nominal, p.years, pl.inflation); };
-    var extra = z.total > 0 ? fvR(z.total / 12) : 0;
+    var sched = Fd.allowanceSchedule(zlRule, { ownContribution: pl.monthly * 12, children: Array.from({ length: kids }, function () { return { hasChildBenefit: true, years: ky }; }) }, p.years);
+    var extra = M.inflationAdjustedValue(M.futureValueVarying({ years: p.years, annualReturn: base.annualReturn, annualCost: pl.cost }, sched.perYear).nominal, p.years, pl.inflation);
     var steps = [25, 50, 100, 150, 200, 300].filter(function (m) { return m !== pl.monthly; }).concat([pl.monthly]).sort(function (a, b) { return a - b; });
     var row = function (m) { var x = calc(m), on = m === pl.monthly;
       return '<div class="vs-zl-r' + (on ? " is-on" : "") + '"><span>' + F.eur(m) + ' im Monat</span><span class="num">' + (x.eligible ? F.eur(x.total) : "–") + '</span><span class="num vsp-mut">' + (x.eligible ? "+" + F.pct(x.fundingRate, 0) : "zu wenig") + '</span></div>'; };
     el.innerHTML = VS.sh("Staatliche Zulage", "#/foerderung", "Förderung") +
       '<div class="vsp-tile vs-zl">' +
-      '<div class="vs-zl-top"><span class="vsp-num vsp-lc" style="font-size:40px">' + F.eur(z.total) + '</span><span class="vsp-sm vsp-b7">Zulage im Jahr bei ' + F.eur(pl.monthly) + ' im Monat</span></div>' +
+      '<div class="vs-zl-top"><span class="vsp-num vsp-lc" style="font-size:28.5px">' + F.eur(z.total) + '</span><span class="vsp-sm vsp-b7">Zulage im Jahr bei ' + F.eur(pl.monthly) + ' im Monat</span></div>' +
       (z.eligible ? '<div class="vs-zl-kv"><span>Grundzulage</span><b class="num">' + F.eur(z.basicAllowance) + '</b></div>' + (kids ? '<div class="vs-zl-kv"><span>Kinderzulage (' + kids + (kids === 1 ? " Kind" : " Kinder") + ')</span><b class="num">' + F.eur(z.childAllowance) + '</b></div>' : "") +
         '<div class="vs-zl-kv"><span>Auf jeden eigenen Euro</span><b class="num">+' + F.pct(z.fundingRate, 0) + '</b></div>' +
         '<div class="vs-zl-kv"><span>Mehr Vermögen mit ' + p.input.targetAge + '</span><b class="num">+' + F.eurK(extra) + '</b></div>'
         : '<p class="vsp-sm vsp-mut">' + esc(z.reason || "Keine Zulage.") + '</p>') +
       '<div class="vs-zl-kids"><span class="vsp-xs vsp-mut vsp-b7">Kinder mit Kindergeld</span><span class="vs-zl-seg">' + [0, 1, 2, 3].map(function (k) { return '<button type="button" data-kids="' + k + '"' + (k === kids ? ' class="is-on" aria-pressed="true"' : ' aria-pressed="false"') + '>' + (k === 3 ? "3+" : k) + '</button>'; }).join("") + '</span></div>' +
+      (kids ? '<div class="vs-zl-kids"><span class="vsp-xs vsp-mut vsp-b7">Kindergeld läuft noch (Annahme)</span><span class="vs-zl-seg"><button type="button" data-ky="' + Math.max(1, ky - 1) + '" aria-label="Ein Jahr weniger">−</button><span class="vs-zl-yr">' + ky + (ky === 1 ? " Jahr" : " Jahre") + '</span><button type="button" data-ky="' + Math.min(25, ky + 1) + '" aria-label="Ein Jahr mehr">+</button></span></div>' : "") +
+      (split.outside > 0 ? '<p class="vsp-sm vsp-b7" data-split>Je Vertrag passen höchstens ' + F.eur(split.maxMonthly) + ' im Monat (' + F.eur(split.maxMonthly * 12) + ' im Jahr) ins Altersvorsorgedepot. ' + F.eur(split.outside) + ' von deinen ' + F.eur(pl.monthly) + ' liegen daneben im freien Depot, ohne Zulage.</p>' : "") +
       '<div class="vsp-xs vsp-mut vsp-b7 vsp-mt8">So ändert sich die Zulage mit der Sparrate</div><div class="vs-zl-tbl">' + steps.map(row).join("") + '</div>' +
       '<p class="vsp-xs vsp-mut vsp-mt8">Altersvorsorgedepot ab 2027. ' + (capM ? 'Gefördert wird der Eigenbeitrag bis ' + F.eur(capM) + ' im Monat; darüber steigt die Zulage nicht. ' : "") +
-      'Mehr Vermögen: Zulage jedes Jahr mit angelegt, ' + F.pct(base.annualReturn, 0) + ' pro Jahr, heutige Kaufkraft. Beispielrechnung, ohne Steuern.</p></div>';
+      'Mehr Vermögen: Zulage jedes Jahr mit angelegt' + (kids ? ', Kinderzulage nur solange Kindergeld läuft (' + ky + (ky === 1 ? ' Jahr' : ' Jahre') + ' angenommen)' : '') + ', ' + F.pct(base.annualReturn, 0) + ' pro Jahr, heutige Kaufkraft. Beispielrechnung, ohne Steuern.</p></div>';
   }
 
   function drawPlan(out) {
@@ -309,7 +308,7 @@
       return { label: F.pct(s.annualReturn, 0) + " · " + (SC_LBL[s.id] || s.label), points: pts };
     });
     var levers = M.leverAnalysis(pl, pl.returns.basis).levers;
-    var fee = M.feeImpact({ start: pl.start, monthly: pl.monthly, years: p.years, annualReturn: pl.returns.basis, costA: 0.002, costB: 0.015 });
+    var fee = M.feeImpact({ start: pl.start, lumpSum: pl.lumpSum, inflation: pl.inflation, monthly: pl.monthly, years: p.years, annualReturn: pl.returns.basis, costA: 0.002, costB: 0.015 });
     var prob = M.goalProbability({ start: pl.start, lumpSum: pl.lumpSum, monthly: pl.monthly, years: p.years, annualReturn: pl.returns.basis, annualCost: pl.cost, volatility: 0.15,
       target: M.inflate(base.requiredCapitalReal, p.years, pl.inflation), paths: 1500 });
     var kT = function (v) { return F.eurK(v).replace(" €", ""); };
@@ -319,18 +318,18 @@
     if (head) {
       head.querySelector("#vs-plan-g").innerHTML = VS.needHero(p, base);
       if (!heroRule) VS.heroRules().then(function (rl) { if (rl && document.getElementById("vs-plan-g")) document.getElementById("vs-plan-g").innerHTML = VS.needHero(VS.currentPlan(), VS.currentPlan().scenarios[1]); });
-      head.querySelector("#vs-plan-gl").innerHTML = VS.area(paths[0].points.map(function (q) { return q[1]; }), 402, 56);
+      head.querySelector("#vs-plan-gl").innerHTML = VS.area(paths[0].points.map(function (q) { return q[1]; }), 402, 38);
     }
     /* Ergebnis: Urteil und zwei Kacheln mit Zahl (Prototyp „Heute im Markt“). */
     out.innerHTML =
       '<div class="vs-result">' + VS.sh("Dein Ergebnis") + '<div class="vsp-cap" style="margin:0 0 10px">' + VS.trackVerdict(track) + ' <span>' + F.pct(base.goalAttainment, 0) + ' deines Ziels erreichst du bei ' + F.pct(base.annualReturn, 0) + ' pro Jahr.</span></div>' +
-      '<div class="vsp-today"><div class="vsp-tile vsp-stat"><span class="vsp-num" style="font-size:34px">' + num(base.gapMonthlyReal).replace(/^0$/, "0") + '</span><span class="vsp-xs vsp-mut vsp-b7">' + unit(base.gapMonthlyReal) + ' Lücke im Monat</span></div>' +
-      '<div class="vsp-tile vsp-stat"><span class="vsp-num vsp-lc" style="font-size:34px">' + num(base.real) + '</span><span class="vsp-xs vsp-mut vsp-b7">' + unit(base.real) + ' Vermögen mit ' + p.input.targetAge + '</span></div></div></div>' +
+      '<div class="vsp-today"><div class="vsp-tile vsp-stat"><span class="vsp-num" style="font-size:25px">' + num(base.gapMonthlyReal).replace(/^0$/, "0") + '</span><span class="vsp-xs vsp-mut vsp-b7">' + unit(base.gapMonthlyReal) + ' Lücke im Monat</span></div>' +
+      '<div class="vsp-tile vsp-stat"><span class="vsp-num vsp-lc" style="font-size:25px">' + num(base.real) + '</span><span class="vsp-xs vsp-mut vsp-b7">' + unit(base.real) + ' Vermögen mit ' + p.input.targetAge + '</span></div></div></div>' +
       VS.sect("Dein Vermögen bis " + p.input.targetAge) +
       '<div class="vs-chipline">' + VS.bsp("Beispiel") + '<span class="vu-chip">Linie: ' + F.pct(base.annualReturn, 0) + '</span><span class="vu-chip">gestrichelt: ' + F.pct(p.scenarios[0].annualReturn, 0) + ' und ' + F.pct(p.scenarios[2].annualReturn, 0) + '</span></div>' +
       '<div class="vsp-tile" id="vs-plan-chart"></div>' +
       '<div class="vsp-today vsp-mt8">' + p.scenarios.map(function (s, i) {
-        return '<div class="vsp-tile vsp-stat"><span class="vsp-num' + (s.id === "basis" ? " vsp-lc" : "") + '" style="font-size:30px">' + num(s.real) + '</span><span class="vsp-xs vsp-mut vsp-b7 vs-sc-l"><span>' + unit(s.real) + ' · ' + F.pct(s.annualReturn, 0) + '</span><span>' + F.pct(s.goalAttainment, 0) + ' gedeckt</span></span><span class="vsp-stat-b">' + VS.colBars(p.scenarios.map(function (x) { return x.real; }), 86, 34, i) + '</span></div>';
+        return '<div class="vsp-tile vsp-stat"><span class="vsp-num' + (s.id === "basis" ? " vsp-lc" : "") + '" style="font-size:23px">' + num(s.real) + '</span><span class="vsp-xs vsp-mut vsp-b7 vs-sc-l"><span>' + unit(s.real) + ' · ' + F.pct(s.annualReturn, 0) + '</span><span>' + F.pct(s.goalAttainment, 0) + ' gedeckt</span></span><span class="vsp-stat-b">' + VS.colBars(p.scenarios.map(function (x) { return x.real; }), 86, 34, i) + '</span></div>';
       }).join("") + '</div>' +
       VS.help(F.pct(base.goalAttainment, 0) + " gedeckt: So viel der Lücke zwischen Rente und Wunsch deckt dein Vermögen für " + p.input.payoutYears + " Jahre. In heutiger Kaufkraft.") +
       VS.sect("Was am meisten bewirkt") + '<div class="vsp-tile vs-kvbox"><div class="vsp-xs vsp-mut vsp-b7">Veränderung der Zielerreichung, in Prozentpunkten</div><div class="vsp-mt8' + (levers.every(function (l) { return l.delta >= 0; }) ? " vs-fb-pos" : "") + '">' + (function () {
@@ -342,8 +341,8 @@
         }).join("");
       })() + '</div></div>' +
       '<p class="vu-xs vu-mu" style="margin-top:6px">Veränderung der Zielerreichung im Beispiel mit ' + F.pct(pl.returns.basis, 0) + '.</p>' +
-      VS.sect("Kosten über " + (p.years === 1 ? "ein Jahr" : p.years + " Jahre")) + '<div class="vu-box"><p class="vsp-num" style="font-size:34px;margin-top:0">' + F.eurK(fee.difference) + '</p><p class="vu-sm vu-mu">Unterschied zwischen 0,2 % und 1,5 % laufenden Kosten</p>' +
-      '<div class="vs-wbars">' + VS.wbar("0,2 % Kosten", F.eurK(fee.a.endValue), 100, true) + VS.wbar("1,5 % Kosten", F.eurK(fee.b.endValue), fee.b.endValue / Math.max(1, fee.a.endValue) * 100) + '</div>' +
+      VS.sect("Kosten über " + (p.years === 1 ? "ein Jahr" : p.years + " Jahre")) + '<div class="vu-box"><p class="vsp-num" style="font-size:25px;margin-top:0">' + F.eurK(fee.real.difference) + '</p><p class="vu-sm vu-mu">Unterschied zwischen 0,2 % und 1,5 % laufenden Kosten, in heutiger Kaufkraft bei ' + F.pct(base.annualReturn, 0) + ' pro Jahr</p>' +
+      '<div class="vs-wbars">' + VS.wbar("0,2 % Kosten", F.eurK(fee.real.a), 100, true) + VS.wbar("1,5 % Kosten", F.eurK(fee.real.b), fee.real.b / Math.max(1, fee.real.a) * 100) + '</div>' +
       '<a class="vu-xs vs-link" href="#/kosten">Kosten selbst durchrechnen</a></div>' +
       '<div class="vs-btnrow vsp-btnrow"><button type="button" class="vsp-btn" data-save>Plan speichern</button><button type="button" class="vsp-btn vsp-btn--ol" data-open="annahmen">Annahmen</button></div>' +
       '<details class="vu-more"><summary>Profi: alle Kennzahlen je Szenario</summary><div class="vu-more-body">' +
@@ -353,9 +352,9 @@
         ["Nötige Sparrate", function (s) { return s.requiredMonthly === null ? "–" : F.eur(s.requiredMonthly); }]].map(function (rw) {
         return '<div class="vs-tbl"><b>' + esc(rw[0]) + '</b>' + p.scenarios.map(function (s) { return '<span class="num' + (s.id === "basis" ? " is-hi" : "") + '">' + rw[1](s) + '</span>'; }).join("") + '</div>'; }).join("") +
       '<p class="vu-xs vu-mu" style="margin-top:6px">Vermögen in Tsd. € mit ' + p.input.targetAge + ' · nötige Sparrate für 100 % Ziel · Beispielrechnung</p>' +
-      '<h3 class="vu-mt" style="font-size:16px;margin-top:16px">Welche Annahmen bestimmen das Ziel?</h3><div class="vs-row-sb" style="margin-top:8px;justify-content:flex-start">' + VS.verdict("none") + '<span class="vu-sm">Wir rechnen feste Szenarien, keine Wahrscheinlichkeiten.</span></div>' +
+      '<h3 class="vu-mt" style="font-size:15px;margin-top:16px">Welche Annahmen bestimmen das Ziel?</h3><div class="vs-row-sb" style="margin-top:8px;justify-content:flex-start">' + VS.verdict("none") + '<span class="vu-sm">Wir rechnen feste Szenarien, keine Wahrscheinlichkeiten.</span></div>' +
       '<p class="vu-xs vu-mu" style="margin-top:8px">Zur Einordnung der Schwankung: In ' + prob.paths.toLocaleString("de-DE") + ' simulierten Verläufen mit 15 % Schwankung lag das Endvermögen (nominal) zwischen ' + F.eurK(prob.percentiles ? prob.percentiles.p10 : null) + ' und ' + F.eurK(prob.percentiles ? prob.percentiles.p90 : null) + ' (10.–90. Perzentil, feste Saat). Das ist eine Spanne, keine Wahrscheinlichkeit für dein Ziel.</p>' +
-      '<h3 class="vu-mt" style="font-size:16px;margin-top:16px">Formel</h3><div class="vu-box vs-mono" style="margin-top:8px">V(t+1) = V(t) · (1 + r − k) + 12 · Rate<br>Kaufkraft = V / (1 + i)^t</div>' +
+      '<h3 class="vu-mt" style="font-size:15px;margin-top:16px">Formel</h3><div class="vu-box vs-mono" style="margin-top:8px">V(t+1) = V(t) · (1 + r − k) + 12 · Rate<br>Kaufkraft = V / (1 + i)^t</div>' +
       '<p class="vu-xs vu-mu" style="margin-top:8px">Monatliche Verzinsung, Sparrate am Monatsende, Kosten als laufender Abzug. Entnahme mit gleichbleibender Kaufkraft über ' + p.input.payoutYears + ' Jahre; modellierte Entnahme, keine garantierte Rente. Steuern und Sozialabgaben nicht berücksichtigt.</p></div></details>';
     VS.lineChart(out.querySelector("#vs-plan-chart"), paths, { height: 180, padL: 64, label: "Vermögensverlauf je Szenario in heutiger Kaufkraft", zero: true, fmtY: function (v) { return F.eurK(v); }, fmtX: function (v) { return Math.round(v) + " J."; }, fmtTipX: function (v) { return "Alter " + Math.round(v); } });
   }
@@ -384,14 +383,14 @@
     var terQ = r && r.query && r.query.ter && isFinite(Number(r.query.ter)) ? Number(r.query.ter) : null;
     var root = VS.render('<section class="vs-hero"><p class="vs-eyebrow">Kostenanalyse</p><h1>Was kosten mich Gebühren wirklich?</h1><p class="vs-lead">Ein Prozentpunkt klingt nach wenig. Über Jahrzehnte frisst er durch den Zinseszins einen großen Teil des Vermögens.</p></section>' +
       '<section class="vs-section"><div class="vs-grid side"><form class="vs-card app" id="vs-fee-form"><p class="vs-label">Annahmen</p><div class="vs-form" style="margin-top:12px">' +
-      VS.field("start", "Startkapital", pl.start, { min: 0, unit: "€" }) + VS.field("monthly", "Sparrate", pl.monthly, { min: 0, unit: "€ / Monat" }) +
-      VS.field("years", "Laufzeit", Math.max(1, pl.targetAge - pl.age), { min: 1, max: 70, unit: "Jahre" }) + VS.field("ret", "Rendite vor Kosten", (pl.returns.basis * 100).toFixed(1), { step: 0.5, unit: "% p.a." }) +
-      VS.field("ca", terQ !== null ? "Kosten A (übernommen)" : "Kosten A", terQ !== null ? terQ.toFixed(2) : "0.20", { step: 0.01, min: 0, unit: terQ !== null ? "% p.a. laufende Produktkosten (Prospekt)" : "% p.a. (z. B. ETF)" }) + VS.field("cb", "Kosten B", "1.50", { step: 0.05, min: 0, unit: "% p.a. (z. B. aktiver Fonds, Versicherung)" }) +
+      VS.field("start", "Startkapital", pl.start, { min: 0, max: 10000000, unit: "€" }) + VS.field("monthly", "Sparrate", pl.monthly, { min: 0, max: 100000, unit: "€ / Monat" }) +
+      VS.field("years", "Laufzeit", Math.max(1, pl.targetAge - pl.age), { min: 1, max: 70, unit: "Jahre" }) + VS.field("ret", "Rendite vor Kosten", (pl.returns.basis * 100).toFixed(1), { min: -20, max: 20, step: 0.5, unit: "% p.a." }) +
+      VS.field("ca", terQ !== null ? "Kosten A (übernommen)" : "Kosten A", terQ !== null ? terQ.toFixed(2) : "0.20", { step: 0.01, min: 0, max: 10, unit: terQ !== null ? "% p.a. laufende Produktkosten (Prospekt)" : "% p.a. (z. B. ETF)" }) + VS.field("cb", "Kosten B", "1.50", { step: 0.05, min: 0, max: 10, unit: "% p.a. (z. B. aktiver Fonds, Versicherung)" }) +
       '</div></form><div id="vs-fee-out"></div></div></section>');
     var form = root.querySelector("#vs-fee-form"), sent = false;
     function draw() {
       var n = function (id, f, s) { return VS.readNum(form, id, f, s); };
-      var inp = { start: n("start", 0), monthly: n("monthly", 0), years: n("years", 30), annualReturn: n("ret", 5, 0.01), costA: n("ca", 0.2, 0.01), costB: n("cb", 1.5, 0.01) };
+      var inp = { start: n("start", 0), monthly: n("monthly", 0), years: Math.round(n("years", 30)), annualReturn: n("ret", 5, 0.01), costA: n("ca", 0.2, 0.01), costB: n("cb", 1.5, 0.01) };
       var r = M.feeImpact(inp);
       if (!sent) { VS.analytics.track("cost_simulation", { years: inp.years }); sent = true; }
       var pts = function (c) { var a = []; for (var y = 0; y <= inp.years; y++) a.push([y, M.futureValue({ start: inp.start, monthly: inp.monthly, years: y, annualReturn: inp.annualReturn, annualCost: c }).nominal]); return a; };
@@ -402,7 +401,7 @@
           '<div class="vs-row"><span>Kosten relativ zum kostenfreien Vermögen</span><span class="num">' + F.pct(x[1].costsRelative, 1) + '</span></div>' +
           '<div class="vs-row"><span>direkt gezahlte Gebühren</span><span class="num">' + F.eur(x[1].directFees) + '</span></div>' +
           '<div class="vs-row"><span>entgangener Zinseszins</span><span class="num">' + F.eur(x[1].lostCompounding) + '</span></div></div>';
-      }).join("") + '</div><div class="vs-note" style="margin-top:14px">Unterschied nach ' + (inp.years === 1 ? "einem Jahr" : inp.years + " Jahren") + ': <b>' + F.eur(r.difference) + '</b>. Ohne jede Kosten wären es ' + F.eur(r.withoutCosts) + '.</div>' +
+      }).join("") + '</div><div class="vs-note" style="margin-top:14px">Unterschied nach ' + (inp.years === 1 ? "einem Jahr" : inp.years + " Jahren") + ': <b>' + F.eur(Math.abs(r.difference)) + '</b>. Ohne jede Kosten wären es ' + F.eur(r.withoutCosts) + '.</div>' +
         '<div id="vs-fee-chart" style="margin-top:14px"></div><p class="vs-fine" style="margin-top:10px">Kosten werden monatlich anteilig vom Vermögen abgezogen. "Entgangener Zinseszins" ist die Rendite, die die gezahlten Gebühren selbst noch erwirtschaftet hätten.</p></div>';
       VS.lineChart(out.querySelector("#vs-fee-chart"), [{ label: "Kosten A", points: pts(inp.costA) }, { label: "Kosten B", points: pts(inp.costB) }],
         { label: "Vermögen mit Kosten A und B", zero: true, fmtY: function (v) { return F.eurK(v); }, fmtX: function (v) { return "J. " + Math.round(v); }, fmtTipX: function (v) { return "Jahr " + Math.round(v); } });

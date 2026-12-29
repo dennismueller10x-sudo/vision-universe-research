@@ -127,9 +127,13 @@ if (MAIN && process.argv.includes("--europa")) {
     for (const r of p.recherche) console.log(r.ticker.padEnd(7) + r.art.padEnd(14) + r.grund + (r.grund === "neues Geschäftsjahr" ? " (" + r.gj + " → " + r.aktuell + ")" : r.grund === "neuer Bericht" ? " (" + r.bericht.form + " bis " + r.bericht.ende + ", Datei " + (r.datenstand || "ohne Datenstand") + ")" : "") + ", " + mrd(r.marketCap));
   }
 } else if (MAIN && process.argv.includes("--veraltet")) {
-  const n = ARG("--n", 20), all = veraltet();
-  if (process.argv.includes("--json")) console.log(JSON.stringify({ veraltet: all.length, naechste: all.slice(0, n) }, null, 1));
-  else { console.log(all.length + " Inhaltsdateien neu recherchieren. Die nächsten " + n + ":"); for (const r of all.slice(0, n)) console.log(r.ticker.padEnd(7) + r.grund + (r.grund === "neues Geschäftsjahr" ? " (" + r.gj + " → " + r.aktuell + ")" : "") + ", Stand " + r.stand + ", " + mrd(r.marketCap)); }
+  /* Europa-Dateien (aktie/reel-content/europa/, reel-europa.mjs) laufen im selben Wochenlauf mit, Prüfung gegen Fiscal.ai statt SEC. */
+  const n = ARG("--n", 20), all = veraltet(), eu = (await import("./reel-europa.mjs")).veraltet();
+  if (process.argv.includes("--json")) console.log(JSON.stringify({ veraltet: all.length, naechste: all.slice(0, n), europa: eu }, null, 1));
+  else {
+    console.log(all.length + " Inhaltsdateien neu recherchieren. Die nächsten " + n + ":"); for (const r of all.slice(0, n)) console.log(r.ticker.padEnd(7) + r.grund + (r.grund === "neues Geschäftsjahr" ? " (" + r.gj + " → " + r.aktuell + ")" : "") + ", Stand " + r.stand + ", " + mrd(r.marketCap));
+    console.log(eu.length + " Europa-Inhaltsdateien neu recherchieren (Skill reel-inhalte, Abschnitt Europa):"); for (const r of eu) console.log("  " + r.ticker.padEnd(10) + r.grund + ", Datenstand " + r.datenstand);
+  }
 } else if (MAIN) {
   const n = ARG("--n", 20), all = queue();
   if (process.argv.includes("--json")) console.log(JSON.stringify({ offen: all.length, naechste: all.slice(0, n) }, null, 1));

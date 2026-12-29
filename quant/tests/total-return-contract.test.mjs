@@ -227,7 +227,8 @@ test("repair end to end: one full fetch, only the adjusted column changes, the s
   const { createServer } = await import("node:http");
   const { execFile } = await import("node:child_process");
   const days = [];
-  for (let c = new Date(Date.UTC(2023, 0, 2)); days.length < 600; c.setUTCDate(c.getUTCDate() + 1)) if (c.getUTCDay() % 6) days.push(c.toISOString().slice(0, 10));
+  const HOL = new Set(JSON.parse(readFileSync(new URL("../config/market-calendar.json", import.meta.url), "utf8")).exchanges.XNYS.holidays);
+  for (let c = new Date(Date.UTC(2023, 0, 2)); days.length < 600; c.setUTCDate(c.getUTCDate() + 1)) if (c.getUTCDay() % 6 && !HOL.has(c.toISOString().slice(0, 10))) days.push(c.toISOString().slice(0, 10));
   let p = 150;
   const raw = days.map((d, i) => { p *= 1 + Math.sin(i / 11) * 0.006 + 0.0004; return { d, close: +p.toFixed(4), div: i % 63 === 30 ? +(p * 0.006).toFixed(4) : 0 }; });
   const adj = new Array(raw.length).fill(1);

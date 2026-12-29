@@ -84,8 +84,11 @@ test("Veraltete Daten werden ausgewiesen und nicht mitgezaehlt", () => {
   assert.equal(W.aggregate(old).newHighs, 0);
   assert.equal(W.aggregate(old).stale, ids.length);
   // Ein Tag Verzug ist "verzoegert", noch nicht veraltet.
+  // Gemessen an einem Titel, dessen Kurs auf dem Quellstand liegt: europaeische Titel koennen einen Tag aelter sein.
   const s1 = real.calendar.sessions.find(s => s > real.sources.price.asOf);   // erste Sitzung nach dem Kursstand
-  assert.equal(W.view(ix, { instrumentId: ids[0] }, new Date(Date.parse(s1 + "T00:00:00Z") + 31 * HOUR)).price.freshness.state, "WARN");
+  const amStand = real.cols.i.find(id => W.view(ix, { instrumentId: id }, REAL_NOW).price.date === real.sources.price.asOf);
+  assert.ok(amStand, "ein Titel liegt auf dem Kursstand");
+  assert.equal(W.view(ix, { instrumentId: amStand }, new Date(Date.parse(s1 + "T00:00:00Z") + 31 * HOUR)).price.freshness.state, "WARN");
 });
 
 test("Zwei Listings desselben Tickers: Daten nur am aktiven Listing (BGC)", () => {
@@ -442,7 +445,7 @@ test("Europa: SAP.DE aus dem Katalog mit Kurs in Euro und Europa-Link; Europa-Li
   const v = W.view(ix, { instrumentId: sap.instrumentId, ticker: "SAP.DE" }, REAL_NOW);
   assert.equal(v.region, "EUROPE");
   assert.equal(v.securityId, "ref_SAP_DE_XETR");
-  assert.equal(v.href, "/discover/#/s/EUROPE/ref_SAP_DE_XETR");
+  assert.equal(v.href, "/aktie/#/SAP.DE", "Europa-Phase 2: die Aktienseite /aktie/");
   /* Ohne Verfügbarkeits-Ausschnitt: nur die Aktienseite, alle Module "unknown" (nichts behauptet), Supertrader nie. */
   assert.ok(v.links.every(l => l.product === "discover"));
   assert.deepEqual(v.modules.map(m => [m.product, m.state]), [["quant", "unknown"], ["technical", "unknown"], ["technik", "unknown"], ["elliott", "unknown"], ["fundamental", "unknown"], ["supertrader", "unavailable"]]);
@@ -460,7 +463,7 @@ test("Europa: SAP.DE aus dem Katalog mit Kurs in Euro und Europa-Link; Europa-Li
   }
   assert.equal(withAvail.modules.find(m => m.product === "supertrader").href, null);
   const q = withAvail.links.find(l => l.product === "quant");
-  if (has("quant")) assert.equal(q.href, "/quant/europa/#/ref_SAP_DE_XETR");
+  if (has("quant")) assert.equal(q.href, "/quant/#/aktie/ref_SAP_DE_XETR");
   /* US-Ansichten bleiben unverändert: kein Feld modules, dieselben Verweise mit und ohne Ausschnitt. */
   const nv = byTicker("NVDA");
   assert.deepEqual(W.view(ix, { instrumentId: nv }, REAL_NOW, { [shards[0].key]: shard }), W.view(ix, { instrumentId: nv }, REAL_NOW));
@@ -473,4 +476,37 @@ test("Europa: SAP.DE aus dem Katalog mit Kurs in Euro und Europa-Link; Europa-Li
   assert.deepEqual(plan.localOnly, [blocked.securityId]);
   assert.deepEqual(W.planMerge(ix, legacy, [sap.instrumentId]).alreadyPresent, ["SAP.DE"]);
   assert.deepEqual(W.legacyEurope(() => "{kaputt"), []);
+});
+
+/* Europa wie US (Owner 21.12.2026): Quant-Faktoren aus europe-quant-v1.json (nur eligible), Technik auf den Euro-Schlüssen,
+   Elliott aus der Europa-Chartbild-Datei. Gesamtscore bleibt wie bei US zurückgehalten; Supertrader, SEC und 13F nicht. */
+test("Europa: Quant, Technik und Elliott aus veröffentlichten Europa-Daten, Werte wie die Quelle", () => {
+  const eq = JSON.parse(readFileSync(join(ROOT, "quant/data/product/europe-quant-v1.json"), "utf8"));
+  const cat = JSON.parse(readFileSync(join(ROOT, "discover/data/europe/catalog.json"), "utf8"));
+  /* Erster zugelassener Europa-Titel mit Quant-Wert (kein festes Kürzel, TI-7). */
+  const src = eq.rows.find(r => r.eligible && real.cols.eu.includes(r.securityId) && real.cols.c[real.cols.eu.indexOf(r.securityId)] > 0);
+  const sap = cat.securities.find(s => s.securityId === src.securityId);
+  const v = W.view(ix, { instrumentId: sap.instrumentId, ticker: sap.ticker }, REAL_NOW);
+  if (src && src.eligible) {
+    assert.notEqual(v.quant.state, "UNAVAILABLE");
+    for (const f of v.quant.factors) {
+      const s = src.factors[f.id];
+      if (s && typeof s.score === "number") { assert.equal(f.score, Math.round(s.score * 10) / 10, f.id); assert.equal(f.band, s.band, f.id); }
+      else assert.equal(f.state, "UNAVAILABLE", f.id);
+    }
+    assert.equal(v.quant.composite.state, "WITHHELD", "Gesamtscore wie bei US zurückgehalten");
+  }
+  assert.notEqual(v.trend.state, "UNAVAILABLE", "Technik auf Schlusskursen");
+  assert.equal(typeof v.trend.rsi14, "number");
+  assert.equal(v.trend.structure, null, "keine Trendstruktur für Europa");
+  assert.equal(v.volume.state, "UNAVAILABLE", "kein Volumen in der Europa-Reihe");
+  assert.equal(v.supertrader.reason, "EUROPE_NOT_COVERED");
+  assert.equal(v.filings.reason, "EUROPE_NOT_COVERED");
+  /* Nicht zugelassene Quant-Titel (eligible=false) tragen keine Faktoren. */
+  const out = eq.rows.find(r => r.eligible === false && cat.securities.some(s => s.securityId === r.securityId && s.instrumentId));
+  if (out) {
+    const k = real.cols.eu.indexOf(out.securityId);
+    if (k >= 0) assert.equal(real.cols.q[k], null);
+  }
+  assert.ok(real.sources.europe.covered.quant > 0 && real.sources.europe.covered.technical > 0 && real.sources.europe.covered.elliott > 0);
 });

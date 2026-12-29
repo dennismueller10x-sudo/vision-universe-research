@@ -16,6 +16,9 @@
   var route = location.pathname.replace(/\/index\.html$/, '').replace(/\/$/, '');
   var busy = false;
 
+  // Die Maske blieb unsichtbar, solange eine Freigabe im Speicher lag (Klasse vu-open aus dem Kopf-Skript der Maske).
+  // Gilt sie nicht oder scheitert das Laden, erscheint die Maske wieder in ihrem eigenen dunklen Aussehen.
+  function showGate() { var d = document.documentElement; if (!d || !d.classList) return; d.classList.remove('vu-open'); d.removeAttribute('data-theme'); }
   function message(text) { error.textContent = text; error.hidden = false; }
   function clearAccess() {
     try { localStorage.removeItem(config.storageKey); } catch (_) { /* storage may be unavailable */ }
@@ -76,9 +79,11 @@
       document.close();
     } catch (_) {
       gate.hidden = false;
+      showGate();
       message('Die Seite konnte nicht geladen werden. Bitte erneut laden.');
     }
   }
+  if (route === '/__research/login' || route === '/__research/logout') showGate();
   if (route === '/__research/logout') {
     clearAccess();
     location.replace('/__research/login/');
@@ -118,5 +123,5 @@
     }
   }
   form.addEventListener('submit', login);
-  granted().then(function (ok) { if (ok) openPage(); });
+  granted().then(function (ok) { if (ok) openPage(); else showGate(); });
 }());

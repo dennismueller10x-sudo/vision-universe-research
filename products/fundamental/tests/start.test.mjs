@@ -33,7 +33,8 @@ test('Start: Reiter im Inhalt (Heute · Ranglisten · Checklisten · Branchen), 
   const tabs = Function('return ' + APP.match(/var FP_TABS = (\[[^;]*\]);/)[1])();
   assert.deepEqual(tabs.map((t) => t[0]), ['Heute', 'Ranglisten', 'Checklisten', 'Branchen']);
   assert.match(HTML, /h\.setAttribute\("data-vu-tabs","inhalt"\)/, 'Start trägt die Reiter selbst, schon vor dem ersten Bild');
-  assert.match(HTML, /<meta name="theme-color" content="#08080a">/, 'Dunkel ist Standard');
+  assert.match(HTML, /<meta name="theme-color" content="#ffffff">/, 'Hell ist Standard (Owner 25.12.2026)');
+  assert.match(HTML, /var w="light";try\{var v=localStorage\.getItem\("vu-discover-theme-v1"\);if\(v==="dark"\|\|v==="light"\)w=v;\}/, 'gespeicherte Wahl (auch Dunkel) gilt');
   const start = APP.slice(APP.indexOf('Start nach Prototyp'), APP.indexOf('F02 Ranglisten')), home = start.slice(start.indexOf('  function homeView() {'));
   const order = ["fpSh('Höchste Margen'", "fpSh('Checklisten'", "fpSh('Weitere Ranglisten'", "fpSh('Zahlen lesen in 30 Sekunden')", "fpSh('Branchen im Vergleich'", "fpSh('Firma suchen')", "title: 'Hedgefonds: was Investoren halten'", "class: 'fp-end' }, endLink"];
   let at = -1;

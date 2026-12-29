@@ -16,6 +16,11 @@
                   nicht zertifiziert; ohne die Short-Methode
      Hedgefonds   Watchlist-Übersicht (funds13f): neue Positionen großer Fonds im jüngsten Quartal (13F)
      Discover     /discover/data/membership/US_REAL.json: bester Platz in einer Reihe.
+   Europa (Owner 21.12.2026): europäische Aktien stehen in keiner dieser US-Dateien. Ihre Ereignisse kommen aus den
+   Watchlist-Ereignissen der Auslieferung (/core/data/watchlist-events-v1.json, scripts/account/build-watchlist-events.mjs):
+   Vergleich zweier veröffentlichter Watchlist-Übersichten, die Europa seit 21.12.2026 mit Quant Europa, Technik auf
+   Schlusskursen und Elliott führen. Gezeigt werden Quant-Stufenwechsel (mindestens zwei Stufen), neue Elliott-Lesart oder
+   bestätigte Welle, Kreuzen der 200-Tage-Linie und neues 52-Wochen-Hoch, je Titel über die instrumentId.
    Hedgefonds und Discover sind Zustände ohne Tagesdatum (Quartal bzw. heutige Reihe): Sie stehen nur als
    Zusatzzeile auf einer Karte, die schon ein Ereignis von heute hat, und zählen nicht als „neue Ereignisse“.
    Eine Aktie ohne Ereignis bekommt keine Karte. Fehlt eine Quelle, fehlen nur ihre Zeilen.
@@ -36,7 +41,8 @@
     stSummary: '/supertrader/data/sf-candidates/summary.json',
     st: function (k) { return '/supertrader/data/sf-candidates/ticker/' + k + '.json'; },
     discover: '/discover/data/membership/US_REAL.json',
-    elliott: '/quant/data/technical-intelligence/v3/elliott-events.json'
+    elliott: '/quant/data/technical-intelligence/v3/elliott-events.json',
+    watchlistEvents: '/core/data/watchlist-events-v1.json'
   };
   /* Reihenfolge der Zeilen auf einer Karte (wie im Mockup). */
   var WORLDS = ['technical', 'elliott', 'quant', 'supertrader', 'hedgefonds', 'discover'];
@@ -123,6 +129,27 @@
       return { world: 'elliott', text: w[0] + z, verdict: w[1], pill: w[2], date: isoOf(e.asOf) };
     });
   }
+  /** Europa: Ereignisse der Watchlist-Übersicht (siehe Kopf) für eine instrumentId. doc = watchlist-events-v1.json */
+  var BAND = { VERY_STRONG: 'Sehr stark', STRONG: 'Stark', NEUTRAL: 'Durchschnittlich', WEAK: 'Schwach', VERY_WEAK: 'Sehr schwach' };
+  var FACTOR = { quality: 'Qualität', growth: 'Wachstum', momentum: 'Momentum', value: 'Bewertung', profitability: 'Profitabilität', revisions: 'Revisionen', risk: 'Risiko' };
+  function europe(doc, instrumentId) {
+    if (!doc || !Array.isArray(doc.events) || !instrumentId) return [];
+    var out = [], seen = {};
+    doc.events.forEach(function (e) {
+      if (!e || e.instrumentId !== instrumentId || seen[e.eventId]) return;
+      var x = e.evidence || {}, d = isoOf(e.asOf), row = null;
+      if (e.type === 'QUANT_CHANGE' && (e.subtype === 'FACTOR_BAND_UP' || e.subtype === 'FACTOR_BAND_DOWN') && FACTOR[x.factor] && BAND[x.band] && BAND[x.bandBefore])
+        row = { world: 'quant', text: FACTOR[x.factor] + ': ' + BAND[x.bandBefore] + ' → ' + BAND[x.band] + ' (' + dm(d) + ')', verdict: e.subtype === 'FACTOR_BAND_UP' ? 'strong' : 'weak', pill: e.subtype === 'FACTOR_BAND_UP' ? 'Stufe hoch' : 'Stufe runter' };
+      else if (e.type === 'ELLIOTT_CHANGE' && e.subtype === 'READING_CHANGED') row = { world: 'elliott', text: 'Neue Lesart der Wellen (' + dm(d) + ')', verdict: 'mid', pill: 'neu' };
+      else if (e.type === 'ELLIOTT_CHANGE' && e.subtype === 'WAVE_CONFIRMED') row = { world: 'elliott', text: 'Welle ' + (x.wave || '') + ' bestätigt (' + dm(d) + ')', verdict: 'mid', pill: 'bestätigt' };
+      else if (e.type === 'TECHNICAL_CHANGE' && (e.subtype === 'SMA200_CROSS_UP' || e.subtype === 'SMA200_CROSS_DOWN'))
+        row = { world: 'technical', text: (e.subtype === 'SMA200_CROSS_UP' ? 'Schluss über' : 'Schluss unter') + ' der 200-Tage-Linie (' + dm(d) + ')', verdict: e.subtype === 'SMA200_CROSS_UP' ? 'strong' : 'weak', pill: e.subtype === 'SMA200_CROSS_UP' ? 'nach oben' : 'nach unten' };
+      else if (e.type === 'PRICE_EVENT' && e.subtype === 'NEW_52W_HIGH') row = { world: 'technical', text: 'Neues 52-Wochen-Hoch auf Schlusskurs (' + dm(d) + ')', verdict: 'strong', pill: 'Hoch' };
+      if (!row || !d) return;
+      seen[e.eventId] = true; row.date = d; out.push(row);
+    });
+    return out;
+  }
   function hedgefonds(funds, latestPeriod) {
     if (!funds || funds.state !== 'AVAILABLE' || !Array.isArray(funds.newPositions) || !funds.newPositions.length) return [];
     if (!isoOf(funds.period) || (latestPeriod && isoOf(funds.period) !== isoOf(latestPeriod))) return [];
@@ -164,13 +191,13 @@
       var t = s && s.ticker;
       if (!t) return;
       var tech = d.technical && d.technical[t];
-      var rows = [].concat(
+      var rows = s.region === 'EUROPE' ? europe(d.watchlistEvents, s.instrumentId).filter(shown) : [].concat(
         technical(tech && tech.rec, tech && tech.labels, d.technicalAsOf),
         elliott(d.elliott, t),
         quant(d.quant, t),
         supertrader(d.stSummary, d.stViews && d.stViews[t], t, d.stNames)).filter(shown);
       if (!rows.length) return;
-      rows = rows.concat(hedgefonds(s.funds13f, d.fundsPeriod), discover(d.membership, t)).filter(shown);
+      if (s.region !== 'EUROPE') rows = rows.concat(hedgefonds(s.funds13f, d.fundsPeriod), discover(d.membership, t)).filter(shown);
       rows.sort(function (a, b) { return WORLDS.indexOf(a.world) - WORLDS.indexOf(b.world); });
       rows.forEach(function (r) { r.label = LABEL[r.world]; });
       cards.push({ ticker: t, name: s.name || t, priceText: s.priceText || '', changePct: s.changePct, href: s.href || null, rows: rows });
@@ -184,12 +211,13 @@
    * jede Quelle einzeln, ein Fehler lässt nur ihre Zeilen weg.
    */
   function load(fetchJson, fetchGz, Id, stocks, opts) {
-    var o = opts || {}, tickers = (stocks || []).map(function (s) { return s && s.ticker; }).filter(Boolean);
+    var o = opts || {}, tickers = (stocks || []).filter(function (s) { return s && s.region !== 'EUROPE'; }).map(function (s) { return s.ticker; }).filter(Boolean);
+    var hasEurope = (stocks || []).some(function (s) { return s && s.region === 'EUROPE' && s.instrumentId; });
     function key(t) { try { return Id.shardKey(t); } catch (e) { return null; } }
     function safe(p) { return p.then(function (x) { return x; }, function () { return null; }); }
     var uniq = function (a) { return a.filter(function (x, i) { return x && a.indexOf(x) === i; }); };
     var data = { technical: {}, stViews: {}, stNames: o.names || null, fundsPeriod: o.fundsPeriod || null };
-    if (!tickers.length) return Promise.resolve(data);
+    if (!tickers.length && !hasEurope) return Promise.resolve(data);
     var tech = safe(fetchJson(PATHS.technicalMeta)).then(function (meta) {
       var st = meta && meta.stock;
       if (!st || st.schema !== 'vu-technical-stock-1.0.0') return;
@@ -204,6 +232,9 @@
     });
     var q = fetchGz ? safe(fetchGz(PATHS.quant)).then(function (x) { data.quant = x; }) : Promise.resolve();
     var ew = safe(fetchJson(PATHS.elliott)).then(function (x) { data.elliott = x; });
+    /* Europa: nur laden, wenn die Watchlist einen europäischen Titel trägt (US-Wege bleiben unverändert). */
+    var wl = hasEurope
+      ? safe(fetchJson(PATHS.watchlistEvents)).then(function (x) { data.watchlistEvents = x; }) : Promise.resolve();
     var st = safe(fetchJson(PATHS.stSummary)).then(function (sum) {
       if (!sum) return;
       data.stSummary = sum;
@@ -212,7 +243,7 @@
         parts.forEach(function (p) { (p && p.views || []).forEach(function (v) { if (tickers.indexOf(v.ticker) >= 0) (data.stViews[v.ticker] = data.stViews[v.ticker] || []).push(v); }); });
       });
     });
-    return Promise.all([tech, q, st, ew]).then(function () {
+    return Promise.all([tech, q, st, ew, wl]).then(function () {
       // Discover nur, wenn es überhaupt eine Karte gibt (die Reihen-Datei ist die größte Quelle).
       if (!compose(stocks, data).cards.length) return data;
       return safe(fetchJson(PATHS.discover)).then(function (m) { data.membership = m; return data; });
@@ -220,5 +251,5 @@
   }
 
   return Object.freeze({ PATHS: PATHS, WORLDS: WORLDS, LABEL: LABEL, hiddenWorlds: hiddenWorlds, ROW_TITLES: ROW_TITLES, weekdaysBetween: weekdaysBetween,
-    technical: technical, elliott: elliott, quant: quant, supertrader: supertrader, hedgefonds: hedgefonds, discover: discover, compose: compose, load: load });
+    technical: technical, elliott: elliott, europe: europe, quant: quant, supertrader: supertrader, hedgefonds: hedgefonds, discover: discover, compose: compose, load: load });
 });

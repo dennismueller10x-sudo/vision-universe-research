@@ -54,7 +54,7 @@ for (const [name, path] of PAGES) {
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, hasTouch: w < 700, deviceScaleFactor: 1, colorScheme: theme });
     await ctx.addInitScript((t) => {
       try {
-        localStorage.setItem('vu-discover-theme-v1', t); localStorage.setItem('vu-theme-default-v2', '1');
+        localStorage.setItem('vu-discover-theme-v1', t); localStorage.setItem('vu-theme-default-v3', '1');
         localStorage.setItem('vu.theme', t);
       } catch (_) { /* ohne Speicher */ }
     }, theme);

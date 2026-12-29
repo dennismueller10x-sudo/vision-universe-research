@@ -2,7 +2,7 @@
 // trading-day skip and per-stock isolation on the scheduled path.
 // Synthetic transport only; outputs go to temp dirs, never discover/data.
 import "../../scripts/quant/lib/frozen-data.mjs"; /* eingefrorener Datenstand (scripts/quant/lib/frozen-data.mjs, 22.11.2026) */
-import test from 'node:test';
+import test,{after} from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdtemp,rm,readFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
@@ -13,7 +13,13 @@ const Calendar=require('../europe-exchange-calendar.js');
 const root=new URL('../../',import.meta.url).pathname;
 const R=await import(join(root,'scripts/marketstack/europe-discover-refresh.mjs'));
 let baseline;
-async function base(){return baseline??=await R.loadBaseline(root);}
+// Ausgangsstand ist der eingefrorene Stand (scripts/marketstack/tests/fixtures/europe-before-paris-migration/README.md), nicht die
+// Live-Veroeffentlichung (25.12.2026, wie core/tests/europe-discover-refresh.test.mjs nach Lauf 51445783669): Das Laufdatum leitet
+// sich aus dem juengsten Schluss ab (+10 Tage). Auf dem Live-Stand sind die nicht angefragten Fiscal-Titel dann ausserhalb von
+// Feiertagswochen aelter als 7 Sitzungen und gesperrt; "alle anderen zugelassen" schlug damit fehl.
+const {mountEuropeBeforeParisMigration}=await import(join(root,'scripts/marketstack/tests/fixtures/europe-before-paris-migration/mount.mjs'));
+const fx=mountEuropeBeforeParisMigration(),FX=fx.dir;after(()=>fx.cleanup());
+async function base(){return baseline??=await R.loadBaseline(root,FX);}
 
 // First XETR session at least ten days after the newest published session,
 // 19:00 UTC (after every Europe close), so the tests stay valid after refreshes.
@@ -26,7 +32,7 @@ function transport(catalog,{now,conflict=new Set(),quotaStart=90000,calls={n:0}}
  return async url=>{
   calls.n++;
   const u=new URL(url),symbol=u.searchParams.get('symbols'),mic=u.searchParams.get('exchange'),from=u.searchParams.get('date_from'),to=u.searchParams.get('date_to'),s=last.get(symbol+'@'+mic);
-  const series=JSON.parse(await readFile(join(root,'discover/data/europe/series/'+s.securityId+'.json'),'utf8')),close=series.points.at(-1)[1];
+  const series=JSON.parse(await readFile(join(FX,'series',s.securityId+'.json'),'utf8')),close=series.points.at(-1)[1];
   const days=Calendar.sessions(mic,from,to).filter(x=>Date.parse(x.close)<=Date.parse(now)).map(x=>x.date);
   const data=days.map((d,i)=>{const c=d===from?(conflict.has(s.securityId)?close+1:close):+(close*(1+i/1000)).toFixed(4);
    return {open:c,high:c,low:c,close:c,volume:1000,adj_close:c,split_factor:1,dividend:0,name:s.name,exchange_code:mic,asset_type:'Stock',price_currency:s.listings[0].currency.toLowerCase(),symbol,exchange:mic,date:d+'T00:00:00+0000'};});
@@ -67,7 +73,7 @@ test('schedule decision: no request on a weekend, before the close, after a comp
 
 test('a scheduled run on a non-session day makes no provider request and writes nothing',async()=>{
  const b=await base(),now=weekendAfter(b),out=await mkdtemp(join(tmpdir(),'eu-sched-')),calls={n:0};
- try{const r=await R.refreshPublication({delistingNoticesPath:null,root,out,now,apiKey:'test-key',scheduled:true,fetchImpl:transport(b.catalog,{now,calls}),sleep:async()=>{}});
+ try{const r=await R.refreshPublication({delistingNoticesPath:null,root,baselineDir:FX,out,now,apiKey:'test-key',scheduled:true,fetchImpl:transport(b.catalog,{now,calls}),sleep:async()=>{}});
   assert.equal(r.skipped,true);assert.equal(r.decision.reason,'NO_EUROPE_SESSION_TODAY');assert.equal(r.requests,0);assert.equal(calls.n,0);
   await assert.rejects(readFile(join(out,'manifest.json')));
  }finally{await rm(out,{recursive:true,force:true});}
@@ -76,7 +82,7 @@ test('a scheduled run on a non-session day makes no provider request and writes 
 test('the live quota reserve stops after the first billed response; nothing is published',async()=>{
  const b=await base(),now=sessionRunDate(b),out=await mkdtemp(join(tmpdir(),'eu-sched-')),priv=await mkdtemp(join(tmpdir(),'eu-sched-private-')),report=join(out,'..',out.split('/').pop()+'-report.json'),calls={n:0};
  try{
-  await assert.rejects(R.refreshPublication({delistingNoticesPath:null,root,out,privateDir:join(priv,'run'),now,apiKey:'test-key',scheduled:true,reportPath:report,fetchImpl:transport(b.catalog,{now,quotaStart:5300,calls}),sleep:async()=>{}}),/PROVIDER_RUN_STOPPED:QUOTA_RESERVE_REACHED/);
+  await assert.rejects(R.refreshPublication({delistingNoticesPath:null,root,baselineDir:FX,out,privateDir:join(priv,'run'),now,apiKey:'test-key',scheduled:true,reportPath:report,fetchImpl:transport(b.catalog,{now,quotaStart:5300,calls}),sleep:async()=>{}}),/PROVIDER_RUN_STOPPED:QUOTA_RESERVE_REACHED/);
   assert.equal(calls.n,1,'exactly one billed request reveals the remainder');
   const r=JSON.parse(await readFile(report,'utf8'));assert.equal(r.run.quota.remaining,5299);assert.equal(r.run.actualBilledCredits,1);
   await assert.rejects(readFile(join(out,'manifest.json')),'nothing is published');
@@ -87,7 +93,7 @@ test('scheduled path: one faulty stock is isolated as BLOCKED, all others are ad
  const b=await base(),N=b.catalog.securities.length,now=sessionRunDate(b),out=await mkdtemp(join(tmpdir(),'eu-sched-')),priv=await mkdtemp(join(tmpdir(),'eu-sched-private-')),calls={n:0};
  const exempt=unsafeDisplay(b),conflict=b.catalog.securities.find(s=>s.listings[0].mic==='XETR'&&s.securityId!=='ref_RHM_DE_XETR'&&!exempt.has(s.securityId)).securityId;
  try{
-  const r=await R.refreshPublication({delistingNoticesPath:null,root,out,privateDir:join(priv,'run'),now,apiKey:'test-key',scheduled:true,reprobeKnownInvalid:true,fetchImpl:transport(b.catalog,{now,conflict:new Set([conflict]),calls}),sleep:async()=>{}});
+  const r=await R.refreshPublication({delistingNoticesPath:null,root,baselineDir:FX,out,privateDir:join(priv,'run'),now,apiKey:'test-key',scheduled:true,reprobeKnownInvalid:true,fetchImpl:transport(b.catalog,{now,conflict:new Set([conflict]),calls}),sleep:async()=>{}});
   const extra=stillUnsafe(r.blocked,exempt);assert.equal(r.failure,null);assert.equal(r.admitted,N-1-extra.length);assert.deepEqual(without(r.blocked,extra).map(x=>x.securityId),[conflict]);
   // Billing comes through the real client (providers/marketstack/client.js reads x-increment-usage / x-quota-*).
   const M=N-b.catalog.securities.filter(R.isFiscalCloseSource).length;assert.equal(r.run.requests,M);assert.equal(r.run.actualBilledCredits,M);assert.equal(r.run.quota.remaining,90000-M);assert.equal(r.run.scheduled,true);

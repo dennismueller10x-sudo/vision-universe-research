@@ -239,6 +239,7 @@
        bzw. "t" davor und bleiben unberuehrt. */
     { von: /fuell/gi,    zu: "f" + ue + "ll" },   /* erfuellen, gefuellt, Fuelle */
     { von: /pruef/gi,    zu: "pr" + ue + "f" },   /* prueft, Pruefung, geprueft */
+    { von: /vollstaend/gi, zu: "vollst" + ae + "nd" },   /* vollstaendig, unvollstaendiges */
     { von: /begruend/gi, zu: "begr" + ue + "nd" },
     { von: /beruecksicht/gi, zu: "ber" + ue + "cksicht" },
     { von: /zurueck/gi,  zu: "zur" + ue + "ck" },

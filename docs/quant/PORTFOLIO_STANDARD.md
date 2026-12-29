@@ -106,6 +106,15 @@ Owner-Entscheidung 06.11.2026 (über die Steuerung; `docs/legal/EINORDNUNG.md` �
   - Dieselbe Entscheidung wie in der Forschung (`portfolio-backtest.cjs#decide`): Risikoparität, 15–30 Titel, 8 %/25 %, Liquidität.
   - Grundgesamtheit: heutiges Produktuniversum, nur ELIGIBLE, ohne belegte Kürzel-Wiederverwendung.
   - Kurse aus den veröffentlichten Wochenreihen, SEC-Zahlen in der heute bekannten Fassung.
+  - **Europa (Owner-Regel 22.12.2026):** Europäische Aktien kommen ins Depot, wenn sie nach denselben Regeln qualifizieren wie US-Aktien. Es gibt keine Sonderbehandlung (`scripts/quant/portfolio/europe-depot-inputs.cjs`).
+    - Grundgesamtheit: Quant-Europa-Produktuniversum, nur eligible.
+    - Branche: Fama/French-12 aus dem SEC-SIC der Europa-Klassifikation.
+    - Kurse: veröffentlichte Europa-Reihe, split-bereinigt, nur echte Wochen.
+    - Geschäftszahlen: Fiscal.ai-Projektion mit derselben Veröffentlichungsannahme wie Quant Europa. Aktienzahl ist die verwässerte durchschnittliche Zahl des jüngsten Geschäftsjahres.
+    - Währung: Das Depot rechnet in USD. Kurse und Geldwerte gehen mit dem EZB-Referenzkurs des Tages über den zentralen FX-Layer in USD.
+    - Liquidität: ohne Tagesumsatz über den Börsenwert, wie im US-Nur-Kurs-Panel.
+    - Wirksam erst ab der nächsten Umschichtung. Bestand, Protokoll und frühere Depotstände ändern sich nicht.
+    - Supertrader Europa bleibt davon unberührt (Schattenrechnung bis 18.01.2027).
 - **Takt:** Umschichtung im ersten Lauf eines Kalendermonats, sonst nur Bewertung. Live-Start ist der erste Lauf (Datenstand 05.11.2026). Entscheidung 06.11.2026: sofort starten statt bis Dezember warten, damit Bestand und Protokoll ab heute nachvollziehbar sind.
 - **Aufnahmekurs:** veröffentlichter Schluss zum Entscheidungslauf (`published-close.js#lastPoint`), Kosten 6 Basispunkte je Seite.
 - **Protokoll:** wird nur fortgeschrieben. Der Erzeuger bricht ab, wenn ein früherer Eintrag sich ändern würde.

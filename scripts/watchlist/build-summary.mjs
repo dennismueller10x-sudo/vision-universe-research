@@ -26,6 +26,8 @@ import {gunzipSync} from 'node:zlib';
 import {createRequire} from 'node:module';
 import {loadTickerReuseQuarantine} from '../market/universe-source.mjs';
 import {ecbEuroLayer} from '../market/lib/europe-eur-layer.mjs';
+import * as EuropeColumns from '../../products/screener/producer/europe-product-columns.mjs';
+const {loadEuropeQuant}=EuropeColumns;
 
 const require=createRequire(import.meta.url);
 const Identity=require('../../core/identity.js');
@@ -257,8 +259,13 @@ export function buildSummary(root,{now=new Date()}={}){
  //      Listings ohne geklaerte Identitaet - acceptance DISCOVER_ONLY - tragen keine und bleiben aussen vor). Kurs ist der
  //      letzte Schluss der veroeffentlichten Reihe, fuer die Anzeige in Euro ueber den zentralen FX-Layer umgerechnet
  //      (europe-eur-layer.mjs; c/pu in Euro, oc/ou in der Boersenwaehrung, nur wenn umgerechnet). Tagesveraenderung wie
- //      die Europa-Aktienseite (europe-detail.js#lastSession: Schluss gegen den Vortagesschluss derselben Reihe). Quant,
- //      Technik, Supertrader, SEC und 13F fuehren Europa nicht: diese Abschnitte bleiben leer mit Grund EUROPE_NOT_COVERED.
+ //      die Europa-Aktienseite (europe-detail.js#lastSession: Schluss gegen den Vortagesschluss derselben Reihe).
+ //      Quant, Technik und Elliott (Owner 21.12.2026: „dieselben Daten wie US-Aktien“) aus den veroeffentlichten Europa-Daten
+ //      ueber products/screener/producer/europe-product-columns.mjs: Quant = sieben Faktoren mit Stufe aus europe-quant-v1.json (nur
+ //      eligible, wie die Quant-Europa-Seite; Gesamtscore wie bei US zurueckgehalten), Technik = RSI 14, 200-Tage-Linie und
+ //      52-Wochen-Hoch auf den Euro-Schluessen derselben Reihe wie der Screener (kein Volumen, keine Struktur: die Europa-Reihe
+ //      traegt keins), Elliott = Hauptlesart der Europa-Chartbild-Datei. Fehlt ein Wert, bleibt der Abschnitt mit Grund leer
+ //      (EUROPE_NOT_COVERED = der Titel wird dort nicht gefuehrt). Supertrader, SEC und 13F fuehren Europa nicht.
  tryPart('europe',()=>{
   const catalog=readJson(root,'discover/data/europe/catalog.json'),manifest=readJson(root,'discover/data/europe/manifest.json');
   if(!catalog||!Array.isArray(catalog.securities)||!manifest)throw Error('EUROPE_CATALOG_MISSING');
@@ -267,6 +274,7 @@ export function buildSummary(root,{now=new Date()}={}){
   const taken=new Set(rows.map(r=>r.i)),fx=ecbEuroLayer(root),why={};
   for(const sec of ['quant','filings','funds13f','elliott','technical','supertrader'])why[sec]='EUROPE_NOT_COVERED';
   let asOf=null,added=0,converted=0,native=0;
+  const EQ=loadEuropeQuant(root),covered={quant:0,technical:0,elliott:0};
   for(const s of catalog.securities){
    const l=(s.listings||[])[0];
    if(!l||!Identity.isInstrumentId(s.instrumentId)||!Identity.isSecurityId(s.securityId)||taken.has(s.instrumentId))continue;
@@ -290,10 +298,28 @@ export function buildSummary(root,{now=new Date()}={}){
     }
    }
    if(!r.c)r.why.price='SOURCE_MISSING';
+   /* Quant Europa: Faktorwert und Stufe in derselben Form wie die US-Zeile (q = [[Wert, Stufenindex] | null] in FACTOR_ORDER). */
+   const eq=EQ&&EQ.bySecurity.get(s.securityId);
+   if(eq&&eq.available){
+    r.q=EuropeColumns.FACTOR_ORDER.map(id=>{const f=eq.factors[id];return f?[round(f.score,1),f.band?BAND_IDS.indexOf(f.band):null]:null;});
+    r.qd=isDay(eq.asOf)?eq.asOf:null;r.qdq=null;r.mc=null;delete r.why.quant;covered.quant++;
+   }
+   /* Technik Europa: Schlusskurs-Kennzahlen auf der Euro-Reihe (dieselbe Reihe wie der Screener). */
+   const ep=EuropeColumns.europePoints(root,s.securityId,l.currency,fx);
+   const tk=ep?EuropeColumns.closeTechnicals(ep.points):null;
+   if(tk&&tk.asOf&&(tk.rsi14!=null||tk.aboveSma200!=null||tk.distHigh52w!=null)){
+    Object.assign(r,{td:tk.asOf,tf:1,h52:tk.newHigh52w,dh:round(tk.distHigh52w,4),rsi:round(tk.rsi14,1),a200:tk.aboveSma200,st:null});
+    delete r.why.technical;covered.technical++;
+   }
+   const ew=EuropeColumns.europeElliott(root,s.securityId);
+   if(ew){r.ew=[ew.status,ew.pattern,ew.direction,ew.complete,ew.wave,ew.waveStatus];r.ewd=isDay(ew.asOf)?ew.asOf:null;delete r.why.elliott;covered.elliott++;}
    rows.push(r);added++;
   }
+  /* Frisch wie bei US (screener-v1 fresh): der Technikstand des Titels ist der juengste Europa-Kursstand. */
+  for(const r of rows)if(r.rg==='EUROPE'&&r.td)r.tf=r.td===asOf?1:0;
   sources.europe={...domainRule(registry,'europeDiscoverDisplay'),freshness:domainRule(registry,'eodPrices').freshness,
-   artifact:'/discover/data/europe/series/',asOf,generatedAt:catalog.generatedAt||null,basis:'RAW_UNADJUSTED',rows:added,
+   artifact:'/discover/data/europe/series/',asOf,generatedAt:catalog.generatedAt||null,basis:'RAW_UNADJUSTED',rows:added,covered,
+   quant:EQ?{artifact:'/quant/data/product/europe-quant-v1.json',asOf:EQ.asOf,version:EQ.version,normalization:EQ.normalization}:null,
    currency:{display:'EUR',convertedFromOther:converted,keptInListingCurrency:native,fxSource:'EZB-Referenzkurse je Tag (quant/data/market/fx/ecb)'}};
  });
 

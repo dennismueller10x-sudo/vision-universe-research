@@ -22,3 +22,11 @@
 .stocks p{color:var(--ink-2)}
 .note{color:var(--muted);font-size:var(--small);max-width:70ch}
 @media (max-width:960px){.stocks{grid-template-columns:1fr}.bar .soon{margin-left:auto}}
+
+/* Hell und Dunkel (Owner 24.12.2026): Lime ist im Hellen nur Fläche, als Schrift wird es schwarz (--lime-t aus partner.css). */
+@supports(color:light-dark(#000,#fff)){
+.soon,.lists .tag,.stocks .head::before,.stocks .role{color:var(--lime-t)}
+.soon{border-color:light-dark(rgba(0,0,0,.45),rgba(200,245,49,.6))}
+.lime .soon{color:var(--on-lime);border-color:var(--on-lime)}
+.stocks .role{background:light-dark(#c8f531,rgba(200,245,49,.12))}
+}

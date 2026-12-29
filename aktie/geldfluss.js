@@ -65,7 +65,7 @@
   }
   /** Farben stehen mit dem letzten Geschäftsjahr fest, damit ein Bereich beim Blättern seine Farbe behält. */
   function colors(row, theme) {
-    var pal = PAL[theme] || PAL.dark, ps = row.periods || [], last = null, m = {}, si = 0, ui = 0;
+    var pal = PAL[theme] || PAL.light, ps = row.periods || [], last = null, m = {}, si = 0, ui = 0;
     for (var i = ps.length - 1; i >= 0 && !last; i--) if (!isTtm(ps[i])) last = ps[i];
     last = last || ps[ps.length - 1];
     if (!last) return m;
@@ -75,7 +75,7 @@
   }
   /** Die beiden Säulen eines Zeitraums: S (woher) und U (wohin) mit Bezeichnung, Betrag, Art und Farbe; rev = Bezugsgröße. */
   function split(row, d, theme) {
-    var pal = PAL[theme] || PAL.dark, m = colors(row, theme);
+    var pal = PAL[theme] || PAL.light, m = colors(row, theme);
     var S = d.S.map(function (x) { var id = x[0]; return { id: id, l: name(row, id), v: x[1], c: id === "loss" ? "loss" : isSeg(id) ? "seg" : "in", col: id === "loss" ? pal.loss : isSeg(id) ? m[id] || pal.seg[5] : pal.in }; });
     var U = d.U.map(function (x) { var id = x[0]; return { id: id, l: name(row, id), v: x[1], c: id === "ni" ? "ni" : isTax(id) ? "tax" : "opex", col: id === "ni" ? pal.ni : isTax(id) ? pal.tax : m[id] || pal.costX }; });
     var rev = d.rev || S.filter(function (x) { return x.c !== "loss"; }).reduce(function (s, x) { return s + x.v; }, 0);
@@ -109,7 +109,7 @@
   }
 
   /* --------------------------------------------------------------- Zeichnen */
-  function themeOf(doc) { return doc && doc.documentElement && doc.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark"; }
+  function themeOf(doc) { return doc && doc.documentElement && doc.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light"; }
 
   /* Zwei Säulen aus Blöcken (HTML), Beschriftungen außen mit Verbindungslinien (SVG). Beschriftungen werden gemessen und
      so verteilt, dass sie sich nie überlappen; reicht die Höhe nicht, wächst die Grafik. Wiederverwendete Blöcke gleiten. */
@@ -254,7 +254,7 @@
   function mini(row, theme) {
     var ps = periods(row);
     if (!ps.length) return "";
-    var P = ps[startIndex(ps)], sp = split(row, P.d, theme || "dark"), W = 120, H = 64, w = 50, gap = 3;
+    var P = ps[startIndex(ps)], sp = split(row, P.d, theme || "light"), W = 120, H = 64, w = 50, gap = 3;
     function col(items, x) {
       var tot = items.reduce(function (s, it) { return s + it.v; }, 0) || 1, y = 0, n = items.length;
       return items.map(function (it) {

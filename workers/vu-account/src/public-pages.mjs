@@ -33,8 +33,7 @@ function block(b) {
   return `<p>${inline(b.p)}</p>`;
 }
 
-const CSS = `:root{color-scheme:light dark;--bg:#fff;--fg:#0d0f12;--muted:#5d636b;--line:#e3e5e8;--soft:#f5f6f2;--acc:#4f6b00;--btn:#c8f531}
-@media(prefers-color-scheme:dark){:root{--bg:#08080a;--fg:#f4f5f1;--muted:#a1a7af;--line:#26282c;--soft:#141518;--acc:#c8f531}}
+const CSS = `:root{color-scheme:light;--bg:#fff;--fg:#0d0f12;--muted:#5d636b;--line:#e3e5e8;--soft:#f5f6f2;--acc:#4f6b00;--btn:#c8f531}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
 main{max-width:760px;margin:0 auto;padding:28px 18px 56px}header a{color:var(--fg);font-weight:800;letter-spacing:.06em;text-decoration:none;font-size:13px}
 h1{font-size:clamp(28px,6vw,38px);line-height:1.1;letter-spacing:-.03em;margin:22px 0 14px}h2{font-size:19px;margin:28px 0 8px}

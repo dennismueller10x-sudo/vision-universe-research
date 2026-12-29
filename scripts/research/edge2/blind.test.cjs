@@ -124,3 +124,96 @@ test('Blind v2: quartalsweise, nur die größten Titel nach Marktwert, Protokoll
   const r = B.buildPackets(p, { window: w, salt, cadence: 'QUARTERLY', topByMarketCap: 500 });
   assert.equal(r.packets.length, 0); assert.ok(r.keys.every(k => k.state === 'TOO_FEW'));
 });
+
+// ---- Ergänzung 3 (Owner 22.12.2026): Europa-Titel in den KI-Depots A und B, ohne Sonderbehandlung, ohne Rückwirkung.
+const AM3 = 'docs/research/edge2/ki/KI_ERGAENZUNG_3.json';
+const shaFile = f => crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, f))).digest('hex');
+
+test('Ergänzung 3: hängt an Ergänzung 2, Prompts wörtlich gleich (kein neuer Prompt-Hash), gilt erst ab der nächsten Entscheidung', () => {
+  const K = require('./ki-forward.cjs');
+  const am3 = JSON.parse(fs.readFileSync(path.join(ROOT, AM3), 'utf8')), am2 = JSON.parse(fs.readFileSync(path.join(ROOT, am3.amends.file), 'utf8'));
+  assert.equal(K.AMENDMENT, AM3);
+  assert.equal(am3.amends.file, 'docs/research/edge2/ki/KI_ERGAENZUNG_2.json');
+  assert.equal(shaFile(am3.amends.file), am3.amends.sha256, 'Ergänzung 2 unverändert');
+  assert.deepEqual(am3.prompts, am2.prompts, 'Prompts und Kandidatenzahl wie in Ergänzung 2');
+  for (const d of ['A', 'B']) { assert.equal(shaFile(am3.prompts[d].file), am3.prompts[d].sha256); assert.equal(K.promptInfo(d).sha256, am3.prompts[d].sha256); }
+  // Ab der nächsten Entscheidung: alle bisher aufgezeichneten Entscheidungen liegen vor dem Stichtag.
+  const from = K.europeFrom();
+  assert.equal(from, '2026-12-21');
+  for (const d of ['A', 'B']) for (const r of K.ledger(K.DEPOTS[d].ledger)) if (r.type === 'DECISION') assert.equal(K.europeActive(r.decisionDate), false, d + ' ' + r.decisionDate);
+  assert.equal(K.europeActive('2026-12-21'), true);
+});
+
+test('Keine Rückwirkung: bisherige Ledger-Einträge, Prompts und Bewertung bleiben unverändert', () => {
+  const K = require('./ki-forward.cjs');
+  // Die ersten vier Einträge je Depot (Entscheidung 05.11. und Kursmarken) sind gepinnt; das Ledger wird nur angehängt.
+  const PIN4 = { A: '6a8b9e330b12b14d9e7a026c2556f00b5df9da30782cb0539c71ca59ef8b1251', B: '0ee9a604a50050888d3acc26bf8470b21eb83940bb9ba9c907aacd77b1458695' };
+  for (const d of ['A', 'B']) {
+    const rows = K.ledger(K.DEPOTS[d].ledger);
+    let prev = 'GENESIS';
+    for (const r of rows) { const { hash, ...body } = r; assert.equal(body.prevHash, prev); assert.equal(crypto.createHash('sha256').update(JSON.stringify(body)).digest('hex'), hash); prev = hash; }
+    assert.equal(rows[3].hash, PIN4[d], d + ': frühere Einträge geändert');
+    for (const r of rows.filter(x => x.type === 'DECISION' && x.decisionDate < K.europeFrom())) {
+      assert.ok(r.picks.every(p => !/^ref_[A-Z0-9_]+_[A-Z0-9]+_[A-Z0-9]{4}$/.test(p.securityId) && !p.region), d + ': Europa-Titel in einer früheren Entscheidung');
+      assert.notEqual(r.prompt.amendment, AM3);
+    }
+  }
+  // Ein Paket für einen früheren Datenstand bleibt ein reines US-Paket (Europa-Eingaben werden gar nicht geladen).
+  const p = panel(), before = p.securities.length;
+  let called = false;
+  const r = K.addEurope(p, { today: '2026-11-06', decisionDate: '2026-11-05', load: () => { called = true; throw Error('darf nicht laden'); } });
+  assert.equal(r.state, 'NOT_YET_EFFECTIVE'); assert.equal(called, false); assert.equal(p.securities.length, before);
+  // Export: ein US-Bestand rechnet mit den Europa-Änderungen genau wie vorher (keine Europa-Felder, gleiche Werte).
+  const X = require('./ki-export.cjs');
+  const days = ['2026-11-05', '2026-11-06', '2026-11-09'];
+  const cache = new Map([['ref_SPY', days.map((d, i) => [d, 500 + i])], ['ref_AAA', days.map((d, i) => [d, 10 + i])], ['ref_BBB', days.map(d => [d, 20])]]);
+  const rows = [{ type: 'DECISION', valid: true, decisionDate: '2026-11-05', count: 2, countReason: 'x', prompt: { version: 'v2' }, picks: [{ securityId: 'ref_AAA', ticker: 'AAA', weight: 0.5, reason: 'r' }, { securityId: 'ref_BBB', ticker: 'BBB', weight: 0.5, reason: 'r' }] }];
+  const dep = X.buildDepot({ key: 'A', id: 'A', name: 'A', method: '' }, rows, '2026-11-09', cache);
+  for (const q of dep.positions) { assert.equal(q.currency, 'USD'); assert.equal(q.region, undefined); assert.equal(q.originalCurrency, undefined); }
+  assert.deepEqual(dep.performance.index.map(x => x[0]), ['2026-11-06', '2026-11-09']);
+});
+
+test('Europa-Titel: dieselben Schwellen wie US-Titel (universeAt unverändert), Depot B ohne Analysten wie ein US-Titel ohne Abdeckung', () => {
+  const K = require('./ki-forward.cjs');
+  const p = panel(), T = p.calendar.length, t = T - 2, sector = 'A1';
+  const eu = (id, price, weeks) => { const adj = new Float64Array(T).fill(NaN); for (let k = T - weeks; k < T; k++) adj[k] = price; return { id, sector, region: 'EUROPE', mic: 'XAMS', adj, raw: Float64Array.from(adj), dv: null, bundle: null, terminal: null, dqFlags: [] }; };
+  // Ohne Tagesumsatz entscheidet der Marktwert (wie beim US-Nur-Kurs-Panel); ohne Geschäftszahlen fällt der Titel heraus, wie ein US-Titel ohne Daten.
+  const withCap = s => { s.bundle = { annual: {} }; return s; };
+  const securities = [eu('ref_GOOD_AS_XAMS', 40, 200), eu('ref_SHORT_AS_XAMS', 40, 60), eu('ref_CHEAP_AS_XAMS', 3, 200)].map(withCap);
+  const byId = new Map(securities.map(s => [s.id, { securityId: s.id, ticker: s.id.split('_')[1] + '.AS', name: s.id, region: 'EUROPE', mic: 'XAMS', currency: 'EUR' }]));
+  const load = a => { assert.equal(a.calendar, p.calendar); return { state: 'LOADED', securities, byId, counts: { inPanel: 3 } }; };
+  const r = K.addEurope(p, { today: '2026-12-22', decisionDate: '2026-12-21', load });
+  assert.equal(r.state, 'LOADED'); assert.deepEqual(Object.keys(r.listings).sort(), securities.map(s => s.id).sort());
+  // Kein Sondergewicht, keine Sonderschwelle: Europa-Titel laufen durch dieselbe Funktion; zu kurze Historie fällt heraus.
+  const F = require(path.join(ROOT, 'quant/engines/portfolio-pit-factors.cjs'));
+  const orig = F.fundamentalFactors;
+  F.fundamentalFactors = (bundle, d, px) => (bundle && bundle.annual ? { marketCap: px > 0 ? px * 1e8 : null } : orig(bundle, d, px));
+  try {
+    const ids = new Set(B.universeAt(p, t).map(x => x.s.id));
+    assert.ok(ids.has('ref_GOOD_AS_XAMS'), 'qualifiziert wie ein US-Titel');
+    assert.ok(!ids.has('ref_SHORT_AS_XAMS'), '104 Wochen Historie gelten auch für Europa');
+    assert.ok(!ids.has('ref_CHEAP_AS_XAMS'), 'Mindestkurs 5 USD gilt auch für Europa');
+  } finally { F.fundamentalFactors = orig; }
+  // Depot B: Börsenkürzel der Notierung, analysts null (bestehender Weg für US-Titel ohne Analystenabdeckung).
+  const c = K.contextB('ref_GOOD_AS_XAMS', byId.get('ref_GOOD_AS_XAMS'));
+  assert.deepEqual(c, { ticker: 'GOOD.AS', analysts: null, news: [] });
+  assert.equal(K.contextB('ref_ZZZZNOTEXIST').analysts, null);
+  // Ledger-Eintrag einer Europa-Position: Kürzel der Notierung, Börsenplatz und Notierungswährung; US unverändert.
+  assert.equal(K.tickerOf('ref_GOOD_AS_XAMS', r.listings), 'GOOD.AS'); assert.equal(K.tickerOf('ref_AAPL', r.listings), 'AAPL');
+  assert.deepEqual(K.europeFields(byId.get('ref_GOOD_AS_XAMS')), { region: 'EUROPE', name: 'ref_GOOD_AS_XAMS', mic: 'XAMS', originalCurrency: 'EUR' });
+  assert.deepEqual(K.europeFields(undefined), {});
+});
+
+test('KI-Export: Europa-Position in USD mit originalCurrency, Kurse aus der Europa-Reihe', () => {
+  const X = require('./ki-export.cjs');
+  const days = ['2026-12-21', '2026-12-22', '2026-12-23'];
+  const id = 'ref_ABN_AS_XAMS';
+  const cache = new Map([['ref_SPY', days.map((d, i) => [d, 700 + i])], [id, days.map((d, i) => [d, 40 + i])], ['ref_AAA', days.map(d => [d, 10])]]);
+  const rows = [{ type: 'DECISION', valid: true, decisionDate: '2026-12-21', count: 2, countReason: 'x', prompt: { version: 'v2' },
+    picks: [{ securityId: id, ticker: 'ABN.AS', region: 'EUROPE', name: 'ABN AMRO Bank N.V.', mic: 'XAMS', originalCurrency: 'EUR', weight: 0.5, reason: 'r' }, { securityId: 'ref_AAA', ticker: 'AAA', weight: 0.5, reason: 'r' }] }];
+  const d = X.buildDepot({ key: 'A', id: 'A', name: 'A', method: '' }, rows, '2026-12-23', cache);
+  const e = d.positions.find(q => q.securityId === id), u = d.positions.find(q => q.securityId === 'ref_AAA');
+  assert.equal(e.currency, 'USD'); assert.equal(e.originalCurrency, 'EUR'); assert.equal(e.region, 'EUROPE'); assert.equal(e.mic, 'XAMS'); assert.equal(e.ticker, 'ABN.AS');
+  assert.equal(e.entryPrice, 41); assert.equal(e.lastPrice, 42);
+  assert.equal(u.region, undefined);
+});

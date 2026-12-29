@@ -42,8 +42,8 @@ test("TX01 Start nach Prototyp #technical (App-Konzept 2, Owner 14./15.11.2026):
   assert.match(app, /if \(stockView\) tkTabsMode\(true\);\s*else if \(route\.view !== "home"\) tkTabsMode\(false\);/, "andere Ansichten zeigen die Reiter des Rahmens, die Aktienseite #/chart/<T> keine (Klickentwurf 17.11.2026)");
   assert.match(app, /var stockView = route\.view === "chart" && !!route\.ticker/);
   assert.match(html, /\/\^#\\\/\?chart\\\/\[\^\\\/\?\]\+\/\.test\(location\.hash\)\)h\.setAttribute\("data-vu-tabs","inhalt"\)/, "Aktienseite ohne Reiterzeile schon vor dem ersten Bild");
-  assert.match(app, /"data-vu-stock": row\.s, "data-vu-stock-name": name/, "Heute neu: Aktien-Vorschau");
-  assert.match(app, /href: "\/aktie\/#\/" \+ encodeURIComponent\(row\.s\)/);
+  assert.match(app, /"data-vu-stock": isEURow\(row\) \? null : row\.s, "data-vu-stock-name": isEURow\(row\) \? null : name/, "Heute neu: Aktien-Vorschau (US-Kuerzel; Europa oeffnet die Aktienseite)");
+  assert.match(app, /href: "\/aktie\/#\/" \+ encodeURIComponent\(labelOf\(row\)\)/);
   assert.doesNotMatch(home, /Bestenlisten|U\.tile\(|tc-tiles3|setupSheet|Quiz|Punkte/);
 });
 
@@ -55,7 +55,7 @@ test("TX02 Chart-Seite: Urteil, Zonen, drei Sätze, Zonen-Kacheln, Befunde heute
 
 test("Klickentwurf Modul-Aktienseiten (#modul-technical, Owner 17.11.2026): Reihenfolge der Chart-Seite, Karussell, Zonen-Karte, Verlauf, Kapitel-Liste, Pillen vor der Fußzeile", () => {
   const simple = app.slice(app.indexOf("  function renderSimple(body, X) {"), app.indexOf("  function zoneCard(lv, close, sh) {"));
-  const order = ["tk-say", "explainBtn, sh(\"Kursverlauf\")", "host, guideHost, legend, togs", "sh(\"Der Chart in drei Sätzen\", [storyInfo]), story", "zoneCard(lv, S.close[t], sh)", "bh[0], bh[1], verlauf", "sh(\"Kapitel\"), chapters, foot"].map((x) => simple.indexOf(x));
+  const order = ["tk-say", "explainBtn, sh(\"Kursverlauf\"", "storyBar, host, guideHost, legend, togs", "sh(\"Der Chart in drei Sätzen\", [storyInfo]), story", "zoneCard(lv, S.close[t], sh)", "bh[0], bh[1], verlauf", "sh(\"Kapitel\"), chapters, foot"].map((x) => simple.indexOf(x));
   assert.ok(order.every((x, i) => x > 0 && (!i || x > order[i - 1])), "Reihenfolge: " + order.join(","));
   assert.match(simple, /class: "tk-rail tk-story", role: "list"/, "drei Sätze als Karussell");
   assert.match(simple, /U\.ring\(g\.value, \{ size: 54/, "Schwung mit Ring");
@@ -122,7 +122,7 @@ test("Entscheidung 10: Markt heute aus der gemeinsamen Quelle (market-pulse.json
 
 test("Kleinform im Konzept-Stil: Mini-Charts nutzen VUChart.sparkline (neongrüne Fläche, Endpunkt), keine schwarze Einzellinie", () => {
   assert.doesNotMatch(app, /Chart\.sparkline\(/, "kein technical/ui/chart.js#sparkline in der Oberfläche");
-  assert.match(app, /VC\.sparkline\(spark, \{ width: 220, height: 80 \}\)/, "Karte „Heute neu im Chart“ (Prototyp: Verlauf 220 × 80 über die ganze Kartenbreite)");
+  assert.match(app, /VC\.sparkline\(spark, \{ width: 220, height: typeof innerWidth === "number" && innerWidth < 720 \? 60 : 80 \}\)/, "Karte „Heute neu im Chart“ (Verlauf 220 × 80 über die ganze Kartenbreite, am Handy 60 hoch)");
 });
 
 test("Markt heute als Ampel in Neonfarben (Owner 10.11.2026): Zustand aus dem Urteil, drei Lichter in der Zustandsfarbe; seit dem Prototyp #technical im Fenster der Kopfkachel", () => {

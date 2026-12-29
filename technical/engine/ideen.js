@@ -76,7 +76,7 @@ function zones(P) {
   let t2 = Math.max(bHi + (bHi - bLo), t1 * 1.05), t2src = "Messbewegung: Basistiefe über dem Basishoch"; if (ath > t1 * 1.05 && ath < t2) { t2 = ath; t2src = "Allzeithoch"; }
   const near = (v, tol = 0.025) => v >= eLo * (1 - tol) && v <= eHi * (1 + tol), layers = [];
   const sup = piv.filter((q) => near(q.p, 0.03) && q.i < W - 3);
-  if (sup.length) layers.push({ id: "sup", name: "Unterstützung", how: sup.length + " Berührungen: " + sup.filter((q) => q.k === "L").length + " Tiefs, " + sup.filter((q) => q.k === "H").length + " frühere Hochs (Rollentausch)", level: sup.reduce((a, q) => a + q.p, 0) / sup.length, pts: sup.map((q) => [q.i, q.p]), hit: true });
+  if (sup.length) layers.push({ id: "sup", name: "Unterstützung", how: touchText(sup.filter((q) => q.k === "L").length, sup.filter((q) => q.k === "H").length), level: sup.reduce((a, q) => a + q.p, 0) / sup.length, pts: sup.map((q) => [q.i, q.p]), hit: true });
   const trendWord = (l) => (close > l.at(-1) ? "Kurs darüber, Linie " : "Kurs darunter, Linie ") + (l.at(-1) > l.at(-5) ? "steigt" : "fällt");
   layers.push({ id: "ma10", name: "10-Wochen-Linie (≈ 50 Tage)", how: trendWord(ma10), level: ma10.at(-1), line: ma10, hit: near(ma10.at(-1)) });
   layers.push({ id: "ma30", name: "30-Wochen-Linie (Weinstein)", how: trendWord(ma30), level: ma30.at(-1), line: ma30, hit: near(ma30.at(-1)) });
@@ -94,6 +94,14 @@ function zones(P) {
     wochen: { w10: close > ma10.at(-1), w30: close > ma30.at(-1), w30r: ma30.at(-1) > ma30.at(-5), w40: close > ma40.at(-1) } };
 }
 
+/** „3 Berührungen: 1 Tief, 2 frühere Hochs (Rollentausch)“, mit richtiger Einzahl. */
+function touchText(lows, highs) {
+  const n = lows + highs;
+  return n + (n === 1 ? " Berührung: " : " Berührungen: ") + lows + (lows === 1 ? " Tief, " : " Tiefs, ") + highs + (highs === 1 ? " früheres Hoch" : " frühere Hochs") + " (Rollentausch)";
+}
+/** Lage des Kurses zur Zone in Worten (beschreibend, ohne Handlungswort); auch für ältere Daten mit anderem `tpl`. */
+function lage(x) { return x.inZone ? "in der Zone" : x.entry && x.close < x.entry.lo ? "unter der Zone" : "über der Zone"; }
+
 /** Technik-Check aus dem Technical-Screener (Spaltenwerte des Titels). */
 function techCheck(col, z) {
   return {
@@ -104,7 +112,7 @@ function techCheck(col, z) {
   };
 }
 
-  var api = { VERSION: VERSION, RULE: RULE, pctRank: pctRank, fundamentals: fundamentals, momentum: momentum, select: select, zones: zones, techCheck: techCheck };
+  var api = { VERSION: VERSION, RULE: RULE, pctRank: pctRank, fundamentals: fundamentals, momentum: momentum, select: select, zones: zones, techCheck: techCheck, touchText: touchText, lage: lage };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   global.VUIdeen = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);

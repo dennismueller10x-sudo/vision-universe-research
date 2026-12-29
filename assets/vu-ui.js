@@ -290,7 +290,9 @@
   function bars(data, o) {
     var x = o || {}, d = (data || []).filter(function (r) { return r && isNum(r[1]); });
     if (!d.length) return "";
-    var w = x.width || 354, h = x.height || 150, mx = Math.max.apply(null, d.map(function (r) { return Math.max(0, r[1]); })) || 1, bw = w / d.length;
+    /* Ab Tablet zeichnet die Grafik in echter Breite, sonst wachsen Schrift und Höhe mit der Seite mit. */
+    var vw = (typeof window !== "undefined" && window.innerWidth) || 0;
+    var w = x.width || (vw >= 761 ? Math.min(1180, vw - 76) : 354), h = x.height || 150, mx = Math.max.apply(null, d.map(function (r) { return Math.max(0, r[1]); })) || 1, bw = w / d.length;
     return '<svg class="vu-bars" viewBox="0 0 ' + w + " " + (h + 18) + '" role="img" aria-label="' + esc(x.label || "Balken") + '">' + d.map(function (r, i) {
       var bh = Math.max(2, Math.max(0, r[1]) / mx * h), last = i === d.length - 1;
       return '<rect' + (last ? ' class="is-last"' : "") + ' x="' + (i * bw + 3).toFixed(1) + '" y="' + (h - bh).toFixed(1) + '" width="' + Math.max(1, bw - 6).toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="4"/>' +
@@ -503,8 +505,28 @@
     if (back && back.focus && doc.contains(back)) try { back.focus({ preventScroll: true }); } catch (err) { back.focus(); }
     if (was && typeof root.CustomEvent === "function") el.dispatchEvent(new root.CustomEvent("vu-sheet-close"));
   }
+  /** „Zurück“ schließt das offene Fenster statt die Seite zu verlassen: legt für das Fenster einen Verlaufseintrag derselben Adresse an
+      (history.state.vuSheet = Tiefe). Schließt der Nutzer es selbst, geht dieser Eintrag wieder weg; hat die Seite inzwischen die Adresse
+      gewechselt (Link im Fenster), bleibt der Verlauf unberührt. Nach openSheet(el) aufrufen. */
+  var backDepth = 0;
+  function sheetBack(el) {
+    var h = root.history, loc = root.location;
+    if (!el || el.__vuBack || !h || !h.pushState || !loc || typeof root.addEventListener !== "function") return el;
+    if (root.VUGestures && root.document.documentElement.hasAttribute("data-vu-gestures")) return el;   // App: vu-gestures.js#back schließt selbst
+    var at = function () { var s = h.state; return s && typeof s.vuSheet === "number" ? s.vuSheet : 0; };
+    var depth = ++backDepth, href = loc.href;
+    try { if (at() >= depth) h.replaceState(Object.assign({}, h.state, { vuSheet: depth }), ""); else h.pushState({ vuSheet: depth }, ""); } catch (e) { backDepth--; return el; }
+    el.__vuBack = true;
+    var popped = function () { if (at() < depth) closeSheet(el); };
+    var closed = function () {
+      root.removeEventListener("popstate", popped); el.removeEventListener("vu-sheet-close", closed); el.__vuBack = false; backDepth = Math.max(0, backDepth - 1);
+      root.setTimeout(function () { if (backDepth < depth && at() >= depth && loc.href === href) h.back(); }, 0);
+    };
+    root.addEventListener("popstate", popped); el.addEventListener("vu-sheet-close", closed);
+    return el;
+  }
   /** Fenster in einem Zug: baut das Sheet, hängt es an die Seite, öffnet es und räumt es beim Schließen wieder ab.
-      o: title, body (HTML-Text oder Knoten), id, cls, onClose. Liefert das Element (Inhalt: .vu-sheet-body); schließen mit closeSheet(el). */
+      o: title, body (HTML-Text oder Knoten), id, cls, onClose, back (true: „Zurück“ schließt das Fenster). Liefert das Element (Inhalt: .vu-sheet-body); schließen mit closeSheet(el). */
   function popup(o) {
     var x = o || {}, doc = root.document;
     if (!doc) return null;
@@ -526,10 +548,11 @@
     el.addEventListener("vu-sheet-close", gone);
     root.addEventListener("hashchange", away);
     openSheet(el);
+    if (x.back) sheetBack(el);
     return el;
   }
-  /** Kacheln mit data-vu-pop="<id>" öffnen den Inhalt von <template id="<id>"> im Fenster (Titel: data-vu-pop-title). Einmal je Bereich binden. */
-  function bindPops(scope) {
+  /** Kacheln mit data-vu-pop="<id>" öffnen den Inhalt von <template id="<id>"> im Fenster (Titel: data-vu-pop-title). Einmal je Bereich binden. o.back wie bei popup. */
+  function bindPops(scope, o) {
     var doc = (scope && scope.ownerDocument) || root.document, host = scope || doc;
     if (!doc || !host || host.__vuPops) return;
     host.__vuPops = true;
@@ -541,7 +564,7 @@
       e.preventDefault();
       var frag = tpl.content ? tpl.content.cloneNode(true) : null, box = doc.createElement("div");
       if (frag) box.appendChild(frag); else box.innerHTML = tpl.innerHTML;
-      popup({ id: "vu-pop-" + b.getAttribute("data-vu-pop"), title: b.getAttribute("data-vu-pop-title") || "", body: box });
+      popup({ id: "vu-pop-" + b.getAttribute("data-vu-pop"), title: b.getAttribute("data-vu-pop-title") || "", body: box, back: !!(o && o.back) });
     });
   }
   /** „?“-Knöpfe einer Seite an ein gemeinsames Sheet binden (C09 + C16). */
@@ -695,6 +718,6 @@
     toggle: toggle, sheet: sheet, meter: meter, bars: bars, blank: blank, pro: pro, research: research, search: search,
     openSheet: openSheet, closeSheet: closeSheet, bindHelp: bindHelp,
     tap: tap, stat: stat, stats: stats, rail: rail, ring: ring, gauge: gauge, delta: delta, diverge: diverge, heat: heat, radar: radar, next: next,
-    popup: popup, bindPops: bindPops
+    popup: popup, bindPops: bindPops, sheetBack: sheetBack
   });
 });

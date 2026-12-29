@@ -263,6 +263,52 @@ def belegte_abgaenge(abnahme, produkt_ids, entscheidungen):
     return wirksam, abgaenge, None
 
 
+def verzeichnis_beleg_gewechselt(abnahme, heute_ids, entscheidungen):
+    """Erklaerte Klasse VERZEICHNIS_BELEG_GEWECHSELT (Quant 25.12.2026): das Boersenverzeichnis aendert sich taeglich.
+
+    Der Abgleich zaehlt, wie viele Titel NUR die Wertpapierbezeichnung der Boerse aus dem Produkt haelt (ETF, Anleihen, ETN).
+    Diese Menge wandert ohne jede Aenderung am Produkt: ein eingestellter ETF faellt aus dem Verzeichnis und bleibt ueber
+    LISTING_ABSENT oder das Register ausgeschlossen (18. bis 24.12.: PCHI, AMPU, ASTY, OSSL, WYFL), ein neu gelisteter kommt
+    dazu. Bisher wurde die taegliche Abnahme dann rot, bis jemand die Zahl von Hand nachzog. Jetzt nimmt sie die Bewegung an.
+
+    Gibt (weg, neu, befund) zurueck: weg und neu sind Listen (securityId, ticker, grund) gegenueber dem Bezug je Titel
+    (verzeichnisAusgeschlosseneIds); befund ist None oder der Grund, warum NICHT angenommen wird (dann rot). Angenommen nur, wenn
+      (1) die Abnahme ihren Bezug je Titel nennt und er zur abgenommenen Zahl passt (verzeichnisAusgeschlossen),
+      (2) jeder Titel, der die Menge verlassen hat oder neu in ihr steht, in eligibility.json EXCLUDED ist und sein Grund mit
+          einem belegten Praefix beginnt (dieselben wie BELEGTER_ABGANG).
+    Rot bleibt damit genau der Fall, den die Pruefung fangen soll: ein Titel, den bisher das Verzeichnis ausschloss, ist nicht
+    mehr ausgeschlossen (zurueck im Produkt, in der Pruefung oder in einer eigenen Klasse) oder traegt keinen belegten Grund.
+    Verlaesst ein Produkt-Titel das Produkt ueber das Verzeichnis, prueft das zusaetzlich BELEGTER_ABGANG.
+    """
+    bezug = abnahme.get("verzeichnisAusgeschlosseneIds")
+    if not bezug:
+        return [], [], "die Abnahme nennt keinen Bezug je Titel (verzeichnisAusgeschlosseneIds)"
+    if len(bezug) != abnahme["verzeichnisAusgeschlossen"] or len(set(bezug)) != len(bezug):
+        return [], [], "verzeichnisAusgeschlosseneIds passt nicht zu verzeichnisAusgeschlossen"
+    bezug, heute = set(bezug), set(heute_ids)
+    offen = []
+
+    def belegt(ids, richtung):
+        liste = []
+        for sid in sorted(ids):
+            e = entscheidungen.get(sid)
+            grund = e and e.get("product_eligibility_reason") or ""
+            if not e:
+                offen.append(f"{sid} ({richtung}, ohne Eignungsentscheidung)")
+            elif e.get("product_eligibility") != "EXCLUDED":
+                offen.append(f"{sid} ({richtung}, nicht mehr ausgeschlossen: {e.get('product_eligibility')} {grund})")
+            elif not grund.startswith(BELEGTE_GRUENDE):
+                offen.append(f"{sid} ({richtung}, ohne belegten Grund: {grund})")
+            else:
+                liste.append((sid, e["ticker"], grund))
+        return liste
+
+    weg, neu = belegt(bezug - heute, "nicht mehr im Verzeichnisbeleg"), belegt(heute - bezug, "neu im Verzeichnisbeleg")
+    if offen:
+        return [], [], "Verzeichnisbeleg nicht erklaert: " + ", ".join(offen)
+    return weg, neu, None
+
+
 _WIRKSAM = []
 
 
@@ -436,10 +482,22 @@ class AusnahmelistenSindVollstaendigTests(unittest.TestCase):
         38040675307): 137 der 167 waren technisch bereit, alle 167 darstellbar, TBHC altert
         ueber die 300-Bar-Schwelle. Die neue Messung fuehrt keinen der 167 mehr."""
         abgleich = lade(ROOT / "quant/data/market/security-master/eligibility-reconciliation.json")
-        raus = {c["ticker"] for c in abgleich["changes"]
-                if c.get("source") == "NASDAQ_TRADER_SYMBOL_DIRECTORY" and c["to"]["productEligibility"] == "EXCLUDED"
-                and c["from"]["productEligibility"] != "EXCLUDED"}
-        self.assertEqual(len(raus), VERZEICHNIS_AUSGESCHLOSSEN_0611)
+        zeilen = [c for c in abgleich["changes"]
+                  if c.get("source") == "NASDAQ_TRADER_SYMBOL_DIRECTORY" and c["to"]["productEligibility"] == "EXCLUDED"
+                  and c["from"]["productEligibility"] != "EXCLUDED"]
+        raus = {c["ticker"] for c in zeilen}
+        # Die Menge wandert taeglich mit dem Boersenverzeichnis. Statt der festen Zahl gilt der Bezug je Titel: jede Bewegung
+        # muss belegt ausgeschlossen bleiben (VERZEICHNIS_BELEG_GEWECHSELT), dann geht die Zahl je Titel auf.
+        eignung_id = {d["securityId"]: d for d in lade(ROOT / "quant/data/market/security-master/eligibility.json")["decisions"]}
+        gewechselt, dazu, befund = verzeichnis_beleg_gewechselt(ABNAHME, {c["securityId"] for c in zeilen}, eignung_id)
+        self.assertIsNone(befund, befund)
+        if gewechselt or dazu:
+            print(f"HINWEIS VERZEICHNIS_BELEG_GEWECHSELT: seit der Abnahme {len(gewechselt)} Titel nicht mehr ueber das "
+                  f"Boersenverzeichnis ausgeschlossen, {len(dazu)} neu; alle bleiben belegt ausgeschlossen, automatisch angenommen: "
+                  f"{', '.join('-' + t + ' ' + g for _, t, g in gewechselt)}"
+                  f"{' ' if gewechselt and dazu else ''}{', '.join('+' + t + ' ' + g for _, t, g in dazu)}", file=sys.stderr)
+        self.assertEqual(len(raus), VERZEICHNIS_AUSGESCHLOSSEN_0611 - len(gewechselt) + len(dazu))
+        heute_bezug_tickers = raus - {t for _, t, _ in dazu}
         self.assertEqual(VERZEICHNIS_AUSGESCHLOSSEN - len(VERZEICHNIS_WIEDER_STAMMAKTIE) + VERZEICHNIS_ETF_0611
                          + len(VERZEICHNIS_WARRANT_0611) - len(VERZEICHNIS_WIEDER_STAMMAKTIE_1111)
                          - len(VERZEICHNIS_WIEDER_STAMMAKTIE_1911), VERZEICHNIS_2011)
@@ -447,7 +505,9 @@ class AusnahmelistenSindVollstaendigTests(unittest.TestCase):
         v = HERLEITUNG.get("verzeichnis") or {"bezug": VERZEICHNIS_2011, "wegJetztAndererBeleg": [], "neu": []}
         weg = v.get("wegJetztAndererBeleg", v.get("wegJetztRegister", []))
         self.assertEqual(v["bezug"] - len(weg) + len(v["neu"]), VERZEICHNIS_AUSGESCHLOSSEN_0611)
-        self.assertFalse(set(weg) & raus); self.assertTrue(set(v["neu"]) <= raus)
+        # Die Herleitung beschreibt den Abnahmetag; ein Titel aus "neu" darf seither nur belegt gewechselt sein.
+        self.assertFalse(set(weg) & raus)
+        self.assertTrue(set(v["neu"]) <= heute_bezug_tickers | {t for _, t, _ in gewechselt})
         eignung_t = {d["ticker"]: d for d in lade(ROOT / "quant/data/market/security-master/eligibility.json")["decisions"]}
         for t in weg:
             self.assertEqual(eignung_t[t]["product_eligibility"], "EXCLUDED", t + " ist nicht mehr ausgeschlossen")
@@ -458,6 +518,7 @@ class AusnahmelistenSindVollstaendigTests(unittest.TestCase):
         etf = {x["ticker"] for x in bereinigung["leave"]}
         self.assertEqual(len(etf), VERZEICHNIS_ETF_0611)
         anderer_beleg = set((HERLEITUNG.get("verzeichnis") or {}).get("wegJetztAndererBeleg", []))
+        anderer_beleg |= {t for _, t, _ in gewechselt}  # seit der Abnahme belegt gewechselt (oben geprueft)
         self.assertTrue(etf - VERZEICHNIS_WIEDER_STAMMAKTIE_1111 - VERZEICHNIS_WIEDER_STAMMAKTIE_1911 - anderer_beleg <= raus,
                         "ETF der Bereinigung ohne Verzeichnisbeleg im Abgleich")
         for c in abgleich["changes"]:
@@ -709,6 +770,52 @@ class DieRechnungTrifftDenStandTests(unittest.TestCase):
             if isinstance(wert, int):
                 self.assertLessEqual(wert, AKTUELLER_POLICY_STAND["PRODUCT_TITLES"],
                                      f"{schluessel} ist groesser als das Produktuniversum")
+
+
+class VerzeichnisBelegTests(unittest.TestCase):
+    """Die automatische Annahme VERZEICHNIS_BELEG_GEWECHSELT (25.12.2026) auf erfundenen Zahlen: laeuft in jedem Code-PR."""
+
+    def setUp(self):
+        self.abn = {"verzeichnisAusgeschlossen": 3, "verzeichnisAusgeschlosseneIds": ["ref_A", "ref_B", "ref_C"]}
+        self.e = {"ref_" + t: {"securityId": "ref_" + t, "ticker": t, "product_eligibility": "EXCLUDED",
+                               "product_eligibility_reason": "CONFIRMED_NON_EQUITY:ETF"} for t in "ABCD"}
+
+    def test_unveraendert_ist_nichts_anzunehmen(self):
+        self.assertEqual(verzeichnis_beleg_gewechselt(self.abn, ["ref_A", "ref_B", "ref_C"], self.e), ([], [], None))
+
+    def test_eingestellter_und_neuer_etf_werden_angenommen(self):
+        # A faellt aus dem Verzeichnis und bleibt belegt ausgeschlossen; D ist neu gelistet
+        weg, neu, befund = verzeichnis_beleg_gewechselt(self.abn, ["ref_B", "ref_C", "ref_D"], self.e)
+        self.assertIsNone(befund)
+        self.assertEqual(([t for _, t, _ in weg], [t for _, t, _ in neu]), (["A"], ["D"]))
+
+    def test_titel_zurueck_im_produkt_bleibt_rot(self):
+        # MEMY 19.11., WTIB 11.11.: das Verzeichnis fuehrt den Titel wieder als Stammaktie
+        self.e["ref_A"].update(product_eligibility="ELIGIBLE", product_eligibility_reason="US_COMMON_EQUITY_ON_PRIMARY_VENUE")
+        weg, neu, befund = verzeichnis_beleg_gewechselt(self.abn, ["ref_B", "ref_C"], self.e)
+        self.assertEqual((weg, neu), ([], [])); self.assertIn("ref_A", befund); self.assertIn("nicht mehr ausgeschlossen", befund)
+
+    def test_ausschluss_ohne_belegten_grund_bleibt_rot(self):
+        self.e["ref_A"]["product_eligibility_reason"] = "UNKNOWN_EXCHANGE"
+        self.assertIn("ohne belegten Grund", verzeichnis_beleg_gewechselt(self.abn, ["ref_B", "ref_C"], self.e)[2])
+        self.e["ref_D"]["product_eligibility_reason"] = "UNKNOWN_EXCHANGE"
+        self.e["ref_A"]["product_eligibility_reason"] = "CONFIRMED_NON_EQUITY:ETF"
+        self.assertIn("ref_D (neu", verzeichnis_beleg_gewechselt(self.abn, ["ref_A", "ref_B", "ref_C", "ref_D"], self.e)[2])
+
+    def test_titel_ohne_entscheidung_bleibt_rot(self):
+        del self.e["ref_A"]
+        self.assertIn("ohne Eignungsentscheidung", verzeichnis_beleg_gewechselt(self.abn, ["ref_B", "ref_C"], self.e)[2])
+
+    def test_ohne_oder_mit_falschem_bezug_keine_annahme(self):
+        self.assertIn("keinen Bezug", verzeichnis_beleg_gewechselt({"verzeichnisAusgeschlossen": 3}, ["ref_A"], self.e)[2])
+        self.abn["verzeichnisAusgeschlossen"] = 4
+        self.assertIn("passt nicht", verzeichnis_beleg_gewechselt(self.abn, ["ref_A", "ref_B", "ref_C"], self.e)[2])
+
+    def test_der_bezug_der_abnahme_passt_zur_zahl(self):
+        ids = ABNAHME["verzeichnisAusgeschlosseneIds"]
+        self.assertEqual(ids, sorted(set(ids)))
+        self.assertEqual(len(ids), ABNAHME["verzeichnisAusgeschlossen"])
+        self.assertFalse(set(ids) & set(ABNAHME["produktSecurityIds"]), "vom Verzeichnis ausgeschlossen und zugleich im Produkt")
 
 
 class NeuabnahmeTests(unittest.TestCase):

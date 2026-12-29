@@ -108,10 +108,37 @@ Aufbau, Ton und Länge: `aktie/reel-content/AMZN.json`. Regeln: `docs/publishing
 6. **Prüfen.** `node products/aktie/producer/reel-check.mjs <T …>` (Schema, Sparten, Faktenprüfung gegen die SEC-Zahlen: Datenstand,
    Geldquellen, Margen-Schätzfrage), `node products/aktie/producer/reel-klassen.mjs` (eine Firma, ein Inhalt), dann
    `node products/aktie/producer/build-reel-index.mjs` (prüft jede Datei, schreibt das Verzeichnis), dann
-   `node --test products/aktie/tests/reel.test.mjs`. Jede Zahl der Datei noch einmal gegen ihren Beleg lesen.
+   `node --test products/aktie/tests/reel.test.mjs core/tests/state/reel-fakten.test.mjs` (der zweite prüft den ganzen Bestand
+   gegen die SEC-Zahlen; im PR blockiert er, sobald Reel-Inhalte berührt sind, im Zeitplan meldet er per Issue `pipeline-alarm`).
+   Jede Zahl der Datei noch einmal gegen ihren Beleg lesen.
    Wer AMZN oder TSLA ändert (oder `aktie/reel.js`/`reel.css`): `node landing/scripts/reels.mjs`, denn die Website
    www.visionuniverse.de zeigt diese beiden Reels mit demselben Player (`landing/web/reel/`, Test `core/tests/www-reels.test.mjs`).
 7. **Veröffentlichen.** Ein Commit, ein PR „Reel-Inhalte: <Ticker …>“, Label `merge-bereit`.
+
+## Europa (deutsche und europäische Aktien, 21.12.2026)
+
+- **Datei und Kennung:** `aktie/reel-content/europa/<Kürzel>.json`, Kürzel mit Börsensuffix wie im Europa-Universum, in Insights
+  und der Watchlist (`SAP.DE`, `ALV.DE`, `AIR.PA`), dazu `"securityId"` aus `discover/data/europe/catalog.json` (`ref_SAP_DE_XETR`).
+- **Wählen:** `node products/aktie/producer/reel-europa.mjs --plan --n <Anzahl>` (DAX zuerst, dann MDAX, TecDAX, SDAX,
+  EURO STOXX 50, je Gruppe nach Börsenwert). Aktualisieren: `reel-europa.mjs --veraltet` (steht auch in
+  `reel-queue.mjs --veraltet --json` unter `europa`).
+- **Quellen statt SEC:** Geschäftsbericht bzw. Ergebnis-Mitteilung zum Geschäftsjahr (Sparten), jüngste Quartalsmitteilung bzw.
+  Halbjahresbericht (Datenstand), Ad-hoc-Mitteilungen seit dem Jahresbericht (für `zuletzt`); alles von der Investor-Relations-Seite.
+  `datenstand` = Periodenende des jüngsten gelesenen Berichts (Quartal, Halbjahr oder Geschäftsjahr).
+- **Vollständig wie US (Owner 21.12.2026):** Europa wird behandelt wie eine neu aufgenommene US-Aktie, ohne Sonderregeln.
+  `geschaeft`, `segmente`, `burggraben` und `zuletzt` sind Pflicht (`--check` meldet fehlende Felder). Liegen nur
+  Neunmonatszahlen vor, nimm für die Sparten das letzte volle Geschäftsjahr.
+- **Nur ein Segment:** Dann die berichtete Aufteilung nach Produkten, Erlösarten oder Regionen nehmen; gibt es auch die nicht,
+  `"ohneFelder": {"segmente": "<Grund in einem Satz>"}` (ebenso `zuletzt`, wenn in sechs Monaten nichts gemeldet wurde).
+- **Auslassen:** Mantel, Fonds, insolvent ohne Geschäft, nicht mehr gehandelt → Eintrag mit Grund in
+  `products/aktie/producer/reel-ausgelassen-europa.json` statt Datei; `--plan` überspringt ihn.
+- **Zwei Gattungen** (Stamm/Vorzug, A/B): eine Recherche, gleicher Inhalt in beiden Dateien, nur `ticker` und `securityId` je Gattung.
+- **Währung:** `segmente.einheit` in der Berichtswährung: „Mrd. €“ oder „Mio. €“, bei Dollar-Berichtern (z. B. QIAGEN) „Mrd. $“, sonst „Mrd. £“, „Mrd. CHF“, „Mrd. SEK“, „Mrd. DKK“, „Mrd. NOK“ (Zahl wie im Bericht, nicht umrechnen).
+  Die Sparten-Summe muss zum Konzernumsatz der Europa-Aktiendatei passen (Fiscal.ai, ±2 % wie US); bei Banken und Versicherern
+  (Erträge, Beiträge statt Umsatz) und bei Sparten vor Konsolidierung stattdessen `segmente.ohneSummenabgleich` mit einem Satz Grund. Sparten-Gewinn nur, wenn die Firma ihn je Sparte nennt (z. B. bereinigtes EBIT/EBITDA; im Text so benennen).
+- **Prüfen:** `node products/aktie/producer/reel-europa.mjs --check <Kürzel …>`, dann `--index`, dann
+  `node --test products/aktie/tests/reel-europa.test.mjs products/aktie/tests/reel.test.mjs`. Die US-Werkzeuge (`reel-check`,
+  `reel-fakten`, `reel-klassen`, `build-reel-index`) gelten für Europa nicht.
 
 Nicht nehmen: Zahlen, die nur ein Dritter nennt; Vorwürfe gegen Personen; alles, was sich nicht belegen lässt. Lieber eine
 Szene weniger (Feld weglassen) als eine unbelegte Zahl.

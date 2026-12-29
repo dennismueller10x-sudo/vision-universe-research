@@ -758,6 +758,11 @@ jobs:
       - name: Engine-Tests (rot = kein neuer Datensatz)
         run: node --test quant/tests/technical-indicators.test.mjs quant/tests/technical-formations.test.mjs quant/tests/technical-query.test.mjs
 
+      # Europaeische Aktien (Owner 21.12.2026) stehen gemischt im Screener; Nicht-Euro-Titel (DKK, CHF, GBX) brauchen die
+      # EZB-Reihen, die nur im Datenzweig wachsen. seed-data-branch.sh macht sie fuer git unsichtbar (Commit nimmt sie nie mit).
+      - name: EZB-Kurse aus dem Datenzweig (Europa in Euro)
+        run: scripts/ci/seed-data-branch.sh fxReference
+
       - name: Screener-Datensatz bauen
         run: node --max-old-space-size=4096 scripts/technical/world/build-screener.mjs
 

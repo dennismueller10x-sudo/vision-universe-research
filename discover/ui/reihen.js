@@ -284,17 +284,13 @@
   }
 
   /* ------------------------------------------------------------ Schienen */
-  /** Rangreihen (z. B. „Seit Monaten im Aufwind“) ordnen den ganzen geprüften Umfang (die größte Trefferzahl aller Reihen): dann keine
-      Trefferzahl, sondern „Alle“. */
-  function ranksAll(avail, n) {
-    var max = 0; Object.keys(avail || {}).forEach(function (k) { if (isNum(avail[k]) && avail[k] > max) max = avail[k]; });
-    return isNum(n) && max > 0 && n >= max * 0.9;
-  }
+  /** Rangreihen ohne Trefferzahl: engines/reihen.js#ranksAll. */
+  function ranksAll(avail, n) { return R().ranksAll(avail, n); }
   function railSection(slot, ctx, avail) {
     var id = slot.row, title = slot.title || R().homeTitle(id), sec = h('section', 'dr-sec' + (slot.kind === 'more' ? ' dr-sec--more' : '')); sec.dataset.row = id;
     if (slot.anchor) sec.dataset.dpAnchor = slot.anchor;
     var n = avail[id];
-    sec.innerHTML = protoHead({ title: title, more: slot.kind === 'more' || ranksAll(avail, n) ? 'Alle' : n ? fmtInt(n) + ' Aktien' : 'Alle', href: rowHref(id), label: 'Alle ' + fmtInt(n) + ' Aktien: ' + title });
+    sec.innerHTML = protoHead({ title: title, more: slot.kind === 'more' || ranksAll(avail, n) ? 'Alle' : n ? R().countNoun(n) : 'Alle', href: rowHref(id), label: (ranksAll(avail, n) ? 'Alle ansehen: ' : n === 1 ? '1 Aktie: ' : 'Alle ' + fmtInt(n) + ' Aktien: ') + title });
     if (slot.tag) sec.querySelector('.dr-head__t h2').insertAdjacentHTML('afterend', '<span class="dr-tag">' + esc(slot.tag) + '</span>');
     var track = rail(title); track.innerHTML = skeleton(3); sec.appendChild(track);
     whenNear(sec, function () {
@@ -395,7 +391,7 @@
     var track = rail('Strategien'); sec.appendChild(track);
     ids.forEach(function (id) {
       var cp = R().STRATEGY_COPY[id] || {}, a = h('a', 'dr-sk dp-tile'); a.href = rowHref(id); a.setAttribute('role', 'listitem');
-      a.innerHTML = hudIcon(cp.icon || 'bars', 40) + '<b>' + esc(R().title(id)) + '</b><span class="dr-sk__n">' + fmtInt(avail[id]) + ' Aktien</span><p>' + esc(cp.line || '') + '</p><span class="dr-sk__l"></span>';
+      a.innerHTML = hudIcon(cp.icon || 'bars', 40) + '<b>' + esc(R().title(id)) + '</b><span class="dr-sk__n">' + R().countText(avail, id) + '</span><p>' + esc(cp.line || '') + '</p><span class="dr-sk__l"></span>';
       track.appendChild(a);
       whenNear(a, function () {
         loadRow(ctx, id).then(function (row) { if (a.isConnected) a.querySelector('.dr-sk__l').innerHTML = R().showcaseCards(row.cards, 4).map(function (c) { return U().logo(c.symbol); }).join(''); }).catch(function () {});
@@ -455,7 +451,7 @@
     var tiles = ids.map(function (id) {
       var g = grp[id], n = avail[id];
       return '<a class="dp-rt dp-rt--' + esc(g.id) + '" href="' + esc(rowHref(id)) + '" role="listitem">' + hudIcon(GROUP_ICON[g.id] || 'grid', 34) +
-        '<span class="dp-rt__t"><b>' + esc(R().title(id)) + '</b><small>' + esc(g.label) + (isNum(n) && !ranksAll(avail, n) ? ' · ' + fmtInt(n) + ' Aktien' : '') + '</small></span></a>';
+        '<span class="dp-rt__t"><b>' + esc(R().title(id)) + '</b><small>' + esc(g.label) + (isNum(n) && !ranksAll(avail, n) ? ' · ' + R().countNoun(n) : '') + '</small></span></a>';
     }).join('');
     sec.innerHTML = (ids.length ? protoHead({ title: 'Alle ' + ids.length + ' Reihen', sub: 'Jede Reihe ist eine Regel. Antippen zeigt alle Treffer.' }) +
       '<div class="dp-rtgrid" role="list" aria-label="Alle ' + ids.length + ' Reihen">' + tiles +
@@ -728,6 +724,7 @@
     if (!active()) return;
     if (row.sectors) return D.V3.strategie(root, ctx, id, function () { return active(); });
     var avail = R().available(ctx.meta, uid(ctx)), title = R().title(id, row.title), cards = row.cards || [], cov = row.coverage || {};
+    var all = ranksAll(avail, cov.matched), note = R().coverageNote(id, cov.notEvaluable);
     var cfg = rowCfg(ctx, id) || {}, pill = id === 'fallen-angels' ? 'fromHigh' : 'r12', mem = D.memory;
     document.title = title + ' — Discover';
     if (mem) mem.recordCollection(id);
@@ -737,7 +734,7 @@
     page.innerHTML = '<header class="dr-rowhero"><div class="dr-rowhero__nav"><a class="dr-rowhero__b" href="#/" aria-label="Zurück zur Startseite">' + U().glyph('back', 18) + '</a></div>' +
       (tags ? '<div class="dr-rowhero__tags">' + tags + '</div>' : '') + '<h1>' + titleHtml(title) + '</h1>' +
       '<p class="dr-rowhero__sub">' + esc(R().homeSub(id, row.subtitle)) + '</p><div class="dr-rowhero__logos"></div>' +
-      '<p class="dr-rowhero__n">' + esc(fmtInt(cov.matched) + ' Aktien' + (stand ? ' · Stand ' + stand : '')) + '</p>' +
+      '<p class="dr-rowhero__n">' + esc((all ? 'Rangliste aus ' : '') + R().countNoun(cov.matched || 0) + (stand ? ' · Stand ' + stand : '')) + '</p>' +
       '<div class="dr-rowhero__act"><a class="vu-btn" href="' + esc(swipeHref(id)) + '">' + icon('swipe', 18) + 'Reihe swipen</a>' +
       '<button type="button" class="vu-btn vu-btn--line dr-follow">' + U().glyph('plus', 18) + '<span>Reihe merken</span></button></div></header>' +
       '<section class="dr-rule vu-box"><p class="vu-ltag">Wie kommt eine Aktie hier rein?</p><div class="dr-rule__list"></div></section>' +
@@ -755,7 +752,7 @@
     var rules = (cfg.explain && cfg.explain.length ? cfg.explain : [R().shortSub(row.subtitle)]).filter(Boolean);
     page.querySelector('.dr-rule__list').innerHTML = rules.map(function (t) { return '<p class="dr-rule__i"><span aria-hidden="true">' + U().glyph('check', 14) + '</span><span>' + esc(t) + '</span></p>'; }).join('') +
       U().help(id === 'fallen-angels' ? 'Ein tiefer Kurs sagt nichts darüber, wie es weitergeht. Die Reihe zeigt nur, wo Zahlen und Kurs auseinanderlaufen.' : 'Die Regel beschreibt Kurs und Zahlen von gestern. Sie sagt nichts darüber, wie es weitergeht.') +
-      (cov.note ? U().help(cov.note) : '');
+      (note ? U().help(note) : '');
     var sortKey = row.sort, SORTS = [['rang', SORT_LABEL[sortKey] || 'Rang']];
     /* Reihen aus Geschäftszahlen (Regel nennt die SEC, z. B. Fallen Angels) sortieren zweitens nach Umsatz, Kurs-Reihen nach 12 Monaten. */
     var sec = /^f_/.test(sortKey) || /SEC/.test(row.rule || '') || (cfg.explain || []).some(function (t) { return /SEC|Umsatz/.test(t); });
@@ -777,7 +774,7 @@
       (state.all ? xs : xs.slice(0, 8)).forEach(function (c, i) { var a = rankLine(c, state.sort === 'rang' ? cards.indexOf(c) : i, ctx, { row: id, pill: pill }); a.setAttribute('role', 'listitem'); list.appendChild(a); });
       Array.prototype.forEach.call(page.querySelectorAll('.dr-sorts .vu-seg button'), function (b) { b.setAttribute('aria-selected', String(b.dataset.id === state.sort)); b.tabIndex = b.dataset.id === state.sort ? 0 : -1; });
       more.innerHTML = !state.all && cards.length > 8 ? '<button type="button" class="vu-btn vu-btn--line vu-btn--block dr-more__b">Alle ' + cards.length + ' anzeigen</button>' : '';
-      if (state.all && isNum(cov.matched) && cov.matched > cards.length) more.innerHTML = U().help('Gezeigt werden die ersten ' + cards.length + ' von ' + fmtInt(cov.matched) + ' Treffern nach der Regel der Reihe.');
+      if (state.all && isNum(cov.matched) && cov.matched > cards.length) more.innerHTML = U().help('Gezeigt werden die ersten ' + cards.length + ' von ' + fmtInt(cov.matched) + (all ? ' Aktien nach der Rangfolge der Reihe.' : ' Treffern nach der Regel der Reihe.') + (state.sort === 'rang' ? '' : ' Umsortiert werden nur diese ' + cards.length + '.'));
     }
     if (!cards.length) list.innerHTML = U().blank('Heute erfüllt keine Aktie diese Regel.');
     else draw();
@@ -787,7 +784,7 @@
     if (sim.length) {
       simSec.innerHTML = railHead({ title: 'Ähnliche Reihen' });
       var tr = rail('Ähnliche Reihen'); simSec.appendChild(tr);
-      sim.forEach(function (r, i) { var a = h('a', 'dr-sk dr-sk--sm'); a.href = rowHref(r); a.setAttribute('role', 'listitem'); a.innerHTML = hudIcon(SIM_ICON[i % 4], 36) + '<b>' + esc(R().title(r)) + '</b><span class="dr-sk__n">' + fmtInt(avail[r]) + ' Aktien</span>'; tr.appendChild(a); });
+      sim.forEach(function (r, i) { var a = h('a', 'dr-sk dr-sk--sm'); a.href = rowHref(r); a.setAttribute('role', 'listitem'); a.innerHTML = hudIcon(SIM_ICON[i % 4], 36) + '<b>' + esc(R().title(r)) + '</b><span class="dr-sk__n">' + R().countText(avail, r) + '</span>'; tr.appendChild(a); });
     } else simSec.remove();
   }
 
@@ -855,8 +852,8 @@
       groups.map(function (x) {
         return '<div class="dr-all__g"><h2>' + esc(x.g.label) + '</h2><span>' + x.ids.length + '</span></div><div class="vu-box dr-all__list">' + x.ids.map(function (r) {
           /* App-Konzept 2: Trefferzahl zusätzlich als Balken (Anteil an allen Aktien des Universums). */
-          var share = isNum(avail[r]) && ctx.universeSize ? '<span class="dr-all__bar" aria-hidden="true"><i style="width:' + Math.max(2, Math.min(100, avail[r] / ctx.universeSize * 100)).toFixed(1) + '%"></i></span>' : '';
-          return '<a class="dr-all__r" href="' + esc(rowHref(r)) + '"><span><b>' + esc(R().title(r)) + '</b>' + (r === 'fallen-angels' ? '<span class="dr-tag">Neu</span>' : '') + '</span><span>' + fmtInt(avail[r]) + U().glyph('next', 13) + '</span>' + share + '</a>';
+          var share = isNum(avail[r]) && ctx.universeSize && !ranksAll(avail, avail[r]) ? '<span class="dr-all__bar" aria-hidden="true"><i style="width:' + Math.max(2, Math.min(100, avail[r] / ctx.universeSize * 100)).toFixed(1) + '%"></i></span>' : '';
+          return '<a class="dr-all__r" href="' + esc(rowHref(r)) + '"><span><b>' + esc(R().title(r)) + '</b>' + (r === 'fallen-angels' ? '<span class="dr-tag">Neu</span>' : '') + '</span><span>' + (ranksAll(avail, avail[r]) ? 'Rangliste' : fmtInt(avail[r])) + U().glyph('next', 13) + '</span>' + share + '</a>';
         }).join('') + '</div>';
       }).join('') +
       '<div class="dr-all__g"><h2>Themenwelten</h2><a href="#/welten">Alle ' + T.all.length + '</a></div>';

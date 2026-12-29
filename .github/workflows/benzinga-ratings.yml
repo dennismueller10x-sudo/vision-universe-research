@@ -1,0 +1,107 @@
+# Analysten-Ratings aus Benzinga (Firecrawl Alexandria) - Erzeuger scripts/firecrawl/benzinga-ratings-sync.mjs,
+# Ablage Supabase analyst_ratings ueber den Konto-Worker (POST /v1/internal/analysts/ingest), Anzeige nur angemeldet.
+# Benzinga Schedule C-1.1.0 (Owner-Freigabe 22.12.2026): Rohantworten bleiben im Speicher des Laufs und gehen nur an die
+# geschuetzte Ablage; KEIN Commit, KEIN Actions-Artefakt (oeffentliches Repository); Log und Zusammenfassung nur Zahlen.
+# Firecrawl Free-Tarif 1.000 Credits/Monat: Geschaeftszahlen 500 + Kurslücken 250 + Benzinga-Delta 180 (harter
+# Monatsdeckel in analyst_sync_log). Einmalbefuellung (fill) aus dem Restguthaben, hoechstens 2.700 Credits gesamt.
+# Zeitplan (woechentlich, delta) ueber den Cloudflare-Wecker (core/registry/schedule.json, Feld enabled).
+name: Analysten-Ratings (Benzinga)
+run-name: ${{ inputs.zeitplan && format('{0} · Takt {1}', github.workflow, inputs.zeitplan) || '' }}
+on:
+  workflow_dispatch:
+    inputs:
+      zeitplan:
+        description: 'Vom Cloudflare-Wecker gesetzt (Cron des Termins, core/registry/schedule.json); manuell leer lassen'
+        type: string
+        default: ''
+      mode:
+        description: 'delta (Aenderungen seit dem letzten Lauf), fill (Einmalbefuellung 12 Monate), coverage (Abdeckung des US-Universums, 0 Credits)'
+        type: choice
+        options: [delta, fill, coverage]
+        default: delta
+      budget:
+        description: 'Credit-Obergrenze dieses Laufs (delta 30-180, fill 30-2700)'
+        type: string
+        default: '60'
+      start_page:
+        description: 'Nur fill: Fortsetzung ab dieser Seite (aus dem letzten Bericht)'
+        type: string
+        default: '0'
+      dry_run:
+        description: 'Nur Plan, kein Abruf'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: benzinga-ratings
+  cancel-in-progress: false
+jobs:
+  zeitplan-schalter:
+    if: github.repository == 'dennismueller10x-sudo/vision-universe-research' && inputs.zeitplan != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      an: ${{ steps.schalter.outputs.an }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          sparse-checkout: |
+            core/registry/schedule.json
+            scripts/core/schedule-registry.mjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - id: schalter
+        env:
+          ZEITPLAN: ${{ inputs.zeitplan }}
+        run: node scripts/core/schedule-registry.mjs --schalter benzinga-ratings.yml
+  abgleich:
+    needs: zeitplan-schalter
+    if: >-
+      !cancelled() && github.repository == 'dennismueller10x-sudo/vision-universe-research' &&
+      ((github.event_name == 'workflow_dispatch' && !inputs.zeitplan) ||
+       ((inputs.zeitplan != '') && needs.zeitplan-schalter.outputs.an == 'true' &&
+        github.ref == 'refs/heads/main' && github.run_attempt == 1))
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      MODE: ${{ inputs.zeitplan && 'delta' || inputs.mode }}
+      BUDGET: ${{ inputs.zeitplan && '60' || inputs.budget }}
+      START_PAGE: ${{ inputs.start_page || '0' }}
+      DRY_RUN: ${{ inputs.dry_run == true }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Tests
+        run: node --test scripts/firecrawl/tests/benzinga-ratings-sync.test.mjs
+      - name: Plan
+        run: node scripts/firecrawl/benzinga-ratings-sync.mjs --dry-run --mode="$MODE" --budget="$BUDGET"
+      # Firecrawl-Guthaben (0 Credits): nur mit mindestens 1.000 freien Credits (Owner 22.12.2026), nie nachbuchen.
+      - name: Firecrawl-Guthaben vor dem Abruf
+        if: env.DRY_RUN != 'true' && env.MODE != 'coverage'
+        env:
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+        run: node scripts/firecrawl/credit-balance.mjs --need=1000
+      - name: Abruf und Anlieferung (nur Zahlen im Log)
+        id: lauf
+        if: env.DRY_RUN != 'true'
+        env:
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+          VU_ANALYSTS_INGEST_KEY: ${{ secrets.VU_ANALYSTS_INGEST_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "${VU_ANALYSTS_INGEST_KEY:-}" ]; then echo "::error::VU_ANALYSTS_INGEST_KEY secret is not configured"; exit 1; fi
+          if [ "$MODE" != "coverage" ] && [ -z "${FIRECRAWL_API_KEY:-}" ]; then echo "::error::FIRECRAWL_API_KEY secret is not configured"; exit 1; fi
+          node scripts/firecrawl/benzinga-ratings-sync.mjs --mode="$MODE" --budget="$BUDGET" --start-page="$START_PAGE"
+      - name: Firecrawl-Guthaben nach dem Abruf
+        if: always() && env.DRY_RUN != 'true' && env.MODE != 'coverage' && steps.lauf.outcome != 'skipped'
+        env:
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+        run: node scripts/firecrawl/credit-balance.mjs || true

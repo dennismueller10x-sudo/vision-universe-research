@@ -9,6 +9,10 @@
 // - Grundgesamtheit: heutiges Produktuniversum, nur ELIGIBLE (US-Stammaktie am Primärplatz), ohne belegte
 //   Ticker-Wiederverwendungen (quant/config/ticker-reuse-quarantine.json); Kurse aus den veröffentlichten Wochenreihen,
 //   Fundamentaldaten aus den committeten SEC-Bündeln (zuletzt eingereichte Fassung = heute bekannte Fassung).
+// - Europa (Owner-Regel 22.12.2026, ab der nächsten Umschichtung): dazu das Quant-Europa-Produktuniversum (eligible), mit
+//   denselben Regeln und Grenzen, ohne Sonderbehandlung; Kurse und Geschäftszahlen in USD über den EZB-Kurs des Tages
+//   (scripts/quant/portfolio/europe-depot-inputs.cjs). Gehaltene Positionen und das Protokoll ändern sich dadurch nicht.
+//   Supertrader Europa bleibt davon unberührt (Schattenrechnung).
 // - Entscheidung mit derselben Engine wie die Forschung (portfolio-backtest.cjs#decide, Risikoparität, 15–30 Titel,
 //   8 % je Titel, 25 % je Branche, Liquidität), am letzten Wochenschluss der Daten.
 // - Umschichtung einmal je Kalendermonat: beim ersten Lauf eines Monats, sonst nur Bewertung zum Datenstand.
@@ -25,6 +29,7 @@ const BT = require(path.join(ROOT, 'quant/engines/portfolio-backtest.cjs'));
 const C = require(path.join(ROOT, 'quant/engines/portfolio-construction.cjs'));
 const Close = require(path.join(ROOT, 'quant/engines/published-close.js'));
 const Identity = require(path.join(ROOT, 'core/identity.js'));
+const Europe = require(path.join(ROOT, 'scripts/quant/portfolio/europe-depot-inputs.cjs'));
 
 const SCHEMA = 'model-depots-1.0.0';
 const OUT = 'quant/data/product/model-depots-v1.json';
@@ -92,41 +97,47 @@ function approved() {
 }
 
 // Bewertung eines Depots zu heutigen Kursen (fehlt ein Kurs, bleibt der letzte bekannte und die Position ist markiert).
-function revalue(depot, today, dataRoot) {
+function revalue(depot, today, px) {
   let value = depot.cash;
   for (const p of depot.positions) {
-    const c = closeOf(p.securityId, today, dataRoot);
+    const c = px(p.securityId, today);
     if (c) { p.lastPrice = c.close; p.lastDate = c.date; p.priceStale = false; } else p.priceStale = true;
     value += p.units * p.lastPrice;
   }
   return value;
 }
 
-function rebalance(depot, built, uni, decisionDate, today, nav, dataRoot) {
+function rebalance(depot, built, uni, decisionDate, today, nav, px) {
   const targets = Object.entries(built.weights).filter(([, w]) => w > 0);
   const prev = new Map(depot.positions.map(p => [p.securityId, p]));
   const next = [], protocol = [];
   let cash = nav, traded = 0;  // traded: Umschlag in Geld (Verkäufe und Käufe)
   // Raus: gehaltene Titel, die nicht mehr im Ziel stehen (zum heutigen Kurs, sonst zum letzten bekannten).
   for (const p of depot.positions) if (!targets.some(([id]) => id === p.securityId)) {
-    protocol.push({ date: decisionDate, action: 'RAUS', ticker: p.ticker, securityId: p.securityId, weight: null, price: p.lastPrice, since: p.since });
+    protocol.push({ date: decisionDate, action: 'RAUS', ticker: p.ticker, securityId: p.securityId, weight: null, price: p.lastPrice, since: p.since, ...(p.region === 'EUROPE' ? { region: 'EUROPE', name: p.name } : {}) });
     traded += p.units * p.lastPrice;
   }
   // Kosten zuerst: Umschlag zu Zielgewichten auf dem ganzen Wert, dann wird nur der Wert nach Kosten angelegt.
-  const priced = targets.sort((a, b) => b[1] - a[1]).map(([id, w]) => [id, w, uni.byId.get(id), closeOf(id, today, dataRoot)]).filter(x => x[2] && x[3]);
+  const priced = targets.sort((a, b) => b[1] - a[1]).map(([id, w]) => [id, w, uni.byId.get(id), px(id, today)]).filter(x => x[2] && x[3]);
   for (const [id, w, , c] of priced) { const old = prev.get(id); traded += Math.abs(w * nav / c.close - (old ? old.units : 0)) * c.close; }
   const cost = traded * COST_BPS / 10000, investable = nav - cost;
   for (const [id, w, s, c] of priced) { // ohne veröffentlichten Kurs keine Aufnahme; der Anteil bleibt Bargeld
     const old = prev.get(id), units = w * investable / c.close;
-    if (!old) protocol.push({ date: decisionDate, action: 'REIN', ticker: s.ticker, securityId: id, weight: r6(w), price: c.close });
+    if (!old) protocol.push({ date: decisionDate, action: 'REIN', ticker: s.ticker, securityId: id, weight: r6(w), price: c.close, ...(s.region === 'EUROPE' ? { region: 'EUROPE', name: s.name } : {}) });
     next.push({ ticker: s.ticker, securityId: id, weight: r6(w), units, since: old ? old.since : decisionDate, entryPrice: old ? old.entryPrice : c.close, entryDate: old ? old.entryDate : c.date,
-      lastPrice: c.close, lastDate: c.date, priceStale: false });
+      lastPrice: c.close, lastDate: c.date, priceStale: false, ...europeFields(s, c) });
     cash -= units * c.close;
   }
   depot.positions = next; depot.cash = Math.max(0, cash - cost); depot.costs = (depot.costs || 0) + cost;
   depot.protocol = depot.protocol.concat(protocol);
   depot.lastRebalance = decisionDate;
   return protocol.length;
+}
+
+// Europa-Position: Börsenplatz und Notierungswährung zur Einordnung; alle Kurse der Position stehen in USD (wie das Depot).
+function europeFields(s, c) {
+  if (!s || s.region !== 'EUROPE') return {};
+  return { region: 'EUROPE', name: s.name, mic: s.mic, currency: 'USD', originalCurrency: c.local ? c.local.unit : s.currency };
 }
 
 function build(a) {
@@ -139,6 +150,10 @@ function build(a) {
   const decisionDate = bench.points.at(-1)[0];
   const panel = MP.buildPanel({ window: [bench.points[0][0], decisionDate], benchmark: bench, limit: a.limit || 0, dataRoot });
   panel.securities = panel.securities.filter(s => uni.byId.has(s.id));
+  // Europa: dieselbe Entscheidung über dasselbe Panel (a.europe: eingespielte Eingaben, nur für Tests).
+  const eu = a.europe || Europe.load({ dataRoot, today: a.today, decisionDate, calendar: panel.calendar, isoWeek: MP.isoWeek, ff12: MP.ff12 });
+  for (const s of eu.securities) if (!uni.byId.has(s.id)) { panel.securities.push(s); uni.byId.set(s.id, eu.byId.get(s.id)); }
+  const px = (id, today) => (eu.isEurope(id) ? eu.closeOf(id, today) : closeOf(id, today, dataRoot));
   const t = panel.calendar.length - 1;
   const month = decisionDate.slice(0, 7);
   const liveStart = prevDoc ? prevDoc.liveStart : decisionDate;
@@ -148,13 +163,13 @@ function build(a) {
     const old = prevDoc && prevDoc.depots.find(d => d.profileId === profileId);
     const depot = old ? JSON.parse(JSON.stringify(old)) : { profileId, name: NAMES[profileId], rule: RULES[profileId], startCapital: 1e6, cash: 1e6, costs: 0, positions: [], protocol: [], lastRebalance: null, nav: [] };
     depot.name = NAMES[profileId]; depot.rule = RULES[profileId];
-    const nav = revalue(depot, a.today, dataRoot);
+    const nav = revalue(depot, a.today, px);
     const due = !depot.lastRebalance || depot.lastRebalance.slice(0, 7) < month;
     depot.decision = { due, state: 'NOT_DUE' };
     if (due) {
       const d = BT.decide(panel, t, { ...BT.DEFAULTS, profileId, weighting: 'RISK_PARITY', standard: C.STANDARD }, std, null);
       depot.decision = { due, state: d.built.state, universe: d.universe, scored: d.scored, liquid: d.liquid };
-      if (d.built.state === 'CONSTRUCTED') depot.decision.changes = rebalance(depot, d.built, uni, decisionDate, a.today, nav, dataRoot);
+      if (d.built.state === 'CONSTRUCTED') depot.decision.changes = rebalance(depot, d.built, uni, decisionDate, a.today, nav, px);
     }
     const value = depot.positions.reduce((s, p) => s + p.units * p.lastPrice, depot.cash);
     // Wertentwicklung je Lauf (ein Punkt je Datenstand). Ohne Owner-Freigabe wird die Reihe nicht gespeichert (die Datei
@@ -169,7 +184,9 @@ function build(a) {
     schemaVersion: SCHEMA, label: LABEL, legalNotice: 'modelPortfolio', certification: 'NOT_CERTIFIED', recommendation: false,
     liveStart, asOf: decisionDate, universeAsOf: uni.asOf,
     rules: { engine: BT.VERSION, construction: C.VERSION, standard: C.STANDARD, weighting: 'RISK_PARITY', rebalance: 'MONTHLY_FIRST_RUN_OF_MONTH', costsBpsPerSide: COST_BPS,
-      population: 'PRODUKTUNIVERSUM_ELIGIBLE_OHNE_TICKER_WIEDERVERWENDUNG', entryPrice: 'PUBLISHED_CLOSE_AT_DECISION_RUN', fundamentals: 'COMMITTED_SEC_CONSUMER_LATEST_FILING' },
+      population: 'PRODUKTUNIVERSUM_ELIGIBLE_OHNE_TICKER_WIEDERVERWENDUNG_PLUS_QUANT_EUROPA_ELIGIBLE', entryPrice: 'PUBLISHED_CLOSE_AT_DECISION_RUN', fundamentals: 'COMMITTED_SEC_CONSUMER_LATEST_FILING',
+      europe: { inputs: Europe.VERSION, rule: 'SAME_RULES_AS_US_NO_SPECIAL_TREATMENT', valuation: 'USD_ECB_REFERENCE_RATE_OF_THE_DAY', fundamentals: 'FISCAL_AI_PROJECTION_ASSUMED_PUBLICATION_DATE_USD_AT_DECISION_DATE',
+        shares: 'DILUTED_WEIGHTED_AVERAGE_FY', liquidity: 'MARKET_CAP_PROXY', appliesFrom: 'NEXT_REBALANCE', state: eu.state, counts: { universe: eu.counts.universe, eligible: eu.counts.eligible, inPanel: eu.counts.inPanel } } },
     performance: showPerformance ? { state: 'PUBLISHED', basis: 'MODEL_NAV_SINCE_LIVE_START', note: 'Wertentwicklung des Rechenmodells ab Live-Start, nach Kosten, ohne Steuern.' }
       : { state: 'AWAITING_OWNER_APPROVAL', note: 'Die Wertentwicklung ab Live-Start wird gerechnet, aber erst nach Owner-Freigabe gezeigt.' },
     benchmark: { file: bench.file, sourceHash: bench.sourceHash },

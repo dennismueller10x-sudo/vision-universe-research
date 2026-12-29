@@ -1626,15 +1626,15 @@
   function visualMethod(test) {
     var LI = "#c6f432", RE = "#ff5a5f";
     if (!document.getElementById("cbv-css")) { var st = document.createElement("style"); st.id = "cbv-css"; st.textContent =
-      ".cbv{display:flex;flex-direction:column;gap:22px;margin:8px 0 18px}.cbv h3{margin:0 0 10px;font-size:20px;font-weight:900}" +
+      ".cbv{display:flex;flex-direction:column;gap:22px;margin:8px 0 18px}.cbv h3{margin:0 0 10px;font-size:17.5px;font-weight:900}" +
       ".cbv-chart{border-radius:18px;background:var(--vu-card,#1c1c1f);padding:10px}.cbv-chart svg{display:block;width:100%;height:auto}" +
       ".cbv-flow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.cbv-step{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;border-radius:14px;background:var(--vu-card,#1c1c1f);text-align:center;font-size:13px;font-weight:800;line-height:1.2}" +
       ".cbv-step i{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:" + LI + ";color:#000;font-style:normal;font-weight:900}" +
       ".cbv-rules{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.cbv-rule{border-radius:14px;background:var(--vu-card,#1c1c1f);padding:8px;text-align:center;font-size:12.5px;font-weight:800;line-height:1.25}.cbv-rule svg{display:block;width:100%;height:56px;margin-bottom:6px}" +
-      ".cbv-bars{border-radius:18px;background:var(--vu-card,#1c1c1f);padding:14px}.cbv-bar{display:grid;grid-template-columns:86px 1fr 48px;align-items:center;gap:8px;font-size:14px;font-weight:800}.cbv-bar+.cbv-bar{margin-top:10px}" +
+      ".cbv-bars{border-radius:18px;background:var(--vu-card,#1c1c1f);padding:14px}.cbv-bar{display:grid;grid-template-columns:86px 1fr 48px;align-items:center;gap:8px;font-size:13.5px;font-weight:800}.cbv-bar+.cbv-bar{margin-top:10px}" +
       ".cbv-bar s{display:block;height:16px;border-radius:8px;background:rgba(128,128,128,.22);position:relative;text-decoration:none}.cbv-bar s b{position:absolute;inset:0 auto 0 0;border-radius:8px}" +
-      ".cbv-tags{display:flex;flex-wrap:wrap;gap:8px}.cbv-tag{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;background:var(--vu-card,#1c1c1f);border:1px solid var(--vu-hair,#2a2a2e);font-size:14px;font-weight:800}.cbv-tag svg{color:#c6f432}" +
-      ".cbv-verdict{margin-top:12px;font-size:15px;font-weight:900}.cbv-deep{margin-top:8px}.cbv-deep>summary{cursor:pointer;font-weight:800;padding:14px 0;list-style:none}.cbv-deep>summary::after{content:\" +\";opacity:.6}";
+      ".cbv-tags{display:flex;flex-wrap:wrap;gap:8px}.cbv-tag{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;background:var(--vu-card,#1c1c1f);border:1px solid var(--vu-hair,#2a2a2e);font-size:13.5px;font-weight:800}.cbv-tag svg{color:#c6f432}" +
+      ".cbv-verdict{margin-top:12px;font-size:14.5px;font-weight:900}.cbv-deep{margin-top:8px}.cbv-deep>summary{cursor:pointer;font-weight:800;padding:14px 0;list-style:none}.cbv-deep>summary::after{content:\" +\";opacity:.6}";
       document.head.appendChild(st); }
     function frag(h) { var t = document.createElement("template"); t.innerHTML = h; return t.content; }
     var chart = '<svg viewBox="0 0 340 170" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-label="Beispiel: Kurs, Zone, Ziel, Ungültig-Marke">' +

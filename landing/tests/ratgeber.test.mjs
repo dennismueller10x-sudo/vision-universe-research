@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile, rm} from 'node:fs/promises';
-import {existsSync} from 'node:fs';
+import {existsSync, readdirSync, readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {laden, ratgeberSeiten, zulage, sparplan, root, indexWerte} from '../scripts/ratgeber.mjs';
 import {build, SITE_PAGES} from '../scripts/build.mjs';
@@ -172,4 +172,22 @@ test('RG-11 · Zahlen mit Stichtag stehen als Platzhalter im Text, nicht fest (m
   }
   // Nach dem Füllen bleibt kein Platzhalter stehen.
   for (const a of Object.values(artikel)) assert.ok(!JSON.stringify(a).includes('{{'), `${a.slug}: ungefüllter Platzhalter`);
+});
+
+test('MSCI World: eine Firmenzahl in allen Ratgebern', () => {
+  // MSCI-Factsheet 30.11.2026: 1.249 Titel (https://www.msci.com/documents/10199/255599/msci-world-index.pdf).
+  const dateien = readdirSync(resolve(root, 'ratgeber-inhalt/artikel')).map((x) => 'ratgeber-inhalt/artikel/' + x);
+  for (const f of [...dateien, 'ratgeber-inhalt/indizes-texte.json', 'scripts/ratgeber.mjs'])
+    assert.doesNotMatch(readFileSync(resolve(root, f), 'utf8'), /rund (?:<strong>)?1\.[34]00/i, f);
+  for (const f of ['ratgeber-inhalt/artikel/msci-world.json', 'ratgeber-inhalt/indizes-texte.json', 'scripts/ratgeber.mjs'])
+    assert.match(readFileSync(resolve(root, f), 'utf8'), /rund (?:<strong>)?1\.250/i, f);
+});
+
+test('Buffett: Vergangenheitsform, Beleg von Berkshire, Depot heißt Berkshire Hathaway', () => {
+  const a = JSON.parse(readFileSync(resolve(root, 'ratgeber-inhalt/artikel/warren-buffett.json'), 'utf8'));
+  assert.match(a.kurz, /1\. Dezember 2026/);
+  assert.ok(a.quellen.some((q) => /berkshirehathaway\.com\/news\/dec0126\.pdf/.test(q.url || '')));
+  const f = readFileSync(resolve(root, 'ratgeber-inhalt/artikel/13f.json'), 'utf8');
+  assert.doesNotMatch(f, /Depots? von Warren Buffett|Was kauft Warren Buffett gerade/);
+  assert.match(readFileSync(resolve(root, 'scripts/ratgeber.mjs'), 'utf8'), /id === 'berkshire' \? F\[id\]\.name/);
 });

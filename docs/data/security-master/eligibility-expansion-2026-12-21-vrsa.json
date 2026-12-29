@@ -1,26 +1,18 @@
 {
  "schema": "vu-eligibility-catchup-1",
  "id": "eligibility-expansion-2026-12-21-vrsa",
- "prevSha256": "47355c275079badd34b659d7f262a882f61b5271c9bee9866e2cbfee6ad8455f",
- "sourceRun": "security-master-eligibility.yml (approved_catchup, freigabe, erweiterung=VRSA, commit) am Montag 21.12.2026 im Eignungsfenster; gegen main nach dem PR mit dem Register-Eintrag ref_VBNK (SUCCESSOR_ISSUER)",
- "decidedBy": "Steuerung 19.12.2026: VersaBank (VBNK, CIK 0001690639) wurde per Holding-Reorganisation durch Versa Bancorp (CIK 0002100848) ersetzt, Nasdaq-Kuerzel VRSA ab etwa 17.11.2026, Tausch 1:1. VRSA kommt ueber diese Freigabe ins Produkt, VBNK geht im selben Lauf ueber Regel B (SUCCESSOR_ISSUER). Keine Verkettung der Historie ueber den CIK-Wechsel (ADR-009): VRSA beginnt mit eigener Reihe.",
- "productUniverseBefore": 5759,
- "productUniverseAfter": 5759,
+ "prevSha256": "93fbd830b1ab1c4156258dfaa3b39e5ae079f7a2c8b2f9c5d3f1b2ce70a09675",
+ "sourceRun": "security-master-eligibility.yml (approved_catchup, freigabe, erweiterung=VRSA, commit) am 28.12.2026 im Eignungsfenster, nach dem Wochenlauf 52279000563 (Stamm 28.12.) und vor dem naechsten Tageslauf; Vorstand eligibility.json vom 26.12.2026 (productUniverse 5753)",
+ "decidedBy": "Steuerung 19.12.2026: VersaBank (VBNK, CIK 0001690639) wurde per Holding-Reorganisation durch Versa Bancorp (CIK 0002100848) ersetzt, Nasdaq-Kuerzel VRSA ab etwa 17.11.2026, Tausch 1:1. VRSA kommt ueber diese Freigabe ins Produkt; VBNK ist seit dem Tageslauf nach #3050 ueber Regel B (SUCCESSOR_ISSUER) EXCLUDED (Quant 28.12.2026: Aenderung aus der Liste genommen, Lauf 21.12. war am Stamm-Gate G7 gescheitert). Keine Verkettung der Historie ueber den CIK-Wechsel (ADR-009): VRSA beginnt mit eigener Reihe.",
+ "productUniverseBefore": 5753,
+ "productUniverseAfter": 5754,
  "counts": {
-  "changes": 1,
-  "leaveProduct": 1,
+  "changes": 0,
+  "leaveProduct": 0,
   "enterProduct": 1,
   "membersAdded": 1
  },
- "changes": [
-  {
-   "securityId": "ref_VBNK",
-   "ticker": "VBNK",
-   "from": "REVIEW",
-   "to": "EXCLUDED",
-   "reason": "CONFIRMED_LISTING_ENDED:SUCCESSOR_ISSUER"
-  }
- ],
+ "changes": [],
  "membersAdded": [
   "ref_VRSA"
  ],
@@ -33,7 +25,8 @@
   {
    "securityId": "ref_VBNK",
    "ticker": "VBNK",
-   "note": "Letzte Kursbar 16.11.2026; Abgang ueber quant/config/listing-ended-evidence.json (SUCCESSOR_ISSUER, Regel B in scripts/market/apply-ended-listings.mjs)."
+   "note": "Seit dem Tageslauf nach #3050 EXCLUDED CONFIRMED_LISTING_ENDED:SUCCESSOR_ISSUER (quant/config/listing-ended-evidence.json, Regel B in scripts/market/apply-ended-listings.mjs)."
   }
- ]
+ ],
+ "note": "productUniverseAfter = Vorstand + VRSA. Gewoehnliche Tageswechsel desselben Laufs (MKTX/IRDM ueber Regel B, gealterte Enddaten aus dem Stamm 28.12.) sind nicht freigegeben und zaehlen gegen die Grenzen in core/registry/eligibility-gate.json."
 }

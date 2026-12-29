@@ -33,7 +33,7 @@
      Ein Satz, vier Versprechen - jedes durch eine Funktion eingeloest, die
      live ist. Quant verkauft keine Note, sondern eine nachvollziehbare Situation. */
   var CLAIM = "Quant zeigt dir jeden Tag, bei welchen Aktien sich etwas verändert – und wie oft das früher besser lief als der Markt.";
-  var CLAIM_LEAD = "Quant beobachtet über 6.000 US-Aktien nach festen Regeln, erklärt jede Veränderung mit Auslöser und nächster Bedingung – und sagt offen, wie belastbar der historische Vergleich ist.";
+  var CLAIM_LEAD = "Quant beobachtet über 5.000 US-Aktien nach festen Regeln, erklärt jede Veränderung mit Auslöser und nächster Bedingung – und sagt offen, wie belastbar der historische Vergleich ist.";
   var HERO_TITLE = "Jeden Tag sehen, was sich verändert.";
   var PROMISES = [
     { id: "neu", title: "Sehen, was heute neu ist", text: "Neue Setups, neue Jahreshochs, Strategie-Wechsel und steigende Risiken – täglich, mit Datum.", route: function () { return X.routes.radar(); } },
@@ -468,7 +468,7 @@
     var body = '<span class="qp-wc-h">' + U().logo(c.ticker) + '<span><b class="qp-b8">' + qpEsc(name) + '</b><span class="qp-xs qp-mut">' + qpEsc(meldungText(e)) + "</span></span></span>";
     if (d) {
       var a = d.from, b = d.to, up = b > a;
-      body += '<span class="qp-wc-v"><span class="qp-num qp-mut" style="font-size:26px">' + a + '</span><span class="qp-wc-bar" aria-hidden="true"><span class="qp-bar"><i style="width:' + Math.max(a, b) + '%;background:#55595f"></i></span><span class="qp-bar qp-bar--o' + (up ? " is-up" : "") + '"><i style="width:' + Math.min(a, b) + '%"></i></span></span><span class="qp-num' + (up ? " qp-lc" : "") + '" style="font-size:34px">' + b + "</span></span>";
+      body += '<span class="qp-wc-v"><span class="qp-num qp-mut" style="font-size:21px">' + a + '</span><span class="qp-wc-bar" aria-hidden="true"><span class="qp-bar"><i style="width:' + Math.max(a, b) + '%;background:#55595f"></i></span><span class="qp-bar qp-bar--o' + (up ? " is-up" : "") + '"><i style="width:' + Math.min(a, b) + '%"></i></span></span><span class="qp-num' + (up ? " qp-lc" : "") + '" style="font-size:25px">' + b + "</span></span>";
     } else body += '<span class="qp-wc-v qp-wc-v--t">' + meldungVerdict(e) + "</span>";
     return '<a class="qp-tile qp-tap qp-wc" href="' + qpEsc(X.routes.aktie(c.ticker)) + '"' + qpStock(ctx, c.ticker) + ' aria-label="' + qpEsc(name + ": " + meldungText(e) + (d ? ", von " + d.from + " auf " + d.to : "")) + '">' + body + "</a>";
   }
@@ -477,7 +477,7 @@
   function qpStil(ctx, p, ix, tr) {
     var count = ix && typeof ix.count === "number" ? ix.count : null, inN = tr ? (tr.entered || []).length : null, outN = tr ? (tr.exited || []).length : null;
     var logos = ctx.commonFirst((ix && ix.tickers) || []).slice(0, 3);
-    return '<a class="qp-tile qp-tap qp-stil" href="' + qpEsc(X.routes.strategy(p.profileId)) + '" data-profile="' + qpEsc(p.profileId) + '"><span class="qp-num qp-lc" style="font-size:46px">' + (count == null ? "–" : count.toLocaleString("de-DE")) + '</span>' +
+    return '<a class="qp-tile qp-tap qp-stil" href="' + qpEsc(X.routes.strategy(p.profileId)) + '" data-profile="' + qpEsc(p.profileId) + '"><span class="qp-num qp-lc" style="font-size:31.5px">' + (count == null ? "–" : count.toLocaleString("de-DE")) + '</span>' +
       '<b class="qp-b8 qp-stil-t">' + qpEsc(VM.styleName(p.profileId, p.label)) + '</b><span class="qp-xs qp-mut qp-stil-s" title="' + qpEsc(p.plain || "") + '">' + qpEsc(p.plain || String(p.label || "").split(" · ")[0]) + "</span>" +
       '<span class="qp-stil-f">' + logos.map(function (t) { return '<span class="qp-lg-s"' + qpStock(ctx, t) + ">" + U().logo(t) + "</span>"; }).join("") + '<span class="qp-f1"></span>' +
       (inN != null ? '<span class="qp-pill qp-pill--dk" title="seit gestern neu · nicht mehr erfüllt">+' + inN + " · −" + outN + "</span>" : "") + "</span></a>";
@@ -586,7 +586,7 @@
       var first = pts.length >= 2 ? pts[0] : null, ago = first ? qpDays(first.asOf, regime.asOf) : null;
       var since = first && ago > 0 ? " · vor " + ago + " Tagen " + (Math.round(first.share * 100) === Math.round(above * 100) ? "ebenfalls " : "noch ") + qpPct(first.share) : "";
       var sheetBody = '<b class="qp-sh-lage">' + qpEsc(lage) + '</b><p class="qp-sm qp-mut" style="margin:2px 0 0">' + (regime.asOf ? "Stand " + qpEsc(X.dateDe(regime.asOf)) : "") + (seen != null ? " · " + seen.toLocaleString("de-DE") + " Aktien" : "") + "</p>" +
-        (above != null ? '<div class="qp-gwrap qp-gwrap--sheet">' + qpGauge(above * 100, 280) + '<span class="qp-num qp-gnum" style="font-size:50px">' + qpPct(above) + '</span></div><p class="qp-sm qp-sec" style="text-align:center;margin:4px 0 0">der US-Aktien liegen über ihrer 200-Tage-Linie</p>' : "") +
+        (above != null ? '<div class="qp-gwrap qp-gwrap--sheet">' + qpGauge(above * 100, 280) + '<span class="qp-num qp-gnum" style="font-size:34px">' + qpPct(above) + '</span></div><p class="qp-sm qp-sec" style="text-align:center;margin:4px 0 0">der US-Aktien liegen über ihrer 200-Tage-Linie</p>' : "") +
         (regime.measures || []).filter(function (x) { return typeof x.share === "number" && x.id !== "above200"; }).map(function (x) {
           return '<div class="qp-ms qk2-measure"><div class="qp-ms-h"><b>' + qpEsc(x.label) + "</b><b>" + qpPct(x.share) + '</b></div><div class="qp-bar" style="height:10px"><i style="width:' + Math.round(x.share * 100) + '%"></i></div></div>'; }).join("") +
         (regime.matchedRule && regime.matchedRule.plain ? '<div class="qp-tile qp-ms-rule"><span class="qp-eb">Warum „' + qpEsc(lage) + "“</span><p class=\"qp-sm\" style=\"margin:8px 0 0\">" + qpEsc(regime.matchedRule.plain) + "</p></div>" : "") +
@@ -609,7 +609,7 @@
       var sm = radar.summary || {}, total = radar.cardCount;
       todayHost.replaceChildren(frag(qpSh("Heute im Markt", typeof total === "number" ? total.toLocaleString("de-DE") + " Meldungen" : "Alle Meldungen", X.routes.radar()) +
         '<div class="qp-px qp-today">' + [[sm.newStrategyMatches, "neu in einem Anlagestil", "filter=stile", "newStrategyMatches"], [sm.newHighs, "neue Jahreshochs", "filter=hoch", "newHighs"], [sm.riskRisingTickers, "Risiko steigt", "filter=faktoren", "riskRisingTickers"]].map(function (x) {
-          return '<a class="qp-tile qp-tap qp-stat vu-stat" href="' + qpEsc(X.routes.radar(x[2])) + '"><span class="qp-num qp-lc" style="font-size:34px">' + (typeof x[0] === "number" ? x[0].toLocaleString("de-DE") : "–") + '</span><span class="qp-xs qp-mut qp-b7">' + qpEsc(x[1]) + '</span><span class="qp-stat-b" data-k="' + x[3] + '"></span></a>'; }).join("") + "</div>"));
+          return '<a class="qp-tile qp-tap qp-stat vu-stat" href="' + qpEsc(X.routes.radar(x[2])) + '"><span class="qp-num qp-lc" style="font-size:25px">' + (typeof x[0] === "number" ? x[0].toLocaleString("de-DE") : "–") + '</span><span class="qp-xs qp-mut qp-b7">' + qpEsc(x[1]) + '</span><span class="qp-stat-b" data-k="' + x[3] + '"></span></a>'; }).join("") + "</div>"));
       /* Balken unter der Zahl (Prototyp bars(…, 86, 34)): dieselbe Zahl an den vorigen veröffentlichten Stichtagen, aus den
          Tagessnapshots des Radars; erst geladen, wenn die Kacheln in Sicht kommen. Unter drei Stichtagen kein Verlauf. */
       var prevDays = radar.sources && radar.sources.setup && Array.isArray(radar.sources.setup.snapshots) ? radar.sources.setup.snapshots.filter(function (d) { return typeof d === "string" && d < radar.asOf; }).slice(-4) : [];
@@ -692,7 +692,9 @@
     /* Forschung: dieselben Zahlen wie #/forschung („Marktweit geprüft“, signal-backtest-v1), immer mit Etikett. */
     /* Erst laden, wenn der Bereich in Sichtweite kommt (Rechenwerk der Studie und Studie, ~180 KB): der Start bleibt im Ladebudget. */
     function loadFor() { return ctx.loadBacktest().then(function () { return ctx.api.getBacktest("signal"); }).then(drawFor, function () {}); }
-    if (global.IntersectionObserver) { var io = new global.IntersectionObserver(function (en) { if (en.some(function (x) { return x.isIntersecting; })) { io.disconnect(); loadFor(); } }, { rootMargin: "120px 0px" }); io.observe(forHost); } else loadFor();
+    /* Wie der Verlauf oben: erst nach der ersten Bewegung der Person. Seit der Schriftabstufung (27.12.2026) ist die Seite kürzer;
+       ohne das läge der Bereich in einem hohen Fenster (390 × 1000) schon beim Start in Sichtweite und lüde ~210 KB mit. */
+    qpWhenSeen(forHost, loadFor);
     function drawFor(signal) {
       if (!signal || signal.state !== "AVAILABLE" || !global.QXEvidence) return;
       var rules = (signal.rules || []).filter(function (x) { return x.horizons && x.horizons.m6 && x.horizons.m6.baseRate && typeof x.horizons.m6.baseRate.deltaPositiveShare === "number"; })
@@ -865,6 +867,8 @@
   var ASK_SENT = { qualitaet: "Verdient gut, Bilanz und Gewinn sind solide", momentum: "Der Kurs lief besser als der Markt", "wachstum-qualitaet": "Ist gewachsen und verdient dabei gut",
     guenstig: "Niedriger Preis im Verhältnis zu Gewinn und Substanz, verglichen mit der Branche", ruhig: "Hat einen für die Branche ruhigen Kurs", setups: "Der Chart zeigt ein Setup", hoch: "Steht höchstens 3 % unter dem Jahreshoch" };
   var FACTOR_SHORT = { profitability: "Verdient gut", quality: "Solide Bilanz & Gewinne", growth: "Ist gewachsen", momentum: "Kurs lief gut", value: "Preis im Branchenvergleich", risk: "Ruhig für die Branche", revisions: "Analysten" };
+  /* Ein Wort für die schmale Wert-Kachel (scoreP); der volle Name steht daneben in der Regel. */
+  var SCORE_TAG = { profitability: "Ertrag", quality: "Bilanz", growth: "Wachstum", momentum: "Kurslauf", value: "Bewertung", risk: "Ruhe", revisions: "Analysten" };
   function ruleLine(factors, min, max) { return factors.map(function (id) { return (FACTOR_SHORT[id] || shortName(id)) + " ≥ " + min + (max < 100 ? " und ≤ " + max : ""); }).join(" · "); }
   function shortWhy(row, factorIds) { return factorIds.map(function (id) { var v = row && row[FIELD(id)]; return (FACTOR_SHORT[id] || shortName(id)) + " " + (typeof v === "number" ? Math.round(v) : "–"); }).join(" · "); }
 
@@ -1087,7 +1091,7 @@
     var second = factors[1] || (factors[0] === "quality" ? "profitability" : "quality");
     var items = (res.stocks || []).map(function (s) {
       var val = s.evidence && s.evidence[FIELD(factors[0])], v2 = s.evidence && s.evidence[FIELD(second)];
-      return { ticker: s.ticker, name: X.companyName(s), evidence: s.evidence, sub: s.ticker + " · " + FACTOR_SHORT[second] + " " + (typeof v2 === "number" ? Math.round(v2) : "–"), right: global.VUUI ? scoreP(val, FACTOR_SHORT[factors[0]].split(" ")[0]) : "" };
+      return { ticker: s.ticker, name: X.companyName(s), evidence: s.evidence, sub: s.ticker + " · " + FACTOR_SHORT[second] + " " + (typeof v2 === "number" ? Math.round(v2) : "–"), right: global.VUUI ? scoreP(val, SCORE_TAG[factors[0]] || shortName(factors[0])) : "" };
     });
     var rows = (res.stocks || []).map(function (s, i) {
       var v = VM.fromScreeningRow(s.evidence, dist), val = s.evidence && s.evidence[FIELD(factors[0])];
@@ -1592,7 +1596,7 @@
     var sorted = members.slice().sort(function (a, b) { var ea = entered.indexOf(a) >= 0, eb = entered.indexOf(b) >= 0; if (ea !== eb) return ea ? -1 : 1; return (val(b, first) || -1) - (val(a, first) || -1); });
     var short = function (id) { return VM.FACTORS[id] ? VM.FACTORS[id].name : id; };
     var row = function (t) { var v2 = val(t, second);
-      return qRow(ctx, rowBy, t, t + (second ? " · " + short(second.id) + " " + (v2 == null ? "–" : Math.round(v2)) : ""), entered.indexOf(t) >= 0 ? '<span class="qk-tag">Neu</span>' : scoreP(val(t, first), short(first.id).split(" ")[0])); };
+      return qRow(ctx, rowBy, t, t + (second ? " · " + short(second.id) + " " + (v2 == null ? "–" : Math.round(v2)) : ""), entered.indexOf(t) >= 0 ? '<span class="qk-tag">Neu</span>' : scoreP(val(t, first), SCORE_TAG[first.id] || short(first.id))); };
     var thr = p.conditions.map(function (c) {
       var x = Math.max(0, Math.min(100, Number(c.value) || 0)), up = c.operator !== "lte";
       return '<div class="qk-thr"><span>' + U.glyph(U.PROFILE.glyph[c.id] || "check", 15) + U.esc(short(c.id)) + '</span><span class="qk-thr-b" aria-hidden="true"><em style="left:' + (up ? x : 0) + "%;width:" + (up ? 100 - x : x) + '%"></em><i style="left:' + x + '%"></i></span><b>' + (up ? "ab " : "bis ") + U.esc(c.value) + "</b></div>";

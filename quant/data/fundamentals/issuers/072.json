@@ -262,9 +262,9 @@
       "cik": "0001472072",
       "name": "Concord Medical Services Holdings Ltd",
       "sic": "8011",
-      "rawFacts": 12756,
-      "mappedFacts": 2048,
-      "unmappedFacts": 10039,
+      "rawFacts": 13369,
+      "mappedFacts": 2165,
+      "unmappedFacts": 10448,
       "calendarYears": 17,
       "industry": null,
       "industryMetrics": {},
@@ -373,8 +373,8 @@
         }
       },
       "quality": {
-        "MEDIUM": 88,
-        "HIGH": 153
+        "MEDIUM": 102,
+        "HIGH": 139
       },
       "pit": {
         "state": "PIT_READY",
@@ -382,39 +382,40 @@
         "resolvedValues": 241
       },
       "qualitySummary": {
-        "rules_version": "1.0.0",
-        "total": 11097,
+        "rules_version": "1.1.0",
+        "total": 11609,
         "by_severity": {
-          "INFO": 10039,
-          "WARNING": 1058
+          "INFO": 10448,
+          "WARNING": 1161
         },
         "by_code": {
-          "CONCEPT_DISAGREEMENT": 994,
+          "CONCEPT_DISAGREEMENT": 1024,
           "PERIOD_MISMATCH": 4,
-          "RESTATEMENT_CONFLICT": 52,
+          "RESTATEMENT_CONFLICT": 125,
           "UNEXPECTED_DURATION": 7,
           "UNIT_MISMATCH": 1,
-          "UNKNOWN_CONCEPT": 10039
+          "UNKNOWN_CONCEPT": 10448
         }
       },
       "latestFiling": {
-        "accession": "0001104659-26-050692",
-        "filing_date": "2026-04-29",
-        "form": "20-F",
-        "periodic_filings": 19
+        "accession": "0001104659-26-140581",
+        "filing_date": "2026-12-23",
+        "form": "20-F/A",
+        "periodic_filings": 20,
+        "acceptance_datetime": "2026-12-23T21:03:48.000Z"
       },
       "versions": {
         "normalization_schema": "1.0.0",
-        "normalization_logic": "1.9.0",
-        "formula": "1.2.0",
+        "normalization_logic": "1.20.0",
+        "formula": "1.6.0",
         "provider_adapter": "sec-edgar-1.0.0",
-        "quality_rules": "1.0.0",
+        "quality_rules": "1.1.0",
         "metric_registry": {
           "schema_version": 1,
-          "mapping_version": "1.5.0"
+          "mapping_version": "1.12.0"
         }
       },
-      "sourceDigest": "fc06cae605ec9361cffcc25a1e96d05108e53a18735fb73bd807fa5e9c61e43b",
+      "sourceDigest": "c49ccbcd46e4af163857d8d4f25010dacb79faf634e0c40638a4abc5cdad181a",
       "issuerId": "iss_cik_0001472072"
     },
     {

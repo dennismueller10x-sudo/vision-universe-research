@@ -213,3 +213,18 @@ test("Grenzfaelle: Luecken, zu kurze Reihen, ungueltige Parameter, fehlende Spal
   assert.equal(I.compute(flat, "cci").values[39], 0);
   assert.equal(I.compute(flat, "rsi").values[39], 100);
 });
+
+// TOPS 25.12.2026 (Lauf 51696396362): 14 Reverse-Splits, split-bereinigte Altkurse bis 1e17. Die einfache laufende Summe
+// behielt deren Rundungsfehler, die SMA 50 wurde negativ (distSma50 -126,8). Fenstersummen muessen exakt bleiben.
+test("SMA und rollierende Streuung bleiben nach riesigen Altwerten exakt (Reverse-Splits, TOPS)", () => {
+  const n = 5600, v = [];
+  for (let i = 0; i < n; i++) v.push(1e17 * Math.pow(3 / 1e17, i / (n - 1)) * (1 + 0.03 * Math.sin(i)));
+  const exact = (p) => { let s = 0; for (let j = n - p; j < n; j++) s += v[j]; return s / p; };
+  for (const p of [20, 50, 150, 200]) {
+    const got = Features.sma(v, p)[n - 1];
+    assert.ok(Math.abs(got / exact(p) - 1) < 1e-9, `SMA ${p}: ${got} statt ${exact(p)}`);
+  }
+  const m = exact(20); let q = 0; for (let j = n - 20; j < n; j++) q += (v[j] - m) ** 2;
+  const sd = Features.rollingStd(v, 20)[n - 1];
+  assert.ok(Math.abs(sd / Math.sqrt(q / 20) - 1) < 1e-6, `Streuung 20: ${sd} statt ${Math.sqrt(q / 20)}`);
+});

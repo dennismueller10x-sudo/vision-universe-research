@@ -41,9 +41,63 @@
         list.reduce((p, u) => p.then(() => fetch(u, {credentials: 'same-origin', priority: 'low'}).then(r => r.ok && r.arrayBuffer()).catch(() => {})), Promise.resolve());
       }
     };
+    /* Programmcode der Produkte vorwaermen (Owner 24.12.2026, Seitenwechsel): Der erste Besuch eines Produkts wartete auf dessen
+       Skripte und Stile. Nach der ersten Nutzeraktion und Ruhe holt die Seite je Produkt die Maskenseite, das Originaldokument und dessen JS/CSS mit
+       niedriger Prioritaet, nacheinander. Mit Service Worker bleiben gestempelte Dateien (?v=<Inhaltshash>) dauerhaft im
+       Programmcache (sw.js), sonst im HTTP-Cache. Keine Daten, kein Konto; hoechstens einmal je 30 Minuten; nie bei
+       Datensparen, 2G oder 3G. shell(): Seite samt Originaldokument (auch fuer das Vorladen beim Antippen). */
+    const quiet = u => fetch(u, {credentials: 'same-origin', priority: 'low'});
+    /* Nur in einer Auslieferung (diese Datei traegt dort ?v=<Inhaltshash>): dort ist jede genannte Datei vorhanden. Ein
+       Arbeitsstand oder Testserver ohne Stempel waermt nichts vor und erzeugt so keine 404-Anfragen. */
+    const stamped = /[?&]v=[0-9a-f]{16}/.test((document.currentScript && document.currentScript.src) || '');
+    const shells = new Map();
+    const shell = path => {
+      if (!shells.has(path)) shells.set(path, quiet(path).then(r => r.ok ? r.text() : '').then(html => {
+        const m = html.match(/<script[^>]+data-content="([^"]+)"/);
+        return m ? quiet(m[1].replace(/&amp;/g, '&')).then(r => r.ok ? r.text() : '') : html;
+      }).catch(() => ''));
+      return shells.get(path);
+    };
+    const WARM_KEY = 'vu-warm-code-v1', WARM_EVERY = 1800000;
+    /* Nur die Produkte des Direktzugriffs im Menue (nav.quick weiter unten; Owner 27.12.2026), nicht alle 16 Bereiche. */
+    const WARM_PAGES = ['/discover/', '/quant/', '/technical/', '/elliott/', '/screener/', '/vorsorge/', '/portfolios/'];
+    const warmCode = async () => {
+      const c = navigator.connection;
+      if (!stamped || (c && (c.saveData || /(^|-)[23]g$/.test(c.effectiveType || '')))) return;
+      try { if (Date.now() - Number(localStorage.getItem(WARM_KEY) || 0) < WARM_EVERY) return; localStorage.setItem(WARM_KEY, String(Date.now())); } catch (_) { return; }
+      const seen = new Set(Array.from(document.querySelectorAll('script[src],link[rel="stylesheet"][href]')).map(n => n.getAttribute('src') || n.getAttribute('href')));
+      for (const page of WARM_PAGES) {
+        if (page === location.pathname || document.visibilityState === 'hidden') continue;
+        const html = await shell(page);
+        const refs = Array.from(html.matchAll(/\b(?:src|href)="(\/[^"#?]+\.(?:js|css)\?v=[0-9a-f]{16,})"/g)).map(m => m[1]).filter(u => !seen.has(u));
+        refs.forEach(u => seen.add(u));
+        for (let i = 0; i < refs.length; i += 3) await Promise.all(refs.slice(i, i + 3).map(u => quiet(u).then(r => r.ok && r.arrayBuffer()).catch(() => {})));
+      }
+    };
+    /* Antippen laedt vor (Browser ohne Speculation Rules, z. B. Safari): beim Beruehren eines Links der eigenen Herkunft holt die
+       Seite schon Maskenseite und Originaldokument; die Navigation findet beide im Cache. */
+    if (stamped && !(globalThis.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules'))) {
+      const ahead = e => {
+        const a = (e.composedPath ? e.composedPath() : [e.target]).find(n => n && n.tagName === 'A' && n.getAttribute && n.getAttribute('href'));
+        if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
+        const c = navigator.connection; if (c && c.saveData) return;
+        try { const u = new URL(a.href, location.href); if (u.origin === location.origin && u.pathname !== location.pathname && !/^\/(konto|__research)\//.test(u.pathname) && !/\.[a-z0-9]{2,5}$/i.test(u.pathname)) shell(u.pathname); } catch (_) { /* ungueltig */ }
+      };
+      addEventListener('touchstart', ahead, {passive: true, capture: true});
+      addEventListener('mousedown', ahead, {passive: true, capture: true});
+    }
     const idle = globalThis.requestIdleCallback || (fn => setTimeout(fn, 1));
     const later = () => setTimeout(() => idle(warm, {timeout: 4000}), 3000);
-    if (document.readyState === 'complete') later(); else addEventListener('load', later, {once: true});
+    /* Vorwaermen erst nach der ersten Nutzeraktion (Owner 27.12.2026, Ladezeit-Monitor 25.12.: nach load + 6 s holte jede Seite
+       den Code aller Produkte, +26 bis +40 Requests und rund 400 KB, waehrend sie ihre eigenen Daten nachlud). Ein erstes Laden
+       ohne Aktion laedt nichts nach; wer tippt, scrollt oder eine Taste drueckt, bekommt den Code in Ruhe vor dem naechsten Wechsel. */
+    const ACTIONS = ['pointerdown', 'touchstart', 'keydown', 'scroll', 'wheel'];
+    const firstAction = () => {
+      ACTIONS.forEach(t => removeEventListener(t, firstAction, {capture: true}));
+      setTimeout(() => idle(warmCode, {timeout: 8000}), 1500);
+    };
+    const laterCode = () => ACTIONS.forEach(t => addEventListener(t, firstAction, {passive: true, capture: true}));
+    if (document.readyState === 'complete') { later(); laterCode(); } else addEventListener('load', () => { later(); laterCode(); }, {once: true});
   }
   // Idempotent: im Gastbetrieb (/elliott/#/<T>) laedt das Quant-Buendel des Release die Shell ein zweites Mal mit.
   if (customElements.get && customElements.get('vu-navigation')) return;
@@ -59,7 +113,7 @@
     {id:'elliott', label:'Elliott', href:'/elliott/', icon:'elliott', claim:'Wellenstruktur', entries:[['Übersicht','/elliott/','⌂'],['Zählbar','/elliott/#/?zaehlbar=1','◬'],['Aufwärts','/elliott/#/?richtung=auf','↗'],['Abwärts','/elliott/#/?richtung=ab','↘'],['Neu und verändert','/elliott/#/?neu=1','✧'],['Suchen','/elliott/#/?suche=1','⌕']]},
     {id:'screener', label:'Screener', href:'/screener/', icon:'screener', claim:'Eigene Filter', entries:[['Übersicht','/screener/','⌂'],['Filter hinzufügen','/screener/?view=build','⧩'],['Treffer','/screener/?view=results','⌕'],['Gespeichert','/screener/?view=saved','▤'],['Watchlist','/screener/?view=watchlist','♡']]},
     {id:'vorsorge', label:'Vorsorge', href:'/vorsorge/#/', icon:'vorsorge', claim:'Sparplan und Rente', entries:[['Vorsorge Home','/vorsorge/#/','☂'],['Planer','/vorsorge/#/plan','◬'],['ETFs','/vorsorge/#/etfs','◫'],['ETF-Screener','/vorsorge/#/etfs/screen','☰'],['Mein Mix','/vorsorge/#/etfs/mix','◔'],['Portfolio','/vorsorge/#/portfolio','◎'],['Vergleichen','/vorsorge/#/vergleichen','⧩'],['Förderung','/vorsorge/#/foerderung','✧'],['Veränderungen','/vorsorge/#/monitor','≋'],['Wissen','/vorsorge/#/wissen','▤']]},
-    {id:'portfolios', label:'Portfolios', href:'/portfolios/', icon:'portfolios', claim:'Alle Musterdepots: Supertrader, Quant, KI', entries:[['Übersicht','/portfolios/','⌂'],['Supertrader','/portfolios/#/supertrader','⚑'],['Quant','/portfolios/#/quant','⧩'],['KI-Depots','/portfolios/#/ki','✧']]},
+    {id:'portfolios', label:'Portfolios', href:'/portfolios/', icon:'portfolios', claim:'Alle Musterdepots: Bericht plus Kurs, Supertrader, Quant, KI', entries:[['Übersicht','/portfolios/','⌂'],['Bericht plus Kurs','/portfolios/#/bericht','▤'],['Supertrader','/portfolios/#/supertrader','⚑'],['Quant','/portfolios/#/quant','⧩'],['KI-Depots','/portfolios/#/ki','✧']]},
     {id:'insights', label:'Insights', href:'/insights/', icon:'insights', claim:'Marktbriefing, Tagesthemen, Magazin und Reports', entries:[['Artikel','/insights/','▤'],['Marktbriefing','/insights/marktbriefing/','◆'],['Aktienmagazin','/insights/magazin/','▣'],['Reports','/insights/reports/','▥']]},
     {id:'reports', label:'Reports', href:'/reports/', icon:'reports', claim:'Eigene Listen als PDF', entries:[['Übersicht','/reports/','⌂'],['Report bauen','/reports/#/b/eyJ3byI6ImFsbCIsIkwiOnt9LCJidyI6bnVsbCwibiI6MjUsInQiOiIifQ','⧩']]},
     {id:'reels', label:'Reels', href:'/reels/', icon:'reels', claim:'Firmen in zwei Minuten verstehen', entries:[['Übersicht','/reels/','⌂'],['Musterbeispiele','/reels/#beispiele','▶'],['Reel suchen','/reels/#suche','⌕'],['So findest du sie','/reels/#finden','▤']]},
@@ -153,8 +207,8 @@
       active: loc => ({'': 'hedgefonds', investoren: 'investoren', datenbank: 'investoren', aktien: 'aktien', aktie: 'aktien', 'gruppen-kaeufe': 'gruppen', 'smart-money': 'gruppen'}[hashPart(loc, 0)] || null)},
     /* Portfolios: #/<gruppe> filtert die Uebersicht, #/<gruppe>/<id> ist ein Depot (gehoert zur Gruppe). */
     {id: 'portfolios', label: 'Portfolios', match: p => p.startsWith('/portfolios/'),
-      items: [['portfolios','Portfolios','/portfolios/#/','portfolios'],['supertrader','Supertrader','/portfolios/#/supertrader','signals'],['quant','Quant','/portfolios/#/quant','grid'],['ki','KI','/portfolios/#/ki','spark']],
-      active: loc => loc.pathname === '/portfolios/' ? ({'': 'portfolios', supertrader: 'supertrader', quant: 'quant', ki: 'ki'}[hashPart(loc, 0)] || null) : null},
+      items: [['portfolios','Portfolios','/portfolios/#/','portfolios'],['bericht','Bericht','/portfolios/#/bericht','book'],['supertrader','Supertrader','/portfolios/#/supertrader','signals'],['quant','Quant','/portfolios/#/quant','grid'],['ki','KI','/portfolios/#/ki','spark']],
+      active: loc => loc.pathname === '/portfolios/' ? ({'': 'portfolios', bericht: 'bericht', supertrader: 'supertrader', quant: 'quant', ki: 'ki'}[hashPart(loc, 0)] || null) : null},
     /* Mein Bereich (Mockups E02, E07, E08): Start /willkommen/, Ich /mein-dashboard/ (im Dock „Ich“), lokal Gemerktes
        /mein-dashboard/#/gespeichert, Konto /konto/ mit Einstellungen und Abonnement. Bestellweg (Tarife, Kuendigen), Anmeldung,
        Registrierung und Passwort tragen keine Leiste (kein Treffer in match): dort lenkt nichts ab.
@@ -525,32 +579,30 @@
      schaltet sie; sonst setzt der Kopf <html data-theme> selbst und meldet
      den Wechsel mit dem Ereignis vu-theme-change.
 
-     DUNKEL IST DER STANDARD (Owner 15.11.2026, App-Konzept 2). Die Regel steht an EINER Stelle, themeWanted():
-       - gespeicherte Wahl "light" oder "dark": gilt.
-       - nichts gespeichert (erster Besuch, kein Speicher): dunkel; die Wahl wird gespeichert, damit das Inline-Skript
-         jeder weiteren Seite sie vor dem ersten Zeichnen liest.
+     HELL IST DER STANDARD (Owner 25.12.2026: „Die App bitte auch standardmäßig auf hell umstellen“; vorher dunkel seit
+     15.11.2026). Die Regel steht an EINER Stelle, themeWanted():
+       - gespeicherte Wahl "dark" (Schalter im Menue): gilt. Gespeichertes "light" ebenso.
+       - nichts gespeichert (erster Besuch, kein Speicher): hell, unabhaengig vom Geraeteschema. Gespeichert wird nichts:
+         ein Eintrag belegt kuenftig eine Wahl; die Inline-Skripte der Seiten starten ohne Eintrag ebenfalls hell.
        - „Wie Gerät“ (Konto → Einstellungen, VUTheme.set('system')): Merker THEME_SYSTEM; das Schema folgt dem Geraet,
          der Schluessel traegt weiter "light"/"dark" (so lesen ihn alle Inline-Skripte und die Discover-Engine).
-       - Einmalige Umstellung (Merker THEME_DEFAULT): Bis 15.11.2026 hielt die erste besuchte Welt ihr Schema fest (VU3),
-         auch ohne Wahl; ein gespeichertes "light" belegt deshalb keine Wahl. Beim ersten Laden nach der Umstellung gilt
-         einmal dunkel; wer danach Hell waehlt, behaelt Hell. Automatisierte Pruefungen (navigator.webdriver) setzen das
-         Schema vor dem Laden selbst und bleiben davon ausgenommen.
-     Kein heller Blitz: dieses Skript steht auf jeder Seite synchron am Anfang von <body> und stellt um, bevor Inhalt
-     gezeichnet ist; die Inline-Skripte der Seiten starten ebenfalls dunkel. */
+       - Einmalige Umstellung (Merker THEME_DEFAULT, jetzt v3): Vom 15.11. bis 25.12.2026 schrieb der Rahmen beim ersten
+         Besuch "dark" in den Speicher, auch ohne Wahl; ein gespeichertes "dark" belegt deshalb keine Wahl. Beim ersten
+         Laden nach der Umstellung wird der Eintrag einmal entfernt (hell); wer danach Dunkel waehlt, behaelt Dunkel.
+         Automatisierte Pruefungen (navigator.webdriver) setzen das Schema vor dem Laden selbst und bleiben ausgenommen.
+     Kein dunkler Blitz: dieses Skript steht auf jeder Seite synchron am Anfang von <body> und stellt um, bevor Inhalt
+     gezeichnet ist; die Inline-Skripte der Seiten starten ebenfalls hell. */
   const THEME_KEY = 'vu-discover-theme-v1';
-  const THEME_SYSTEM = 'vu-theme-system-v1', THEME_DEFAULT = 'vu-theme-default-v2';
+  const THEME_SYSTEM = 'vu-theme-system-v1', THEME_DEFAULT = 'vu-theme-default-v3';
   const BAR = {light: '#ffffff', dark: '#08080a'};
   /* Reine Regel (Tests): store = {get(k), set(k, v|null)}, device = "light"|"dark", automated = navigator.webdriver. */
   const themeWanted = (store, device, automated) => {
     if (store.get(THEME_DEFAULT) !== '1') {
       store.set(THEME_DEFAULT, '1');
-      if (!automated && store.get(THEME_SYSTEM) !== '1') store.set(THEME_KEY, 'dark');
+      if (!automated && store.get(THEME_SYSTEM) !== '1') store.set(THEME_KEY, null);
     }
     if (store.get(THEME_SYSTEM) === '1') { if (store.get(THEME_KEY) !== device) store.set(THEME_KEY, device); return device; }
-    const v = store.get(THEME_KEY);
-    if (v === 'light' || v === 'dark') return v;
-    store.set(THEME_KEY, 'dark');
-    return 'dark';
+    return store.get(THEME_KEY) === 'dark' ? 'dark' : 'light';
   };
   const themeStore = {get: k => { try { return localStorage.getItem(k); } catch (_) { return null; } },
     set: (k, v) => { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (_) { /* ohne Speicher: je Seite */ } }};
@@ -577,8 +629,8 @@
     try { const engine = window.VUDiscover && window.VUDiscover.theme; if (engine) engine.set(d); else if (d !== currentTheme()) applyTheme(d, false); } finally { themeFollows = false; }
   };
   const themed = () => typeof document !== 'undefined' && !!document.querySelector('vu-navigation[theme-switch]');
-  /* Die oeffentliche Startseite (/, /website2/) gehoert nicht zur App: sie behaelt ihren eigenen Standard und liest nur eine
-     vorhandene Wahl (ihr Inline-Skript). */
+  /* Die oeffentliche Startseite (/, /website2/) gehoert nicht zur App: sie liest nur eine vorhandene Wahl (ihr Inline-Skript,
+     ohne Wahl ebenfalls hell) und nimmt an der einmaligen Umstellung nicht teil. */
   const publicPage = () => { const p = location.pathname; return p === '/' || p === '/index.html' || p.startsWith('/website2/'); };
   if (typeof window !== 'undefined' && themed() && !publicPage()) {
     const want = themeWanted(themeStore, deviceTheme(), !!navigator.webdriver);
@@ -593,7 +645,7 @@
     window.VUTheme = {key: THEME_KEY, mode: currentTheme,
       /* choice(): "system", solange „Wie Gerät“ gilt, sonst das gezeichnete Schema. */
       choice: () => themeStore.get(THEME_SYSTEM) === '1' ? 'system' : currentTheme(),
-      set: m => { if (m === 'system') { themeStore.set(THEME_SYSTEM, '1'); followDevice(); } else applyTheme(m === 'light' ? 'light' : 'dark', true); },
+      set: m => { if (m === 'system') { themeStore.set(THEME_SYSTEM, '1'); followDevice(); } else applyTheme(m === 'dark' ? 'dark' : 'light', true); },
       toggle: () => applyTheme(currentTheme() === 'dark' ? 'light' : 'dark', true)};
     /* Eine Wahl in Discover (eigene Einstellungen, VUDiscover.theme.set) beendet „Wie Gerät“. */
     document.addEventListener('vu-theme-change', () => { if (!themeFollows && themeStore.get(THEME_SYSTEM) === '1' && currentTheme() !== deviceTheme()) themeStore.set(THEME_SYSTEM, null); });
@@ -601,7 +653,7 @@
     // Wahl aus einem anderen Tab uebernehmen
     window.addEventListener('storage', e => {
       if (e.key !== THEME_KEY || !themed()) return;
-      const mode = e.newValue === 'light' ? 'light' : 'dark';
+      const mode = e.newValue === 'dark' ? 'dark' : 'light';
       if (mode !== currentTheme()) applyTheme(mode, false);
     });
   }
@@ -616,6 +668,7 @@
         *{box-sizing:border-box}
         header{transition:background .25s}
         :host([solid]) header{background:${t.bg};-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+        header{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
         .shell{width:min(1240px,calc(100% - 48px));margin:auto}.row{height:64px;display:flex;align-items:center;gap:8px}
         .brand{flex-shrink:0;display:flex;align-items:center;min-width:0;color:${t.ink};text-decoration:none}
         .brand img{display:block;width:clamp(150px,14vw,190px);max-width:40vw;height:auto}
@@ -689,6 +742,7 @@
         .tab:focus-visible{outline:0}.tab:focus-visible .pill{outline:2px solid ${t.outline};outline-offset:2px}
         .backdrop{position:fixed;inset:0;background:rgba(0,0,0,.6);visibility:hidden;opacity:0;transition:opacity .25s}
         .panel{position:fixed;right:0;top:0;bottom:0;width:min(440px,100vw);padding:calc(14px + env(safe-area-inset-top)) 16px calc(26px + env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;background:${t.panel};color:${t.panelInk};visibility:hidden;transform:translateX(24px);opacity:0;transition:transform .2s,opacity .2s,visibility .2s}
+        .panel{width:min(calc(440px + env(safe-area-inset-right)),100vw);padding-right:calc(16px + env(safe-area-inset-right))}
         .panel::-webkit-scrollbar{display:none}
         :host([open]) .backdrop,:host([open]) .panel{visibility:visible;opacity:1;transform:none}
         .grab{display:none;position:sticky;top:0;z-index:1;height:21px;margin:0 -16px;background:${t.panel};touch-action:none;cursor:grab}
@@ -862,6 +916,8 @@
       /* Einmaliger Hinweis am Knopf oben links (erster Besuch mit Dock). */
       let hint=null;
       const hideHint=()=>{if(hint){hint.remove();hint=null;}try{localStorage.setItem('vu-nav-kopf-hinweis','1');}catch(_){}};
+      /* Der Hinweis steht unter dem Knopf, auch wenn der Kopf auf breiten Bildschirmen mittig sitzt. */
+      const placeHint=()=>{if(hint)hint.style.left=Math.max(12,Math.round(world.getBoundingClientRect().left)-12)+'px';};
       const showHint=()=>{
         let seen=true;try{seen=localStorage.getItem('vu-nav-kopf-hinweis')==='1';}catch(_){}
         /* Prüfung 29.11.2026: Auf Aktienseiten liegen Zurück-Pfeil und „Übersicht“ des Aktienkopfs (.vu-shead) direkt unter der
@@ -870,12 +926,12 @@
         if(seen||hint||world.hidden||!this.hasAttribute('dock')||onStock())return;
         hint=document.createElement('p');hint.className='hint';hint.setAttribute('role','status');
         hint.innerHTML='<span>Hier findest du alle Bereiche.</span><button type="button" aria-label="Hinweis schließen">×</button>';
-        hint.querySelector('button').onclick=hideHint;root.querySelector('header').append(hint);
+        hint.querySelector('button').onclick=hideHint;root.querySelector('header').append(hint);placeHint();
         setTimeout(()=>{if(hint)hideHint();},9000);
         const late=setInterval(()=>{if(!hint)clearInterval(late);else if(onStock()){hint.remove();hint=null;clearInterval(late);}},300);
       };
       this.showHint=showHint;
-      window.addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit).catch(()=>{});
+      window.addEventListener('resize',()=>{fit();placeHint();});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit).catch(()=>{});
       /* Kopf deckend oder durchsichtig (Prototyp hdr()): deckend, sobald 24 px gescrollt sind oder die Seite kein
          <html data-vu-bleed> traegt. Die Reiterzeile folgt <html data-vu-tabs="inhalt"> (VUNavigation.rahmen). */
       const solid=()=>this.toggleAttribute('solid',!document.documentElement.hasAttribute('data-vu-bleed')||(window.scrollY||0)>24);
@@ -1055,7 +1111,7 @@
       for(const code of ['EUR','USD']){
         if(!preference){const a=document.createElement('a');a.href='/discover/#/settings';a.textContent=code;currency.append(a);continue;}
         const b=document.createElement('button');b.type='button';b.textContent=code;b.setAttribute('aria-pressed',String(preference.get()===code));
-        b.onclick=async()=>{if(preference.get()===code)return;b.disabled=true;try{if(code!=='EUR'&&window.VUFx.Bootstrap)await window.VUFx.Bootstrap.ensureCurrency(code);layer.setDisplayCurrency(code);}catch(_){b.disabled=false;}this.renderSettings();};currency.append(b);
+        b.onclick=async()=>{if(preference.get()===code&&preference.state().source==='USER')return;b.disabled=true;try{if(code!=='EUR'&&window.VUFx.Bootstrap)await window.VUFx.Bootstrap.ensureCurrency(code);layer.setDisplayCurrency(code);}catch(_){b.disabled=false;}this.renderSettings();};currency.append(b);
       }
       const theme=(window.VUDiscover&&window.VUDiscover.theme)||(this.hasAttribute('theme-switch')?window.VUTheme:null);
       for(const [mode,label] of [['light','Hell'],['dark','Dunkel']]){

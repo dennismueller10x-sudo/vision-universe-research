@@ -1,14 +1,19 @@
-import test from 'node:test';
+import test, { after } from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtempSync, readFileSync, rmSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { mountEuropeBeforeParisMigration } from './fixtures/europe-before-paris-migration/mount.mjs';
 import { runDiagnostics, createLedger, compareClose, ohlcPlausible, actionFields, LIMITS, PARIS, loadStored } from '../europe-marketstack-diagnostics-once.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const KEY = 'TEST-KEY-must-never-appear';
-const stored = loadStored(ROOT);
+// Eingefrorene Veroeffentlichung vor der Pariser Umstellung und vor dem Lueckenschluss (fixtures/europe-before-paris-migration):
+// live tragen die 13 Pariser Titel seit Lauf 50713021473 das Symbol X.XPAR, und die E9-Luecken (2023-06-13, 2026-09-17) sind
+// seit Lauf 50546455032 gefuellt. Der Probeplan bleibt der committete (ROOT).
+const FROZEN = mountEuropeBeforeParisMigration(); after(FROZEN.cleanup);
+const stored = loadStored(FROZEN.root);
 const json = (status, body, headers = {}) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json', 'x-ratelimit-remaining': '99', 'x-secret-other': 'x', ...headers } });
 const bar = (symbol, mic, date, close) => ({ symbol, exchange: mic, date: date + 'T00:00:00+0000', open: close, high: close * 1.01, low: close * 0.99, close, volume: 1, split_factor: 1, dividend: 0 });
 const micOf = symbol => stored.bySymbol.get(symbol)?.mic;
@@ -77,7 +82,7 @@ test('close, OHLC and action classification', () => {
 test('one run: hard caps, one fetch per gated request, private/public separation, proven mapping', async () => {
   const d = dirs(), p = provider();
   try {
-    const s = await runDiagnostics({ out: d.out, publicOut: d.publicOut, apiKey: KEY, fetchImpl: p.fetchImpl, root: ROOT, sleep: async () => {}, minIntervalMs: 0 });
+    const s = await runDiagnostics({ out: d.out, publicOut: d.publicOut, apiKey: KEY, fetchImpl: p.fetchImpl, root: ROOT, dataRoot: FROZEN.root, sleep: async () => {}, minIntervalMs: 0 });
     assert.equal(s.providerRequests.ROUTES, 45);
     assert.ok(s.providerRequests.PARIS <= LIMITS.PARIS);
     assert.equal(s.providerRequests.RESERVE, 0);
@@ -107,7 +112,7 @@ test('one run: hard caps, one fetch per gated request, private/public separation
 test('a failed request counts and is never repeated', async () => {
   const d = dirs(), p = provider({ fail500: true });
   try {
-    const s = await runDiagnostics({ out: d.out, publicOut: d.publicOut, apiKey: KEY, fetchImpl: p.fetchImpl, root: ROOT, sleep: async () => {}, minIntervalMs: 0 });
+    const s = await runDiagnostics({ out: d.out, publicOut: d.publicOut, apiKey: KEY, fetchImpl: p.fetchImpl, root: ROOT, dataRoot: FROZEN.root, sleep: async () => {}, minIntervalMs: 0 });
     assert.equal(s.requests[0].httpStatus, 500);
     assert.equal(new Set(p.calls).size === p.calls.length || p.calls.filter(c => c === p.calls[0]).length === 1, true);
     assert.equal(s.providerRequests.total, p.calls.length);
@@ -156,7 +161,7 @@ test('E9 probe: plan is fixed, one symbol per request, at most 64 requests', () 
 test('E9 probe: counts only, proven candidate needs control, ISIN, MIC and EUR', async () => {
   const d = dirs(), p = e9Provider();
   try {
-    const s = await runE9SymbolProbe({ out: d.out, publicOut: d.publicOut, apiKey: KEY, fetchImpl: p.fetchImpl, root: ROOT, sleep: async () => {}, minIntervalMs: 0 });
+    const s = await runE9SymbolProbe({ out: d.out, publicOut: d.publicOut, apiKey: KEY, fetchImpl: p.fetchImpl, root: ROOT, dataRoot: FROZEN.root, sleep: async () => {}, minIntervalMs: 0 });
     assert.equal(s.providerRequests.total, p.calls.length);
     assert.ok(p.calls.length <= 64);
     assert.equal(new Set(p.calls).size, p.calls.length, 'no request repeated');

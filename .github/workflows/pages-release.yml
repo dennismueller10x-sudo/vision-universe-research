@@ -100,7 +100,7 @@ on:
       - "Lange Kursreihen (Wochenschluss fuer 5J und Max aus der Historienablage)"
       - "Company Master — Universum, Suchindex, CIK"
       - "Quant 2.0 Product Intelligence Materialization"
-      - "Content (News, Analystenbewertungen, Hedgefonds 13F, Morning)"
+      - "Content (Marktbriefing, Analystenbewertungen, Hedgefonds 13F, Morning)"
       # Die Startseite setzt nach den Datenlaeufen ihre Abbildungswerte neu ein
       # und pusht mit dem GITHUB_TOKEN.
       - "Startseite: Werte der Produktabbildungen"
@@ -117,6 +117,9 @@ on:
       - "Europe Discover Close refresh"
       # Lueckenfuellung derselben Veroeffentlichung (Fiscal.ai), pusht ebenfalls per GITHUB_TOKEN.
       - "Europa-Kursluecken (Fiscal.ai)"
+      # ETF-Kurse (werktags 22:17 UTC, schreibt mit dem GITHUB_TOKEN nach data/live): ohne Eintrag kaemen sie erst
+      # mit dem naechsten fremden Release auf die Seite.
+      - "Vorsorge ETF-Welt (Kurse werktags, Stammdaten woechentlich)"
     types: [completed]
     branches: [main]
 

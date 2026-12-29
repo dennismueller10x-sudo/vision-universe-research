@@ -5,6 +5,8 @@
 // Depot A: dieselbe Regel wie im blinden Backtest (Ergänzung 1, Prompt v2): anonymes Paket (blind.cjs) aus den heutigen
 // committeten Daten, 4–20 Titel mit Gewichten, einmal je Monat. Depot B (Prompt B v1, nur vorwärts): dasselbe Paket plus Ticker,
 // Analysten-Konsens und Schlagzeilen. Ledger docs/research/edge2/ki/ledger-A.jsonl und ledger-B.jsonl, nur angehängt, hash-verkettet.
+// Ergänzung 3 (Owner 22.12.2026): ab der nächsten Entscheidung auch Europa-Titel (Quant Europa eligible) nach denselben Schwellen,
+// Kurse in USD über den EZB-Kurs des Tages (scripts/quant/portfolio/europe-depot-inputs.cjs). Prompts unverändert.
 //
 //   node scripts/research/edge2/ki-forward.cjs status [--depot A|B]                    -> ist diesen Monat eine Entscheidung fällig?
 //   node scripts/research/edge2/ki-forward.cjs packet --out-dir <außerhalb des Repos>   -> packet-A.json, packet-B.json (für die KI), keys.json (nicht zeigen)
@@ -17,10 +19,11 @@ const crypto = require('node:crypto');
 const ROOT = path.resolve(__dirname, '../../..');
 const B = require('./blind.cjs');
 const Close = require(path.join(ROOT, 'quant/engines/published-close.js'));
+const Europe = require(path.join(ROOT, 'scripts/quant/portfolio/europe-depot-inputs.cjs'));
 const DEPOTS = Object.freeze({ A: { id: 'EDGE2-KI-A-PAPER', ledger: path.join(ROOT, 'docs/research/edge2/ki/ledger-A.jsonl') }, B: { id: 'EDGE2-KI-B-PAPER', ledger: path.join(ROOT, 'docs/research/edge2/ki/ledger-B.jsonl') } });
 const depotOf = d => { const x = DEPOTS[d || 'A']; if (!x) throw Error('DEPOT_UNKNOWN ' + d); return x; };
 const LEDGER = DEPOTS.A.ledger, DEPOT = DEPOTS.A.id;
-const AMENDMENT = 'docs/research/edge2/ki/KI_ERGAENZUNG_2.json'; // gültige Prompts je Depot (Ergänzung 2 nach Ergänzung 1)
+const AMENDMENT = 'docs/research/edge2/ki/KI_ERGAENZUNG_3.json'; // gültige Prompts und Kandidatenmenge (Ergänzung 3 nach Ergänzung 2 und 1)
 const sha = x => crypto.createHash('sha256').update(x).digest('hex');
 const today0 = () => new Date().toISOString().slice(0, 10);
 
@@ -45,9 +48,28 @@ function promptInfo(depot) {
   const am = JSON.parse(fs.readFileSync(path.join(ROOT, AMENDMENT), 'utf8')), pr = am.prompts[depot === 'B' ? 'B' : 'A'];
   const h = sha(fs.readFileSync(path.join(ROOT, pr.file)));
   if (h !== pr.sha256) throw Error('PROMPT_CHANGED ' + pr.file);
-  return { version: pr.version, file: pr.file, sha256: h, amendmentSha256: sha(fs.readFileSync(path.join(ROOT, AMENDMENT))) };
+  return { version: pr.version, file: pr.file, sha256: h, amendment: AMENDMENT, amendmentSha256: sha(fs.readFileSync(path.join(ROOT, AMENDMENT))) };
 }
+/** Ergänzung 3: Europa-Titel gehören ab diesem Datenstand zur Kandidatenmenge (keine Rückwirkung auf frühere Datenstände). */
+function europeFrom(file = AMENDMENT) {
+  const am = JSON.parse(fs.readFileSync(path.join(ROOT, file), 'utf8'));
+  return am.appliesFrom && am.appliesFrom.decisionDateOnOrAfter ? am.appliesFrom.decisionDateOnOrAfter : null;
+}
+const europeActive = (decisionDate, from = europeFrom()) => !!from && String(decisionDate) >= from;
+/** Europa-Titel in das Panel legen (vor der Verlängerung um t+1); gleiche Felder wie ein US-Titel. */
+function addEurope(panel, { today, decisionDate, load = Europe.load } = {}) {
+  if (!europeActive(decisionDate)) return { state: 'NOT_YET_EFFECTIVE', listings: {}, counts: null };
+  const MP = require(path.join(ROOT, 'scripts/quant/portfolio/model-portfolios.cjs'));
+  const eu = load({ dataRoot: ROOT, today, decisionDate, calendar: panel.calendar, isoWeek: MP.isoWeek, ff12: MP.ff12 });
+  const have = new Set(panel.securities.map(s => s.id)), listings = {};
+  for (const s of eu.securities) if (!have.has(s.id)) { panel.securities.push(s); listings[s.id] = eu.byId.get(s.id); }
+  return { state: eu.state, listings, counts: eu.counts };
+}
+const tickerOf = (securityId, listings) => (listings && listings[securityId] && listings[securityId].ticker) || securityId.replace(/^ref_/, '');
+let EU_CLOSES = null;
+const euCloses = () => EU_CLOSES || (EU_CLOSES = Europe.publishedCloses(ROOT));
 function closeOf(securityId, today) {
+  if (Europe.EU_ID.test(securityId)) return euCloses().closeOf(securityId, today);
   const f = path.join(ROOT, 'quant/data/market/discover-series', securityId + '.json');
   if (!fs.existsSync(f)) return null;
   return Close.lastPoint(JSON.parse(fs.readFileSync(f, 'utf8')), today);
@@ -59,7 +81,9 @@ function status(today = today0(), depot = 'A') {
   return { depot, month, decisionDue: !done, entries: rows.length };
 }
 // Kontext für Depot B: Analysten-Konsens (dashboard/data/analysts) und Schlagzeilen (dashboard/data/news_feed.json).
-function contextB(securityId) {
+// Europa-Titel (Ergänzung 3): Börsenkürzel der Notierung, keine Analystendaten (wie ein US-Titel ohne Abdeckung).
+function contextB(securityId, listing = null) {
+  if (listing && listing.region === 'EUROPE') return { ticker: listing.ticker, analysts: null, news: [] };
   const ticker = securityId.replace(/^ref_/, ''), shard = ticker.slice(0, 2).toUpperCase();
   let analysts = null;
   const f = path.join(ROOT, 'dashboard/data/analysts/shards', shard + '.json');
@@ -79,6 +103,7 @@ function packet(a) {
   const MP = require(path.join(ROOT, 'scripts/quant/portfolio/model-portfolios.cjs')), MD = require(path.join(ROOT, 'scripts/quant/portfolio/model-depots.cjs'));
   const today = a.today || today0(), bench = MD.weeklySpy(today), decisionDate = bench.points.at(-1)[0];
   const panel = MP.buildPanel({ window: [bench.points[0][0], decisionDate], benchmark: bench, limit: Number(a.limit || 0) });
+  const eu = addEurope(panel, { today, decisionDate });
   // Vorwärts: die letzte Woche ist die Entscheidungswoche; t+1 gibt es noch nicht (Prüfung auf Kurs an t+1 entfällt).
   const T = panel.calendar.length;
   panel.calendar = panel.calendar.concat(['9999-12-31']);
@@ -94,10 +119,13 @@ function packet(a) {
   fs.writeFileSync(path.join(out, 'packet-A.json'), JSON.stringify({ features: r.features, path: r.path, packet: pk }) + '\n');
   // Ergänzung 2: Depot B bekommt die ersten 25 Kandidaten (zufällig gezogene Labels) mit Ticker und Analysten; Nachrichten recherchiert die Sitzung.
   const nB = JSON.parse(fs.readFileSync(path.join(ROOT, AMENDMENT), 'utf8')).prompts.B.candidates || 50;
-  const pkB = { ...pk, candidates: pk.candidates.slice(0, nB).map(c => { const x = contextB(key.labels[c.label]); return { ...c, context: { ticker: x.ticker, analysts: x.analysts } }; }) };
+  const listings = {};
+  for (const id of Object.values(key.labels)) if (eu.listings[id]) listings[id] = eu.listings[id];
+  const pkB = { ...pk, candidates: pk.candidates.slice(0, nB).map(c => { const x = contextB(key.labels[c.label], listings[key.labels[c.label]]); return { ...c, context: { ticker: x.ticker, analysts: x.analysts } }; }) };
   fs.writeFileSync(path.join(out, 'packet-B.json'), JSON.stringify({ features: r.features, path: r.path, packet: pkB }) + '\n');
-  fs.writeFileSync(path.join(out, 'keys.json'), JSON.stringify({ decisionDate, universe: rows.length, packetId: pk.packetId, packetSha256: key.packetSha256, labels: key.labels, panel: panel.meta }) + '\n');
-  console.log(JSON.stringify({ decisionDate, packetId: pk.packetId, universe: rows.length }));
+  fs.writeFileSync(path.join(out, 'keys.json'), JSON.stringify({ decisionDate, universe: rows.length, packetId: pk.packetId, packetSha256: key.packetSha256, labels: key.labels, listings, panel: panel.meta,
+    europe: { state: eu.state, inUniverse: rows.filter(x => x.s.region === 'EUROPE').length, inPacket: Object.keys(listings).length, counts: eu.counts } }) + '\n');
+  console.log(JSON.stringify({ decisionDate, packetId: pk.packetId, universe: rows.length, europe: { state: eu.state, inUniverse: rows.filter(x => x.s.region === 'EUROPE').length, inPacket: Object.keys(listings).length } }));
 }
 
 function record(a) {
@@ -116,14 +144,16 @@ function record(a) {
     research.set(r.label, (Array.isArray(r.news) ? r.news : []).filter(n => n && /^\d{4}-\d{2}-\d{2}$/.test(String(n.date)) && /^https:\/\//.test(String(n.url))).slice(0, 5)
       .map(n => ({ date: n.date, title: String(n.title || '').slice(0, 200), source: String(n.source || '').slice(0, 80), url: String(n.url).slice(0, 400) })));
   }
-  const picks = chk.problem ? [] : answer.picks.map(p => ({ label: p.label, securityId: keys.labels[p.label], ticker: keys.labels[p.label].replace(/^ref_/, ''), weight: Math.round(chk.weights[p.label] * 1e6) / 1e6, reason: String(p.reason || '').slice(0, 300),
+  const L = keys.listings || {};
+  const picks = chk.problem ? [] : answer.picks.map(p => ({ label: p.label, securityId: keys.labels[p.label], ticker: tickerOf(keys.labels[p.label], L), ...europeFields(L[keys.labels[p.label]]), weight: Math.round(chk.weights[p.label] * 1e6) / 1e6, reason: String(p.reason || '').slice(0, 300),
     ...(dep === 'B' ? { news: research.get(p.label) || [] } : {}) }));
   const row = append({ type: 'DECISION', decisionDate: keys.decisionDate, prompt: promptInfo(dep), packetId: pk.packetId, packetSha256: sha(JSON.stringify(pk)), universe: keys.universe,
     valid: !chk.problem, problem: chk.problem, attempt: Number(a.attempt || 1), count: picks.length, countReason: answer && !chk.problem ? String(answer.countReason || '').slice(0, 300) : null, picks,
     answerSha256: sha(raw), packet: pk,
     // Steuerung 06.11.: dünne News-Abdeckung für Depot B im Ledger vermerken.
     coverage: dep === 'B' ? { candidates: pk.candidates.length, withAnalysts: pk.candidates.filter(c => c.context && c.context.analysts).length, researched: research.size, withNews: [...research.values()].filter(x => x.length).length } : null,
-    research: dep === 'B' ? Object.fromEntries([...research].map(([l, n]) => [keys.labels[l].replace(/^ref_/, ''), n])) : undefined,
+    research: dep === 'B' ? Object.fromEntries([...research].map(([l, n]) => [tickerOf(keys.labels[l], L), n])) : undefined,
+    europe: keys.europe ? { state: keys.europe.state, inUniverse: keys.europe.inUniverse, inPacket: keys.europe.inPacket } : undefined,
     pricing: 'Einstieg zum Schlusskurs des nächsten Handelstags nach decisionDate (quant/data/market/discover-series über published-close.js), gehalten bis zum Einstieg der nächsten Entscheidung' }, D.ledger, D.id);
   console.log(JSON.stringify({ depot: dep, seq: row.seq, valid: row.valid, problem: chk.problem, count: picks.length, tickers: picks.map(p => p.ticker) }));
 }
@@ -137,11 +167,15 @@ function mark(a) {
     const c = closeOf(id, today);
     if (!c) { closes[id] = null; continue; }
     // Alle Schlüsse seit der ältesten Entscheidung (gleiche Reihe, also gleiche Split-Basis), damit Einstieg am Folgetag nachweisbar ist.
-    const doc = JSON.parse(fs.readFileSync(path.join(ROOT, 'quant/data/market/discover-series', id + '.json'), 'utf8'));
     const since = rows.filter(r => r.type === 'DECISION').map(r => r.decisionDate).sort()[0] || today;
+    // Europa (Ergänzung 3): Tagesschlüsse der Europa-Reihe in USD (EZB-Kurs des Tages), gleiche Form wie die US-Reihe.
+    if (Europe.EU_ID.test(id)) { const pts = euCloses().points(id, since, today); closes[id] = pts ? { last: c, points: pts } : null; continue; }
+    const doc = JSON.parse(fs.readFileSync(path.join(ROOT, 'quant/data/market/discover-series', id + '.json'), 'utf8'));
     closes[id] = { last: c, points: doc.points.filter(p => p[0] > since && p[0] <= today) };
   }
-  const row = append({ type: 'MARK', asOf: today, source: 'quant/data/market/discover-series/<securityId>.json via quant/engines/published-close.js#lastPoint', closes }, D.ledger, D.id);
+  const hasEu = [...ids].some(id => Europe.EU_ID.test(id));
+  const row = append({ type: 'MARK', asOf: today, source: 'quant/data/market/discover-series/<securityId>.json via quant/engines/published-close.js#lastPoint'
+    + (hasEu ? '; Europa: discover/data/europe/series in USD (EZB-Kurs des Tages) via scripts/quant/portfolio/europe-depot-inputs.cjs#publishedCloses' : ''), closes }, D.ledger, D.id);
   console.log(JSON.stringify({ seq: row.seq, titles: Object.keys(closes).length, missing: Object.values(closes).filter(x => !x).length }));
 }
 
@@ -183,4 +217,6 @@ function main() {
   else throw Error('COMMAND ' + a._);
 }
 if (require.main === module) main();
-module.exports = { append, ledger, status, contextB, DEPOTS };
+// Europa-Position: Börsenplatz und Notierungswährung zur Einordnung; Kurse stehen in USD (wie das Depot).
+function europeFields(l) { return l && l.region === 'EUROPE' ? { region: 'EUROPE', name: l.name || null, mic: l.mic || null, originalCurrency: l.currency || null } : {}; }
+module.exports = { append, ledger, status, contextB, DEPOTS, AMENDMENT, promptInfo, europeFrom, europeActive, addEurope, tickerOf, europeFields };

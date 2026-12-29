@@ -16,7 +16,20 @@
 #     liefert Marketstack, wird sofort umgeschaltet;
 #   - incremental (woechentlich): danach die Fiscal-Titel aktualisieren (1 Credit je Titel), aus demselben Monatsdeckel
 #     wie die Lueckenfuellung. Kein Tageslauf, keine Nebenwerte.
-# Firecrawl bleibt im Free-Tarif (1.000 Credits/Monat): Geschaeftszahlen 500 + Luecken inkl. dieser Titel 300.
+# Firecrawl bleibt im Free-Tarif (1.000 Credits/Monat): Geschaeftszahlen 500 + Luecken inkl. dieser Titel 250 (seit 22.12.2026, vorher 300; Benzinga-Analysten 180, benzinga-ratings.yml).
+#
+# Marketstack zuerst (Owner 21.12.2026, mode marketstack, nur von Hand): scripts/marketstack/europe-gap-venue-fill.mjs ruft
+# die Heimatlinie fuer die Luecken im Analysefenster erneut ab und nimmt fuer den Rest den Schluss desselben Titels an
+# einem anderen Handelsplatz (ISIN-gebunden), markiert Tage ohne Handel bei Nebenwerten und prueft Kursspruenge
+# (split_factor, Ersatzplatz). Deckel max_credits (hoechstens 20.000), Kontingentreserve 5.000. Alle Tests und die
+# Pruefung der bestehenden Veroeffentlichung laufen VOR dem ersten Credit. Fiscal nur fuer den Rest.
+#
+# Rueckverlaengerung (Owner 22.12.2026, mode rueckverlaengerung, nur von Hand, scripts/firecrawl/europe-close-extend.mjs): Titel,
+# deren Reihe fuer Quant, Technical oder Elliott zu kurz ist (INSUFFICIENT_HISTORY), bekommen aeltere Fiscal-Schluesse VOR den
+# ersten veroeffentlichten Schluss (Verhaeltnis an der Naht, Ueberlappung geprueft, Sprung an der Naht = verweigert; Herkunft in
+# provenance.fill.dates und provenance.fill.extension). 1 Credit je Titel, Lauf hoechstens 100, gemeinsamer Monatsdeckel
+# (manifest.fill.creditsByMonth). Vor dem ersten Credit: alle Tests, Pruefung der bestehenden Veroeffentlichung, Plan mit
+# Probeverlaengerung, kein laufender Geschaeftszahlen-Lauf (europe-fundamentals.yml), mindestens 1.000 freie Firecrawl-Credits.
 name: Europa-Kursluecken (Fiscal.ai)
 run-name: ${{ inputs.zeitplan && format('{0} · Takt {1}', github.workflow, inputs.zeitplan) || '' }}
 on:
@@ -27,12 +40,12 @@ on:
         type: string
         default: ''
       mode:
-        description: 'sample (nur die genannten Ticker), incremental (Titel mit neuen/offenen Luecken, dazu Fiscal-Titel) oder fiscal-admission (fehlende Indexmitglieder ueber Fiscal, einmalig)'
+        description: 'sample (nur die genannten Ticker), incremental (Titel mit neuen/offenen Luecken, dazu Fiscal-Titel), fiscal-admission (fehlende Indexmitglieder ueber Fiscal, einmalig), marketstack (Wiederabruf und Ersatzplatz bei Marketstack, kein Fiscal), guthaben (nur Firecrawl-Guthaben lesen, 0 Credits) oder rueckverlaengerung (zu kurze Reihen aus Fiscal nach hinten verlaengern, hoechstens 100 Credits)'
         type: choice
-        options: [sample, incremental, fiscal-admission]
+        options: [sample, incremental, fiscal-admission, marketstack, guthaben, rueckverlaengerung]
         default: sample
       tickers:
-        description: 'Nur bei sample: Ticker mit Komma, z. B. SAP.DE,ALV.DE'
+        description: 'Nur bei sample (bei rueckverlaengerung optional, leer = alle zu kurzen Reihen): Ticker mit Komma, z. B. SAP.DE,ALV.DE'
         type: string
         default: 'SAP.DE,ALV.DE,SIE.DE,BAS.DE,DTE.DE'
       scope:
@@ -48,6 +61,10 @@ on:
         description: 'Credit-Deckel je Kalendermonat (Summe aller Laeufe, manifest.fill.creditsByMonth)'
         type: string
         default: '700'
+      max_credits:
+        description: 'Nur bei marketstack: Marketstack-Credit-Obergrenze dieses Laufs (1-20000)'
+        type: string
+        default: '5000'
       dry_run:
         description: 'Nur Plan, kein Abruf, kein Commit'
         type: boolean
@@ -98,8 +115,10 @@ jobs:
       TICKERS: ${{ inputs.tickers }}
       SCOPE: ${{ inputs.zeitplan && 'all' || inputs.scope }}
       BUDGET: ${{ inputs.zeitplan && '100' || inputs.budget }}
-      MONTHLY_CAP: ${{ inputs.zeitplan && '300' || inputs.monthly_cap }}
+      MONTHLY_CAP: ${{ inputs.zeitplan && '250' || inputs.monthly_cap }}
       DRY_RUN: ${{ inputs.dry_run == true }}
+      MAX_CREDITS: ${{ inputs.max_credits || '5000' }}
+      EXTEND_TICKERS: ${{ inputs.mode == 'rueckverlaengerung' && inputs.tickers != 'SAP.DE,ALV.DE,SIE.DE,BAS.DE,DTE.DE' && inputs.tickers || '' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -108,18 +127,64 @@ jobs:
         with:
           node-version: '22'
       - name: Tests
-        run: node --test scripts/firecrawl/tests/europe-close-fill.test.mjs scripts/firecrawl/tests/europe-close-fill-preflight.test.mjs scripts/firecrawl/tests/europe-fiscal-close-source.test.mjs
+        # Die Fiscal-Tests laden den ganzen Europa-Stand mehrfach; mit der Standard-Heapgrenze (~2 GB) brach der Lauf
+        # 50748368705 mit „heap out of memory“ ab. Nacheinander mit 6 GB Heap (Runner 16 GB), vor jedem Credit.
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144
+        run: node --test --test-concurrency=1 scripts/firecrawl/tests/europe-close-fill.test.mjs scripts/firecrawl/tests/europe-close-fill-preflight.test.mjs scripts/firecrawl/tests/europe-fiscal-close-source.test.mjs scripts/marketstack/tests/europe-gap-venue-fill.test.mjs core/tests/europe-analysis-input.test.mjs
+      - name: Tests Rueckverlaengerung (vor jedem Credit)
+        if: env.MODE == 'rueckverlaengerung'
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144
+        run: node --test --test-concurrency=1 scripts/firecrawl/tests/europe-close-extend.test.mjs
+      # Bekannter Fehler (21.12.2026): die Pruefung der Veroeffentlichung lief erst nach dem bezahlten Abruf. Dieselben
+      # Pruefungen laufen jetzt auch vorher auf dem Ausgangsstand; scheitern sie, gibt es keinen Abruf und keinen Credit.
+      - name: Pruefung der bestehenden Veroeffentlichung (vor jedem Credit)
+        if: env.MODE == 'marketstack' || env.MODE == 'rueckverlaengerung'
+        env:
+          EUROPE_LIVE_CALENDAR_CHECK: '1'
+        run: |
+          set -euo pipefail
+          node --test core/tests/europe-discover-refresh.test.mjs core/tests/europe-session-proof.test.mjs core/tests/global-published-contract.test.mjs core/tests/discover-universe.test.mjs
+          node scripts/marketstack/europe-discover-check.mjs
+      # Firecrawl-Guthaben (0 Credits): vor jedem groesseren Fiscal-Lauf Bedarf gegen Guthaben pruefen (Owner 21.12.2026).
+      - name: Firecrawl-Guthaben lesen
+        if: env.MODE == 'guthaben'
+        env:
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+        run: node scripts/firecrawl/credit-balance.mjs
+      - name: Plan Marketstack (ohne Anbieter)
+        if: env.MODE == 'marketstack'
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144
+        run: |
+          set -euo pipefail
+          node scripts/marketstack/europe-gap-venue-fill.mjs --dry-run --max-credits="$MAX_CREDITS"
+      - name: Marketstack-Wiederabruf und Ersatzplatz
+        id: ms
+        if: env.DRY_RUN != 'true' && env.MODE == 'marketstack'
+        env:
+          MARKETSTACK_API_KEY: ${{ secrets.MARKETSTACK_API_KEY }}
+          NODE_OPTIONS: --max-old-space-size=6144
+        run: |
+          set -euo pipefail
+          if [ -z "${MARKETSTACK_API_KEY:-}" ]; then echo "::error::MARKETSTACK_API_KEY secret is not configured"; exit 1; fi
+          node scripts/marketstack/europe-gap-venue-fill.mjs --private-dir="${RUNNER_TEMP}/vu-gap-venue-private" --max-credits="$MAX_CREDITS" --report="$RUNNER_TEMP/europe-gap-venue-fill.md"
+          cat "$RUNNER_TEMP/europe-gap-venue-fill.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Remove private Marketstack responses
+        if: always() && env.MODE == 'marketstack'
+        run: rm -rf -- "${RUNNER_TEMP}/vu-gap-venue-private"
       # Plan mit Vorpruefung ohne Anbieter (Kalenderbindung, Anzeigefenster, Freigabe-Tore mit Probefuellung im Speicher):
       # scheitert sie, bricht der Lauf hier ab, vor dem Schluessel und vor dem ersten Credit (Marketstack wie Fiscal).
       - name: Plan
-        if: env.MODE != 'fiscal-admission'
+        if: env.MODE != 'fiscal-admission' && env.MODE != 'marketstack' && env.MODE != 'guthaben' && env.MODE != 'rueckverlaengerung'
         run: |
           set -euo pipefail
           node scripts/firecrawl/europe-close-fill.mjs --dry-run --mode="$MODE" --tickers="$TICKERS" --scope="$SCOPE" --budget="$BUDGET" --monthly-cap="$MONTHLY_CAP"
       # Dasselbe fuer den Fiscal-Preisweg (fiscal-admission und Wochenstand): XETR-Kalenderbindung und Freigabe-Tor der
       # Veroeffentlichung ohne neue Titel; scheitert es, wuerde der Fiscal-Schritt erst nach dem Abruf scheitern.
       - name: Plan Fiscal-Preisweg (Vorpruefung ohne Anbieter)
-        if: env.MODE != 'sample'
+        if: env.MODE != 'sample' && env.MODE != 'marketstack' && env.MODE != 'guthaben' && env.MODE != 'rueckverlaengerung'
         run: |
           set -euo pipefail
           if [ "$MODE" = "fiscal-admission" ]; then kind=admission; else kind=refresh; fi
@@ -128,7 +193,7 @@ jobs:
       # Marketstack anfragen; ein Titel, den Marketstack liefert, wird dort aufgenommen bzw. sofort umgeschaltet.
       - name: Marketstack-Pruefung (Fiscal-Titel, fehlende Indexmitglieder)
         id: marketstack
-        if: env.DRY_RUN != 'true' && env.MODE != 'sample'
+        if: env.DRY_RUN != 'true' && env.MODE != 'sample' && env.MODE != 'marketstack' && env.MODE != 'guthaben' && env.MODE != 'rueckverlaengerung'
         env:
           MARKETSTACK_API_KEY: ${{ secrets.MARKETSTACK_API_KEY }}
         run: |
@@ -144,7 +209,7 @@ jobs:
         run: rm -rf -- "${RUNNER_TEMP}/vu-fiscal-ms-private"
       - name: Abruf, Umrechnung und Neubau der Veroeffentlichung
         id: lauf
-        if: env.DRY_RUN != 'true' && env.MODE != 'fiscal-admission'
+        if: env.DRY_RUN != 'true' && env.MODE != 'fiscal-admission' && env.MODE != 'marketstack' && env.MODE != 'guthaben' && env.MODE != 'rueckverlaengerung'
         env:
           FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
         run: |
@@ -152,6 +217,50 @@ jobs:
           if [ -z "${FIRECRAWL_API_KEY:-}" ]; then echo "::error::FIRECRAWL_API_KEY secret is not configured"; exit 1; fi
           node scripts/firecrawl/europe-close-fill.mjs --mode="$MODE" --tickers="$TICKERS" --scope="$SCOPE" --budget="$BUDGET" --monthly-cap="$MONTHLY_CAP" --report="$RUNNER_TEMP/europe-close-fill.md" --ledger-out="$RUNNER_TEMP/europe-close-fill-ledger.json"
           cat "$RUNNER_TEMP/europe-close-fill.md" >> "$GITHUB_STEP_SUMMARY"
+      # Rueckverlaengerung: Plan mit Vorpruefung und Probeverlaengerung ohne Anbieter (nennt Titel und hoechstens-Credits).
+      - name: Plan Rueckverlaengerung (ohne Anbieter)
+        if: env.MODE == 'rueckverlaengerung'
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144
+        run: |
+          set -euo pipefail
+          node scripts/firecrawl/europe-close-extend.mjs --dry-run --tickers="$EXTEND_TICKERS" --budget="$BUDGET" --monthly-cap="$MONTHLY_CAP"
+      # Nicht gleichzeitig mit dem Geschaeftszahlen-Lauf (gleiches Firecrawl-Guthaben): laeuft oder wartet einer, kein Abruf.
+      - name: Kein laufender Geschaeftszahlen-Lauf
+        if: env.DRY_RUN != 'true' && env.MODE == 'rueckverlaengerung'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          busy=0
+          for st in in_progress queued waiting pending requested; do
+            n="$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/europe-fundamentals.yml/runs?status=${st}&per_page=1" --jq '.total_count')"
+            busy=$((busy + n))
+          done
+          if [ "$busy" -gt 0 ]; then echo "::error::europe-fundamentals.yml laeuft noch (${busy}); Rueckverlaengerung erst danach"; exit 1; fi
+          echo "Kein Geschaeftszahlen-Lauf aktiv"
+      # Firecrawl-Guthaben (0 Credits): nur mit mindestens 1.000 freien Credits (Owner 22.12.2026), nie nachbuchen.
+      - name: Firecrawl-Guthaben vor der Rueckverlaengerung
+        if: env.DRY_RUN != 'true' && env.MODE == 'rueckverlaengerung'
+        env:
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+        run: node scripts/firecrawl/credit-balance.mjs --need=1000
+      - name: Rueckverlaengerung (Abruf, Naht, Neubau der Veroeffentlichung)
+        id: extend
+        if: env.DRY_RUN != 'true' && env.MODE == 'rueckverlaengerung'
+        env:
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+          NODE_OPTIONS: --max-old-space-size=6144
+        run: |
+          set -euo pipefail
+          if [ -z "${FIRECRAWL_API_KEY:-}" ]; then echo "::error::FIRECRAWL_API_KEY secret is not configured"; exit 1; fi
+          node scripts/firecrawl/europe-close-extend.mjs --tickers="$EXTEND_TICKERS" --budget="$BUDGET" --monthly-cap="$MONTHLY_CAP" --report="$RUNNER_TEMP/europe-close-extend.md" --ledger-out="$RUNNER_TEMP/europe-close-extend-ledger.json"
+          cat "$RUNNER_TEMP/europe-close-extend.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Firecrawl-Guthaben nach der Rueckverlaengerung
+        if: always() && env.DRY_RUN != 'true' && env.MODE == 'rueckverlaengerung' && steps.extend.outcome != 'skipped'
+        env:
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+        run: node scripts/firecrawl/credit-balance.mjs || true
       # Fiscal-Titel: einmalige Historie (fiscal-admission) oder Wochenstand (incremental), gemeinsamer Monatsdeckel.
       - name: Fiscal-Preisweg (Indexmitglieder ohne Marketstack)
         id: fiscal
@@ -165,13 +274,13 @@ jobs:
           node scripts/firecrawl/europe-fiscal-close-source.mjs "$kind" --budget=20 --monthly-cap="$MONTHLY_CAP" --report="$RUNNER_TEMP/europe-fiscal-source.md" --ledger-out="$RUNNER_TEMP/europe-fiscal-source-ledger.json"
           cat "$RUNNER_TEMP/europe-fiscal-source.md" >> "$GITHUB_STEP_SUMMARY"
       - name: Zentrale Logos in den Europa-Katalog (Erzeuger, ohne Anfrage)
-        if: steps.fiscal.outcome == 'success' || steps.marketstack.outcome == 'success' && steps.lauf.outcome != 'failure'
+        if: steps.fiscal.outcome == 'success' || steps.ms.outcome == 'success' || steps.marketstack.outcome == 'success' && steps.lauf.outcome != 'failure'
         run: node scripts/marketstack/europe-discover-publication.mjs logos --out discover/data/europe
       - name: Globale Suche und Startseite aus der neuen Veroeffentlichung (Erzeuger)
-        if: steps.lauf.outcome == 'success' || steps.fiscal.outcome == 'success'
+        if: steps.lauf.outcome == 'success' || steps.fiscal.outcome == 'success' || steps.ms.outcome == 'success' || steps.extend.outcome == 'success'
         run: node scripts/discover/global-search-index.mjs
       - name: Pruefung der Veroeffentlichung gegen die Uhr
-        if: steps.lauf.outcome == 'success' || steps.fiscal.outcome == 'success'
+        if: steps.lauf.outcome == 'success' || steps.fiscal.outcome == 'success' || steps.ms.outcome == 'success' || steps.extend.outcome == 'success'
         env:
           EUROPE_LIVE_CALENDAR_CHECK: '1'
         run: |
@@ -180,7 +289,7 @@ jobs:
           node scripts/marketstack/europe-discover-check.mjs
       - name: Commit der Anzeige-Reihen
         id: commit
-        if: (steps.lauf.outcome == 'success' || steps.fiscal.outcome == 'success') && github.ref == 'refs/heads/main'
+        if: (steps.lauf.outcome == 'success' || steps.fiscal.outcome == 'success' || steps.ms.outcome == 'success' || steps.extend.outcome == 'success') && github.ref == 'refs/heads/main'
         # Wie der Tagesrefresh: GLOBAL.json und home.json werden nach jedem Neuaufsetzen aus dem zusammengefuehrten
         # Baum neu gebaut (Vertrag GS).
         env:
@@ -192,7 +301,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add discover/data/europe discover/data/search/GLOBAL.json discover/data/global/home.json
           if git diff --cached --quiet; then echo "Keine Aenderung"; echo "pushed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
-          git commit -m "Europa-Kursluecken: Fiscal.ai ${MODE} (Lauf ${GITHUB_RUN_ID})"
+          git commit -m "Europa-Kursluecken: ${MODE} (Lauf ${GITHUB_RUN_ID})"
           scripts/ci/push-with-retry.sh "${GITHUB_REF_NAME}"
           echo "pushed=true" >> "$GITHUB_OUTPUT"
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
@@ -215,6 +324,31 @@ jobs:
           git add discover/data/europe/manifest.json
           if git diff --cached --quiet; then echo "Nichts zu buchen"; exit 0; fi
           git commit -m "Europa-Kursluecken: Credits des gescheiterten Laufs ${GITHUB_RUN_ID} gebucht"
+          scripts/ci/push-with-retry.sh "${GITHUB_REF_NAME}"
+      # Rueckverlaengerung: Credits eines Laufs, der nach Abrufen scheitert (Abruf oder Pruefung danach), gehen in denselben
+      # Monatszaehler manifest.fill.creditsByMonth (Erzeuger europe-close-fill.mjs --record-failed, je Lauf einmal).
+      - name: Credits einer gescheiterten Rueckverlaengerung buchen
+        if: failure() && env.MODE == 'rueckverlaengerung' && steps.extend.outcome != 'skipped' && steps.commit.outputs.pushed != 'true' && github.ref == 'refs/heads/main'
+        env:
+          PUSH_REGENERATE_PATHS: "discover/data/europe/manifest.json"
+          PUSH_REGENERATE: "node scripts/firecrawl/europe-close-fill.mjs --record-failed=$RUNNER_TEMP/europe-close-extend-ledger.json --run-id=$GITHUB_RUN_ID"
+          EXTEND_OUTCOME: ${{ steps.extend.outcome }}
+        run: |
+          set -euo pipefail
+          f="$RUNNER_TEMP/europe-close-extend-ledger.json"
+          if [ ! -f "$f" ] && [ "$EXTEND_OUTCOME" = "success" ]; then
+            # Abruf gelungen, Pruefung danach gescheitert: Credits aus dem Lauf-Eintrag des (nicht committeten) Manifests.
+            node -e 'const m=require(process.argv[1]),r=(m.fill.runs||[]).filter(x=>x.mode==="rueckverlaengerung").at(-1);if(r&&r.credits>0)require("fs").writeFileSync(process.argv[2],JSON.stringify({at:r.at,mode:r.mode,credits:r.credits,failure:"VERIFY_FAILED_AFTER_FETCH"})+"\n")' "$PWD/discover/data/europe/manifest.json" "$f"
+          fi
+          if [ ! -f "$f" ]; then echo "Keine Credits verbraucht"; exit 0; fi
+          git checkout -- discover/data/europe discover/data/search/GLOBAL.json discover/data/global/home.json
+          git clean -fdq -- discover/data/europe
+          node scripts/firecrawl/europe-close-fill.mjs --record-failed="$f" --run-id="$GITHUB_RUN_ID"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add discover/data/europe/manifest.json
+          if git diff --cached --quiet; then echo "Nichts zu buchen"; exit 0; fi
+          git commit -m "Europa-Rueckverlaengerung: Credits des gescheiterten Laufs ${GITHUB_RUN_ID} gebucht"
           scripts/ci/push-with-retry.sh "${GITHUB_REF_NAME}"
       # Dasselbe fuer den Fiscal-Preisweg: Credits eines gescheiterten Fiscal-Laufs gehen in
       # manifest.fiscalSource.creditsByMonth (gemeinsamer Monatsdeckel, Erzeuger --record-failed, je Lauf einmal).

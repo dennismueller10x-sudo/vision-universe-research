@@ -12,7 +12,7 @@
     { id: 'fromHigh52w', label: 'vom 52-W-Hoch', pct: true }, { id: 'vsSma50', label: 'zur 50-Tage-Linie', pct: true }
   ];
   var COUNTRY = { DE: 'Deutschland', FR: 'Frankreich', NL: 'Niederlande', BE: 'Belgien', IT: 'Italien', ES: 'Spanien', CH: 'Schweiz', AT: 'Österreich',
-    SE: 'Schweden', DK: 'Dänemark', FI: 'Finnland', NO: 'Norwegen', LU: 'Luxemburg', IE: 'Irland', GB: 'Großbritannien', PT: 'Portugal' };
+    SE: 'Schweden', DK: 'Dänemark', FI: 'Finnland', NO: 'Norwegen', LU: 'Luxemburg', IE: 'Irland', GB: 'Großbritannien', PT: 'Portugal', JE: 'Jersey' };
   var MAX_LAG = 3; /* wie Discover: mehr als drei abgeschlossene Börsentage alt = nicht angezeigt */
 
   function h(tag, attrs, kids) {
@@ -62,7 +62,7 @@
         h('p', { text: 'Leere Felder (–) sind Absicht: Ein Wert steht nur, wenn mindestens 90 % der Börsentage im Fenster einen Schlusskurs haben ' +
           '(Kursveränderung: zusätzlich am ersten und letzten Tag; 52-Wochen-Hoch: 252 Börsentage; 50-Tage-Linie: 45 von 50 Tagen). Ein Sprung über 40 % zwischen zwei Schlüssen macht den Wert leer, weil die Kurse unbereinigt sind (möglicher Split). Lücken werden nie aufgefüllt.' }),
         stale ? h('p', { text: stale + ' Aktien sind nicht aufgeführt, weil ihr letzter Schluss mehr als drei Börsentage zurückliegt.' }) : null]),
-        h('p', { class: 'sc-legal', text: 'Quant Europa (Momentum, Risiko), Technical, Elliott und Fundamental je Titel über die Aktienseite; Supertrader führt Europa nicht. Keine Anlageempfehlung.' })]));
+        h('p', { class: 'sc-legal', text: 'Quant (sieben Faktoren und Quant Score), Technical, Elliott und Fundamental je Titel über die Aktienseite; Supertrader führt Europa nicht. Keine Anlageempfehlung.' })]));
     function draw() {
       var list = rows.filter(function (r) { return (state.country === 'ALL' || r.country === state.country) &&
         (!state.q || (r.name + ' ' + r.ticker + ' ' + r.isin).toUpperCase().indexOf(state.q) >= 0); });

@@ -95,6 +95,18 @@ test('MB-1b Redaktion: radar.karten.aus nimmt eigene Karten für einen Tag herau
   assert.ok(Engine.buildBriefing(inputs()).cards.some((c) => c.id === 'valuation'));
 });
 
+test('MB-3b Radar-Dateien: jede Karte ab 21.12.2026 kommt durch die Engine (Quellenliste, Datum, URL, Wortwahl)', () => {
+  // Am 18.12.2026 verwarf die Engine alle vier Karten still (Herausgeber nicht in THIRD_SOURCES); das fängt dieser Test vorher ab.
+  const dir = path.join(here, '..', 'radar');
+  for (const f of fs.readdirSync(dir).filter((n) => /^\d{4}-\d{2}-\d{2}\.json$/.test(n) && n >= '2026-12-21.json')) {
+    const day = f.slice(0, 10);
+    const radar = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+    const next = new Date(Date.parse(day + 'T12:00:00Z') + 86400000).toISOString().slice(0, 10) + 'T04:00:00Z';
+    const r = Engine.thirdCards(radar, day, next);
+    assert.deepEqual(r.dropped, [], f + ': ' + JSON.stringify(r.dropped));
+  }
+});
+
 test('MB-2 Frische: hängt eine Pflicht-Eingabe hinterher, entsteht kein Briefing', () => {
   const inp = inputs(); inp.series.SPY.points.pop();
   const b = Engine.buildBriefing(inp);
@@ -484,4 +496,61 @@ test("MB-0 Vorzeichen folgt dem gerundeten Wert: kein „−0,0 %“", async () 
   assert.equal(E.fmtPct(0.04), "0,0 %");
   assert.equal(E.fmtPct(-0.06), "−0,1 %");
   assert.equal(E.fmtPct(1.25, 2), "+1,25 %");
+});
+
+test('MB-22 „Woche“ zählt ab dem letzten Schluss vor dem Montag der Sitzungswoche, auch mit Feiertag', () => {
+  // SPY um Weihnachten 2026: letzter Schluss der Vorwoche 18.12.; fünf Handelstage zurück wäre der 17.12.
+  const pts = [['2026-12-15', 676], ['2026-12-16', 672], ['2026-12-17', 678], ['2026-12-18', 680], ['2026-12-21', 684], ['2026-12-22', 685], ['2026-12-23', 690], ['2026-12-24', 692.04]];
+  const m = Engine.move(pts, '2026-12-24');
+  assert.equal(m.weekFrom, '2026-12-18');
+  assert.equal(Math.round(m.week * 100) / 100, 1.77);
+  const mo = Engine.move([['2026-12-11', 670], ...pts.slice(0, 5)], '2026-12-21');
+  assert.equal(mo.weekFrom, '2026-12-18', 'am Montag ist die Woche der Tag');
+  assert.equal(mo.week, mo.d1);
+});
+
+test('MB-23 Marktbreite: Zahl der Schlusskurse auf dem 52-Wochen-Extrem, nicht „neue“ Hochs und Tiefs', () => {
+  const b = Engine.buildBriefing(inputs());
+  const c = b.cards.find((x) => x.id === 'breadth');
+  assert.equal(c.pairs[1].label, 'Schluss auf 52-Wochen-Hoch / -Tief');
+  assert.doesNotMatch(JSON.stringify([c, Engine.summary(b)]), /neue[nrs]? (52-Wochen-)?(Hochs?|Tiefs?)/);
+});
+
+test('MB-24 Kartenzahl: die Aufzählung ergibt die Summe, der Ausblick zählt mit', () => {
+  const b = Engine.buildBriefing(inputs()), kopf = (x) => Render.page(x).match(/<p>\d+ Karten:[^<]*/)[0];
+  const n = b.cards.length + 1;
+  const mit = { ...b, cards: b.cards.concat([{ id: 'agenda', type: 'AGENDA', kicker: 'Ausblick', title: 'Die nächsten Tage', agenda: { days: [], counts: {} }, source: 'x' }]) };
+  assert.ok(kopf(mit).startsWith('<p>' + n + ' Karten: ') && kopf(mit).includes(' und der Ausblick. Indizes'), kopf(mit));
+  assert.doesNotMatch(kopf(b), /Ausblick/);
+});
+
+test('MB-25 handelsfreier Tag der US-Börse (25.12.2026, 01.01.2027, Wochenende): keine Sitzung, latest.json bleibt auf der letzten echten', async () => {
+  const B = await import('../briefing/build.mjs');
+  for (const d of ['2026-12-25', '2027-01-01', '2026-12-26', '2026-12-27']) assert.equal(B.isTradingSession(d), false, d);
+  for (const d of ['2026-12-24', '2026-12-28', '2026-12-31', '2027-01-04']) assert.equal(B.isTradingSession(d), true, d);
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'mb-fei-'));
+  const data = path.join(tmp, 'data'), out = path.join(tmp, 'out');
+  const w = (base, rel, obj) => { const f = path.join(base, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, typeof obj === 'string' ? obj : JSON.stringify(obj)); };
+  const real = Engine.buildBriefing(inputs());
+  const mb = 'news/marktbriefing/';
+  w(out, mb + 'data/archive/2026-12-24.json', Object.assign({}, real, { session: '2026-12-24' }));
+  w(out, mb + 'data/archive/2026-12-25.json', Object.assign({}, real, { session: '2026-12-25' }));
+  w(out, mb + 'data/latest.json', Object.assign({}, real, { session: '2026-12-25' }));
+  w(out, mb + '2026-12-25/index.html', '<html></html>');
+  const run = (session) => {
+    w(data, '/quant/data/market/intelligence/market-pulse.json', { movers: { session, complete: true, gainers: [], losers: [] } });
+    return spawnSync(process.execPath, [path.join(root, 'products/news/briefing/build.mjs'), '--data', data, '--out', out, '--skip-if-current',
+      '--radar', path.join(tmp, 'kein-radar.json')], { encoding: 'utf8' });
+  };
+  for (const session of ['2026-12-25', '2027-01-01']) {
+    const r = run(session);
+    assert.equal(r.status, 0, r.stderr);
+    assert.match(r.stdout, /handelsfrei/);
+    assert.equal(JSON.parse(fs.readFileSync(path.join(out, mb + 'data/latest.json'))).session, '2026-12-24');
+    assert.ok(!fs.existsSync(path.join(out, mb + 'data/archive/' + session + '.json')));
+    assert.ok(!fs.existsSync(path.join(out, mb + session)));
+    assert.ok(!fs.existsSync(path.join(out, mb + 'data/archive/2026-12-25.json')));
+    assert.ok(fs.existsSync(path.join(out, mb + '2026-12-24/index.html')));
+  }
+  fs.rmSync(tmp, { recursive: true });
 });

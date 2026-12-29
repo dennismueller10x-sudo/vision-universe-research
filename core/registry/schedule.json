@@ -58,13 +58,6 @@
    "note": "hedgefonds (13F-Fristen)"
   },
   {
-   "id": "content-news",
-   "workflow": "content.yml",
-   "cron": "17 5,11,17 * * *",
-   "timer": "waker",
-   "note": "news"
-  },
-  {
    "id": "content-ratings",
    "workflow": "content.yml",
    "cron": "0 8 * * 0",
@@ -108,7 +101,15 @@
    "cron": "41 6 * * 6",
    "timer": "waker",
    "enabled": true,
-   "note": "Zeitplan-Schalter im Repo (Owner 20.12.2026, statt Repo-Variable): enabled true/false; Takt <=100 Credits je Lauf, Monatsdeckel 300."
+   "note": "Zeitplan-Schalter im Repo (Owner 20.12.2026, statt Repo-Variable): enabled true/false; Takt <=100 Credits je Lauf, Monatsdeckel 250 (seit 22.12.2026, vorher 300)."
+  },
+  {
+   "id": "benzinga-ratings",
+   "workflow": "benzinga-ratings.yml",
+   "cron": "29 7 * * 3",
+   "timer": "waker",
+   "enabled": true,
+   "note": "Analysten-Ratings (Benzinga) Delta: Takt <=60 Credits je Lauf, Monatsdeckel hart 180 (analyst_sync_log). Owner-Freigabe 22.12.2026."
   },
   {
    "id": "europe-discover-refresh",
@@ -394,7 +395,20 @@
    "workflow": "vorsorge-etf-welt.yml",
    "cron": "17 1 * * 6",
    "timer": "waker",
-   "note": "ETF-Welt woechentlich (ESMA, Emittenten, LS-X-Kurse)"
+   "note": "ETF-Welt woechentlich (ESMA, Emittenten, LS-X-Kurse)",
+   "inputs": {
+    "umfang": "voll"
+   }
+  },
+  {
+   "id": "vorsorge-etf-kurse",
+   "workflow": "vorsorge-etf-welt.yml",
+   "cron": "17 22 * * 1-5",
+   "timer": "waker",
+   "note": "ETF-Kurse werktags nach Schluss der LS Exchange (23 Uhr Berlin): NAV der Anbieter schlank, LS-Reihen nach Bedarf",
+   "inputs": {
+    "umfang": "kurse"
+   }
   },
   {
    "id": "pipeline-intraday-realtime-eur",
@@ -540,6 +554,46 @@
    "timer": "waker",
    "inputs": {
     "teil": "elliott-register"
+   }
+  },
+  {
+   "id": "research-berichte-neu",
+   "workflow": "research.yml",
+   "cron": "13 4 * * 6",
+   "timer": "waker",
+   "inputs": {
+    "teil": "berichte",
+    "phase": "neu"
+   }
+  },
+  {
+   "id": "research-mitlauf-historie",
+   "workflow": "research.yml",
+   "cron": "11 21 5 * *",
+   "timer": "waker",
+   "inputs": {
+    "teil": "berichte",
+    "phase": "historie"
+   }
+  },
+  {
+   "id": "research-mitlauf-tafel",
+   "workflow": "research.yml",
+   "cron": "23 2 6 * *",
+   "timer": "waker",
+   "inputs": {
+    "teil": "portfolio",
+    "mode": "merkmale-tafel"
+   }
+  },
+  {
+   "id": "research-mitlauf",
+   "workflow": "research.yml",
+   "cron": "23 5 6 * *",
+   "timer": "waker",
+   "inputs": {
+    "teil": "berichte",
+    "phase": "these-mitlauf"
    }
   },
   {

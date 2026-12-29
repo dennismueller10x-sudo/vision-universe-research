@@ -1,4 +1,4 @@
-import test from 'node:test';
+import test, { after } from 'node:test';
 import assert from 'node:assert/strict';
 import { generateKeyPairSync, createHash } from 'node:crypto';
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync, readdirSync } from 'node:fs';
@@ -6,10 +6,14 @@ import { tmpdir } from 'node:os';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { sealPrivateEvidence } from '../europe-live-private-archive.mjs';
+import { mountEuropeBeforeParisMigration } from './fixtures/europe-before-paris-migration/mount.mjs';
 import { compareIdentity, evaluateSealed, formatTable, tickerObject, PARIS, RUN } from '../europe-xpar-identity-offline.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
-const catalog = JSON.parse(readFileSync(join(ROOT, 'discover/data/europe/catalog.json'), 'utf8'));
+// Eingefrorener Katalog vor der Pariser Umstellung (fixtures/europe-before-paris-migration): live tragen die 13 Titel seit
+// Lauf 50713021473 das Symbol X.XPAR, die Identitaetspruefung gilt den alten Symbolen X.PA.
+const FROZEN = mountEuropeBeforeParisMigration(); after(FROZEN.cleanup);
+const catalog = JSON.parse(readFileSync(join(FROZEN.dir, 'catalog.json'), 'utf8'));
 const isinOf = sym => catalog.securities.find(s => s.listings?.find(l => l.listingId === s.primaryListingId)?.providerSymbol === sym)?.isin;
 const sha = x => createHash('sha256').update(x).digest('hex');
 const entry = (endpoint, purpose, httpStatus, body) => { const rawText = JSON.stringify(body); return { endpoint, purpose, httpStatus, bodySha256: sha(rawText), rawText }; };
@@ -69,7 +73,7 @@ test('sealed archive round trip: decrypts in temp, deletes plaintext, binds the 
     mkdirSync(join(dir, 'src')); writeFileSync(join(dir, 'src', 'responses.jsonl'), responses());
     await sealPrivateEvidence({ sourceRoot: join(dir, 'src'), out: join(dir, 'sealed'), publicKeyPath: join(dir, 'pub.pem'), ...RUN });
     const before = readdirSync(tmpdir()).filter(n => n.startsWith('vu-xpar-identity-')).length;
-    const r = await evaluateSealed({ sealed: join(dir, 'sealed'), privateKey: join(dir, 'key.pem') });
+    const r = await evaluateSealed({ sealed: join(dir, 'sealed'), privateKey: join(dir, 'key.pem'), root: FROZEN.root });
     assert.equal(r.identityProven, 13);
     assert.equal(r.runId, '41661792038');
     assert.equal(readdirSync(tmpdir()).filter(n => n.startsWith('vu-xpar-identity-')).length, before, 'plaintext removed');

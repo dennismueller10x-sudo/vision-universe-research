@@ -68,3 +68,18 @@ Ansehen: `index.html` direkt im Browser öffnen (lädt nichts nach außer Logos 
 2. „Meine Reports“ im Konto, Einstieg aus Quant, Screener, Watchlist. Kennzahlen aus `screener/engine/fields.js` statt der
    eigenen Liste in `studio.js`.
 3. Zeitvergleich exakt im Nachtlauf. 4. Report-Abo per E-Mail (Pro).
+
+## Europa gemischt (Owner 21.12.2026)
+
+Europa wird behandelt wie neu aufgenommene US-Aktien. „Alle Aktien“, die Sektoren und „Meine Watchlist“ zeigen US und Europa
+gemischt; „Alle US-Aktien“ und „Alle Europa-Aktien“ (Reiter „Europa“, europäische Indizes, Börsenländer) bleiben als Option.
+Damit ändern sich die bisherigen US-Reports auf diesen Grundmengen gewollt: Es kommen europäische Treffer dazu.
+Die Reports-Dateien stehen nicht unter UI-Schutz (scripts/quality/ui-protection.mjs#effectiveLock); eine Schutzrevision ist
+daher nicht möglich, die Änderung ist hier und im PR dokumentiert.
+
+- Eine Basis für Beträge: Kurs und Börsenwert europäischer Aktien werden für Grenzen, Sortierung und Mediane mit genau einem
+  EZB-Referenzkurs EUR/USD (europe.compare aus dem Screener-Bau, wie screener/engine/adapters.js) in US-Dollar verglichen;
+  ohne Kurs nehmen sie an Beträgen nicht teil. Angezeigt werden sie weiter in Euro. Quoten (KGV, Margen, Renditen) sind
+  währungsfrei. Die Mindestgröße 300 Mio. $ gilt umgerechnet auch für Europa.
+- Gruppiert wird gemischt nach Sektor; europäische Aktien ohne Sektor stehen unter „Sonstige“, bis die Branchenzuordnung
+  (discover/data/europe/classification.json) vorliegt.

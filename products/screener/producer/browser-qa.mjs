@@ -183,7 +183,7 @@ for (const theme of ['light', 'dark']) {
         funnel: (await page.$$eval('.sc-funnel .sc-tl-top > b', (s) => s.map((x) => x.textContent))).join(' → ')
       });
       const before = await filterState();
-      await page.click(desk ? '.sc-chip-body:has-text("Market Cap")' : '.sc-funnel .sc-tl:has-text("Market Cap")');
+      await page.click(desk ? '.sc-chip-body:has-text("Börsenwert")' : '.sc-funnel .sc-tl:has-text("Börsenwert")');
       await page.waitForSelector('.sc-sheet.is-open .sc-preset');
       await page.click('.sc-sheet.is-open .sc-preset:has-text("Mid")');
       await settle(page, 300);

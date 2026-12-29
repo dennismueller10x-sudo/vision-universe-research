@@ -10,9 +10,9 @@
   "url": "https://api.nasdaq.com/api/quote/list-type/nasdaq100",
   "format": "NASDAQ_API_JSON"
  },
- "asOf": "2026-12-19",
+ "asOf": "2026-12-26",
  "asOfSource": "FETCH_DATE",
- "fetchedAt": "2026-12-19T07:24:39.840Z",
+ "fetchedAt": "2026-12-26T07:21:44.998Z",
  "holdingsCount": 101,
  "memberCount": 100,
  "unmatchedCount": 1,
@@ -90,15 +90,6 @@
    "sourceTicker": "ALAB"
   },
   {
-   "symbol": "ALNY",
-   "securityId": "ref_ALNY",
-   "name": "Alnylam Pharmaceuticals, Inc. Common Stock",
-   "weight": null,
-   "sector": null,
-   "matched": "EXACT",
-   "sourceTicker": "ALNY"
-  },
-  {
    "symbol": "AMAT",
    "securityId": "ref_AMAT",
    "name": "Applied Materials, Inc. Common Stock",
@@ -133,6 +124,15 @@
    "sector": null,
    "matched": "EXACT",
    "sourceTicker": "AMZN"
+  },
+  {
+   "symbol": "ANT",
+   "securityId": "ref_ANT",
+   "name": "Anthropic, PBC Class A Common Stock",
+   "weight": null,
+   "sector": null,
+   "matched": "EXACT",
+   "sourceTicker": "ANT"
   },
   {
    "symbol": "APP",
@@ -261,15 +261,6 @@
    "sourceTicker": "CRWD"
   },
   {
-   "symbol": "CRWV",
-   "securityId": "ref_CRWV",
-   "name": "CoreWeave, Inc. Class A Common Stock",
-   "weight": null,
-   "sector": null,
-   "matched": "EXACT",
-   "sourceTicker": "CRWV"
-  },
-  {
    "symbol": "CSCO",
    "securityId": "ref_CSCO",
    "name": "Cisco Systems, Inc. Common Stock (DE)",
@@ -313,15 +304,6 @@
    "sector": null,
    "matched": "EXACT",
    "sourceTicker": "DDOG"
-  },
-  {
-   "symbol": "DXCM",
-   "securityId": "ref_DXCM",
-   "name": "DexCom, Inc. Common Stock",
-   "weight": null,
-   "sector": null,
-   "matched": "EXACT",
-   "sourceTicker": "DXCM"
   },
   {
    "symbol": "EXC",
@@ -387,6 +369,15 @@
    "sourceTicker": "GILD"
   },
   {
+   "symbol": "GM",
+   "securityId": "ref_GM",
+   "name": "General Motors Company Common Stock",
+   "weight": null,
+   "sector": null,
+   "matched": "EXACT",
+   "sourceTicker": "GM"
+  },
+  {
    "symbol": "GOOG",
    "securityId": "ref_GOOG",
    "name": "Alphabet Inc. Class C Capital Stock",
@@ -403,6 +394,15 @@
    "sector": null,
    "matched": "EXACT",
    "sourceTicker": "GOOGL"
+  },
+  {
+   "symbol": "HLT",
+   "securityId": "ref_HLT",
+   "name": "Hilton Worldwide Holdings Inc. Common Stock",
+   "weight": null,
+   "sector": null,
+   "matched": "EXACT",
+   "sourceTicker": "HLT"
   },
   {
    "symbol": "HON",
@@ -477,6 +477,15 @@
    "sourceTicker": "KLAC"
   },
   {
+   "symbol": "KMB",
+   "securityId": "ref_KMB",
+   "name": "Kimberly-Clark Corporation Common Stock",
+   "weight": null,
+   "sector": null,
+   "matched": "EXACT",
+   "sourceTicker": "KMB"
+  },
+  {
    "symbol": "LIN",
    "securityId": "ref_LIN",
    "name": "Linde plc Ordinary Shares",
@@ -513,13 +522,13 @@
    "sourceTicker": "MAR"
   },
   {
-   "symbol": "MCHP",
-   "securityId": "ref_MCHP",
-   "name": "Microchip Technology Incorporated Common Stock",
+   "symbol": "MDLN",
+   "securityId": "ref_MDLN",
+   "name": "Medline Inc. Class A Common Stock",
    "weight": null,
    "sector": null,
    "matched": "EXACT",
-   "sourceTicker": "MCHP"
+   "sourceTicker": "MDLN"
   },
   {
    "symbol": "MDLZ",
@@ -646,15 +655,6 @@
    "sector": null,
    "matched": "EXACT",
    "sourceTicker": "NXPI"
-  },
-  {
-   "symbol": "ODFL",
-   "securityId": "ref_ODFL",
-   "name": "Old Dominion Freight Line, Inc. Common Stock",
-   "weight": null,
-   "sector": null,
-   "matched": "EXACT",
-   "sourceTicker": "ODFL"
   },
   {
    "symbol": "ORLY",
@@ -926,11 +926,23 @@
   }
  ],
  "changes": {
-  "previousAsOf": "2026-12-12",
-  "added": [],
-  "removed": []
+  "previousAsOf": "2026-12-19",
+  "added": [
+   "ANT",
+   "GM",
+   "HLT",
+   "KMB",
+   "MDLN"
+  ],
+  "removed": [
+   "ALNY",
+   "CRWV",
+   "DXCM",
+   "MCHP",
+   "ODFL"
+  ]
  },
- "note": "NASDAQ-100: Mitgliedschaft laut Liste des Indexeigentuemers (Nasdaq, Inc. (Indexeigentuemer, Quote-API)) zum Stichtag 2026-12-19. Zuordnung zum Company Master ueber den Ticker (Trennzeichen ignoriert, nur bei Eindeutigkeit). Keine Ticker-Heuristik ueber die Mitgliedschaft selbst; nicht zuordenbare Bestandszeilen stehen unter unmatched. Indexnamen sind Marken ihrer Eigentuemer; die Datei nennt einen Fondsbestand, keine offizielle Indexliste.",
+ "note": "NASDAQ-100: Mitgliedschaft laut Liste des Indexeigentuemers (Nasdaq, Inc. (Indexeigentuemer, Quote-API)) zum Stichtag 2026-12-26. Zuordnung zum Company Master ueber den Ticker (Trennzeichen ignoriert, nur bei Eindeutigkeit). Keine Ticker-Heuristik ueber die Mitgliedschaft selbst; nicht zuordenbare Bestandszeilen stehen unter unmatched. Indexnamen sind Marken ihrer Eigentuemer; die Datei nennt einen Fondsbestand, keine offizielle Indexliste.",
  "sourcesTried": [
   "QQQ: HTTP 406 (?, 0 Bytes) https://www.invesco.com/us/financial-products/etfs/holdings/main/holdings/0?audienceType=Investor&action=download&ticker=QQQ :: ",
   "QQQM: Kopfzeile nicht gefunden (holding ticker, weight) [text/html;charset=utf-8, 440622 Bytes; Anfang: \"<!--\\n* This file is created specifically to update\\n* lang attribute in html tag and\\n* data-language attribute body tag\\n* based on the country and language\\n* in SPA pages\\n-->\\n<!DOCTYPE html>\\n<html lang=\\\"en\\\">\\n  <head><scri\"]"

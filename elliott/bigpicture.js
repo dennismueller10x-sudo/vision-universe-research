@@ -30,6 +30,8 @@
   var KIND = { IMPULSE: "Impuls", CORRECTION: "Korrektur" };
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
   function num(v) { if (typeof v !== "number" || !isFinite(v)) return "–"; var d = v >= 1000 ? 0 : v >= 100 ? 0 : v >= 10 ? 2 : 2; return v.toLocaleString("de-DE", { minimumFractionDigits: d, maximumFractionDigits: d }); }
+  /* Zone als Spanne; runden beide Grenzen auf dieselbe Zahl, steht sie einmal. */
+  function span(z) { var a = num(z.lo), b = num(z.hi); return a === b ? a : a + "–" + b; }
   function pct(v, base) { var p = (v / base - 1) * 100; return (p > 0 ? "+" : p < 0 ? "−" : "±") + Math.abs(Math.round(p)).toLocaleString("de-DE") + " %"; }
   /* Kernzone = erste noch offene Stufe; die naechste Stufe steht als „erweitert“ daneben. */
   function core(step) { var t = step.tiers.filter(function (z) { return !z.done; }); if (!t.length) t = step.tiers.slice(-1); return { lo: t[0].lo, hi: t[0].hi, ext: t[1] || null, zones: t.slice(0, 3) }; }
@@ -156,7 +158,7 @@
       zs.forEach(function (z, q) {
         g.push('<rect class="hk-zone hk-' + r.role + ' hk-z' + (q + 1) + '" x="' + x1.toFixed(1) + '" y="' + y(z.hi).toFixed(1) + '" width="' + (xEnd - x1).toFixed(1) + '" height="' + Math.max(3, y(z.lo) - y(z.hi)).toFixed(1) + '"/>');
       });
-      var z1 = zs[0], lbl = (r.role === "entry" ? "Einstieg" : r.role === "target" ? "Ziel " + r.n : r.step.disp) + " · " + num(z1.lo) + "–" + num(z1.hi);
+      var z1 = zs[0], lbl = (r.role === "entry" ? "Einstieg" : r.role === "target" ? "Ziel " + r.n : r.step.disp) + " · " + span(z1);
       /* Beschriftung links oben im Band (die Pfeile laufen nach rechts zu den Punkten), bei schmalen Bändern darüber */
       var bandH = y(z1.lo) - y(z1.hi), ly = bandH >= 18 ? y(z1.hi) + 13 : y(z1.hi) - 4;
       if (r.role !== "step" && (!narrow || opt.labels)) g.push('<text class="hk-zl" x="' + (x1 + 5).toFixed(1) + '" y="' + ly.toFixed(1) + '">' + esc(lbl) + "</text>");
@@ -215,11 +217,11 @@
   function rowsHtml(td, rows) {
     var W0 = WORDS[mode], c = td.close, h = [];
     rows.forEach(function (r) {
-      var s = r.step, range = num(r.lo) + "–" + num(r.hi) + CUR, inside = c >= r.lo && c <= r.hi;
+      var s = r.step, range = span(r) + CUR, inside = c >= r.lo && c <= r.hi;
       var dist = inside ? "Kurs liegt in der Zone" : pct(s.dir === "UP" ? r.lo : r.hi, c) + " bis " + pct(s.dir === "UP" ? r.hi : r.lo, c);
       var k = r.role === "entry" ? W0.entry : r.role === "target" ? (mode === "kursziele" ? W0.target + " " + r.n : W0.target) : "Zwischenschritt";
       var extra = r.role === "entry" && W0.guard ? '<span class="bp-sub">' + esc(W0.guard + ": " + W0.guardText + " (" + num(s.dir === "UP" ? r.hi * 1.01 : r.lo * 0.99) + CUR + ")") + "</span>" : "";
-      h.push('<li class="bp-row bp-row-' + r.role + '"><span class="bp-k">' + esc(k) + ' <b>' + esc(s.disp) + "</b></span><span class=\"bp-v num\">" + esc(range) + '</span><span class="bp-d num">' + esc(dist) + '</span><span class="bp-sub">' + esc((REL[s.rel] || "") + (s.dev ? " · Welle läuft" : "") + (r.zones && r.zones.length > 1 ? " · " + r.zones.map(function (z, q) { return "Zone " + (q + 1) + ": " + num(z.lo) + "–" + num(z.hi) + CUR + " (" + pct(s.dir === "UP" ? z.lo : z.hi, c) + ")"; }).join(" · ") : "")) + "</span>" + extra + "</li>");
+      h.push('<li class="bp-row bp-row-' + r.role + '"><span class="bp-k">' + esc(k) + ' <b>' + esc(s.disp) + "</b></span><span class=\"bp-v num\">" + esc(range) + '</span><span class="bp-d num">' + esc(dist) + '</span><span class="bp-sub">' + esc((REL[s.rel] || "") + (s.dev ? " · Welle läuft" : "") + (r.zones && r.zones.length > 1 ? " · " + r.zones.map(function (z, q) { return "Zone " + (q + 1) + ": " + span(z) + CUR + " (" + pct(s.dir === "UP" ? z.lo : z.hi, c) + ")"; }).join(" · ") : "")) + "</span>" + extra + "</li>");
     });
     var inv = td.primary.inv;
     if (inv) h.push('<li class="bp-row bp-row-inv"><span class="bp-k">' + esc(W0.invalid) + '</span><span class="bp-v num">' + esc((inv.d === "below" ? "unter " : "über ") + num(inv.p) + CUR) + '</span><span class="bp-d num">' + esc(pct(inv.p, c)) + '</span><span class="bp-sub">' + esc(inv.text || "") + "</span></li>");
@@ -239,7 +241,7 @@
     var now = (PHASE[lab] || "Welle " + lab + " läuft").replace("Welle " + lab, "Welle " + deg);
     if (cur.dir === "DOWN" && cur.kind === "IMPULSE") now = now.replace("Aufwärtsschub", "Abwärtsschub");
     var entry = rows.filter(function (r) { return r.role === "entry"; })[0], t1 = rows.filter(function (r) { return r.role === "target"; })[0];
-    var plan = (entry ? "erst " + W0.entry.replace(" laut Methode", "") + " " + num(entry.lo) + "–" + num(entry.hi) + CUR : "") + (entry && t1 ? ", dann " : "") + (t1 ? (mode === "kursziele" ? W0.target + " 1" : W0.target) + " " + num(t1.lo) + "–" + num(t1.hi) + CUR + " (" + pct(t1.step.dir === "UP" ? t1.lo : t1.hi, td.close) + ")" : "");
+    var plan = (entry ? "erst " + W0.entry.replace(" laut Methode", "") + " " + span(entry) + CUR : "") + (entry && t1 ? ", dann " : "") + (t1 ? (mode === "kursziele" ? W0.target + " 1" : W0.target) + " " + span(t1) + CUR + " (" + pct(t1.step.dir === "UP" ? t1.lo : t1.hi, td.close) + ")" : "");
     var inv = td.primary.inv ? "Schluss " + (td.primary.inv.d === "below" ? "unter " : "über ") + num(td.primary.inv.p) + CUR : "keine feste Marke";
     var rw = td.rw || null, S = td.score || null, ar = function (v) { return v > 0.15 ? "▲" : v < -0.15 ? "▼" : "◆"; };
     var R = S ? [["Relative Stärke", S.parts.rs], ["Trend", S.parts.trend], ["Momentum", S.parts.mom], ["Elliott-Plan", S.parts.elliott]].map(function (x) { return x[0] + " " + ar(x[1]); }).join(" · ")
@@ -259,14 +261,14 @@
   function headline(td, rows) {
     var e = rows.filter(function (r) { return r.role === "entry"; })[0], t = rows.filter(function (r) { return r.role === "target"; })[0], W0 = WORDS[mode];
     var tw = W0.tShort;
-    if (e && t) return (e.step.dir === "DOWN" ? "Erst runter bis " : "Erst hoch bis ") + num(e.lo) + "–" + num(e.hi) + CUR + ", dann " + tw + " " + num(t.lo) + "–" + num(t.hi) + CUR;
-    if (t) return "Welle " + t.step.disp + " – " + tw + " " + num(t.lo) + "–" + num(t.hi) + CUR;
+    if (e && t) return (e.step.dir === "DOWN" ? "Erst runter bis " : "Erst hoch bis ") + span(e) + CUR + ", dann " + tw + " " + span(t) + CUR;
+    if (t) return "Welle " + t.step.disp + " – " + tw + " " + span(t) + CUR;
     return titleOf(td);
   }
   function facts(td, rows) {
     var e = rows.filter(function (r) { return r.role === "entry"; })[0], t = rows.filter(function (r) { return r.role === "target"; })[0], inv = td.primary.inv, c = td.close;
-    return { e: e ? { v: num(e.lo) + "–" + num(e.hi), d: pct(e.step.dir === "DOWN" ? e.hi : e.lo, c) } : null,
-             t: t ? { v: num(t.lo) + "–" + num(t.hi), d: pct(t.step.dir === "UP" ? t.lo : t.hi, c), l: t.step.disp } : null,
+    return { e: e ? { v: span(e), d: pct(e.step.dir === "DOWN" ? e.hi : e.lo, c) } : null,
+             t: t ? { v: span(t), d: pct(t.step.dir === "UP" ? t.lo : t.hi, c), l: t.step.disp } : null,
              i: inv ? { v: (inv.d === "below" ? "unter " : "über ") + num(inv.p), s: inv.d === "below" ? "< " + num(inv.p) : "> " + num(inv.p) } : null,
              sc: td.score || null };
   }

@@ -223,7 +223,9 @@ test("the route builders and the legacy mapping only produce routes QXApp.parse 
   const NATIV = new Set(["chartbild", "elliott"]);
   for (const [name, [view, arg]] of Object.entries(erwartet)) {
     if (NATIV.has(name)) { assert.equal(routes[name](arg), "/elliott/#/NVDA", "X.routes." + name); continue; }
-    if (name === "aktie") { assert.equal(routes.aktie(arg), "/aktie/#/NVDA"); assert.equal(routes.aktie("BRK.B"), routes.stock("BRK.B"), "Kürzel mit Punkt bleiben in Quant"); continue; }
+    if (name === "aktie") { assert.equal(routes.aktie(arg), "/aktie/#/NVDA"); assert.equal(routes.aktie("BRK.B"), routes.stock("BRK.B"), "Kürzel mit Punkt bleiben in Quant");
+      /* Europa wie US (Owner 22.12.2026): Rangliste, Beobachtungsliste und Suche führen auf /aktie/#/<securityId>. */
+      assert.equal(routes.aktie("ref_SAP_DE_XETR"), "/aktie/#/ref_SAP_DE_XETR"); assert.equal(routes.stock("ref_SAP_DE_XETR"), "#/aktie/ref_SAP_DE_XETR"); continue; }
     assert.equal(parse(routes[name](arg)).view, view, "X.routes." + name + " -> " + routes[name](arg));
     /* Ohne Wert muss nur eine Route ohne Pflichtwert funktionieren. */
     if (!["stock", "technical", "fundamentals", "chartbild", "elliott", "chart"].includes(name)) {

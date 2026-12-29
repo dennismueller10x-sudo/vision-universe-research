@@ -103,7 +103,7 @@ Stabile Schnittstelle der Technical-Produktwelt für Frontend, `/screener/`, DQ 
 ## Spalten
 
 <!-- contract:columns:start -->
-technical-screener-contract-1.3.0, 165 Spalten.
+technical-screener-contract-1.3.0, 169 Spalten.
 
 | Spalte | Typ | null | Werte | Bedeutung |
 |---|---|---|---|---|
@@ -146,6 +146,7 @@ technical-screener-contract-1.3.0, 165 Spalten.
 | `choppiness14` | num | ja | 0 … ∞ | Choppiness Index 14 (unter 38,2 Trend, über 61,8 seitwärts) |
 | `close` | num | ja | 0 … ∞ | Schlusskurs (USD) |
 | `cmf20` | num | ja | −1 … 1 | Chaikin Money Flow 20 (−1 bis 1) |
+| `co` | string | ja |  | Land der Börse (Europa, ISO 3166) (optional) |
 | `connorsRsi` | num | ja | 0 … 100 | Connors RSI (3/2/100) |
 | `crossAboveSma200Days` | int, Prüfraum `sma200CrossWindow` | ja | 0 … ∞ | Tage seit Schluss über SMA 200 gekreuzt |
 | `crossAboveSma200Days@1M` | int, Prüfraum `sma200CrossWindow@1M` | ja | 0 … ∞ | Monate seit Schluss über die 10-Monats-Linie gekreuzt |
@@ -153,6 +154,8 @@ technical-screener-contract-1.3.0, 165 Spalten.
 | `crossBelowSma200Days` | int, Prüfraum `sma200CrossWindow` | ja | 0 … ∞ | Tage seit Schluss unter SMA 200 gekreuzt |
 | `crossBelowSma200Days@1M` | int, Prüfraum `sma200CrossWindow@1M` | ja | 0 … ∞ | Monate seit Schluss unter die 10-Monats-Linie gekreuzt |
 | `crossBelowSma200Days@1W` | int, Prüfraum `sma200CrossWindow@1W` | ja | 0 … ∞ | Wochen seit Schluss unter die 40-Wochen-Linie gekreuzt |
+| `cur` | enum | ja | EUR | Währung der Kurse, wenn nicht USD (Europa: EUR) (optional) |
+| `d` | string | ja |  | Börsenkürzel zur Anzeige (Europa: SAP.DE) (optional) |
 | `deathCrossDays` | int, Prüfraum `smaCrossWindow` | ja | 0 … ∞ | Tage seit Death Cross (SMA 50 kreuzt SMA 200 abwärts) |
 | `distChandelierLong` | pct | ja | −1 … ∞ | Abstand zum Chandelier-Stop (lang, 22/3) |
 | `distEma200` | pct | ja | −1 … ∞ | Abstand zur EMA 200 |
@@ -210,6 +213,7 @@ technical-screener-contract-1.3.0, 165 Spalten.
 | `relVol` | num | ja | 0 … ∞ | Relatives Volumen (zum 20-Tage-Median) |
 | `relVol@1M` | num | ja | 0 … ∞ | Relatives Monatsvolumen (zum 20-Monats-Median) |
 | `relVol@1W` | num | ja | 0 … ∞ | Relatives Wochenvolumen (zum 20-Wochen-Median) |
+| `rg` | enum | ja | EU | Region, wenn nicht USA (Regionsfilter) (optional) |
 | `roc126` | pct | ja | −1 … ∞ | Kursänderung 126 Tage (ROC, 6 Monate) |
 | `roc126@1M` | pct | ja | −1 … ∞ | Kursänderung 6 Monate (ROC) |
 | `roc126@1W` | pct | ja | −1 … ∞ | Kursänderung 26 Wochen (ROC) |

@@ -18,7 +18,8 @@
  * Aufruf (Schluessel nur in GitHub Actions):
  *   node scripts/marketstack/europe-benchmark.mjs --out discover/data/europe [--dry-run] [--now=ISO]
  */
-import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { readFile, writeFile, mkdir, mkdtemp, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
 import { existsSync } from "node:fs";
 import { join, dirname, resolve } from "node:path";
 import { createHash } from "node:crypto";
@@ -78,10 +79,19 @@ export async function run({ root = ROOT, out, now = new Date().toISOString(), ap
   if (dryRun) return { ...report, plan: { pages: previous ? BENCHMARK.dailyPages : BENCHMARK.initialPages } };
   if (!apiKey) throw Error("MARKETSTACK_API_KEY fehlt");
   const { createAuditAdapter } = require("../../providers/marketstack/audit-adapter.js");
-  const api = createAuditAdapter({ apiKey, fetchImpl, maxRetries: 1, timeoutMs: 90000, cacheTtlMs: 0 });
+  // Gemeinsame Credit-Abrechnung wie im Refresh: ohne sie verweigert der Client jede Anfrage (budgetUnverified).
+  // Die Abrechnungsdatei liegt privat im Temp-Verzeichnis, nie in der öffentlichen Ausgabe.
+  const { createEuropeBudget } = await import("./europe-credits.mjs");
+  const pages = previous ? BENCHMARK.dailyPages : BENCHMARK.initialPages, maxCredits = (pages + 1) * 2;
+  const priv = await mkdtemp(join(tmpdir(), "vu-europe-benchmark-"));
+  const budget = createEuropeBudget(join(priv, "credits.json"), { maxCredits, targetCredits: maxCredits, hardCap: maxCredits, runId: "europe-benchmark-" + now.slice(0, 10) });
+  const api = createAuditAdapter({ apiKey, fetchImpl, sharedBudget: budget, maxCredits, maxRequests: maxCredits, maxRetries: 1, timeoutMs: 90000, cacheTtlMs: 0 });
   const p = BENCHMARK.proxy;
-  const res = await api.getHistoricalEOD({ securityId: "benchmark:DAX", listingId: "marketstack:XETR:" + p.providerSymbol, providerTicker: p.providerSymbol, mic: p.mic, currency: p.currency, isin: p.isin },
+  let res;
+  try {
+    res = await api.getHistoricalEOD({ securityId: "benchmark:DAX", listingId: "marketstack:XETR:" + p.providerSymbol, providerTicker: p.providerSymbol, mic: p.mic, currency: p.currency, isin: p.isin },
     { from, to, limit: 1000, maxPages: previous ? BENCHMARK.dailyPages : BENCHMARK.initialPages });
+  } finally { budget.close(); await rm(priv, { recursive: true, force: true }); }
   report.requests = res.pages ?? res.rawPages?.length ?? 1;
   if (!res.ok) { report.reasons.push("PROVIDER_" + String(res.reason || "REQUEST_FAILED")); return report; }
   const rows = (res.data || []).map((o) => o.normalized || o).map((n) => ({ providerTicker: n.providerTicker, providerExchange: n.providerExchange, currency: n.currency, date: n.tradingDate, close: n.close }));

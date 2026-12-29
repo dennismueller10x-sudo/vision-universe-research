@@ -736,7 +736,7 @@ Object.defineProperty(window,'QXPages',{configurable:true,set(pages){
   } else {
   await page.locator('#qx-main h1').filter({hasText:'Jeden Tag sehen, was sich verändert.'}).waitFor();
   await page.locator('#qx-main .q-hero-lead').filter({hasText:'wie oft das früher besser lief als der Markt'}).waitFor();
-  await page.locator('#qx-main .q-intro-note').filter({hasText:'Quant beobachtet über 6.000 US-Aktien nach festen Regeln'}).waitFor();
+  await page.locator('#qx-main .q-intro-note').filter({hasText:'Quant beobachtet über 5.000 US-Aktien nach festen Regeln'}).waitFor();
   }
   checks.push({view:'render-failure-recovery',width,pass:true});
  });

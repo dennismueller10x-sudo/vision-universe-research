@@ -42,7 +42,7 @@
   var EVENT_TYPES = [
     { id: "SETUP_CONFIRMED", source: "SETUP", tone: "up", rank: 1, label: "Setup bestätigt", plain: "Alle Bedingungen der Stufe „bestätigt“ sind am Stichtag erfüllt." },
     { id: "SETUP_NEW", source: "SETUP", tone: "up", rank: 2, label: "Neues Setup", plain: "Ein vollständiges Setup ist entstanden; der Auslöser fehlt noch." },
-    { id: "STRATEGY_MATCH_NEW", source: "STRATEGY", tone: "up", rank: 3, label: "Neu in einer Strategie", plain: "Die Aktie erfüllt jetzt alle Bedingungen eines Anlagestils." },
+    { id: "STRATEGY_MATCH_NEW", source: "STRATEGY", tone: "up", rank: 3, label: "Neu in einem Anlagestil", plain: "Die Aktie erfüllt jetzt alle Bedingungen eines Anlagestils." },
     { id: "NEW_52W_HIGH", source: "MARKET", tone: "up", rank: 4, label: "Neues 52-Wochen-Hoch", plain: "Das Tageshoch liegt auf oder über dem höchsten Kurs der letzten 52 Wochen." },
     { id: "MOMENTUM_IMPROVED", source: "SIGNAL", tone: "up", rank: 5, label: "Momentum verbessert", plain: "Die Kursentwicklung über 6 Monate ist wieder positiv." },
     { id: "TREND_UP", source: "SIGNAL", tone: "up", rank: 6, label: "Über der langfristigen Linie", plain: "Der Kurs liegt wieder über seinem langfristigen Durchschnitt." },

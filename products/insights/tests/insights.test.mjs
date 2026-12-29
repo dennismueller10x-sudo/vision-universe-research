@@ -94,7 +94,8 @@ test('IN-7 · automatisch veröffentlichte Artikel: mindestens drei Quellen, App
     assert.ok(['redaktion', 'automatisch', undefined].includes(a.pruefung), `${a.slug}: pruefung ist redaktion oder automatisch`);
     if (a.pruefung !== 'automatisch') continue;
     assert.ok(a.quellen.length >= 3, `${a.slug}: automatisch braucht mindestens drei Quellen`);
-    assert.ok(a.ticker.every((t) => (a.appScreens?.[t]?.length ?? 0) >= 2), `${a.slug}: App-Screens fehlen (products/insights/screens.mjs)`);
+    // Europa-Aktien (region EUROPE): App-Screens nur, wenn die Aktienseite sie zeigt (screens.mjs prüft das); dann aber mindestens zwei.
+    assert.ok(a.ticker.every((t) => { const n = a.appScreens?.[t]?.length ?? 0; return n >= 2 || (n === 0 && a.daten?.aktien?.[t]?.region === 'EUROPE'); }), `${a.slug}: App-Screens fehlen (products/insights/screens.mjs)`);
     assert.ok(a.abschnitte.some((s) => s.daten), `${a.slug}: Abschnitt "Was unsere Daten zeigen" fehlt`);
     if (a.zitat) assert.match(a.zitat.von, /,/, `${a.slug}: Zitat braucht Sprecher und Medium`);
     if (a.bild.typ !== 'app') assert.ok(a.bild.quelle, `${a.slug}: Pressebild ohne Bildnachweis`);
@@ -157,7 +158,7 @@ test('IN-8 · News-Start nach Prototyp „App-Konzept 2“ (#news): Titelbild, R
     assert.deepEqual([...html.matchAll(/<script[^>]*\bsrc="([^"]+)"/g)].map((m) => m[1].replace(/\?.*$/, '')), ['/assets/site-navigation.js', '/insights/news.js'], rel);
     assert.match(html, /<script src="\/insights\/news\.js\?v=[^"]+" defer><\/script>/, rel);
     assert.ok(html.includes(`<link rel="stylesheet" href="/assets/vu-ui.css?v=${VUUI.VERSION}">`), `${rel}: Marke der Bausteine`);
-    assert.ok(html.includes('<meta name="theme-color" content="#08080a">') && html.includes('data-vu-tabs="inhalt"'), `${rel}: dunkler Standard, Reiter im Inhalt`);
+    assert.ok(html.includes('<meta name="theme-color" content="#ffffff">') && html.includes('var w="light";try{var v=localStorage.getItem("vu-discover-theme-v1");if(v==="dark"||v==="light")w=v;}') && html.includes('data-vu-tabs="inhalt"'), `${rel}: heller Standard (gespeicherte Wahl gilt), Reiter im Inhalt`);
     assert.equal((html.match(/<a class="vu-next" /g) || []).length, 1, `${rel}: eine „Weiter“-Karte am Seitenende`);
     assert.ok(html.includes('data-in-hinweise>Daten &amp; Hinweise</a>'), `${rel}: „Daten & Hinweise“ am Seitenende`);
     assert.deepEqual([...html.matchAll(/<nav class="in-tabs"[^>]*>(.*?)<\/nav>/g)].map((m) => m[1].replace(/<[^>]+>/g, '|')), ['|Heute||Magazin||Kurz erklärt||Reports|'], rel);

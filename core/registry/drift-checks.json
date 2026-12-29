@@ -73,6 +73,18 @@
    ],
    "timeoutMinutes": 20,
    "befund": "Gate der Discover-CI (ci.yml, Der Build ist reproduzierbar): nur meta.json traegt einen Zeitstempel."
+  },
+  {
+   "id": "europe-classification",
+   "label": "Europa Sektor und Branche (SIC wie US)",
+   "domain": "europeClassification",
+   "producer": "scripts/discover/build-europe-classification.mjs",
+   "command": ["node", "scripts/discover/build-europe-classification.mjs"],
+   "paths": ["discover/data/europe/classification.json"],
+   "ignoreKeys": [],
+   "ignoreFiles": [],
+   "timeoutMinutes": 2,
+   "befund": "21.12.2026: neue gepflegte Zuordnung; das Artefakt muss der Quelle discover/config/europe-classification.json folgen."
   }
  ],
  "notReproducible": {
@@ -91,6 +103,8 @@
   "fundamentalsConsumer": "NETZ: SEC-Abruf.",
   "indexMembership": "NETZ: Indexanbieter.",
   "companyNames": "NETZ: Wikidata und SEC.",
+  "berichteScore": "R2: rechnet auf der Forschungstafel, die nur privat in R2 liegt.",
+  "berichtKurs": "R2: rechnet auf der Forschungstafel, die nur privat in R2 liegt.",
   "kiDepots": "ZEIT: rechnet auf dem Marktstand des Tages.",
   "modelDepots": "R2: rechnet auf Langreihen aus R2.",
   "backtestResearch": "R2: rechnet auf Langreihen aus R2.",
@@ -102,13 +116,14 @@
   "supertrader-sf8-candidates": "R2: Kandidaten aus Langreihen in R2.",
   "supertrader-paper-2027-log": "LOG: anhaengendes Protokoll, kein Neubau.",
   "marketPulse": "NETZ: Multi-Asset-Abruf.",
-  "news": "NETZ: Nachrichtenquellen.",
   "marktbriefing": "NETZ: Marktdaten des Tages, liegt im Datenzweig.",
   "analystRatings": "NETZ: Anbieterabruf.",
   "analystConsensus": "NETZ: Anbieterabruf.",
   "europeDiscoverDisplay": "NETZ: Marktdatenanbieter und R2.",
   "europeEsefFacts": "NETZ: amtliche Register.",
+  "europeOfficialFacts": "NETZ: amtliche Register.",
   "europeFundamentals": "NETZ: Fiscal.ai ueber Firecrawl (kostenpflichtig, Credits).",
+  "europeEarningsCalendar": "NETZ: Fiscal.ai-Terminkalender ueber Firecrawl (kostenpflichtig, Credits); die Schaetzung rechnet relativ zum Laufdatum.",
   "europeQuant": "ZEIT: Eignung (Aktualitaet, Handelskalender) rechnet relativ zum Laufzeitpunkt; ohne festes --now nicht reproduzierbar.",
   "globalDiscoverUniverse": "ABGELEITET: Teil des Discover-Baus (Pruefung discover).",
   "industryClassificationHistory": "NETZ: SEC-Abruf.",

@@ -370,7 +370,7 @@ test("EF-13 · Aufgegebene Bereiche: Nettogewinn und Gewinn je Aktie aus fortgef
   assert.equal(a.annual.net_income.at(-1)[6], 1, "als abgeleitet markiert");
   assert.ok(Math.abs(a.annual.eps_diluted.at(-1)[3] - ni / 1200e6) < 1e-9);
   assert.equal(a.adjustments.continuingOperations.explicit, 1);
-  assert.equal(a.versions.mapping, "fiscal-fundamentals-1.2.0");
+  assert.equal(a.versions.mapping, "fiscal-fundamentals-1.3.0");
   /* 2. Ohne Zeile, Vorzeichen kippt und Abweichung > 10 % des Umsatzes: Gewinn nach Steuern (Vorsteuer - |Steuern|). */
   const b = Fiscal.toConsumerBundle(mitAufgegebenemBereich(company(), 2025, { disc: -3 * ni, explicitLine: false }), {});
   const rev = b.annual.revenue.at(-1)[3];
@@ -380,13 +380,30 @@ test("EF-13 · Aufgegebene Bereiche: Nettogewinn und Gewinn je Aktie aus fortgef
   /* 3. Kleine Abweichung (Minderheiten) oder gleiches Vorzeichen: unveraendert, wie Fiscal es liefert. */
   const c = Fiscal.toConsumerBundle(mitAufgegebenemBereich(company(), 2025, { disc: -0.5 * ni, explicitLine: false }), {});
   assert.ok(Math.abs(c.annual.net_income.at(-1)[3] - 0.5 * ni) < 1);
-  assert.deepEqual(c.adjustments.continuingOperations, { explicit: 0, estimated: 0 });
+  assert.deepEqual(c.adjustments.continuingOperations, { explicit: 0, estimated: 0, already: 0, unverified: 0 });
   /* Die Projektion zeigt den Gewinn, nicht den Verlust aus dem Verkauf. */
   const p = project({ statements: mitAufgegebenemBereich(company({ quarters: false }), 2025, { disc: -3 * ni, explicitLine: false }), sec: { securityId: "ref_LONN_SW_XSWX", ticker: "LONN.SW", name: "Lonza" },
     companyKey: "XSWX_LONN", price: { price: { value: 100, date: "2026-12-18", currency: "EUR" }, range: null }, today: "2026-12-19", generatedAt: "t" });
   assert.ok(p.geschaeftszahlen.gewinnTTM > 0, "kein Verlust aus dem verkauften Bereich");
   assert.equal(p.geschaeftszahlen.kgvStatus, "CALCULATED");
-  assert.equal(p.fetch.mapping, "fiscal-fundamentals-1.2.0");
+  assert.equal(p.fetch.mapping, "fiscal-fundamentals-1.3.0");
+});
+
+test("EF-13b · Kein doppelter Abzug: schon fortgefuehrter Nettogewinn bleibt (Friwo 2025), doppelt enthaltene Zeile (DSM-Firmenich 2025)", () => {
+  const eins = (ni, disc, eps, sh, pre, tax, id = "net_income_from_discontinued_operations") => {
+    const mv = { [IS + "total_revenues"]: val(5000), [IS + "net_income_attributable_to_common_shareholders"]: val(ni), [IS + "diluted_eps"]: val(eps, "Units"), [IS + id]: val(disc) };
+    for (const [m, v] of [["diluted_weighted_average_shares", sh], ["pretax_income", pre], ["income_tax_expense", tax]]) if (v !== null) mv[Fiscal.MAP[m].ids[0]] = val(v);
+    const b = Fiscal.toConsumerBundle({ income: { data: [{ fiscalYear: 2025, periodType: "Annual", reportDate: "2025-12-31", metricsValues: mv }] } }, {});
+    return [b.annual.net_income[0][3] / 1e6, b.adjustments.continuingOperations];
+  };
+  const nah = (a, b) => assert.ok(Math.abs(a - b) < 0.01, a + " statt " + b);
+  const friwo = eins(-5.06, 18.99, 1.63, 8.554, -2.56, 2.5); nah(friwo[0], -5.06); assert.equal(friwo[1].already, 1);
+  nah(eins(-2488, -1381, -4.27, 259.4, null, null)[0], 274);
+  nah(eins(-3741, -2466, -3.3, 1131, 883, 1587)[0], -1275);
+  /* Hybridausschuettungen verdecken den Nachweis (Telefonica): abziehen wie bisher, gezaehlt. */
+  const tef = eins(-4318, -2384, -0.81, 5652, -1403, 365); nah(tef[0], -1934); assert.equal(tef[1].unverified, 1);
+  /* Summenzeile "einschliesslich aufgegebener Bereiche" ist kein aufgegebener Bereich. */
+  nah(eins(25.6, -140.5, -1.18, 118.67, 41, 15.3, "net_income_including_discontinued_operations")[0], 25.6);
 });
 
 test("EF-14 · Abbildung 1.1.0 -> 1.2.0: nur Verdachtsfaelle sofort neu holen, die uebrigen mit dem naechsten Bericht", () => {
@@ -400,6 +417,10 @@ test("EF-14 · Abbildung 1.1.0 -> 1.2.0: nur Verdachtsfaelle sofort neu holen, d
   assert.equal(normal.length, 0, "kein Verdacht, Bericht nicht faellig: kein Abruf");
   const faellig = plan({ ...args, today: "2027-01-10", existing: new Map([[sec.securityId, { fetch, fundamentals: { latest: latest(880e6) } }]]) });
   assert.equal(faellig[0].reason, "REPORT_DUE", "mit dem naechsten Bericht kommt die neue Abbildung");
+  /* 1.2.0 -> 1.3.0: nur moegliche Doppelabzuege sofort neu holen. */
+  const v12 = (ni, eps) => ({ fetch: { ...fetch, mapping: "fiscal-fundamentals-1.2.0" }, fundamentals: { latest: { annual: { ...latest(ni).annual, eps_diluted: { v: eps }, diluted_weighted_average_shares: { v: 100e6 } } } } });
+  const reasons = (x) => plan({ ...args, existing: new Map([[sec.securityId, x]]) }).map((y) => y.reason);
+  assert.deepEqual(reasons(v12(-275e6, -2.75)), ["MAPPING_CHANGED"]); assert.deepEqual(reasons(v12(909e6, 9.09)), []); assert.deepEqual(reasons(v12(-275e6, -2.7)), []);
   assert.equal(Fiscal.netIncomeSuspect(latest(-275e6)), true); assert.equal(Fiscal.netIncomeSuspect(latest(880e6)), false);
 });
 
@@ -478,4 +499,21 @@ test("EF-17 · Dividendenrendite: Reindex schreibt den Zeitraum dazu und kennzei
   dividendePruefen(ttm);
   assert.equal(ttm.geschaeftszahlen.dividendenRenditeStatus, "CALCULATED");
   assert.equal(ttm.geschaeftszahlen.dividendenZeitraum.art, "TTM");
+});
+
+test("Reindex haelt unplausible Werte zurueck, nennt den Grund und bleibt beim zweiten Lauf gleich", () => {
+  const out = mkdtempSync(join(tmpdir(), "vu-eu-plausibel-"));
+  const src = join(ROOT, "discover/data/europe/fundamentals");
+  const f = readdirSync(src).find((x) => x.startsWith("ref_SAP_DE"));
+  const p = JSON.parse(readFileSync(join(src, f), "utf8"));
+  const a = p.fundamentals.latest.annual;
+  a.gross_profit.v = a.revenue.v * 25; a.cost_of_revenue = { ...a.revenue, v: a.revenue.v * 40 };
+  writeFileSync(join(out, f), JSON.stringify(p));
+  reindex(out, { today: "2026-12-25" });
+  const eins = readFileSync(join(out, f), "utf8"), r = JSON.parse(eins);
+  assert.deepEqual(r.plausibility.withheld.map((x) => x.rule), ["REVENUE_COMPONENTS"]);
+  assert.equal(r.fundamentals.latest.annual.revenue, undefined);
+  assert.equal(r.geschaeftszahlen.umsatzTTM, null);
+  reindex(out, { today: "2026-12-26" });
+  assert.equal(readFileSync(join(out, f), "utf8"), eins);
 });

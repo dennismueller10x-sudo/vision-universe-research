@@ -39,7 +39,7 @@
   var INDEXES = ['DAX', 'MDAX', 'SDAX', 'TecDAX', 'EURO STOXX 50', 'CAC 40', 'AEX', 'SMI', 'FTSEMIB', 'FTSE 100', 'IBEX 35', 'BEL 20', 'ATX',
     'OMXS30', 'OMXC25', 'OMXH25', 'OBX', 'PSI', 'ISEQ 20'];
   var COUNTRIES = { DE: 'Deutschland', FR: 'Frankreich', NL: 'Niederlande', BE: 'Belgien', IT: 'Italien', ES: 'Spanien', CH: 'Schweiz', AT: 'Österreich',
-    SE: 'Schweden', DK: 'Dänemark', FI: 'Finnland', NO: 'Norwegen', LU: 'Luxemburg', IE: 'Irland', GB: 'Großbritannien', PT: 'Portugal' };
+    SE: 'Schweden', DK: 'Dänemark', FI: 'Finnland', NO: 'Norwegen', LU: 'Luxemburg', IE: 'Irland', GB: 'Großbritannien', PT: 'Portugal', JE: 'Jersey' };
   var OPS = ['gt', 'gte', 'lt', 'lte', 'eq', 'between'];
   var MAX_LAG = 3;
   var MAX_LIMIT = 100;

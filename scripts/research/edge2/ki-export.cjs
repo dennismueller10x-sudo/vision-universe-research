@@ -5,6 +5,8 @@
 // Beschriftung „Rechenmodell, kein echtes Geld“ (assets/legal-notices.json modelPortfolio). Keine Backtest-Zahlen.
 // Quelle: die hash-verketteten Ledger docs/research/edge2/ki/ledger-{A,B}.jsonl und die veröffentlichten Schlusskurse
 // quant/data/market/discover-series/<securityId>.json (Vertrag über quant/engines/published-close.js).
+// Europa-Titel (Ergänzung 3, ab der nächsten Entscheidung): Tagesschlüsse der Europa-Reihe in USD mit dem EZB-Kurs des Tages
+// (scripts/quant/portfolio/europe-depot-inputs.cjs#publishedCloses); die Notierungswährung steht als originalCurrency an der Position.
 //
 //   node scripts/research/edge2/ki-export.cjs [--today YYYY-MM-DD] [--out quant/data/product/ki-depots-v1.json]
 const fs = require('node:fs');
@@ -12,6 +14,7 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const ROOT = path.resolve(__dirname, '../../..');
 const Close = require(path.join(ROOT, 'quant/engines/published-close.js'));
+const Europe = require(path.join(ROOT, 'scripts/quant/portfolio/europe-depot-inputs.cjs'));
 const SCHEMA = 'ki-depots-1.0.0';
 const LIVE_START = '2026-11-06';
 const COST_PER_SIDE = 0.0011; // 1 bp Gebühr + 5 bp Slippage + ~5 bp Spread je Seite (wie der Forschungs-Ledger, pauschal)
@@ -24,8 +27,16 @@ const r6 = x => (Number.isFinite(x) ? Math.round(x * 1e6) / 1e6 : null);
 function args(argv) { const a = {}; for (let i = 2; i < argv.length; i++) { a[argv[i].slice(2)] = argv[i + 1]; i++; } return a; }
 const readLedger = f => (fs.existsSync(f) ? fs.readFileSync(f, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)) : []);
 
+let EU = null;
 function series(securityId, today, cache) {
   if (cache.has(securityId)) return cache.get(securityId);
+  if (Europe.EU_ID.test(securityId)) {
+    EU = EU || Europe.publishedCloses(ROOT);
+    const pts = EU.points(securityId, '2026-10-01', today); // ab vor dem Live-Start; null, wenn ein Tag nicht umrechenbar ist
+    const out = pts && pts.length ? pts : null;
+    cache.set(securityId, out);
+    return out;
+  }
   const f = path.join(ROOT, 'quant/data/market/discover-series', securityId + '.json');
   let out = null;
   if (fs.existsSync(f)) { const doc = JSON.parse(fs.readFileSync(f, 'utf8')); if (Close.lastPoint(doc, today)) out = doc.points.filter(p => p[0] <= today && p[1] > 0); }
@@ -62,7 +73,7 @@ function buildDepot(def, rows, today, cache) {
         if (!(px > 0)) { protocol.push({ date: day, action: 'OHNE_KURS', ticker: p.ticker, weight: p.weight, price: null }); continue; }
         const old = prev.get(p.securityId);
         if (!old) protocol.push({ date: day, action: 'REIN', ticker: p.ticker, weight: p.weight, price: px });
-        held.push({ securityId: p.securityId, ticker: p.ticker, units: p.weight * nav / px, weight: p.weight, reason: p.reason, since: old ? old.since : day, entryPrice: old ? old.entryPrice : px, lastPx: px, decisionDate: d.decisionDate });
+        held.push({ securityId: p.securityId, ticker: p.ticker, eu: euOf(p), units: p.weight * nav / px, weight: p.weight, reason: p.reason, since: old ? old.since : day, entryPrice: old ? old.entryPrice : px, lastPx: px, decisionDate: d.decisionDate });
         cash -= p.weight * nav;
       }
       k++;
@@ -76,12 +87,12 @@ function buildDepot(def, rows, today, cache) {
   const lastEntered = entries.length && k > 0 ? entries[k - 1].d : null;
   const pendingD = last && last !== lastEntered ? last : null;
   const pending = pendingD ? { decisionDate: pendingD.decisionDate, entry: 'Schluss des nächsten Handelstags nach dem Entscheidungsdatum', count: pendingD.count, countReason: pendingD.countReason,
-    positions: pendingD.picks.map(p => ({ ticker: p.ticker, securityId: p.securityId, name: nameOf(p.securityId), currency: 'USD', targetWeight: r6(p.weight), ...reasonOf(p.reason), news: newsFor(pendingD, p.securityId) })) } : null;
+    positions: pendingD.picks.map(p => ({ ticker: p.ticker, securityId: p.securityId, name: nameOf(p.securityId) || p.name || null, currency: 'USD', ...euOf(p), targetWeight: r6(p.weight), ...reasonOf(p.reason), news: newsFor(pendingD, p.securityId) })) } : null;
   return {
     id: def.id, slug: def.slug, name: def.name, method: def.method, rule: def.rule,
     prompt: last ? last.prompt.version : null, lastDecision: last ? last.decisionDate : null, decisions: decisions.length, invalidDecisions: decisions.filter(r => !r.valid).length,
     count: last ? last.count : 0, countReason: last ? last.countReason : null,
-    positions: held.map(h => ({ ticker: h.ticker, securityId: h.securityId, name: nameOf(h.securityId), currency: 'USD', targetWeight: r6(h.weight), currentWeight: r6(h.units * h.lastPx / value), since: h.since, entryPrice: h.entryPrice, lastPrice: h.lastPx, lastDate: h.lastDate || h.since,
+    positions: held.map(h => ({ ticker: h.ticker, securityId: h.securityId, name: nameOf(h.securityId) || (h.eu && h.eu.name) || null, currency: 'USD', ...(h.eu ? { region: h.eu.region, mic: h.eu.mic, originalCurrency: h.eu.originalCurrency } : {}), targetWeight: r6(h.weight), currentWeight: r6(h.units * h.lastPx / value), since: h.since, entryPrice: h.entryPrice, lastPrice: h.lastPx, lastDate: h.lastDate || h.since,
       changeSinceEntry: r4(h.lastPx / h.entryPrice - 1), ...reasonOf(h.reason), news: newsFor(last, h.securityId) })),
     cashWeight: r6(value > 0 ? cash / value : null), pending,
     performance: { start: valueSeries.length ? valueSeries[0][0] : null, index: valueSeries, changeSinceStart: valueSeries.length ? r4(valueSeries.at(-1)[1] / 100 - 1) : null, costModel: 'pauschal 0,11 % je Seite auf den Umschlag' },
@@ -106,6 +117,8 @@ function neutral(text) {
   if (t && !/[.!?]$/.test(t)) t += '.';
   return { text: t, changed: t !== String(text || '').trim() && t + '' !== String(text || '').trim() + '.' };
 }
+// Europa-Position (Ergänzung 3): Felder aus dem Ledger-Eintrag; alle Kurse der Position in USD.
+const euOf = p => (p && p.region === 'EUROPE' ? { region: 'EUROPE', name: p.name || null, mic: p.mic || null, originalCurrency: p.originalCurrency || null } : null);
 const reasonOf = r => { const n = neutral(r); return { reason: n.text, reasonNeutralized: n.changed }; };
 let NAMES = null;
 function nameOf(securityId) {

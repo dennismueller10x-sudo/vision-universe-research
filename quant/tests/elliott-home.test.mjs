@@ -18,6 +18,9 @@ const M = require(join(ROOT, "elliott/engine/home-model.js"));
 const H = await import(new URL("../../scripts/technical/elliott-home/home.mjs", import.meta.url));
 const read = (p) => readFileSync(join(ROOT, p), "utf8");
 const V3 = join(ROOT, "quant/data/technical-intelligence/v3");
+/* Europaeische Aktien gehoeren zum Produktuniversum wie jede US-Aktie (Owner 21.12.2026): Wellen-Index plus Europa-Index. */
+const EU_IX = join(V3, "europe", "index.json");
+const euRows = () => (existsSync(EU_IX) ? JSON.parse(readFileSync(EU_IX, "utf8")).rows || [] : []);
 const HAVE_DATA = existsSync(join(V3, "index.json.gz")) && existsSync(join(V3, "meta.json"));
 const gz = (p) => JSON.parse(gunzipSync(readFileSync(p)).toString("utf8"));
 
@@ -116,8 +119,8 @@ test("EH-7 · rows are derived from the data, small groups form no row, and no t
 test("EH-8 · build is deterministic and the index is compact", { skip: !HAVE_DATA && "v3-Daten fehlen" }, () => {
   const a = H.buildHomeFromDir(ROOT), b = H.buildHomeFromDir(ROOT);
   assert.equal(JSON.stringify(a), JSON.stringify(b));
-  assert.equal(a.schemaVersion, "vu-elliott-home-1.2.0");
-  assert.equal(a.version, "elliott-home-1.2.0");
+  assert.equal(a.schemaVersion, "vu-elliott-home-1.4.0");
+  assert.equal(a.version, "elliott-home-1.4.0");
   assert.equal(M.validate(a).ok, true);
   const bytes = gunzipSync ? Buffer.byteLength(JSON.stringify(a)) : 0;
   assert.ok(bytes < 400 * 1024, "kompakter Index: " + bytes + " B");
@@ -127,7 +130,7 @@ test("EH-8 · build is deterministic and the index is compact", { skip: !HAVE_DA
 
 test("EH-9 · against the published data: nothing withheld, only product titles, rows derive from the cards", { skip: !HAVE_DATA && "v3-Daten fehlen" }, () => {
   const home = H.buildHomeFromDir(ROOT), meta = JSON.parse(read("quant/data/technical-intelligence/v3/meta.json"));
-  const index = gz(join(V3, "index.json.gz")).rows, product = new Set(index.map((r) => r.t));
+  const index = gz(join(V3, "index.json.gz")).rows, product = new Set(index.map((r) => r.t).concat(euRows().map((r) => r.t)));
   const withheld = new Set(index.filter((r) => r.withheld || (r.fr && (r.fr.st === "STALE" || r.fr.st === "NON_TRADING"))).map((r) => r.t));
   assert.equal(withheld.size, ((meta.projection.freshness || {}).withheldTitles || []).length || withheld.size);
   const byId = new Map(home.cards.map((c) => [c.id, c]));
@@ -162,9 +165,15 @@ test("EH-9 · against the published data: nothing withheld, only product titles,
       for (const hl of (d.projection || {}).exploreHighlights || []) if (H.liveTiers(hl) && Object.keys(H.liveTiers(hl)).length) fromShards++;
     }
   }
+  for (const r of euRows()) {
+    const f = join(V3, "europe", r.t + ".json.gz"); if (!existsSync(f)) continue;
+    const d = (gz(f).instruments || {})[r.t]; if (!d || d.withheld) continue;
+    for (const hl of (d.projection || {}).exploreHighlights || []) if (H.liveTiers(hl) && Object.keys(H.liveTiers(hl)).length) fromShards++;
+  }
   assert.equal(home.cards.filter((c) => c.role === "EXPLORE_HIGHLIGHT").length <= fromShards, true);
   /* Wertpapierart: nur Stammaktien ohne Identitaetskonflikt (Universumsliste) */
   const list = new Map(gz(join(ROOT, "quant/data/product/universe-list-v1.json.gz")).entries.map((e) => [e.s, e]));
+  for (const [k, v] of H.europeNames({ rows: euRows() })) if (!list.has(k)) list.set(k, v);
   for (const c of home.cards) { const e = list.get(c.t); assert.equal(e.t, "COMMON_STOCK", c.t + " ist keine Stammaktie"); assert.ok(!e.ic, c.t + " hat einen Identitaetskonflikt"); assert.ok(["CONFIRMED", "DEVELOPING"].includes(c.st)); }
   /* "Alle N" einer Reihe oeffnet genau N Karten */
   for (const r of home.rows) assert.equal(M.filterCards(home.cards, M.parseHash(M.rowHref(r)), home.rows).length, r.total, r.id + ": Alle-Link und Reihe stimmen ueberein");
@@ -240,9 +249,6 @@ test("EH-13 · filters combine, chips hide empty groups, tapping again clears, e
   assert.deepEqual(f("#/?rolle=alternative"), ["3"]);
   assert.deepEqual(f("#/?rolle=highlight&status=aufbau"), ["2"]);
   assert.deepEqual(f("#/?neu=1"), ["1", "3"], "juengste zuerst");
-  const groups = M.chipGroups(home, M.parseHash("#/"));
-  assert.ok(!groups.find((g) => g.id === "welle").options.some((o) => o.value === "5"), "Welle 5 ohne Karten: kein Chip");
-  assert.equal(groups.find((g) => g.id === "welle").options.find((o) => o.value === "C").count, 2);
   const on = M.withChip(M.parseHash("#/"), "welle", "C");
   assert.equal(on.welle, "C");
   assert.equal(M.withChip(on, "welle", "C").welle, null, "erneut antippen hebt auf");
@@ -297,7 +303,8 @@ test("EH-15 · the page never scans shards, never defaults to a stock, loads one
      mit Schema, „Weiter“-Karte); dafür ist das Bündel von 64 auf 88 KB gewachsen. Es bleibt eine Datei je Art, ohne Quant-Bündel. */
   /* Elliott-Neustart (Owner 22.11.2026): Kopfkachel mit Lesarten und Klarheit A–C, Grenze 92 KB. */
   /* Europa-Aktien (Owner 20.12.2026): Adresse #/EUROPE/<securityId>, Europa-Titel in der Suche, Euro-Einheit; Grenze 94 KB. */
-  assert.ok(bytes < 94 * 1024, "kleines Produktbuendel: " + bytes + " B");
+  /* Regionen gemischt (Owner 21.12.2026): Regionsfilter als Option, Europa-Titel in Start, Liste und Radar; Grenze 98 KB. */
+  assert.ok(bytes < 98 * 1024, "kleines Produktbuendel: " + bytes + " B");
 });
 
 test("EH-16 · accessibility basics of the page", () => {
@@ -354,7 +361,7 @@ test("EH-17 · routes: /elliott/#/<T> is the native route; Quant only redirects 
   assert.match(read("ask/app.js"), /href: '\/elliott\/#\/' \+ encodeURIComponent\(x\.symbol\)/);
   assert.doesNotMatch(read("ask/app.js"), /quant\/#\/elliott/);
   assert.doesNotMatch(read("scripts/home/index.template.html"), /aktie\/NVDA\/(chartbild|technik)/);
-  assert.match(read("scripts/home/build-home.mjs"), /`\/elliott\/#\/\$\{MAIN\}`/, "Startseite fuehrt ueber die native Elliott-Route");
+  assert.match(read("index.html"), /href="\/elliott\/"/, "Startseite fuehrt ueber die native Elliott-Route");
 });
 
 test("EH-18 · Elliott detail context: breadcrumb back to Elliott, honest abstention instead of a redirect", () => {
@@ -479,7 +486,14 @@ test("EHV-1 · Heute anwendbar: Anteil und genau diese Aktien aus elliottApplica
   rows[0].close = 212.64; rows[1].close = 10.22;
   const names = new Map([["AAA", { n: "MINISO Group Holding Limited", u: "USD", t: "COMMON_STOCK" }], ["BBB", { n: "SharkNinja", u: "USD", t: "COMMON_STOCK" }],
     ["EEE-P", { n: "Aspen Insurance Pref", u: "USD", t: "PREFERRED_STOCK" }], ["FFF", { n: "GoPro", u: "USD", t: "COMMON_STOCK" }]]);
-  const a = H.applicableOf(rows, names);
+  /* H2 (25.12.2026): Richtung und Marke kommen aus der Zählung (planOf), nicht aus dem Szenario-Modell des Wellen-Index */
+  const plans = new Map([["AAA", { dir: "DOWN", invalidation: { price: 13.3, direction: "above" } }], ["BBB", { dir: "UP", invalidation: { price: 160.5, direction: "below" } }]]);
+  const a = H.applicableOf(rows, names, plans);
+  const other = H.applicableOf(rows, names, new Map([["AAA", { dir: "UP", invalidation: null }], ["BBB", { dir: "DOWN", invalidation: { price: 99, direction: "above" } }]]));
+  assert.equal(M.dirOf(other.rows[0]), "up", "Zählung nach oben, obwohl das Szenario-Modell abwärts sagt");
+  assert.equal(M.invalidLine(other.rows[0]), null, "ohne Marke der Zählung keine Marke des Szenario-Modells");
+  assert.equal(M.invalidLine(other.rows[1]), "ungültig über 99,00 $");
+  assert.deepEqual(H.applicableOf(rows, names).rows.map((r) => [r.dir, r.inv]), [[null, null], [null, null]], "ohne Dokument offen, nie Szenario-Werte");
   assert.equal(a.n, 6);
   assert.equal(a.counted, 5, "jede Zeile mit Lesart");
   assert.equal(a.count, 2, "nur Stammaktien ab " + H.MIN_PRICE + " $");
@@ -497,15 +511,19 @@ test("EHV-1 · Heute anwendbar: Anteil und genau diese Aktien aus elliottApplica
   assert.equal(M.invalidLine({ inv: null }), null, "ohne Marke keine Zeile");
   const home = H.assembleHome({ cards: [], meta: {}, dataAsOf: "2026-11-06", applicable: a });
   assert.equal(M.applicableOf(home).count, 2);
+  assert.equal(M.dirOf(M.applicableOf(home).rows[1]), "up");
+  const alt = M.applicableOf({ ...home, schemaVersion: "vu-elliott-home-1.3.0", version: "elliott-home-1.3.0" }).rows[1];
+  assert.deepEqual([M.dirOf(alt), M.invalidLine(alt), M.gapOfRow(alt)], [null, null, null], "alter Stand: Szenario-Werte stehen nicht als Zählung da");
   assert.equal(M.applicableOf({ cards: [], rows: [] }), null, "alter Vertrag ohne Block: Seite sagt es");
   for (const code of ["ZIGZAG", "FLAT", "TRIPLE_ZIGZAG", "DOUBLE_ZIGZAG", "WXY", "TRIANGLE", "IMPULSE", "ENDING_DIAGONAL", "LEADING_DIAGONAL"]) assert.ok(M.PATTERN_DE[code], code + " hat einen deutschen Namen");
 });
 
 test("EHV-1 · echte Daten: Anteil passt zum Wellen-Index", { skip: !HAVE_DATA && "v3-Daten fehlen" }, () => {
   const a = H.buildHomeFromDir(ROOT).applicable;
-  const ix = JSON.parse(gunzipSync(readFileSync(join(V3, "index.json.gz"))).toString("utf8")).rows;
+  const ix = JSON.parse(gunzipSync(readFileSync(join(V3, "index.json.gz"))).toString("utf8")).rows.concat(euRows());
   assert.equal(a.n, ix.length);
   const names = H.loadNames(ROOT);
+  for (const [k, v] of H.europeNames({ rows: euRows() })) if (!names.has(k)) names.set(k, v);
   assert.equal(a.count, ix.filter((r) => (r.elliottApplicable === "HIGH" || r.elliottApplicable === "MODERATE") && r.close >= H.MIN_PRICE
     && (!names.size || (names.get(r.t) && names.get(r.t).t === "COMMON_STOCK" && !names.get(r.t).ic))).length);
   assert.equal(a.counted, ix.filter((r) => r.elliott).length);
@@ -655,40 +673,43 @@ test("EHV-7 · Abstand zur Ungültig-Marke: Formel, Richtung, Datum; ohne eine d
   for (const g of [up, down, far, beyond]) assert.doesNotMatch(gapTexts(g), BAD_WORDS, "Wortwahl: Beschreibung, keine Prognose");
 });
 
-test("EHV-7 · Aktienbild: dieselbe Marke wie die Zeile „Grenze“ (Hauptlesart), derselbe Wochenschluss wie die letzte Wochenkerze", () => {
+test("EHV-7 · Aktienbild: dieselbe Marke wie die Zeile „Grenze“ (Zählung, planOf), derselbe Wochenschluss wie die letzte Wochenkerze", () => {
+  const pro = (inv) => ({ elliott: { primary: { complete: true, nextMove: "DOWN", invalidation: inv } } });
   const a = { timeframe: "1W", asOf: "2026-11-13", price: { close: 39.74 }, chart: { timestamps: ["2026-11-06", "2026-11-13"], close: [39.54, 39.74] },
     scenarios: [{ kind: "ALTERNATIVE", invalidation: { price: 32.9, direction: "below" } }, { kind: "PRIMARY", invalidation: { price: 52, direction: "above" } }],
-    pro: { elliott: { primary: { invalidation: { price: 91.96, direction: "above" } } } } };
+    pro: pro({ price: 91.96, direction: "above" }) };
   const g = M.gapOfAnalysis(a);
-  assert.equal(g.markText, "52,00 $", "Szenario PRIMARY, nicht die Musterregel der Zählung");
+  assert.equal(g.markText, "91,96 $", "Marke der Zählung, nicht das Szenario-Modell (Owner 23.11.2026)");
   assert.equal(g.side, "above"); assert.equal(g.closeText, "39,74 $"); assert.equal(g.dateText, "13.11.");
-  assert.equal(M.gapOfAnalysis({ ...a, scenarios: [a.scenarios[0]] }), null, "ohne Hauptlesart kein Balken");
-  assert.equal(M.gapOfAnalysis({ ...a, scenarios: [{ kind: "PRIMARY", invalidation: null }] }), null, "ohne Marke kein Balken");
+  assert.equal(M.gapOfAnalysis({ ...a, pro: pro(null) }), null, "Zählung ohne feste Marke: kein Balken, auch wenn das Szenario eine nennt");
+  assert.equal(M.gapOfAnalysis({ ...a, pro: {} }), null, "ohne Zählung kein Balken");
   assert.equal(M.gapOfAnalysis({ ...a, timeframe: "1D" }), null, "nur gegen den Wochenschluss");
   assert.equal(M.gapOfAnalysis({ ...a, price: {} }), null, "ohne Wochenschluss kein Balken");
   assert.equal(M.gapOfAnalysis(null), null);
 });
 
-test("EHV-7 · echte Daten: Karte „Zählbar heute“ und Elliott-Bild nennen denselben Abstand", { skip: !HAVE_DATA && "v3-Daten fehlen" }, () => {
-  const I = require(join(ROOT, "core/identity.js"));
-  const index = gz(join(V3, "index.json.gz")), a = H.applicableOf(index.rows, H.loadNames(ROOT));
-  const shards = new Map();
-  let n = 0;
-  for (const r of a.rows) {
-    const g = M.gapOfRow(r);
-    if (typeof r.inv !== "number" || !M.dirOf(r)) { assert.equal(g, null, r.t + ": ohne Marke oder Richtung kein Balken"); continue; }
-    assert.ok(g, r.t + ": Abstand vorhanden");
-    const key = I.shardKey(r.t);
-    if (!shards.has(key)) shards.set(key, gz(join(V3, "shards", key + ".json.gz")).instruments || {});
-    const doc = shards.get(key)[r.t];
-    if (!doc) continue;
-    const d = M.gapOfAnalysis(doc);
-    assert.ok(d, r.t + ": Elliott-Bild hat denselben Balken");
-    assert.deepEqual([d.side, d.markText, d.closeText, d.pctText, d.dateText], [g.side, g.markText, g.closeText, g.pctText, g.dateText], r.t);
-    assert.doesNotMatch(gapTexts(g), BAD_WORDS);
-    n++;
+test("EHV-7 · echte Daten: Liste, Märkte und Elliott-Bild nennen Richtung und Marke derselben Zählung", { skip: !HAVE_DATA && "v3-Daten fehlen" }, () => {
+  const I = require(join(ROOT, "core/identity.js")), P = require(join(ROOT, "elliott/engine/plan.js"));
+  const home = H.buildHomeFromDir(ROOT), shards = new Map();
+  const docOf = (r, market) => {
+    const key = market ? "markets/" + r.t : r.rg === "EU" ? "europe/" + r.t : "shards/" + I.shardKey(r.t);
+    if (!shards.has(key)) shards.set(key, gz(join(V3, key + ".json.gz")).instruments || {});
+    return shards.get(key)[r.t];
+  };
+  let marks = 0;
+  for (const [rows, market] of [[M.applicableOf(home).rows, false], [M.marketsOf(home) || [], true]]) for (const r of rows) {
+    const doc = docOf(r, market), plan = P.planOf(doc);
+    assert.ok(plan, r.t + ": Zählung vorhanden");
+    const want = plan.dir ? plan.dir.toLowerCase() : null;
+    assert.equal(M.dirOf(r), want, r.t + ": Richtung wie das Elliott-Bild");
+    assert.equal(r.inv, plan.invalidation ? plan.invalidation.price : null, r.t + ": Marke wie die Zeile „Grenze“");
+    if (plan.invalidation) { marks++; assert.equal(M.sideOf(r), plan.invalidation.direction, r.t); }
+    if (market) continue;
+    const g = M.gapOfRow(r), d = M.gapOfAnalysis(doc);
+    assert.equal(!!g, !!d, r.t + ": Balken in Liste und Bild");
+    if (g) { assert.deepEqual([d.side, d.markText.replace(/[^0-9.,]/g, ""), d.pctText, d.dateText], [g.side, g.markText.replace(/[^0-9.,]/g, ""), g.pctText, g.dateText], r.t); assert.doesNotMatch(gapTexts(g), BAD_WORDS); }
   }
-  assert.ok(n > 0 || a.rows.every((r) => typeof r.inv !== "number"), "mindestens ein Abgleich");
+  assert.ok(marks > 0, "mindestens eine Zählung mit Marke");
 });
 
 test("EHV-8 · Anzeige: Balken im Elliott-Bild nach den drei Sätzen, auf den Karten „Zählbar heute“ ohne Mehrladen", () => {

@@ -1,14 +1,110 @@
 {
  "schemaVersion": "elliott-registry-evaluation-1.0.0",
- "asOfCompletedWeek": "2026-12-18",
- "events": 9892,
- "revisions": 12403,
- "horizons": {},
- "pending": {
+ "asOfCompletedWeek": "2026-12-25",
+ "events": 10180,
+ "revisions": 13042,
+ "horizons": {
   "STOCK|RESEARCH_ONLY_INTERNAL_WAVE3|RESEARCH_ONLY_INTERNAL_WAVE3|UP|3M": {
-   "events": 278,
-   "firstEvaluableWeek": "2026-12-25"
+   "n": 257,
+   "meanDirectionalReturnCapped4x": -0.1415,
+   "medianReturn": -0.121,
+   "rate2x": 0.0117,
+   "excessVsAll": -0.0468,
+   "excessVsTrend": -0.049,
+   "excessVsRs": -0.0476,
+   "excessVsTrendRs": -0.0446,
+   "note": "prospektiv, unbereinigt um Mehrfachtests; Statistik erst ab ausreichender Zahl je Gruppe"
   },
+  "STOCK|ENGINE_PRIMARY_UNDISPLAYED|S3_CORRECTION_COMPLETE|DOWN|3M": {
+   "n": 770,
+   "meanDirectionalReturnCapped4x": 0.1216,
+   "medianReturn": -0.1107,
+   "rate2x": null,
+   "excessVsAll": 0.0252,
+   "excessVsTrend": 0.0201,
+   "excessVsRs": 0.0255,
+   "excessVsTrendRs": 0.0267,
+   "note": "prospektiv, unbereinigt um Mehrfachtests; Statistik erst ab ausreichender Zahl je Gruppe"
+  },
+  "STOCK|ENGINE_PRIMARY_UNDISPLAYED|S3_CORRECTION_COMPLETE|UP|3M": {
+   "n": 540,
+   "meanDirectionalReturnCapped4x": -0.0476,
+   "medianReturn": -0.0524,
+   "rate2x": 0.0019,
+   "excessVsAll": 0.0488,
+   "excessVsTrend": 0.0383,
+   "excessVsRs": 0.0486,
+   "excessVsTrendRs": 0.0364,
+   "note": "prospektiv, unbereinigt um Mehrfachtests; Statistik erst ab ausreichender Zahl je Gruppe"
+  },
+  "STOCK|ENGINE_PRIMARY_UNDISPLAYED|S4_TRIANGLE_THRUST|DOWN|3M": {
+   "n": 87,
+   "meanDirectionalReturnCapped4x": 0.162,
+   "medianReturn": -0.1472,
+   "rate2x": null,
+   "excessVsAll": 0.0673,
+   "excessVsTrend": 0.0579,
+   "excessVsRs": 0.0625,
+   "excessVsTrendRs": 0.0647,
+   "note": "prospektiv, unbereinigt um Mehrfachtests; Statistik erst ab ausreichender Zahl je Gruppe"
+  },
+  "STOCK|ENGINE_PRIMARY_UNDISPLAYED|S4_TRIANGLE_THRUST|UP|3M": {
+   "n": 64,
+   "meanDirectionalReturnCapped4x": -0.0033,
+   "medianReturn": -0.0448,
+   "rate2x": 0.0156,
+   "excessVsAll": 0.0914,
+   "excessVsTrend": 0.0816,
+   "excessVsRs": 0.0917,
+   "excessVsTrendRs": 0.0777,
+   "note": "prospektiv, unbereinigt um Mehrfachtests; Statistik erst ab ausreichender Zahl je Gruppe"
+  },
+  "STOCK|PRODUCT_SETUP|S3_CORRECTION_COMPLETE|DOWN|3M": {
+   "n": 11,
+   "meanDirectionalReturnCapped4x": 0.0488,
+   "medianReturn": -0.1402,
+   "rate2x": null,
+   "excessVsAll": -0.0476,
+   "excessVsTrend": -0.0657,
+   "excessVsRs": -0.0423,
+   "excessVsTrendRs": -0.0411,
+   "note": "prospektiv, unbereinigt um Mehrfachtests; Statistik erst ab ausreichender Zahl je Gruppe"
+  },
+  "STOCK|PRODUCT_SETUP|S3_CORRECTION_COMPLETE|UP|3M": {
+   "n": 3,
+   "meanDirectionalReturnCapped4x": -0.1029,
+   "medianReturn": 0.0083,
+   "rate2x": 0,
+   "excessVsAll": -0.0065,
+   "excessVsTrend": -0.0146,
+   "excessVsRs": -0.0039,
+   "excessVsTrendRs": -0.0203,
+   "note": "prospektiv, unbereinigt um Mehrfachtests; Statistik erst ab ausreichender Zahl je Gruppe"
+  },
+  "STOCK|ENGINE_PRIMARY_UNDISPLAYED|S2_WAVE4_TO_5|UP|3M": {
+   "n": 2,
+   "meanDirectionalReturnCapped4x": -0.045,
+   "medianReturn": 0.1928,
+   "rate2x": 0,
+   "excessVsAll": 0.0498,
+   "excessVsTrend": 0.0505,
+   "excessVsRs": 0.0483,
+   "excessVsTrendRs": 0.0552,
+   "note": "prospektiv, unbereinigt um Mehrfachtests; Statistik erst ab ausreichender Zahl je Gruppe"
+  },
+  "STOCK|PRODUCT_SETUP|S4_TRIANGLE_THRUST|UP|3M": {
+   "n": 1,
+   "meanDirectionalReturnCapped4x": -0.1815,
+   "medianReturn": -0.1815,
+   "rate2x": 0,
+   "excessVsAll": -0.0868,
+   "excessVsTrend": -0.1076,
+   "excessVsRs": -0.0856,
+   "excessVsTrendRs": -0.1173,
+   "note": "prospektiv, unbereinigt um Mehrfachtests; Statistik erst ab ausreichender Zahl je Gruppe"
+  }
+ },
+ "pending": {
   "STOCK|RESEARCH_ONLY_INTERNAL_WAVE3|RESEARCH_ONLY_INTERNAL_WAVE3|UP|6M": {
    "events": 278,
    "firstEvaluableWeek": "2027-03-26"
@@ -24,10 +120,6 @@
   "STOCK|RESEARCH_ONLY_INTERNAL_WAVE3|RESEARCH_ONLY_INTERNAL_WAVE3|UP|36M": {
    "events": 278,
    "firstEvaluableWeek": "2029-09-21"
-  },
-  "STOCK|ENGINE_PRIMARY_UNDISPLAYED|S3_CORRECTION_COMPLETE|DOWN|3M": {
-   "events": 829,
-   "firstEvaluableWeek": "2026-12-25"
   },
   "STOCK|ENGINE_PRIMARY_UNDISPLAYED|S3_CORRECTION_COMPLETE|DOWN|6M": {
    "events": 829,
@@ -45,10 +137,6 @@
    "events": 829,
    "firstEvaluableWeek": "2029-09-21"
   },
-  "STOCK|ENGINE_PRIMARY_UNDISPLAYED|S3_CORRECTION_COMPLETE|UP|3M": {
-   "events": 592,
-   "firstEvaluableWeek": "2026-12-25"
-  },
   "STOCK|ENGINE_PRIMARY_UNDISPLAYED|S3_CORRECTION_COMPLETE|UP|6M": {
    "events": 592,
    "firstEvaluableWeek": "2027-03-26"
@@ -64,10 +152,6 @@
   "STOCK|ENGINE_PRIMARY_UNDISPLAYED|S3_CORRECTION_COMPLETE|UP|36M": {
    "events": 592,
    "firstEvaluableWeek": "2029-09-21"
-  },
-  "STOCK|ENGINE_PRIMARY_UNDISPLAYED|S4_TRIANGLE_THRUST|DOWN|3M": {
-   "events": 95,
-   "firstEvaluableWeek": "2026-12-25"
   },
   "STOCK|ENGINE_PRIMARY_UNDISPLAYED|S4_TRIANGLE_THRUST|DOWN|6M": {
    "events": 95,
@@ -85,10 +169,6 @@
    "events": 95,
    "firstEvaluableWeek": "2029-09-21"
   },
-  "STOCK|ENGINE_PRIMARY_UNDISPLAYED|S4_TRIANGLE_THRUST|UP|3M": {
-   "events": 74,
-   "firstEvaluableWeek": "2026-12-25"
-  },
   "STOCK|ENGINE_PRIMARY_UNDISPLAYED|S4_TRIANGLE_THRUST|UP|6M": {
    "events": 74,
    "firstEvaluableWeek": "2027-03-26"
@@ -104,10 +184,6 @@
   "STOCK|ENGINE_PRIMARY_UNDISPLAYED|S4_TRIANGLE_THRUST|UP|36M": {
    "events": 74,
    "firstEvaluableWeek": "2029-09-21"
-  },
-  "STOCK|PRODUCT_SETUP|S3_CORRECTION_COMPLETE|DOWN|3M": {
-   "events": 11,
-   "firstEvaluableWeek": "2026-12-25"
   },
   "STOCK|PRODUCT_SETUP|S3_CORRECTION_COMPLETE|DOWN|6M": {
    "events": 11,
@@ -125,10 +201,6 @@
    "events": 11,
    "firstEvaluableWeek": "2029-09-21"
   },
-  "STOCK|PRODUCT_SETUP|S3_CORRECTION_COMPLETE|UP|3M": {
-   "events": 4,
-   "firstEvaluableWeek": "2026-12-25"
-  },
   "STOCK|PRODUCT_SETUP|S3_CORRECTION_COMPLETE|UP|6M": {
    "events": 4,
    "firstEvaluableWeek": "2027-03-26"
@@ -145,10 +217,6 @@
    "events": 4,
    "firstEvaluableWeek": "2029-09-21"
   },
-  "STOCK|ENGINE_PRIMARY_UNDISPLAYED|S2_WAVE4_TO_5|UP|3M": {
-   "events": 2,
-   "firstEvaluableWeek": "2026-12-25"
-  },
   "STOCK|ENGINE_PRIMARY_UNDISPLAYED|S2_WAVE4_TO_5|UP|6M": {
    "events": 2,
    "firstEvaluableWeek": "2027-03-26"
@@ -164,10 +232,6 @@
   "STOCK|ENGINE_PRIMARY_UNDISPLAYED|S2_WAVE4_TO_5|UP|36M": {
    "events": 2,
    "firstEvaluableWeek": "2029-09-21"
-  },
-  "STOCK|PRODUCT_SETUP|S4_TRIANGLE_THRUST|UP|3M": {
-   "events": 1,
-   "firstEvaluableWeek": "2026-12-25"
   },
   "STOCK|PRODUCT_SETUP|S4_TRIANGLE_THRUST|UP|6M": {
    "events": 1,
@@ -186,103 +250,103 @@
    "firstEvaluableWeek": "2029-09-21"
   },
   "NEW|ENGINE_PRIMARY_UNDISPLAYED|S3_CORRECTION_COMPLETE|DOWN|3M": {
-   "events": 948,
+   "events": 980,
    "firstEvaluableWeek": "2027-01-01"
   },
   "NEW|ENGINE_PRIMARY_UNDISPLAYED|S3_CORRECTION_COMPLETE|DOWN|6M": {
-   "events": 948,
+   "events": 980,
    "firstEvaluableWeek": "2027-04-02"
   },
   "NEW|ENGINE_PRIMARY_UNDISPLAYED|S3_CORRECTION_COMPLETE|DOWN|12M": {
-   "events": 948,
+   "events": 980,
    "firstEvaluableWeek": "2027-10-01"
   },
   "NEW|ENGINE_PRIMARY_UNDISPLAYED|S3_CORRECTION_COMPLETE|DOWN|24M": {
-   "events": 948,
+   "events": 980,
    "firstEvaluableWeek": "2028-09-29"
   },
   "NEW|ENGINE_PRIMARY_UNDISPLAYED|S3_CORRECTION_COMPLETE|DOWN|36M": {
-   "events": 948,
+   "events": 980,
    "firstEvaluableWeek": "2029-09-28"
   },
   "NEW|ENGINE_PRIMARY_UNDISPLAYED|S3_CORRECTION_COMPLETE|UP|3M": {
-   "events": 1227,
+   "events": 1284,
    "firstEvaluableWeek": "2027-01-01"
   },
   "NEW|ENGINE_PRIMARY_UNDISPLAYED|S3_CORRECTION_COMPLETE|UP|6M": {
-   "events": 1227,
+   "events": 1284,
    "firstEvaluableWeek": "2027-04-02"
   },
   "NEW|ENGINE_PRIMARY_UNDISPLAYED|S3_CORRECTION_COMPLETE|UP|12M": {
-   "events": 1227,
+   "events": 1284,
    "firstEvaluableWeek": "2027-10-01"
   },
   "NEW|ENGINE_PRIMARY_UNDISPLAYED|S3_CORRECTION_COMPLETE|UP|24M": {
-   "events": 1227,
+   "events": 1284,
    "firstEvaluableWeek": "2028-09-29"
   },
   "NEW|ENGINE_PRIMARY_UNDISPLAYED|S3_CORRECTION_COMPLETE|UP|36M": {
-   "events": 1227,
+   "events": 1284,
    "firstEvaluableWeek": "2029-09-28"
   },
   "NEW|RESEARCH_ONLY_INTERNAL_WAVE3|RESEARCH_ONLY_INTERNAL_WAVE3|UP|3M": {
-   "events": 1318,
+   "events": 1405,
    "firstEvaluableWeek": "2027-01-01"
   },
   "NEW|RESEARCH_ONLY_INTERNAL_WAVE3|RESEARCH_ONLY_INTERNAL_WAVE3|UP|6M": {
-   "events": 1318,
+   "events": 1405,
    "firstEvaluableWeek": "2027-04-02"
   },
   "NEW|RESEARCH_ONLY_INTERNAL_WAVE3|RESEARCH_ONLY_INTERNAL_WAVE3|UP|12M": {
-   "events": 1318,
+   "events": 1405,
    "firstEvaluableWeek": "2027-10-01"
   },
   "NEW|RESEARCH_ONLY_INTERNAL_WAVE3|RESEARCH_ONLY_INTERNAL_WAVE3|UP|24M": {
-   "events": 1318,
+   "events": 1405,
    "firstEvaluableWeek": "2028-09-29"
   },
   "NEW|RESEARCH_ONLY_INTERNAL_WAVE3|RESEARCH_ONLY_INTERNAL_WAVE3|UP|36M": {
-   "events": 1318,
+   "events": 1405,
    "firstEvaluableWeek": "2029-09-28"
   },
   "NEW|ENGINE_PRIMARY_UNDISPLAYED|S4_TRIANGLE_THRUST|DOWN|3M": {
-   "events": 124,
+   "events": 126,
    "firstEvaluableWeek": "2027-01-01"
   },
   "NEW|ENGINE_PRIMARY_UNDISPLAYED|S4_TRIANGLE_THRUST|DOWN|6M": {
-   "events": 124,
+   "events": 126,
    "firstEvaluableWeek": "2027-04-02"
   },
   "NEW|ENGINE_PRIMARY_UNDISPLAYED|S4_TRIANGLE_THRUST|DOWN|12M": {
-   "events": 124,
+   "events": 126,
    "firstEvaluableWeek": "2027-10-01"
   },
   "NEW|ENGINE_PRIMARY_UNDISPLAYED|S4_TRIANGLE_THRUST|DOWN|24M": {
-   "events": 124,
+   "events": 126,
    "firstEvaluableWeek": "2028-09-29"
   },
   "NEW|ENGINE_PRIMARY_UNDISPLAYED|S4_TRIANGLE_THRUST|DOWN|36M": {
-   "events": 124,
+   "events": 126,
    "firstEvaluableWeek": "2029-09-28"
   },
   "NEW|ENGINE_PRIMARY_UNDISPLAYED|S4_TRIANGLE_THRUST|UP|3M": {
-   "events": 120,
+   "events": 133,
    "firstEvaluableWeek": "2027-01-01"
   },
   "NEW|ENGINE_PRIMARY_UNDISPLAYED|S4_TRIANGLE_THRUST|UP|6M": {
-   "events": 120,
+   "events": 133,
    "firstEvaluableWeek": "2027-04-02"
   },
   "NEW|ENGINE_PRIMARY_UNDISPLAYED|S4_TRIANGLE_THRUST|UP|12M": {
-   "events": 120,
+   "events": 133,
    "firstEvaluableWeek": "2027-10-01"
   },
   "NEW|ENGINE_PRIMARY_UNDISPLAYED|S4_TRIANGLE_THRUST|UP|24M": {
-   "events": 120,
+   "events": 133,
    "firstEvaluableWeek": "2028-09-29"
   },
   "NEW|ENGINE_PRIMARY_UNDISPLAYED|S4_TRIANGLE_THRUST|UP|36M": {
-   "events": 120,
+   "events": 133,
    "firstEvaluableWeek": "2029-09-28"
   },
   "NEW|ENGINE_PRIMARY_UNDISPLAYED|S2_WAVE4_TO_5|UP|3M": {
@@ -586,143 +650,143 @@
    "firstEvaluableWeek": "2029-10-05"
   },
   "NEW|CUSTOMER_PRODUCT_PRIMARY_UNDISPLAYED|S3_CORRECTION_COMPLETE|UP|3M": {
-   "events": 1046,
+   "events": 1088,
    "firstEvaluableWeek": "2027-01-15"
   },
   "NEW|CUSTOMER_PRODUCT_PRIMARY_UNDISPLAYED|S3_CORRECTION_COMPLETE|UP|6M": {
-   "events": 1046,
+   "events": 1088,
    "firstEvaluableWeek": "2027-04-16"
   },
   "NEW|CUSTOMER_PRODUCT_PRIMARY_UNDISPLAYED|S3_CORRECTION_COMPLETE|UP|12M": {
-   "events": 1046,
+   "events": 1088,
    "firstEvaluableWeek": "2027-10-15"
   },
   "NEW|CUSTOMER_PRODUCT_PRIMARY_UNDISPLAYED|S3_CORRECTION_COMPLETE|UP|24M": {
-   "events": 1046,
+   "events": 1088,
    "firstEvaluableWeek": "2028-10-13"
   },
   "NEW|CUSTOMER_PRODUCT_PRIMARY_UNDISPLAYED|S3_CORRECTION_COMPLETE|UP|36M": {
-   "events": 1046,
+   "events": 1088,
    "firstEvaluableWeek": "2029-10-12"
   },
   "NEW|CUSTOMER_PRODUCT_PRIMARY_UNDISPLAYED|S3_CORRECTION_COMPLETE|DOWN|3M": {
-   "events": 860,
+   "events": 889,
    "firstEvaluableWeek": "2027-01-15"
   },
   "NEW|CUSTOMER_PRODUCT_PRIMARY_UNDISPLAYED|S3_CORRECTION_COMPLETE|DOWN|6M": {
-   "events": 860,
+   "events": 889,
    "firstEvaluableWeek": "2027-04-16"
   },
   "NEW|CUSTOMER_PRODUCT_PRIMARY_UNDISPLAYED|S3_CORRECTION_COMPLETE|DOWN|12M": {
-   "events": 860,
+   "events": 889,
    "firstEvaluableWeek": "2027-10-15"
   },
   "NEW|CUSTOMER_PRODUCT_PRIMARY_UNDISPLAYED|S3_CORRECTION_COMPLETE|DOWN|24M": {
-   "events": 860,
+   "events": 889,
    "firstEvaluableWeek": "2028-10-13"
   },
   "NEW|CUSTOMER_PRODUCT_PRIMARY_UNDISPLAYED|S3_CORRECTION_COMPLETE|DOWN|36M": {
-   "events": 860,
+   "events": 889,
    "firstEvaluableWeek": "2029-10-12"
   },
   "NEW|CUSTOMER_PRODUCT_EXPLORE_HIGHLIGHT|EXPLORE_HIGHLIGHT_WAVE_C|UP|3M": {
-   "events": 60,
+   "events": 65,
    "firstEvaluableWeek": "2027-01-15"
   },
   "NEW|CUSTOMER_PRODUCT_EXPLORE_HIGHLIGHT|EXPLORE_HIGHLIGHT_WAVE_C|UP|6M": {
-   "events": 60,
+   "events": 65,
    "firstEvaluableWeek": "2027-04-16"
   },
   "NEW|CUSTOMER_PRODUCT_EXPLORE_HIGHLIGHT|EXPLORE_HIGHLIGHT_WAVE_C|UP|12M": {
-   "events": 60,
+   "events": 65,
    "firstEvaluableWeek": "2027-10-15"
   },
   "NEW|CUSTOMER_PRODUCT_EXPLORE_HIGHLIGHT|EXPLORE_HIGHLIGHT_WAVE_C|UP|24M": {
-   "events": 60,
+   "events": 65,
    "firstEvaluableWeek": "2028-10-13"
   },
   "NEW|CUSTOMER_PRODUCT_EXPLORE_HIGHLIGHT|EXPLORE_HIGHLIGHT_WAVE_C|UP|36M": {
-   "events": 60,
+   "events": 65,
    "firstEvaluableWeek": "2029-10-12"
   },
   "NEW|CUSTOMER_PRODUCT_EXPLORE_HIGHLIGHT|EXPLORE_HIGHLIGHT_WAVE_3|DOWN|3M": {
-   "events": 13,
+   "events": 15,
    "firstEvaluableWeek": "2027-01-15"
   },
   "NEW|CUSTOMER_PRODUCT_EXPLORE_HIGHLIGHT|EXPLORE_HIGHLIGHT_WAVE_3|DOWN|6M": {
-   "events": 13,
+   "events": 15,
    "firstEvaluableWeek": "2027-04-16"
   },
   "NEW|CUSTOMER_PRODUCT_EXPLORE_HIGHLIGHT|EXPLORE_HIGHLIGHT_WAVE_3|DOWN|12M": {
-   "events": 13,
+   "events": 15,
    "firstEvaluableWeek": "2027-10-15"
   },
   "NEW|CUSTOMER_PRODUCT_EXPLORE_HIGHLIGHT|EXPLORE_HIGHLIGHT_WAVE_3|DOWN|24M": {
-   "events": 13,
+   "events": 15,
    "firstEvaluableWeek": "2028-10-13"
   },
   "NEW|CUSTOMER_PRODUCT_EXPLORE_HIGHLIGHT|EXPLORE_HIGHLIGHT_WAVE_3|DOWN|36M": {
-   "events": 13,
+   "events": 15,
    "firstEvaluableWeek": "2029-10-12"
   },
   "NEW|CUSTOMER_PRODUCT_EXPLORE_HIGHLIGHT|EXPLORE_HIGHLIGHT_WAVE_3|UP|3M": {
-   "events": 65,
+   "events": 73,
    "firstEvaluableWeek": "2027-01-15"
   },
   "NEW|CUSTOMER_PRODUCT_EXPLORE_HIGHLIGHT|EXPLORE_HIGHLIGHT_WAVE_3|UP|6M": {
-   "events": 65,
+   "events": 73,
    "firstEvaluableWeek": "2027-04-16"
   },
   "NEW|CUSTOMER_PRODUCT_EXPLORE_HIGHLIGHT|EXPLORE_HIGHLIGHT_WAVE_3|UP|12M": {
-   "events": 65,
+   "events": 73,
    "firstEvaluableWeek": "2027-10-15"
   },
   "NEW|CUSTOMER_PRODUCT_EXPLORE_HIGHLIGHT|EXPLORE_HIGHLIGHT_WAVE_3|UP|24M": {
-   "events": 65,
+   "events": 73,
    "firstEvaluableWeek": "2028-10-13"
   },
   "NEW|CUSTOMER_PRODUCT_EXPLORE_HIGHLIGHT|EXPLORE_HIGHLIGHT_WAVE_3|UP|36M": {
-   "events": 65,
+   "events": 73,
    "firstEvaluableWeek": "2029-10-12"
   },
   "NEW|CUSTOMER_PRODUCT_PRIMARY_UNDISPLAYED|S4_TRIANGLE_THRUST|UP|3M": {
-   "events": 82,
+   "events": 87,
    "firstEvaluableWeek": "2027-01-15"
   },
   "NEW|CUSTOMER_PRODUCT_PRIMARY_UNDISPLAYED|S4_TRIANGLE_THRUST|UP|6M": {
-   "events": 82,
+   "events": 87,
    "firstEvaluableWeek": "2027-04-16"
   },
   "NEW|CUSTOMER_PRODUCT_PRIMARY_UNDISPLAYED|S4_TRIANGLE_THRUST|UP|12M": {
-   "events": 82,
+   "events": 87,
    "firstEvaluableWeek": "2027-10-15"
   },
   "NEW|CUSTOMER_PRODUCT_PRIMARY_UNDISPLAYED|S4_TRIANGLE_THRUST|UP|24M": {
-   "events": 82,
+   "events": 87,
    "firstEvaluableWeek": "2028-10-13"
   },
   "NEW|CUSTOMER_PRODUCT_PRIMARY_UNDISPLAYED|S4_TRIANGLE_THRUST|UP|36M": {
-   "events": 82,
+   "events": 87,
    "firstEvaluableWeek": "2029-10-12"
   },
   "NEW|CUSTOMER_PRODUCT_EXPLORE_HIGHLIGHT|EXPLORE_HIGHLIGHT_WAVE_C|DOWN|3M": {
-   "events": 95,
+   "events": 97,
    "firstEvaluableWeek": "2027-01-15"
   },
   "NEW|CUSTOMER_PRODUCT_EXPLORE_HIGHLIGHT|EXPLORE_HIGHLIGHT_WAVE_C|DOWN|6M": {
-   "events": 95,
+   "events": 97,
    "firstEvaluableWeek": "2027-04-16"
   },
   "NEW|CUSTOMER_PRODUCT_EXPLORE_HIGHLIGHT|EXPLORE_HIGHLIGHT_WAVE_C|DOWN|12M": {
-   "events": 95,
+   "events": 97,
    "firstEvaluableWeek": "2027-10-15"
   },
   "NEW|CUSTOMER_PRODUCT_EXPLORE_HIGHLIGHT|EXPLORE_HIGHLIGHT_WAVE_C|DOWN|24M": {
-   "events": 95,
+   "events": 97,
    "firstEvaluableWeek": "2028-10-13"
   },
   "NEW|CUSTOMER_PRODUCT_EXPLORE_HIGHLIGHT|EXPLORE_HIGHLIGHT_WAVE_C|DOWN|36M": {
-   "events": 95,
+   "events": 97,
    "firstEvaluableWeek": "2029-10-12"
   },
   "NEW|CUSTOMER_PRODUCT_MOTIVE_ALTERNATIVE|MOTIVE_ALTERNATIVE_WAVE3|UP|3M": {
@@ -746,63 +810,63 @@
    "firstEvaluableWeek": "2029-10-12"
   },
   "NEW|CUSTOMER_PRODUCT_PRIMARY_UNDISPLAYED|S4_TRIANGLE_THRUST|DOWN|3M": {
-   "events": 83,
+   "events": 84,
    "firstEvaluableWeek": "2027-01-15"
   },
   "NEW|CUSTOMER_PRODUCT_PRIMARY_UNDISPLAYED|S4_TRIANGLE_THRUST|DOWN|6M": {
-   "events": 83,
+   "events": 84,
    "firstEvaluableWeek": "2027-04-16"
   },
   "NEW|CUSTOMER_PRODUCT_PRIMARY_UNDISPLAYED|S4_TRIANGLE_THRUST|DOWN|12M": {
-   "events": 83,
+   "events": 84,
    "firstEvaluableWeek": "2027-10-15"
   },
   "NEW|CUSTOMER_PRODUCT_PRIMARY_UNDISPLAYED|S4_TRIANGLE_THRUST|DOWN|24M": {
-   "events": 83,
+   "events": 84,
    "firstEvaluableWeek": "2028-10-13"
   },
   "NEW|CUSTOMER_PRODUCT_PRIMARY_UNDISPLAYED|S4_TRIANGLE_THRUST|DOWN|36M": {
-   "events": 83,
+   "events": 84,
    "firstEvaluableWeek": "2029-10-12"
   },
   "NEW|ENGINE_PRIMARY_UNDISPLAYED|S2_WAVE4_TO_5|DOWN|3M": {
-   "events": 6,
+   "events": 7,
    "firstEvaluableWeek": "2027-01-15"
   },
   "NEW|ENGINE_PRIMARY_UNDISPLAYED|S2_WAVE4_TO_5|DOWN|6M": {
-   "events": 6,
+   "events": 7,
    "firstEvaluableWeek": "2027-04-16"
   },
   "NEW|ENGINE_PRIMARY_UNDISPLAYED|S2_WAVE4_TO_5|DOWN|12M": {
-   "events": 6,
+   "events": 7,
    "firstEvaluableWeek": "2027-10-15"
   },
   "NEW|ENGINE_PRIMARY_UNDISPLAYED|S2_WAVE4_TO_5|DOWN|24M": {
-   "events": 6,
+   "events": 7,
    "firstEvaluableWeek": "2028-10-13"
   },
   "NEW|ENGINE_PRIMARY_UNDISPLAYED|S2_WAVE4_TO_5|DOWN|36M": {
-   "events": 6,
+   "events": 7,
    "firstEvaluableWeek": "2029-10-12"
   },
   "NEW|CUSTOMER_PRODUCT_PRIMARY_UNDISPLAYED|S2_WAVE4_TO_5|DOWN|3M": {
-   "events": 2,
+   "events": 3,
    "firstEvaluableWeek": "2027-01-15"
   },
   "NEW|CUSTOMER_PRODUCT_PRIMARY_UNDISPLAYED|S2_WAVE4_TO_5|DOWN|6M": {
-   "events": 2,
+   "events": 3,
    "firstEvaluableWeek": "2027-04-16"
   },
   "NEW|CUSTOMER_PRODUCT_PRIMARY_UNDISPLAYED|S2_WAVE4_TO_5|DOWN|12M": {
-   "events": 2,
+   "events": 3,
    "firstEvaluableWeek": "2027-10-15"
   },
   "NEW|CUSTOMER_PRODUCT_PRIMARY_UNDISPLAYED|S2_WAVE4_TO_5|DOWN|24M": {
-   "events": 2,
+   "events": 3,
    "firstEvaluableWeek": "2028-10-13"
   },
   "NEW|CUSTOMER_PRODUCT_PRIMARY_UNDISPLAYED|S2_WAVE4_TO_5|DOWN|36M": {
-   "events": 2,
+   "events": 3,
    "firstEvaluableWeek": "2029-10-12"
   },
   "NEW|CUSTOMER_PRODUCT_MOTIVE_ALTERNATIVE|MOTIVE_ALTERNATIVE_WAVE3|DOWN|3M": {
@@ -886,52 +950,52 @@
    "firstEvaluableWeek": "2029-11-02"
   },
   "NEW|CUSTOMER_PRODUCT_SETUP|S3_CORRECTION_COMPLETE|UP|3M": {
-   "events": 5,
+   "events": 6,
    "firstEvaluableWeek": "2027-02-05"
   },
   "NEW|CUSTOMER_PRODUCT_SETUP|S3_CORRECTION_COMPLETE|UP|6M": {
-   "events": 5,
+   "events": 6,
    "firstEvaluableWeek": "2027-05-07"
   },
   "NEW|CUSTOMER_PRODUCT_SETUP|S3_CORRECTION_COMPLETE|UP|12M": {
-   "events": 5,
+   "events": 6,
    "firstEvaluableWeek": "2027-11-05"
   },
   "NEW|CUSTOMER_PRODUCT_SETUP|S3_CORRECTION_COMPLETE|UP|24M": {
-   "events": 5,
+   "events": 6,
    "firstEvaluableWeek": "2028-11-03"
   },
   "NEW|CUSTOMER_PRODUCT_SETUP|S3_CORRECTION_COMPLETE|UP|36M": {
-   "events": 5,
+   "events": 6,
    "firstEvaluableWeek": "2029-11-02"
   }
  },
  "scenarioStatus": {
   "RESEARCH_ONLY_INTERNAL_WAVE3|RESEARCH_ONLY_INTERNAL_WAVE3": {
-   "events": 1596,
-   "CONFIRMED": 206,
-   "INVALIDATED": 361,
-   "TARGET_REACHED": 173,
-   "EXTENDED_PROJECTION_REACHED": 85,
+   "events": 1683,
+   "CONFIRMED": 241,
+   "INVALIDATED": 393,
+   "TARGET_REACHED": 184,
+   "EXTENDED_PROJECTION_REACHED": 89,
    "RELABELED": 0,
    "EXPIRED": 0
   },
   "ENGINE_PRIMARY_UNDISPLAYED|S3_CORRECTION_COMPLETE": {
-   "events": 3596,
-   "CONFIRMED": 604,
-   "INVALIDATED": 505,
-   "TARGET_REACHED": 964,
-   "EXTENDED_PROJECTION_REACHED": 600,
-   "RELABELED": 2039,
+   "events": 3685,
+   "CONFIRMED": 625,
+   "INVALIDATED": 536,
+   "TARGET_REACHED": 1009,
+   "EXTENDED_PROJECTION_REACHED": 630,
+   "RELABELED": 2112,
    "EXPIRED": 0
   },
   "ENGINE_PRIMARY_UNDISPLAYED|S4_TRIANGLE_THRUST": {
-   "events": 413,
-   "CONFIRMED": 74,
-   "INVALIDATED": 74,
-   "TARGET_REACHED": 90,
-   "EXTENDED_PROJECTION_REACHED": 90,
-   "RELABELED": 254,
+   "events": 428,
+   "CONFIRMED": 76,
+   "INVALIDATED": 81,
+   "TARGET_REACHED": 96,
+   "EXTENDED_PROJECTION_REACHED": 96,
+   "RELABELED": 259,
    "EXPIRED": 0
   },
   "PRODUCT_SETUP|S3_CORRECTION_COMPLETE": {
@@ -940,11 +1004,11 @@
    "INVALIDATED": 1,
    "TARGET_REACHED": 7,
    "EXTENDED_PROJECTION_REACHED": 6,
-   "RELABELED": 13,
+   "RELABELED": 14,
    "EXPIRED": 0
   },
   "ENGINE_PRIMARY_UNDISPLAYED|S2_WAVE4_TO_5": {
-   "events": 15,
+   "events": 16,
    "CONFIRMED": 2,
    "INVALIDATED": 6,
    "TARGET_REACHED": 3,
@@ -962,43 +1026,43 @@
    "EXPIRED": 0
   },
   "CUSTOMER_PRODUCT_PRIMARY_UNDISPLAYED|S3_CORRECTION_COMPLETE": {
-   "events": 3496,
-   "CONFIRMED": 540,
-   "INVALIDATED": 465,
-   "TARGET_REACHED": 895,
-   "EXTENDED_PROJECTION_REACHED": 565,
-   "RELABELED": 1348,
+   "events": 3567,
+   "CONFIRMED": 567,
+   "INVALIDATED": 498,
+   "TARGET_REACHED": 948,
+   "EXTENDED_PROJECTION_REACHED": 608,
+   "RELABELED": 1378,
    "EXPIRED": 0,
-   "PROJECTION_BASE_REACHED": 470,
-   "PROJECTION_EXTENDED_REACHED": 395,
-   "PROJECTION_INVALIDATED": 448,
-   "WITHHELD_STALE_DATA": 70,
-   "PROJECTION_EXTREME_REACHED": 363
+   "PROJECTION_BASE_REACHED": 502,
+   "PROJECTION_EXTENDED_REACHED": 417,
+   "PROJECTION_INVALIDATED": 479,
+   "WITHHELD_STALE_DATA": 71,
+   "PROJECTION_EXTREME_REACHED": 390
   },
   "CUSTOMER_PRODUCT_PRIMARY_UNDISPLAYED|S4_TRIANGLE_THRUST": {
-   "events": 308,
-   "CONFIRMED": 50,
-   "INVALIDATED": 50,
-   "TARGET_REACHED": 77,
-   "EXTENDED_PROJECTION_REACHED": 77,
-   "RELABELED": 162,
+   "events": 314,
+   "CONFIRMED": 52,
+   "INVALIDATED": 55,
+   "TARGET_REACHED": 81,
+   "EXTENDED_PROJECTION_REACHED": 81,
+   "RELABELED": 163,
    "EXPIRED": 0,
-   "PROJECTION_EXTENDED_REACHED": 51,
-   "PROJECTION_INVALIDATED": 42,
-   "PROJECTION_BASE_REACHED": 44,
+   "PROJECTION_EXTENDED_REACHED": 54,
+   "PROJECTION_INVALIDATED": 47,
+   "PROJECTION_BASE_REACHED": 46,
    "WITHHELD_STALE_DATA": 8
   },
   "CUSTOMER_PRODUCT_EXPLORE_HIGHLIGHT|EXPLORE_HIGHLIGHT_WAVE_C": {
-   "events": 238,
+   "events": 245,
    "CONFIRMED": 0,
    "INVALIDATED": 0,
    "TARGET_REACHED": 0,
    "EXTENDED_PROJECTION_REACHED": 0,
    "RELABELED": 0,
    "EXPIRED": 0,
-   "PROJECTION_INVALIDATED": 7,
-   "PROJECTION_BASE_REACHED": 17,
-   "PROJECTION_EXTENDED_REACHED": 12,
+   "PROJECTION_INVALIDATED": 8,
+   "PROJECTION_EXTENDED_REACHED": 13,
+   "PROJECTION_BASE_REACHED": 18,
    "WITHHELD_STALE_DATA": 6
   },
   "CUSTOMER_PRODUCT_MOTIVE_ALTERNATIVE|MOTIVE_ALTERNATIVE_WAVE3": {
@@ -1009,16 +1073,16 @@
    "EXTENDED_PROJECTION_REACHED": 0,
    "RELABELED": 0,
    "EXPIRED": 0,
-   "PROJECTION_BASE_REACHED": 6,
+   "PROJECTION_BASE_REACHED": 7,
    "WITHHELD_STALE_DATA": 1
   },
   "CUSTOMER_PRODUCT_SETUP|S3_CORRECTION_COMPLETE": {
-   "events": 28,
+   "events": 29,
    "CONFIRMED": 4,
    "INVALIDATED": 1,
    "TARGET_REACHED": 9,
    "EXTENDED_PROJECTION_REACHED": 7,
-   "RELABELED": 11,
+   "RELABELED": 12,
    "EXPIRED": 0,
    "PROJECTION_BASE_REACHED": 1,
    "PROJECTION_EXTENDED_REACHED": 2,
@@ -1027,7 +1091,7 @@
    "PROJECTION_EXTREME_REACHED": 6
   },
   "CUSTOMER_PRODUCT_EXPLORE_HIGHLIGHT|EXPLORE_HIGHLIGHT_WAVE_3": {
-   "events": 100,
+   "events": 110,
    "CONFIRMED": 0,
    "INVALIDATED": 0,
    "TARGET_REACHED": 0,
@@ -1049,7 +1113,7 @@
    "PROJECTION_INVALIDATED": 1
   },
   "CUSTOMER_PRODUCT_PRIMARY_UNDISPLAYED|S2_WAVE4_TO_5": {
-   "events": 4,
+   "events": 5,
    "CONFIRMED": 1,
    "INVALIDATED": 1,
    "TARGET_REACHED": 1,

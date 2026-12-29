@@ -6,7 +6,7 @@
  * Aufnahme, hoechstens POLICY.evidenceMaxAgeDays alt), wird es mit den Fiscal.ai-Tagesschluessen derselben Xetra-Linie
  * aufgenommen (companyKey = MIC + offizielles Xetra-Kuerzel der ISIN, z. B. XETR_SHA0). Fiscal ist die Preisquelle der
  * letzten Wahl; Marketstack bleibt die Kursquelle (Owner 20.12.2026): die Historie wird einmalig geladen, danach nur
- * einmal pro Woche im bestehenden Lueckenlauf (europe-close-fill.yml) aktualisiert, aus demselben Monatsdeckel (300) wie
+ * einmal pro Woche im bestehenden Lueckenlauf (europe-close-fill.yml) aktualisiert, aus demselben Monatsdeckel (250, bis 22.12.2026 300) wie
  * die Lueckenfuellung; kein Tageslauf, keine Nebenwerte. Sobald Marketstack das Symbol liefert, wechselt der Titel zurueck.
  *
  * Kennzeichnung: quoteBasis.kind FISCAL_CLOSE, priceBasis/Reihen-basis FISCAL_ADJUSTED_CLOSE, provenance.provider
@@ -27,7 +27,7 @@
  * Marketstack-Reihe das Tor, ersetzt sie den Fiscal-Eintrag sofort (gleiche securityId); sonst bleibt Fiscal.
  *
  * Credits: 1 je Titel und Lauf, Lauf-Obergrenze --budget (hart POLICY.budgetHardCap), Monatsdeckel --monthly-cap
- * gemeinsam mit der Lueckenfuellung (manifest.fill.creditsByMonth + manifest.fiscalSource.creditsByMonth <= 300). Ein Titel, dessen letzter Schluss schon die letzte abgeschlossene XETR-Sitzung
+ * gemeinsam mit der Lueckenfuellung (manifest.fill.creditsByMonth + manifest.fiscalSource.creditsByMonth <= 250). Ein Titel, dessen letzter Schluss schon die letzte abgeschlossene XETR-Sitzung
  * ist, wird nicht abgefragt.
  *
  * LIZENZ (core/rights/fiscal-display.json): Anzeige in der eigenen App; Fiscal-Antworten bleiben im Speicher des Laufs,
@@ -36,7 +36,7 @@
  *   node scripts/firecrawl/europe-fiscal-close-source.mjs missing                 # fehlende Indexmitglieder (ISIN-Liste)
  *   node scripts/firecrawl/europe-fiscal-close-source.mjs due-marketstack         # Fiscal-Titel fuer die Marketstack-Pruefung
  *   FIRECRAWL_API_KEY=... node scripts/firecrawl/europe-fiscal-close-source.mjs admission --budget=10 [--isins=...]
- *   FIRECRAWL_API_KEY=... node scripts/firecrawl/europe-fiscal-close-source.mjs refresh --budget=10 --monthly-cap=300
+ *   FIRECRAWL_API_KEY=... node scripts/firecrawl/europe-fiscal-close-source.mjs refresh --budget=10 --monthly-cap=250
  *   node scripts/firecrawl/europe-fiscal-close-source.mjs --record-failed=DATEI --run-id=N   # Credits eines gescheiterten Laufs buchen
  * Optionen: --out=DIR (Standard discover/data/europe), --root=DIR, --now=ISO, --dry-run, --report=DATEI, --ledger-out=DATEI
  *
@@ -66,7 +66,7 @@ export const OUT_REL = "discover/data/europe";
 export const POLICY = Object.freeze({
   version: "europe-fiscal-close-source-1", provider: "FISCAL_AI", via: "FIRECRAWL_ALEXANDRIA", quoteKind: "FISCAL_CLOSE", basis: "FISCAL_ADJUSTED_CLOSE",
   rightsRef: "core/rights/fiscal-display.json", scopes: [SCOPES.INDEX], evidenceMaxAgeDays: 45,
-  monthlyCap: 300, budgetHardCap: 40, providerErrorType: ADMISSION_POLICY.alternatives.providerErrorType,
+  monthlyCap: 250, budgetHardCap: 40, providerErrorType: ADMISSION_POLICY.alternatives.providerErrorType,
   rule: "Deutsche Indexmitglieder (DAX, MDAX, SDAX, TecDAX), deren Xetra-Linie Marketstack nicht liefert (HTTP 422), werden mit Fiscal.ai-Tagesschluessen derselben Xetra-Linie veroeffentlicht (FISCAL_CLOSE, von der Quelle bereinigt, nur Schluss, woechentlich im Lueckenlauf aktualisiert); sobald Marketstack sie liefert, wechseln sie zurueck.",
 });
 const DAY = 86400000;

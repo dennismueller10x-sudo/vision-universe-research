@@ -1,183 +1,64 @@
 <!doctype html>
-<html lang="de" data-theme="light" data-theme-mode="light" data-vu-public>
+<html lang="de" data-theme="light" data-theme-mode="light" data-vu-bleed data-vu-public>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <meta name="vu-navigation" content="none">
-<script>(function(){var w="light";try{var v=localStorage.getItem("vu-discover-theme-v1");if(v==="dark"||v==="light")w=v;else if(matchMedia("(prefers-color-scheme: dark)").matches)w="dark";}catch(e){}var h=document.documentElement;h.setAttribute("data-theme",w);h.setAttribute("data-theme-mode",w);var t=document.querySelector('meta[name="theme-color"]');if(t)t.setAttribute("content",w==="dark"?"#000000":"#ffffff");})();</script>
-<title>Vision Universe® – Aktien verstehen. In klaren Worten.</title>
-<meta name="description" content="Vom ersten 10-€-Sparplan bis zur Profi-Analyse: Aktien, ETFs und Vorsorge mit echten Daten aus Pflichtberichten und einer Erklärung zu jeder Zahl.">
+<!-- Installierte Web-App: wer den Einstieg schon kennt oder angemeldet ist, landet direkt auf Home. Im Browser bleibt / immer der Startbildschirm. -->
+<script>(function(){try{var l=localStorage,a=window.navigator.standalone===true||matchMedia("(display-mode:standalone)").matches;if(a&&!/[?&]start\b/.test(location.search)&&!location.hash&&(l.getItem("vu-account-session-v1")==="1"||l.getItem("vu-einstieg-v1")==="1"))location.replace("/willkommen/");}catch(e){}})();</script>
+<!-- Hell ist der Standard, Dunkel nur nach einer Wahl in der App (Owner 29.12.2026). Ein "dark" ohne den Merker vu-theme-default-v3 stammt aus
+     der Zeit vor der Umstellung auf Hell und belegt keine Wahl (Regel themeWanted in assets/site-navigation.js). -->
+<script>(function(){var w="light";try{var l=localStorage;if(l.getItem("vu-discover-theme-v1")==="dark"&&l.getItem("vu-theme-default-v3")==="1")w="dark";}catch(e){}var h=document.documentElement;h.setAttribute("data-theme",w);h.setAttribute("data-theme-mode",w);if(w==="dark")document.querySelector('meta[name="theme-color"]').setAttribute("content","#08080a");})();</script>
+<title>Vision Universe® – Deine Aktien. Deine Entscheidungen. Unsere App.</title>
+<meta name="description" content="Aktien verstehen, nach eigenen Regeln finden und den Sparplan durchrechnen: 13 Werkzeuge in einer App, mit echten Daten und einer Erklärung zu jeder Zahl.">
 <link rel="canonical" href="https://research.visionuniverse.de/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Vision Universe">
 <meta property="og:locale" content="de_DE">
 <meta property="og:url" content="https://research.visionuniverse.de/">
-<meta property="og:title" content="Vision Universe – Aktien verstehen. In klaren Worten.">
-<meta property="og:description" content="Aktien, ETFs und Vorsorge mit echten Daten aus Pflichtberichten – jede Zahl erklärt.">
-<meta property="og:image" content="https://research.visionuniverse.de/assets/home/og-image.jpg">
-<meta property="og:image:secure_url" content="https://research.visionuniverse.de/assets/home/og-image.jpg">
+<meta property="og:title" content="Deine Aktien. Deine Entscheidungen. Unsere App.">
+<meta property="og:description" content="Firmen verstehen, Aktien nach eigenen Regeln finden, den Sparplan durchrechnen: 13 Werkzeuge in einer App.">
+<meta property="og:image" content="https://research.visionuniverse.de/assets/einstieg/og-image.jpg">
+<meta property="og:image:secure_url" content="https://research.visionuniverse.de/assets/einstieg/og-image.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Vision Universe: Aktienkarte mit Chart und drei Urteilen">
+<meta property="og:image:alt" content="Vision Universe: Deine Aktien. Deine Entscheidungen. Unsere App. Daneben drei Handys mit der App">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Vision Universe – Aktien verstehen. In klaren Worten.">
-<meta name="twitter:description" content="Aktien, ETFs und Vorsorge mit echten Daten – jede Zahl erklärt.">
-<meta name="twitter:image" content="https://research.visionuniverse.de/assets/home/og-image.jpg">
+<meta name="twitter:title" content="Deine Aktien. Deine Entscheidungen. Unsere App.">
+<meta name="twitter:description" content="Firmen verstehen, Aktien nach eigenen Regeln finden, den Sparplan durchrechnen.">
+<meta name="twitter:image" content="https://research.visionuniverse.de/assets/einstieg/og-image.jpg">
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<!-- Kopf-Grundstil vorab (23.11.2026): Hinter der Zugangsmaske schreibt die Maske die Seite per document.write; das Stylesheet kommt erst danach,
-     der Kopf sprang von im Fluss nach fixiert (CLS 0,27, HEADER.hd). Diese Regeln sind wortgleich aus assets/home/home.css (Test: home-render-budget). Dazu eine metrisch an Inter angepasste Ersatzschrift (Hero-Umbruch beim Schriftwechsel, CLS 0,18 bei CPU 2x, Lauf 45283057826): der Text bricht vor und nach dem Laden von Inter gleich um. -->
-<style>body{margin:0;padding-top:56px!important;--vu-gutter:16px}.shell{width:min(1120px,100% - 2*var(--vu-gutter));margin-inline:auto}.hd{position:fixed;inset:0 0 auto;z-index:50;height:56px}.hd-row{height:100%;display:flex;align-items:center;gap:8px}.hd-logo{margin-right:auto;display:flex;align-items:center;min-height:44px}.hd-logo img{width:132px;height:auto}.hd-btn{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:50%;text-decoration:none}.hd-login{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;font-weight:800;font-size:14px;text-decoration:none}@media(max-width:339px){body{--vu-gutter:12px}.hd-row{gap:6px}.hd-logo img{width:104px}.hd-login{padding:0 12px}}@media(min-width:760px){body{padding-top:64px!important;--vu-gutter:32px}.hd{height:64px}.hd-logo img{width:170px}}@font-face{font-family:"Inter Fallback";src:local("Arial"),local("Liberation Sans"),local("Arimo"),local("Helvetica Neue"),local("Helvetica");size-adjust:107.4%;ascent-override:90.2%;descent-override:22.48%;line-gap-override:0%}html:root{--vu-font:Inter,"Inter Fallback",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}</style>
+<!-- Vor den Stylesheets, auch hinter der Zugangsmaske: Grund im gewählten Schema ohne Blitz und eine metrisch an Inter angepasste
+     Ersatzschrift, damit der Text beim Schriftwechsel nicht umbricht. -->
+<style>html,body{background:#fff}[data-theme=dark],[data-theme=dark] body{background:#02040a}body{margin:0!important;padding:0!important}@font-face{font-family:"Inter Fallback";src:local("Arial"),local("ArialMT"),local("Helvetica"),local("Liberation Sans");size-adjust:107.4%;ascent-override:90.2%;descent-override:22.48%;line-gap-override:0%}</style>
 <link rel="stylesheet" href="/assets/site-navigation.css">
-<link rel="stylesheet" href="/assets/vu-ui.css">
-<link rel="stylesheet" href="/assets/home/home.css">
+<link rel="stylesheet" href="/assets/einstieg/einstieg.css">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
 <script src="/assets/pwa.js" defer></script>
-<noscript><style>.hm-pop{display:block}.hm-js{display:none}</style></noscript>
 </head>
-<body class="vu-ui">
-<!-- Startseite nach App-Konzept 2 (Owner 14.11.2026): eigener Kopf ohne Produkt-Leiste - Logo, Suche, Anmelden, Menü.
-     Dunkle Kopfkachel, Kacheln, Leisten und Grafiken; Tiefe im Fenster (data-vu-pop), ohne JavaScript steht sie auf der Seite. -->
-<header class="hd">
-  <div class="shell hd-row">
-    <a class="hd-logo" href="/" aria-label="Vision Universe Startseite"><img src="/assets/vision-universe-logo-web.png" width="150" height="50" alt="Vision Universe"></a>
-    <a class="hd-btn" href="/discover/#/suche" aria-label="Aktie suchen"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
-    <a class="hd-login" href="/konto/anmelden/">Anmelden</a>
-    <button type="button" class="vu-round hd-btn" data-vu-menu-toggle aria-label="Menü öffnen" aria-expanded="false">☰</button>
-  </div>
-</header>
-<vu-navigation menu-only no-dock theme="light" theme-switch></vu-navigation><script src="/assets/site-navigation.js"></script>
-
-<main id="main" class="hm">
-<div class="hm-top">
-<section class="hm-hero vu-night" aria-labelledby="hero-title">
-  <p class="eyebrow">Aktien · ETFs · Vorsorge</p>
-  <h1 id="hero-title">Aktien verstehen. <mark>In klaren Worten.</mark></h1>
-  <p class="lead">Vom ersten 10-€-Sparplan bis zur Profi-Analyse. Echte Daten aus Pflichtberichten, für jede Zahl eine Erklärung.</p>
-  <div class="cta">
-    <a class="vu-btn" href="/konto/registrieren/?plan=free">Kostenlos starten <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
-    <a class="vu-btn vu-btn--line" href="/discover/">Erst umsehen, ohne Konto</a>
-  </div>
-  <p class="note">Free kostet 0 €, ohne Zahlungsdaten.</p>
-  %%BAND%%
-</section>
-
-<section class="hm-blick" aria-labelledby="persp-title">
-  <p class="vu-ltag">Eine Aktie, jede Perspektive</p>
-  <div class="hm-head"><h2 class="vu-mt" id="persp-title">Sieben Blickwinkel. Eine Seite.</h2><button type="button" class="hm-more hm-js" aria-haspopup="dialog" aria-label="Alle %%PERSP_COUNT%% Blickwinkel mit Erklärung" data-vu-pop="hm-blick" data-vu-pop-title="Sieben Blickwinkel">Alle %%PERSP_COUNT%%<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
-  <p class="sub">Oben wählst du, wie du auf die Aktie schaust. Jede Welt liefert ihr Urteil in derselben Form.</p>
-  <article class="live" aria-label="Beispiel mit echten Daten: %%NVDA_NAME%%">
-    <div class="vu-stockhead__top">
-      %%NVDA_LOGO%%
-      <div class="vu-stockhead__name"><b><a href="/discover/#/s/US_REAL/%%NVDA%%">%%NVDA_NAME%%</a></b><span>%%NVDA%% · %%NVDA_WHAT%%</span></div>
-    </div>
-    <div class="vu-stockhead__price"><b>%%NVDA_PRICE%%</b>%%NVDA_CHG%%<span class="vu-stockhead__meta">Schluss<br>%%NVDA_DATE_SHORT%%</span></div>
-    %%PERSP_BAR%%
-    <figure class="chart" aria-label="Kursverlauf ein Jahr"><span class="tag-lime">Echte Daten · Schluss %%NVDA_DATE%%</span>%%NVDA_CHART%%<figcaption><span>%%CHART_FROM%%</span><span>%%CHART_TO%%</span></figcaption></figure>
-    <ul class="verdicts">%%NVDA_VERDICTS%%</ul>
-  </article>
-  <div class="hm-pop" id="hm-blick"><div class="vu-stack">%%PERSPECTIVES%%</div></div>
-</section>
-
-<section class="hm-sec hm-where" aria-labelledby="where-title">
-  <p class="vu-ltag">Für jeden ein Einstieg</p>
-  <h2 class="vu-mt" id="where-title">Wo stehst du gerade?</h2>
-  <div class="paths">
-    <a class="vu-tap vu-tap--lime path" href="/vorsorge/#/" data-start-path="anfaenger"><span class="vu-hud"><svg viewBox="0 0 24 24"><use href="/assets/product-icons.svg#vorsorge"/></svg></span><span class="path-t"><b>Ich fange gerade an</b><small>Mit 10 € im Monat: Sparplan, ETF und Rente einfach erklärt.</small><em>→ Vorsorge</em></span></a>
-    <a class="vu-tap path" href="/discover/" data-start-path="verstehen"><span class="vu-hud"><svg viewBox="0 0 24 24"><use href="/assets/product-icons.svg#discover"/></svg></span><span class="path-t"><b>Ich will Aktien verstehen</b><small>Eine Aktie, sieben Blickwinkel, ein klares Urteil.</small><em>→ Discover</em></span></a>
-    <a class="vu-tap path" href="/supertrader/" data-start-path="profi"><span class="vu-hud"><svg viewBox="0 0 24 24"><use href="/assets/product-icons.svg#supertrader"/></svg></span><span class="path-t"><b>Ich analysiere wie ein Profi</b><small>Methoden der Profis, Backtests, 13F-Daten der Fonds.</small><em>→ Supertrader · Hedgefonds · Screener</em></span></a>
-  </div>
-</section>
-</div>
-
-<div class="hm-duo">
-<section class="hm-sec" aria-labelledby="fund-title">
-  <p class="vu-ltag">Fundamental</p>
-  <h2 class="vu-mt" id="fund-title">Wachstum, das man sieht.</h2>
-  <p class="sub">%%JOURNEY_SPAN%% Geschäftsjahre aus den Pflichtberichten an die US-Börsenaufsicht.</p>
-  <div class="fund vu-night">
-    <div class="fund-top"><b>%%NVDA_NAME%% · Umsatz</b><span class="mute">%%JOURNEY_RANGE%%</span></div>
-    <div class="fund-kpis"><div><b>%%JOURNEY_FROM%%</b><span>%%JOURNEY_FROM_YEAR%%</span></div><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></i><div><b>%%JOURNEY_TO%%</b><span>%%JOURNEY_TO_YEAR%%</span></div></div>
-    <div class="fund-bars">%%JOURNEY_BARS%%</div>
-    %%REVENUE_HELP%%
-  </div>
-</section>
-
-<section class="hm-sec" aria-labelledby="swipe-title">
-  <p class="vu-ltag">Discover</p>
-  <h2 class="vu-mt" id="swipe-title">Swipen statt suchen.</h2>
-  <p class="sub">Nach rechts merken, nach links weiter. Dazu %%WORLD_COUNT%% Themenwelten, von KI bis Raumfahrt.</p>
-  %%SWIPE_CARD%%
-  <div class="worlds">%%WORLD_TILES%%</div>
-</section>
-</div>
-
-<section class="hm-sec" aria-labelledby="reels-title">
-  <p class="vu-ltag">Reels</p>
-  <h2 class="vu-mt" id="reels-title">Jede Firma in zwei Minuten.</h2>
-  <p class="sub">Was die Firma macht, woher das Geld kommt, Stärken und Kehrseite. Belegt aus Pflichtberichten, zum Durchtippen.</p>
-  <div class="paths">
-    %%REEL_TILES%%
-  </div>
-</section>
-
-<section class="hm-sec" aria-labelledby="worlds-title">
-  <p class="vu-ltag">Alle Welten</p>
-  <div class="hm-head"><h2 class="vu-mt" id="worlds-title">Neun Welten. Ein Konto.</h2><button type="button" class="hm-more hm-js" data-vu-menu-toggle aria-haspopup="dialog">Alle Module<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
-  <div class="hm-worlds">
-    <div class="nine">%%NINE_WORLDS%%</div>
-    <a class="vu-tap vu-tap--night atlas" href="/ask/"><span class="atlas-top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2c.5 3.9 2.3 6.2 6.4 6.8-4.1.6-5.9 2.9-6.4 6.8-.5-3.9-2.3-6.2-6.4-6.8 4.1-.6 5.9-2.9 6.4-6.8z"/></svg><b><small class="atlas-brand">Vision Universe</small> KI</b><span class="vu-pro">BETA</span></span><span class="atlas-q">„Wie stark ist der Free Cashflow bei Nvidia gewachsen?“</span><span class="atlas-sub">Frag in deinen Worten. Die KI rechnet nur mit den Daten von Vision Universe.</span></a>
-  </div>
-</section>
-
-<div class="hm-duo">
-<section class="hm-sec" aria-labelledby="price-title">
-  <p class="vu-ltag">Preise</p>
-  <h2 class="vu-mt" id="price-title">Einfach. Ohne Haken.</h2>
-  <div class="vu-grid prices">
-    <div class="vu-box"><b>Free</b><strong>0 €</strong><span>ohne Zahlungsdaten</span></div>
-    <a class="vu-tap vu-tap--night" href="/preise/"><b>Pro</b><strong>Preis ansehen</strong><span>monatlich kündbar</span></a>
-  </div>
-  <p class="sub small">Beide Tarife schalten heute dieselben Funktionen frei. Mit Pro unterstützt du Vision Universe.</p>
-</section>
-
-<section class="hm-sec" aria-labelledby="trust-title">
-  <p class="vu-ltag" id="trust-title">Darauf kannst du dich verlassen</p>
-  <ul class="trust">
-    <li>Echte Daten aus Unternehmensberichten und Börsenkursen, jede Zahl mit Datum.</li>
-    <li>Unabhängig: keine Kauf- oder Verkaufsempfehlung.</li>
-    <li>Fehlt etwas, sagt die App es ehrlich, statt zu raten.</li>
-    <li>Hell oder dunkel, Handy oder Desktop, ein Konto.</li>
-  </ul>
-</section>
-</div>
-
-<div class="hm-next">%%NEXT%%</div>
+<body>
+<vu-navigation menu-only no-dock theme="light" theme-switch></vu-navigation><script>document.querySelector("vu-navigation").setAttribute("theme",document.documentElement.getAttribute("data-theme"));</script><script src="/assets/site-navigation.js"></script>
+<main id="main">
+%%EINSTIEG%%
 </main>
-
-<footer class="shell ft">
-  <ul class="ft-legal" aria-label="Vertrag">%%CANCEL_LINK%%
+<footer class="es-ft"><div>
+  <h2>Alle Bereiche</h2>
+  <ul>%%WORLDS%%</ul>
+  <ul>
+    <li><a href="/preise/">Preise</a></li><li><a href="/insights/">Insights</a></li><li><a href="/news/">News</a></li><li><a href="/magazin/">Magazin</a></li><li><a href="/academy/">Academy</a></li>
   </ul>
-  <ul class="ft-more">
-    <li><a href="/news/">News</a></li><li><a href="/magazin/">Magazin</a></li><li><a href="/academy/">Academy</a></li>
+  <ul aria-label="Vertrag">%%CANCEL_LINK%%
   </ul>
-  <p class="disclaimer">© <span data-year>2026</span> Vision Universe®</p>
-</footer>
+  <p>Bildschirme aus der App, Beispielstände. Foto der Erde: NASA. © Vision Universe®</p>
+</div></footer>
 <script>
-document.querySelector("[data-year]").textContent=new Date().getFullYear();
-/* "Wo stehst du?": die Wahl merken, damit der erste Start (E11) sie vorschlägt. */
-document.querySelectorAll("[data-start-path]").forEach(function(a){a.addEventListener("click",function(){try{localStorage.setItem("vu-start-path",a.getAttribute("data-start-path"));}catch(e){}});});
-/* Tiefe im Fenster (data-vu-pop): der gemeinsame Baustein assets/vu-ui.js lädt erst beim ersten Tipp auf einen Auslöser,
-   nicht beim Seitenaufbau. Lädt er nicht, steht der Inhalt wie ohne JavaScript auf der Seite (.hm-plain). */
-(function(){var main=document.getElementById("main"),state=0,want=null;
-function load(){if(state)return;state=1;var s=document.createElement("script");s.src="/assets/vu-ui.js";
-s.onload=function(){state=2;VUUI.bindPops(main);if(want){var b=want;want=null;b.click();}};
-s.onerror=function(){state=3;document.documentElement.classList.add("hm-plain");var t=want&&document.getElementById(want.getAttribute("data-vu-pop"));if(t)t.scrollIntoView();};
-document.head.appendChild(s);}
-main.addEventListener("pointerdown",function(e){if(e.target.closest("[data-vu-pop]"))load();});
-main.addEventListener("click",function(e){var b=e.target.closest("[data-vu-pop]");if(!b||state>1)return;want=b;load();});})();
+/* „Gesehen“ merken; wer angemeldet ist, kommt mit „Ich bin schon dabei“ direkt auf Home (Merker aus konto/account-api.js). */
+(function(){var e=document.getElementById("einstieg");e.addEventListener("es:gesehen",function(){try{localStorage.setItem("vu-einstieg-v1","1");}catch(x){}});
+try{if(localStorage.getItem("vu-account-session-v1")==="1")e.querySelector("[data-es=dabei]").setAttribute("href","/willkommen/");}catch(x){}})();
 </script>
+<script src="/assets/einstieg/einstieg.js"></script>
 </body>
 </html>

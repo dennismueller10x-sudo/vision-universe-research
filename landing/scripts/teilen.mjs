@@ -16,14 +16,13 @@ export const WEITERE = [
   ['instagram/robotaxi/index.html', 'insta', 'Instagram · Aus dem Reel', 'Zehn Aktien rund ums <mark>Robotaxi.</mark>', 'Aus dem Reel „Tesla überholt Waymo“.', 'discover'],
   ['instagram/robotaxi-nebenwerte/index.html', 'insta', 'Instagram · Aus dem Reel', 'Robotaxi: <mark>die zweite Reihe.</mark>', 'Zehn Nebenwerte rund um autonome Taxis.', 'discover'],
   ['instagram/zonen/index.html', 'insta', 'Instagram · Aus dem Reel', 'Nach dem Crash: <mark>vier KI&#8209;Aktien</mark> an der Unterstützung.', 'Aus dem Vision-Universe-Reel zum Crash vom 05.11.2026.', 'technical'],
-  ['instagram/teilnahmebedingungen/index.html', 'insta', 'Instagram', 'Teilnahme&shy;bedingungen', 'Die Regeln für Aktionen von Vision Universe auf Instagram.', 'discover'],
   ['newsletter/bestaetigen/index.html', 'post', 'Newsletter', 'Bitte bestätige deine <mark>E-Mail-Adresse.</mark>', 'Vision Universe erklärt Aktien in einfachen Sätzen. Bald als App für iPhone und Android.', 'discover'],
   ['newsletter/bestaetigt/index.html', 'post', 'Newsletter', 'Danke für deine <mark>Bestätigung.</mark>', 'Vision Universe erklärt Aktien in einfachen Sätzen. Bald als App für iPhone und Android.', 'discover'],
   ['newsletter/fehler/index.html', 'post', 'Newsletter', 'Deine Anmeldung ist <mark>nicht bestätigt.</mark>', 'Vision Universe erklärt Aktien in einfachen Sätzen. Bald als App für iPhone und Android.', 'discover'],
 ];
 
 // Rechtstexte: Quelldateien sind per Prüfsumme freigegeben; die Angaben kommen erst im Bau dazu (build.mjs).
-export const RECHT = new Set(['impressum/index.html', 'datenschutz/index.html', 'instagram/teilnahmebedingungen/index.html']);
+export const RECHT = new Set(['impressum/index.html', 'datenschutz/index.html']);
 
 const SITE = 'https://www.visionuniverse.de/';
 const klar = (h) => h.replace(/&shy;/g, '').replace(/&#8209;/g, '-').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();

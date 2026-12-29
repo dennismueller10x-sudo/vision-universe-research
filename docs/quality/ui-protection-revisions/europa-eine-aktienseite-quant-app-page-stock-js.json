@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-22",
+  "pr": 3156,
+  "ownerApproval": "Owner 22.12.2026 (Auftrag dieser Sitzung): „Europäische Aktien werden behandelt, als wäre es eine neue US-Aktie – kein Sonderdesign.“ Die Europa-Aktienseite der Quant-App geht in die normale Aktienseite auf: derselbe Aufbau, dieselben Karten wie bei NVIDIA; US-Darstellung darf sich nicht ändern.",
+  "file": "quant/app/page-stock.js",
+  "from": "3711a61495c70d707442ca0cec0f2c7b3b7d36470b540fd84b1a86b052806d4a",
+  "to": "51c0ebceb481edb771450db94b91f2e7ec2dbbfbc9b03be3221b4e3d13191612",
+  "scope": "Aktienseite: europäische Titel (#/aktie/<securityId>) über dieselben Dienste (europeApi, Quelle app/stock-europe-source.js) – Kurs im Kopf in Börsenwährung/EUR, Kopf-Kontext fromEurope, ohne Session-Box, Discover-Link EUROPE, kein Vergleichen-Link, Annahme in Daten & Methodik, dezenter Hinweis zum US-Maßstab im Profilkopf, Platz-Link in die Europa-Rangliste, Journey-Stationen ohne Setup/Muster/Technik. US-Pfad unverändert (NVDA vorher/nachher pixelgleich); keine Score- oder Bewertungslogik berührt."
+}

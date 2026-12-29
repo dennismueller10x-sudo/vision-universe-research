@@ -90,7 +90,10 @@
       b.textContent = code;
       b.setAttribute("data-currency", code);
       b.addEventListener("click", function () {
-        if (layer.preference.get() === code) return;
+        /* Schon ausdruecklich gewaehlt: nichts zu tun. Gilt bisher nur die
+           Vorgabe, wird die Wahl gespeichert, auch wenn sie gleich ist. */
+        var wahl = layer.preference.state ? layer.preference.state().source : "USER";
+        if (layer.preference.get() === code && wahl === "USER") return;
         /* Die Kurse der Zielwaehrung koennen fehlen. Dann wird NICHT
            umgeschaltet und so getan, als waere etwas passiert - der
            Schalter bleibt stehen, und die Flaechen behalten ihre

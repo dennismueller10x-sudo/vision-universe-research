@@ -102,3 +102,16 @@ test('Geldfilter mit Europa: Vergleich in US-Dollar über currency.compare, Anze
   assert.deepEqual(Engine.evaluate(ds, q(usFilter)).indices.map((i) => ds.symbol(i)), Engine.evaluate(dsu, q(usFilter)).indices.map((i) => dsu.symbol(i)));
   assert.deepEqual(Engine.histogram(dsu, 'price'), Engine.histogram(Engine.createDataset(us()), 'price'));
 });
+
+/* Owner 21.12.2026: Quant-, Technik- und Chartbild-Filter gelten auch für Europa (build-europe.mjs, Spaltennamen wie US). */
+test('mergeEurope: Quant-Faktoren, Technik, Chartbild und relative Stärke einer Europa-Zeile; Filter greifen; US unverändert', () => {
+  const cols = ['fQuality', 'fMomentum', 'fRisk', 'fAvail', 'rsi14', 'distSma200', 'tiOut', 'tiStr', 'tiEw', 'rsPct'];
+  const a = us(); cols.forEach((c) => { a.cols[c] = [null]; });
+  const before = JSON.stringify(cols.map((c) => a.cols[c][0]));
+  const eu = { ...EU, rows: [{ ...EU.rows[0], quant: { fQuality: 54.29, fMomentum: 59.24, fRisk: 21.91, fAvail: 6, fBogus: 1 }, tech: { rsi14: 45.78, distSma200: 0.1076 },
+    tiOut: 'BULLISH', tiStr: 'CORRECTION_IN_UPTREND', tiEw: 'LOW', rsPct: 60.65 }] };
+  assert.equal(Adapters.mergeEurope(a, eu), 1);
+  assert.deepEqual(cols.map((c) => a.cols[c][1]), [54.29, 59.24, 21.91, 6, 45.78, 0.1076, 'BULLISH', 'CORRECTION_IN_UPTREND', 'LOW', 60.65]);
+  assert.equal(a.cols.fBogus, undefined, 'nur bekannte Spalten');
+  assert.equal(JSON.stringify(cols.map((c) => a.cols[c][0])), before, 'US-Zeile unverändert');
+});

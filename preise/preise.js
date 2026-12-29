@@ -100,9 +100,15 @@
     p.firstChild.textContent = plan === 'pro' ? 'Abonnement verwalten ' : 'Pro wählen ';
   }
 
+  /* Ohne Tarifdaten: kein Preis-Etikett und keine leere Vergleichstabelle. */
+  function noPlans() {
+    $('pr-test-tag').hidden = true;
+    $('pr-table').parentNode.hidden = true;
+  }
+
   if (!A || !A.available()) {
     notice('Konten sind auf dieser Umgebung noch nicht freigeschaltet. Preise werden geladen, sobald das Konto-System verbunden ist.', 'info');
-    proOff('Das Konto-System ist hier nicht verbunden.');
+    proOff('Das Konto-System ist hier nicht verbunden.'); noPlans();
     $('pr-choose-free').hidden = true;
     return;
   }
@@ -110,7 +116,7 @@
     if (rs[0].ok) renderPlans(rs[0].data);
     else {
       notice('Die Preise konnten gerade nicht geladen werden. Bitte versuche es gleich noch einmal.', 'error');
-      proOff('Der Preis konnte gerade nicht geladen werden.');
+      proOff('Der Preis konnte gerade nicht geladen werden.'); noPlans();
     }
     if (rs[1].ok && rs[1].data && rs[1].data.authenticated) {
       return A.get('/v1/me/billing').then(function (r) { renderSignedIn(r.ok ? r.data : null); });

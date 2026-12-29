@@ -91,27 +91,35 @@
   var HEALTH = {
     growth: ["up", "Wachstum"], profitability: ["pct", "Profitabilität"], cashflow: ["dollar", "Cashflow"], balance: ["scale", "Bilanz"]
   };
-  var DUR = { cover: 6, satz: 8, geschaeft: 10, stats: 8, guess: 0, karte: 13, verlauf: 11, hundert: 10, quellen: 12, graben: 12, check: 11, list: 11, zuletzt: 9, bewertung: 9, finale: 0 };
+  var DUR = { cover: 6, satz: 8, geschaeft: 10, stats: 8, guess: 0, karte: 13, verlauf: 11, weg: 12, jahre: 11, sparplan: 11, hundert: 10, quellen: 12, graben: 12, check: 11, list: 11, zuletzt: 9, bewertung: 9, finale: 0 };
   /* Burggraben (Owner 12.12.2026): je Aktie recherchiert, drei Fälle. Feste Arten, damit nichts frei erfunden wird. */
   var GRABEN_FALL = { klar: "Der Burggraben", nische: "Wo sie sich abheben", keiner: "Worauf es ankommt" };
   var GRABEN_ART = { netzwerk: ["users", "Netzwerkeffekt"], wechselkosten: ["lock", "Wechselkosten"], marke: ["star", "Marke"], kosten: ["coin", "Kostenvorteil"], lizenz: ["key", "Lizenz oder Patent"] };
   /* „Zuletzt passiert“: nur wesentliche Ereignisse aus Pflichtmeldungen; ein Eintrag verschwindet nach 183 Tagen von selbst. */
   var ZULETZT_ART = { uebernahme: "building", verkauf: "wallet", chefwechsel: "users", ergebnis: "chart", zulassung: "health", boerse: "down", sonstiges: "cal" };
   var ZULETZT_TAGE = 183;
+  /* Kurs-Szenen (Owner 24.12.2026, wie im ETF-Reel): Zeitreise, Jahr für Jahr, Sparplan aus Schlusskursen. Höchstens die
+     letzten 20 Jahre, damit Betrag und Sparplan greifbar bleiben. Die ETF-Reels (vorsorge/ui/etf-reel.js) nutzen dieselben Szenen. */
+  var KURS_JAHRE = 20, MON = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
 
   /* ----------------------------------------------------------------- Helfer */
   function isNum(v) { return typeof v === "number" && isFinite(v); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-  function num(v, digits) { return Number(v).toLocaleString("de-DE", { minimumFractionDigits: digits || 0, maximumFractionDigits: digits || 0 }); }
+  function num(v, digits) { return Number(v).toLocaleString("de-DE", { minimumFractionDigits: digits || 0, maximumFractionDigits: digits || 0 }).replace(/^-/, "−"); }
   /** 716924000000 → „717 Mrd. $“; kurze Form für große Zahlen im Bild. */
-  function usd(v) {
-    var a = Math.abs(v), s = v < 0 ? "−" : "";
-    if (a >= 1e12) return s + num(a / 1e12, 2) + " Bio. $";
-    if (a >= 1e9) return s + num(a / 1e9, a >= 1e11 ? 0 : 1) + " Mrd. $";
-    if (a >= 1e6) return s + num(a / 1e6, a >= 1e8 ? 0 : 1) + " Mio. $";
-    if (a >= 1e3) return s + num(a / 1e3, 0) + " Tsd. $";
-    return s + num(a, 0) + " $";
+  function usd(v, cur) {
+    var a = Math.abs(v), s = v < 0 ? "−" : "", c = " " + (cur || "$");
+    if (a >= 1e12) return s + num(a / 1e12, 2) + " Bio." + c;
+    if (a >= 1e9) return s + num(a / 1e9, a >= 1e11 ? 0 : 1) + " Mrd." + c;
+    if (a >= 1e6) return s + num(a / 1e6, a >= 1e8 ? 0 : 1) + " Mio." + c;
+    if (a >= 1e3) return s + num(a / 1e3, 0) + " Tsd." + c;
+    return s + num(a, 0) + c;
   }
+  /** Zeichen einer Währung: Beträge aus dem Bericht in der Berichtswährung (fundamentals.units), Börsenwert in der Kurswährung. */
+  var ZEICHEN = { USD: "$", EUR: "€", GBP: "£" };
+  function zeichen(code) { return ZEICHEN[code] || (/^[A-Z]{3}$/.test(code || "") ? code : "$"); }
+  /** Kürzel im Kopf ohne Börsenendung: SAP.DE → SAP, NOVO-B.CO → NOVO-B. */
+  function kopfKuerzel(t) { return String(t || "").replace(/\.[A-Z]{1,2}$/, "").slice(0, 6); }
   var SUFFIX = /[\s,]+(inc|corp|corporation|co|company|plc|ltd|limited|holdings?|group|n\.?v|s\.?a|ag|se|lp|llc|trust|class [a-c]|cl [a-c])\.?$/i;
   function shortName(name) {
     var s = String(name || "").replace(/\.com\b/i, "").trim(), prev;
@@ -119,6 +127,67 @@
     return s || String(name || "");
   }
   function hash(s) { var h = 7; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; }
+  function monat(t) { var d = new Date(t); return MON[d.getUTCMonth()] + " " + d.getUTCFullYear(); }
+  /** Geldbetrag in der Währung der Reihe: „12.345 $“, ab einer Million „1,35 Mio. $“. */
+  function geld(v, cur) { var c = cur || "€"; return Math.abs(v) >= 1e6 ? num(v / 1e6, 2) + " Mio. " + c : num(Math.round(v)) + " " + c; }
+  function proz(v, d) { return num(v, d == null ? (Math.abs(v) < 10 ? 1 : 0) : d) + " %"; }
+  /**
+   * Kursreihe [[Datum, Schluss]] (split-bereinigt) auf höchstens einen Punkt je Woche und die letzten 20 Jahre verdichten.
+   * Liefert {t: [ms], v: [Kurs]} oder null.
+   */
+  function kursPunkte(points) {
+    var p = (points || []).filter(function (q) { return q && typeof q[0] === "string" && isNum(q[1]) && q[1] > 0; }).sort(function (x, y) { return x[0] < y[0] ? -1 : x[0] > y[0] ? 1 : 0; });
+    if (p.length < 2) return null;
+    var ende = Date.parse(p[p.length - 1][0]), ab = ende - KURS_JAHRE * 365.25 * 864e5, t = [], v = [], last = -Infinity;
+    p.forEach(function (q, i) {
+      var ms = Date.parse(q[0]);
+      if (ms < ab || !isFinite(ms)) return;
+      if (ms - last >= 6 * 864e5 || i === p.length - 1) { if (ms - last < 6 * 864e5) { t.pop(); v.pop(); } t.push(ms); v.push(q[1]); last = ms; }
+    });
+    return t.length >= 2 ? { t: t, v: v } : null;
+  }
+  /** Die Zeitreise: 10.000 am Anfang, Tiefpunkt (größter Rückgang vom Hoch) und wie lange es bis zum alten Hoch dauerte. */
+  function kursWeg(k) {
+    if (!k || k.v.length < 26 || k.t[k.t.length - 1] - k.t[0] < 182 * 864e5) return null;
+    var w = k.v, peak = 0, best = { dd: 0 }, i, zurueck = null;
+    for (i = 1; i < w.length; i++) { if (w[i] > w[peak]) peak = i; var dd = w[i] / w[peak] - 1; if (dd < best.dd) best = { dd: dd, peak: peak, tief: i }; }
+    if (best.tief != null) for (i = best.tief; i < w.length; i++) if (w[i] >= w[best.peak]) { zurueck = i; break; }
+    return { start: 10000, ende: 10000 * w[w.length - 1] / w[0], von: k.t[0], bis: k.t[k.t.length - 1], punkte: w, zeiten: k.t,
+      tief: best.tief != null && best.dd <= -0.05 ? { pct: best.dd * 100, wann: k.t[best.tief], i: best.tief, monate: zurueck == null ? null : Math.max(1, Math.round((k.t[zurueck] - k.t[best.tief]) / (30.44 * 864e5))) } : null };
+  }
+  /** Jahr für Jahr: Veränderung je Kalenderjahr (Jahresende gegen Vorjahresende; das laufende Jahr bis heute). */
+  function kursJahre(k) {
+    if (!k) return null;
+    var ende = {}, i;
+    for (i = 0; i < k.t.length; i++) ende[new Date(k.t[i]).getUTCFullYear()] = k.v[i];
+    var ys = Object.keys(ende).map(Number).sort(), rows = [];
+    for (i = 1; i < ys.length; i++) rows.push({ y: ys[i], r: (ende[ys[i]] / ende[ys[i - 1]] - 1) * 100 });
+    var b = new Date(k.t[k.t.length - 1]), lauf = b.getUTCMonth() < 11 || b.getUTCDate() < 20;
+    var voll = lauf ? rows.slice(0, -1) : rows;
+    if (voll.length < 3) return null;
+    var plus = voll.filter(function (x) { return x.r >= 0; }).length;
+    return { rows: rows.slice(-12), lauf: lauf, plus: plus, n: voll.length,
+      best: voll.slice().sort(function (x, y) { return y.r - x.r; })[0], worst: voll.slice().sort(function (x, y) { return x.r - y.r; })[0] };
+  }
+  /** Der Sparplan: am ersten Kurs jedes Monats eine Rate. */
+  function kursSparplan(k, rate) {
+    if (!k) return null;
+    var anteile = 0, ein = 0, mon = -1;
+    for (var i = 0; i < k.t.length; i++) { var d = new Date(k.t[i]), m = d.getUTCFullYear() * 12 + d.getUTCMonth(); if (m !== mon) { mon = m; anteile += rate / k.v[i]; ein += rate; } }
+    var sp = { rate: rate, ein: ein, wert: anteile * k.v[k.v.length - 1], monate: ein / rate, ab: k.t[0] };
+    return sp.monate >= 12 ? sp : null;
+  }
+  /**
+   * Die drei Kurs-Szenen als Liste [kind, name, daten]; cur = Währungszeichen, note = Hinweis unter der Zeitreise.
+   * Gemeinsam für Aktien (hier) und ETFs (vorsorge/ui/etf-reel.js).
+   */
+  function kursSzenen(points, cur, note) {
+    var k = kursPunkte(points), W = kursWeg(k), J = W ? kursJahre(k) : null, sp = W ? kursSparplan(k, 100) : null, out = [];
+    if (W) out.push(["weg", "Die Zeitreise", { w: W, cur: cur, note: note || "" }]);
+    if (J) { J.cur = cur; J.note = note || ""; out.push(["jahre", "Jahr für Jahr", J]); }
+    if (sp) out.push(["sparplan", "Der Sparplan", { sp: sp, cur: cur }]);
+    return out;
+  }
   function val(x) { return x && isNum(x.v) ? x.v : null; }
   function sectorIcon(label) {
     for (var i = 0; i < SECTOR_ICON.length; i++) if (SECTOR_ICON[i][0].test(label || "")) return SECTOR_ICON[i][1];
@@ -149,7 +218,8 @@
     }, icon = function (v, path) { if (!ICONS[v]) e.push(path + ": unbekanntes Icon „" + v + "“"); };
     if (!c || typeof c !== "object") return ["kein Objekt"];
     if (c.schema !== SCHEMA) e.push("schema: erwartet " + SCHEMA);
-    if (!/^[A-Z0-9][A-Z0-9-]{0,11}$/.test(c.ticker || "")) e.push("ticker: ungültig");
+    /* Europa (21.12.2026): Kürzel mit Börsensuffix wie in Insights und der Watchlist (SAP.DE, AIR.PA); Dateien unter reel-content/europa/. */
+    if (!/^[A-Z0-9][A-Z0-9-]{0,11}(\.[A-Z]{1,3})?$/.test(c.ticker || "")) e.push("ticker: ungültig");
     if (!/^\d{4}-\d{2}-\d{2}$/.test(c.stand || "")) e.push("stand: Datum JJJJ-MM-TT fehlt");
     // Datenstand (Owner 09.12.2026): Periodenende des jüngsten berücksichtigten Berichts (10-Q/10-K), nicht nach dem Stand.
     if (c.datenstand !== undefined && (!/^\d{4}-\d{2}-\d{2}$/.test(c.datenstand) || c.datenstand > (c.stand || ""))) e.push("datenstand: Datum JJJJ-MM-TT, nicht nach dem Stand");
@@ -249,11 +319,13 @@
    * Baut die Szenen eines Reels. detail = Discover-Aktiendatei, content = geprüfte Inhaltsdatei oder null.
    * Liefert null, wenn zu wenig Stoff da ist (weniger als drei Inhaltsszenen).
    */
-  function compose(detail, content, heute) {
+  function compose(detail, content, heute, kurse) {
     var d = detail || {}, c = content && !validateContent(content).length ? content : null;
-    var ticker = String(d.symbol || (c && c.ticker) || "").toUpperCase(), name = d.companyName || ticker, short = shortName(name);
+    var ticker = String(d.symbol || (c && c.ticker) || "").toUpperCase(), name = d.companyName || ticker, short = d.shortName || shortName(name);
     var f = d.fundamentals && d.fundamentals.available !== false ? d.fundamentals : {}, la = (f.latest && f.latest.annual) || {}, fy = f.latest && f.latest.fiscalYear;
+    var un = f.units || {}, wRev = un.revenue || "USD", cur = zeichen(wRev), gleich = function (m) { return !un[m] || un[m] === wRev; };
     var rev = val(la.revenue), ni = val(la.net_income), oi = val(la.operating_income), gp = val(la.gross_profit);
+    var mCur = zeichen(f.valuation && f.valuation.marketCap && f.valuation.marketCap.currency), niCur = zeichen(un.net_income || wRev);
     var mcap = f.valuation && f.valuation.marketCap && isNum(f.valuation.marketCap.value) ? f.valuation.marketCap.value : null;
     var sector = d.sectorLabel || d.sector || "", industry = d.industry || "", sIcon = sectorIcon(sector + " " + industry);
     var mid = [], S = function (kind, name, o) { o.kind = kind; o.name = name; o.dur = DUR[kind]; mid.push(o); };
@@ -269,17 +341,17 @@
 
     /* Die Größenordnung */
     var stats = [];
-    if (isNum(rev) && rev > 0) stats.push({ icon: "dollar", big: usd(rev), label: "Umsatz im Geschäftsjahr " + fy });
-    if (isNum(ni)) stats.push({ icon: ni >= 0 ? "coin" : "down", big: usd(Math.abs(ni)), label: (ni >= 0 ? "Gewinn" : "Verlust") + " im Geschäftsjahr " + fy });
-    if (isNum(mcap)) stats.push({ icon: "chart", big: usd(mcap), label: "Börsenwert (Kurs mal Aktienzahl)" });
+    if (isNum(rev) && rev > 0) stats.push({ icon: "dollar", big: usd(rev, cur), label: "Umsatz im Geschäftsjahr " + fy });
+    if (isNum(ni)) stats.push({ icon: ni >= 0 ? "coin" : "down", big: usd(Math.abs(ni), niCur), label: (ni >= 0 ? "Gewinn" : "Verlust") + " im Geschäftsjahr " + fy });
+    if (isNum(mcap)) stats.push({ icon: "chart", big: usd(mcap, mCur), label: "Börsenwert (Kurs mal Aktienzahl)" });
     if (stats.length >= 2) S("stats", "Die Größenordnung", { items: stats });
 
     /* Schätz mal */
-    var margin = isNum(rev) && rev > 0 && isNum(ni) ? ni / rev * 100 : null;
+    var margin = isNum(rev) && rev > 0 && isNum(ni) && gleich("net_income") ? ni / rev * 100 : null;
     if (c && c.schaetzfrage) S("guess", "Schätz mal", { frage: c.schaetzfrage.frage, antwort: Math.round(c.schaetzfrage.antwort), anzeige: num(c.schaetzfrage.antwort, Math.round(c.schaetzfrage.antwort * 10) === c.schaetzfrage.antwort * 10 ? (Number.isInteger(c.schaetzfrage.antwort) ? 0 : 1) : 2), einheit: c.schaetzfrage.einheit, text: c.schaetzfrage.text });
     else if (isNum(margin) && margin >= 0.5 && margin <= 70)
-      S("guess", "Schätz mal", { frage: "Von 100 $ Umsatz: Wie viele Dollar bleiben bei " + short + " als Gewinn?", antwort: Math.round(margin), einheit: "$",
-        text: usd(ni) + " Gewinn bei " + usd(rev) + " Umsatz im Geschäftsjahr " + fy + "." });
+      S("guess", "Schätz mal", { frage: "Von 100 " + cur + " Umsatz: Wie viel" + (cur === "$" ? "e Dollar bleiben" : cur === "€" ? "e Euro bleiben" : " bleibt") + " bei " + short + " als Gewinn?", antwort: Math.round(margin), einheit: cur,
+        text: usd(ni, cur) + " Gewinn bei " + usd(rev, cur) + " Umsatz im Geschäftsjahr " + fy + "." });
 
     /* Die Geldkarte (recherchiert): Sparten nach Umsatz und Gewinn */
     var segs = null;
@@ -300,18 +372,22 @@
     /* Passt der Horizont nicht zur Reihe (Satz ohne Anfangs- oder Endjahr im Diagramm), lieber ohne Satz als widersprüchlich. */
     if (hz && (!tr.length || tr[0].fy !== hz.from || tr[tr.length - 1].fy !== hz.to)) { st0 = null; tr = track(f, "revenue"); tn = track(f, "net_income"); }
     if (tr.length >= 3) {
-      var tracks = [{ id: "rev", label: "Umsatz", points: tr.map(function (p) { return { fy: p.fy, v: p.v }; }) }];
-      if (tn.length >= 3) tracks.push({ id: "ni", label: "Gewinn", points: tn.map(function (p) { return { fy: p.fy, v: p.v }; }) });
-      S("verlauf", "Die Zeitreise", { tracks: tracks, title: (st0 && st0.text) || "Umsatz seit " + tr[0].fy });
+      var tracks = [{ id: "rev", label: "Umsatz", cur: cur, points: tr.map(function (p) { return { fy: p.fy, v: p.v }; }) }];
+      if (tn.length >= 3) tracks.push({ id: "ni", label: "Gewinn", cur: niCur, points: tn.map(function (p) { return { fy: p.fy, v: p.v }; }) });
+      S("verlauf", "Umsatz und Gewinn", { tracks: tracks, title: (st0 && st0.text) || "Umsatz seit " + tr[0].fy });
     }
+
+    /* Die Aktie im Zeitraffer (Owner 24.12.2026): 10.000 am Anfang, Jahr für Jahr, Sparplan; nur Kurs, ohne Dividenden. */
+    var ks = kurse && kurse.points ? kursSzenen(kurse.points, kurse.cur || "$", kurse.cur === "€" ? "In Euro gerechnet, nur Kursentwicklung ohne Dividenden." : "In US-Dollar gerechnet, nur Kursentwicklung ohne Dividenden.") : [];
+    ks.forEach(function (x) { S(x[0], x[1], x[2]); });
 
     /* Von 100 $ bleiben */
     if (segs && segs.every(function (s) { return isNum(s.keep); }))
-      S("hundert", "Was hängen bleibt", { title: "Von 100 $ Umsatz bleiben als Gewinn:", rows: segs.map(function (s) { return { icon: s.icon, name: s.name, keep: s.keep }; }).sort(function (a, b) { return b.keep - a.keep; }).slice(0, 4) });
+      S("hundert", "Was hängen bleibt", { cur: cur, title: "Von 100 " + cur + " Umsatz bleiben als Gewinn:", rows: segs.map(function (s) { return { icon: s.icon, name: s.name, keep: s.keep }; }).sort(function (a, b) { return b.keep - a.keep; }).slice(0, 4) });
     else if (isNum(rev) && rev > 0) {
-      var rows = [[gp, "box", "nach Herstellkosten"], [oi, "factory", "nach allen Betriebskosten"], [ni, "coin", "unterm Strich"]]
-        .filter(function (r) { return isNum(r[0]) && Math.abs(r[0] / rev) <= 1; }).map(function (r) { return { icon: r[1], name: r[2], keep: Math.round(r[0] / rev * 100) }; });
-      if (rows.length >= 2) S("hundert", "Was hängen bleibt", { title: "Von 100 $ Umsatz bleiben bei " + short + ":", rows: rows });
+      var rows = [[gp, "box", "nach Herstellkosten", "gross_profit"], [oi, "factory", "nach allen Betriebskosten", "operating_income"], [ni, "coin", "unterm Strich", "net_income"]]
+        .filter(function (r) { return isNum(r[0]) && gleich(r[3]) && Math.abs(r[0] / rev) <= 1; }).map(function (r) { return { icon: r[1], name: r[2], keep: Math.round(r[0] / rev * 100) }; });
+      if (rows.length >= 2) S("hundert", "Was hängen bleibt", { cur: cur, title: "Von 100 " + cur + " Umsatz bleiben bei " + short + ":", rows: rows });
     }
 
     /* Geldquellen (recherchiert) */
@@ -350,10 +426,10 @@
     var quiz = null;
     if (c && c.quiz) quiz = { frage: c.quiz.frage, optionen: c.quiz.optionen.slice(), richtig: c.quiz.richtig, text: c.quiz.text };
     else if (isNum(rev) && rev > 0) {
-      var order = [[0, 1, 2], [1, 0, 2], [1, 2, 0]][hash(ticker) % 3], opts = [usd(rev), usd(rev / 5), usd(rev * 4)];
-      quiz = { frage: "Wie viel Umsatz machte " + short + " im Geschäftsjahr " + fy + "?", optionen: order.map(function (i) { return opts[i]; }), richtig: order.indexOf(0), text: "Im Geschäftsjahr " + fy + " waren es " + usd(rev) + "." };
+      var order = [[0, 1, 2], [1, 0, 2], [1, 2, 0]][hash(ticker) % 3], opts = [usd(rev, cur), usd(rev / 5, cur), usd(rev * 4, cur)];
+      quiz = { frage: "Wie viel Umsatz machte " + short + " im Geschäftsjahr " + fy + "?", optionen: order.map(function (i) { return opts[i]; }), richtig: order.indexOf(0), text: "Im Geschäftsjahr " + fy + " waren es " + usd(rev, cur) + "." };
     }
-    var fact = segs && segs[0].prof != null ? null : isNum(margin) ? { wert: num(margin, margin < 10 && margin > -10 ? 1 : 0) + " %", label: "Nettomarge" } : isNum(rev) ? { wert: usd(rev), label: "Umsatz" } : null;
+    var fact = segs && segs[0].prof != null ? null : isNum(margin) ? { wert: num(margin, margin < 10 && margin > -10 ? 1 : 0) + " %", label: "Nettomarge" } : isNum(rev) ? { wert: usd(rev, cur), label: "Umsatz" } : null;
     if (segs && segs[0].prof != null) { var top = segs.slice().sort(function (a, b) { return b.prof - a.prof; })[0]; fact = { wert: top.prof + " %", label: "Gewinn aus " + top.name }; }
 
     var hook = c ? c.hook : (d.hook && d.hook.text) || (d.was ? d.was + "." : industry ? "Branche: " + industry + "." : "");
@@ -364,10 +440,10 @@
     /* Farbschnitte: Karten und Verläufe auf Schwarz, dazwischen wechseln Neongrün und Weiß; Anfang und Ende dunkel. */
     var n = 0;
     scenes.forEach(function (s, i) {
-      s.theme = i === 0 || i === scenes.length - 1 || s.kind === "karte" || s.kind === "quellen" || s.kind === "verlauf" || s.kind === "graben" ? "dark" : n++ % 2 ? "white" : "lime";
+      s.theme = i === 0 || i === scenes.length - 1 || s.kind === "karte" || s.kind === "quellen" || s.kind === "verlauf" || s.kind === "weg" || s.kind === "graben" ? "dark" : n++ % 2 ? "white" : "lime";
     });
 
-    return { ticker: ticker, name: name, short: short, deep: !!c, fy: fy || null, asOf: f.asOf || d.asOf || null, stand: c ? c.stand : null, belege: c ? c.belege : [], scenes: scenes };
+    return { ticker: ticker, name: name, short: short, deep: !!c, fy: fy || null, asOf: f.asOf || d.asOf || null, stand: c ? c.stand : null, belege: c ? c.belege : [], scenes: scenes, kurs: ks.length > 0, quelle: d.geschaeftszahlen && d.geschaeftszahlen.quelle === "FISCAL_AI" ? "Zahlen aus den Geschäftsberichten des Unternehmens (Fiscal.ai)" : undefined };
   }
 
   /* ------------------------------------------------------- Punkte, Sammlung */
@@ -390,6 +466,16 @@
   /* ---------------------------------------------------------------- Markup */
   function svg(icon, size) { return '<svg aria-hidden="true" width="' + (size || 24) + '" height="' + (size || 24) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="' + (ICONS[icon] || ICONS.dots) + '"/></svg>'; }
   function a(delay, cls) { return ' class="vr-a' + (cls ? " " + cls : "") + '" style="--d:' + delay + 's"'; }
+  /** Linie der Zeitreise: x nach Zeit (zeiten) oder, ohne Zeiten, gleichmäßig nach Index; höchstens 140 Stützpunkte. */
+  function kursLinie(W, w, h) {
+    var p = W.punkte, n = p.length, k = Math.max(1, Math.ceil(n / 140)), pts = [], min = Infinity, max = -Infinity, i, T = W.zeiten;
+    for (i = 0; i < n; i += k) pts.push(i); if (pts[pts.length - 1] !== n - 1) pts.push(n - 1);
+    if (W.tief && pts.indexOf(W.tief.i) < 0) { pts.push(W.tief.i); pts.sort(function (x, y) { return x - y; }); }
+    pts.forEach(function (j) { min = Math.min(min, p[j]); max = Math.max(max, p[j]); });
+    var X = function (j) { return (T ? (T[j] - T[0]) / ((T[n - 1] - T[0]) || 1) * w : j / ((n - 1) || 1) * w).toFixed(1); };
+    var Y = function (v) { return (h - 8 - (v - min) / (max - min || 1) * (h - 16)).toFixed(1); };
+    return { d: pts.map(function (j, m) { return (m ? "L" : "M") + X(j) + " " + Y(p[j]); }).join(""), X: X, Y: Y };
+  }
   function mark(text) { return esc(text).replace(/\*([^*]{2,40})\*/g, "<mark>$1</mark>"); }
   function sizeBy(len, steps) { for (var i = 0; i < steps.length; i++) if (len <= steps[i][0]) return steps[i][1]; return steps[steps.length - 1][1]; }
   function circle(icon, cls) { return '<span class="vr-ic ' + (cls || "") + '">' + svg(icon, 28) + "</span>"; }
@@ -441,20 +527,20 @@
     verlauf: function (s, st) {
       var t = s.tracks[st.track] || s.tracks[0], p = t.points, max = Math.max.apply(null, p.map(function (x) { return Math.abs(x.v); })) || 1, last = p[p.length - 1], first = p[0];
       var mult = first.v > 0 && last.v > 0 ? last.v / first.v : null;
-      return "<div" + a(0, "vr-kick vr-acc") + ">Die Zeitreise · " + first.fy + " bis " + last.fy + "</div>" +
+      return "<div" + a(0, "vr-kick vr-acc") + ">Umsatz und Gewinn · " + first.fy + " bis " + last.fy + "</div>" +
         '<p class="vr-a vr-big" style="--d:.1s;font-size:' + sizeBy(s.title.length, [[45, 31], [70, 26], [999, 22]]) + 'px">' + esc(s.title) + "</p>" +
         (s.tracks.length > 1 ? '<div class="vr-toggle">' + s.tracks.map(function (x, i) { return '<button type="button" data-vr="track:' + i + '" aria-pressed="' + (x === t) + '">' + x.label + "</button>"; }).join("") + "</div>" : "") +
         '<div class="vr-bars" role="img" aria-label="' + esc(t.label + " je Geschäftsjahr von " + first.fy + " bis " + last.fy) + '">' + p.map(function (x, i) {
           return '<i class="' + (x.v < 0 ? "is-neg" : "") + (i === p.length - 1 ? " is-last" : "") + '" style="height:' + Math.max(2, Math.round(Math.abs(x.v) / max * 100)) + "%;animation-delay:" + (0.2 + i * 0.09) + 's"></i>';
         }).join("") + '</div><div class="vr-axis"><span>' + first.fy + "</span><span>" + last.fy + "</span></div>" +
-        '<div class="vr-a vr-row2" style="--d:1.1s"><div><div class="vr-num" style="font-size:38px">' + esc(usd(last.v)) + '</div><div class="vr-sub">' + t.label + " " + last.fy + (last.v < 0 ? " (Verlust)" : "") + "</div></div>" +
+        '<div class="vr-a vr-row2" style="--d:1.1s"><div><div class="vr-num" style="font-size:38px">' + esc(usd(last.v, t.cur)) + '</div><div class="vr-sub">' + t.label + " " + last.fy + (last.v < 0 ? " (Verlust)" : "") + "</div></div>" +
         (mult && mult >= 1.15 ? '<div class="vr-chip vr-chip-acc">×' + num(mult, mult < 10 ? 1 : 0) + " seit " + first.fy + "</div>" : "") + "</div>" +
         (p.some(function (x) { return x.v < 0; }) ? '<p class="vr-xs">Umrandete Balken sind Verlustjahre.</p>' : "");
     },
     hundert: function (s) {
       return "<div" + a(0, "vr-kick") + ">Was hängen bleibt</div>" +
         '<p class="vr-a vr-big" style="--d:.1s;font-size:' + sizeBy(s.title.length, [[40, 33], [60, 28], [999, 24]]) + 'px">' + esc(s.title) + "</p>" + s.rows.map(function (m, i) {
-          return '<div class="vr-a" style="--d:' + (0.3 + i * 0.3) + 's"><div class="vr-keep">' + circle(m.icon) + "<span>" + esc(m.name) + '</span><b class="vr-num">' + (m.keep < 0 ? "−" : "") + Math.abs(m.keep) + ' $</b></div><div class="vr-meter"><i style="width:' + Math.max(0, Math.min(100, m.keep)) + "%;animation-delay:" + (0.5 + i * 0.3) + 's"></i></div></div>';
+          return '<div class="vr-a" style="--d:' + (0.3 + i * 0.3) + 's"><div class="vr-keep">' + circle(m.icon) + "<span>" + esc(m.name) + '</span><b class="vr-num">' + (m.keep < 0 ? "−" : "") + Math.abs(m.keep) + ' ' + esc(s.cur || "$") + '</b></div><div class="vr-meter"><i style="width:' + Math.max(0, Math.min(100, m.keep)) + "%;animation-delay:" + (0.5 + i * 0.3) + 's"></i></div></div>';
         }).join("") + (s.rows.some(function (m) { return m.keep < 0; }) ? '<p class="vr-xs">Ein Minus heißt: Die Kosten waren höher als der Umsatz.</p>' : "");
     },
     quellen: function (s, st) {
@@ -503,6 +589,41 @@
         return '<button type="button" class="vr-a vr-li" data-vr="open:' + i + '" aria-expanded="' + open + '" style="--d:' + (0.3 + i * 0.18) + 's">' + circle(k.icon, "vr-ic-l") + "<span><b>" + esc(k.titel) + ": " + esc(k.kurz) + "</b><span>" + esc(open && k.text ? k.text : "Stufe laut Kennzahl") + "</span></span></button>";
       }).join("");
     },
+    /* Kurs-Szenen (Owner 24.12.2026), gemeinsam mit dem ETF-Reel. Die Linie steht auf der Zeitachse (Tages- und Wochenkurse gemischt). */
+    weg: function (s) {
+      var W = s.w, cur = s.cur || "€", L = kursLinie(W, 320, 170), up = W.ende >= W.start, t = W.tief;
+      var dot = t ? '<circle class="er-dot" cx="' + L.X(t.i) + '" cy="' + L.Y(W.punkte[t.i]) + '" r="6"/>' : "";
+      var note = s.note || (s.ohneAus ? "Kursverlauf ohne Ausschüttungen." : "");
+      return "<div" + a(0, "vr-kick vr-acc") + ">Die Zeitreise · seit " + esc(monat(W.von)) + "</div>" +
+        '<p class="vr-a vr-big" style="--d:.1s;font-size:31px">Aus 10.000 ' + esc(cur) + ' wurden <span class="vr-acc">' + esc(geld(W.ende, cur)) + "</span></p>" +
+        '<svg class="er-line" viewBox="0 0 320 170" preserveAspectRatio="none" role="img" aria-label="' + esc("Wert von 10.000 " + cur + " von " + monat(W.von) + " bis " + monat(W.bis)) + '"><path class="er-area" d="' + L.d + 'L320 170L0 170Z"/><path class="er-stroke" pathLength="1" d="' + L.d + '"/>' + dot + "</svg>" +
+        '<div class="vr-axis"><span>' + esc(monat(W.von)) + "</span><span>" + esc(monat(W.bis)) + "</span></div>" +
+        '<div class="vr-a vr-row2" style="--d:1.6s"><div><div class="vr-num" style="font-size:38px">' + (up ? "+" : "−") + esc(proz(Math.abs((W.ende / W.start - 1) * 100), 0)) + '</div><div class="vr-sub">in ' + esc(num((W.bis - W.von) / (365.25 * 864e5), 1)) + " Jahren</div></div>" +
+        (t ? '<div class="er-tief"><b>' + esc(proz(t.pct, 0)) + "</b><span>tiefster Punkt, " + esc(monat(t.wann)) + "</span></div>" : "") + "</div>" +
+        (t ? '<p class="vr-a vr-sm" style="--d:2s">' + (t.monate ? "Nach " + t.monate + (t.monate === 1 ? " Monat" : " Monaten") + " war das alte Hoch wieder erreicht." : "Das alte Hoch ist seitdem noch nicht wieder erreicht.") + "</p>" : "") +
+        (note ? '<p class="vr-xs">' + esc(note) + "</p>" : "");
+    },
+    jahre: function (s) {
+      var max = Math.max.apply(null, s.rows.map(function (x) { return Math.abs(x.r); })) || 1;
+      return "<div" + a(0, "vr-kick") + ">Jahr für Jahr</div>" +
+        '<p class="vr-a vr-big" style="--d:.1s;font-size:31px">In ' + s.plus + " von " + s.n + " Jahren im Plus</p>" +
+        '<div class="er-jahre" role="img" aria-label="' + esc("Veränderung je Kalenderjahr") + '">' + s.rows.map(function (x, i) {
+          var h = Math.max(3, Math.round(Math.abs(x.r) / max * 100));
+          return '<div class="' + (x.r < 0 ? "is-neg" : "") + '"><span class="er-j-up">' + (x.r >= 0 ? '<i style="height:' + h + "%;animation-delay:" + (0.25 + i * 0.07) + 's"></i>' : "") + '</span><span class="er-j-dn">' + (x.r < 0 ? '<i style="height:' + h + "%;animation-delay:" + (0.25 + i * 0.07) + 's"></i>' : "") + "</span><small>" + String(x.y).slice(2) + (s.lauf && i === s.rows.length - 1 ? "*" : "") + "</small></div>";
+        }).join("") + "</div>" +
+        '<div class="vr-a vr-row2" style="--d:1.3s"><div><div class="vr-num" style="font-size:30px">' + (s.best.r < 0 ? "−" : "+") + esc(proz(Math.abs(s.best.r), 0)) + '</div><div class="vr-sub">bestes Jahr, ' + s.best.y + "</div></div>" +
+        '<div style="text-align:right"><div class="vr-num" style="font-size:30px">' + (s.worst.r < 0 ? "−" : "+") + esc(proz(Math.abs(s.worst.r), 0)) + '</div><div class="vr-sub">schwächstes Jahr, ' + s.worst.y + "</div></div></div>" +
+        (s.lauf ? '<p class="vr-xs">* laufendes Jahr bis heute.</p>' : "");
+    },
+    sparplan: function (s) {
+      var p = s.sp, cur = s.cur || "€", gew = p.wert - p.ein, max = Math.max(p.wert, p.ein);
+      return "<div" + a(0, "vr-kick") + ">Der Sparplan</div>" +
+        '<p class="vr-a vr-big" style="--d:.1s;font-size:30px">' + p.rate + " " + esc(cur) + " jeden Monat seit " + esc(monat(p.ab)) + "</p>" +
+        '<div class="er-saeulen">' +
+        '<div class="vr-a" style="--d:.4s"><i class="er-s er-s-ein" style="height:' + Math.round(p.ein / max * 100) + '%"></i><b class="vr-num">' + esc(geld(p.ein, cur)) + "</b><span>eingezahlt</span></div>" +
+        '<div class="vr-a" style="--d:.8s"><i class="er-s er-s-wert" style="height:' + Math.round(p.wert / max * 100) + '%"></i><b class="vr-num">' + esc(geld(p.wert, cur)) + "</b><span>heute wert</span></div></div>" +
+        '<div class="vr-a vr-tile" style="--d:1.3s"><div class="vr-row2"><b style="font-size:17px">' + (gew >= 0 ? "Gewinn" : "Verlust") + '</b><b class="vr-num" style="font-size:26px">' + (gew >= 0 ? "+" : "−") + esc(geld(Math.abs(gew), cur)) + '</b></div><p class="vr-sm" style="margin-top:4px">' + p.monate + " Raten zu je " + p.rate + " " + esc(cur) + ", gekauft jeweils zum ersten Kurs des Monats, ohne Kaufkosten und Steuern.</p></div>";
+    },
     bewertung: function (s) {
       var max = Math.max(s.pe, s.median), row = function (label, v, me, d) {
         return '<div class="vr-a" style="--d:' + d + 's"><div class="vr-keep"><span>' + label + '</span><b class="vr-num">' + num(v, 1) + '</b></div><div class="vr-meter' + (me ? "" : " is-dim") + '"><i style="width:' + Math.max(4, Math.round(v / max * 100)) + "%;animation-delay:" + (d + 0.2) + 's"></i></div></div>';
@@ -518,12 +639,12 @@
           q.optionen.map(function (o, i) { return '<button type="button" class="vr-a vr-opt" data-vr="pick:' + i + '" style="--d:' + (0.25 + i * 0.15) + 's"><span class="vr-ic">' + "ABC".charAt(i) + "</span>" + esc(o) + "</button>"; }).join("");
       var right = q && st.answer === q.richtig, c = s.card, pts = score(st, reel), got = st.card || { nr: 1, punkte: pts };
       return (q ? '<p class="vr-a vr-big" style="--d:0s;font-size:22px">' + (right ? "Richtig, +20 Punkte! " : "Nicht ganz. ") + esc(q.text) + "</p>" : "") +
-        '<div class="vr-card"><div class="vr-burst">' + svg("star", 72) + '</div><div class="vr-kick">Firmenkarte · Nr. ' + got.nr + ' deiner Sammlung</div><div class="vr-card-t" style="font-size:' + sizeBy(c.title.length, [[8, 58], [12, 44], [99, 34]]) + 'px">' + esc(c.title) + "</div>" +
+        '<div class="vr-card"><div class="vr-burst">' + svg("star", 72) + '</div><div class="vr-kick">' + esc(reel.kartenName || "Firmenkarte") + ' · Nr. ' + got.nr + ' deiner Sammlung</div><div class="vr-card-t" style="font-size:' + sizeBy(c.title.length, [[8, 58], [12, 44], [99, 34]]) + 'px">' + esc(c.title) + "</div>" +
         (c.sub ? '<div class="vr-card-s">' + esc(c.sub) + "</div>" : "") +
         '<div class="vr-card-f"><div><b>' + pts + "</b><span>Punkte</span></div><div><b>" + Object.keys(st.seen).length + "/" + reel.scenes.length + "</b><span>Szenen</span></div>" + (c.fact ? "<div><b>" + esc(c.fact.wert) + "</b><span>" + esc(c.fact.label) + "</span></div>" : "") + "</div></div>" +
         '<button type="button" class="vr-a vr-btn vr-btn-fg" data-vr="restart" style="--d:1s">Reel noch einmal ansehen</button>' +
         /* Owner 09.12.2026: kein Quellen-Knopf mehr am Ende; der Pflichthinweis bleibt als eine Zeile. */
-        '<p class="vr-a vr-sm vr-fine" style="--d:1.1s">Zahlen aus Pflichtmeldungen an die US-Börsenaufsicht (SEC)' + (reel.fy ? ", Geschäftsjahr " + reel.fy : "") + ". Beschreibung des Unternehmens, keine Anlageberatung und keine Empfehlung.</p>";
+        '<p class="vr-a vr-sm vr-fine" style="--d:1.1s">' + (reel.fine ? esc(reel.fine) : (reel.quelle || "Zahlen aus Pflichtmeldungen an die US-Börsenaufsicht (SEC)") + (reel.fy ? ", Geschäftsjahr " + reel.fy : "") + (reel.kurs ? "; Kurse split-bereinigt. Vergangene Kursentwicklung ist kein verlässlicher Hinweis auf die Zukunft" : "") + ". Beschreibung des Unternehmens, keine Anlageberatung und keine Empfehlung.") + "</p>";
     }
   };
   function guessVerdict(g, a) {
@@ -545,7 +666,7 @@
     var el = doc.createElement("div"), prevFocus = doc.activeElement, flip = null;
     el.className = "vr"; el.tabIndex = -1; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "Reel: " + reel.name);
     el.innerHTML = '<div class="vr-stage" data-theme="dark"><button type="button" class="vr-zone vr-zone-l" data-vr="prev" aria-label="Vorherige Szene"></button><button type="button" class="vr-zone vr-zone-r" data-vr="next" aria-label="Nächste Szene"></button>' +
-      '<div class="vr-top"><div class="vr-prog">' + reel.scenes.map(function () { return "<i><b></b></i>"; }).join("") + '</div><div class="vr-head"><span class="vr-logo">' + esc(reel.ticker.slice(0, 5)) + '</span><div class="vr-id"><b>' + esc(reel.short) + '</b><span id="vr-scene"></span></div>' +
+      '<div class="vr-top"><div class="vr-prog">' + reel.scenes.map(function () { return "<i><b></b></i>"; }).join("") + '</div><div class="vr-head"><span class="vr-logo">' + esc(reel.logo || kopfKuerzel(reel.ticker)) + '</span><div class="vr-id"><b>' + esc(reel.short) + '</b><span id="vr-scene"></span></div>' +
       '<button type="button" class="vr-rnd" data-vr="pause" id="vr-pause" aria-label="Pausieren"></button><button type="button" class="vr-rnd" data-vr="close" aria-label="Reel schließen">' + X + "</button></div></div>" +
       '<div class="vr-body" id="vr-body"></div><div class="vr-foot"><b id="vr-hint"></b></div></div>';
     var stage = el.firstChild, body = el.querySelector("#vr-body"), bars = el.querySelectorAll(".vr-prog i");
@@ -660,5 +781,6 @@
     return { close: close, el: el };
   }
 
-  return { SCHEMA: SCHEMA, ICONS: ICONS, compose: compose, validateContent: validateContent, open: open, cardOf: cardOf, shortName: shortName, usd: usd, svg: svg };
+  /* RENDER: weitere Szenenarten (ETF-Reel, vorsorge/ui/etf-reel.js) haengen sich hier an. */
+  return { SCHEMA: SCHEMA, ICONS: ICONS, RENDER: RENDER, BANNED: BANNED, compose: compose, kursSzenen: kursSzenen, validateContent: validateContent, open: open, cardOf: cardOf, shortName: shortName, usd: usd, svg: svg };
 });

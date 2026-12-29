@@ -142,7 +142,7 @@ test("OV12 Aktienkopf C04 (Klickentwurf 17.11.2026): Kurs, Tagesbewegung, darunt
   assert.match(detail, /compact: !!dollarKopf/);
   assert.match(detail, /title: "Veränderung im gewählten Zeitraum"/, "die Pille folgt dem Zeitraum (Owner 18.11.2026)");
   const css = readFileSync(new URL("../ui/overview.css", import.meta.url), "utf8");
-  assert.match(css, /dx-chart-hero--c04 \.dx-chart-hero-preis>b\{font-size:clamp\(40px,13\.4vw,52px\)/, "Kurs groß wie im Klickentwurf (52 px)");
+  assert.match(css, /dx-chart-hero--c04 \.dx-chart-hero-preis>b\{font-size:clamp\(28\.5px,9\.02vw,35px\)/, "Kurs groß, nach der Schriftabstufung 27.12.2026 (35 statt 52 px)");
   assert.match(css, /vu-shead-watch\{display:none\}/, "ein Merken-Knopf im Kopf (Herz), kein zweites Lesezeichen");
 });
 

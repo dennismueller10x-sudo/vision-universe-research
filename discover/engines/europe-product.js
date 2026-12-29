@@ -22,7 +22,9 @@
     DELISTED:'Grund: Die Aktie wird nach einem Delisting nicht mehr an der Börse gehandelt.'};
   const copy=value=>JSON.parse(JSON.stringify(value));
   const unavailable=reason=>({state:'UNAVAILABLE',reason,source:'VU_CANONICAL_EUROPE',asOf:null,data:null,publicationAllowed:false});
-  const href=id=>'#/s/EUROPE/'+encodeURIComponent(id);
+  /* Europa-Phase 2 (Owner 21.12.2026): Ziel jeder Europa-Aktie ist die Aktienseite /aktie/#/<securityId> (aktie/europa.js, wie US /aktie/#/<T>);
+     die Discover-Seite #/s/EUROPE/<securityId> bleibt für Lesezeichen erreichbar. */
+  const href=id=>'/aktie/#/'+encodeURIComponent(id);
   const discoverBasis=r=>r.discoverPriceBasis||r.priceBasis;
   /* FISCAL_ADJUSTED_CLOSE: ganze Reihe aus der zweiten Quelle (Fiscal.ai), dort um Dividenden und Kapitalmaßnahmen bereinigt, nur Schlusskurs. */
   const basisLabel=basis=>basis==='CANONICAL_SPLIT_ADJUSTED'?'split-bereinigt · kanonisch geprüft':basis==='FISCAL_ADJUSTED_CLOSE'?'bereinigt (Dividenden und Kapitalmaßnahmen) aus einer zweiten Quelle':'unbereinigt';

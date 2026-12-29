@@ -1,13 +1,14 @@
 // Europa-Aufnahme der Leitindex-Mitglieder ausserhalb von Xetra (Owner 20.12.2026)
 // und Symbolumstellung der Pariser Titel mit HTTP 422. Nur synthetischer
 // Marketstack-Transport (kein Netz); Ausgaben in ein Temp-Verzeichnis.
-import test from 'node:test';
+import test,{after} from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdtemp,rm,readFile,writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {createRequire} from 'node:module';
 import {createHash} from 'node:crypto';
+import {mountEuropeBeforeParisMigration} from './fixtures/europe-before-paris-migration/mount.mjs';
 const require=createRequire(import.meta.url);
 const Calendar=require('../../../core/europe-exchange-calendar.js'),Admission=require('../../../core/europe-discover-eligibility.js'),Isolation=require('../../../core/europe-publication-isolation.js');
 const root=new URL('../../../',import.meta.url).pathname;
@@ -16,7 +17,10 @@ const A=await import(join(root,'scripts/marketstack/europe-discover-admission.mj
 const B=await import(join(root,'scripts/marketstack/europe-blue-chip-members.mjs'));
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const members=JSON.parse(await readFile(join(root,'providers/marketstack/europe-index-members.json'),'utf8'));
-let baseline;const base=async()=>baseline??=await R.loadBaseline(root);
+// Eingefrorene Veroeffentlichung vor der Pariser Umstellung (fixtures/europe-before-paris-migration): live ist MC.PA seit
+// Lauf 50713021473 auf MC.XPAR umgestellt, es gibt keinen Umstellungskandidaten mehr.
+const FROZEN=mountEuropeBeforeParisMigration();after(FROZEN.cleanup);
+let baseline;const base=async()=>baseline??=await R.loadBaseline(root,FROZEN.dir);
 const runNow=b=>new Date(Date.parse(b.manifest.generatedAt)+60000).toISOString();
 const LVMH='FR0000121014';
 
@@ -99,13 +103,13 @@ test('Aufnahme: neue MICs mit Kalender, London in Pence, Paris umgestellt; die n
   const b=await base(),now=runNow(b),blue=blueFile(),bluePath=join(tmp,'blue.json'),membersPath=join(tmp,'members.json'),calls=[];
   await writeFile(bluePath,JSON.stringify(blue));await writeFile(membersPath,JSON.stringify(members));
   const isins=[...blue.members.map(m=>m.isin)];
-  const dry=await A.admitPublication({root,out,membersPath,blueChipPath:bluePath,now,isins,dryRun:true});
+  const dry=await A.admitPublication({root,baselineDir:FROZEN.dir,out,membersPath,blueChipPath:bluePath,now,isins,dryRun:true});
   assert.equal(dry.plan.candidates.length,6);assert.equal(dry.plan.bindingChecks,6);assert.equal(dry.plan.worstCaseCredits,6+5*6+2,'a migration requests at most two pages of its append window');
   assert.deepEqual(dry.plan.rehearsal,{migrations:1,passed:1,failed:[],provider:'NONE_SIMULATED_PUBLISHED_CLOSES'});
   // Index tags of the published security (the committed catalog is retagged by every admission run).
   const mcIndexes=(b.catalog.securities.find(x=>x.securityId==='ref_MC_PA_XPAR').indexes||[]).map(i=>typeof i==='string'?i:i.index);
   assert.deepEqual(dry.plan.candidates[0],{isin:LVMH,securityId:'ref_MC_PA_XPAR',providerSymbol:'MC.XPAR',mic:'XPAR',indexes:mcIndexes,migratedFrom:'MC.PA'});
-  const r=await A.admitPublication({root,out,membersPath,blueChipPath:bluePath,now,isins,apiKey:'test-key',fetchImpl:transport(now,calls,new Map([['MC.XPAR',b.long.get('ref_MC_PA_XPAR').points]])),privateDir:join(priv,'run'),sleep:async()=>{}});
+  const r=await A.admitPublication({root,baselineDir:FROZEN.dir,out,membersPath,blueChipPath:bluePath,now,isins,apiKey:'test-key',fetchImpl:transport(now,calls,new Map([['MC.XPAR',b.long.get('ref_MC_PA_XPAR').points]])),privateDir:join(priv,'run'),sleep:async()=>{}});
   assert.equal(r.failure,null);
   const ids=['ref_TSTI_HE_XHEL','ref_TSTP_L_XLON','ref_TSTN_L_XLON','ref_TSTL_LS_XLIS'];
   assert.deepEqual(r.admitted.map(a=>a.securityId).sort(),[...ids].sort());

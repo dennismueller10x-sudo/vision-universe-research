@@ -62,7 +62,12 @@
     weeklyFormationBars: { type: "int", nullable: true, optional: true, range: [0, Infinity], label: "abgeschlossene Wochenbars aus den Tagesbars (Wochenformationen, ab screen-row 1.14.0; unter 26 keine Aussage)" },
     formations: { type: "formations", nullable: true, label: "aktive Formationen [Typ, Zustand, erkannt, Ausbruchstag, Richtung, Kennzeichen]" },
     distSma50: { type: "pct", nullable: true, range: [-1, Infinity], label: "Abstand zur SMA 50 (nur Anzeige)" },
-    frozenSince: { type: "date", nullable: true, optional: true, label: "erster Tag des unveränderten Schlusskurses im Fenster der Tagesbars (Datenqualitätshinweis, ab screen-row 1.10.0)" }
+    frozenSince: { type: "date", nullable: true, optional: true, label: "erster Tag des unveränderten Schlusskurses im Fenster der Tagesbars (Datenqualitätshinweis, ab screen-row 1.10.0)" },
+    /* Europäische Aktien (Owner 21.12.2026), gemischt wie neu aufgenommene US-Aktien; s ist dann die securityId (ref_SAP_DE_XETR). US-Zeilen: null. */
+    d: { type: "string", nullable: true, optional: true, label: "Börsenkürzel zur Anzeige (Europa: SAP.DE)" },
+    cur: { type: "enum", values: ["EUR"], nullable: true, optional: true, label: "Währung der Kurse, wenn nicht USD (Europa: EUR)" },
+    rg: { type: "enum", values: ["EU"], nullable: true, optional: true, label: "Region, wenn nicht USA (Regionsfilter)" },
+    co: { type: "string", nullable: true, optional: true, label: "Land der Börse (Europa, ISO 3166)" }
   };
 
   /** Spezifikation aller Spalten: { key: { type, nullable, range?, values?, integer?, window?, label, field? } } */

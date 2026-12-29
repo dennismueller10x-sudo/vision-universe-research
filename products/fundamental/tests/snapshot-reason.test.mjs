@@ -51,3 +51,10 @@ test('Zurueckgehaltene Marge und Schaetzung: Wert mit Grund oder nur der Grund',
   assert.equal(C.reason(nm.reason), 'Extremwert');
   assert.equal(C.reason(C.current(book, C.BY_ID.debt_to_equity, { snap }).reason), 'keine Schulden gemeldet');
 });
+test('Dividendenrendite zurückgehalten ist nicht „keine Dividende“ (QA 25.12.2026)', () => {
+  const grund = (dividendenRenditeStatus) => C.snapshot({ geschaeftszahlen: { dividendenRendite: null, dividendenRenditeStatus } }, null).reasons.dividendYield;
+  assert.equal(grund('IMPLAUSIBLE_YIELD'), 'IMPLAUSIBLE_YIELD');
+  assert.equal(grund('SOURCE_MISSING'), 'NO_DIVIDEND');
+  assert.match(C.reason('IMPLAUSIBLE_YIELD'), /über 50 %/);
+  assert.match(C.reason('EPS_BASIS_UNCLEAR'), /nicht plausibel/);
+});

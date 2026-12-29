@@ -41,12 +41,16 @@
     "fundamentalsConsumer",
     "shortData",
     "factorMoves",
-    "geldfluss"
+    "geldfluss",
+    "berichteScore",
+    "europeEarningsCalendar"
    ],
    "producers": [
     "products/aktie/producer/build-short-data.mjs",
     "products/aktie/producer/build-factor-moves.mjs",
-    "products/aktie/producer/build-geldfluss.py"
+    "products/aktie/producer/build-geldfluss.py",
+    "products/aktie/producer/build-netz.mjs",
+    "products/aktie/producer/build-berichte-score.mjs"
    ],
    "tests": [
     "products/aktie/tests/*.test.mjs"
@@ -489,7 +493,6 @@
     "icon": "▤"
    },
    "data": [
-    "news",
     "marktbriefing"
    ],
    "reads": [
@@ -500,7 +503,6 @@
     "indexMembership"
    ],
    "producers": [
-    "products/news/producer/update_news.mjs",
     "products/news/briefing/build.mjs"
    ],
    "tests": [
@@ -520,12 +522,17 @@
     "label": "Portfolios",
     "href": "/portfolios/",
     "icon": "portfolios",
-    "claim": "Alle Musterdepots: Supertrader, Quant, KI",
+    "claim": "Alle Musterdepots: Bericht plus Kurs, Supertrader, Quant, KI",
     "entries": [
      [
       "Übersicht",
       "/portfolios/",
       "⌂"
+     ],
+     [
+      "Bericht plus Kurs",
+      "/portfolios/#/bericht",
+      "▤"
      ],
      [
       "Supertrader",
@@ -545,6 +552,7 @@
     ]
    },
    "data": [
+    "berichtKurs",
     "kiDepots"
    ],
    "reads": [

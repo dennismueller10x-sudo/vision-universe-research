@@ -121,3 +121,25 @@ test('5xx: der Neuversuch nutzt die Originalanfrage (dasselbe Request-Objekt mit
   assert.deepEqual(r.networkOptions.slice(-2),[undefined,undefined],'keine geaenderten Optionen');
  }
 });
+
+/* Programmcache (24.12.2026): Code mit Inhaltshash aus jedem Produktverzeichnis und die Originaldokumente der Zugangsmaske sind
+   cache-first in einem eigenen Cache; Konto und Dashboard bleiben unberuehrt, Daten und Seiten ohne Hash ebenso. */
+test('Programmcache: gestempelter Code jedes Produkts und /__research/content/*.html?v=<Hash> cache-first, eigener Cache',async()=>{
+ const r=runtime();await (await r.event('install')).done();
+ const paths=['/aktie/app.js?v=0123456789abcdef','/vorsorge/app.css?v=0123456789abcdef','/core/identity.js?v=0123456789abcdef','/willkommen/app.js?v=0123456789abcdef','/__research/content/discover/index.html?v=0123456789abcdef','/__research/content/aktie/index.html?v=0123456789abcdef'];
+ for(const p of paths){let e=await r.event('fetch',req(p));assert.equal(await e.response.text(),'v1',p);await e.done();}
+ const c=r.calls;r.version('v2');
+ for(const p of paths){const e=await r.event('fetch',req(p));assert.equal(await e.response.text(),'v1',p);await e.done();}
+ assert.equal(r.calls,c,'kein Netz beim zweiten Abruf');
+ const code=r.stores.get('vu-shell-e5-v2-code');assert.equal(code.size,paths.length);const n0=code.size;
+ assert(!r.stores.get('vu-shell-e5-v2').has('https://example.test/aktie/app.js?v=0123456789abcdef'),'nicht im Bildercache');
+ // Neuladen des Nutzers (reload/no-cache) geht ans Netz; ohne Hash, mit kurzem Stempel oder weiteren Parametern nie in den Programmcache.
+ let e=await r.event('fetch',req('/aktie/app.js?v=0123456789abcdef',{cache:'reload'}));assert.equal(await e.response.text(),'v2');await e.done();
+ for(const p of ['/aktie/app.js','/aktie/app.js?v=7','/__research/content/discover/index.html','/aktie/app.js?v=0123456789abcdef&t=1']){e=await r.event('fetch',req(p));if(e.response)await e.response.text();await e.done();assert(!code.has('https://example.test'+p),p);}
+ // Konto, Dashboard und Login-Seiten bleiben auch mit Hash unberuehrt; /willkommen/ nur Code, keine Daten.
+ for(const p of ['/konto/konto.js?v=0123456789abcdef','/mein-dashboard/dashboard.js?v=0123456789abcdef','/willkommen/data.json'])assert.equal((await r.event('fetch',req(p))).response,undefined,p);
+ for(const p of ['/__research/content/konto/index.html?v=0123456789abcdef','/__research/content/konto/passwort/index.html?v=0123456789abcdef','/__research/content/mein-dashboard/index.html?v=0123456789abcdef']){e=await r.event('fetch',req(p));if(e.response)await e.response.text();await e.done();assert(!code.has('https://example.test'+p),p+' nie gespeichert');}
+ e=await r.event('fetch',req('/__research/content/willkommen/index.html?v=0123456789abcdef'));await e.response.text();await e.done();assert(code.has('https://example.test/__research/content/willkommen/index.html?v=0123456789abcdef'));
+ // Versionswechsel raeumt den Programmcache nicht ab (gleicher Praefix), fremde und alte Caches wie bisher.
+ r.stores.set('vu-shell-v1',new Map());await (await r.event('activate')).done();assert(r.stores.has('vu-shell-e5-v2-code'));assert(!r.stores.has('vu-shell-v1'));
+});

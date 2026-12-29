@@ -6,7 +6,13 @@
 (function (global) {
   "use strict";
   var cache = {}, pcP = null;
+  /* Europaeische Aktien (Owner 21.12.2026, gemischt wie US-Aktien): Jahresreihe der Europa-Veroeffentlichung von Discover
+     (discover/data/europe/series/<securityId>.json, dieselbe Form points [Datum, Schluss]). */
+  var EU_ID = /^ref_[A-Z0-9_]+_[A-Z0-9]{4}$/;
   function raw(t) {
+    if (EU_ID.test(String(t || ""))) return cache[t] || (cache[t] = fetch("/discover/data/europe/series/" + encodeURIComponent(t) + ".json", { credentials: "same-origin" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .catch(function () { return null; }));
     var Id = global.VUCore && global.VUCore.Identity, id;
     try { id = Id.securityIdForTicker(t); } catch (e) { return Promise.resolve(null); }
     return cache[t] || (cache[t] = fetch("/quant/data/market/discover-series/" + id + ".json", { credentials: "same-origin" })

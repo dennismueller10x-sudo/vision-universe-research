@@ -90,6 +90,7 @@
         "scripts/quality/browser-navigation.mjs",
         "scripts/market/lib/intraday-start-index.mjs",
         "scripts/quant/lib/follow-artifact.mjs",
+        "scripts/quant/lib/frozen-data.mjs",
         "scripts/vu2/build-release.mjs",
         "scripts/vu2/deploy-switch-lib.mjs",
         "status/index.html",
@@ -247,7 +248,10 @@
         "quant/engines/technical/technical-query.js",
         "scripts/market/lib/europe-eur-layer.mjs",
         "technical/app.js",
-        "core/registry/data-branch.json"
+        "core/registry/data-branch.json",
+        "discover/engines/scoring.js",
+        "discover/methodology/discover-v1.json",
+        "quant/engines/factor-evidence.js"
       ],
       "ci": "ci.yml",
       "contractTests": ["screener/tests/*.test.mjs"],
@@ -255,15 +259,21 @@
     },
     "vorsorge": {
       "paths": ["vorsorge/**", "products/vorsorge/**"],
-      "reads": [
+      "reads": ["aktie/reel.js", 
         ".github/workflows/research.yml",
+        ".github/workflows/vorsorge-etf-welt.yml",
+        "scripts/ci/overlay-data-branch.mjs",
         "assets/site-navigation.css",
         "assets/site-navigation.js",
         "core/identity.js",
+        "core/health.js",
+        "core/registry/domains.json",
+        "core/registry/schedule.json",
         "core/stock-context.js",
         "index.html",
         "konto/push-settings.js",
         "quant/engines/canonical-total-return.js",
+        "quant/engines/published-close.js",
         "scripts/access-gate/build.mjs",
         "scripts/vorsorge/**"
       ],

@@ -165,9 +165,9 @@
       "cik": "0001752828",
       "name": "Celularity Inc",
       "sic": "2834",
-      "rawFacts": 7320,
-      "mappedFacts": 2370,
-      "unmappedFacts": 5064,
+      "rawFacts": 7689,
+      "mappedFacts": 2485,
+      "unmappedFacts": 5316,
       "calendarYears": 7,
       "industry": null,
       "industryMetrics": {},
@@ -177,9 +177,9 @@
       ],
       "status": "INGESTED",
       "annualPeriods": 8,
-      "quarterlyPeriods": 32,
+      "quarterlyPeriods": 33,
       "firstPeriodEnd": "2018-09-30",
-      "lastPeriodEnd": "2026-06-30",
+      "lastPeriodEnd": "2026-09-30",
       "historyYears": 7.0,
       "metrics": {
         "capital_expenditures": {
@@ -191,7 +191,7 @@
         },
         "eps_diluted": {
           "annualPeriods": 5,
-          "quarterlyPeriods": 22,
+          "quarterlyPeriods": 23,
           "firstAvailablePeriod": "2021-12-31",
           "lastAvailablePeriod": "2025-12-31",
           "historyYears": 4.0
@@ -218,42 +218,42 @@
         },
         "net_income": {
           "annualPeriods": 7,
-          "quarterlyPeriods": 30,
+          "quarterlyPeriods": 31,
           "firstAvailablePeriod": "2019-12-31",
           "lastAvailablePeriod": "2025-12-31",
           "historyYears": 6.0
         },
         "operating_cash_flow": {
           "annualPeriods": 7,
-          "quarterlyPeriods": 30,
+          "quarterlyPeriods": 31,
           "firstAvailablePeriod": "2019-12-31",
           "lastAvailablePeriod": "2025-12-31",
           "historyYears": 6.0
         },
         "revenue": {
           "annualPeriods": 6,
-          "quarterlyPeriods": 24,
+          "quarterlyPeriods": 25,
           "firstAvailablePeriod": "2020-12-31",
           "lastAvailablePeriod": "2025-12-31",
           "historyYears": 5.0
         },
         "short_term_debt": {
-          "annualPeriods": 2,
-          "quarterlyPeriods": 11,
+          "annualPeriods": 4,
+          "quarterlyPeriods": 13,
           "firstAvailablePeriod": "2022-12-31",
-          "lastAvailablePeriod": "2023-12-31",
-          "historyYears": 1.0
+          "lastAvailablePeriod": "2025-12-31",
+          "historyYears": 3.0
         },
         "stockholders_equity": {
           "annualPeriods": 8,
-          "quarterlyPeriods": 32,
+          "quarterlyPeriods": 33,
           "firstAvailablePeriod": "2018-12-31",
           "lastAvailablePeriod": "2025-12-31",
           "historyYears": 7.0
         },
         "total_assets": {
           "annualPeriods": 8,
-          "quarterlyPeriods": 30,
+          "quarterlyPeriods": 31,
           "firstAvailablePeriod": "2018-12-31",
           "lastAvailablePeriod": "2025-12-31",
           "historyYears": 7.0
@@ -276,49 +276,51 @@
         }
       },
       "quality": {
-        "HIGH": 243,
-        "MEDIUM": 3
+        "HIGH": 254,
+        "MEDIUM": 2
       },
       "pit": {
         "state": "PIT_READY",
-        "datableValues": 246,
-        "resolvedValues": 246
+        "datableValues": 256,
+        "resolvedValues": 256
       },
       "qualitySummary": {
-        "rules_version": "1.0.0",
-        "total": 5420,
+        "rules_version": "1.1.0",
+        "total": 5686,
         "by_severity": {
           "ERROR": 1,
-          "INFO": 5064,
-          "WARNING": 355
+          "INFO": 5316,
+          "WARNING": 369
         },
         "by_code": {
-          "CONCEPT_DISAGREEMENT": 203,
+          "CONCEPT_DISAGREEMENT": 211,
           "FUTURE_DATA_LEAK": 1,
-          "RESTATEMENT_CONFLICT": 138,
-          "UNEXPECTED_DURATION": 14,
-          "UNKNOWN_CONCEPT": 5064
+          "FUTURE_PERIOD_END": 1,
+          "PERIOD_MISMATCH": 1,
+          "RESTATEMENT_CONFLICT": 141,
+          "UNEXPECTED_DURATION": 15,
+          "UNKNOWN_CONCEPT": 5316
         }
       },
       "latestFiling": {
-        "accession": "0001493152-26-047787",
-        "filing_date": "2026-10-20",
+        "accession": "0001493152-26-057659",
+        "filing_date": "2026-12-21",
         "form": "10-Q",
-        "periodic_filings": 33,
-        "acceptance_datetime": "2026-10-21T01:08:32.000Z"
+        "periodic_filings": 34,
+        "acceptance_datetime": "2026-12-21T21:05:57.000Z"
       },
       "versions": {
         "normalization_schema": "1.0.0",
-        "normalization_logic": "1.10.0",
-        "formula": "1.2.0",
+        "normalization_logic": "1.20.0",
+        "formula": "1.6.0",
         "provider_adapter": "sec-edgar-1.0.0",
-        "quality_rules": "1.0.0",
+        "quality_rules": "1.1.0",
         "metric_registry": {
           "schema_version": 1,
-          "mapping_version": "1.6.0"
+          "mapping_version": "1.12.0"
         }
       },
-      "sourceDigest": "44be81989b8778e04e5d5083124c7faf0c609691e67cde432ef18cd5a94bcbef",
+      "sourceDigest": "015c160849c080a51df53313ad4b85560725e797410dff424c0b75ef3242da08",
       "issuerId": "iss_cik_0001752828"
     },
     {

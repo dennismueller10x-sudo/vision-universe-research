@@ -101,8 +101,10 @@ async function premiumMobileAudit(page,key){
     rechnet dieselbe Regel wie die Seite (Reihen.homePlan, Regel 3 „Reihen mit neuen Treffern ruecken nach oben“) aus der ausgelieferten meta.json. */
  const basis=['Comeback?','Kennt kaum jemand','Bekannte Namen in Bewegung','Strategien','Gerade in Bewegung'];
  const homeMeta=await page.evaluate(async()=>(await fetch('/discover/data/meta.json',{cache:'no-store'})).json());
- const planTitel=fresh=>Reihen.homePlan(Reihen.available(homeMeta),{fresh}).map(s=>NHOME_TITEL[s.row||s.kind]).filter(t=>basis.includes(t));
- assert.deepEqual(planTitel([]),basis,'n-home Grundreihenfolge (Reihen.homePlan ohne neue Treffer)');
+ const planTitel=(fresh,avail=Reihen.available(homeMeta))=>Reihen.homePlan(avail,{fresh}).map(s=>NHOME_TITEL[s.row||s.kind]).filter(t=>basis.includes(t));
+ /* Grundreihenfolge ist ein Vertrag der Regel, nicht des Tagesstands: geprueft mit allen Reihen verfuegbar. Am 25.12.2026 fehlte
+    „Gerade in Bewegung“ im Live-Stand (Feiertags-Bar, keine Volumen-Ausbrueche), die Reihenfolge der Regel war unveraendert. */
+ assert.deepEqual(planTitel([],new Proxy({},{get:()=>1})),basis,'n-home Grundreihenfolge (Reihen.homePlan ohne neue Treffer)');
  const expected=planTitel(Reihen.freshRows(homeMeta)),rest=order.slice(order.indexOf('Langfristige Compounder')+1);
  assert.deepEqual(rest.filter(t=>expected.includes(t)),expected.filter(t=>rest.includes(t)),'n-home section order: '+order.join(' | ')+' (erwartet: '+expected.join(' | ')+')');
  for(const must of ['Top 10 heute','Strategien','Wie steht die Börse?'])assert(order.includes(must),'n-home without '+must+': '+order.join(' | '));
@@ -139,12 +141,12 @@ for(const width of (engine==='webkit'?[390]:[320,390,1440]))for(const colorSchem
  const entryStarted=Date.now();await navigate(page,base+'/discover/',{waitUntil:'domcontentloaded'});await page.locator('.v2-hero-track [data-symbol]').first().waitFor({state:'visible'});
  // Measure the cold Home entry before unrelated settings, theme and reload checks.
  await check(key+' five-second entry heuristic',async()=>{const text=await page.locator('body').innerText();assert(/Aktien/.test(text)&&/Nr\. 1 heute/i.test(text),'Entry does not explain the purpose');const viewport=page.viewportSize();/* App-Konzept 2: der erste Bildschirm ist die Aktie des Tages mit „Ansehen“ und den Reitern im Inhalt (die Suche steht im Kopf des Rahmens). */const targets=[['purpose',page.locator('.v2-hero-track .dp-hero__id h2').first()],['open',page.locator('.v2-hero-track .dp-btn').first()],['areas',page.locator('vu-navigation').locator('button.world')]];const bounds=[];for(const [label,target] of targets){const box=await target.boundingBox();assert(box&&box.width>0&&box.height>0,label+' missing');assert(box.x>=0&&box.y>=(label==='areas'?0:70)&&box.x+box.width<=viewport.width+1&&box.y+box.height<=viewport.height-75,label+' outside unobstructed first viewport');bounds.push({label,...box});}const milliseconds=Date.now()-entryStarted;firstScreenEvidence.push({key,milliseconds,bounds});assert(milliseconds<=5000,'First-screen content took '+milliseconds+' ms locally');});
- /* App-Konzept 2 (Owner 15.11.2026): Standard ist dunkel, unabhaengig vom Geraeteschema; Hell bleibt waehlbar (naechste Pruefung). */
- await check(key+' fresh visit starts dark regardless of device scheme',async()=>{
-  assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
-  assert.equal(await page.locator('html').getAttribute('data-theme-mode'),'dark');
-  assert.equal(await page.locator('vu-navigation').getAttribute('theme'),'dark');
-  assert.equal(await page.locator('meta[name="theme-color"]').getAttribute('content'),'#08080a');
+ /* Owner 25.12.2026: Standard ist hell, unabhaengig vom Geraeteschema; Dunkel bleibt waehlbar und gespeichert (naechste Pruefung). */
+ await check(key+' fresh visit starts light regardless of device scheme',async()=>{
+  assert.equal(await page.locator('html').getAttribute('data-theme'),'light');
+  assert.equal(await page.locator('html').getAttribute('data-theme-mode'),'light');
+  assert.equal(await page.locator('vu-navigation').getAttribute('theme'),'light');
+  assert.equal(await page.locator('meta[name="theme-color"]').getAttribute('content'),'#ffffff');
  });
  if(width===390)await check(key+' dark setting is explicit and persists',async()=>{
   await navigate(page,base+'/discover/#/settings',{waitUntil:'domcontentloaded'});
@@ -471,8 +473,8 @@ for(const width of (engine==='webkit'?[390]:[320,390,1440]))for(const colorSchem
    const bb=await page.evaluate(()=>{const b=document.querySelector('.dr-bb'),r=b.getBoundingClientRect(),s=b.querySelector('.dr-bb__slide'),box=n=>s.querySelector(n).getBoundingClientRect(),dock=document.getElementById('vu-dock').getBoundingClientRect();
     return {left:r.left,right:innerWidth-r.right,height:r.height,chart:box('.dr-bb__chart').toJSON(),id:box('.dr-bb__id').toJSON(),act:box('.dr-bb__act').toJSON(),dockTop:dock.top,bottom:r.bottom,scale:document.querySelectorAll('.dr-ms__scale i').length};});
    if(width<500)assert(bb.left<=0.5&&bb.right<=0.5,'Billboard reaches both screen edges: '+JSON.stringify(bb));
-   assert(bb.height>=500,'Billboard fills the first screen (520 px): '+bb.height);
-   assert(bb.chart.width>=Math.min(width,640)-1&&bb.chart.height>=200&&bb.chart.top<bb.id.top,'Billboard chart is full width, large and runs behind the name: '+JSON.stringify(bb.chart));
+   assert(bb.height>=(width<720?400:500),'Billboard fills the first screen (520 px, am Handy 420 px seit 27.12.2026): '+bb.height);
+   assert(bb.chart.width>=Math.min(width,640)-1&&bb.chart.height>=(width<720?150:200)&&bb.chart.top<bb.id.top,'Billboard chart is full width, large and runs behind the name: '+JSON.stringify(bb.chart));
    assert(bb.act.bottom<=bb.dockTop,'Billboard actions sit above the dock in the first screen: '+bb.act.bottom+' > '+bb.dockTop);
 
    assert(bb.scale>=4,'Market level is drawn as a scale');}
@@ -515,7 +517,7 @@ await check('direct links to lazy-loaded routes render on every fresh load',asyn
  // unter langsamer Verbindung prueft browser-qa-direct.mjs.
  const loads=engine==='webkit'?25:4,device=engine==='webkit'?playwright.devices['iPhone 13']:{viewport:{width:390,height:844},isMobile:true,hasTouch:true};
  const {defaultBrowserType,...options}=device,failures=[];
- for(const key of ['daten','maerkte','nvda','rheinmetall','einzeln']){
+ for(const key of ['daten','maerkte','nvda','einzeln']){ // Europa: /discover/#/s/EUROPE/<id> leitet auf /aktie/ um (Owner 21.12.2026), Pruefung unten
   for(let i=0;i<loads;i++){
    const context=await browser.newContext(options),page=await context.newPage(),pageErrors=[];page.on('pageerror',e=>pageErrors.push(e.message));
    try{
@@ -528,6 +530,11 @@ await check('direct links to lazy-loaded routes render on every fresh load',asyn
   }
  }
  assert.deepEqual(failures,[]);
+});
+await check('Europa-Direktlink der alten Discover-Adresse fuehrt auf die eine Aktienseite /aktie/ (Owner 21.12.2026)',async()=>{
+ const context=await browser.newContext({viewport:{width:390,height:844}}),page=await context.newPage();
+ try{/* page.goto statt navigate(): die Seite leitet sofort weiter, ein evaluate danach liefe in den abgeloesten Kontext (WebKit) */await page.goto(base+SPECS.rheinmetall.path,{waitUntil:'commit'}).catch(e=>{if(!/interrupted|aborted|cancel/i.test(String(e&&e.message)))throw e;});await page.waitForURL(u=>new URL(u).pathname==='/aktie/',{timeout:15000});assert.match(page.url(),/\/aktie\/#\/ref_RHM_DE_XETR|\/aktie\/#\/RHM\.DE/);}
+ finally{await context.close();}
 });
 await check('no uncaught page errors',async()=>assert.deepEqual(errors.filter(e=>!(engine==='webkit'&&istAbbruchMeldung(e.message,abgebrochen))),[]));
 }catch(e){checks.push({name:'browser suite completion',pass:false,error:e.stack||e.message});}finally{await browser.close();}

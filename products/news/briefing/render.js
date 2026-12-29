@@ -301,7 +301,7 @@
       '</head>\n<body data-view="news"><vu-navigation></vu-navigation><script src="/assets/site-navigation.js"><\/script>\n<main class="mb">\n' +
       '<p style="margin:0;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#c8f531;font-weight:700">Marktbriefing</p>\n' +
       "<h1>US-Handelstag " + deDate(b.session) + "</h1>\n" +
-      "<p>" + n + " Karten: " + b.counts.MARKET + " Marktdaten, " + b.counts.OWN + " eigene Auswertungen, " + b.counts.THIRD + " Angaben aus externen Quellen. Indizes über ETF-Proxies.</p>\n" +
+      "<p>" + n + " Karten: " + b.counts.MARKET + " Marktdaten, " + b.counts.OWN + " eigene Auswertungen, " + b.counts.THIRD + " Angaben aus externen Quellen" + (n - b.counts.MARKET - b.counts.OWN - b.counts.THIRD > 0 ? " und der Ausblick" : "") + ". Indizes über ETF-Proxies.</p>\n" +
       cards + "\n" +
       (arch ? '<h2 style="font-size:18px">Frühere Ausgaben</h2><nav class="mb-arch">' + arch + "</nav>\n" : "") +
       '<details class="mb-legal"><summary>Quellen und Hinweise</summary><ul>' + b.cards.map(function (c) { return "<li>" + esc(c.title) + ": " + esc(c.source) + (c.url ? ' · <a href="' + esc(c.url) + '" rel="noopener">Quelle</a>' : "") + "</li>"; }).join("") + "</ul></details>\n" +

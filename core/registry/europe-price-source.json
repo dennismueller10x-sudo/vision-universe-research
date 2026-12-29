@@ -1,0 +1,199 @@
+{
+  "schema": "vu-europe-price-source-1",
+  "note": "Kursquelle der europaeischen Tageskurse (Refresh europe-discover-refresh.yml). EIN Schalter: fiscalDaily.enabled. false = heutiges Verhalten (alle Titel ueber Marketstack). true = Fiscal.ai prices/daily ueber Firecrawl fuer alle Titel ausser marketstackOnly; was Fiscal an einem Tag nicht sauber liefert, nimmt Marketstack im selben Lauf (scripts/firecrawl/europe-fiscal-daily.mjs). Einschalten nur nach Owner-Entscheidung zu Kosten und Lizenz (PR claude/europa-kurse-fiscal).",
+  "fiscalDaily": {
+    "enabled": false,
+    "decidedBy": null,
+    "budget": {
+      "runCap": 900,
+      "monthlyCap": 17000,
+      "minBalance": 1000
+    },
+    "pauseMs": 2400,
+    "concurrency": 4,
+    "timeBudgetMinutes": 25,
+    "marketstackOnly": {
+      "ref_123F_DE_XETR": {
+        "reason": "FISCAL_NOT_FOUND"
+      },
+      "ref_14D_DE_XETR": {
+        "reason": "FISCAL_NOT_FOUND"
+      },
+      "ref_1U1_DE_XETR": {
+        "reason": "FISCAL_NOT_FOUND"
+      },
+      "ref_27N0_DE_XETR": {
+        "reason": "FISCAL_NOT_FOUND"
+      },
+      "ref_ABO_DE_XETR": {
+        "reason": "FISCAL_NOT_FOUND"
+      },
+      "ref_ADV_DE_XETR": {
+        "reason": "FISCAL_NOT_FOUND"
+      },
+      "ref_AENA_MC_XMAD": {
+        "reason": "NO_FISCAL_EVIDENCE"
+      },
+      "ref_APAM_AS_XAMS": {
+        "reason": "FISCAL_NOT_FOUND"
+      },
+      "ref_APM_DE_XETR": {
+        "reason": "FISCAL_NOT_FOUND"
+      },
+      "ref_BBVA_MC_XMAD": {
+        "reason": "CURRENCY_MISMATCH"
+      },
+      "ref_BION_SW_XSWX": {
+        "reason": "FISCAL_NOT_FOUND"
+      },
+      "ref_BNN_DE_XETR": {
+        "reason": "FISCAL_NOT_FOUND"
+      },
+      "ref_BP_L_XLON": {
+        "reason": "CURRENCY_MISMATCH"
+      },
+      "ref_CY1K_DE_XETR": {
+        "reason": "FISCAL_NOT_FOUND"
+      },
+      "ref_DBAN_DE_XETR": {
+        "reason": "FISCAL_NOT_FOUND"
+      },
+      "ref_DEX_DE_XETR": {
+        "reason": "FISCAL_NOT_FOUND"
+      },
+      "ref_DMRE_DE_XETR": {
+        "reason": "FISCAL_NOT_FOUND"
+      },
+      "ref_ECF_DE_XETR": {
+        "reason": "FISCAL_NOT_FOUND"
+      },
+      "ref_EGL_LS_XLIS": {
+        "reason": "FISCAL_NOT_FOUND"
+      },
+      "ref_EIF_DE_XETR": {
+        "reason": "FISCAL_NOT_FOUND"
+      },
+      "ref_EMH_DE_XETR": {
+        "reason": "FISCAL_NOT_FOUND"
+      },
+      "ref_ERF_PA_XPAR": {
+        "reason": "FISCAL_NOT_FOUND"
+      },
+      "ref_ERIC_B_ST_XSTO": {
+        "reason": "CURRENCY_MISMATCH"
+      },
+      "ref_ETG_DE_XETR": {
+        "reason": "FISCAL_NOT_FOUND"
+      },
+      "ref_FCIT_L_XLON": {
+        "reason": "NO_FISCAL_EVIDENCE"
+      },
+      "ref_FER_MC_XMAD": {
+        "reason": "CURRENCY_MISMATCH"
+      },
+      "ref_GIL_DE_XETR": {
+        "reason": "FISCAL_NOT_FOUND"
+      },
+      "ref_GMM_DE_XETR": {
+        "reason": "FISCAL_NOT_FOUND"
+      },
+      "ref_GRF_MC_XMAD": {
+        "reason": "CURRENCY_MISMATCH"
+      },
+      "ref_H2O_DE_XETR": {
+        "reason": "FISCAL_NOT_FOUND"
+      },
+      "ref_H9W_DE_XETR": {
+        "reason": "FISCAL_NOT_FOUND"
+      },
+      "ref_HHFA_DE_XETR": {
+        "reason": "FISCAL_LISTING_NOT_ACTIVE"
+      },
+      "ref_HPHA_DE_XETR": {
+        "reason": "FISCAL_NOT_FOUND"
+      },
+      "ref_IAG_MC_XMAD": {
+        "reason": "CURRENCY_MISMATCH"
+      },
+      "ref_IPOK_DE_XETR": {
+        "reason": "FISCAL_NOT_FOUND"
+      },
+      "ref_IS7_DE_XETR": {
+        "reason": "NO_FISCAL_EVIDENCE"
+      },
+      "ref_IUR_DE_XETR": {
+        "reason": "FISCAL_NOT_FOUND"
+      },
+      "ref_LOGN_SW_XSWX": {
+        "reason": "CURRENCY_MISMATCH"
+      },
+      "ref_M5S_DE_XETR": {
+        "reason": "FISCAL_NOT_FOUND"
+      },
+      "ref_MXHN_DE_XETR": {
+        "reason": "FISCAL_NOT_FOUND"
+      },
+      "ref_NBG6_DE_XETR": {
+        "reason": "FISCAL_LISTING_NOT_ACTIVE"
+      },
+      "ref_NG_L_XLON": {
+        "reason": "FISCAL_NOT_FOUND"
+      },
+      "ref_PCT_L_XLON": {
+        "reason": "FISCAL_NOT_FOUND"
+      },
+      "ref_PNE3_DE_XETR": {
+        "reason": "FISCAL_NOT_FOUND"
+      },
+      "ref_PO1_DE_XETR": {
+        "reason": "FISCAL_NOT_FOUND"
+      },
+      "ref_PZS_DE_XETR": {
+        "reason": "FISCAL_NOT_FOUND"
+      },
+      "ref_RENE_LS_XLIS": {
+        "reason": "FISCAL_NOT_FOUND"
+      },
+      "ref_SAN_MC_XMAD": {
+        "reason": "CURRENCY_MISMATCH"
+      },
+      "ref_SF3_DE_XETR": {
+        "reason": "FISCAL_NOT_FOUND"
+      },
+      "ref_SIS_DE_XETR": {
+        "reason": "FISCAL_NOT_FOUND"
+      },
+      "ref_SMT_L_XLON": {
+        "reason": "FISCAL_NOT_FOUND"
+      },
+      "ref_SMWN_DE_XETR": {
+        "reason": "FISCAL_NOT_FOUND"
+      },
+      "ref_SNG_DE_XETR": {
+        "reason": "FISCAL_NOT_FOUND"
+      },
+      "ref_SN_L_XLON": {
+        "reason": "FISCAL_NOT_FOUND"
+      },
+      "ref_SON_LS_XLIS": {
+        "reason": "FISCAL_NOT_FOUND"
+      },
+      "ref_SVE_DE_XETR": {
+        "reason": "FISCAL_NOT_FOUND"
+      },
+      "ref_SYT_DE_XETR": {
+        "reason": "FISCAL_NOT_FOUND"
+      },
+      "ref_UNI_MI_XMIL": {
+        "reason": "FISCAL_NOT_FOUND"
+      },
+      "ref_VIH1_DE_XETR": {
+        "reason": "FISCAL_NOT_FOUND"
+      },
+      "ref_Z29_DE_XETR": {
+        "reason": "FISCAL_NOT_FOUND"
+      }
+    },
+    "evidence": "Abdeckungspruefung company/list Lauf 51368109119 (23.12.2026, 0 Credits) und Lueckenlauf-Nachweise manifest.fill.titles; Tabelle im PR."
+  }
+}

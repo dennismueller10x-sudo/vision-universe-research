@@ -284,7 +284,8 @@ function assert(condition, message) { if (!condition) throw Error(message); }
 // ---------------------------------------------------------------- 2. Direktlinks (durch die Maske)
 // Bekannte, unveraenderte Datenfehler (known-defects.json): nur exakte Signatur bei unveraendertem Fingerabdruck, sichtbar gemeldet.
 const known = createRecorder(activeDefects());
-const critical = ['nvda', 'rheinmetall', 'einzeln'], others = ['daten', 'maerkte', 'strategien', 'aktien'];
+/* Europa (Owner 21.12.2026): /discover/#/s/EUROPE/<id> leitet auf die eine Aktienseite /aktie/ um (eigene QA dort), keine Discover-Route mehr. */
+const critical = ['nvda', 'einzeln'], others = ['daten', 'maerkte', 'strategien', 'aktien'];
 for (const device of devices) {
   const primary = device === devices[0];
   await check('Direktlinks ' + (gateOn ? 'durch die Maske' : 'OHNE Maske') + ': ' + device.name, async () => {
@@ -363,7 +364,7 @@ for (const device of devices) {
 for (const device of engine === 'chromium' ? [devices[0]] : devices) {
   if (engine === 'chromium') await check('Langsames Netz (CDP 150 ms, 1,6 Mbit/s, CPU x4): ' + device.name, async () => {
     const failures = [];
-    for (const key of ['nvda', 'rheinmetall', 'einzeln', 'daten']) for (let i = 0; i < reps(1); i++) {
+    for (const key of ['nvda', 'einzeln', 'daten']) for (let i = 0; i < reps(1); i++) {
       const result = await loadThroughGate({device, spec: named(key), throttle: 'cdp'});
       if (result.problems.length && !known.absorb(key, result.problems, result.pageErrors)) failures.push(key + ' #' + (i + 1) + ': ' + result.problems.join('; '));
     }
@@ -384,7 +385,7 @@ for (const device of engine === 'chromium' ? [devices[0]] : devices) {
 }
 
 // ---------------------------------------------------------------- 5. Parallel
-const parallelKeys = ['nvda', 'rheinmetall', 'einzeln', 'maerkte', 'daten'];
+const parallelKeys = ['nvda', 'einzeln', 'maerkte', 'daten'];
 for (const device of devices) {
   await check('Paralleles Laden: ' + parallelKeys.length + ' Kontexte gleichzeitig und ' + parallelKeys.length + ' Tabs in einem Kontext: ' + device.name, async () => {
     const failures = [];

@@ -201,14 +201,14 @@
   var GENERIC = /\s+(Interactive|Software|Technologies|Technology|Platforms|Systems|International|Enterprises|Industries)$/i;
   function shortName(name) {
     var s = String(name || "").replace(/\s+/g, " ").trim(), prev;
-    do { prev = s; s = s.replace(LEGAL, "").trim(); } while (s !== prev && s);
+    do { prev = s; s = s.replace(LEGAL, "").replace(/[\s,&-]+$/, ""); } while (s !== prev && s);
     do { prev = s; if (s.indexOf(" ") > 0) s = s.replace(GENERIC, "").trim(); } while (s !== prev && s.indexOf(" ") > 0);
     return s || String(name || "").trim();
   }
   /** Zeile unter der Überschrift: der Rest des vollen Namens (ohne Rechtsform) · Kürzel · Börse. */
   function subLine(full, short, ticker, exchange) {
     var f = String(full || "").replace(/\s+/g, " ").trim(), prev;
-    do { prev = f; f = f.replace(LEGAL, "").trim(); } while (f !== prev && f);
+    do { prev = f; f = f.replace(LEGAL, "").replace(/[\s,&-]+$/, ""); } while (f !== prev && f);
     var rest = f && f !== short ? (f.indexOf(short + " ") === 0 ? f.slice(short.length + 1) : f) : "";
     return [rest, ticker, exchange].filter(Boolean);
   }
@@ -307,7 +307,11 @@
     back.addEventListener("click", function (e) {
       var ref = doc.referrer || "", same = false;
       try { same = !!ref && new URL(ref).origin === root.location.origin; } catch (err) { same = false; }
-      if (same && root.history && root.history.length > 1) { e.preventDefault(); root.history.back(); }
+      /* Mit Navigation API zählt der echte Verlauf (auch nach einem Start direkt auf der Seite). Ohne Verlauf führt der Pfeil in die
+         Aktienzentrale; ist man schon dort, zur Startseite: ein Link auf sich selbst tat nichts (28.12.2026). */
+      var nav = root.navigation, can = nav && typeof nav.canGoBack === "boolean" ? nav.canGoBack : same && root.history && root.history.length > 1;
+      if (can) { e.preventDefault(); root.history.back(); return; }
+      if (back.href === root.location.href) { e.preventDefault(); root.location.assign("/willkommen/"); }
     });
     var img = wrap.querySelector(".vu-shead-logo img");
     if (img) img.addEventListener("error", function () { img.remove(); });

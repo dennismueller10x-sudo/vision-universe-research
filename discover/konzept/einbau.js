@@ -72,7 +72,7 @@
   function row(id) {
     if (!rowCache[id]) rowCache[id] = getJSON("/discover/data/rows/US_REAL/" + id + ".json").then(function (r) {
       var by = {}; (r.cards || []).forEach(function (c) { by[c.symbol] = c; });
-      return { id: id, title: titleOf(id) || r.title, subtitle: r.subtitle, asOf: r.asOf, matched: r.coverage && r.coverage.matched, cards: r.cards || [], by: by };
+      return { id: id, title: titleOf(id) || r.title, subtitle: r.subtitle, asOf: r.asOf, matched: r.coverage && r.coverage.matched, all: !!(r.coverage && r.qualification && r.coverage.matched >= r.qualification.qualified * 0.9), cards: r.cards || [], by: by };
     }).catch(function () { return null; });
     return rowCache[id];
   }
@@ -122,7 +122,7 @@
     q.setAttribute("aria-expanded", "true");
     row(id).then(function (r) {
       box.innerHTML =
-        "<dl><div><dt>Was die Reihe zeigt</dt><dd>" + esc(r && r.subtitle ? r.subtitle : "Aktien, die die Regel dieser Reihe erfüllen.") + (r && num(r.matched) ? " Heute erfüllen " + fmt(r.matched, 0) + " Aktien die Regel." : "") + "</dd></div>" +
+        "<dl><div><dt>Was die Reihe zeigt</dt><dd>" + esc(r && r.subtitle ? r.subtitle : "Aktien, die die Regel dieser Reihe erfüllen.") + (r && num(r.matched) ? r.all ? " Die Rangliste ordnet " + fmt(r.matched, 0) + " geprüfte Aktien." : r.matched === 1 ? " Heute erfüllt 1 Aktie die Regel." : " Heute erfüllen " + fmt(r.matched, 0) + " Aktien die Regel." : "") + "</dd></div>" +
         "<div><dt>Was die Forschung sagt</dt><dd>" + esc(cfg.forschung) + "</dd></div>" +
         "<div><dt>Wo die Grenze liegt</dt><dd>" + esc(cfg.grenze) + "</dd></div></dl>" +
         '<p class="ek-note">Eine Reihe ist eine Regel, keine Empfehlung.</p>';
@@ -135,7 +135,7 @@
   function bilanzInfo(r) {
     popup("ek-bilanz",
       '<span class="k-pill sm dk">Entwurf · ohne Zahlen</span>' +
-      '<h2 class="k-h2 k-mt12" style="font-size:24px">Bilanz: ' + esc(r.title) + "</h2>" +
+      '<h2 class="k-h2 k-mt12" style="font-size:20px">Bilanz: ' + esc(r.title) + "</h2>" +
       '<p class="k-sm k-mut k-mt8">Hier steht später, wie es mit allen Aktien weiterging, die in dieser Reihe standen: nach 1, 3 und 12 Monaten, verglichen mit dem Gesamtmarkt.</p>' +
       '<div class="ek-bars k-mt16" aria-hidden="true"><i style="height:38%"></i><i style="height:62%"></i><i style="height:46%"></i><i style="height:74%"></i><i style="height:30%"></i><i style="height:55%"></i></div>' +
       '<ul class="ek-list k-mt16"><li>Jede Aktie zählt ab dem Tag, an dem sie in der Reihe stand. Nichts wird nachträglich gestrichen.</li><li>Gewinner und Verlierer stehen nebeneinander, dazu der Anteil im Plus.</li><li>Die Zahlen entstehen erst ab dem Start der Aufzeichnung. Vorher bleibt die Kachel leer.</li></ul>' +
@@ -181,7 +181,7 @@
   }
   function roundDone(c) {
     var el = popup("ek-done",
-      '<span class="k-pill sm">Tagesrunde</span><h2 class="k-h2 k-mt12" style="font-size:26px">Runde fertig</h2>' +
+      '<span class="k-pill sm">Tagesrunde</span><h2 class="k-h2 k-mt12" style="font-size:21px">Runde fertig</h2>' +
       '<p class="k-sm k-mut k-mt8">' + c.list.length + " Aktien aus " + c.list.length + " Reihen gesehen" + (c.marked ? ", " + c.marked + " gemerkt" : "") + ". Die nächste Runde gibt es nach dem nächsten Handelstag.</p>" +
       '<div class="k-fl k-g8 k-mt16"><button type="button" class="k-btn k-f1 k-tap" data-ek-close>Zurück zu Discover</button></div>' +
       '<p class="k-xs k-mut k-mt8" style="text-align:center">Eine Runde zeigt Regeln, keine Empfehlung.</p>', "Tagesrunde fertig");

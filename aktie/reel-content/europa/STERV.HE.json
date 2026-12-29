@@ -1,0 +1,76 @@
+{
+ "schema": "vu-reel-content-1",
+ "ticker": "STERV.HE",
+ "securityId": "ref_STERV_HE_XHEL",
+ "stand": "2026-12-25",
+ "datenstand": "2026-09-30",
+ "hook": "Die Wälder von Stora Enso sind in den Büchern rund *8,4 Mrd. €* wert.",
+ "satz": "Finnischer Konzern für Materialien aus Holz: Verpackungskarton, Wellpappen-Papiere und Zellstoff, dazu Holzprodukte und eigener Wald.",
+ "karte": "Verpackung aus Holzfasern",
+ "bausteine": [
+  {"icon": "box", "name": "Verpackung"},
+  {"icon": "drop", "name": "Zellstoff"},
+  {"icon": "leaf", "name": "Wald"}
+ ],
+ "segmente": {
+  "gj": 2025,
+  "einheit": "Mrd. €",
+  "ohneSummenabgleich": "Die Spartenumsätze enthalten 0,78 Mrd. € Lieferungen zwischen den Sparten, die im Konzernumsatz abgezogen sind.",
+  "items": [
+   {"name": "Verbraucherkarton", "icon": "box", "umsatz": 3.69, "gewinn": 0.13, "text": "Karton für Lebensmittel, Getränke und Becher: 3,7 Mrd. € Umsatz 2025, 129 Mio. € bereinigtes EBIT."},
+   {"name": "Verpackungspapiere", "icon": "truck", "umsatz": 2.36, "gewinn": 0.07, "text": "Rohpapier für Wellpappe und fertige Verpackungen: 2,4 Mrd. €, 74 Mio. € bereinigtes EBIT."},
+   {"name": "Zellstoff", "icon": "drop", "umsatz": 1.56, "gewinn": 0.19, "text": "Spezialzellstoffe, Eukalyptus-Zellstoff und Biochemikalien: 1,6 Mrd. €, 185 Mio. € bereinigtes EBIT."},
+   {"name": "Holz & Übriges", "icon": "leaf", "umsatz": 2.50, "gewinn": 0.14, "text": "Holzeinkauf, Holzprodukte, schwedische Wälder und Zentrale: 2,5 Mrd. €, 138 Mio. € bereinigtes EBIT."}
+  ]
+ },
+ "geschaeft": {
+  "schritte": [
+   {"icon": "factory", "titel": "Wer zahlt", "text": "Firmen aus Lebensmittel-, Getränke- und Konsumgüterbranche, Verpackungshersteller und Industrie."},
+   {"icon": "box", "titel": "Wofür", "text": "Für Karton, Wellpappen-Papiere, Zellstoff und Holz aus nachwachsenden Fasern."},
+   {"icon": "coin", "titel": "Wie das Geld fließt", "text": "Über Liefermengen und Preise; beides schwankt mit Nachfrage und Kosten."}
+  ],
+  "beleg": [0, 1]
+ },
+ "burggraben": {
+  "fall": "keiner",
+  "arten": [],
+  "satz": "Karton und Zellstoff hängen an Preisen und Nachfrage: 2025 blieben von 9,3 Mrd. € Umsatz 528 Mio. € bereinigtes EBIT.",
+  "worauf": [
+   {"icon": "scale", "titel": "Preise und Nachfrage", "text": "Die Nachfrage ist laut Stora Enso in mehreren Märkten gedämpft, nur bei manchen Sorten stiegen Preise."},
+   {"icon": "leaf", "titel": "Holzkosten", "text": "Holz ist der wichtige Rohstoff; knappes Holz in Nordeuropa kann die Kosten erhöhen."},
+   {"icon": "factory", "titel": "Neue Kartonmaschine Oulu", "text": "Die neue Linie in Oulu läuft an; der Hochlauf soll 2027 abgeschlossen sein."}
+  ],
+  "beleg": [1]
+ },
+ "zuletzt": [
+  {"datum": "2026-10-30", "art": "ergebnis", "text": "3. Quartal 2026: bereinigtes EBIT plus 28 % auf 161 Mio. €, Umsatz minus 2 % auf 2,2 Mrd. €.", "beleg": [1]},
+  {"datum": "2026-12-15", "art": "sonstiges", "text": "Aktionäre billigen die Abspaltung der schwedischen Wälder in die neue Firma Bergslagets Skogar.", "beleg": [2]}
+ ],
+ "schaetzfrage": {
+  "frage": "Wie viele Euro bereinigtes EBIT blieben Stora Enso 2025 von je 100 € Umsatz?",
+  "antwort": 5.7,
+  "einheit": "€",
+  "text": "528 Mio. € bereinigtes EBIT bei 9,3 Mrd. € Umsatz, also 5,7 %."
+ },
+ "staerken": [
+  {"icon": "leaf", "titel": "Viel eigener Wald", "kurz": "Waldwerte von 8,4 Mrd. €.", "text": "Die Waldwerte samt gepachtetem Land und Anteilen an Waldfirmen lagen Ende September 2026 bei 8,4 Mrd. €."},
+  {"icon": "up", "titel": "Ergebnis steigt", "kurz": "Plus 28 % im 3. Quartal 2026.", "text": "Das bereinigte EBIT stieg im 3. Quartal 2026 auf 161 Mio. €, vor allem durch mehr Karton und niedrigere variable Kosten."},
+  {"icon": "dollar", "titel": "Weniger Schulden", "kurz": "Nettoschulden 2,5 statt 3,2 Mrd. €.", "text": "Die Nettoverschuldung sank in den zwölf Monaten bis September 2026 von 3,2 auf 2,5 Mrd. €, vor allem durch eine Hybridanleihe."}
+ ],
+ "risiken": [
+  {"icon": "globe", "titel": "Konflikte treiben Kosten", "kurz": "Energie und Transport teurer.", "text": "Stora Enso nennt den Iran-Konflikt: Er verteuert Energie, Logistik und Chemikalien und dürfte weiter auf die Kosten drücken."},
+  {"icon": "down", "titel": "Weniger Emissionsrechte", "kurz": "Ertrag sinkt deutlich.", "text": "Der Ertrag aus Emissionsrechten lag 2025 bei rund 72 Mio. €; für 2026 werden nur 10 bis 20 Mio. € erwartet."},
+  {"icon": "scale", "titel": "Abspaltung offen", "kurz": "Abschluss erst 2027 geplant.", "text": "Die Abspaltung der Wälder soll im 1. Halbjahr 2027 kommen; sie hängt noch an Genehmigungen und Bedingungen."}
+ ],
+ "quiz": {
+  "frage": "Welche Sparte brachte Stora Enso 2025 das höchste bereinigte EBIT?",
+  "optionen": ["Zellstoff", "Verbraucherkarton", "Verpackungspapiere"],
+  "richtig": 0,
+  "text": "Zellstoff (Biomaterials) kam auf 185 Mio. €, der Verbraucherkarton auf 129 Mio. € und die Verpackungspapiere auf 74 Mio. €."
+ },
+ "belege": [
+  {"titel": "Stora Enso: Updated comparative figures for new segment reporting (25 March 2026)", "url": "https://www.inderes.dk/en/releases/stora-enso-oyj-stora-enso-updates-comparative-figures-following-changes-to-segment-reporting", "abgerufen": "2026-12-25"},
+  {"titel": "Stora Enso: Interim Report January-September 2026", "url": "https://mb.cision.com/Public/13589/4417593/91bab80037e03b3e.pdf", "abgerufen": "2026-12-25"},
+  {"titel": "Stora Enso: Resolutions of the Extraordinary General Meeting (15 December 2026)", "url": "https://www.inderes.dk/en/releases/resolutions-of-stora-enso-oyjs-extraordinary-general-meeting", "abgerufen": "2026-12-25"}
+ ]
+}

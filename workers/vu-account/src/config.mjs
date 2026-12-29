@@ -94,6 +94,9 @@ export function loadConfig(env = {}) {
     // (Owner 16.11.2026, docs/accounts/FREIGABEN.md). Aus: /v1/supertrader/follows* antworten 404, der Cron verschickt
     // keine Stufen-Meldungen, der Export liest die Tabelle nicht.
     supertraderAlerts: {enabled: flag(env.VU_SUPERTRADER_ALERTS_ENABLED)},
+    // Analysten-Ratings (Benzinga): Lesen fuer Angemeldete; Anliefern nur mit dem Worker-Secret VU_ANALYSTS_INGEST_KEY
+    // (gleichnamiges GitHub-Secret im Workflow benzinga-ratings.yml). Ohne Secret: Betriebswege 503.
+    analysts: {ingestKey: String(env.VU_ANALYSTS_INGEST_KEY || '').trim()},
     // Alarme zustellbar (Owner 29.11.2026): E-Mail-Sammelmail fuer Watchlist-Ereignisse und frei waehlbare Kursschwellen.
     // Eingebaut, AUS bis zur E-Mail-Abnahme (docs/accounts/BREVO.md Abschnitt C, docs/accounts/FREIGABEN.md). Aus:
     // /v1/alerts* und /alarme/abmelden antworten 404, der Cron liest und verschickt nichts, der Export liest die Tabellen nicht.

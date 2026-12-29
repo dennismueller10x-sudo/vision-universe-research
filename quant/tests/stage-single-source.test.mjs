@@ -65,12 +65,12 @@ test("die Aktienseite führt keine eigene Skala auf dem Profilwert", () => {
 });
 
 test("zwei Grundgesamtheiten sind beschriftet: Rang je Eigenschaft und Platz des Gesamtwerts", () => {
-  assert.match(STOCK, /" · Rang je Eigenschaft unter bis zu " \+ total\.toLocaleString\("de-DE"\)/);
+  assert.match(STOCK, /" · Stufe nach Rang unter bis zu " \+ total\.toLocaleString\("de-DE"\)/);
   assert.match(STOCK, /Platz unter den " \+ m\.of\.toLocaleString\("de-DE"\) \+ " Aktien mit genug gemessenen Eigenschaften für einen Durchschnitt"/);
   assert.match(STOCK, /der Rang je Eigenschaft im Profil zählt dagegen jede Aktie mit diesem einen Wert, bis zu /);
   /* Owner 19.12.2026: Quant Score auf der Kachel, Erklärung nur im Hilfe-Knopf, kein Fließtext darunter. */
   assert.match(STOCK, /var label = w \? "Quant Score" : "Gesamtwert \(Durchschnitt\)"/);
-  assert.match(STOCK, /Der Platz zählt die " \+ x\.of\.toLocaleString\("de-DE"\) \+ " Aktien mit Quant Score/);
+  assert.match(STOCK, /Der Platz zählt die " \+ x\.of\.toLocaleString\("de-DE"\) \+ \(vm\.rankHref \? " europäischen" : " US-"\).*mit Quant Score, dieselbe Reihenfolge wie in der Rangliste dieser Region/);
   assert.match(STOCK, /\(help \? "" : '<p class="qk-mean-note">'/);
   assert.doesNotMatch(STOCK, /" · Rang unter " \+ total/);
 });

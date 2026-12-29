@@ -143,3 +143,32 @@ test("K3 Fenster: Griff, Dialogrolle, Fokusfalle und Sperre stehen im gemeinsame
   assert.match(css, /html\.vu-sheet-open\{overflow:hidden\}/);
   assert.match(css, /@media\(min-width:761px\)\{\s*\.vu-sheet-backdrop:not\(\.vu-gesture-sheet\)\{align-items:center/);
 });
+
+/* Fehlercheck 25.12.2026 (M12): „Zurück“ schließt das Fenster, statt die Seite zu verlassen. */
+test("M12 sheetBack: ein Verlaufseintrag je Fenster, Zurück schließt nur das oberste, eigenes Schließen räumt den Eintrag ab", async () => {
+  const vm = await import("node:vm");
+  const make = () => {
+    const entries = [{ state: null, href: "https://x/supertrader/" }, { state: null, href: "https://x/supertrader/treffer/" }]; let at = 1;
+    const L = {}, on = (t, f) => (L[t] = L[t] || new Set()).add(f), off = (t, f) => L[t] && L[t].delete(f);
+    const root = { setTimeout: (f) => setTimeout(f, 0), addEventListener: on, removeEventListener: off, CustomEvent: class { constructor(t) { this.type = t; } },
+      location: { get href() { return entries[at].href; } },
+      history: { get state() { return entries[at].state; }, pushState(st) { entries.splice(at + 1); entries.push({ state: st, href: entries[at].href }); at++; }, replaceState(st) { entries[at].state = st; }, back() { at--; [...(L.popstate || [])].forEach((f) => f({})); } } };
+    const doc = { documentElement: { classList: { add() {}, remove() {} }, hasAttribute: () => false }, addEventListener() {}, removeEventListener() {}, contains: () => false, body: null };
+    root.document = doc; root.globalThis = root;
+    vm.runInNewContext(readFileSync(new URL("../../assets/vu-ui.js", import.meta.url), "utf8"), root);
+    const sheet = () => { const l = {}; const el = { hidden: true, ownerDocument: doc, isConnected: true, querySelector: () => null, addEventListener: (t, f) => (l[t] = l[t] || new Set()).add(f), removeEventListener: (t, f) => l[t] && l[t].delete(f), dispatchEvent: (e) => [...(l[e.type] || [])].forEach((f) => f(e)) }; return el; };
+    return { V: root.VUUI, root, entries, pos: () => at, sheet, go: (href) => { entries.splice(at + 1); entries.push({ state: null, href }); at++; } };
+  };
+  const tick = () => new Promise((r) => setTimeout(r, 5));
+  let e = make(), a = e.sheet(), b = e.sheet();
+  e.V.openSheet(a); e.V.sheetBack(a); e.V.openSheet(b); e.V.sheetBack(b);
+  assert.equal(e.pos(), 3, "zwei Einträge");
+  e.root.history.back(); await tick();
+  assert.deepEqual([a.hidden, b.hidden, e.pos()], [false, true, 2], "Zurück schließt nur das oberste Fenster");
+  e.root.history.back(); await tick();
+  assert.deepEqual([a.hidden, e.pos()], [true, 1], "danach das untere; die Seite bleibt");
+  e = make(); a = e.sheet(); e.V.openSheet(a); e.V.sheetBack(a); e.V.closeSheet(a); await tick();
+  assert.equal(e.pos(), 1, "selbst geschlossen: kein überzähliger Eintrag");
+  e = make(); a = e.sheet(); e.V.openSheet(a); e.V.sheetBack(a); e.go("https://x/supertrader/#/neu"); e.V.closeSheet(a); await tick();
+  assert.equal(e.pos(), 3, "Link im Fenster: die neue Seite bleibt offen");
+});

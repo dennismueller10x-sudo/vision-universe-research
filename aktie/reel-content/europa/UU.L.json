@@ -1,0 +1,71 @@
+{
+ "schema": "vu-reel-content-1",
+ "ticker": "UU.L",
+ "securityId": "ref_UU_L_XLON",
+ "stand": "2026-12-25",
+ "datenstand": "2026-09-30",
+ "hook": "In sechs Monaten 993 Mio. £ investiert, bei 1.462 Mio. £ *Umsatz*.",
+ "satz": "Wasserversorger im Nordwesten Englands: liefert Trinkwasser und reinigt Abwasser für rund acht Millionen Menschen, unter Aufsicht der Regulierer.",
+ "karte": "Wasser für Nordwestengland",
+ "bausteine": [
+  {"icon": "drop", "name": "Trinkwasser"},
+  {"icon": "loop", "name": "Abwasser"},
+  {"icon": "home", "name": "Haushalte"}
+ ],
+ "segmente": {
+  "gj": 2026,
+  "einheit": "Mio. £",
+  "items": [
+   {"name": "Abwasser-Netz", "icon": "loop", "umsatz": 1362.6, "text": "Entgelte für Sammeln und Reinigen von Abwasser: 1.363 Mio. £ im Jahr bis März 2026."},
+   {"name": "Wasser-Netz", "icon": "drop", "umsatz": 1073.9, "text": "Entgelte für Gewinnung, Aufbereitung und Lieferung von Trinkwasser: 1.074 Mio. £."},
+   {"name": "Haushaltsservice", "icon": "home", "umsatz": 136.0, "text": "Entgelte für die Betreuung der Haushaltskunden, etwa Abrechnung: 136 Mio. £."},
+   {"name": "Sonstiges", "icon": "dots", "umsatz": 43.8, "text": "Kleinere Erlöse, unter anderem aus Grundstücksverkäufen und Leitungsverlegungen: 44 Mio. £."}
+  ]
+ },
+ "geschaeft": {
+  "schritte": [
+   {"icon": "home", "titel": "Wer zahlt", "text": "Haushalte im Nordwesten Englands; Firmen wählen ihren Anbieter für den Kundenservice selbst."},
+   {"icon": "drop", "titel": "Wofür", "text": "Sauberes Trinkwasser sowie das Ableiten und Reinigen von Abwasser."},
+   {"icon": "scale", "titel": "Wie das Geld fließt", "text": "Laufende Wasserentgelte; die Aufsicht Ofwat legt für fünf Jahre die erlaubten Erlöse fest."}
+  ],
+  "beleg": [0, 1]
+ },
+ "burggraben": {
+  "fall": "nische",
+  "arten": ["lizenz"],
+  "satz": "Wasser und Abwasser in der Region laufen über eine rollierende 25-Jahres-Lizenz; die regulierte Anlagenbasis lag Ende September 2026 bei 17,5 Mrd. £.",
+  "beleg": [0, 1]
+ },
+ "zuletzt": [
+  {"datum": "2026-12-15", "art": "zulassung", "text": "Die Aufsicht Ofwat genehmigt rund 750 Mio. £ zusätzliche Investitionen bis 2030, unter anderem am See Windermere.", "beleg": [2]},
+  {"datum": "2026-11-12", "art": "ergebnis", "text": "Halbjahr bis September 2026: Umsatz plus 11,7 % auf 1.462 Mio. £, bereinigtes Betriebsergebnis 579 Mio. £.", "beleg": [1]}
+ ],
+ "schaetzfrage": {
+  "frage": "Wie viel Prozent der regulierten Anlagenbasis machte die Nettoverschuldung Ende September 2026 aus?",
+  "antwort": 56,
+  "einheit": "%",
+  "text": "Die Quote lag bei 56 %; das Unternehmen strebt 55 bis 65 % an."
+ },
+ "staerken": [
+  {"icon": "lock", "titel": "Lizenz für die Region", "kurz": "Versorgt rund acht Mio. Menschen.", "text": "Mit ihrer 25-Jahres-Lizenz versorgt United Utilities Water rund acht Mio. Menschen, als Nummer zwei unter 11 Wasserfirmen in England und Wales."},
+  {"icon": "up", "titel": "Anlagenbasis wächst", "kurz": "Plus 9,5 % auf 17,5 Mrd. £.", "text": "Die regulierte Anlagenbasis stieg binnen eines Jahres um 9,5 % auf 17,5 Mrd. £; in den fünf Jahren bis 2030 sind rund 11,5 Mrd. £ Investitionen geplant."},
+  {"icon": "coin", "titel": "Dividende mit Inflation", "kurz": "Zwischendividende 18,51 Pence.", "text": "Die Zwischendividende stieg um 3,5 % auf 18,51 Pence; Ziel ist ein Wachstum im Gleichschritt mit der Inflationsrate CPIH."}
+ ],
+ "risiken": [
+  {"icon": "drop", "titel": "Große Fernleitungen", "kurz": "Haweswater-Leitung besonders anfällig.", "text": "Fällt eine der neun großen Wasserleitungen aus, trifft das viele Kunden; die Haweswater-Leitung gilt laut Bericht als am wenigsten widerstandsfähig."},
+  {"icon": "scale", "titel": "Strenge Leistungsziele", "kurz": "Abzüge bei verfehlten Zielen.", "text": "Ofwats Entwurf sah für 2025/26 einen Abzug von 13 Mio. £ vor; nach dem Entscheid vom 15.12.2026 sinken 2027 auch Rechnungen von United Utilities."},
+  {"icon": "bank", "titel": "Hohe Schulden", "kurz": "9,8 Mrd. £ netto.", "text": "Die Nettoschulden lagen Ende September 2026 bei 9.805 Mio. £; ein Teil ist an Preisindizes gekoppelt."}
+ ],
+ "quiz": {
+  "frage": "Womit erzielte United Utilities 2025/26 den größten Umsatz?",
+  "optionen": ["Trinkwasser-Netz", "Abwasser-Netz", "Haushaltsservice"],
+  "richtig": 1,
+  "text": "Abwasserentgelte brachten 1.363 Mio. £, Wasserentgelte 1.074 Mio. £ und die Haushaltsbetreuung 136 Mio. £."
+ },
+ "belege": [
+  {"titel": "United Utilities Group PLC: Annual Report 2026", "url": "https://unitedutilities.annualreport2026.com/media/go3gewtl/ar-2026-interactive-v2-spread.pdf", "abgerufen": "2026-12-25"},
+  {"titel": "United Utilities: Half year results to 30 September 2026", "url": "https://www.unitedutilities.com/globalassets/documents/corporate-documents/1h27-rns-final-combined-website.pdf", "abgerufen": "2026-12-25"},
+  {"titel": "United Utilities: 2026 Cost Change Final Decision (15.12.2026)", "url": "https://www.unitedutilities.com/globalassets/documents/corporate-documents/2026-cost-change-fd-rns-.pdf", "abgerufen": "2026-12-25"},
+  {"titel": "The Irish News (PA): Water firms to knock £209m off household bills (15.12.2026)", "url": "https://www.irishnews.com/news/uk/water-firms-to-knock-209m-off-household-bills-over-poor-performance-ofwat-4QZZCCF3IFOXXCHVADQFCLRQEE/", "abgerufen": "2026-12-25"}
+ ]
+}

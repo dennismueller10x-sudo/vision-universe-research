@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de" data-vu-tabs="inhalt">
+<html lang="de" data-theme="light" data-theme-mode="light" data-vu-bleed data-vu-tabs="inhalt">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -7,108 +7,65 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:,">
 <title>Willkommen · Vision Universe®</title>
-<meta name="description" content="Dein Start in Vision Universe: kurze Erklärvideos zu jedem Modul, alle Produkte auf einen Blick und Neuigkeiten aus dem Team.">
+<meta name="description" content="Alle 13 Werkzeuge von Vision Universe auf einen Blick: kurz erklärt, mit Video und direkten Wegen hinein.">
 <link rel="canonical" href="/willkommen/">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site-navigation.css">
 <link rel="stylesheet" href="/assets/vu-ui.css?v=vu-ui-1.4.0">
-<!-- Farbschema vor dem ersten Bild: dieselbe gemerkte Wahl wie die ganze Plattform. -->
-<script>(function(){var w="dark";try{var v=localStorage.getItem("vu-discover-theme-v1");if(v==="dark"||v==="light")w=v;}catch(e){}var h=document.documentElement;h.setAttribute("data-theme",w);h.setAttribute("data-theme-mode",w);var t=document.querySelector('meta[name="theme-color"]');if(t)t.setAttribute("content",w==="dark"?"#08080a":"#ffffff");})();</script>
+<!-- Farbschema vor dem ersten Bild: dieselbe gemerkte Wahl wie die ganze Plattform, ohne Wahl hell (Owner 29.12.2026). -->
+<script>(function(){var w="light";try{var v=localStorage.getItem("vu-discover-theme-v1");if(v==="dark"||v==="light")w=v;}catch(e){}var h=document.documentElement;h.setAttribute("data-theme",w);h.setAttribute("data-theme-mode",w);var t=document.querySelector('meta[name="theme-color"]');if(t)t.setAttribute("content",w==="dark"?"#08080a":"#ffffff");})();</script>
 <link rel="stylesheet" href="/willkommen/app.css">
 </head>
 <body class="wk-body vu-ui"><vu-navigation theme="light" theme-switch no-preview></vu-navigation><script>document.querySelector("vu-navigation").setAttribute("theme",document.documentElement.getAttribute("data-theme")||"light");</script><script src="/assets/site-navigation.js"></script>
 <a class="wk-skip" href="#wk-main">Zum Inhalt</a>
-<!-- Home genau nach Prototyp „App-Konzept 2“ (#v-home, Owner 15.11.2026): große Karte, Story-Kreise, Markt heute, Deine Aktien,
-     Dein Universe, Heute zu lesen. Darunter im selben Design, was Home zusätzlich hat: weitere Artikel, Kurz erklärt
-     (Erklärvideos), Neu bei Vision Universe, „Weiter“. Tagesrunde, Serie, Quiz, Stufen und Community sind zurückgestellt. -->
+<!-- Aufbau nach dem freigegebenen Prototyp „App-Einstieg“ (Owner 28.12.2026): Bühne mit Leitsatz, Alle Bereiche, Deine Aktien, Videos, Werkzeuge je Gruppe. -->
 <div class="wk-toast" id="wk-flash" role="status" hidden><span class="wk-toast-ok" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="wk-toast-text"><b id="wk-flash-title"></b><small id="wk-flash-sub"></small></span><button class="wk-toast-x" id="wk-flash-x" type="button" aria-label="Hinweis schließen">×</button></div>
 <main id="wk-main" class="wk" tabindex="-1">
-  <div class="wk-px">
-    <a class="wk-day wk-tap" id="wk-goal" href="/willkommen/start/">
-      <span class="wk-day-row">
-        <span class="wk-day-ring" id="wk-day-ring" aria-hidden="true"><svg viewBox="0 0 86 86"><circle cx="43" cy="43" r="36"/><circle class="is-on" id="wk-day-arc" cx="43" cy="43" r="36" stroke-dasharray="0 226.2"/></svg><b class="wk-num" id="wk-day-num"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg></b></span>
-        <span class="wk-day-copy">
-          <span class="wk-top"><span class="wk-date" id="wk-date"></span><h1 class="wk-eb wk-title" id="wk-title">Willkommen bei Vision Universe</h1></span>
-          <strong class="wk-day-h" id="wk-goal-step">Wähle deinen Einstieg in drei Schritten</strong>
-          <span class="wk-day-pills"><span class="wk-pill wk-pill--bk" id="wk-goal-label">Noch kein Ziel gewählt</span><span class="wk-pill wk-pill--bk" id="wk-day-move" hidden></span></span>
-        </span>
-      </span>
-      <span class="wk-btn wk-btn--bk">Weiter <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-    </a>
-  </div>
-
-  <div class="wk-rail wk-stories" id="wk-stories" role="list" aria-label="Kurz und aktuell" hidden></div>
-
-  <section id="wk-markt" aria-labelledby="wk-markt-title" hidden>
-    <div class="wk-sh"><h2 id="wk-markt-title">Markt heute</h2><a class="wk-more" href="/discover/#/maerkte">Märkte ›</a></div>
-    <div class="wk-px" id="wk-markt-box"></div>
+  <section class="wk-stage" aria-label="Das kann die App">
+    <div class="wk-stage-r" id="wk-stage">
+      <div class="wk-slide wk-slide--1">
+        <div class="wk-dev wk-dev--3"><span class="wk-ip"><img class="wk-h" src="/assets/einstieg/aktie-hell.webp" width="540" height="1168" alt="" decoding="async" loading="lazy"><img class="wk-d" src="/assets/einstieg/aktie.webp" width="540" height="1168" alt="" decoding="async" loading="lazy"></span><span class="wk-ip"><img class="wk-h" src="/assets/einstieg/screener-hell.webp" width="540" height="1168" alt="" decoding="async" loading="lazy"><img class="wk-d" src="/assets/einstieg/screener.webp" width="540" height="1168" alt="" decoding="async" loading="lazy"></span><span class="wk-ip"><img class="wk-h" src="/assets/einstieg/plan-hell.webp" width="540" height="1168" alt="" decoding="async" loading="lazy"><img class="wk-d" src="/assets/einstieg/plan.webp" width="540" height="1168" alt="" decoding="async" loading="lazy"></span></div>
+        <div class="wk-say"><h1>Mach mehr aus deinem Vermögen.</h1>
+          <p class="wk-lead">Bau es mit System auf: Firmen verstehen, eigene Regeln prüfen, Sparplan durchrechnen. Alles in einer App.</p>
+          <div class="wk-act"><button class="wk-btn wk-tap" id="wk-hero-play" type="button" data-story="start"><svg class="wk-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>Kurz erklärt</button><button class="wk-btn wk-btn--g wk-tap" id="wk-all" type="button" aria-haspopup="dialog">Übersicht</button></div>
+        </div>
+      </div>
+    </div>
+    <div class="wk-dots" id="wk-dots"></div>
   </section>
 
-  <section class="wk-watch" id="wk-watch" aria-labelledby="wk-watch-title" hidden>
+  <a class="wk-goal wk-tap" id="wk-goal" href="/willkommen/start/"><span class="wk-top"><small id="wk-title">Willkommen bei Vision Universe</small><b id="wk-goal-step">Wähle deinen Einstieg in drei Schritten</b></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12h14M12.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+
+  <section aria-labelledby="wk-products-title">
+    <div class="wk-sh"><h2 id="wk-products-title">Alle Bereiche</h2></div>
+    <nav id="wk-products" aria-labelledby="wk-products-title"></nav>
+  </section>
+
+  <section id="wk-watch" aria-labelledby="wk-watch-title" hidden>
     <div class="wk-sh"><h2 id="wk-watch-title">Deine Aktien</h2><a class="wk-more" href="/mein-dashboard/" id="wk-watch-all">Alle ›</a></div>
     <div class="wk-rail" id="wk-watch-rail" role="list" aria-label="Aktien auf deiner Watchlist"></div>
   </section>
 
-  <section id="wk-universe" aria-labelledby="wk-products-title">
-    <div class="wk-sh"><h2 id="wk-products-title">Dein Universe</h2><button class="wk-more" id="wk-products-all" type="button">Alle Module ›</button></div>
-    <nav class="wk-px" id="wk-products" aria-labelledby="wk-products-title"></nav>
+  <section aria-labelledby="wk-hl-title">
+    <div class="wk-sh"><h2 id="wk-hl-title">In 30 Sekunden erklärt</h2></div>
+    <ul class="wk-rail" id="wk-highlights" aria-busy="true"></ul>
   </section>
 
-  <section id="wk-reports" aria-labelledby="wk-reports-title">
-    <div class="wk-sh"><h2 id="wk-reports-title">Reports</h2><a class="wk-more" href="/reports/">Öffnen ›</a></div>
-    <div class="wk-px"><a class="wk-rep wk-tap" href="/reports/">
-      <span class="wk-eb">Dein eigener Report · in einem Satz</span>
-      <span class="wk-rep-s">Zeig mir Aktien aus <u>dem S&amp;P 500</u>, bei denen <u>der Umsatz wächst</u> und <u>das KGV gesunken ist</u>.</span>
-      <span class="wk-rep-b"><span class="wk-pill wk-pill--bk">Report bauen</span><span class="wk-pill wk-pill--bk">Als PDF lesen</span></span>
-    </a></div>
-  </section>
+  <div id="wk-groups"></div>
 
-  <section id="wk-read" aria-labelledby="wk-read-title" hidden>
-    <div class="wk-sh"><h2 id="wk-read-title">Heute zu lesen</h2><a class="wk-more" href="/insights/" id="wk-read-all">News ›</a></div>
-    <div class="wk-px" id="wk-read-list"></div>
-  </section>
-
-  <section id="wk-read-more" aria-labelledby="wk-read-more-title" hidden>
-    <div class="wk-sh"><h2 id="wk-read-more-title">Mehr aus den Insights</h2></div>
-    <div class="wk-rail" id="wk-read-rail" role="list" aria-label="Weitere Artikel"></div>
-  </section>
-
-  <section id="wk-learn" aria-labelledby="wk-hl-title">
-    <div class="wk-sh"><h2 id="wk-hl-title">Kurz erklärt</h2><button class="wk-more" id="wk-hl-all" type="button">Alle ansehen ›</button></div>
-    <div class="wk-px">
-      <button id="wk-hero-play" class="wk-cover wk-tap wk-hero-card" type="button" aria-describedby="wk-hero-sub">
-        <span class="wk-cover-img wk-hero-img" id="wk-hero-img" aria-hidden="true"></span>
-        <span class="wk-hero-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
-        <span class="wk-cover-ct">
-          <span class="wk-pill wk-pill--sm" id="wk-hello">Start</span>
-          <span class="wk-cover-h" id="wk-hero-title">Ein kurzer Einblick in deine Möglichkeiten.</span>
-          <span class="wk-cover-meta"><span id="wk-hero-sub">Vision Universe in 30&nbsp;Sekunden.</span><span id="wk-hero-dur"></span></span>
-        </span>
-      </button>
-    </div>
-    <div id="wk-highlights" class="wk-rail wk-highlights" aria-busy="true"></div>
-  </section>
-
-  <section class="wk-newsbox" aria-labelledby="wk-news-title">
-    <div class="wk-sh"><h2 id="wk-news-title">Neu bei Vision Universe</h2><button class="wk-more" id="wk-news-all" type="button" aria-label="Alle Neuigkeiten">Alle ›</button></div>
-    <div class="wk-px"><div id="wk-news" class="wk-tile wk-news" aria-busy="true"><p class="wk-empty">Neuigkeiten werden geladen …</p></div></div>
-  </section>
-
-  <div class="wk-px wk-next" id="wk-next"></div>
-  <div class="wk-end"><button class="wk-lk" id="wk-notes" type="button">Daten &amp; Hinweise</button></div>
+  <div class="wk-fuss"><button type="button" id="wk-news">Neu bei Vision Universe</button><button type="button" id="wk-notes">Daten &amp; Hinweise</button>
+    <p>Keine Anlageberatung. Aktien können bis zum Totalverlust fallen. Bildschirme zeigen Beispielstände.</p></div>
 </main>
-<noscript><p style="padding:24px">Die Willkommensseite benötigt JavaScript.</p></noscript>
+<noscript><p style="padding:24px">Home benötigt JavaScript. <a href="/discover/">Zu Discover</a></p></noscript>
 <script src="/konto/config.js"></script>
 <script src="/konto/account-api.js"></script>
 <script src="/core/identity.js"></script>
 <script src="/core/stock-context.js"></script>
 <script src="/core/watchlist-view.js"></script>
 <script src="/assets/vu-ui.js?v=vu-ui-1.4.0"></script>
-<script src="/assets/vu-chart.js"></script>
 <script src="/mein-dashboard/today.js"></script>
-<script src="/mein-dashboard/events.js"></script>
 <script src="/willkommen/start/prefs.js"></script>
 <script src="/willkommen/app.js"></script>
 </body>

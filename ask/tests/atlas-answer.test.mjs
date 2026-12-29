@@ -87,10 +87,11 @@ test("Darstellung App-Konzept 2: Schiene und Kacheln am Start, neongrüne Übers
   }
   assert.match(css, /\.ak-app \.vu-chg--down\{background:#c4281c;color:#fff\}/, "Minus als rote Pille (Owner 15.11.2026)");
   assert.ok(html.includes(`/assets/vu-ui.css?v=${UI.VERSION}`) && html.includes(`/assets/vu-ui.js?v=${UI.VERSION}`), "Marke der Bausteine");
-  /* App-Konzept 2 nach Prototyp (Owner 16.11.2026): der Rahmen wie jede Seite statt eines eigenen Kopfs, dunkel als Standard */
-  assert.match(html, /<body class="ak vu-ui">\n<vu-navigation theme="dark" theme-switch><\/vu-navigation>/, "Rahmen wie jede Seite");
+  /* App-Konzept 2 nach Prototyp (Owner 16.11.2026): der Rahmen wie jede Seite statt eines eigenen Kopfs; hell als Standard (Owner 25.12.2026), eine gespeicherte Wahl gilt */
+  assert.match(html, /<body class="ak vu-ui">\n<vu-navigation theme="light" theme-switch><\/vu-navigation>/, "Rahmen wie jede Seite");
+  assert.match(html, /var w="light";try\{var v=localStorage\.getItem\("vu-discover-theme-v1"\);if\(v==="(?:dark"\|\|v==="light|light"\|\|v==="dark)"\)w=v;\}/, "ohne Wahl hell, gespeichertes Dunkel bleibt dunkel");
   assert.doesNotMatch(html, /menu-only|class="ak-hd"/, "kein eigener Kopf mehr");
-  assert.match(html, /<meta name="theme-color" content="#08080a">/);
+  assert.match(html, /<meta name="theme-color" content="#ffffff">/);
   /* Vorlage Fenster „suche“: Suchpille mit Lupe, Satz in der neongrünen Karte, schwarzer Knopf darin, „Aktien“ als Zeilen */
   assert.match(src, /h\('span', \{ class: 'ak-find-ic' \}, \[icon\('search'\)\]\), input/, "Lupe in der Suchpille");
   assert.match(src, /h\('h2', \{ class: 'ak-count' \}/, "Satz als h2 wie im Prototyp");

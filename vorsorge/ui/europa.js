@@ -16,6 +16,8 @@
     XGAT: "Tradegate", TGAT: "Tradegate", XMAD: "BME Madrid", XDUB: "Euronext Dublin", XLIS: "Euronext Lissabon", XOSL: "Oslo Børs", XSTO: "Nasdaq Stockholm", XCSE: "Nasdaq Kopenhagen", XHEL: "Nasdaq Helsinki" };
   var DE_VENUES = { XETR: 1, XETA: 1, XETU: 1, XFRA: 1, FRAA: 1, FRAU: 1, XSTU: 1, STUB: 1, STUD: 1, STUF: 1, XMUN: 1, MUNB: 1, MUND: 1, XHAM: 1, HAMB: 1, HAMN: 1, XHAN: 1, HANB: 1, HAND: 1, XDUS: 1, XBER: 1, XGAT: 1, TGAT: 1 };
   var DIST = { ACCUMULATING: "thesaurierend", DISTRIBUTING: "ausschüttend", MIXED: "gemischt" };
+  /* Anbieter ohne eigene Schreibweise: FIRST_TRUST -> First Trust. */
+  VS.brandText = function (k) { return String(k || "").toLowerCase().replace(/_/g, " ").replace(/(^|\s)\S/g, function (c) { return c.toUpperCase(); }); };
   var BRAND = { BLACKROCK: "iShares", VANGUARD: "Vanguard", AMUNDI: "Amundi", DWS: "Xtrackers", STATE_STREET: "SPDR", INVESCO: "Invesco", WISDOMTREE: "WisdomTree", UBS: "UBS", JPMORGAN: "J.P. Morgan",
     FIDELITY: "Fidelity", HSBC: "HSBC", VANECK: "VanEck", FRANKLIN_TEMPLETON: "Franklin Templeton", BNP_PARIBAS: "BNP Paribas", LEGAL_GENERAL: "L&G", GLOBAL_X: "Global X" };
   VS.micName = function (m) { return MIC[m] || m; };
@@ -44,7 +46,7 @@
       // Eine ISIN oder ein Registerfilter sucht im ganzen Stamm, nicht nur unter "UCITS im Namen"
       ucits: q.ucits ? q.ucits !== "0" : !(q.q || q.reg === "1" || q.notif === "1"), limit: 50 };
     var root = VS.render('<section class="vs-hero"><p class="vs-eyebrow">ETF Intelligence · Europa</p><h1>Europäische ETFs.<br>Mit ISIN.</h1><p class="vs-lead">Alle ETF-Anteilklassen, die an EU-Handelsplätzen gehandelt werden – aus dem amtlichen Register der EU-Wertpapieraufsicht (ESMA FIRDS) mit Domizil aus dem LEI-Register (GLEIF).</p>' +
-      '<div class="vs-note" style="margin-top:14px">Kurse, Kosten und Holdings europäischer Listings sind noch nicht angebunden: Die Emittenten erlauben den automatisierten Abruf nicht, ein europäischer Kursanbieter ist noch nicht verbunden. Wir zeigen deshalb Stammdaten und Handelsplätze – keine Preise.</div>' +
+      '<div class="vs-note" style="margin-top:14px">Dieses Verzeichnis zeigt amtliche Stammdaten und Handelsplätze. Kurse, Kosten und Bestände der in Deutschland handelbaren ETFs stehen in der <a href="#/etfs">ETF-Welt</a>.</div>' +
       VS.marketSwitch("eu") + '<form class="vs-search" id="vs-eu-f" role="search" style="margin-top:14px"><span aria-hidden="true">⌕</span><input id="vs-eu-q" value="' + esc(st.q) + '" placeholder="ISIN, Name, Anbieter, Börse oder Land …" aria-label="Europäische ETFs durchsuchen" autocomplete="off"><button type="submit">Suchen</button></form></section>' +
       '<section class="vs-section" id="vs-eu"><div class="vs-loading">Register wird geladen …</div></section>');
     VS.euIndex().then(function (j) {
@@ -74,7 +76,7 @@
       function draw() {
         var list = filtered();
         host.innerHTML = '<div class="vs-section-head"><div><h2>' + list.length.toLocaleString("de-DE") + ' Anteilklassen</h2><p class="vs-sub">' + j.rows.length.toLocaleString("de-DE") + ' im Register · Stand ' + F.date(j.asOf) + ' · ' + esc(j.attribution) + '</p></div></div>' +
-          '<div class="vs-filters" role="group" aria-label="Filter">' + sel("brand", "Anbieter", uniq("issuerBrand"), function (k) { return BRAND[k] || k; }) + sel("dom", "Domizil", uniq("domicile"), VS.countryName) +
+          '<div class="vs-filters" role="group" aria-label="Filter">' + sel("brand", "Anbieter", uniq("issuerBrand"), function (k) { return BRAND[k] || VS.brandText(k); }) + sel("dom", "Domizil", uniq("domicile"), VS.countryName) +
           sel("dist", "Ertragsverwendung", uniq("distribution"), function (k) { return DIST[k] || k; }) + sel("ccy", "Währung", uniq("currency")) + sel("venue", "Handelsplatz", venueOptions) +
           (j.register ? '<label class="vs-check"><input type="checkbox" data-k="reg"' + (st.reg ? " checked" : "") + '> UCITS-Zuordnung über ESMA-Register</label><label class="vs-check"><input type="checkbox" data-k="notifDe"' + (st.notifDe ? " checked" : "") + '> Vertrieb in Deutschland im ESMA-Register gemeldet</label>' : "") +
           '<label class="vs-check"><input type="checkbox" data-k="ucits"' + (st.ucits ? " checked" : "") + '> nur „UCITS“ im amtlichen Namen</label><label class="vs-check"><input type="checkbox" data-k="de"' + (st.de ? " checked" : "") + '> an deutschen Börsen gelistet</label></div>' +
@@ -96,7 +98,7 @@
   /* Vergleich europaeischer Anteilklassen: nur Felder, die alle besitzen (Stamm- und Registerdaten) - keine Kennzahlen. */
   function compare(isins) {
     var root = VS.render('<section class="vs-hero"><p class="vs-eyebrow"><a href="#/europa" style="text-decoration:none">ETF Intelligence · Europa</a> · Vergleich</p><h1>Anteilklassen<br>nebeneinander.</h1>' +
-      '<p class="vs-lead">Bis zu vier europäische Anteilklassen – nur Stamm- und Registerdaten. Ohne Kurse, Holdings und Kosten gibt es keinen Kennzahlenvergleich.</p>' +
+      '<p class="vs-lead">Bis zu vier europäische Anteilklassen, nur Stamm- und Registerdaten. Rendite, Kosten und Bestände vergleicht die <a href="#/etfs/vergleich">ETF-Welt</a>.</p>' +
       '<form class="vs-search" id="vs-euc-f"><span aria-hidden="true">+</span><input id="vs-euc-q" placeholder="ISIN hinzufügen" autocomplete="off" aria-label="ISIN hinzufügen"><button type="submit">Hinzufügen</button></form><div class="vs-suggest" id="vs-euc-s"></div><div class="vs-tabs" id="vs-euc-chips"></div></section>' +
       '<section class="vs-section" id="vs-euc"><div class="vs-loading">Register wird geladen …</div></section>');
     VS.euIndex().then(function (j) {
@@ -121,7 +123,7 @@
         ["Verwaltungsgesellschaft", function (x) { return x.reg ? x.reg.manager || "–" : "–"; }]];
       host.innerHTML = '<div class="vs-table-wrap"><table class="vs-table"><caption class="vs-sr">Vergleich europäischer Anteilklassen</caption><thead><tr><th>Merkmal</th>' + xs.map(function (x) { return '<th><a href="#/europa/' + esc(x.isin) + '">' + esc(x.isin) + '</a><span class="t-name">' + esc(x.name) + '</span></th>'; }).join("") + '</tr></thead><tbody>' +
         ROWS.map(function (rw) { var v = xs.map(rw[1]), same = v.every(function (y) { return y === v[0]; }); return '<tr><td>' + esc(rw[0]) + '</td>' + v.map(function (y) { return '<td style="text-align:left' + (same ? "" : ";font-weight:750") + '">' + esc(y) + '</td>'; }).join("") + '</tr>'; }).join("") +
-        '</tbody></table></div><p class="vs-fine" style="margin-top:10px">Fett: Merkmale, in denen sich die Anteilklassen unterscheiden. Kurse, Rendite, Risiko, Holdings und Kosten sind für europäische Anteilklassen nicht angebunden und werden deshalb nicht verglichen. „Keine Angabe im Register“ heißt nicht, dass der Fonds in Deutschland nicht vertrieben wird – ältere Vertriebsnotifizierungen fehlen im ESMA-Register teils. ' + esc(j.attribution) + '</p>';
+        '</tbody></table></div><p class="vs-fine" style="margin-top:10px">Fett: Merkmale, in denen sich die Anteilklassen unterscheiden. Verglichen werden hier nur Registerangaben. Rendite, Kosten und Bestände vergleicht die <a href="#/etfs/vergleich?i=' + esc(xs.map(function (x) { return x.isin; }).join(",")) + '">ETF-Welt</a>. „Keine Angabe im Register“ heißt nicht, dass der Fonds in Deutschland nicht vertrieben wird – ältere Vertriebsnotifizierungen fehlen im ESMA-Register teils. ' + esc(j.attribution) + '</p>';
     }).catch(function () { root.querySelector("#vs-euc").innerHTML = VS.pending("Register nicht erreichbar", "Die europäischen Stammdaten konnten nicht geladen werden."); });
   }
 
@@ -151,9 +153,8 @@
             .map(function (c) { return '<div class="vs-row"><span>' + esc(c[0]) + '</span><span style="text-align:right">' + esc(c[1] || "–") + '</span></div>'; }).join("") +
           '<p class="vs-fine" style="margin-top:8px">' + esc(j.register.attribution) + ' Zuordnung über den Fondsnamen – den rechtlichen Namen der Fonds-LEI (GLEIF) oder den Namen der Anteilklasse – und das Domizil (Konfidenz mittel); das Register führt keine ISIN. Ältere Vertriebsnotifizierungen sind im Register nicht vollständig enthalten; dass ein Land fehlt, heißt nicht, dass der Fonds dort nicht vertrieben wird.</p></div></section>'
           : '<section class="vs-section"><div class="vs-card"><p class="vs-label">ESMA-Fondsregister</p><p class="vs-sub">Kein eindeutiger Treffer im Register der Fonds im grenzüberschreitenden Vertrieb. UCITS-Status deshalb nur als Hinweis aus dem amtlichen Namen.</p></div></section>') +
-        '<section class="vs-section"><div class="vs-card soft"><p class="vs-label">Noch nicht verfügbar</p><div class="vs-chips" style="margin-top:8px">' +
-          ["Kursanalyse & Performance", "Risiko", "Holdings & ETF X-Ray", "Kosten (TER / laufende Kosten)", "Fondsvolumen", "Replikation", "NAV", "Portfolio-Durchleuchtung"].map(function (t) { return '<span class="vs-badge">' + t + '</span>'; }).join("") +
-          '</div><p class="vs-sub" style="margin-top:10px">Für europäische Anteilklassen ist dafür noch keine frei nutzbare Quelle angebunden. Wir zeigen nur, was amtlich belegt ist – nichts davon wird geschätzt.</p>' +
+        '<section class="vs-section"><div class="vs-card soft"><p class="vs-label">Kurse, Kosten und Bestände</p><p class="vs-sub" style="margin-top:8px">Diese Seite zeigt nur, was amtlich gemeldet ist. Kosten, Wertentwicklung, Risikoklasse und Bestände stehen auf der Seite der ETF-Welt, sofern der ETF in Deutschland handelbar ist und der Anbieter sie liefert.</p>' +
+          '<a class="vs-pill" style="margin-top:10px" href="#/etf/' + encodeURIComponent(x.isin) + '">In der ETF-Welt öffnen</a>' +
           '<div class="vs-tabs" style="margin-top:12px"><button class="vs-pill" id="vs-eu-watch"></button><a class="vs-pill" href="#/portfolio?add=' + encodeURIComponent(x.isin) + '">Zum Portfolio</a><a class="vs-pill" href="#/europa/vergleich?i=' + encodeURIComponent(x.isin) + '">Vergleichen</a></div></div></section>' +
         VS.footer({ asOf: j.asOf, dm: [["Quelle", esc(j.attribution || "ESMA FIRDS, GLEIF")]] });
       // Beobachten: ISIN in der Watchlist (Anzeige dort mit Stammdaten, ohne Kurse)

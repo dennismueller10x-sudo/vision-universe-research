@@ -24,6 +24,25 @@ export function quantHomeIntro(pagesSource){
  const html=m[1].replace(/' \+ nWordHtml\(\) \+ '/g,'<span data-nword>'+QUANT_INTRO_NWORD_DEFAULT+'</span>');
  return /'|\+|\(\)/.test(html.replace(/<[^>]*>/g,''))?null:html;
 }
+/* Ladezeit-Monitor 28.12.2026 (LCP Quant-Start 4428 ms nach #3292 „Schrift und Dichte mobil“): seit der kleineren Schrift ist die
+   vorgezeichnete Marktlage nicht mehr das groesste Element im ersten Bild; die leere Kachel „Deine Faktor-Landkarte“ kam erst mit dem
+   Buendel (~4,4 s). Fuer den Fruehstart (quant/app/stock-boot.js) stehen deshalb auch der Rahmen „Heute im Markt“ (Titel, Platz der
+   drei Kacheln) und - nur bei leerer Merkliste - die Kachel der Landkarte schon im ersten Bild. Quelle ist wieder pages.js#home
+   (geschuetzt, nur gelesen) und ui.js (Speicherschluessel, Adressen); qpSh() wird nachgebaut und im Test gegen pages.js geprueft.
+   Unbekannte Bausteine: null (dann bleibt es beim bisherigen Platzhalter). */
+const homeSh=(title,more,href)=>'<div class="qp-sh"><h2>'+title+'</h2>'+(more?'<a class="qp-more" href="'+href+'"><span>'+more+' ›</span></a>':'')+'</div>';
+export function quantHomeRest(pagesSource,uiSource){
+ const pages=String(pagesSource||''),ui=String(uiSource||'');
+ const keys=ui.match(/var WATCH_KEY = "([a-z0-9.\-]+)", LEGACY_WATCH_KEY = "([a-z0-9.\-]+)"/),stocks=ui.match(/stocks: function \(\) \{ return "(#\/[a-z]+)"; \}/),
+  method=/method: function \(topic\) \{ return "#\/methodik" \+ \(topic \? "\/" \+ topic : ""\); \}/.test(ui);
+ const today=/todayHost\.replaceChildren\(frag\(qpSh\("Heute im Markt", typeof total === "number"/.test(pages),
+  map=pages.match(/\} else mapHost\.replaceChildren\(frag\(qpSh\("Deine Faktor-Landkarte", "Erklärung", X\.routes\.method\("faktoren"\)\) \+ '(<div class="qp-px"><a class="qp-tile qp-tap qp-empty" href="' \+ qpEsc\(X\.routes\.stocks\(\)\) \+ '">[\s\S]*?<\/a><\/div>)'\)\);/);
+ if(!keys||!stocks||!method||!today||!map)return null;
+ const tile=map[1].replace(`' + qpEsc(X.routes.stocks()) + '`,stocks[1]);
+ if(/'|\+|\(\)/.test(tile.replace(/<[^>]*>/g,'')))return null;
+ return {keys:[keys[1],keys[2]],today:homeSh('Heute im Markt')+'<div class="qp-px qp-today" aria-hidden="true">'+'<span class="qp-tile qp-stat qp-boot-stat"></span>'.repeat(3)+'</div>',
+  map:homeSh('Deine Faktor-Landkarte','Erklärung','#/methodik/faktoren')+tile};
+}
 export const SEC_BUDGET=8*1024*1024;
 const fields=(x,keys)=>Object.fromEntries(keys.filter(k=>Object.hasOwn(x||{},k)).map(k=>[k,x[k]]));
 export function projectInspector(source){
@@ -188,6 +207,8 @@ export async function writeQuantCode({root,output,paths,stockPreload=true}){
    if(intro)headChunks.unshift('globalThis.VUQuantHomeIntro='+JSON.stringify(intro)+';');
    const homeRegime=intro?await readQuantHomeRegime(root):null;
    if(homeRegime)headChunks.unshift('globalThis.VUQuantHomeRegime='+JSON.stringify(homeRegime)+';');
+   const homeRest=homeRegime?quantHomeRest(homeSource,await readFile(resolve(root,'quant/app/ui.js'),'utf8').catch(()=>'')):null;
+   if(homeRest)headChunks.unshift('globalThis.VUQuantHomeRest='+JSON.stringify(homeRest)+';');
    const text=headChunks.join('\n;\n');headSrc='/quant/head-bundle.js';await writeFile(resolve(output,headSrc.slice(1)),text);chunks.push('/* early-head '+createHash('sha256').update(text).digest('hex')+' */');}
   const packed={};
   for(const [name,list] of Object.entries(packChunks)){

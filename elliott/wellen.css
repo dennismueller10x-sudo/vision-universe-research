@@ -11,12 +11,12 @@
 #el-detail .cb-tone-up .cb-dot{background:#c8f531}
 /* Reihenfolge der Seite: Absage oder Lesart zuerst, ohne eigene Überschrift */
 #el-detail .cb-elliott>.q-sec-head{display:none}
-#el-detail .cb-nothesis{margin:12px 0 0;padding:16px;border:0;border-radius:20px;background:var(--vu-card,#f4f4f4)}
+#el-detail .cb-nothesis{margin:9px 0 0;padding:12px 16px;border:0;border-radius:20px;background:var(--vu-card,#f4f4f4)}
 #el-detail .cb-nothesis-tag{display:flex;gap:10px;align-items:center;margin:0 0 8px}
-#el-detail .cb-nothesis-h{margin:0;font-size:18px}
+#el-detail .cb-nothesis-h{margin:0;font-size:16.5px}
 #el-detail .cb-nothesis p{color:var(--vu-mute,#6e6e6e)}
 #el-detail .cb-nothesis .cb-nothesis-h,#el-detail .cb-nothesis-link{color:var(--vu-ink,#000)}
-#el-detail .cb-ms-h{margin:22px 0 4px;font-size:19px;font-weight:800;letter-spacing:-.02em}
+#el-detail .cb-ms-h{margin:17px 0 4px;font-size:17px;font-weight:800;letter-spacing:-.02em}
 #el-detail .cb-ew-card{border:0;border-radius:20px;background:var(--vu-card,#f4f4f4)}
 #el-detail .cb-ew-card.is-compact>.cb-ew-k{display:none}
 #el-detail .cb-badge-experimental{color:var(--vu-ink,#000);background:transparent;border:1.5px solid var(--vu-hair,#e9e9e9)}
@@ -24,9 +24,9 @@
 #el-detail .cb:not(.is-pro) .cb-controls>.cb-seg:not(:first-child),#el-detail .cb:not(.is-pro) .cb-legend-sc{display:none}
 #el-detail .cb-seg-btn[aria-pressed=true]{background:var(--vu-ink,#000);color:var(--vu-inv,#fff)}
 /* Technischer Ausblick: schwarze Karte mit Urteil (C08), drei Kacheln, Hauptszenario neongrün */
-#el-detail .cb-outlook-sec .cb-hero{position:relative;display:block;margin:0 0 10px;padding:16px 110px 16px 16px;border-radius:20px;background:#000;color:#fff}
+#el-detail .cb-outlook-sec .cb-hero{position:relative;display:block;margin:0 0 10px;padding:12px 110px 12px 16px;border-radius:20px;background:#000;color:#fff}
 #el-detail .cb-outlook-sec .cb-hero .cb-kicker{color:#9b9b9b}
-#el-detail .cb-outlook-sec .cb-outlook{font-size:22px;gap:8px}
+#el-detail .cb-outlook-sec .cb-outlook{font-size:19px;gap:8px}
 #el-detail .cb-outlook-sec .cb-structure{color:rgba(255,255,255,.75);font-size:13px;margin:2px 0 0}
 #el-detail .cb-outlook-sec .cb-layers,#el-detail .cb-outlook-sec .cb-dot{display:none}
 #el-detail .cb-hero-verdict{position:absolute;right:16px;top:50%;transform:translateY(-50%);background:#fff;color:#000;border-color:#fff}
@@ -42,14 +42,14 @@
 #el-detail .cb-edge-no_edge,#el-detail .cb-evidence-verdict{color:var(--vu-mute,#6e6e6e)}
 #el-detail .cb-ev-verdict{margin:0 0 8px}
 /* Elliott-Profi (PRO) und Hinweis */
-#el-detail .cb-pro-open{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;margin:18px 0 0;border:0;border-radius:999px;background:var(--vu-ink,#000);color:var(--vu-inv,#fff);font-size:16px}
+#el-detail .cb-pro-open{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;margin:14px 0 0;border:0;border-radius:999px;background:var(--vu-ink,#000);color:var(--vu-inv,#fff);font-size:15px}
 #el-detail .cb-pro-open .vu-pro{background:#c8f531;color:#000}
 #el-detail .cb:not(.is-pro) .cb-pro-extra{display:none}
-#el-detail .cb-exp{margin:14px 0 0;padding:14px;border:1.5px solid var(--vu-hair,#e9e9e9);border-radius:20px;font-size:12px;line-height:1.45}
+#el-detail .cb-exp{margin:11px 0 0;padding:11px 14px;border:1.5px solid var(--vu-hair,#e9e9e9);border-radius:20px;font-size:12px;line-height:1.45}
 #el-detail .cb-why-tally span b{color:inherit!important}
 #el-detail .cb-outlook-sec .cb-levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;overflow:visible}
-#el-detail .cb-outlook-sec .cb-level{padding:12px;min-width:0}
-#el-detail .cb-outlook-sec .cb-level-value{font-size:17px;letter-spacing:-.02em;white-space:normal}
+#el-detail .cb-outlook-sec .cb-level{padding:9px 12px;min-width:0}
+#el-detail .cb-outlook-sec .cb-level-value{font-size:15.5px;letter-spacing:-.02em;white-space:normal}
 #el-detail .cb-outlook-sec .cb-level-label,#el-detail .cb-outlook-sec .cb-level-sub{font-size:11.5px}
 #el-detail .cb-elliott{margin-top:0!important;padding-top:0!important;border-top:0!important}
 /* Elliott-Projektion (w05-c): Basis neongrün, Erweitert grau, Ungültig-Grenze als schwarze Kachel */
@@ -63,36 +63,36 @@
 /* Text in Grau nur mit ausreichendem Kontrast: Linienfarben (--cb-alt, --cb-flat) bleiben Grau, Schrift nimmt das gedämpfte Token */
 #el-detail .cb-pt-exp .cb-pt-v,#el-detail .cb-pj-explore-sum,#el-detail .cb-pj-explore-sum>span{color:var(--vu-mute,#6e6e6e)}
 /* Konzept EHV (EX03): Elliott auf der Aktie – Urteil-Zeile, Lesart in drei Sätzen, Kapitel, keine Zählung */
-.cb-ew-say{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:14px 0 8px}
-.cb-ew-say .vu-mt{margin:2px 0 0;font-size:22px;font-weight:900;letter-spacing:-.03em;line-height:1.1}
+.cb-ew-say{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:11px 0 8px}
+.cb-ew-say .vu-mt{margin:2px 0 0;font-size:19px;font-weight:900;letter-spacing:-.03em;line-height:1.1}
 .cb-ew-say .vu-verdict{flex:none}
-.cb-story{background:#000;color:#fff;border-radius:22px;padding:14px 14px 6px;margin-top:12px}
+.cb-story{background:#000;color:#fff;border-radius:22px;padding:11px 14px 6px;margin-top:9px}
 .cb-story>.vu-ltag,.cb-story-r .vu-ltag{color:#9b9b9b}
 .cb-story-r{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid #262626}
 .cb-story-r:first-of-type{border-top:0}
-.cb-story-r p{margin:1px 0 0;font-size:14px;font-weight:700;line-height:1.3;color:#fff}
+.cb-story-r p{margin:1px 0 0;font-size:13.5px;font-weight:700;line-height:1.3;color:#fff}
 .cb-story .vu-verdict{font-size:11px;padding:4px 8px}
 .cb-story .vu-verdict--mid{background:#262626;color:#fff}
 .cb-story .vu-verdict--weak{background:#fff;color:#000}
 .cb-story .vu-verdict--none{border-color:#9b9b9b;color:#9b9b9b}
 .cb-story .vu-hud{background:#1a1a1a;color:var(--vu-lime)}
-.cb-eps{display:grid;gap:8px;margin-top:12px}
+.cb-eps{display:grid;gap:8px;margin-top:9px}
 .cb-ep{background:var(--vu-card);border-radius:18px;color:var(--vu-ink)}
 .cb-ep>summary{display:grid;grid-template-columns:18px 40px 1fr 22px;gap:10px;align-items:center;min-height:56px;padding:8px 10px 8px 12px;cursor:pointer;list-style:none}
 .cb-ep>summary::-webkit-details-marker{display:none}
-.cb-ep-n{font-size:15px;color:var(--vu-mute)}
+.cb-ep-n{font-size:14.5px;color:var(--vu-mute)}
 .cb-ep-ic{color:var(--vu-lime)}
-.cb-ep-t b{display:block;font-size:14px;letter-spacing:-.01em;line-height:1.2}
+.cb-ep-t b{display:block;font-size:13.5px;letter-spacing:-.01em;line-height:1.2}
 .cb-ep-t span{display:block;font-size:12px;color:var(--vu-mute);margin-top:2px;line-height:1.3}
-.cb-ep-go{font-size:22px;font-weight:700;color:var(--vu-mute);text-align:center;transition:transform .15s}
+.cb-ep-go{font-size:19px;font-weight:700;color:var(--vu-mute);text-align:center;transition:transform .15s}
 .cb-ep[open] .cb-ep-go{transform:rotate(90deg)}
-.cb-ep-body{padding:0 14px 14px}
+.cb-ep-body{padding:0 14px 11px}
 .cb-ep-body .vu-sec,.cb-ep-body section{margin:0;padding:0;border:0}
 .cb-ew-waves{margin:0;padding-left:0;list-style:none}
-.cb-ew-none{margin-top:14px;padding:16px;border-radius:20px;background:var(--vu-card)}
+.cb-ew-none{margin-top:11px;padding:12px 16px;border-radius:20px;background:var(--vu-card)}
 .cb-ew-tags{display:flex;gap:8px;align-items:center;margin:0}
-.cb-ew-none .vu-mt{margin:10px 0 0;font-size:20px;font-weight:900;letter-spacing:-.03em;line-height:1.15}
-.cb-ew-none-p{margin:6px 0 0;font-size:14px;color:var(--vu-mute)}
+.cb-ew-none .vu-mt{margin:10px 0 0;font-size:17.5px;font-weight:900;letter-spacing:-.03em;line-height:1.15}
+.cb-ew-none-p{margin:6px 0 0;font-size:13.5px;color:var(--vu-mute)}
 .cb-ew-link{margin-top:10px}
 .cb-ew-link .vu-hud{color:var(--vu-lime)}
 /* ================================================================ App-Konzept 2 (Owner 14.11.2026): Aktienbild /elliott/#/<T>
@@ -113,18 +113,18 @@
 #el-detail .vu-alert.cb-delayed{margin:8px 0 0;padding:6px 12px;gap:8px;align-items:center;border-radius:14px;background:var(--vu-card,#f4f4f4);font-size:12px;line-height:1.25;font-weight:700}
 #el-detail .vu-alert.cb-delayed:before{width:16px;height:16px;font-size:10px;background:var(--vu-ink,#000);color:var(--vu-inv,#fff)}
 /* Kopfkachel: die Lesart mit ihrem Urteil, immer dunkel */
-#el-detail .cb-ew-say{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 10px;margin:10px 0 0;padding:12px 16px 14px;border-radius:22px;background:#000;color:#fff}
+#el-detail .cb-ew-say{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 10px;margin:10px 0 0;padding:9px 16px 11px;border-radius:22px;background:#000;color:#fff}
 #el-detail .cb-ew-say>div{display:contents}
 #el-detail .cb-ew-say .vu-verdict{grid-column:2;grid-row:1}
 :root[data-theme=dark] #el-detail .cb-ew-say,:root[data-theme=dark] #el-detail .cb-story{background:#151515}
 #el-detail .cb-ew-say .vu-ltag{color:#9b9b9b}
 #el-detail .cb-ew-say .vu-ltag{margin:0}
-#el-detail .cb-ew-say .vu-mt{grid-column:1/-1;margin:0;color:#fff;font-size:24px;text-wrap:balance}
+#el-detail .cb-ew-say .vu-mt{grid-column:1/-1;margin:0;color:#fff;font-size:20px;text-wrap:balance}
 #el-detail .cb-ew-say .vu-verdict--mid{background:#262626;color:#fff}
 #el-detail .cb-ew-say .vu-verdict--weak{background:#fff;color:#000}
 #el-detail .cb-ew-none{margin-top:10px;border-radius:22px;background:#000;color:#fff}
 :root[data-theme=dark] #el-detail .cb-ew-none{background:#151515}
-#el-detail .cb-ew-none .vu-mt{color:#fff;font-size:22px;text-wrap:balance}
+#el-detail .cb-ew-none .vu-mt{color:#fff;font-size:19px;text-wrap:balance}
 #el-detail .cb-ew-none .vu-ltag,#el-detail .cb-ew-none .cb-ew-none-p,#el-detail .cb-ew-none .vu-verdict--none{color:#9b9b9b;border-color:#9b9b9b;opacity:1}
 #el-detail .cb-ew-link{border-radius:22px}
 /* Chart: am Telefon bis an den Bildschirmrand (die Breite bestimmt die Zeichenfläche, page-chartbild.js#draw) */
@@ -143,7 +143,7 @@
 #el-detail .ew-q:after{content:"";position:absolute;inset:-6px}
 #el-detail .cb-replay-flag{background:var(--vu-card,#f4f4f4);color:var(--vu-ink,#000)}
 #el-detail .cb-scrub{accent-color:var(--vu-ink,#000)}
-#el-detail .ew-zeit{margin:10px 0 0;padding:14px 16px;border:0;border-radius:22px;background:var(--vu-card,#f4f4f4)}
+#el-detail .ew-zeit{margin:10px 0 0;padding:11px 16px;border:0;border-radius:22px;background:var(--vu-card,#f4f4f4)}
 #el-detail .cb-story{margin-top:10px}
 @media(max-width:360px){#el-detail .cb-story-r{grid-template-columns:34px minmax(0,1fr)}#el-detail .cb-story-r>.vu-verdict{grid-column:2;justify-self:start}}
 /* Kapitel als Kacheln, die ein Fenster öffnen */
@@ -151,9 +151,9 @@
 #el-detail .is-ak2 .cb-ep{border-radius:22px}
 #el-detail .is-ak2 .cb-ep>summary{grid-template-columns:40px 1fr auto;grid-template-areas:"ic . n" "t t go";align-content:space-between;gap:16px 8px;height:100%;min-height:132px;padding:14px;border-radius:22px}
 #el-detail .is-ak2 .cb-ep-ic{grid-area:ic}
-#el-detail .is-ak2 .cb-ep-n{grid-area:n;justify-self:end;align-self:start;font-size:22px;font-weight:900;line-height:1}
+#el-detail .is-ak2 .cb-ep-n{grid-area:n;justify-self:end;align-self:start;font-size:19px;font-weight:900;line-height:1}
 #el-detail .is-ak2 .cb-ep-t{grid-area:t}
-#el-detail .is-ak2 .cb-ep-t b{font-size:16px;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+#el-detail .is-ak2 .cb-ep-t b{font-size:15px;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
 #el-detail .is-ak2 .cb-ep .cb-ep-go{grid-area:go;align-self:end;transform:none;line-height:1}
 #el-detail .is-ak2 .cb-ep:last-child:nth-child(odd){grid-column:1/-1}
 #el-detail .is-ak2 .cb-ep:last-child:nth-child(odd)>summary{grid-template-columns:40px 1fr auto auto;grid-template-areas:"ic t n go";align-items:center;min-height:68px}
@@ -163,39 +163,39 @@
 #el-detail .is-ak2 .cb-ep>summary:focus-visible,#el-detail .is-ak2 .cb-foot>summary:focus-visible{outline:2px solid var(--vu-focus-ring,#000);outline-offset:2px}
 #el-detail .cb-pro-open{margin-top:10px}
 /* Elliott-Profi: jeder Block eine Kachel (Inhalt und Reihenfolge unverändert) */
-#el-detail .cb-pro-title{margin:22px 0 2px;font-size:22px;font-weight:900;letter-spacing:-.03em}
+#el-detail .cb-pro-title{margin:17px 0 2px;font-size:19px;font-weight:900;letter-spacing:-.03em}
 /* Grauer Text steht hier auf Grau: eine Stufe dunkler (hell) bzw. heller (dunkel), damit der Kontrast 4,5 : 1 hält. */
-#el-detail .cb-pro>.cb-ewp,#el-detail .cb-pro-grid>.cb-pc{margin:10px 0 0;padding:16px;border:0;border-radius:22px;background:#f4f4f4;--vu-card:#e9e9e9;--vu-hair:#dcdcdc;--vu-mute:#555;--q-muted:#555;--q-dim:#555;--vu-muted:#555;--q-unknown:#555;min-width:0}
+#el-detail .cb-pro>.cb-ewp,#el-detail .cb-pro-grid>.cb-pc{margin:10px 0 0;padding:12px 16px;border:0;border-radius:22px;background:#f4f4f4;--vu-card:#e9e9e9;--vu-hair:#dcdcdc;--vu-mute:#555;--q-muted:#555;--q-dim:#555;--vu-muted:#555;--q-unknown:#555;min-width:0}
 :root[data-theme=dark] #el-detail .cb-pro>.cb-ewp,:root[data-theme=dark] #el-detail .cb-pro-grid>.cb-pc{background:#151515;--vu-card:#262626;--vu-hair:#333;--vu-mute:#a8a8a8;--q-muted:#a8a8a8;--q-dim:#a8a8a8;--vu-muted:#a8a8a8;--q-unknown:#a8a8a8}
 #el-detail .cb-pro-grid{gap:0 10px}
-#el-detail .cb-pro-sub{margin:22px 0 2px}
+#el-detail .cb-pro-sub{margin:17px 0 2px}
 /* Daten & Methodik als Kachel */
 #el-detail .is-ak2 .cb-foot.vu-dm{margin:10px 0 0;border:0;border-radius:22px;background:var(--vu-card,#f4f4f4);color:var(--vu-ink,#000)}
-#el-detail .is-ak2 .cb-foot.vu-dm>summary{min-height:56px;padding:8px 14px;color:var(--vu-ink,#000);font-size:14px;font-weight:800;border-radius:22px}
+#el-detail .is-ak2 .cb-foot.vu-dm>summary{min-height:56px;padding:8px 14px;color:var(--vu-ink,#000);font-size:13.5px;font-weight:800;border-radius:22px}
 #el-detail .is-ak2 .cb-foot.vu-dm>summary small{font-size:12px;color:var(--vu-mute,#6e6e6e)}
-#el-detail .is-ak2 .cb-foot.vu-dm>dl{margin:0;padding:0 14px 14px}
-#el-detail .is-ak2 .cb-foot.vu-dm>summary:after{content:"›";font-size:22px;font-weight:700;color:var(--vu-mute,#6e6e6e)}
+#el-detail .is-ak2 .cb-foot.vu-dm>dl{margin:0;padding:0 14px 11px}
+#el-detail .is-ak2 .cb-foot.vu-dm>summary:after{content:"›";font-size:19px;font-weight:700;color:var(--vu-mute,#6e6e6e)}
 /* Seitenende: „Weiter“-Karte, dann Rückweg und Frag VU */
-#el-detail .ew-end .vu-next{margin-top:14px}
-#el-detail .ew-end .cb-crumbs{justify-content:space-between;gap:8px;margin:12px 0 0}
+#el-detail .ew-end .vu-next{margin-top:11px}
+#el-detail .ew-end .cb-crumbs{justify-content:space-between;gap:8px;margin:9px 0 0}
 #el-detail .ew-end .cb-crumbs a{padding:0 14px;border-radius:999px;background:var(--vu-card,#f4f4f4);color:var(--vu-ink,#000);font-size:13px;opacity:1}
-#el-detail .ew-end-l{margin:20px 0 0;text-align:center}
+#el-detail .ew-end-l{margin:15px 0 0;text-align:center}
 #el-detail .ew-lk{min-height:44px;padding:0 10px;background:none;border:0;color:var(--vu-mute,#6e6e6e);font:700 12.5px/1 var(--vu-font);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 /* Fenster (C16) mit dem Inhalt eines Kapitels */
-#el-detail .ew-pop .vu-mt{font-size:21px;color:var(--vu-ink,#000)}
+#el-detail .ew-pop .vu-mt{font-size:18px;color:var(--vu-ink,#000)}
 #el-detail .ew-pop .ew-pop-k{margin:0 0 10px}
 #el-detail .ew-pop .cb-ep-body{padding:0}
 #el-detail .ew-pop .cb-ep-body .vu-sec,#el-detail .ew-pop .cb-ep-body section{margin:0;padding:0;border:0}
 #el-detail .ew-pop .cb-ep-body .q-sec-head{margin:0 0 6px;padding:0;border:0}
-#el-detail .ew-pop .cb-ep-body>*+*{margin-top:12px}
+#el-detail .ew-pop .cb-ep-body>*+*{margin-top:9px}
 #el-detail .ew-pop .cb-ew-waves{display:grid;gap:0}
-#el-detail .ew-pop .cb-ew-waves li{padding:10px 0;border-top:1px solid var(--vu-hair,#e9e9e9);font-size:15px}
+#el-detail .ew-pop .cb-ew-waves li{padding:10px 0;border-top:1px solid var(--vu-hair,#e9e9e9);font-size:14.5px}
 #el-detail .ew-pop .cb-ew-waves li:first-child{border-top:0}
 #el-detail .ew-lad{display:block;position:relative;height:8px;margin:8px 0 0;border-radius:999px;background:var(--vu-hair,#e9e9e9)}
 #el-detail .ew-lad>i{position:absolute;top:-3px;left:calc(var(--p,0)*1% - var(--p,0)*.14px);width:14px;height:14px;border-radius:50%;background:var(--vu-ink,#000);box-shadow:0 0 0 3px var(--vu-white,#fff)}
 :root[data-theme=dark] #el-detail .ew-lad>i{background:#c8f531;box-shadow:0 0 0 3px #151515}
-#el-detail .ew-pop .cb-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
-#el-detail .ew-pop .cb-stat{padding:12px;border-radius:18px;background:var(--vu-card,#f4f4f4)}
+#el-detail .ew-pop .cb-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:9px 0}
+#el-detail .ew-pop .cb-stat{padding:9px 12px;border-radius:18px;background:var(--vu-card,#f4f4f4)}
 #el-detail .ew-bar{margin:6px 0 2px;height:8px}
 #el-detail .ew-bar>i{background:var(--vu-mute,#6e6e6e)}
 #el-detail .ew-bar.vu-meter--lime>i{background:var(--vu-ink,#000)}
@@ -228,11 +228,11 @@
 :root:not([data-theme=dark]) #el-detail .cb-ew-none .vu-verdict--none{color:#6e6e6e;border-color:#6e6e6e}
 /* Kurs gegen Ungültig-Marke (Prototyp „ablauf“: Spur 8px, Ungültig-Marke 20px, Schluss 24px; Owner 16.11.2026: Wochenschluss).
    Aufwärtszählung: Marke links, Wochenschluss rechts davon; Abwärtszählung gespiegelt (Marke rechts). --p = Abstand auf der Skala 0–50 %. */
-#el-detail .ew-gap{margin:10px 0 0;padding:14px;border-radius:18px;background:var(--vu-card,#f4f4f4);color:var(--vu-ink,#000);--gap-tr:#e1e1e1;--gap-a:#9b9b9b;--gap-b:#000;--gap-dot:#000;--gap-dot-b:#fff;--gap-mk:#fff;--gap-mk-b:#000;--gap-mut:#5c5c5c}
+#el-detail .ew-gap{margin:10px 0 0;padding:11px 14px;border-radius:18px;background:var(--vu-card,#f4f4f4);color:var(--vu-ink,#000);--gap-tr:#e1e1e1;--gap-a:#9b9b9b;--gap-b:#000;--gap-dot:#000;--gap-dot-b:#fff;--gap-mk:#fff;--gap-mk-b:#000;--gap-mut:#5c5c5c}
 :root[data-theme=dark] #el-detail .ew-gap{background:#151515;color:#fff;--gap-tr:#2a2a2a;--gap-a:#fff;--gap-b:#c8f531;--gap-dot:#c8f531;--gap-dot-b:#000;--gap-mk:#000;--gap-mk-b:#fff;--gap-mut:#a1a1a1}
 #el-detail .ew-gap .ew-gap-k{margin:0;color:var(--gap-mut)}
 #el-detail .ew-gap-h{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin:6px 0 0}
-#el-detail .ew-gap-n{font-size:30px;font-weight:900;letter-spacing:-.03em;line-height:1}
+#el-detail .ew-gap-n{font-size:23px;font-weight:900;letter-spacing:-.03em;line-height:1}
 #el-detail .ew-gap-t{font-size:12.5px;font-weight:700;color:var(--gap-mut)}
 #el-detail .ew-gap-bar{position:relative;height:30px;margin-top:10px}
 #el-detail .ew-gap-tr{position:absolute;left:0;right:0;top:11px;height:8px;border-radius:9px;background:var(--gap-tr);overflow:hidden}
@@ -242,11 +242,11 @@
 #el-detail .ew-gap.is-above .ew-gap-fill{left:auto;right:0;background:linear-gradient(270deg,var(--gap-a),var(--gap-b))}
 #el-detail .ew-gap.is-above .ew-gap-mk{left:auto;right:0}
 #el-detail .ew-gap.is-above .ew-gap-dot{left:auto;right:calc(var(--p,0)*(100% - 24px)/100)}
-#el-detail .ew-gap-cols{display:flex;justify-content:space-between;gap:12px;margin-top:8px;font-size:11px}
+#el-detail .ew-gap-cols{display:flex;justify-content:space-between;gap:9px 12px;margin-top:8px;font-size:11px}
 #el-detail .ew-gap.is-above .ew-gap-cols{flex-direction:row-reverse}
 #el-detail .ew-gap-c{display:grid;gap:2px}
 #el-detail .ew-gap-c span{color:var(--gap-mut);font-weight:700}
-#el-detail .ew-gap-c b{font-size:14px;font-weight:800}
+#el-detail .ew-gap-c b{font-size:13.5px;font-weight:800}
 #el-detail .ew-gap-c--cl{text-align:right}
 #el-detail .ew-gap.is-above .ew-gap-c--cl{text-align:left}
 #el-detail .ew-gap.is-above .ew-gap-c--mk{text-align:right}
@@ -255,72 +255,72 @@
    Hell voll hell (helle Kacheln, dunkle Schrift), dunkel wie der Entwurf. Farben nur Grau und Neongrün. */
 #el-detail .cb,#el-detail .ew-end{--ew-tile:#f4f4f4;--ew-ink:#000;--ew-mut:#6e6e6e;--ew-sec:#3a3a3a;--ew-track:#dcdcdc;--ew-pill:#e6e6e6;--ew-num:#000;--ew-line:#bdbdbd;--ew-zz:#6e6e6e}
 :root[data-theme=dark] #el-detail .cb,:root[data-theme=dark] #el-detail .ew-end{--ew-tile:#151515;--ew-ink:#fff;--ew-mut:#a6a6a6;--ew-sec:#c6c6c6;--ew-track:#2a2a2a;--ew-pill:#262626;--ew-num:#c8f531;--ew-line:#5a5a5a;--ew-zz:#a6a6a6}
-#el-detail .ew-sh{margin:26px 0 10px;font-size:22px;line-height:1.1;font-weight:800;letter-spacing:-.025em;color:var(--ew-ink)}
+#el-detail .ew-sh{margin:20px 0 10px;font-size:19px;line-height:1.1;font-weight:800;letter-spacing:-.025em;color:var(--ew-ink)}
 /* Kopfkachel mit Zählung und Kachel ohne Zählung: hell hell, dunkel #151515 */
 #el-detail .is-ak2 .cb-ew-say{background:var(--ew-tile);color:var(--ew-ink)}
 #el-detail .is-ak2 .cb-ew-say .vu-mt{color:var(--ew-ink)}
 #el-detail .is-ak2 .cb-ew-say .vu-ltag{color:var(--ew-mut)}
 :root:not([data-theme=dark]) #el-detail .is-ak2 .cb-ew-say .vu-verdict--mid{background:#dcdcdc;color:#000}
 :root:not([data-theme=dark]) #el-detail .is-ak2 .cb-ew-say .vu-verdict--weak{background:#000;color:#fff}
-#el-detail .is-ak2 .cb-ew-none.ew-none{position:relative;margin-top:16px;padding:16px;border-radius:22px;background:var(--ew-tile);color:var(--ew-ink);overflow:hidden}
+#el-detail .is-ak2 .cb-ew-none.ew-none{position:relative;margin-top:12px;padding:12px 16px;border-radius:22px;background:var(--ew-tile);color:var(--ew-ink);overflow:hidden}
 #el-detail .ew-none .cb-ew-tags{justify-content:space-between;gap:10px;flex-wrap:wrap}
 #el-detail .ew-none .cb-ew-tags .vu-ltag{margin:0;font-size:10.5px;font-weight:800;letter-spacing:.12em;color:var(--ew-mut)}
 #el-detail .ew-none .vu-verdict--none{border:1px solid var(--ew-mut);border-style:solid;color:var(--ew-ink);padding:4px 10px;font-size:12.5px}
-#el-detail .is-ak2 .ew-none .vu-mt{margin:12px 0 6px;font-size:28px;line-height:1.08;letter-spacing:-.035em;color:var(--ew-ink)}
-#el-detail .ew-none-lead{margin:0;font-size:14px;line-height:1.45;color:var(--ew-sec)}
-#el-detail .ew-none-chart{position:relative;margin:12px -16px -16px;height:120px}
+#el-detail .is-ak2 .ew-none .vu-mt{margin:9px 0 6px;font-size:22px;line-height:1.08;letter-spacing:-.035em;color:var(--ew-ink)}
+#el-detail .ew-none-lead{margin:0;font-size:13.5px;line-height:1.45;color:var(--ew-sec)}
+#el-detail .ew-none-chart{position:relative;margin:9px -16px -16px;height:120px}
 #el-detail .ew-none-chart svg{display:block;width:100%;height:100%}
 #el-detail .ew-none-l{fill:none;stroke:var(--ew-line);stroke-width:2;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 #el-detail .ew-none-z{fill:none;stroke:var(--ew-zz);stroke-width:2;stroke-dasharray:5 6;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 #el-detail .ew-none-tag{position:absolute;right:12px;top:8px;display:inline-flex;align-items:center;height:21px;padding:0 8px;border-radius:999px;background:var(--ew-pill);color:var(--ew-ink);font-size:10.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
 /* Ring „N von M Aktien sind heute zählbar“ */
-#el-detail .ew-share{display:flex;align-items:center;gap:12px;margin-top:12px;padding:16px;border-radius:22px;background:var(--ew-tile);color:var(--ew-ink)}
+#el-detail .ew-share{display:flex;align-items:center;gap:9px 12px;margin-top:9px;padding:12px 16px;border-radius:22px;background:var(--ew-tile);color:var(--ew-ink)}
 #el-detail .ew-share[hidden]{display:none}
 #el-detail .ew-share .vu-ring circle{stroke:var(--ew-track)}
 #el-detail .ew-share .vu-ring circle.is-on{stroke:var(--ew-num)}
 #el-detail .ew-share .vu-ring b{color:var(--ew-ink)}
 #el-detail .ew-share-t{flex:1;min-width:0;display:flex;flex-direction:column}
-#el-detail .ew-share-n{font-size:30px;font-weight:900;letter-spacing:-.045em;line-height:1;color:var(--ew-num)}
+#el-detail .ew-share-n{font-size:23px;font-weight:900;letter-spacing:-.045em;line-height:1;color:var(--ew-num)}
 #el-detail .ew-share-s{margin-top:4px;font-size:13px;font-weight:800}
 #el-detail .ew-share-x{margin-top:4px;font-size:11.5px;line-height:1.4;color:var(--ew-mut)}
 /* „Die Lesart in drei Sätzen“ als Karussell (wie Technical im Entwurf) */
 #el-detail .is-ak2 .cb-story.ew-rail{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin:0 calc(-1*var(--vu-gutter,16px));padding:0 var(--vu-gutter,16px);scroll-padding-inline:var(--vu-gutter,16px);background:none;border-radius:0;color:var(--ew-ink)}
 #el-detail .is-ak2 .cb-story.ew-rail::-webkit-scrollbar{display:none}
-#el-detail .is-ak2 .ew-rail>.cb-story-r{flex:none;scroll-snap-align:start;width:230px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:14px;border:0;border-radius:22px;background:var(--ew-tile)}
+#el-detail .is-ak2 .ew-rail>.cb-story-r{flex:none;scroll-snap-align:start;width:230px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:11px 14px;border:0;border-radius:22px;background:var(--ew-tile)}
 #el-detail .is-ak2 .ew-rail .cb-story-r .vu-ltag{color:var(--ew-mut)}
-#el-detail .is-ak2 .ew-rail .cb-story-r p{color:var(--ew-ink);font-size:14px}
+#el-detail .is-ak2 .ew-rail .cb-story-r p{color:var(--ew-ink);font-size:13.5px}
 #el-detail .is-ak2 .ew-rail .cb-story-r>.vu-verdict{margin-top:auto}
 #el-detail .is-ak2 .ew-rail .vu-hud{background:var(--ew-pill);color:var(--ew-ink)}
 :root[data-theme=dark] #el-detail .is-ak2 .ew-rail .vu-hud{color:#c8f531}
 :root:not([data-theme=dark]) #el-detail .is-ak2 .ew-rail .vu-verdict--mid{background:#dcdcdc;color:#000}
 :root:not([data-theme=dark]) #el-detail .is-ak2 .ew-rail .vu-verdict--weak{background:#000;color:#fff}
 :root:not([data-theme=dark]) #el-detail .is-ak2 .ew-rail .vu-verdict--none{border-color:#5a5a5a;color:#5a5a5a}
-#el-detail .is-ak2 .cb-story.ew-rail+.ew-gap{margin-top:12px}
+#el-detail .is-ak2 .cb-story.ew-rail+.ew-gap{margin-top:9px}
 /* Folgeschritte: Karten, Frag VU, Melden */
 #el-detail .ew-end .cb-ew-link,#el-detail .ew-end .vu-next{margin-top:8px}
 #el-detail .ew-end .cb-ew-link{background:var(--ew-tile);color:var(--ew-ink)}
 #el-detail .ew-end .cb-crumbs.ew-asks{display:block;margin:8px 0 0}
 #el-detail .ew-end .cb-crumbs.ew-asks a.ew-ask{display:flex;align-items:center;gap:12px;min-height:68px;padding:14px;border-radius:22px;background:var(--ew-tile);color:var(--ew-ink);font-size:inherit;opacity:1;text-decoration:none}
-#el-detail .ew-ask-ic{display:grid;place-items:center;width:42px;height:42px;border-radius:99px;background:#c8f531;color:#000;font-size:15px;flex:none}
+#el-detail .ew-ask-ic{display:grid;place-items:center;width:42px;height:42px;border-radius:99px;background:#c8f531;color:#000;font-size:14.5px;flex:none}
 #el-detail .ew-ask .vu-navcard__text{flex:1;min-width:0;display:flex;flex-direction:column}
-#el-detail .ew-ask .vu-navcard__text b{font-size:15px;font-weight:800}
+#el-detail .ew-ask .vu-navcard__text b{font-size:14.5px;font-weight:800}
 #el-detail .ew-ask .vu-navcard__text span{font-size:12px;color:var(--ew-mut)}
-#el-detail .ew-ask .cb-ep-go{font-size:22px;color:var(--ew-mut)}
-#el-detail .ew-melden{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:52px;margin-top:12px;border:1px solid rgba(0,0,0,.28);border-radius:999px;background:none;color:var(--ew-ink);font:800 16px/1 var(--vu-font,Inter,sans-serif);cursor:pointer}
+#el-detail .ew-ask .cb-ep-go{font-size:19px;color:var(--ew-mut)}
+#el-detail .ew-melden{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:52px;margin-top:9px;border:1px solid rgba(0,0,0,.28);border-radius:999px;background:none;color:var(--ew-ink);font:800 15px/1 var(--vu-font,Inter,sans-serif);cursor:pointer}
 :root[data-theme=dark] #el-detail .ew-melden{border-color:rgba(255,255,255,.28)}
 #el-detail .ew-melden-ic{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 /* Daten & Methodik und „Zur Elliott-Übersicht“ in einer Kachel */
-#el-detail .ew-dm{margin-top:12px;padding:4px 14px;border-radius:22px;background:var(--ew-tile);color:var(--ew-ink)}
+#el-detail .ew-dm{margin-top:9px;padding:4px 14px;border-radius:22px;background:var(--ew-tile);color:var(--ew-ink)}
 #el-detail .ew-dm .cb-foot.vu-dm{margin:0;padding:0;border:0;border-radius:0;background:none;color:var(--ew-ink)}
-#el-detail .ew-dm .cb-foot.vu-dm>summary{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-height:56px;padding:8px 24px 8px 0;color:var(--ew-ink);font-size:15px;font-weight:800;list-style:none;cursor:pointer}
+#el-detail .ew-dm .cb-foot.vu-dm>summary{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-height:56px;padding:8px 24px 8px 0;color:var(--ew-ink);font-size:14.5px;font-weight:800;list-style:none;cursor:pointer}
 #el-detail .ew-dm .cb-foot.vu-dm>summary::-webkit-details-marker{display:none}
 #el-detail .ew-dm .cb-foot.vu-dm>summary:before{display:none}
 #el-detail .ew-dm .cb-foot.vu-dm>summary small{margin:0;font-size:12px;font-weight:600;color:var(--ew-mut)}
-#el-detail .ew-dm .cb-foot.vu-dm>summary:after{content:"›";position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:22px;font-weight:700;color:var(--ew-mut)}
+#el-detail .ew-dm .cb-foot.vu-dm>summary:after{content:"›";position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:19px;font-weight:700;color:var(--ew-mut)}
 #el-detail .ew-dm .cb-foot+.ew-home{border-top:1px solid rgba(127,127,127,.25)}
-#el-detail .ew-home{display:flex;align-items:center;justify-content:space-between;min-height:52px;color:var(--ew-ink);font-size:15px;font-weight:800;text-decoration:none}
-#el-detail .ew-home:after{content:"›";font-size:22px;font-weight:700;color:var(--ew-mut)}
-#el-detail .ew-end .ew-end-l{margin-top:16px}
+#el-detail .ew-home{display:flex;align-items:center;justify-content:space-between;min-height:52px;color:var(--ew-ink);font-size:14.5px;font-weight:800;text-decoration:none}
+#el-detail .ew-home:after{content:"›";font-size:19px;font-weight:700;color:var(--ew-mut)}
+#el-detail .ew-end .ew-end-l{margin-top:12px}
 
 /* Leitmärkte (Elliott-Neustart Schritt 2): kein Aktienbild in anderen Modulen, keine Verweise auf Aktienseiten */
 main[data-market] .vu-sothers{display:none}
@@ -333,10 +333,10 @@ main[data-market] .vu-sothers{display:none}
 :root[data-theme=dark] #el-detail .cb .ti-waves .is-dev .ti-wave-label{fill:#fff}
 #el-detail .cb .is-ew-weak .ti-waves{opacity:.6}
 #el-detail .cb .ti-zone-label,#el-detail .cb .ti-invalid-label{paint-order:stroke;stroke-width:4px;stroke-linejoin:round}
-#el-detail .cb-ew-over{margin:10px 0 12px}
+#el-detail .cb-ew-over{margin:10px 0 9px}
 /* Großes Bild (Owner 23.11.2026): Zählung von oben seit Handelsbeginn, Pfad der Methode. Neongrün = Bewegung in die große Richtung
    (Zone des Ziels), Grau = Korrektur, Pfeile schwarz (aufwärts) und grau gestrichelt (abwärts), Ungültig-Marke schwarz gestrichelt. */
-#el-detail .bp{margin:0 0 18px;padding:16px;border-radius:20px;background:var(--vu-card,#f4f4f4)}
+#el-detail .bp{margin:0 0 14px;padding:12px 16px;border-radius:20px;background:var(--vu-card,#f4f4f4)}
 #el-detail .bp-title{margin:2px 0 10px}
 #el-detail .bp-chart{margin:0 -6px}
 #el-detail .bp-svg{display:block;overflow:visible}
@@ -362,7 +362,7 @@ main[data-market] .vu-sothers{display:none}
 #el-detail .bp-head-down{fill:#9b9b9b}
 #el-detail .bp-step{fill:var(--vu-ink,#000);font-size:11px;font-weight:800;paint-order:stroke;stroke:var(--vu-card,#f4f4f4);stroke-width:4px}
 #el-detail .bp-now{fill:var(--vu-ink,#000)}
-#el-detail .bp-plan{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+#el-detail .bp-plan{list-style:none;margin:9px 0 0;padding:0;display:grid;gap:8px}
 #el-detail .bp-row{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:10px 12px;border-radius:14px;background:var(--vu-white,#fff)}
 #el-detail .bp-row-target{box-shadow:inset 4px 0 0 #c8f531}
 #el-detail .bp-row-entry{box-shadow:inset 4px 0 0 #9b9b9b}
@@ -409,7 +409,7 @@ main[data-market] .vu-sothers{display:none}
 #el-detail .hk-up rect{fill:#fff}
 #el-detail .hk-dn rect{fill:#555}
 #el-detail .hk-w{font-size:13px;font-weight:800;paint-order:stroke;stroke:#000;stroke-width:4px}
-#el-detail .hk-w-big{fill:#c8f531;font-size:14px}
+#el-detail .hk-w-big{fill:#c8f531;font-size:13.5px}
 #el-detail .hk-w-sub{fill:#fff}
 #el-detail .hk-w-dev{fill-opacity:.65}
 #el-detail .hk-arrow{stroke-width:3.4;stroke-linecap:round}
@@ -423,48 +423,48 @@ main[data-market] .vu-sothers{display:none}
 #el-detail .hk-tag-e rect{fill:#6e6e6e} #el-detail .hk-tag-e text{fill:#fff}
 #el-detail .hk-tag-i rect{fill:#000;stroke:#fff;stroke-dasharray:3 2} #el-detail .hk-tag-i text{fill:#fff}
 #el-detail .bp-seg-r{margin:8px 0 4px}
-@media(max-width:560px){#el-detail .bp-story>div{grid-template-columns:1fr;gap:2px;padding:8px 12px}#el-detail .bp-story dt{font-size:11px;text-transform:uppercase;letter-spacing:.04em}#el-detail .bp-story dd{font-size:15px}}
+@media(max-width:560px){#el-detail .bp-story>div{grid-template-columns:1fr;gap:2px;padding:8px 12px}#el-detail .bp-story dt{font-size:11px;text-transform:uppercase;letter-spacing:.04em}#el-detail .bp-story dd{font-size:14.5px}}
 /* Ansichten A–D im Vergleich (Prototyp #/<T>?bild=a|b|c|d, Owner 24.11.2026): nur das Ergebnis der Zählung, festes Bild, wenig Text */
 #el-detail .vb-switch{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 14px;padding:8px;border-radius:16px;background:var(--vu-white,#fff);border:1.5px dashed #9b9b9b}
 #el-detail .vb-switch span{font-size:12px;font-weight:800;color:#6e6e6e;margin-right:4px}
 #el-detail .vb-switch button{border:0;border-radius:999px;padding:7px 11px;font:inherit;font-size:13px;font-weight:800;background:#f4f4f4;color:#000;cursor:pointer}
 #el-detail .vb-switch button[aria-pressed=true]{background:#000;color:#fff}
-#el-detail .vb{display:flex;flex-direction:column;gap:12px}
-#el-detail .vb-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-#el-detail .vb-h{margin:0;font-size:24px;line-height:1.15;font-weight:900;letter-spacing:-.02em}
-#el-detail .vb-h-s{font-size:17px}
-#el-detail .vb-pill{flex:none;min-width:48px;text-align:center;border-radius:999px;padding:8px 12px;font-size:20px;font-weight:900;background:#000;color:#fff}
+#el-detail .vb{display:flex;flex-direction:column;gap:9px 12px}
+#el-detail .vb-head{display:flex;justify-content:space-between;align-items:flex-start;gap:9px 12px}
+#el-detail .vb-h{margin:0;font-size:20px;line-height:1.15;font-weight:900;letter-spacing:-.02em}
+#el-detail .vb-h-s{font-size:15.5px}
+#el-detail .vb-pill{flex:none;min-width:48px;text-align:center;border-radius:999px;padding:8px 12px;font-size:17.5px;font-weight:900;background:#000;color:#fff}
 #el-detail .vb-pill-up{background:#c8f531;color:#000}
 #el-detail .vb-pill-mid{background:#9b9b9b;color:#000}
 #el-detail .vb-lines{margin:0;display:flex;flex-direction:column;gap:8px}
 #el-detail .vb-l{display:grid;grid-template-columns:84px 1fr;align-items:baseline;gap:10px}
 #el-detail .vb-l dt{font-size:13px;font-weight:700;color:#6e6e6e}
-#el-detail .vb-l dd{margin:0;font-size:20px;font-weight:800}
-#el-detail .vb-l dd span{margin-left:8px;font-size:15px}
-#el-detail .vb-l-t dd{font-size:26px;font-weight:900}
+#el-detail .vb-l dd{margin:0;font-size:17.5px;font-weight:800}
+#el-detail .vb-l dd span{margin-left:8px;font-size:14.5px}
+#el-detail .vb-l-t dd{font-size:21px;font-weight:900}
 #el-detail .vb-l-t dd span{font-weight:800}
 #el-detail .vb-card{background:#fff;border-radius:22px;padding:10px 12px 4px;overflow:hidden}
 #el-detail .vb-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-#el-detail .vb-t{display:flex;flex-direction:column;gap:3px;padding:12px;border-radius:18px;background:#fff}
+#el-detail .vb-t{display:flex;flex-direction:column;gap:3px;padding:9px 12px;border-radius:18px;background:#fff}
 #el-detail .vb-t span{font-size:12px;font-weight:700;color:#6e6e6e}
-#el-detail .vb-t b{font-size:18px;font-weight:900}
+#el-detail .vb-t b{font-size:16.5px;font-weight:900}
 #el-detail .vb-t small{font-size:12px;color:#6e6e6e}
 #el-detail .vb-t-t{background:#c8f531}
 #el-detail .vb-t-t span,#el-detail .vb-t-t small,#el-detail .vb-t-t b{color:#000}
 #el-detail .vb-t-i{background:#000;color:#fff}
 #el-detail .vb-t-i span,#el-detail .vb-t-i small{color:#9b9b9b}
-#el-detail .vb-score{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;background:#fff}
+#el-detail .vb-score{display:flex;align-items:center;gap:9px 12px;padding:9px 14px;border-radius:18px;background:#fff}
 #el-detail .vb-score div{display:flex;flex-direction:column;gap:2px}
 #el-detail .vb-score span{font-size:13px;color:#6e6e6e}
 #el-detail .vb-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
-#el-detail .vb-steps li{display:flex;gap:12px;align-items:flex-start}
+#el-detail .vb-steps li{display:flex;gap:9px 12px;align-items:flex-start}
 #el-detail .vb-steps div{display:flex;flex-direction:column}
-#el-detail .vb-steps b{font-size:17px}
+#el-detail .vb-steps b{font-size:15.5px}
 #el-detail .vb-steps small{font-size:13px;color:#6e6e6e}
 #el-detail .vb-n{flex:none;width:28px;height:28px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:900}
 #el-detail .vb-n1{background:#000;color:#fff} #el-detail .vb-n2{background:#9b9b9b;color:#000} #el-detail .vb-n3{background:#c8f531;color:#000}
-#el-detail .vb-foot,#el-detail .vb-sum{margin:0;font-size:15px;font-weight:700}
-#el-detail .vb-sum{font-size:18px;font-weight:900}
+#el-detail .vb-foot,#el-detail .vb-sum{margin:0;font-size:14.5px;font-weight:700}
+#el-detail .vb-sum{font-size:16.5px;font-weight:900}
 #el-detail .vb-note{margin:0;font-size:11px;color:#6e6e6e}
 #el-detail .bp-more{border-radius:16px;background:var(--vu-white,#fff);padding:4px 14px}
 #el-detail .bp-more summary{cursor:pointer;padding:10px 0;font-weight:800}

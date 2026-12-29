@@ -16,7 +16,7 @@
    VUStockSheet.open(ticker, {name, trigger})  öffnet die Vorschau (VUUI.popup); liefert Promise<boolean>
                                                Europa (Phase 1, Owner 20.12.2026): ticker = securityId (ref_SAP_DE_XETR) bzw.
                                                data-vu-stock-region="EUROPE" am Auslöser – Vorschau aus der Discover-Kursreihe
-                                               /discover/data/europe/series/<securityId>.json, „Ganz öffnen“ = Discover-Seite
+                                               /discover/data/europe/series/<securityId>.json, „Ganz öffnen“ = Aktienseite /aktie/
    VUStockSheet.bind(root)                     Klick-Delegation auf [data-vu-stock] (für eigene Seiten)
    VUStockSheet.model / .draw / .data          geteilt mit der Aktienseite /aktie/ (aktie/app.js)
 
@@ -39,7 +39,7 @@
 
   function isNum(v) { return typeof v === "number" && isFinite(v); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-  function num(v, d) { return isNum(v) ? v.toLocaleString("de-DE", { minimumFractionDigits: d == null ? 1 : d, maximumFractionDigits: d == null ? 1 : d }) : "–"; }
+  function num(v, d) { return isNum(v) ? v.toLocaleString("de-DE", { minimumFractionDigits: d == null ? 1 : d, maximumFractionDigits: d == null ? 1 : d }).replace(/^-/, "−") : "–"; }
   function pct(v, d) { return isNum(v) ? (v > 0 ? "+" : v < 0 ? "−" : "") + num(Math.abs(v), d) + " %" : "–"; }
   var CUR = { USD: "$", EUR: "€", GBP: "£", CHF: "CHF" };
   function money(v, cur) { return isNum(v) ? num(v, Math.abs(v) >= 1000 ? 0 : 2) + " " + (CUR[cur] || cur || "$") : "–"; }
@@ -154,7 +154,12 @@
     var g = by.growth, p = by.profitability;
     if (!g || !p || !F_GROW[g.grade] || !F_PROF[p.grade]) return null;
     var rank = { strong: 2, mid: 1, weak: 0 }, kg = F_GRADE[g.grade], kp = F_GRADE[p.grade], worse = rank[kg] <= rank[kp] ? g : p;
-    return { text: F_GROW[g.grade] + " und " + F_PROF[p.grade], kind: F_GRADE[worse.grade], label: worse.grade };
+    /* Die Stufe der Marge gilt für das letzte Geschäftsjahr. Haben die jüngsten zwölf Monate das andere Vorzeichen, sagt der Satz beides
+       mit Zeitraum („machte im Geschäftsjahr 2025 Verlust, zuletzt mit Gewinn“); die Stufe bleibt. */
+    var z = d.geschaeftszahlen, prof = F_PROF[p.grade], jahr = (p.evidence && p.evidence.periodEnd && p.evidence.periodEnd.fy) || d.fundamentals.latestFiscalYear;
+    if (z && z.status === "CALCULATED" && z.basis === "TTM" && typeof z.marge === "number" && typeof p.value === "number" && z.marge * p.value < 0)
+      prof = prof.replace(/^(?:verdient|macht) /, function (w) { return w.trim() + "e im " + (jahr ? "Geschäftsjahr " + jahr : "letzten Geschäftsjahr") + " "; }) + ", zuletzt mit " + (z.marge > 0 ? "Gewinn" : "Verlust");
+    return { text: F_GROW[g.grade] + " und " + prof, kind: F_GRADE[worse.grade], label: worse.grade };
   }
   /* Technical: Urteil der Aktienseite /technical/#/chart/<T> (technical/app.js#chartSummary): Kurs über SMA 50 und 200.
      Gelesen aus dem Technical-Stand je Aktie (technical/data/stock/<Schlüssel>.json, Felder trend[0] = aboveSma50,
@@ -187,7 +192,7 @@
   /* Elliott: „Zählbar“ wie die Aktienseite /elliott/#/<T> (quant/app/page-chartbild.js#ewCountable) – dieselbe Einstufung
      wie „Heute anwendbar“ im Wellen-Index (elliott-home.json, applicable.rows). Ohne Eintrag: „Keine Zählung“. */
   function elliottOf(ew, ticker, model) {
-    var a = ew && ew.applicable;
+    var a = model && model.applicableOf ? model.applicableOf(ew) : ew && ew.applicable;   // Richtung und Marke nur aus der Zählung (home-model.js#applicableOf)
     if (!a || !Array.isArray(a.rows)) return null;
     var row = a.rows.filter(function (r) { return r && r.t === ticker; })[0] || null, share = { count: a.count, n: a.n, asOf: a.asOf || null };
     if (!row) return { countable: false, word: "Keine Zählung", share: share };
@@ -197,11 +202,10 @@
       direction: row.dir === "BULLISH" ? "UP" : row.dir === "BEARISH" ? "DOWN" : null, invalid: model && model.invalidLine ? model.invalidLine(row) : null,
       word: done ? pattern + " abgeschlossen" : "Welle " + (parts[1] || "–"), share: share };
   }
-  /* Kurzname der Überschrift (nur Darstellung) – dieselbe Regel wie der Modul-Aktienkopf (assets/stock-navigator.js#shortName;
-     der Test hält beide gleich): Rechtsform, Aktiengattung und allgemeine Zusätze am Ende fallen weg, solange ein Wort bleibt. */
+  /* Kurzname der Überschrift (nur Darstellung) – dieselbe Regel wie der Modul-Aktienkopf (assets/stock-navigator.js#shortName): Rechtsform, Aktiengattung und allgemeine Zusätze am Ende fallen weg, solange ein Wort bleibt. */
   var LEGAL = /,?\s+(Inc\.?|Incorporated|Corp\.?|Corporation|Co\.?|Company|Ltd\.?|Limited|plc|PLC|N\.V\.|S\.A\.|SE|AG|LP|L\.P\.|Holdings?|Group|Class [A-Z]|Cl [A-Z]|Ordinary Shares?|Common Stock|ADR|\(The\)|The)$/i;
   var GENERIC = /\s+(Interactive|Software|Technologies|Technology|Platforms|Systems|International|Enterprises|Industries)$/i;
-  function stripLegal(name) { var s = String(name || "").replace(/\s+/g, " ").trim(), prev; do { prev = s; s = s.replace(LEGAL, "").trim(); } while (s !== prev && s); return s; }
+  function stripLegal(name) { var s = String(name || "").replace(/\s+/g, " ").trim(), prev; do { prev = s; s = s.replace(LEGAL, "").replace(/[\s,&-]+$/, ""); } while (s !== prev && s); return s; }
   function shortName(name) {
     var s = stripLegal(name), prev;
     do { prev = s; if (s.indexOf(" ") > 0) s = s.replace(GENERIC, "").trim(); } while (s !== prev && s.indexOf(" ") > 0);
@@ -214,6 +218,55 @@
     var SC = root.VUCore && root.VUCore.StockContext;
     if (!avail || !SC) return null;
     try { return SC.moduleState(SC.fromUs(ticker), product, avail).state; } catch (e) { return null; }
+  }
+
+  /* Währung eines Berichtsbetrags: die Einheit der Reihe (fundamentals.units), sonst die gemeldete Berichtswährung, sonst Dollar.
+     Börsenwert und Kurs stehen in der Kurswährung und laufen nicht hierüber. */
+  function reportCur(d, metric) {
+    var u = d && d.fundamentals && d.fundamentals.units, g = d && d.geschaeftszahlen, eu = g && /^[a-z]{3}_m$/.test(g.einheit || "") && g.einheit !== "usd_m" ? g.einheit.slice(0, 3).toUpperCase() : null;
+    var c = (u && (u[metric || "revenue"] || u.revenue)) || eu || (g && g.berichtswaehrung);
+    return /^[A-Z]{3}$/.test(c || "") ? c : "USD";
+  }
+  /**
+   * Umsatzwachstum der jüngsten Periode (Verhältnis) oder null, wenn es nichts über das Geschäft sagt. Zwei belegbare Fälle:
+   * – Der Umsatz der letzten fünf Geschäftsjahre war einmal null oder negativ: dann enthält er Bewertungsgewinne (Beteiligungs-
+   *   firmen, Versicherer mit Kapitalanlageergebnis) und schwankt mit der Börse (Investor +112 %, Aviva +88 %).
+   * – Die zwölf Monate davor wären kleiner als ein Drittel des kleinsten der letzten beiden Geschäftsjahre: dann fehlen der
+   *   Vergleichsperiode Quartale (Mutares +7.142 %).
+   */
+  function recentGrowth(d) {
+    var g = d && d.geschaeftszahlen, rev = track(d, "revenue").slice(-5);
+    if (!g || !isNum(g.umsatzWachstum)) return null;
+    if (rev.some(function (x) { return x.v <= 0; })) return null;
+    var two = rev.slice(-2).map(function (x) { return x.v; });
+    if (g.basis !== "FY" && two.length === 2 && isNum(g.umsatzTTM) && g.umsatzWachstum > -1 && g.umsatzTTM * 1e6 / (1 + g.umsatzWachstum) < Math.min(two[0], two[1]) / 3) return null;
+    return g.umsatzWachstum;
+  }
+  /** Zeitraum der jüngsten Zahlen: „in zwölf Monaten“ nur, wenn es zwölf Monate sind, sonst das Geschäftsjahr. */
+  function periodText(g) { var fy = g && g.zeitraum && g.zeitraum.fy; return g && g.basis === "FY" ? "im Geschäftsjahr" + (fy ? " " + fy : "") : "in zwölf Monaten"; }
+  function revenueLabel(g) { var fy = g && g.zeitraum && g.zeitraum.fy; return g && g.basis === "FY" ? "Umsatz Geschäftsjahr" + (fy ? " " + fy : "") : "Umsatz 12 Monate"; }
+  /** Beleg zum Geschäftsurteil: das Wort stammt aus dem Schnitt über mehrere Jahre, die jüngste Veränderung steht getrennt daneben. */
+  function growthSentence(d) {
+    var f = (d && d.fundamentals) || {}, h = f.health && f.health.available ? f.health : null, y = h && h.horizon && h.horizon.years;
+    var c = h && (h.categories || []).filter(function (x) { return x.id === "growth"; })[0], r = recentGrowth(d), g = d && d.geschaeftszahlen;
+    var lang = c && isNum(c.value) && isNum(y) && y > 1 ? "Umsatz " + pct(c.value * 100, 0) + " pro Jahr über " + y + " Jahre" : "";
+    var neu = isNum(r) ? pct(r * 100, 0) + " " + periodText(g) : "";
+    return lang && neu ? " " + lang + ", zuletzt " + neu + "." : lang ? " " + lang + "." : neu ? " Umsatz " + neu + "." : "";
+  }
+  /** Die dem Kurs nächste Zone (Unterstützung unter, Widerstand über dem Kurs) in Worten; liegt der Kurs in einer Zone, diese. */
+  function nearestZone(m, p) {
+    if (!m || !isNum(p) || p <= 0) return null;
+    var s = m.support, r = m.resistance, c = [], within = function (z) { return z && p >= z.lo && p <= z.hi; };
+    if (within(s)) return { inside: "Unterstützung", zone: s };
+    if (within(r)) return { inside: "Widerstand", zone: r };
+    if (s && p > s.hi) c.push({ word: "Unterstützung", pct: (p - s.hi) / p * 100, zone: s });
+    if (r && p < r.lo) c.push({ word: "Widerstand", pct: (r.lo - p) / p * 100, zone: r });
+    return c.sort(function (a, b) { return a.pct - b.pct; })[0] || null;
+  }
+  /** Beschriftung des Zeitraums: eine Reihe, die erst später beginnt (junger Börsengang), trägt nur ihren echten Beginn. */
+  function rangeLabel(id, r, first, last) {
+    if (!r || !DAYS[id] || !first || !last || !r.since || (Date.parse(last) - Date.parse(first)) / 864e5 >= DAYS[id] * 0.9 - 4) return r;
+    return Object.assign({}, r, { label: r.since.charAt(0).toUpperCase() + r.since.slice(1) });
   }
 
   /** Bewertung gegen den Marktmedian (discover/ui/overview.js#bewertungsUrteil; Regel in valuation.context.rule). */
@@ -300,6 +353,7 @@
     /* Sektor und Branche (Discover-Aktiendatei: kuratiert, sonst SEC-SIC). */
     out.sector = (d && (d.sectorLabel || d.sector)) || ""; out.industry = (d && d.industry) || "";
     var enc = encodeURIComponent(t);
+    out.money = reportCur(d);
     out.short = shortName(out.name); out.rest = nameRest(out.name, out.short);
     out.href = "/aktie/#/" + enc;
 
@@ -313,7 +367,7 @@
     var bz = businessVerdict(d), rev = track(d, "revenue"), g = (d && d.geschaeftszahlen) || {};
     if (bz) {
       out.business = { word: bz.label, tone: bz.kind, text: bz.text, series: rev.slice(-10).map(function (x) { return x.v; }),
-        sentence: bz.text + "." + (isNum(g.umsatzWachstum) ? " Umsatz " + pct(g.umsatzWachstum * 100, 0) + " in zwölf Monaten." : "") };
+        sentence: bz.text + "." + growthSentence(d) };
       if (f.asOf) out.asOf.zahlen = f.asOf;
     }
     /* Urteil Chart/Kurs: Trend aus der Technik-Übersicht; sonst die Marktstruktur der Discover-Datei (dieselbe Technik-Quelle). */
@@ -349,7 +403,7 @@
       var sr = ti.supportResistance && ti.supportResistance.status === "available" ? ti.supportResistance : null, zone = function (z, tone) { return z && isNum(z.zoneLow) && isNum(z.zoneHigh) ? { lo: z.zoneLow, hi: z.zoneHigh, tone: tone } : null; };
       mod.technical = { word: tv[0], tone: tv[1], support: zone(sr && sr.nearestSupport, "up"), resistance: zone(sr && sr.nearestResistance, "down"),
         sma200: d && d.rawValues && isNum(d.rawValues.distanceToSMA200) ? d.rawValues.distanceToSMA200 : null, rsi: w && w.trend && isNum(w.trend.rsi14) ? w.trend.rsi14 : null,
-        high: w && w.high52 && w.high52.state === "AVAILABLE" ? w.high52.signal : null, asOf: s.tech && s.tech.asOf || null, href: "/technical/#/chart/" + enc };
+        high: w && w.high52 && w.high52.state === "AVAILABLE" ? w.high52.signal : null, zonesAsOf: sr && d.technicalIntelligence.asOf || null, asOf: s.tech && s.tech.asOf || null, href: "/technical/#/chart/" + enc };
     }
     /* Supertrader: die 13 Methoden der Aktienseite; eine Kachel bei Treffern oder belegter Seite (auch „Keine der 13“). */
     var stv = supertraderOf(s.sf, s.stNames, t), stState = availState(s.avail, "supertrader", t);
@@ -398,11 +452,11 @@
       var p = track(d, tr[0]).slice(-10);
       if (p.length < 2) return null;
       var a = p[p.length - 2], b = p[p.length - 1];
-      return { id: tr[0], label: tr[1], value: b.v, fy: b.fy, from: p[0].fy, growthPct: a.v > 0 ? (b.v / a.v - 1) * 100 : null, points: p.map(function (x) { return { fy: x.fy, v: x.v }; }) };
+      return { id: tr[0], label: tr[1], value: b.v, money: reportCur(d, tr[0]), fy: b.fy, from: p[0].fy, growthPct: a.v > 0 ? (b.v / a.v - 1) * 100 : null, points: p.map(function (x) { return { fy: x.fy, v: x.v }; }) };
     }).filter(Boolean);
     /* Kennzahlen des Fensters Fundamental */
     out.facts = [];
-    if (g.status === "CALCULATED" && isNum(g.umsatzTTM) && g.einheit === "usd_m") out.facts.push({ label: "Umsatz 12 Monate", value: compact(g.umsatzTTM * 1e6, "USD"), grade: "", tone: "mid" });
+    if (g.status === "CALCULATED" && isNum(g.umsatzTTM) && g.einheit === "usd_m") out.facts.push({ label: revenueLabel(g), value: compact(g.umsatzTTM * 1e6, out.money), grade: "", tone: "mid" });
     ((f.health && f.health.available && f.health.categories) || []).forEach(function (c) {
       var yrs = f.health.horizon && f.health.horizon.years, label = { growth: "Umsatzwachstum pro Jahr" + (yrs ? " (" + yrs + " Jahre)" : ""), profitability: "Nettomarge", cashflow: "Free-Cashflow-Marge", balance: "Bilanz" }[c.id] || c.label;
       out.facts.push({ label: label, value: isNum(c.value) && c.id !== "balance" ? (c.id === "growth" ? pct(c.value * 100, 1) : num(c.value * 100, 1) + " %") : "", grade: c.grade, tone: F_GRADE[c.grade] || GRADE[c.grade] || "mid" });
@@ -437,10 +491,10 @@
     if (v.chart) cards.push(["Chart", v.chart]);
     if (v.valuation) cards.push(["Bewertung", v.valuation]);
     if (v.shortData && isNum(v.shortData.pct)) cards.push(["Short-Quote", { word: num(v.shortData.pct, 1) + " %", tone: "mid" }]);
-    return '<div class="k-fl k-g12">' + logo(v.ticker, "b") + '<div class="k-f1"><h2 class="k-h2" style="font-size:24px">' + esc(v.name) + '</h2><div class="k-sm k-mut">' + esc(v.ticker) + "</div></div>" +
+    return '<div class="k-fl k-g12">' + logo(v.ticker, "b") + '<div class="k-f1"><h2 class="k-h2" style="font-size:20px">' + esc(v.name) + '</h2><div class="k-sm k-mut">' + esc(v.ticker) + "</div></div>" +
       '<button type="button" class="k-rnd k-tap k-heart" data-vsk-heart="' + esc(v.ticker) + '" aria-pressed="' + (opt.saved ? "true" : "false") + '" aria-label="' + esc(v.ticker) + ' merken" style="width:44px;height:44px">' + HEART + "</button></div>" +
       /* Owner 18.11.2026: Kurs mit Pille über dem Chart; die Pille folgt dem Zeitraum der Leiste darunter. */
-      (v.price && isNum(v.price.value) ? '<div class="k-fl k-g8 k-mt12" style="align-items:center;flex-wrap:wrap"><span class="k-num" style="font-size:26px" data-vsk-price>' + esc(money(v.price.value, v.price.currency)) + '</span><span data-vsk-move>' + move(v.price.changePct) + '</span></div><div class="k-xs k-mut k-b7 k-mt4" data-vsk-since hidden></div>' : "") +
+      (v.price && isNum(v.price.value) ? '<div class="k-fl k-g8 k-mt12" style="align-items:center;flex-wrap:wrap"><span class="k-num" style="font-size:21px" data-vsk-price>' + esc(money(v.price.value, v.price.currency)) + '</span><span data-vsk-move>' + move(v.price.changePct) + '</span></div><div class="k-xs k-mut k-b7 k-mt4" data-vsk-since hidden></div>' : "") +
       '<div data-vsk-chart style="margin-top:8px">' + (opt.values ? line(opt.values, opt.width || 430, 130, { fill: true, base: true, sw: 2.2 }) : "") + "</div>" +
       (cards.length ? '<div class="k-fl k-g6 k-mt12" style="align-items:stretch">' + cards.map(function (c) {
         return '<div class="k-f1 k-card" style="padding:10px;border-radius:16px"><div class="k-xs k-mut k-b7">' + c[0] + '</div><div class="k-sm k-b8 k-mt4' + (c[1].tone === "strong" ? " k-lc" : "") + '" style="line-height:1.1">' + esc(c[1].word) + "</div></div>";
@@ -453,7 +507,7 @@
       (v.price && v.price.date ? '<p class="k-xs k-mut k-mt8" style="text-align:center">Schluss ' + esc(dateShort(v.price.date)) + " · keine Empfehlung</p>" : "");
   }
   function compareHtml(a, b, c) {
-    return '<div class="k-fl k-sb" style="align-items:flex-start"><div class="k-col k-g6" style="align-items:center;width:120px">' + logo(a.ticker, "b") + '<b style="text-align:center">' + esc(a.name) + '</b></div><div class="k-num k-mut" style="font-size:22px;margin-top:18px">VS</div><div class="k-col k-g6" style="align-items:center;width:120px">' + logo(b.ticker, "b") + '<b style="text-align:center">' + esc(b.name) + "</b></div></div>" +
+    return '<div class="k-fl k-sb" style="align-items:flex-start"><div class="k-col k-g6" style="align-items:center;width:120px">' + logo(a.ticker, "b") + '<b style="text-align:center">' + esc(a.name) + '</b></div><div class="k-num k-mut" style="font-size:19px;margin-top:18px">VS</div><div class="k-col k-g6" style="align-items:center;width:120px">' + logo(b.ticker, "b") + '<b style="text-align:center">' + esc(b.name) + "</b></div></div>" +
       c.rows.map(function (r) {
         return '<div style="padding:7px 0"><div class="k-fl k-sb k-xs k-b7 k-mut"><span class="' + (r.a > r.b ? "k-lc" : "") + '">' + r.a + "</span><span>" + esc(r.label) + '</span><span class="' + (r.b > r.a ? "k-lc" : "") + '">' + r.b + "</span></div>" +
           '<div class="k-fl k-g4 k-mt4"><div class="k-bar ' + (r.a > r.b ? "l " : "") + 'k-f1" style="transform:scaleX(-1)"><i style="width:' + r.a + '%"></i></div><div class="k-bar ' + (r.b > r.a ? "l " : "") + 'k-f1"><i style="width:' + r.b + '%"></i></div></div></div>';
@@ -618,10 +672,13 @@
    */
   function mountChart(host, ticker, opt) {
     var o = opt || {};
-    return Promise.all([root.VUChart ? true : script("/assets/vu-chart.js"), root.VUCore && root.VUCore.ChartStandard ? true : script("/core/chart-standard.js"), loadSeries(ticker), dayReady()]).then(function (r) {
+    /* o.points (europäische Aktie, aktie/europa.js): die ganze Tagesreihe liegt schon vor, in o.currency. Ohne Tagesverlauf:
+       1T zeichnet o.day(el, size) den letzten Handelstag, 1W sind o.week (fünf Handelstage und der Schluss davor). */
+    var given = Array.isArray(o.points) ? o.points : null;
+    return Promise.all([root.VUChart ? true : script("/assets/vu-chart.js"), root.VUCore && root.VUCore.ChartStandard ? true : script("/core/chart-standard.js"), given || loadSeries(ticker), given ? null : dayReady()]).then(function (r) {
       var C = root.VUChart, daily = r[2], DC = r[3];
       if (!C || !host.isConnected) return null;
-      var longP = null;
+      var longP = given ? Promise.resolve(given) : null;
       function long() {
         if (!longP) longP = loadSeries(ticker, true).then(function (lp) {
           if (!lp.length) return daily;
@@ -631,11 +688,12 @@
         return longP;
       }
       /* 1T zeichnet sich selbst (Variante G); ohne Baustein der bisherige Tagesverlauf. */
-      var ranges = [DC ? { id: "1T", custom: function (el) {
+      var ranges = given ? (o.day ? [{ id: "1T", custom: o.day }] : []) : [DC ? { id: "1T", custom: function (el) {
         var ref = o.extendedReference ? o.extendedReference() : null;
         return DC.mount(el, { symbol: ticker, currency: "USD", official: ref ? { value: ref.price, date: ref.date } : null });
       } } : { id: "1T", load: function () { var me = this; return loadIntraday(ticker).then(function (d) { if (!d) return []; me.base = d.base; me.sessionEnd = d.sessionEnd; return d.points; }); } }];
       ["1W", "1M", "6M", "1J", "3J", "5J"].forEach(function (id) {
+        if (id === "1W" && given && Array.isArray(o.week)) { ranges.push({ id: id, load: function () { return Promise.resolve(o.week); } }); return; }
         ranges.push({ id: id, load: function () {
           return coversDays(daily, DAYS[id]) ? Promise.resolve(windowOf(daily, DAYS[id])) : long().then(function (lp) { return windowOf(lp, DAYS[id]); });
         } });
@@ -644,10 +702,10 @@
       ranges.forEach(function (x) { var f = x.load; x.load = function () { return f.call(x); }; });
       var initial = "1J";
       try { var mem = root.localStorage.getItem(RANGE_KEY); if (mem) initial = C.canonRange(mem === "MAX" ? "Max" : mem); } catch (e) { /* ohne Gedächtnis */ }
-      if (C.RANGES.indexOf(initial) < 0) initial = "1J";
-      var chart = C.mount(host, { ranges: ranges, initial: initial, fullBar: true, bleed: o.bleed, currency: "USD", label: o.label || ticker, height: o.height,
+      if (C.RANGES.indexOf(initial) < 0 || (given && initial === "1T" && !o.day)) initial = "1J";
+      var chart = C.mount(host, { ranges: ranges, initial: initial, fullBar: true, bleed: o.bleed, currency: o.currency || "USD", label: o.label || ticker, height: o.height,
         onSelect: function (id) { try { root.localStorage.setItem(RANGE_KEY, id === "Max" ? "MAX" : id); } catch (e) { /* ohne Gedächtnis */ } },
-        onRange: function (id, g) { if (o.onRange) o.onRange(Object.assign({ id: id }, C.rangeChange(id, g))); } });
+        onRange: function (id, g) { if (o.onRange) o.onRange(Object.assign({ id: id }, rangeLabel(id, C.rangeChange(id, g), g && g.pts && g.pts[0] && g.pts[0].t, g && g.pts && g.pts.length && g.pts[g.pts.length - 1].t))); } });
       return chart;
     });
   }
@@ -783,7 +841,7 @@
      Vorschau, nur was die Discover-Europa-Seite trägt – Logo, Name, Kürzel und Börse, Schlusskurs in Landeswährung (Euro bei
      Euro-Titeln; der Dollar-Schalter rechnet Europa-Kurse nicht um), Veränderung über zwölf Monate aus derselben Regel wie die
      Discover-Seite (discover/engines/europe-detail.js#metricsFromCloses: keine Rendite über einen ungeklärten Kurssprung),
-     Kurslinie eines Jahres und „Ganz öffnen“ = Discover-Aktienseite (StockContext.page). Keine Urteile. Modul-Pillen nur aus
+     Kurslinie eines Jahres und „Ganz öffnen“ = Aktienseite /aktie/#/<Kürzel> (StockContext.page, Europa-Phase 2, aktie/europa.js). Keine Urteile. Modul-Pillen nur aus
      dem Verfügbarkeits-Manifest (/core/data/stock-availability/<shard>.json, wie der Navigator): Quant Europa, Technical,
      Chartbild, Elliott und Fundamental, wenn sie den Titel nachweislich führen; Supertrader führt Europa nicht (nur
      Schattenlauf, StockContext.ROUTABLE). Kein Tageswert: Discover zeigt für
@@ -801,7 +859,7 @@
     var mic = String(s.securityId || "").slice(String(s.securityId || "").lastIndexOf("_") + 1);
     var name = s.name || fd.name || s.securityId, ticker = s.ticker || fd.ticker || null, last = pts[pts.length - 1] || null;
     var out = { region: "EUROPE", securityId: s.securityId, ticker: ticker, name: name, short: shortName(name), logoKey: s.logoKey || null,
-      exchange: s.exchanges && s.exchanges.label ? s.exchanges.label(mic) : mic, mic: mic, points: pts, href: s.page || "/discover/#/s/EUROPE/" + encodeURIComponent(s.securityId || "") };
+      exchange: s.exchanges && s.exchanges.label ? s.exchanges.label(mic) : mic, mic: mic, points: pts, href: s.page || "/aktie/#/" + encodeURIComponent(s.securityId || "") };
     if (last) out.price = { value: last[1], currency: ser.currency || null, date: last[0] };
     var m = s.detail && s.detail.metricsFromCloses ? s.detail.metricsFromCloses(pts) : null;
     if (m) for (var i = 0; i < EU_HORIZONS.length; i++) {
@@ -821,8 +879,8 @@
   function loadEuropeAvail(id) { var SC = root.VUCore && root.VUCore.StockContext; try { return SC ? getJSON(SC.availabilityUrl(SC.fromEurope({ securityId: id }))) : Promise.resolve(null); } catch (e) { return Promise.resolve(null); } }
   function europeHtml(v) {
     var sub = [v.ticker, v.exchange, v.price && v.price.currency].filter(Boolean).join(" · ");
-    return '<div class="k-fl k-g12">' + logo(v.logoKey || v.short || "", "b") + '<div class="k-f1"><h2 class="k-h2" style="font-size:24px">' + esc(v.name) + '</h2><div class="k-sm k-mut">' + esc(sub) + "</div></div></div>" +
-      (v.price && isNum(v.price.value) ? '<div class="k-fl k-g8 k-mt12" style="align-items:center;flex-wrap:wrap"><span class="k-num" style="font-size:26px" data-vsk-price>' + esc(money(v.price.value, v.price.currency)) + '</span><span data-vsk-move>' + (v.change ? move(v.change.pct) : "") + "</span></div>" +
+    return '<div class="k-fl k-g12">' + logo(v.logoKey || v.short || "", "b") + '<div class="k-f1"><h2 class="k-h2" style="font-size:20px">' + esc(v.name) + '</h2><div class="k-sm k-mut">' + esc(sub) + "</div></div></div>" +
+      (v.price && isNum(v.price.value) ? '<div class="k-fl k-g8 k-mt12" style="align-items:center;flex-wrap:wrap"><span class="k-num" style="font-size:21px" data-vsk-price>' + esc(money(v.price.value, v.price.currency)) + '</span><span data-vsk-move>' + (v.change ? move(v.change.pct) : "") + "</span></div>" +
         (v.change ? '<div class="k-xs k-mut k-b7 k-mt4" data-vsk-since>' + esc(v.change.label) + "</div>" : "") : "") +
       '<div data-vsk-chart style="margin-top:8px">' + (v.points.length > 1 ? line(v.points.map(function (p) { return p[1]; }), 430, 130, { fill: true, base: true, sw: 2.2 }) : "") + "</div>" +
       (v.pills && v.pills.length ? '<div class="k-eb k-mt16">In diesen Modulen</div><div class="k-fl k-g6 k-wr k-mt8" data-vsk-modules>' + v.pills.map(function (p) {
@@ -843,7 +901,7 @@
         root.VUDiscover && root.VUDiscover.EuropeDetail ? true : script("/discover/engines/europe-detail.js"),
         root.VUCore && root.VUCore.Exchanges ? true : script("/core/exchanges.js"), loadEuropeAvail(id)]);
     }).then(function (r) {
-      var page = europePage(id) || "/discover/#/s/EUROPE/" + encodeURIComponent(id);
+      var page = europePage(id) || "/aktie/#/" + encodeURIComponent(id);
       if (!r[0] || !Array.isArray(r[0].points) || r[0].securityId !== id) { root.location.assign(page); return true; }
       var v = summarizeEurope({ securityId: id, name: opt.name || (tr && tr.getAttribute("data-vu-stock-name")) || null, ticker: tr && tr.getAttribute("data-vu-stock-ticker"),
         logoKey: opt.logoKey || (tr && tr.getAttribute("data-vu-stock-logo")) || null, series: r[0], fundamentals: r[1],
@@ -881,7 +939,7 @@
 
   return Object.freeze({
     VERSION: VERSION, open: open, bind: bind, moduleContext: moduleContext, aktieHref: aktieHref, CONTEXT_MODULES: CONTEXT_MODULES,
-    model: Object.freeze({ summarize: summarize, summarizeEurope: summarizeEurope, europePills: europePills, EU_HORIZONS: EU_HORIZONS, shortName: shortName, nameRest: nameRest, compare: compare, balance: balance, valuationWord: valuationWord, businessVerdict: businessVerdict, shortOf: shortOf, movesOf: movesOf, chartSummary: chartSummary, techVerdict: techVerdict, supertraderOf: supertraderOf, elliottOf: elliottOf,
+    model: Object.freeze({ summarize: summarize, summarizeEurope: summarizeEurope, europePills: europePills, EU_HORIZONS: EU_HORIZONS, shortName: shortName, nameRest: nameRest, reportCur: reportCur, recentGrowth: recentGrowth, periodText: periodText, revenueLabel: revenueLabel, rangeLabel: rangeLabel, nearestZone: nearestZone, compare: compare, balance: balance, valuationWord: valuationWord, businessVerdict: businessVerdict, shortOf: shortOf, movesOf: movesOf, chartSummary: chartSummary, techVerdict: techVerdict, supertraderOf: supertraderOf, elliottOf: elliottOf,
       PROFILE_KEYS: PROFILE_KEYS, PROFILE_LABEL: PROFILE_LABEL, BAND_LABEL: BAND_LABEL, SHORT_LEVEL: SHORT_LEVEL, PRESSURE: PRESSURE, STRONG: STRONG, STRONG_BANDS: STRONG_BANDS, GRADE: GRADE, TREND: TREND, F_GRADE: F_GRADE, F_GROW: F_GROW, F_PROF: F_PROF, ST_STAGES: ST_STAGES, ST_STAGE_TXT: ST_STAGE_TXT }),
     draw: Object.freeze({ line: line, bars: bars, radar: radar, ring: ring, move: move, icon: icon, logo: logo, HEART: HEART, CHEV: CHEV }),
     fmt: Object.freeze({ num: num, pct: pct, money: money, compact: compact, dateShort: dateShort, esc: esc }),

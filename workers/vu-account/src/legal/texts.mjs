@@ -17,13 +17,17 @@
 // Fassung vu-recht-2026-11-06-1: Fassung 4 freigeschaltet, offene Angaben ergaenzt, Pruefmarken entfernt.
 // Fassung vu-recht-2026-11-16-1: Produktname „AI Atlas“ → „Vision Universe KI“ in den Risikohinweisen (Abschnitt 3), sonst
 // unveraendert (Owner-Freigabe 16.11.2026: Name „Vision Universe KI“ fuer das ganze Produkt).
+// Fassung vu-recht-2026-12-25-1 (Owner-Auftrag 25.12.2026, Gesamtpruefung, so knapp wie moeglich): Datenschutz 2, 3, 4 und 10
+// nennen gespeicherte Suchen, Kursschwellen, die Datendienste und die Vision Universe KI (Fragetext an einen KI-Dienstleister
+// in den USA); Brevo wie auf www als Brevo GmbH; Newsletter-Messung wie auf www (keine personenbezogene Messung);
+// Risikohinweise 3: ein Satz zu KI-Unterstuetzung bei Texten, Bildern und Stimmen. Sonst unveraendert.
 //
 // Aenderungen an den Texten: LEGAL_VERSION hochzaehlen (eigener PR mit Owner-Freigabe, Kategorie Recht). Der oeffentliche Checkout setzt zusaetzlich VU_LEGAL_APPROVED =
 // LEGAL_VERSION voraus (config.mjs) – ohne freigegebene Texte bleibt er geschlossen.
 //
 // Mini-Auszeichnung: Bloecke {h}, {p}, {ul}, {note}; im Text **fett** und [Text](/pfad|https://…).
 
-export const LEGAL_VERSION = 'vu-recht-2026-11-16-1';
+export const LEGAL_VERSION = 'vu-recht-2026-12-25-1';
 export const LEGAL_STATUS = 'freigegeben'; // 'entwurf' | 'freigegeben'
 export const LEGAL_BASE = 'https://konto.visionuniverse.de';
 
@@ -177,17 +181,18 @@ export const DOCS = {
       {h: '1. Verantwortlicher'},
       {p: `${ADDRESS}, vertreten durch ${C.representative}, E-Mail ${C.email}. Ein Datenschutzbeauftragter ist nicht benannt, weil weniger als 20 Personen ständig mit der automatisierten Verarbeitung personenbezogener Daten beschäftigt sind (§ 38 Abs. 1 BDSG).`},
       {h: '2. Überblick'},
-      {p: 'Vision Universe besteht aus der Web-App research.visionuniverse.de (statische Seiten) und dem Konto-Dienst konto.visionuniverse.de (Anmeldung, Konto, Abonnement). Wir verarbeiten nur, was Konto, Vertrag und Sicherheit erfordern, und – mit Einwilligung – den Newsletter. Wir setzen keine Werbe- oder Analyse-Tracker ein.'},
+      {p: 'Vision Universe besteht aus der Web-App research.visionuniverse.de (statische Seiten) und dem Konto-Dienst konto.visionuniverse.de (Anmeldung, Konto, Abonnement). Wir verarbeiten nur, was Konto, Vertrag, Sicherheit und die von dir genutzten Funktionen erfordern, und – mit Einwilligung – den Newsletter. Wir setzen keine Werbe- oder Analyse-Tracker ein.'},
       {h: '3. Aufruf der Website'},
-      {p: `Beim Aufruf verarbeiten die Hosting-Dienstleister technisch notwendige Verbindungsdaten (IP-Adresse, Zeitpunkt, angefragte Adresse, Browserkennung) zur Auslieferung und Absicherung (Art. 6 Abs. 1 lit. f DSGVO; berechtigtes Interesse am sicheren Betrieb). Hosting: GitHub Pages (GitHub, Inc., USA) für research.visionuniverse.de, Cloudflare, Inc. (USA) für DNS, Schutz und den Konto-Dienst.`},
+      {p: `Beim Aufruf verarbeiten die Hosting-Dienstleister technisch notwendige Verbindungsdaten (IP-Adresse, Zeitpunkt, angefragte Adresse, Browserkennung) zur Auslieferung und Absicherung (Art. 6 Abs. 1 lit. f DSGVO; berechtigtes Interesse am sicheren Betrieb). Hosting: GitHub Pages (GitHub, Inc., USA) für research.visionuniverse.de, Cloudflare, Inc. (USA) für DNS, Schutz, den Konto-Dienst und unsere Datendienste.`},
+      {p: 'Stellst du der Vision Universe KI eine Frage, übermitteln wir den Text der Frage zur Beantwortung an einen KI-Dienstleister in den USA und speichern ihn ohne Konto und ohne IP-Adresse (Art. 6 Abs. 1 lit. b DSGVO, sonst lit. f; berechtigtes Interesse an der Beantwortung). Gib dort keine persönlichen Angaben ein.'},
       {p: `Im Browser speichern wir Einstellungen (z. B. Hell/Dunkel, Ansichten, lokal gemerkte Aktien) im lokalen Speicher deines Geräts; sie werden nicht an uns übertragen. Das ist für die von dir gewünschte Funktion erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Schriften liefern wir selbst aus; es werden keine Inhalte von Drittanbietern (z. B. Google Fonts) nachgeladen.`},
       {h: '4. Konto'},
-      {p: 'Für ein Konto verarbeiten wir E-Mail-Adresse, Passwort (nur als Hash), optional einen Anzeigenamen, Einstellungen, Zeitpunkt der Zustimmung zu den Bedingungen, deine Watchlist und deine Tarifwahl. Rechtsgrundlage ist die Vertragserfüllung (Art. 6 Abs. 1 lit. b DSGVO). Anmeldung und Datenbank betreibt Supabase, Inc. als Auftragsverarbeiter mit Datenspeicherung in Frankfurt am Main (EU). Die Anmeldung hält eine Sitzung in technisch notwendigen Cookies auf konto.visionuniverse.de (§ 25 Abs. 2 Nr. 2 TDDDG). Zum Schutz vor Missbrauch verarbeiten wir die IP-Adresse kurzzeitig für Ratenbegrenzungen (Art. 6 Abs. 1 lit. f DSGVO).'},
+      {p: 'Für ein Konto verarbeiten wir E-Mail-Adresse, Passwort (nur als Hash), optional einen Anzeigenamen, Einstellungen, Zeitpunkt der Zustimmung zu den Bedingungen, deine Watchlist, deine gespeicherten Suchen und Kursschwellen und deine Tarifwahl. Rechtsgrundlage ist die Vertragserfüllung (Art. 6 Abs. 1 lit. b DSGVO). Anmeldung und Datenbank betreibt Supabase, Inc. als Auftragsverarbeiter mit Datenspeicherung in Frankfurt am Main (EU). Die Anmeldung hält eine Sitzung in technisch notwendigen Cookies auf konto.visionuniverse.de (§ 25 Abs. 2 Nr. 2 TDDDG). Zum Schutz vor Missbrauch verarbeiten wir die IP-Adresse kurzzeitig für Ratenbegrenzungen (Art. 6 Abs. 1 lit. f DSGVO).'},
       {h: '5. Abonnement und Zahlung'},
       {p: 'Für Pro verarbeiten wir Abonnementstatus, Laufzeit, Rechnungen und die Kundennummer beim Zahlungsdienstleister. Zahlungsdaten (Karte, Konto, PayPal) erhalten wir nicht; sie verarbeitet die Stripe Payments Europe, Ltd. (Irland), bei PayPal zusätzlich die PayPal (Europe) S.à r.l. et Cie, S.C.A. (Luxemburg), bei Klarna die Klarna Bank AB (Schweden), jeweils auch in eigener Verantwortung. Rechtsgrundlagen: Vertragserfüllung (Art. 6 Abs. 1 lit. b DSGVO) und gesetzliche Aufbewahrungspflichten (Art. 6 Abs. 1 lit. c DSGVO, § 147 AO, § 257 HGB).'},
       {p: 'Zur Berechnung und zum Ausweis der Umsatzsteuer verwendet Stripe den Dienst Stripe Tax. Dafür verarbeitet Stripe deine Rechnungsadresse (mindestens Land und Postleitzahl) und, wenn du sie angibst, deine Umsatzsteuer-Identifikationsnummer. Rechtsgrundlage ist die Erfüllung gesetzlicher Pflichten (Art. 6 Abs. 1 lit. c DSGVO, Umsatzsteuergesetz).'},
       {h: '6. E-Mails zum Vertrag'},
-      {p: `Bestätigungen (Registrierung, Passwort, Vertrag, Kündigung, Widerruf) versenden wir über Brevo (Sendinblue SAS, Frankreich) als Auftragsverarbeiter (Art. 6 Abs. 1 lit. b, c DSGVO). Zur Kommunikation über dein Konto und deinen Vertrag (z. B. Hinweise zu Änderungen der Bedingungen, Sicherheit, Störungen) führen wir bei Brevo eine Kontaktliste „Vision Universe App – Nutzer“ mit E-Mail-Adresse und Tarif (Free/Pro). Diese Liste dient nicht der Werbung.`},
+      {p: `Bestätigungen (Registrierung, Passwort, Vertrag, Kündigung, Widerruf) versenden wir über Brevo (Brevo GmbH, Deutschland) als Auftragsverarbeiter (Art. 6 Abs. 1 lit. b, c DSGVO). Zur Kommunikation über dein Konto und deinen Vertrag (z. B. Hinweise zu Änderungen der Bedingungen, Sicherheit, Störungen) führen wir bei Brevo eine Kontaktliste „Vision Universe App – Nutzer“ mit E-Mail-Adresse und Tarif (Free/Pro). Diese Liste dient nicht der Werbung.`},
       {p: 'Nachrichten über das [Kontaktformular](/kontakt) (Name, E-Mail-Adresse, Nachricht) leiten wir über Brevo als E-Mail an uns weiter, um deine Anfrage zu beantworten (Art. 6 Abs. 1 lit. b DSGVO, sonst lit. f; berechtigtes Interesse an der Beantwortung). Der Konto-Dienst speichert sie nicht; die E-Mail bewahren wir auf, solange es für die Bearbeitung und etwaige Ansprüche nötig ist. Zum Schutz vor Missbrauch verarbeiten wir die IP-Adresse kurzzeitig für Ratenbegrenzungen (Art. 6 Abs. 1 lit. f DSGVO).'},
       {h: '7. Newsletter (nur mit Einwilligung)'},
       {p: 'Den Newsletter erhältst du nur, wenn du ihn freiwillig bestellst (Haken bei der Registrierung oder in den Einstellungen) und die Anmeldung über den Link in unserer E-Mail bestätigst (Double-Opt-in). Wir speichern Zeitpunkt der Anforderung und Bestätigung sowie die Fassung des Einwilligungstexts; Brevo protokolliert die Bestätigung. Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), die du jederzeit über den Abmeldelink oder in den Einstellungen widerrufen kannst. Einzelheiten: [Datenschutzhinweise zum Newsletter](/rechtliches/newsletter).'},
@@ -196,7 +201,7 @@ export const DOCS = {
       {h: '9. Speicherdauer'},
       {p: `Kontodaten speichern wir bis zur Löschung des Kontos. Rechnungs- und Buchungsdaten bewahren wir pseudonymisiert für die gesetzlichen Fristen auf (bis zu zehn Jahre, für Buchungsbelege acht Jahre). Nachweise über Kündigungen und Widerrufe bewahren wir bis zum Ablauf der Verjährung auf. Newsletter-Einwilligungen speichern wir bis zum Widerruf und danach als Nachweis, solange Ansprüche geltend gemacht werden können.`},
       {h: '10. Empfänger in Drittländern'},
-      {p: `Einige Dienstleister (GitHub, Cloudflare, Supabase, Stripe) haben ihren Sitz in den USA oder gehören zu US-Konzernen. Übermittlungen erfolgen auf Grundlage des EU-US Data Privacy Framework bzw. von Standardvertragsklauseln.`},
+      {p: `Einige Dienstleister (GitHub, Cloudflare, Supabase, Stripe, der KI-Dienstleister der Vision Universe KI) haben ihren Sitz in den USA oder gehören zu US-Konzernen. Übermittlungen erfolgen auf Grundlage des EU-US Data Privacy Framework bzw. von Standardvertragsklauseln.`},
       {h: '11. Deine Rechte'},
       {p: 'Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Widerspruch (Art. 15–21 DSGVO) sowie das Recht, eine erteilte Einwilligung jederzeit zu widerrufen. Datenexport und Kontolöschung findest du im Konto unter „Einstellungen“. Du kannst dich bei einer Datenschutzaufsichtsbehörde beschweren, z. B. beim Landesbeauftragten für den Datenschutz und die Informationsfreiheit Baden-Württemberg.'},
       {h: '12. Pflicht zur Bereitstellung'},
@@ -209,7 +214,7 @@ export const DOCS = {
     blocks: [
       {p: '**Einwilligungstext (Fassung vu-newsletter-v1):** „Ich möchte den Vision-Universe-Newsletter per E-Mail erhalten: Neuigkeiten zu Vision Universe, neue Research-Inhalte und Informationen zu seinen Produkten einschließlich des App-Starts. Ich kann mich jederzeit über den Abmeldelink abmelden.“'},
       {p: 'Die Bestellung ist freiwillig und keine Voraussetzung für Free oder Pro. Erst nach Klick auf den Bestätigungslink in unserer E-Mail (Double-Opt-in) erhältst du den Newsletter. Ohne Bestätigung senden wir keine Werbung; die Anforderung verfällt.'},
-      {p: 'Versanddienstleister ist Brevo (Sendinblue SAS, Frankreich). Wir speichern E-Mail-Adresse, Zeitpunkt der Anforderung und Bestätigung und die Fassung des Einwilligungstexts; Brevo protokolliert die Bestätigung des Links. Öffnungs- und Klickmessung ist ohne gesonderte Einwilligung ausgeschaltet.'},
+      {p: 'Versanddienstleister ist Brevo (Brevo GmbH, Deutschland). Wir speichern E-Mail-Adresse, Zeitpunkt der Anforderung und Bestätigung und die Fassung des Einwilligungstexts; Brevo protokolliert die Bestätigung des Links. Öffnungen und Klicks messen wir ohne gesonderte Einwilligung nicht personenbezogen.'},
       {p: 'Abmelden kannst du dich jederzeit über den Link in jeder Newsletter-E-Mail oder im Konto unter „Einstellungen“. Die Abmeldung wird automatisch übernommen; dein Konto und dein Tarif bleiben davon unberührt.'},
     ],
   },
@@ -233,7 +238,7 @@ export const DOCS = {
         'Alle Methoden beruhen auf Daten der Vergangenheit. Märkte ändern sich; eine Regel, die früher funktioniert hat, kann künftig versagen.',
         'Einstufungen wie „Stark“, „Mittel“ oder „Schwach“ und Ranglisten beschreiben die rechnerische Lage einer Aktie im Vergleich zu anderen nach einer bestimmten Regel. Sie sind keine Prognose.',
         'Zonen laut Methode (z. B. Unterstützung, Widerstand, Ungültig-Marke) sind Rechenpunkte einer Methode, keine Kursprognose und kein Kursziel. Eine Marke, unter der eine Methode ungültig wird, begrenzt Verluste nicht: Bei Kurslücken kann der Kurs weit darunter liegen.',
-        'Texte, die mit künstlicher Intelligenz erzeugt, übersetzt oder zusammengefasst werden (z. B. in der Vision Universe KI), können Fehler enthalten. Prüfe wichtige Angaben an der Quelle.',
+        'Texte, die mit künstlicher Intelligenz erzeugt, übersetzt oder zusammengefasst werden (z. B. in der Vision Universe KI), können Fehler enthalten. Prüfe wichtige Angaben an der Quelle. Texte, Bilder und Stimmen in unseren Inhalten entstehen teilweise mit KI-Unterstützung und werden redaktionell verantwortet.',
       ]},
       {h: '4. Backtests und Musterdepots'},
       {p: 'Backtests sind als **„Forschung, nicht zertifiziert“** gekennzeichnet. Sie rechnen eine Regel rückwirkend und hängen von Annahmen ab: Zeitraum, Kosten, Ausführungskurse und welche Aktien in den Daten enthalten sind. Fehlen Unternehmen, die inzwischen nicht mehr gehandelt werden, können Ergebnisse zu gut aussehen; die Angaben dazu stehen beim jeweiligen Backtest. Musterdepots laufen ohne echtes Geld. Frühere und simulierte Wertentwicklungen sind kein verlässlicher Indikator für künftige Ergebnisse.'},

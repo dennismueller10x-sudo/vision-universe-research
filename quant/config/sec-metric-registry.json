@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "mapping_version": "1.12.0",
-  "description": "Canonical Metric Registry. Maps Vision Universe metrics onto accepted SEC XBRL concepts. Central, config-driven, extensible. No company-specific rules are permitted here or anywhere downstream: a mapping is either generic or it does not exist. Stand 1.1.0: 13 Kennzahlen ergaenzt, damit die Fundamentalhistorie die Positionen aus dem Auftrag (§5) tragen kann - Abschreibungen (und damit EBITDA), kurzfristige Aktiva und Passiva, Vorraete, Forderungen, Gewinnruecklagen, Goodwill, immaterielle Vermoegenswerte, Investitions- und Finanzierungscashflow, Aktienrueckkaeufe, Schuldenaufnahme und -tilgung. Neue Kennzahlen sind optional: ein Emittent, der eine Position nicht ausweist, ist kein Fehlerfall. Version 1.2.0 ergaenzt die IFRS-Taxonomie (ifrs-full) fuer 20-F- und 40-F-Einreicher sowie die Bilanzidentitaet LiabilitiesAndStockholdersEquity. Jedes ergaenzte Konzept wurde im Bestand GEMESSEN (quant/data/fundamentals/unmapped-concepts.json, Lauf 34743708708), keines aus dem Gedaechtnis uebernommen. Version 1.8.0 (16.11.2026, Befund c): us-gaap:DebtSecuritiesCurrent als vierter Rueckfall fuer short_term_investments - gemessen in den SEC-Frames CY2025Q4I/CY2026Q2I melden 16 bzw. 12 Emittenten das Konzept, 10 davon ohne eines der drei bisherigen (u. a. NVIDIA ab dem 10-Q vom 26.07.2026 statt MarketableSecuritiesCurrent, Archer-Daniels-Midland, IDT, Xencor). Version 1.9.0 (03.12.2026): long_term_debt und short_term_debt kennen zusaetzlich Wandelanleihen, Notes, Darlehen, besicherte/unbesicherte Schulden, Kreditlinien und Commercial Paper (jeweils nur die lang- bzw. kurzfristige Seite, nie Leasing, nie Gesamtbetraege ueber beide Seiten); gemessen an 2.149 Produkttiteln ohne total_debt: 51 -> 235 mit Gesamtschulden am Jahresstichtag (u. a. Cloudflare). Zusammen mit der Regel eine Seite ohne Konzept = 0 (derived.py, Formel 1.4.0, Owner 05.12.2026, quant/methodology/fundamentals-debt-v1.json) bis zu 1.122.",
+  "mapping_version": "1.13.0",
+  "description": "Canonical Metric Registry. Maps Vision Universe metrics onto accepted SEC XBRL concepts. Central, config-driven, extensible. No company-specific rules are permitted here or anywhere downstream: a mapping is either generic or it does not exist. Stand 1.1.0: 13 Kennzahlen ergaenzt, damit die Fundamentalhistorie die Positionen aus dem Auftrag (§5) tragen kann - Abschreibungen (und damit EBITDA), kurzfristige Aktiva und Passiva, Vorraete, Forderungen, Gewinnruecklagen, Goodwill, immaterielle Vermoegenswerte, Investitions- und Finanzierungscashflow, Aktienrueckkaeufe, Schuldenaufnahme und -tilgung. Neue Kennzahlen sind optional: ein Emittent, der eine Position nicht ausweist, ist kein Fehlerfall. Version 1.2.0 ergaenzt die IFRS-Taxonomie (ifrs-full) fuer 20-F- und 40-F-Einreicher sowie die Bilanzidentitaet LiabilitiesAndStockholdersEquity. Jedes ergaenzte Konzept wurde im Bestand GEMESSEN (quant/data/fundamentals/unmapped-concepts.json, Lauf 34743708708), keines aus dem Gedaechtnis uebernommen. Version 1.8.0 (16.11.2026, Befund c): us-gaap:DebtSecuritiesCurrent als vierter Rueckfall fuer short_term_investments - gemessen in den SEC-Frames CY2025Q4I/CY2026Q2I melden 16 bzw. 12 Emittenten das Konzept, 10 davon ohne eines der drei bisherigen (u. a. NVIDIA ab dem 10-Q vom 26.07.2026 statt MarketableSecuritiesCurrent, Archer-Daniels-Midland, IDT, Xencor). Version 1.9.0 (03.12.2026): long_term_debt und short_term_debt kennen zusaetzlich Wandelanleihen, Notes, Darlehen, besicherte/unbesicherte Schulden, Kreditlinien und Commercial Paper (jeweils nur die lang- bzw. kurzfristige Seite, nie Leasing, nie Gesamtbetraege ueber beide Seiten); gemessen an 2.149 Produkttiteln ohne total_debt: 51 -> 235 mit Gesamtschulden am Jahresstichtag (u. a. Cloudflare). Zusammen mit der Regel eine Seite ohne Konzept = 0 (derived.py, Formel 1.4.0, Owner 05.12.2026, quant/methodology/fundamentals-debt-v1.json) bis zu 1.122. Version 1.13.0 (25.12.2026): dividends_paid kennt us-gaap:PaymentsOfOrdinaryDividends als dritten Rueckfall; gemessen in den SEC-Frames CY2025.",
   "sector_rules": [
     {
       "id": "FINANCIALS",
@@ -1472,8 +1472,14 @@
           "taxonomy": "us-gaap",
           "concept": "PaymentsOfDividends",
           "priority": 20
+        },
+        {
+          "taxonomy": "us-gaap",
+          "concept": "PaymentsOfOrdinaryDividends",
+          "priority": 30
         }
-      ]
+      ],
+      "note": "1.13.0 (25.12.2026): PaymentsOfOrdinaryDividends nur als dritter Rueckfall. Gemessen in den SEC-Frames CY2025: 104 Emittenten, 88 im Produkt, davon 76 ohne Dividende 2025 (u. a. JNJ, PFE, BAC, QCOM, ACN, DUK, GE). PaymentsOfCapitalDistribution bleibt aussen vor: Ausschuettungen von Personengesellschaften, teils mit Vorzugsaktien."
     },
     "stock_based_compensation": {
       "label": "Stock-Based Compensation",

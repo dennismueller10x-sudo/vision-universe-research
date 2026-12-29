@@ -5,7 +5,8 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {createRequire} from 'node:module';
-const require=createRequire(import.meta.url),Store=require('../engines/market-store.js');
+const require=createRequire(import.meta.url),Store=require('../engines/market-store.js'),EodGate=require('../engines/market-eod-gate.js');
+const CAL=JSON.parse(readFileSync(new URL('../config/market-calendar.json',import.meta.url),'utf8'));
 const source=new URL('../../',import.meta.url);
 /* Die Entscheidungsregel des Importlaufs, aus seiner eigenen Quelle
    gelesen. Ein Ablehnungseintrag, der eine ANDERE Regel nennt, verliert
@@ -110,9 +111,10 @@ test('a one-bar daily increment is accepted, not rejected as too_few_bars',t=>{
    Splitfaktor vollstaendig sind, geht die Reihe splitbereinigt in den
    Bestand statt zu altern. */
 function historie(bis,tage){
- const out=[];const d=new Date(bis+'T00:00:00Z');
- for(let i=tage-1;i>=0;i--){const t=new Date(d.getTime()-i*86400000).toISOString().slice(0,10);
-  out.push({date:t,open:100,high:102,low:99,close:101,adjustedClose:101,volume:1000,splitFactor:1,dividend:0});}
+ // tage echte Sitzungen bis einschliesslich bis (der Store verwirft handelsfreie Tage)
+ const out=[];
+ for(let t=Date.parse(bis+'T00:00:00Z');out.length<tage;t-=86400000){const d=new Date(t).toISOString().slice(0,10);
+  if(!EodGate.isClosedDay(d,CAL,'XNYS'))out.unshift({date:d,open:100,high:102,low:99,close:101,adjustedClose:101,volume:1000,splitFactor:1,dividend:0});}
  return out;
 }
 function exTag(date){return {...raw(date),divCash:1.5};}

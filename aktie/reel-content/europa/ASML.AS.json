@@ -1,0 +1,73 @@
+{
+ "schema": "vu-reel-content-1",
+ "ticker": "ASML.AS",
+ "securityId": "ref_ASML_AS_XAMS",
+ "stand": "2026-12-25",
+ "datenstand": "2026-09-27",
+ "hook": "Nur *eine* Firma weltweit baut EUV-Maschinen für die feinsten Chips.",
+ "satz": "ASML aus den Niederlanden baut Belichtungsmaschinen, mit denen Chiphersteller winzige Strukturen auf Silizium bringen, und wartet sie.",
+ "karte": "Maschinenbauer der Chipindustrie",
+ "bausteine": [
+  {"icon": "chip", "name": "EUV-Anlagen"},
+  {"icon": "factory", "name": "DUV-Anlagen"},
+  {"icon": "gear", "name": "Service"}
+ ],
+ "segmente": {
+  "gj": 2025,
+  "einheit": "Mrd. €",
+  "items": [
+   {"name": "Anlagen für Logik", "icon": "chip", "umsatz": 16.1, "text": "Maschinen für Rechen- und Steuerchips: 16,1 Mrd. € Umsatz 2025, getrieben von der Nachfrage nach KI."},
+   {"name": "Anlagen für Speicher", "icon": "factory", "umsatz": 8.4, "text": "Maschinen für Speicherchips: 8,4 Mrd. € Umsatz 2025."},
+   {"name": "Service und Upgrades", "icon": "gear", "umsatz": 8.2, "text": "Wartung und Aufrüstung der Maschinen, die bei Kunden stehen: 8,2 Mrd. €, plus 26 %."}
+  ]
+ },
+ "geschaeft": {
+  "schritte": [
+   {"icon": "factory", "titel": "Wer zahlt", "text": "Chiphersteller, vor allem eine kleine Gruppe sehr großer Kunden."},
+   {"icon": "chip", "titel": "Wofür", "text": "Belichtungsmaschinen (EUV, DUV), Messgeräte und Software für die Chipfertigung."},
+   {"icon": "loop", "titel": "Wie das Geld fließt", "text": "Verkauf der Anlagen, danach Jahr für Jahr Service und Upgrades."}
+  ],
+  "beleg": [0]
+ },
+ "burggraben": {
+  "fall": "klar",
+  "arten": ["lizenz"],
+  "satz": "Die feinsten Chipschichten brauchen EUV-Licht, und laut Bericht baut weltweit nur ASML solche Anlagen; Bruttomarge 2024: 51,3 %, 2025: 52,8 %.",
+  "vergleich": [
+   {"name": "Canon", "text": "Konkurriert laut ASML-Bericht bei der älteren DUV-Technik, nicht bei EUV."},
+   {"name": "Nikon", "text": "Bietet laut Bericht ebenfalls DUV-Anlagen an, die direkt mit ASML konkurrieren."},
+   {"name": "Applied Materials", "text": "Konkurriert bei Anwendungen, die feine Strukturierung unterstützen oder verbessern."}
+  ],
+  "beleg": [0, 1]
+ },
+ "zuletzt": [
+  {"datum": "2026-10-14", "art": "ergebnis", "text": "Rekordquartal: 11,7 Mrd. € Umsatz im 3. Quartal 2026; Ausblick fürs Jahr 44 bis 45 Mrd. €.", "beleg": [2]}
+ ],
+ "schaetzfrage": {
+  "frage": "Wie viel Prozent aller Maschinen, die ASML in 30 Jahren ausgeliefert hat, sind noch in Betrieb?",
+  "antwort": 95,
+  "einheit": "%",
+  "text": "Laut Geschäftsbericht sind rund 95 % der in den letzten 30 Jahren verkauften Systeme noch im Einsatz."
+ },
+ "staerken": [
+  {"icon": "key", "titel": "Einziger EUV-Anbieter", "kurz": "Niemand sonst baut diese Anlagen.", "text": "Für die feinsten und wichtigsten Chipschichten braucht es EUV-Belichtung; laut Geschäftsbericht ist ASML derzeit weltweit der einzige Hersteller."},
+  {"icon": "loop", "titel": "Einnahmen nach der Lieferung", "kurz": "Service: 8,2 Mrd. € im Jahr 2025.", "text": "Zur installierten Basis gehören Wartung und Aufrüstungen. Dieser Umsatz wuchs 2025 um 26 % auf 8,2 Mrd. €."},
+  {"icon": "cal", "titel": "Rekordquartal", "kurz": "11,7 Mrd. € im 3. Quartal 2026.", "text": "Im 3. Quartal 2026 erzielte ASML 11,7 Mrd. € Umsatz bei 57,5 % Bruttomarge und 5,0 Mrd. € Gewinn."}
+ ],
+ "risiken": [
+  {"icon": "users", "titel": "Wenige große Kunden", "kurz": "38 % von nur zwei Kunden.", "text": "2025 kamen 23,9 % des Umsatzes vom größten Kunden und 38,0 % von den zwei größten. Bleiben ihre Aufträge aus, fehlt viel Umsatz."},
+  {"icon": "globe", "titel": "Exportregeln für China", "kurz": "China: 29,1 % des Umsatzes 2025.", "text": "Exportkontrollen begrenzen, welche Anlagen ASML nach China liefern darf. 2025 kamen 29,1 % des Umsatzes von Kunden dort."},
+  {"icon": "gear", "titel": "Kapazität reicht nicht", "kurz": "Nachfrage 2027 und 2028.", "text": "ASML erwartet, dass das geplante Angebot 2027 und 2028 die Nachfrage der Kunden nicht voll decken wird, und prüft weiteren Ausbau."}
+ ],
+ "quiz": {
+  "frage": "Wie viele EUV-Anlagen verbuchte ASML 2025 im Umsatz?",
+  "optionen": ["48", "480", "4.800"],
+  "richtig": 0,
+  "text": "Nur 48 Anlagen: 44 der Reihe NXE und vier der neuen Reihe EXE."
+ },
+ "belege": [
+  {"titel": "ASML: Annual Report 2025, Strategic report", "url": "https://ourbrand.asml.com/m/8ab959d4926657b/original/asml-2025-annual-report-strategic-report-section.pdf", "abgerufen": "2026-12-25"},
+  {"titel": "ASML: Annual Report 2025, Financial performance", "url": "https://ourbrand.asml.com/m/419103cb23dfeaa4/original/asml-2025-annual-report-financial-performance-section.pdf", "abgerufen": "2026-12-25"},
+  {"titel": "ASML: Q3 2026 Financial Results, Pressemitteilung vom 14.10.2026 (Form 6-K)", "url": "https://www.sec.gov/Archives/edgar/data/0000937966/000162828026065813/pressreleasefinancialresul.htm", "abgerufen": "2026-12-25"}
+ ]
+}

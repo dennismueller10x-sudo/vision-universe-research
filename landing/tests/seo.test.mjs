@@ -70,6 +70,7 @@ test('SEO-5 · alte Shop-Adressen leiten um, unbekannte Adressen bekommen eine e
   try {
     await build({output:out, config:privacy, production:true});
     const redirects = await readFile(resolve(out,'_redirects'),'utf8');
+    for (const kurz of ['/aktienreport', '/aktienreport/', '/Aktienreport']) assert.ok(redirects.split('\n').includes(`${kurz} /report/ki-trends-2027/ 302`), kurz);
     for (const alt of ['/pages/*', '/products/*', '/collections/*', '/blogs/*']) assert.match(redirects, new RegExp('^'+alt.replace(/[/*]/g,'\\$&')+' /[a-z/]* 301$','m'), alt);
     // Echte Seiten werden nie umgeleitet (Cloudflare wendet _redirects vor den Dateien an).
     for (const [von] of ALTE_SHOP_ADRESSEN) for (const p of SITE_PAGES) assert.ok(!('/'+p).startsWith(von.replace('*','')), `${von} trifft ${p}`);

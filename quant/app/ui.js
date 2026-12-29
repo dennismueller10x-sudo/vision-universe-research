@@ -53,7 +53,8 @@
 
   var routes = {
     home: function () { return "#/"; },
-    stock: function (t) { return "#/aktie/" + encodeURIComponent(String(t || "").toUpperCase()); },
+    /* Europäische Titel (securityId, z. B. ref_SAP_DE_XETR) öffnen dieselbe Aktienseite (page-stock.js); die securityId bleibt, wie sie ist. */
+    stock: function (t) { return "#/aktie/" + encodeURIComponent(/^ref_[A-Z0-9_]+_[A-Z0-9]{4}$/.test(String(t || "")) ? String(t) : String(t || "").toUpperCase()); },
     /* Konzept Quant 2026-11 (Entscheidung 3): Radar heißt „Meldungen“; #/radar leitet weiter (app.js, renamed). */
     radar: function (q) { return "#/meldungen" + (q ? "?" + q : ""); },
     meldungen: function (q) { return "#/meldungen" + (q ? "?" + q : ""); },
@@ -82,7 +83,7 @@
     /* App-Konzept 2 (Owner 16.11.2026): Ein Tipp auf eine Aktie in einer Liste, Karte oder Suche öffnet die Vorschau des Rahmens
        (data-vu-stock, assets/vu-stock-sheet.js); „Ganz öffnen“ führt auf die gemeinsame Aktienseite /aktie/#/<T>. Die Quant-Aktienseite
        (#/aktie/<T>) bleibt Ziel der bewussten Wege („Zur Aktienanalyse“, „In Quant öffnen“) und für Lesezeichen. */
-    aktie: function (t) { var u = String(t || "").toUpperCase(); return /^[A-Z0-9][A-Z0-9-]{0,11}$/.test(u) ? "/aktie/#/" + encodeURIComponent(u) : routes.stock(u); }
+    aktie: function (t) { if (/^ref_[A-Z0-9_]+_[A-Z0-9]{4}$/.test(String(t || ""))) return "/aktie/#/" + encodeURIComponent(String(t)); var u = String(t || "").toUpperCase(); return /^[A-Z0-9][A-Z0-9-]{0,11}$/.test(u) ? "/aktie/#/" + encodeURIComponent(u) : routes.stock(u); }
   };
   /** Merkmale eines Aktien-Elements für die Vorschau: dataset (für el) bzw. Attribut-Text (für HTML-Strings). */
   function stockData(t, name, extra) {

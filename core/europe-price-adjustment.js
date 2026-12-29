@@ -38,6 +38,8 @@
   'use strict';
   var VERSION = 'vu-europe-price-adjustment-1';
   var METHOD = 'FISCAL_MARKETSTACK_CLOSE_RATIO';
+  /* Splits aus dem Marketstack-split_factor am Sprungtag (scripts/marketstack/europe-gap-venue-fill.mjs, 21.12.2026). */
+  var MARKETSTACK_METHOD = 'MARKETSTACK_EOD_SPLIT_FACTOR';
   var RULES = Object.freeze({ window: 5, stableTolerance: 0.004, minStep: 0.003, baseTolerance: 0.03, splitThreshold: 0.25,
     splitTolerance: 0.005, maxSplitTerm: 100, maxSplitSmallTerm: 4, maxDividendYield: 0.2, minDividendSpacing: 15, splitResidualJump: 0.3 });
 
@@ -120,7 +122,7 @@
   }
 
   function valid(actions) {
-    return !!actions && actions.version === VERSION && actions.method === METHOD && Array.isArray(actions.events) &&
+    return !!actions && actions.version === VERSION && (actions.method === METHOD || actions.method === MARKETSTACK_METHOD) && Array.isArray(actions.events) &&
       actions.events.every(function (e) { return e && typeof e.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(e.date) &&
         (e.kind === 'SPLIT' ? finite(e.splitFactor) : e.kind === 'DIVIDEND' ? finite(e.divCash) : false); });
   }
@@ -153,5 +155,5 @@
     return { points: adjusted, segments: segs, splits: n };
   }
 
-  return { VERSION: VERSION, METHOD: METHOD, RULES: RULES, derive: derive, record: record, valid: valid, bars: bars, adjust: adjust, rational: rational, splitCount: splitCount };
+  return { VERSION: VERSION, METHOD: METHOD, MARKETSTACK_METHOD: MARKETSTACK_METHOD, RULES: RULES, derive: derive, record: record, valid: valid, bars: bars, adjust: adjust, rational: rational, splitCount: splitCount };
 });
