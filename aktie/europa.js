@@ -156,7 +156,7 @@
   /* Nächster Termin für Geschäftszahlen (discover/data/europe/termine.json, Erzeuger scripts/firecrawl/europe-earnings-calendar.mjs):
      {date, text} für die Zeile „Nächste Zahlen“ der Aktienseite, die jede Aktie mit detail.nextReport zeigt. Vergangene Termine
      und fremde Formen: null (keine Zeile). Status: bestätigt bzw. erwartet laut Fiscal.ai, sonst eigene Schätzung. */
-  var REPORT_STATUS = { CONFIRMED: "bestätigt (Fiscal.ai)", PROVIDER_ESTIMATE: "erwartet (Fiscal.ai)", ESTIMATE: "geschätzt" };
+  var REPORT_STATUS = { CONFIRMED: "bestätigt", PROVIDER_ESTIMATE: "erwartet", ESTIMATE: "geschätzt" };
   function nextReportOf(doc, id, today) {
     var e = doc && doc.schema === "vu-europe-earnings-calendar-1" && doc.securities && id ? doc.securities[id] : null;
     if (!e || !/^\d{4}-\d{2}-\d{2}$/.test(String(e.date)) || !REPORT_STATUS[e.status]) return null;

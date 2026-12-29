@@ -12,7 +12,7 @@ test("Nächste Zahlen: Termin aus termine.json als eine Zeile, vergangene und fr
     ref_SIE_DE_XETR: { date: "2027-02-14", period: "Q1 2027", status: "ESTIMATE", source: "ESTIMATE_FROM_REPORTS" },
     ref_OLD_DE_XETR: { date: "2026-11-01", period: "Q3 2026", status: "CONFIRMED", source: "FISCAL_AI" },
     ref_BAD_DE_XETR: { date: "2027-02-01", period: "GJ 2026", status: "RAW" } } };
-  assert.deepEqual(M.nextReportOf(doc, "ref_SAP_DE_XETR", "2026-12-22"), { date: "2027-01-28", status: "CONFIRMED", text: "28.01.2027 · Jahreszahlen 2026 · bestätigt (Fiscal.ai)" });
+  assert.deepEqual(M.nextReportOf(doc, "ref_SAP_DE_XETR", "2026-12-22"), { date: "2027-01-28", status: "CONFIRMED", text: "28.01.2027 · Jahreszahlen 2026 · bestätigt" });
   assert.equal(M.nextReportOf(doc, "ref_SIE_DE_XETR", "2026-12-22").text, "14.02.2027 · Zahlen Q1 2027 · geschätzt");
   assert.equal(M.nextReportOf(doc, "ref_OLD_DE_XETR", "2026-12-22"), null);
   assert.equal(M.nextReportOf(doc, "ref_BAD_DE_XETR", "2026-12-22"), null);

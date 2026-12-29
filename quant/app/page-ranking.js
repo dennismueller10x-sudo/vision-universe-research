@@ -43,7 +43,7 @@
   var EUROPE_FILE = "/quant/data/product/europe-quant-v1.json";
   var REGIONS = [["alle", "Alle"], ["usa", "USA"], ["europa", "Europa"], ["deutschland", "Deutschland"]];
   var REGION_NOTE = "Eingestuft im Vergleich zu US-Aktien derselben Branche: Faktorwerte und Quant Score stehen auf demselben Maßstab wie bei den US-Aktien.";
-  var ASSUMPTION = "Annahme: Geschäftszahlen gelten 60 Tage nach Quartalsende bzw. 120 Tage nach Geschäftsjahresende als veröffentlicht; nennt Fiscal.ai für ein Geschäftsjahr ein Veröffentlichungsdatum, gilt dieses. Fehlt ein Wert der letzten zwölf Monate, rechnet Quant mit dem letzten veröffentlichten Geschäftsjahr (Geschäftsjahr statt letzte zwölf Monate).";
+  var ASSUMPTION = "Annahme: Geschäftszahlen gelten 60 Tage nach Quartalsende bzw. 120 Tage nach Geschäftsjahresende als veröffentlicht; nennt der Datenanbieter für ein Geschäftsjahr ein Veröffentlichungsdatum, gilt dieses. Fehlt ein Wert der letzten zwölf Monate, rechnet Quant mit dem letzten veröffentlichten Geschäftsjahr (Geschäftsjahr statt letzte zwölf Monate).";
   var europeP = null;
   /* Europa einmal laden (Vorgabe „Alle“ braucht die Datei). */
   function loadEurope() {
