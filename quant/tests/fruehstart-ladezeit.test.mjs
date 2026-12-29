@@ -59,3 +59,18 @@ test('Kopfdaten: profile nur, wenn die Seite das Profil zeigt; Basis ist die gro
  assert.equal('profile' in projectStockHead(stock,null,null),false);
  assert.equal(projectStockHead(stock,null,{factorState:'AVAILABLE',overall:{rated:3},factors}).questionClass,'qv3-step-q');
 });
+
+/* Profil früh (Owner-Freigabe 29.12.2026, Revision profil-frueh-quant-app-page-stock-js): page-stock.js zeichnet dieselbe Profil-Karte,
+   sobald die Faktordaten da sind; nur US-Titel, nur ohne Rückgriff auf die Universumsverteilung, nur in den Platzhalter des Frühstarts. */
+test('Profil früh: dieselbe Karte aus denselben Faktordaten, in den Platzhalter des Frühstarts', () => {
+ assert.ok(stockPage.includes('if (early && !EU) earlyProfile(early, api, ticker, cssReady);'), 'früh nur für US-Titel mit Frühstart');
+ const fn = stockPage.match(/function earlyProfile\(early, api, ticker, cssReady\) \{[\s\S]*?\n  \}\n/);
+ assert.ok(fn, 'earlyProfile vorhanden');
+ assert.match(fn[0], /Promise\.all\(\[api\.getFactorEvidence\(ticker\), cssReady\]\)/, 'wartet nur auf Faktordaten und Stile');
+ assert.match(fn[0], /var vm = VM\.stock\(\{ ticker: ticker, factors: fx \}\);/, 'dasselbe Ansichtsmodell');
+ assert.match(fn[0], /vm\.overall\.rated < 3\) return;/, 'dieselbe Schwelle wie verdictCard');
+ assert.match(fn[0], /positionUniverse/, 'mit älterem Shard (Universumsverteilung nötig) bleibt es beim bisherigen Weg');
+ assert.match(fn[0], /slot\.parentNode\.replaceWith\(profileCard\(vm, ticker, rec\.name \|\| null, rec\.industry \|\| null\)\);/, 'dieselbe Karte');
+ assert.ok(stockPage.includes('return f.state === "AVAILABLE" && typeof f.position === "number" && isFinite(f.position) && !(typeof f.positionUniverse === "number" && isFinite(f.positionUniverse));'), 'gleiche Bedingung wie needsDistribution');
+ assert.ok(boot.includes("view.record=record;"), 'Frühstart gibt Name, Branche und profile weiter');
+});
