@@ -135,8 +135,18 @@ Regeln (`scripts/vorsorge/lib/frische.mjs`):
 - **Kennzahl** `frische` in `liste.json`: Anteil der sichtbaren ETFs mit Kurs höchstens 3 Handelstage alt. **Alarm unter 95 %** (Issue
   `pipeline-alarm`, Quelle `vorsorge-etf-kurse`; `/status/` zeigt „eingeschränkt“). Normal sind über 99 % (25.12.2026: 99,5 %); 95 % reißt,
   wenn Klasse B stehen bleibt (rund 20 % der sichtbaren ETFs) oder einer der großen Anbieter ausfällt, nicht bei einem kleinen.
+- **Positionslisten** (30.12.2026): `bestaende` in `liste.json` zählt sichtbare ETFs mit eigener Liste, die höchstens **14 Tage** alt ist.
+  Alarm unter **90 %** oder wenn mehr als die Hälfte der Listen eines Anbieters (ab 10) älter als **35 Tage** oder ohne Datum ist, im selben
+  Issue wie die Kurse. HSBC veröffentlicht die Listen seiner Index-ETFs mit rund drei Wochen Verzug; das ist kein Fehler. Verliert ein Bau
+  mehr als 10 % der ETFs mit Positionen, wird er nicht geschrieben.
+- **Listen werden verrechnet** (`scripts/vorsorge/lib/bestand-netto.mjs`): Zeile und Gegenzeile desselben Papiers heben sich auf, Kassen-,
+  Margin- und Devisenzeilen werden eine Zeile „Liquidität“. Meldet ein Swap-ETF danach nur noch den Index, gilt die Liste des
+  Schwesterfonds. Teillisten (UBS nennt bei Anleihen nur die größten Papiere) zählen den Rest als „Ohne Angabe“. Summen über 100 % bleiben
+  bei Fonds mit Futures oder Derivaten möglich.
+- **Geschlossene Fonds** (`istGeschlossen()`): kein Kurs seit über 10 Handelstagen und an keinem Handelsplatz gelistet, oder ein Laufzeit-ETF
+  nach seinem Endmonat; die App blendet sie aus.
 - Die ETF-Seite nennt das Datum des letzten Kurses; älter als die Grenze heißt es „Kein aktueller Kurs“.
 - Verliert ein Bau mehr als 10 % der ETFs mit Wertentwicklung (EZB- oder Anbieterausfall), wird er nicht geschrieben.
 
-Tests: `products/vorsorge/tests/ucits.test.mjs` (UC-1 bis UC-7), `products/vorsorge/tests/etf-frische.test.mjs` (FR-1 bis FR-9),
+Tests: `products/vorsorge/tests/ucits.test.mjs` (UC-1 bis UC-7), `products/vorsorge/tests/etf-frische.test.mjs` (FR-1 bis FR-11), `products/vorsorge/tests/etf-bestand-netto.test.mjs`,
 `products/vorsorge/tests/etf-nav-punkte.test.mjs` (NP-1 bis NP-8), `products/vorsorge/tests/etf-nav-zielgruppe.test.mjs` (ZN-1 bis ZN-7).

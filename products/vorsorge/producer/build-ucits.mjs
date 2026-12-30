@@ -31,7 +31,8 @@ import { land as normLand, sektor as normSektor } from "./lib/ucits-norm.mjs";
 import { splitBereinigt, lsxLookup, lsxHistory, weekly } from "../../../scripts/vorsorge/lsx-prices.mjs";
 import { makeHttp } from "../../../scripts/vorsorge/lib/issuers.mjs";
 import { perfFromNav } from "../../../scripts/vorsorge/etf-collector.mjs";
-import { letzterSchluss, alter, ehrlichesEnde, kennzahl, istDuenn, NAV_ALT_TAGE, ERLOSCHEN_TAGE } from "../../../scripts/vorsorge/lib/frische.mjs";
+import { letzterSchluss, alter, ehrlichesEnde, kennzahl, bestandKennzahl, istDuenn, istGeschlossen, NAV_ALT_TAGE, ERLOSCHEN_TAGE } from "../../../scripts/vorsorge/lib/frische.mjs";
+import { bestandNetto, istKasse } from "../../../scripts/vorsorge/lib/bestand-netto.mjs";
 import { performance as perfOf, parseEcbHist } from "../../../scripts/vorsorge/lib/performance.mjs";
 import { mischePunkte, anschluss, fortschreiben } from "../../../scripts/vorsorge/lib/punkte.mjs";
 import { packWeekly, navInEuro, waehrungAusKurs, gepruefteReihe, tickerZuordnung } from "./lib/ucits-serie.mjs";
@@ -298,7 +299,6 @@ export function stammAusBestaenden(best) {
   const top = (o) => Object.entries(o).sort((a, b) => b[1] - a[1])[0]?.[0] || null;
   return new Map([...z].map(([i, e]) => [i, { l: top(e.l), s: top(e.s) }]));
 }
-const KASSE_RE = /\bcash\b|receivable|payable|\bmargin\b|settlement|spot fx|\bforwards?\b|\bfutures?\b|collateral|\bliquidit|\bkasse\b|bankguthaben|\bdeposit/i;
 const SITZ_NICHT_GESCHAEFT = new Set(["KY", "BM", "VG", "JE", "GG", "IM", "PA", "BS", "CW", "MH", "LR", "XS", "EU", "QS"]);
 /** Land aus dem ISIN-Kennzeichen, nur fuer Aktien (bei Anleihen und Fonds sagt es wenig) und nicht fuer Sitzlaender. */
 export function isinLand(isin, klasse) {
@@ -376,6 +376,8 @@ async function main() {
     writeFileSync(join(d, "nav.json.gz"), gzipSync(JSON.stringify(navs)));
     writeFileSync(join(d, "punkte.json"), JSON.stringify(punkte));
   }
+  // Buchungszeilen und Tauschkoerbe verrechnen; der Stand oben behaelt die Rohlisten.
+  for (const [isin, b] of Object.entries(best)) if (b?.positionen?.length) best[isin] = { ...b, positionen: bestandNetto(b.positionen) };
   const lsx = args.lsx && existsSync(args.lsx) ? J(args.lsx) : {};
   const RECH = ladeRecherche(args.recherche || RECHERCHE_DATEI);
 
@@ -485,12 +487,13 @@ async function main() {
   }
 
   function analyse(isin) {
-    const pos = (best[isin]?.positionen || []).filter((p) => p.gewicht > 0).sort((a, b) => b.gewicht - a.gewicht);
+    const pos = best[isin]?.positionen || [];
     if (!pos.length) return null;
-    const total = pos.reduce((s, p) => s + p.gewicht, 0);
+    // Teilliste (UBS nennt bei Anleihen nur die groessten Papiere): der fehlende Teil zaehlt als "Ohne Angabe".
+    const summe = pos.reduce((s, p) => s + p.gewicht, 0), fehlt = summe < 97 ? 100 - summe : 0, total = summe + fehlt;
     let qw = 0, qs = 0, fw = 0; const ys = { e: [0, 0], s: [0, 0], b: [0, 0], k: [0, 0], f: [0, 0] };
     const fx = FACT.map(() => [0, 0]);
-    const land = {}, sektor = {}, klassen = {}; let fondsW = 0;
+    const land = fehlt ? { "Ohne Angabe": fehlt } : {}, sektor = { ...land }, klassen = {}; let fondsW = 0;
     const h = [];
     pos.forEach((p, j) => {
       const t = tickerFor(p); const A = t ? aktie(t, p) : null; const w = p.gewicht;
@@ -500,7 +503,7 @@ async function main() {
       if (istFonds(p, ETFS)) fondsW += w;
       let l = positionsLand(p, { stamm: isinStamm, etfs: ETFS, usTicker: !!A, euLand: euByIsin.get(p.isin)?.country }), s = A?.s || normSektor(p.sektor) || isinStamm.get(p.isin)?.s || null;
       // Kasse, Forderungen, Margin, Devisengeschaefte (z. B. HSBC "Capital Cash Ctrl"): kein Land, aber auch keine Luecke
-      if (!l && !p.isin && (KASSE_RE.test(p.name || "") || /^cash$/i.test(p.klasse || ""))) { l = "Liquidität"; s = s || "Liquidität & Derivate"; }
+      if (!l && istKasse(p)) { l = "Liquidität"; s = s || "Liquidität & Derivate"; }
       land[l || "Ohne Angabe"] = (land[l || "Ohne Angabe"] || 0) + w;
       sektor[s || "Ohne Angabe"] = (sektor[s || "Ohne Angabe"] || 0) + w;
       const k = /EQUITY|AKTIE|STOCK|SHARE/i.test(p.klasse || "") ? "Aktien" : /BOND|FIXED|ANLEIH|RENTEN|DEBT/i.test(p.klasse || "") ? "Anleihen" : /CASH|MONEY|GELD|LIQU/i.test(p.klasse || "") ? "Liquidität" : p.klasse ? "Sonstige" : null;
@@ -667,7 +670,7 @@ async function main() {
     r.sx = l[Math.floor(l.length / 2)]; r.sq = "index";
     if (r.av == null && !/\b(2x|3x|leveraged|inverse|short|daily)\b/i.test(r.n || "")) r.av = r.sx <= 5;
   }
-  for (const r of rows) r.vz = vollstaendig(r, RECH[r.i]?.auflageNach) && !RECH[r.i]?.aufgeloest ? 1 : 0;
+  for (const r of rows) r.vz = vollstaendig(r, RECH[r.i]?.auflageNach) && !RECH[r.i]?.aufgeloest && !istGeschlossen(r, STICHTAG) ? 1 : 0;
 
   /* Gruppen: gleicher Index, Themen */
   const gruppen = {};
@@ -732,7 +735,7 @@ async function main() {
     schema: "vu-vorsorge-ucits-liste-1.0.0", generatedAt: new Date().toISOString().slice(0, 10), esmaStand: stand,
     quellen: { universum: "ESMA FIRDS", anbieter: "Anbieter-Webseiten und Basisinformationsblaetter", kurse: "LS Exchange (Kurs, ohne Ausschuettungen)", quant: "Vision Universe Quant" },
     regeln: { quantMinAbdeckung: QUANT_MIN_COVER },
-    frische: kennzahl(rows, STICHTAG), anteilswerte,
+    frische: kennzahl(rows, STICHTAG), bestaende: bestandKennzahl(rows.filter((r) => r.vz && best[r.i]?.positionen?.length).map((r) => ({ e: r.e, stand: best[r.i].stand })), STICHTAG), anteilswerte,
     anzahl: { alle: rows.length, tradeRepublic: count((r) => r.tr), scalable: count((r) => r.sc), mitAnbieterdaten: count((r) => r.d === 2), mitBestaenden: count((r) => r.hn), mitWertentwicklung: count((r) => r.ps), mitQuant: count((r) => r.q != null), avd: count((r) => r.av === true), us: count((r) => r.us) },
   };
   writeFileSync(join(out, "liste.json"), JSON.stringify({ ...meta, fields: FIELDS, rows: rows.map((r) => FIELDS.map((k) => r[k] ?? null)) }));
@@ -754,5 +757,6 @@ async function main() {
   for (const [k, v] of Object.entries(detail)) writeFileSync(join(out, "d", k + ".json"), JSON.stringify(v));
   console.log(JSON.stringify(meta.anzahl), "Kursreihen", JSON.stringify(reihen0), "Indexgruppen", idx.length, "Aktien", firmen.size);
   console.log("Frische", JSON.stringify(meta.frische));
+  console.log("Bestaende", JSON.stringify(meta.bestaende));
 }
 if (import.meta.url === `file://${process.argv[1]}`) main().catch((e) => { console.error(e); process.exit(1); });
