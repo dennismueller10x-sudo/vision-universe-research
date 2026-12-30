@@ -25,7 +25,7 @@ test("VM1 · Ein Halbleitertitel bekommt eine Halbleiter-Szene", () => {
 });
 
 test("VM2 · Ein Energietitel bekommt eine Energie-Szene, nicht die generische", () => {
-  const m = VisualMotif.motivFuer("CVX", ".");
+  const m = VisualMotif.motivFuer("XOM", ".");
   assert.equal(m.sic4, "2911");
   assert.match(m.instruction, /Energieinfrastruktur/);
   assert.notEqual(m.instruction, VisualMotif.STANDARD.instruction);
