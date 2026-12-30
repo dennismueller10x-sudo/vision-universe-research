@@ -1,6 +1,6 @@
 {
   "version": "capability-matrix-1.0.0",
-  "generatedAt": "2026-12-30T21:15:19.780Z",
+  "generatedAt": "2026-12-30T22:35:28.253Z",
   "master": {
     "file": "quant/data/market/security-master/eligibility.json",
     "version": "us-security-master-1.3.0",
@@ -23,8 +23,8 @@
     "marketDataFetched": 5739,
     "historicalAvailable": 5374,
     "historicalQualityAccepted": 5737,
-    "intradayAvailable": 1809,
-    "liveCapable": 1809,
+    "intradayAvailable": 4743,
+    "liveCapable": 1811,
     "factorEligible": 5674,
     "fundamentals": 5262,
     "fundamentals10y": 2290,
@@ -36,7 +36,8 @@
     "providerMappingsMissing": 1
   },
   "gapReasons": {
-    "NO_INTRADAY_SNAPSHOT": 3902,
+    "NOT_IN_LIVE_SCOPE": 2932,
+    "NO_IEX_BARS": 989,
     "NO_STOCK_PAGE": 481,
     "NOT_CONSUMER_INSTRUMENT:PREFERRED": 409,
     "INSUFFICIENT_HISTORY": 358,
@@ -44,9 +45,9 @@
     "NO_FUNDAMENTALS:NOT_IN_COMPANYFACTS": 120,
     "NO_DISCOVER_CARD": 69,
     "NO_FACTOR_ROW:FAIL": 63,
-    "NO_IEX_BARS": 28,
     "INACTIVE": 26,
     "NOT_TRADING:DATA_QUALITY_REVIEW": 8,
+    "NO_INTRADAY_SNAPSHOT": 7,
     "NAME_MISSING": 6,
     "NO_COMPACT_SERIES": 5,
     "NOT_CONSUMER_INSTRUMENT:RIGHT": 2,
