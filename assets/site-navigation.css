@@ -27,7 +27,7 @@ html[data-vu-dock] :is(.dp-tabs,.qp-tabs,.tk-tabs,.ek-tabs,.fp-tabs,.pfp-tabs,.v
 /* Owner 22.11.2026: jede Seite endet mit ihrem letzten Knopf (meist der „Weiter“-Karte). Kleine Hinweistexte, „Daten & Hinweise“,
    Quellen, Haftungssätze und RSS stehen nicht mehr am Seitenende, sondern nur im Menü (Rechtliches & Infos, Quellen).
    Owner 30.12.2026: gilt ausnahmslos für jede Seite; hier die Hinweise, die der ersten Runde entgangen waren. */
-html[data-vu-dock] :is(.qp-foot,.qk-foot:not([data-profile]),.fu-foot,.pfp-mt16.pfp-legal,.in-wrap>.in-klein,#infoNote,.mfooter,.vu-a-foot-note,.rl-note,.app>.legal,.sources>small,p.wl-fine:not([class*=" "]),#md-watch-fine){display:none!important}
+html[data-vu-dock] :is(.fu-foot,.pfp-mt16.pfp-legal,.in-wrap>.in-klein,#infoNote,.mfooter,.vu-a-foot-note,.rl-note,.app>.legal,.sources>small,p.wl-fine:not([class*=" "]),#md-watch-fine){display:none!important}
 /* Web-App vom Home-Bildschirm: am Anfang und Ende einer Seite federt nichts nach */
 @media(display-mode:standalone){html{overscroll-behavior:none}}
 html[data-vu-dock] :is(.q-foot,.tk-end,.ek-end,.ew-end-l,.fp-lk,.fp-foot,.stp-end,.hp-endl,.sc-ak-end,.pfp-end,.wk-end,.in-end,.in-fuss,.in-ueber,.vs-dm,.vs-disclaimer,.dp-end,.vu-dm,.st-foot,.tc-foot,.sc-foot,.ew-dm,.k-end,.fu-k2-foot,main .hf-dm,main .hf-legal){display:none!important}

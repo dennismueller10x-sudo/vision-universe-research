@@ -555,7 +555,7 @@
     var off = function () { if (sheet.parentNode) sheet.remove(); global.removeEventListener("hashchange", off); };
     global.addEventListener("hashchange", off);
     page.append(frag('<div class="qp-px"><a class="qp-tile qp-tap qp-trust qv3-trust" href="' + qpEsc(X.routes.method()) + '"><span class="qp-trust-i">' + U().glyph("book", 18) + '</span><span class="qp-f1"><b class="qp-b8">Warum kann ich dem vertrauen?</b><span class="qp-xs qp-mut">Methodik, Daten, Grenzen offen erklärt</span></span>' + U().glyph("next", 18) + "</a></div>" +
-      '<p class="qp-px qp-xs qp-mut qp-foot">Quant ordnet ein und vergleicht. Keine Anlageempfehlung, keine Prognose, kein Kursziel. <span class="qk-asof"></span></p>'));
+      '<p class="qp-px qp-xs qp-mut qp-foot"><span class="qk-asof"></span></p>'));
 
     var watched = X.watch.list();
     var TI = global.VUTechnicalIntelligence;
@@ -1493,7 +1493,7 @@
       '<div class="vu-stack qk-stack qv3-strategies">' + open.map(function (id) { return stilCard(ctx, byP[id], byId[id], trBy[id]); }).join("") + "</div>" +
       closed.map(function (id) { return '<p class="vu-xs vu-mu qk-foot" data-profile="' + U().esc(id) + '">„' + U().esc(VM.styleName(id, byP[id].label)) + "“ erscheint, sobald es dafür Daten gibt.</p>"; }).join("") +
       '<a class="vu-box qk-research" href="' + U().esc(X.routes.backtest()) + '"><span class="vu-ltag">Forschung, nicht zertifiziert</span><b>Wie gut war ein Stil früher?</b><span class="vu-sm vu-mu">Gesperrt, bis Universum, Kapitalmaßnahmen und Ausführung geprüft sind.</span></a>' +
-      '<p class="vu-xs vu-mu qk-foot">„Erfüllt“ heißt nur: Die Aktie passt heute zu den Regeln. Bewusst keine Trefferquote, keine Anlageempfehlung, keine Prognose. Stand ' + U().esc(X.dateDe(index && index.asOf)) + '. <a href="' + U().esc(X.routes.method("strategien")) + '">Wie Anlagestile geprüft werden</a></p>';
+      '<p class="vu-xs vu-mu qk-foot">„Erfüllt“ heißt nur: Die Aktie passt heute zu den Regeln. Bewusst keine Trefferquote. Stand ' + U().esc(X.dateDe(index && index.asOf)) + '. <a href="' + U().esc(X.routes.method("strategien")) + '">Wie Anlagestile geprüft werden</a></p>';
     var box = el("div", { class: "vu-ui qv3 qk" }); box.innerHTML = h; main.append(box);
   }
   /* Visual First (VU3): je Bedingung ein Balken 0-100 mit der Schwelle als Strich und dem Wert als Zahl -
