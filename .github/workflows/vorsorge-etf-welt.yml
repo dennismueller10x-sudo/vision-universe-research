@@ -277,7 +277,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ALARM_SOURCE: vorsorge-etf-kurse
-          ALARM_TITLE: ETF-Kurse unter /vorsorge/ sind nicht aktuell
+          ALARM_TITLE: ETF-Kurse oder Positionslisten unter /vorsorge/ sind nicht aktuell
           RESULT_UNIVERSUM: ${{ needs.universum.result }}
           RESULT_EMITTENTEN: ${{ needs.emittenten.result }}
           RESULT_NAV: ${{ needs.nav.result }}

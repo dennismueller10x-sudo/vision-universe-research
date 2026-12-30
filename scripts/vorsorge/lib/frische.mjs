@@ -61,3 +61,36 @@ export function kennzahl(rows, stichtag, n = AKTUELL_TAGE) {
   for (const r of sicht) { const x = alter(r.st, stichtag); const k = x == null ? "ohne" : x > 10 ? "ueber10" : String(x); verteilung[k] = (verteilung[k] || 0) + 1; }
   return { stichtag, handelstageMax: n, grenze: grenze(stichtag, n), ...zaehle(sicht), nav: zaehle(sicht.filter((r) => r.ps === "nav")), kurs: zaehle(sicht.filter((r) => r.ps === "kurs")), alle: zaehle(rows.filter((r) => r.ps)), verteilung };
 }
+
+/* Positionslisten: Alter in Kalendertagen, geholt wird woechentlich (Sa). Bis 30.12.2026 meldete niemand eine stehende Liste. */
+/** Hoechstens so alt gilt eine Liste als aktuell: ein ausgefallener Wochenlauf plus der Verzug des Anbieters. */
+export const BESTAND_TAGE = 14;
+/** Alarm, wenn weniger als dieser Anteil der sichtbaren ETFs mit eigener Liste aktuell ist. */
+export const BESTAND_MIN_ANTEIL = 0.9;
+/** Ein Anbieter steht, wenn mehr als die Haelfte seiner Listen (ab 10) aelter ist oder kein Datum hat. HSBC veroeffentlicht mit rund drei Wochen Verzug. */
+export const BESTAND_STEHT_TAGE = 35;
+/** list: [{ e: Anbieter, stand: "JJJJ-MM-TT" | null }] */
+export function bestandKennzahl(list, stichtag) {
+  const T = (d) => (/^\d{4}-\d{2}-\d{2}$/.test(String(d || "")) ? Math.max(0, Math.round((Date.parse(stichtag) - Date.parse(d)) / 864e5)) : null);
+  const je = {}; let frisch = 0, ohneDatum = 0;
+  for (const { e, stand } of list) {
+    const t = T(stand), x = (je[e || "andere"] ||= { mitListe: 0, alt: 0, steht: 0, neuester: null });
+    x.mitListe++; if (t == null) ohneDatum++; else if (t <= BESTAND_TAGE) frisch++;
+    if (t == null || t > BESTAND_TAGE) x.alt++;
+    if (t == null || t > BESTAND_STEHT_TAGE) x.steht++;
+    if (stand && !(x.neuester >= stand)) x.neuester = stand;
+  }
+  return { stichtag, tageMax: BESTAND_TAGE, mitListe: list.length, frisch, ohneDatum, anteil: list.length ? Math.round((frisch / list.length) * 1000) / 1000 : null,
+    alt: Object.fromEntries(Object.entries(je).filter(([, x]) => x.alt).sort((a, b) => b[1].alt - a[1].alt)),
+    stehend: Object.entries(je).filter(([, x]) => x.mitListe >= 10 && x.steht > x.mitListe / 2).map(([e]) => e).sort() };
+}
+
+/** Fonds, den es nicht mehr zu kaufen gibt: seit ueber zehn Handelstagen kein Kurs und an keinem unserer Handelsplaetze gelistet,
+    oder ein Laufzeit-ETF (iBonds Dec 2026) nach seinem Endmonat. */
+const MONAT = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+export function istGeschlossen(r, stichtag) {
+  if (!(alter(r.st, stichtag) > NAV_ALT_TAGE)) return false;
+  if (!r.tr && !r.sc && !r.xe && !r.tg) return true;
+  const m = /\biBonds\s+([A-Z][a-z]{2})[a-z]*\s+(\d{4})/.exec(r.n || ""), i = m ? MONAT.indexOf(m[1].toLowerCase()) : -1;
+  return i >= 0 && r.st.slice(0, 7) >= `${m[2]}-${String(i + 1).padStart(2, "0")}`;
+}
