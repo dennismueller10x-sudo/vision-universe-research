@@ -1,6 +1,6 @@
 {
  "schemaVersion": "evidence-status-1.0.0",
- "generatedAt": "2026-12-29T07:37:58.407Z",
+ "generatedAt": "2026-12-30T08:14:41.300Z",
  "kinds": [
   {
    "id": "HISTORICAL_REPLAY",
@@ -35,7 +35,7 @@
     "outOfSample": "nicht anwendbar - beschreibt, prüft keine Regel"
    },
    "coverage": {
-    "universe": 5313,
+    "universe": 5309,
     "covered": 5025,
     "available": 4025,
     "sufficient": {
@@ -48,7 +48,7 @@
      "m6": 654
     },
     "reasons": {
-     "NOT_COVERED": 288,
+     "NOT_COVERED": 284,
      "NO_PRICE_CONDITION_TODAY": 963,
      "NO_COMPARABLE_CASE": 37
     }
@@ -169,7 +169,7 @@
      "id": "PIT",
      "label": "Stände unverändert (contentHash)",
      "required": "bestanden",
-     "measured": "63 von 63 geprüft",
+     "measured": "64 von 64 geprüft",
      "state": "PASS"
     },
     {
@@ -183,14 +183,14 @@
      "id": "HISTORYDATES",
      "label": "veröffentlichte Stichtage",
      "required": "120",
-     "measured": "63",
+     "measured": "64",
      "state": "FAIL"
     },
     {
      "id": "HISTORYSPAN",
      "label": "Spanne der Historie",
      "required": "180 Tage",
-     "measured": "109 Tage",
+     "measured": "110 Tage",
      "state": "FAIL"
     },
     {
@@ -263,8 +263,8 @@
     {
      "id": "MOMENTUM_IMPROVED",
      "trust": "LIMITED",
-     "n": 87104,
-     "titles": 4847,
+     "n": 87168,
+     "titles": 4848,
      "displayAllowed": true,
      "failed": [
       "survivorship",
@@ -274,8 +274,8 @@
     {
      "id": "MOMENTUM_DETERIORATED",
      "trust": "LIMITED",
-     "n": 86901,
-     "titles": 4848,
+     "n": 86969,
+     "titles": 4849,
      "displayAllowed": true,
      "failed": [
       "oos",
@@ -287,8 +287,8 @@
     {
      "id": "TREND_UP",
      "trust": "LIMITED",
-     "n": 84450,
-     "titles": 4822,
+     "n": 84512,
+     "titles": 4823,
      "displayAllowed": true,
      "failed": [
       "survivorship",
@@ -298,8 +298,8 @@
     {
      "id": "TREND_DOWN",
      "trust": "LIMITED",
-     "n": 83981,
-     "titles": 4815,
+     "n": 84042,
+     "titles": 4816,
      "displayAllowed": true,
      "failed": [
       "oos",
@@ -312,8 +312,8 @@
     {
      "id": "NEW_52W_HIGH",
      "trust": "LIMITED",
-     "n": 55361,
-     "titles": 4620,
+     "n": 55404,
+     "titles": 4621,
      "displayAllowed": true,
      "failed": [
       "oos",
@@ -337,7 +337,7 @@
    "setupRules": 9
   },
   "HISTORICAL_REPLAY_COVERAGE": {
-   "universe": 5313,
+   "universe": 5309,
    "covered": 5025,
    "available": 4025,
    "sufficient": {
@@ -350,7 +350,7 @@
     "m6": 654
    },
    "reasons": {
-    "NOT_COVERED": 288,
+    "NOT_COVERED": 284,
     "NO_PRICE_CONDITION_TODAY": 963,
     "NO_COMPARABLE_CASE": 37
    }
