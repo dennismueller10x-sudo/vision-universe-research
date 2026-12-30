@@ -71,13 +71,20 @@
     Object.keys(k).forEach(c => { k[c] = med(k[c]); });
     return (L._markt = { ter: k, kgv: med(rows.filter(x => x.kl === "Aktien").map(x => x.kgv)) });
   }
+  const UC = /\bUCITS\b|\bETF\b/i;
+  /** Fonds im Fonds: „Xtrackers II EUR Corporate Bond SRI PAB UCITS ETF 1C“ -> „EUR Corporate Bond SRI PAB“ (eigene Marke und Klassenzusatz weg). */
+  const fondsName = (n, marke) => { const o = String(n).replace(/\s+/g, " ").trim(); let k = o.replace(/\s+UCITS\b.*$/i, ""); if (marke && k.toLowerCase().indexOf(marke.toLowerCase() + " ") === 0) k = k.slice(marke.length + 1).replace(/^II\s+/, ""); return k + (/hedged/i.test(o) && !/hedged/i.test(k) ? " (gesichert)" : "") || o; };
+  /** Länder und Branchen zeigen, wenn sie mindestens ein Zehntel des Fonds erklären (Dach-ETFs melden sie nicht). */
+  const genug = l => l.reduce((a, q) => a + q[1], 0) >= 10 ? l : [];
   function modell(r, d, sib, L, F) {
     const W = root.VS.ETFW, ER = root.VUEtfReel, M = markt(L), A0 = d.h ? d : sib || d;
     /* Kaputte Liste (Name ist kein Text, z. B. bei Dach-ETFs) wie eine fehlende behandeln; Positionen ohne Namen weglassen. */
     const kaputt = (A0.h || []).some(p => p[0] && typeof p[0] !== "string"), A = kaputt ? {} : A0;
     const serie = d.serie || null, fw = serie ? null : d.serieFw || null;
     const roh = (A.h || []).filter(p => p[0] && p[1] > 0), ohne = r.kl === "Geldmarkt" ? roh : roh.filter(p => p[2] || p[5] || !(p[3] === "Liquidität" || KASSE.test(p[0] || "")));
-    const h = (ohne.length ? ohne : roh).map(p => { const q = p.slice(); q[0] = r.kl === "Aktien" ? ER.firma(p[0]) || p[0] : String(p[0] || "").replace(/\s+/g, " ").trim(); return q; });
+    /* Dach-ETF: mindestens die Hälfte des Gewichts steckt in anderen Fonds (Name mit UCITS oder ETF). */
+    const sum = l => l.reduce((a, p) => a + p[1], 0), dach = sum(roh) > 0 && sum(roh.filter(p => UC.test(p[0]))) / sum(roh) >= 0.5;
+    const h = (ohne.length ? ohne : roh).map(p => { const q = p.slice(); q[0] = dach && UC.test(p[0]) ? fondsName(p[0], r.el) : r.kl === "Aktien" ? ER.firma(p[0]) || p[0] : String(p[0] || "").replace(/\s+/g, " ").trim(); return q; });
     const alle = L.rows.filter(x => !x.us);
     const gleich = r.ix ? W.familien(alle.filter(x => x.ix === r.ix)) : [], ich = f => f.m.some(x => x.i === r.i);
     const ts = gleich.map(f => f.t).filter(isN), selbst = gleich.filter(ich)[0];
@@ -87,12 +94,12 @@
     const alt = verwandt.filter(f => !ich(f) && isN(f.t)).sort((a, b) => perIndex ? a.t - b.t || (b.v || 0) - (a.v || 0) : (b.v || 0) - (a.v || 0)).slice(0, 8).map(f => ({ rep: f.rep, m: f.m }));
     const fam = W.familien(L.rows.filter(x => x.e === r.e && x.ix === r.ix && !x.us)).filter(ich)[0];
     const name = ER.shortName(r.n) || r.n;
-    const wo = r.kl === "Rohstoffe" || r.kl === "Krypto" ? "Positionen" : GRUND[r.kl] || "Wertpapiere";
-    const hn = kaputt ? null : isN(r.hn) && r.hn > 0 ? r.hn : h.length || null;
+    const wo = dach ? "Fonds" : r.kl === "Rohstoffe" || r.kl === "Krypto" ? "Positionen" : GRUND[r.kl] || "Wertpapiere";
+    const hn = kaputt ? null : dach && r.hn === (A.h || []).length ? h.length : isN(r.hn) && r.hn > 0 ? r.hn : h.length || null;
     return {
       r, d, A, h, hn, name, F, wo, serie, fw, meta: L.meta,
-      ein: r.kl === "Aktien" ? "Aktie" : r.kl === "Anleihen" ? "Anleihe" : wo === "Positionen" ? "Position" : "Wertpapier",
-      la: clean(A.la), se: clean(A.se), top10: isN(A.top10) ? Math.min(100, A.top10) : null,
+      dach, ein: dach ? "Fonds" : r.kl === "Aktien" ? "Aktie" : r.kl === "Anleihen" ? "Anleihe" : wo === "Positionen" ? "Position" : "Wertpapier",
+      la: genug(clean(A.la)), se: genug(clean(A.se)), top10: isN(A.top10) ? Math.min(100, A.top10) : null,
       fx: (A.fx || []).filter(isN).length >= 3 && isN(r.q) ? A.fx : null, mu: A.mu && isN(A.mu.kgv) ? A.mu : null, kgvMed: M.kgv,
       nf: gleich.length, tmin: ts.length ? Math.min(...ts) : null, tmed: med(ts), terKl: M.ter[r.kl],
       rang: selbst && isN(selbst.v) ? gleich.filter(f => (f.v || 0) > selbst.v).length + 1 : null,
@@ -154,7 +161,7 @@
   function saetze(x) {
     const r = x.r, t = x.top10, h = x.h, tf = x.weg && x.weg.tief, C = [];
     const card = (cls, eb, w, gr, s) => C.push(`<div class="k-tile ${cls}" style="width:250px"><div class="k-eb">${eb}</div><div class="k-num k-mt4" style="font-size:23px">${w}</div><div class="k-mt12">${gr}</div><p class="k-sm k-b7 k-mt8 ${cls ? "" : "k-sec"}">${s}</p></div>`);
-    if (h.length > 1 && isN(t)) card("ak-lime", "Inhalt", t < 35 ? "Breit gestreut" : t < 60 ? "Mittel gestreut" : "Konzentriert", bars(h.slice(0, 10).map(p => p[1]), 220, 44), `${nf(x.hn)} ${x.wo}. ${x.hn > 10 ? `Die zehn größten machen ${nf(t)} % aus, vorne` : "Vorne"} ${esc(h[0][0])} mit ${nf(h[0][1] / 100, 1)} %.`);
+    if (h.length > 1 && isN(t)) card("ak-lime", "Inhalt", x.dach ? "Fonds im Fonds" : t < 35 ? "Breit gestreut" : t < 60 ? "Mittel gestreut" : "Konzentriert", bars(h.slice(0, 10).map(p => p[1]), 220, 44), `${nf(x.hn)} ${x.wo}. ${x.hn > 10 ? `Die zehn größten machen ${nf(t)} % aus, vorne` : "Vorne"} ${esc(h[0][0])} mit ${nf(h[0][1] / 100, 1)} %.`);
     if (isN(r.t)) {
       const u = ueblich(x);
       card(C.length ? "" : "ak-lime", "Kosten", eurK(r.t) + " im Jahr", cmp([["Dieser", r.t, nf(r.t, 2) + " %"], [u[0], u[1], nf(u[1], 2) + " %"]]), "Je 10.000 €. " + (r.ix && x.nf > 1 ? (r.t <= x.tmin ? "Kein ETF auf denselben Index kostet weniger." : `Auf denselben Index gibt es ${x.nf} ETFs, ab ${nf(x.tmin, 2)} %.`) : isN(x.terKl) ? `Die Hälfte aller ETFs der Klasse ${esc(r.kl)} kostet höchstens ${nf(x.terKl, 2)} %.` : ""));
@@ -232,7 +239,7 @@
     if (s5.length) sec("es-k1", "Inhalt", `${esc(land(s5[0][0]))} ist mit <mark>${nf(s5[0][1])} %</mark> ${seW === "Branche" ? "die größte Branche" : "das größte Land"}.`, `<div class="ak-an-lab"><span>${seW === "Branche" ? "Branchen" : "Länder"}</span><span>Anteil am Fonds</span></div><div class="ak-an-bar">${S.map((a, i) => `<span style="flex:${a[1]};background:${COL[i]}">${a[1] >= 10 ? nf(a[1]) + " %" : ""}</span>`).join("")}</div><div class="ak-an-leg">${S.map((a, i) => `<span><i style="background:${COL[i]}"></i>${esc(land(a[0]))}</span>`).join("")}</div>`);
     if (x.h.length > 1) sec("es-k2", "100 €", `Von 100 € gehen <mark>${nf(x.h[0][1] / 100, 2)} €</mark> an ${esc(x.h[0][0])}.`, `<div class="k-mt12">${hb(x.h.slice(0, 6).map(p => [p[0], p[1] / 100]), " €", 2)}</div>`);
     const L = [];
-    if (x.hn > 1 && isN(x.top10)) L.push(x.top10 < 60 ? it("p", "+", `${nf(x.hn)} ${x.wo} in einem Papier`, x.hn > 10 ? `Die zehn größten machen ${nf(x.top10)} % aus.` : "") : it("m", "−", x.hn > 10 ? `Zehn ${x.wo} machen ${nf(x.top10)} % aus` : `Nur ${nf(x.hn)} ${x.wo}`, "Wenige Werte bestimmen den Verlauf."));
+    if (x.hn > 1 && isN(x.top10)) L.push(x.dach || x.top10 < 60 ? it("p", "+", `${nf(x.hn)} ${x.wo} in einem Papier`, x.hn > 10 ? `Die zehn größten machen ${nf(x.top10)} % aus.` : "") : it("m", "−", x.hn > 10 ? `Zehn ${x.wo} machen ${nf(x.top10)} % aus` : `Nur ${nf(x.hn)} ${x.wo}`, "Wenige Werte bestimmen den Verlauf."));
     if (isN(r.v)) L.push(it("p", "+", `${vol(r.v)} Fondsgröße`, x.rang && x.nf > 1 ? `Platz ${x.rang} von ${x.nf} auf diesen Index.` : ""));
     if (isN(r.t) && r.ix && x.nf > 1 && r.t <= x.tmin) L.push(it("p", "+", `${nf(r.t, 2)} % Kosten im Jahr`, "Kein ETF auf denselben Index kostet weniger."));
     if (g) L.push(it("m", "−", `Schon einmal ${nf(-g.pct)} % gefallen`, `Tiefpunkt ${jahrVon(g.wann)}, ${g.monate ? `aufgeholt nach ${monate(g.monate)}` : "noch nicht aufgeholt"}.`));

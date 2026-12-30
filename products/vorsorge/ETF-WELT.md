@@ -50,7 +50,8 @@ Kosten, Dividenden, Handelbar, Altersvorsorgedepot) → Entwicklung (Jahre, Spar
 gleicher Index bzw. gleiches Thema → Varianten → Vergleichen, In Mein Mix. `#/etf/<ISIN>/analyse` ist die ETF-Analyse mit Reel und Steckbrief,
 `…/reel` öffnet das Reel. Regeln: Fehlt ein Wert, fehlt die Kachel. Reihen in Fondswährung zeigen nur die Linie. Prozentwerte ohne geprüfte
 Kursreihe werden nicht gezeigt. Das Reel steht unter dem Verlauf und zusätzlich in der ETF-Analyse. Das Land einer Position kommt vom Anbieter
-(`positionsLand()`), ein US-Ticker macht eine Aktie nicht zur US-Aktie (TSMC, ASML, SK Hynix).
+(`positionsLand()`), ein US-Ticker macht eine Aktie nicht zur US-Aktie (TSMC, ASML, SK Hynix). Bei Dach-ETFs (Fonds im
+Fonds, z. B. IE00B3Y8D011, LU0397221945) zählt der Sitz der enthaltenen Fonds nicht als Land.
 
 **Depot-Röntgen**: mehrere ETFs mit Beträgen → zusammengeführte Bestände (Doppelungen mit „2×“), Quant-Durchschnitt
 (50-%-Regel), Faktorprofil, Länder, Branchen, gewichtete Kosten.

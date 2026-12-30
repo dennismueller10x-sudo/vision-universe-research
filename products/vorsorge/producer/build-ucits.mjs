@@ -313,7 +313,12 @@ export function isinLand(isin, klasse) {
     Hinterlegungsscheinen das Boersenland); sonst Mehrheitswert je ISIN, Sitzland, ISIN-Kennzeichen. Ein Hinterlegungsschein ohne
     jede Angabe bleibt offen, statt als USA zu zaehlen. */
 const SCHEIN_RE = /\b(ADR|ADS|GDR|NY REG|DEPOSITA?RY|SPON(SORED)?)\b/i;
-export function positionsLand(p, { stamm = null, usTicker = false, euLand = null } = {}) {
+const FONDS_RE = /\bUCITS\b/i; // Dach-ETF: Sitz des enthaltenen Fonds (Irland, Luxemburg) ist kein Anlageland
+export const istFonds = (p, etfs = null) => FONDS_RE.test(p.name || "") || !!(p.isin && etfs?.has(p.isin));
+/** Dach-ETF aus Aktien- und Anleihen-ETFs (je ab 15 %, Fonds ab der Haelfte): Multi-Asset, auch wenn eine Klasse ueberwiegt (IE00B3Y8D011: 68 % Anleihen). */
+export const istMischfonds = (fondsPct, kl) => fondsPct >= 50 && (kl?.Aktien || 0) >= 15 && (kl?.Anleihen || 0) >= 15;
+export function positionsLand(p, { stamm = null, usTicker = false, euLand = null, etfs = null } = {}) {
+  if (istFonds(p, etfs)) return null;
   const us = /^US/.test(p.isin || ""), eigen = normLand(p.land), mehrheit = (p.isin && stamm?.get(p.isin)?.l) || null;
   const l = us ? mehrheit || eigen : eigen || mehrheit;
   if (l) return l;
@@ -453,6 +458,7 @@ async function main() {
      Liste eines anderen Anbieters. Mehrheitswert je ISIN; fuer das Land zuletzt das ISIN-Laenderkennzeichen, ausser
      bei Sitzlaendern, die nicht das Geschaeftsland sind (Kaimaninseln, Bermuda u. a.). */
   const isinStamm = stammAusBestaenden(best);
+  const ETFS = new Set([...uni.rows.map((r) => r.isin), ...fonds.keys()]);
   const firmen = new Map(); // ticker -> Aktie mit Kennzahlen
   function aktie(t, p) {
     if (firmen.has(t)) return firmen.get(t);
@@ -484,16 +490,17 @@ async function main() {
     const total = pos.reduce((s, p) => s + p.gewicht, 0);
     let qw = 0, qs = 0, fw = 0; const ys = { e: [0, 0], s: [0, 0], b: [0, 0], k: [0, 0], f: [0, 0] };
     const fx = FACT.map(() => [0, 0]);
-    const land = {}, sektor = {}, klassen = {};
+    const land = {}, sektor = {}, klassen = {}; let fondsW = 0;
     const h = [];
     pos.forEach((p, j) => {
       const t = tickerFor(p); const A = t ? aktie(t, p) : null; const w = p.gewicht;
       if (A?.q != null) { qw += w; qs += A.q * w; A.fx?.forEach((v, k) => { if (v != null) { fx[k][0] += v * w; fx[k][1] += w; } }); }
       if (A && (A.kgv != null || A.y)) fw += w;
       if (A?.y) for (const k of Object.keys(ys)) if (A.y[k] != null) { ys[k][0] += A.y[k] * w; ys[k][1] += w; }
-      let l = positionsLand(p, { stamm: isinStamm, usTicker: !!A, euLand: euByIsin.get(p.isin)?.country }), s = A?.s || normSektor(p.sektor) || isinStamm.get(p.isin)?.s || null;
+      if (istFonds(p, ETFS)) fondsW += w;
+      let l = positionsLand(p, { stamm: isinStamm, etfs: ETFS, usTicker: !!A, euLand: euByIsin.get(p.isin)?.country }), s = A?.s || normSektor(p.sektor) || isinStamm.get(p.isin)?.s || null;
       // Kasse, Forderungen, Margin, Devisengeschaefte (z. B. HSBC "Capital Cash Ctrl"): kein Land, aber auch keine Luecke
-      if (!l && !p.isin && KASSE_RE.test(p.name || "")) { l = "Liquidität"; s = s || "Liquidität & Derivate"; }
+      if (!l && !p.isin && (KASSE_RE.test(p.name || "") || /^cash$/i.test(p.klasse || ""))) { l = "Liquidität"; s = s || "Liquidität & Derivate"; }
       land[l || "Ohne Angabe"] = (land[l || "Ohne Angabe"] || 0) + w;
       sektor[s || "Ohne Angabe"] = (sektor[s || "Ohne Angabe"] || 0) + w;
       const k = /EQUITY|AKTIE|STOCK|SHARE/i.test(p.klasse || "") ? "Aktien" : /BOND|FIXED|ANLEIH|RENTEN|DEBT/i.test(p.klasse || "") ? "Anleihen" : /CASH|MONEY|GELD|LIQU/i.test(p.klasse || "") ? "Liquidität" : p.klasse ? "Sonstige" : null;
@@ -514,7 +521,7 @@ async function main() {
       q: quantSichtbar(qw, qc) ? r2(qs / qw) : null, qc, fc: r2((fw / total) * 100),
       fx: quantSichtbar(qw, qc) ? fx.map(([a, b]) => (b ? Math.round(a / b) : null)) : null,
       mu: { kgv: hm("e"), evs: hm("s"), eve: hm("b"), kbv: hm("k"), fcf: ys.f[1] ? r2((ys.f[0] / ys.f[1]) * 100) : null, abd: r2((ys.e[1] / total) * 100) },
-      top10: r2(pos.slice(0, 10).reduce((s, p) => s + p.gewicht, 0) / total * 100), la: top(land), se: top(sektor), kl: klPct,
+      top10: r2(pos.slice(0, 10).reduce((s, p) => s + p.gewicht, 0) / total * 100), la: top(land), se: top(sektor), kl: klPct, misch: istMischfonds((fondsW / total) * 100, klPct),
     };
   }
 
@@ -593,6 +600,7 @@ async function main() {
     const name = pickName(f?.name, u.nurAnbieter ? null : u.name);
     const [eid, elabel] = issuerOf(name, f?.emittent);
     const tax = T.classify(name, { index: f?.index, klassen: A?.kl });
+    if (A?.misch) tax.klasse = "Multi-Asset";
     // Wertentwicklung: Anbieter-NAV vor LS-Kurs
     const z = f?.wertentwicklung?.zeitraeume;
     const navTag = f?.wertentwicklung?.stichtag || null, lxTag = lx?.perf?.stichtag || null;
