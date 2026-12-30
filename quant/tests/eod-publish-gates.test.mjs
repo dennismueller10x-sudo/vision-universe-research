@@ -49,7 +49,7 @@ test("EG2 · Die Vorfall-Tests sind Beobachtung, die Datenvertraege bleiben bloc
   for (const f of ["quant/tests/public-data-hygiene.test.mjs", "quant/tests/secrets.test.mjs",
                    "discover/tests/data.test.mjs", "discover/tests/klartext.test.mjs"]) assert.ok(integrity.includes(f), f);
   for (const s of ["verify-technical-data.mjs", "verify-discover-data.mjs", "assert-no-secrets.mjs",
-                   "assert-daily-lifecycle-health.mjs --strict", "assert-public-data-hygiene.mjs"]) {
+                   "assert-daily-lifecycle-health.mjs --strict", "assert-public-data-hygiene.mjs", "assert-no-mass-loss.mjs"]) {
     assert.ok(manifest.classes.POST_FETCH_DATA_INTEGRITY.scripts.some((x) => x.endsWith(s)), s);
     assert.ok(workflow.includes(s), "Integritaets-Skript fehlt im Workflow: " + s);
   }

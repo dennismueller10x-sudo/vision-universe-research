@@ -326,6 +326,11 @@ jobs:
       - name: Public-Data-Hygiene - nur der deklarierte Umfang, nur mit Grundlage
         run: node scripts/market/assert-public-data-hygiene.mjs
 
+      # Gehoert zu Gate B (30.12.2026, Lauf 52686743544: 361 Aktienseiten weg, kein Schritt rot): vergleicht den neuen Stand
+      # mit dem ausgecheckten (git HEAD) und verlangt die Herkunft der golden-preview-Reihen.
+      - name: Kein Massenverlust von Titeln, golden-preview mit Herkunft
+        run: node scripts/market/assert-no-mass-loss.mjs
+
       # Gate B: nur Pruefungen, die die neuen Daten gegen einen Datenvertrag
       # messen. Die uebrigen Testdateien liefen in Gate A auf demselben Code
       # gruen; sie laufen nach dem Commit als Gate C erneut.

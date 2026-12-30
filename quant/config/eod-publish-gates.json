@@ -31,7 +31,8 @@
         "scripts/discover/verify-discover-data.mjs",
         "scripts/market/assert-no-secrets.mjs",
         "scripts/market/assert-daily-lifecycle-health.mjs --strict",
-        "scripts/market/assert-public-data-hygiene.mjs"
+        "scripts/market/assert-public-data-hygiene.mjs",
+        "scripts/market/assert-no-mass-loss.mjs"
       ],
       "files": [
         "quant/tests/public-data-hygiene.test.mjs",
@@ -57,6 +58,11 @@
       ],
       "files": "ALL minus POST_FETCH_DATA_INTEGRITY"
     }
+  },
+  "massLoss": {
+    "maxLostInScope": 50,
+    "basis": "Groesster normaler Verlust je Lauf 17.10.-30.12.2026: 13 Titel im Umfang (55 von 57 Laeufen); Vorfall 30.12.: 394.",
+    "exception": null
   },
   "incident2": "08.-10.10.2026 (und 21.-24.09.): Gate A ruehrte die ganzen Suiten an und blieb rot an Tests, die entweder keinen Code des Marktlaufs pruefen (ti-ui, total-return-verification, canonical-total-return) oder den vom Vorabend erzeugten Datenstand lesen (return-series Golden Five, scale-gate SG1, market-signal-contract, product-services). 13 von 19 geplanten Laeufen 15.09.-12.10. ohne Veroeffentlichung; Discover stand bis zu drei Sitzungen still."
 }
