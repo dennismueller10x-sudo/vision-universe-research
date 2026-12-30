@@ -1,6 +1,6 @@
 {
   "job_id": "insights-2026-12-30-suleyman-sonderthema",
-  "purpose": "Insights 30.12.2026 Sonderthema: Mustafa Suleymans 15 KI-Vorhersagen für 2027 (Superintelligenz, humanoide Roboter, Rechenzentren). Owner-Wunsch 30.12.: neues Titelbild plus Magazin-Cover für Social Media. KI-Bild nach Skill insights-tageslauf Stufe 3 (dauerhafte Owner-Freigabe 10.11.2026), keine realen Personen, keine Logos, Limit 0,30 USD.",
+  "purpose": "Insights 30.12.2026 Sonderthema: Mustafa Suleymans 15 KI-Vorhersagen für 2027 (Superintelligenz, humanoide Roboter, Rechenzentren). Owner-Wunsch 30.12.: neues Titelbild plus Magazin-Cover für Social Media. KI-Bild nach Skill insights-tageslauf Stufe 3 (dauerhafte Owner-Freigabe 10.11.2026), keine realen Personen, keine Logos, Limit 0,30 USD. Zusätzlich Aufmacher für den Mittagslauf 30.12. (IonQ kommt in den S&P MidCap 400): IonQ stellt kein frei nutzbares Pressebild bereit, Wikimedia nur Gebäudefoto (Abruf gesperrt), darum KI-Bild einer Ionenfallen-Quantencomputer-Anlage ohne Logos und Personen.",
   "images": [
     {
       "id": "superintelligenz-roboter-rechenzentrum",
@@ -17,6 +17,14 @@
       "resolution": "2k",
       "negative_prompt": "text, letters, numbers, logo, watermark, brand name, emblem, flag, human face, recognizable person, cartoon, gloomy, horror, weapons",
       "prompt": "Vertical cover photograph for a premium finance magazine special issue about artificial intelligence in 2027. A sleek white humanoid robot with a smooth dark visor instead of a face stands small in the lower middle of a vast futuristic data center hall, seen from behind and slightly from the side, looking up. Rows of server racks with lime-green status lights rise on both sides. High above floats a huge luminous sphere woven from thousands of fine glowing neural network threads and nodes in vivid lime green (#c8f531), radiating light, thin green light streams flow down into the racks. The upper third of the image is a calm, deep charcoal-to-black gradient ceiling with soft haze (empty space for a masthead), the lower quarter is a calm dark polished floor (empty space for headline text). Dramatic but clean, high contrast, cinematic, high detail, photorealistic, no text, no logos."
+    },
+    {
+      "id": "ionenfalle-quantencomputer",
+      "model": "qwen-image-3",
+      "aspect_ratio": "16:9",
+      "resolution": "2k",
+      "negative_prompt": "text, letters, numbers, logo, watermark, brand name, emblem, flag, face, recognizable person, person, hands, cartoon, fantasy, gloomy",
+      "prompt": "Bright editorial photograph for a premium finance magazine: inside a clean modern quantum computing laboratory, a trapped-ion quantum computer system stands open, its central vacuum chamber with polished steel flanges and small viewports, around it a dense optical table with mirrors, lenses and fine laser beams in blue and violet, precise cabling, rack cabinets with small lime-green status lights in the background. Clean daylight and bright studio lighting, white and light grey surroundings, vivid lime-green accents, optimistic and clear, the scene fills the frame edge to edge, high detail, photorealistic, no text, no logos."
     }
   ]
 }
