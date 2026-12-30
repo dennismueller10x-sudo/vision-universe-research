@@ -44,7 +44,8 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: supertrader-st-hist-top5-${{ github.ref_name }}
+  # Diagnose liest nur: Teillaeufe mit verschiedener Methodenauswahl duerfen parallel rechnen; alle anderen Modi bleiben einzeln.
+  group: supertrader-st-hist-top5-${{ inputs.mode == 'diagnose' && inputs.diagnose_methods || 'alle' }}-${{ github.ref_name }}
   cancel-in-progress: false
 jobs:
   backtest:
