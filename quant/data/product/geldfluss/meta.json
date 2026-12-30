@@ -1,36 +1,53 @@
 {
  "schemaVersion": "geldfluss-1.1.0",
  "method": "geldfluss-m1",
- "generatedAt": "2026-12-29T05:02:06Z",
+ "generatedAt": "2026-12-30T05:02:07Z",
  "source": "SEC EDGAR XBRL (10-K, 20-F, 40-F, 10-Q): Rechenstruktur, Werte und Bezeichnungen der Berichte",
  "shardBy": "core/identity.js#shardKey",
  "rows": "rows/<shardKey>.json",
  "counts": {
-  "universe": 5266,
-  "withCik": 5251,
-  "withFlow": 3654,
-  "skipped": 1597,
-  "unchanged": 5020,
-  "rebuilt": 231,
+  "universe": 5263,
+  "withCik": 5248,
+  "withFlow": 3650,
+  "skipped": 1598,
+  "unchanged": 5016,
+  "rebuilt": 232,
   "errors": 0,
   "deferred": 0,
-  "requests": 5329,
-  "labelsWithoutGerman": 628,
-  "latestFilings": 5184,
-  "latestFilingsAnnual": 5023,
-  "latestFilingsQuarter": 4188
+  "requests": 5336,
+  "labelsWithoutGerman": 629,
+  "latestFilings": 5181,
+  "latestFilingsAnnual": 5020,
+  "latestFilingsQuarter": 4187
  },
  "validation": {
   "mode": "SEC-Frames",
-  "referenceValues": 83728,
+  "referenceValues": 83755,
   "tolerance": 0.02,
-  "removed": 0,
-  "mismatches": {}
+  "removed": 2,
+  "mismatches": {
+   "JOB": {
+    "end": "2025-09-30",
+    "art": "Umsatz",
+    "wert": 84686000,
+    "sec": [
+     96504000
+    ]
+   },
+   "TMS": {
+    "end": "2025-12-31",
+    "art": "Umsatz",
+    "wert": 8200259,
+    "sec": [
+     471567000
+    ]
+   }
+  }
  },
  "skippedReasons": {
   "keine Jahreswerte nach US-GAAP (z. B. IFRS-Bericht)": 546,
-  "Abgleich mit der SEC: Ergebnis weicht ab": 311,
-  "Abgleich mit der SEC: Umsatz weicht ab": 252,
+  "Abgleich mit der SEC: Ergebnis weicht ab": 310,
+  "Abgleich mit der SEC: Umsatz weicht ab": 254,
   "kein Jahresbericht (10-K, 20-F, 40-F)": 228,
   "keine Jahreswerte (kein 10-K nach US-GAAP)": 115,
   "keine Berechnungsstruktur im Bericht": 78,
@@ -2998,8 +3015,8 @@
   "DRUG": {
    "grund": "keine Jahreswerte nach US-GAAP (z. B. IFRS-Bericht)",
    "basis": {
-    "K0": "0001437749-25-038729",
-    "K2": "0001062993-23-023281"
+    "K0": "0001437749-26-040830",
+    "K2": "0001062993-24-021301"
    }
   },
   "DRVN": {
@@ -5389,6 +5406,13 @@
   "JMKE": {
    "grund": "kein Jahresbericht (10-K, 20-F, 40-F)",
    "basis": {}
+  },
+  "JOB": {
+   "grund": "Abgleich mit der SEC: Umsatz weicht ab",
+   "basis": {
+    "K0": "0001477932-26-007796",
+    "K2": "0001477932-24-008212"
+   }
   },
   "JONE": {
    "grund": "kein Jahresbericht (10-K, 20-F, 40-F)",
@@ -8403,14 +8427,6 @@
    "grund": "kein Jahresbericht (10-K, 20-F, 40-F)",
    "basis": {}
   },
-  "RIME": {
-   "grund": "Abgleich mit der SEC: Ergebnis weicht ab",
-   "basis": {
-    "K0": "0001493152-26-014724",
-    "K2": "0001493152-23-024594",
-    "Q": "0001493152-26-052447"
-   }
-  },
   "RIO": {
    "grund": "keine Jahreswerte nach US-GAAP (z. B. IFRS-Bericht)",
    "basis": {
@@ -9853,6 +9869,13 @@
     "K0": "0001104659-26-015668",
     "K2": "0001558370-24-000914",
     "Q": "0001104659-26-113028"
+   }
+  },
+  "TMS": {
+   "grund": "Abgleich mit der SEC: Umsatz weicht ab",
+   "basis": {
+    "K0": "0001213900-26-036511",
+    "Q": "0002048951-26-000041"
    }
   },
   "TNMG": {
@@ -11363,6 +11386,7 @@
   "Loss On Remeasurement Of Contract Asset For Digital Currency Receipt",
   "Loss from bad debt",
   "Loss from investment disposal",
+  "Loss on excess fair value of exercised warrants",
   "Loss on extinguishment of liabilities",
   "Loss on issuance of preferred shares and liability-classified warrants",
   "Machining Services Member",
