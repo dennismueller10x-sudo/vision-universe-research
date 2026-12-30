@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T06:49:57.786Z",
+  "generatedAt": "2026-12-30T11:00:01.359Z",
   "gate": "FULL_UNIVERSE",
   "universeSource": "SECURITY_MASTER",
   "universeFile": "quant/data/market/security-master/eligibility.json",
@@ -21,28 +21,28 @@
   },
   "run": {
     "source": "github-actions",
-    "runId": "52686743544",
-    "commit": "0fd1bae291c47546fed3310c6292308363de23ab",
-    "runtimeMs": 50489,
-    "msPerSymbol": 10
+    "runId": "52725440814",
+    "commit": "fbc8559ac13ecb5a7f030188c96cdf7a1c109dd3",
+    "runtimeMs": 16816,
+    "msPerSymbol": 3
   },
   "redistribution": {
     "priceLevels": "WITHHELD",
     "note": "Absolute Kursniveaus (SMA-Werte, 52-Wochen-Hoch/Tief, letzter Kurs) sind Anbieterkurse und bleiben in der Arbeitsablage. Ausgeliefert werden Zustaende, Abstaende und Renditen."
   },
-  "universeSize": 5743,
-  "evaluable": 5287,
-  "notEvaluable": 456,
+  "universeSize": 5739,
+  "evaluable": 5674,
+  "notEvaluable": 65,
   "note": "Jede Frage traegt drei Zahlen: Treffer, Nichttreffer und nicht entscheidbar. Die dritte ist die wichtigste - ohne sie liest sich eine Luecke wie ein Befund.",
   "questions": [
     {
       "id": "aboveSMA20",
       "label": "Alle Aktien ueber SMA20",
       "kind": "boolean",
-      "matched": 2398,
-      "notMatched": 2889,
+      "matched": 2591,
+      "notMatched": 3083,
       "notEvaluable": 0,
-      "evaluatedOf": 5287,
+      "evaluatedOf": 5674,
       "tickers": [
         "A",
         "AACI",
@@ -58,6 +58,7 @@
         "ABEO",
         "ABG",
         "ABM",
+        "ABT",
         "ABVX",
         "ACAD",
         "ACB",
@@ -75,6 +76,7 @@
         "ADAMN",
         "ADC",
         "ADEA",
+        "ADI",
         "ADIG",
         "ADMA",
         "ADNT",
@@ -87,13 +89,11 @@
         "AEG",
         "AEMD",
         "AEON",
+        "AEP",
         "AER",
         "AESI",
         "AEXA",
-        "AEYE",
-        "AFCG",
-        "AFRM",
-        "AFYA"
+        "AEYE"
       ],
       "tickersTruncated": true,
       "notEvaluableSample": [],
@@ -103,10 +103,10 @@
       "id": "aboveSMA50",
       "label": "Alle Aktien ueber SMA50",
       "kind": "boolean",
-      "matched": 1913,
-      "notMatched": 3374,
+      "matched": 2044,
+      "notMatched": 3630,
       "notEvaluable": 0,
-      "evaluatedOf": 5287,
+      "evaluatedOf": 5674,
       "tickers": [
         "A",
         "AACI",
@@ -120,6 +120,7 @@
         "ABG",
         "ABM",
         "ABNB",
+        "ABT",
         "ABVC",
         "ACAA",
         "ACCS",
@@ -156,8 +157,7 @@
         "AGNCN",
         "AGNCO",
         "AGNCP",
-        "AGNCZ",
-        "AGX"
+        "AGNCZ"
       ],
       "tickersTruncated": true,
       "notEvaluableSample": [],
@@ -167,10 +167,10 @@
       "id": "aboveSMA100",
       "label": "Alle Aktien ueber SMA100",
       "kind": "boolean",
-      "matched": 1607,
-      "notMatched": 3639,
+      "matched": 1735,
+      "notMatched": 3898,
       "notEvaluable": 41,
-      "evaluatedOf": 5287,
+      "evaluatedOf": 5674,
       "tickers": [
         "A",
         "AACI",
@@ -185,6 +185,7 @@
         "ABLV",
         "ABM",
         "ABNB",
+        "ABT",
         "ABVC",
         "ACAA",
         "ACCO",
@@ -210,6 +211,7 @@
         "AEHL",
         "AEMD",
         "AEO",
+        "AEP",
         "AER",
         "AERT",
         "AEYE",
@@ -219,9 +221,7 @@
         "AGNCM",
         "AGNCN",
         "AGNCO",
-        "AGNCP",
-        "AGNCZ",
-        "AHCO"
+        "AGNCP"
       ],
       "tickersTruncated": true,
       "notEvaluableSample": [
@@ -242,10 +242,10 @@
       "id": "aboveSMA200",
       "label": "Alle Aktien ueber SMA200",
       "kind": "boolean",
-      "matched": 1518,
-      "notMatched": 3514,
-      "notEvaluable": 255,
-      "evaluatedOf": 5287,
+      "matched": 1646,
+      "notMatched": 3774,
+      "notEvaluable": 254,
+      "evaluatedOf": 5674,
       "tickers": [
         "A",
         "AAMI",
@@ -257,6 +257,7 @@
         "ABM",
         "ABNB",
         "ABSI",
+        "ABT",
         "ACB",
         "ACCO",
         "ACEL",
@@ -290,13 +291,12 @@
         "AGNCN",
         "AGNCO",
         "AGNCP",
+        "AGYS",
         "AHR",
+        "AIG",
         "AII",
         "AIIA",
-        "AIRI",
-        "AIRT",
-        "AIZ",
-        "AJG"
+        "AIRI"
       ],
       "tickersTruncated": true,
       "notEvaluableSample": [
@@ -317,15 +317,16 @@
       "id": "aboveSMA20And50And200",
       "label": "Ueber SMA20 und SMA50 und SMA200",
       "kind": "boolean",
-      "matched": 908,
-      "notMatched": 4124,
-      "notEvaluable": 255,
-      "evaluatedOf": 5287,
+      "matched": 983,
+      "notMatched": 4437,
+      "notEvaluable": 254,
+      "evaluatedOf": 5674,
       "tickers": [
         "A",
         "ABBV",
         "ABG",
         "ABM",
+        "ABT",
         "ACHC",
         "ADC",
         "ADMA",
@@ -355,6 +356,7 @@
         "ALEC",
         "ALF",
         "ALKS",
+        "ALL",
         "ALL-P-J",
         "ALLT",
         "ALOV",
@@ -363,15 +365,13 @@
         "ALUB",
         "AMBP",
         "AMC",
+        "AME",
+        "AMGN",
         "AMH",
         "AMPH",
         "AMPL",
         "AMRX",
-        "AMT",
-        "AMX",
-        "AMZN",
-        "ANET",
-        "ANF"
+        "AMT"
       ],
       "tickersTruncated": true,
       "notEvaluableSample": [
@@ -392,15 +392,16 @@
       "id": "aboveAllSMA",
       "label": "Ueber allen vier Durchschnitten",
       "kind": "boolean",
-      "matched": 872,
-      "notMatched": 4160,
-      "notEvaluable": 255,
-      "evaluatedOf": 5287,
+      "matched": 944,
+      "notMatched": 4476,
+      "notEvaluable": 254,
+      "evaluatedOf": 5674,
       "tickers": [
         "A",
         "ABBV",
         "ABG",
         "ABM",
+        "ABT",
         "ACHC",
         "ADC",
         "ADMA",
@@ -430,6 +431,7 @@
         "ALEC",
         "ALF",
         "ALKS",
+        "ALL",
         "ALL-P-J",
         "ALLT",
         "ALOV",
@@ -437,16 +439,14 @@
         "ALTG",
         "ALUB",
         "AMC",
+        "AME",
+        "AMGN",
         "AMH",
         "AMPH",
         "AMPL",
         "AMRX",
         "AMT",
-        "AMX",
-        "AMZN",
-        "ANET",
-        "ANF",
-        "ANGX"
+        "AMX"
       ],
       "tickersTruncated": true,
       "notEvaluableSample": [
@@ -467,21 +467,23 @@
       "id": "newHigh52w",
       "label": "Neue 52-Wochen-Hochs",
       "kind": "boolean",
-      "matched": 74,
-      "notMatched": 4857,
-      "notEvaluable": 356,
-      "evaluatedOf": 5287,
+      "matched": 79,
+      "notMatched": 5240,
+      "notEvaluable": 355,
+      "evaluatedOf": 5674,
       "tickers": [
         "ANET",
         "APXT",
         "ASC",
         "ATEN",
+        "AXGN",
         "BATRA",
         "BATRK",
         "BLUW",
         "BMBL",
         "CHEC",
         "CLMB",
+        "CMBT",
         "COKE",
         "CRAQ",
         "CSCO",
@@ -497,12 +499,12 @@
         "FIGX",
         "FTNT",
         "GCL",
+        "GEN",
         "GRVY",
         "GSRF",
         "GTN",
         "HAE",
         "INAC",
-        "KOYN",
         "LATA",
         "LCCC",
         "LWAC",
@@ -519,9 +521,7 @@
         "PANW",
         "PBA",
         "PCAP",
-        "PLMR",
-        "PLUS",
-        "PMTR"
+        "PLMR"
       ],
       "tickersTruncated": true,
       "notEvaluableSample": [
@@ -542,10 +542,10 @@
       "id": "within5PctOf52wHigh",
       "label": "Innerhalb 5 % vom 52-Wochen-Hoch",
       "kind": "boolean",
-      "matched": 385,
-      "notMatched": 4546,
-      "notEvaluable": 356,
-      "evaluatedOf": 5287,
+      "matched": 419,
+      "notMatched": 4900,
+      "notEvaluable": 355,
+      "evaluatedOf": 5674,
       "tickers": [
         "A",
         "AAPL",
@@ -567,6 +567,7 @@
         "ALL-P-B",
         "ALL-P-J",
         "AMC",
+        "AMGN",
         "AMH",
         "AMPH",
         "AMT",
@@ -583,6 +584,7 @@
         "AVPT",
         "AWK",
         "AWX",
+        "AXGN",
         "AXTA",
         "AZTA",
         "BAH",
@@ -592,11 +594,9 @@
         "BCO",
         "BCSS",
         "BDCI",
+        "BDX",
         "BEAG",
-        "BIIB",
-        "BIP",
-        "BIXI",
-        "BLUW"
+        "BEP"
       ],
       "tickersTruncated": true,
       "notEvaluableSample": [
@@ -617,10 +617,10 @@
       "id": "volumeBreakout",
       "label": "Volumen-Ausbruch (Tagesvolumen >= 2x 20-Tage-Mittel)",
       "kind": "boolean",
-      "matched": 275,
-      "notMatched": 5005,
-      "notEvaluable": 7,
-      "evaluatedOf": 5287,
+      "matched": 289,
+      "notMatched": 5379,
+      "notEvaluable": 6,
+      "evaluatedOf": 5674,
       "tickers": [
         "ABUS",
         "ACTU",
@@ -653,6 +653,7 @@
         "BAK",
         "BCV-P-A",
         "BDAI",
+        "BEP",
         "BGMS",
         "BGSI",
         "BHM",
@@ -668,10 +669,9 @@
         "BWLP",
         "BXBL",
         "BYFC",
+        "CAPS",
         "CAR",
-        "CCZ",
-        "CDLX",
-        "CDR-P-C"
+        "CCZ"
       ],
       "tickersTruncated": true,
       "notEvaluableSample": [
@@ -679,7 +679,6 @@
         "BIP-P-A",
         "BIP-P-B",
         "DINE",
-        "KOYN",
         "LMNX",
         "LQ"
       ],
@@ -691,8 +690,8 @@
       "kind": "ranked",
       "direction": "desc",
       "metric": "returns.12M",
-      "evaluated": 4371,
-      "notEvaluable": 251,
+      "evaluated": 4719,
+      "notEvaluable": 250,
       "quarantined": [
         {
           "ticker": "AXG",
@@ -887,6 +886,24 @@
           ]
         },
         {
+          "ticker": "INVZ",
+          "value": -0.993893,
+          "reasons": [
+            {
+              "metric": "volatility20d",
+              "reason": "IMPLAUSIBLE_VALUE",
+              "value": 11.708991,
+              "bound": 5
+            },
+            {
+              "metric": "volatility60d",
+              "reason": "IMPLAUSIBLE_VALUE",
+              "value": 6.900023,
+              "bound": 5
+            }
+          ]
+        },
+        {
           "ticker": "IVA",
           "value": -0.849062,
           "reasons": [
@@ -967,6 +984,18 @@
               "reason": "IMPLAUSIBLE_VALUE",
               "value": 15.13079,
               "bound": 10
+            }
+          ]
+        },
+        {
+          "ticker": "NXXT",
+          "value": -0.994303,
+          "reasons": [
+            {
+              "metric": "volatility60d",
+              "reason": "IMPLAUSIBLE_VALUE",
+              "value": 7.229431,
+              "bound": 5
             }
           ]
         },
@@ -1061,6 +1090,18 @@
           ]
         },
         {
+          "ticker": "SMX",
+          "value": -0.99997,
+          "reasons": [
+            {
+              "metric": "relativeStrength.12M",
+              "reason": "IMPLAUSIBLE_VALUE",
+              "value": -10.47013,
+              "bound": 10
+            }
+          ]
+        },
+        {
           "ticker": "TROO",
           "value": -0.826995,
           "reasons": [
@@ -1081,6 +1122,18 @@
               "reason": "IMPLAUSIBLE_VALUE",
               "value": 6.196054,
               "bound": 5
+            }
+          ]
+        },
+        {
+          "ticker": "XXII",
+          "value": -0.999991,
+          "reasons": [
+            {
+              "metric": "relativeStrength.12M",
+              "reason": "IMPLAUSIBLE_VALUE",
+              "value": -11.712328,
+              "bound": 10
             }
           ]
         },
@@ -1115,19 +1168,19 @@
           ]
         }
       ],
-      "quarantinedCount": 30,
+      "quarantinedCount": 34,
       "rankingHygiene": {
         "version": "ranking-hygiene-2.0.0",
         "policy": "Quarantine is applied to every full-universe row before sorting and top-K; raw factor rows remain unchanged."
       },
-      "evaluatedOf": 4652,
+      "evaluatedOf": 5003,
       "population": {
         "rule": "ranking-population-1.0.0",
         "rankable": [
           "EQUITY_COMMON",
           "ADR"
         ],
-        "notRanked": 635
+        "notRanked": 671
       },
       "top": [
         {
@@ -1350,7 +1403,7 @@
       "kind": "ranked",
       "direction": "desc",
       "metric": "returns.6M",
-      "evaluated": 4553,
+      "evaluated": 4900,
       "notEvaluable": 69,
       "quarantined": [
         {
@@ -1546,6 +1599,24 @@
           ]
         },
         {
+          "ticker": "INVZ",
+          "value": -0.992348,
+          "reasons": [
+            {
+              "metric": "volatility20d",
+              "reason": "IMPLAUSIBLE_VALUE",
+              "value": 11.708991,
+              "bound": 5
+            },
+            {
+              "metric": "volatility60d",
+              "reason": "IMPLAUSIBLE_VALUE",
+              "value": 6.900023,
+              "bound": 5
+            }
+          ]
+        },
+        {
           "ticker": "IVA",
           "value": -0.821111,
           "reasons": [
@@ -1626,6 +1697,18 @@
               "reason": "IMPLAUSIBLE_VALUE",
               "value": 15.13079,
               "bound": 10
+            }
+          ]
+        },
+        {
+          "ticker": "NXXT",
+          "value": -0.974298,
+          "reasons": [
+            {
+              "metric": "volatility60d",
+              "reason": "IMPLAUSIBLE_VALUE",
+              "value": 7.229431,
+              "bound": 5
             }
           ]
         },
@@ -1720,6 +1803,18 @@
           ]
         },
         {
+          "ticker": "SMX",
+          "value": -0.941024,
+          "reasons": [
+            {
+              "metric": "relativeStrength.12M",
+              "reason": "IMPLAUSIBLE_VALUE",
+              "value": -10.47013,
+              "bound": 10
+            }
+          ]
+        },
+        {
           "ticker": "TROO",
           "value": -0.864268,
           "reasons": [
@@ -1740,6 +1835,18 @@
               "reason": "IMPLAUSIBLE_VALUE",
               "value": 6.196054,
               "bound": 5
+            }
+          ]
+        },
+        {
+          "ticker": "XXII",
+          "value": -0.999434,
+          "reasons": [
+            {
+              "metric": "relativeStrength.12M",
+              "reason": "IMPLAUSIBLE_VALUE",
+              "value": -11.712328,
+              "bound": 10
             }
           ]
         },
@@ -1774,19 +1881,19 @@
           ]
         }
       ],
-      "quarantinedCount": 30,
+      "quarantinedCount": 34,
       "rankingHygiene": {
         "version": "ranking-hygiene-2.0.0",
         "policy": "Quarantine is applied to every full-universe row before sorting and top-K; raw factor rows remain unchanged."
       },
-      "evaluatedOf": 4652,
+      "evaluatedOf": 5003,
       "population": {
         "rule": "ranking-population-1.0.0",
         "rankable": [
           "EQUITY_COMMON",
           "ADR"
         ],
-        "notRanked": 635
+        "notRanked": 671
       },
       "top": [
         {
@@ -2009,8 +2116,8 @@
       "kind": "ranked",
       "direction": "desc",
       "metric": "return12M1M",
-      "evaluated": 4371,
-      "notEvaluable": 251,
+      "evaluated": 4719,
+      "notEvaluable": 250,
       "quarantined": [
         {
           "ticker": "AXG",
@@ -2205,6 +2312,24 @@
           ]
         },
         {
+          "ticker": "INVZ",
+          "value": -0.858671,
+          "reasons": [
+            {
+              "metric": "volatility20d",
+              "reason": "IMPLAUSIBLE_VALUE",
+              "value": 11.708991,
+              "bound": 5
+            },
+            {
+              "metric": "volatility60d",
+              "reason": "IMPLAUSIBLE_VALUE",
+              "value": 6.900023,
+              "bound": 5
+            }
+          ]
+        },
+        {
           "ticker": "IVA",
           "value": -0.191964,
           "reasons": [
@@ -2285,6 +2410,18 @@
               "reason": "IMPLAUSIBLE_VALUE",
               "value": 15.13079,
               "bound": 10
+            }
+          ]
+        },
+        {
+          "ticker": "NXXT",
+          "value": -0.992405,
+          "reasons": [
+            {
+              "metric": "volatility60d",
+              "reason": "IMPLAUSIBLE_VALUE",
+              "value": 7.229431,
+              "bound": 5
             }
           ]
         },
@@ -2379,6 +2516,18 @@
           ]
         },
         {
+          "ticker": "SMX",
+          "value": -0.99997,
+          "reasons": [
+            {
+              "metric": "relativeStrength.12M",
+              "reason": "IMPLAUSIBLE_VALUE",
+              "value": -10.47013,
+              "bound": 10
+            }
+          ]
+        },
+        {
           "ticker": "TROO",
           "value": -0.217617,
           "reasons": [
@@ -2399,6 +2548,18 @@
               "reason": "IMPLAUSIBLE_VALUE",
               "value": 6.196054,
               "bound": 5
+            }
+          ]
+        },
+        {
+          "ticker": "XXII",
+          "value": -0.999981,
+          "reasons": [
+            {
+              "metric": "relativeStrength.12M",
+              "reason": "IMPLAUSIBLE_VALUE",
+              "value": -11.712328,
+              "bound": 10
             }
           ]
         },
@@ -2433,19 +2594,19 @@
           ]
         }
       ],
-      "quarantinedCount": 30,
+      "quarantinedCount": 34,
       "rankingHygiene": {
         "version": "ranking-hygiene-2.0.0",
         "policy": "Quarantine is applied to every full-universe row before sorting and top-K; raw factor rows remain unchanged."
       },
-      "evaluatedOf": 4652,
+      "evaluatedOf": 5003,
       "population": {
         "rule": "ranking-population-1.0.0",
         "rankable": [
           "EQUITY_COMMON",
           "ADR"
         ],
-        "notRanked": 635
+        "notRanked": 671
       },
       "top": [
         {
@@ -2613,6 +2774,10 @@
           "value": 1.679272
         },
         {
+          "ticker": "NCPL",
+          "value": 1.644607
+        },
+        {
           "ticker": "IBRX",
           "value": 1.616822
         },
@@ -2643,10 +2808,6 @@
         {
           "ticker": "BAND",
           "value": 1.521053
-        },
-        {
-          "ticker": "IOVA",
-          "value": 1.498246
         }
       ],
       "notEvaluableSample": [
@@ -2668,8 +2829,8 @@
       "kind": "ranked",
       "direction": "desc",
       "metric": "relativeStrength.12M",
-      "evaluated": 4371,
-      "notEvaluable": 251,
+      "evaluated": 4719,
+      "notEvaluable": 250,
       "quarantined": [
         {
           "ticker": "AXG",
@@ -2864,6 +3025,24 @@
           ]
         },
         {
+          "ticker": "INVZ",
+          "value": -5.162751,
+          "reasons": [
+            {
+              "metric": "volatility20d",
+              "reason": "IMPLAUSIBLE_VALUE",
+              "value": 11.708991,
+              "bound": 5
+            },
+            {
+              "metric": "volatility60d",
+              "reason": "IMPLAUSIBLE_VALUE",
+              "value": 6.900023,
+              "bound": 5
+            }
+          ]
+        },
+        {
           "ticker": "IVA",
           "value": -1.955346,
           "reasons": [
@@ -2944,6 +3123,18 @@
               "reason": "IMPLAUSIBLE_VALUE",
               "value": 15.13079,
               "bound": 10
+            }
+          ]
+        },
+        {
+          "ticker": "NXXT",
+          "value": -5.232301,
+          "reasons": [
+            {
+              "metric": "volatility60d",
+              "reason": "IMPLAUSIBLE_VALUE",
+              "value": 7.229431,
+              "bound": 5
             }
           ]
         },
@@ -3038,6 +3229,18 @@
           ]
         },
         {
+          "ticker": "SMX",
+          "value": -10.47013,
+          "reasons": [
+            {
+              "metric": "relativeStrength.12M",
+              "reason": "IMPLAUSIBLE_VALUE",
+              "value": -10.47013,
+              "bound": 10
+            }
+          ]
+        },
+        {
           "ticker": "TROO",
           "value": -1.81889,
           "reasons": [
@@ -3058,6 +3261,18 @@
               "reason": "IMPLAUSIBLE_VALUE",
               "value": 6.196054,
               "bound": 5
+            }
+          ]
+        },
+        {
+          "ticker": "XXII",
+          "value": -11.712328,
+          "reasons": [
+            {
+              "metric": "relativeStrength.12M",
+              "reason": "IMPLAUSIBLE_VALUE",
+              "value": -11.712328,
+              "bound": 10
             }
           ]
         },
@@ -3092,19 +3307,19 @@
           ]
         }
       ],
-      "quarantinedCount": 30,
+      "quarantinedCount": 34,
       "rankingHygiene": {
         "version": "ranking-hygiene-2.0.0",
         "policy": "Quarantine is applied to every full-universe row before sorting and top-K; raw factor rows remain unchanged."
       },
-      "evaluatedOf": 4652,
+      "evaluatedOf": 5003,
       "population": {
         "rule": "ranking-population-1.0.0",
         "rankable": [
           "EQUITY_COMMON",
           "ADR"
         ],
-        "notRanked": 635
+        "notRanked": 671
       },
       "top": [
         {
@@ -3327,7 +3542,7 @@
       "kind": "ranked",
       "direction": "desc",
       "metric": "momentumAcceleration",
-      "evaluated": 4621,
+      "evaluated": 4968,
       "notEvaluable": 1,
       "quarantined": [
         {
@@ -3523,6 +3738,24 @@
           ]
         },
         {
+          "ticker": "INVZ",
+          "value": -0.628604,
+          "reasons": [
+            {
+              "metric": "volatility20d",
+              "reason": "IMPLAUSIBLE_VALUE",
+              "value": 11.708991,
+              "bound": 5
+            },
+            {
+              "metric": "volatility60d",
+              "reason": "IMPLAUSIBLE_VALUE",
+              "value": 6.900023,
+              "bound": 5
+            }
+          ]
+        },
+        {
           "ticker": "IVA",
           "value": -0.548381,
           "reasons": [
@@ -3603,6 +3836,18 @@
               "reason": "IMPLAUSIBLE_VALUE",
               "value": 15.13079,
               "bound": 10
+            }
+          ]
+        },
+        {
+          "ticker": "NXXT",
+          "value": 0.048622,
+          "reasons": [
+            {
+              "metric": "volatility60d",
+              "reason": "IMPLAUSIBLE_VALUE",
+              "value": 7.229431,
+              "bound": 5
             }
           ]
         },
@@ -3697,6 +3942,18 @@
           ]
         },
         {
+          "ticker": "SMX",
+          "value": 0.293998,
+          "reasons": [
+            {
+              "metric": "relativeStrength.12M",
+              "reason": "IMPLAUSIBLE_VALUE",
+              "value": -10.47013,
+              "bound": 10
+            }
+          ]
+        },
+        {
           "ticker": "TROO",
           "value": -0.512187,
           "reasons": [
@@ -3717,6 +3974,18 @@
               "reason": "IMPLAUSIBLE_VALUE",
               "value": 6.196054,
               "bound": 5
+            }
+          ]
+        },
+        {
+          "ticker": "XXII",
+          "value": -0.200297,
+          "reasons": [
+            {
+              "metric": "relativeStrength.12M",
+              "reason": "IMPLAUSIBLE_VALUE",
+              "value": -11.712328,
+              "bound": 10
             }
           ]
         },
@@ -3751,19 +4020,19 @@
           ]
         }
       ],
-      "quarantinedCount": 30,
+      "quarantinedCount": 34,
       "rankingHygiene": {
         "version": "ranking-hygiene-2.0.0",
         "policy": "Quarantine is applied to every full-universe row before sorting and top-K; raw factor rows remain unchanged."
       },
-      "evaluatedOf": 4652,
+      "evaluatedOf": 5003,
       "population": {
         "rule": "ranking-population-1.0.0",
         "rankable": [
           "EQUITY_COMMON",
           "ADR"
         ],
-        "notRanked": 635
+        "notRanked": 671
       },
       "top": [
         {
@@ -3777,6 +4046,10 @@
         {
           "ticker": "DFSC",
           "value": 2.238595
+        },
+        {
+          "ticker": "ARAY",
+          "value": 2.050065
         },
         {
           "ticker": "RPGL",
@@ -3837,6 +4110,10 @@
         {
           "ticker": "SIF",
           "value": 1.022361
+        },
+        {
+          "ticker": "PPCB",
+          "value": 1.015676
         },
         {
           "ticker": "RFL",
@@ -3957,14 +4234,6 @@
         {
           "ticker": "DTSS",
           "value": 0.681237
-        },
-        {
-          "ticker": "MOD",
-          "value": 0.674608
-        },
-        {
-          "ticker": "TEAD",
-          "value": 0.671891
         }
       ],
       "notEvaluableSample": [
@@ -3977,7 +4246,7 @@
       "kind": "ranked",
       "direction": "desc",
       "metric": "volatility60d",
-      "evaluated": 4621,
+      "evaluated": 4968,
       "notEvaluable": 1,
       "quarantined": [
         {
@@ -4173,6 +4442,24 @@
           ]
         },
         {
+          "ticker": "INVZ",
+          "value": 6.900023,
+          "reasons": [
+            {
+              "metric": "volatility20d",
+              "reason": "IMPLAUSIBLE_VALUE",
+              "value": 11.708991,
+              "bound": 5
+            },
+            {
+              "metric": "volatility60d",
+              "reason": "IMPLAUSIBLE_VALUE",
+              "value": 6.900023,
+              "bound": 5
+            }
+          ]
+        },
+        {
           "ticker": "IVA",
           "value": 3.659946,
           "reasons": [
@@ -4253,6 +4540,18 @@
               "reason": "IMPLAUSIBLE_VALUE",
               "value": 15.13079,
               "bound": 10
+            }
+          ]
+        },
+        {
+          "ticker": "NXXT",
+          "value": 7.229431,
+          "reasons": [
+            {
+              "metric": "volatility60d",
+              "reason": "IMPLAUSIBLE_VALUE",
+              "value": 7.229431,
+              "bound": 5
             }
           ]
         },
@@ -4347,6 +4646,18 @@
           ]
         },
         {
+          "ticker": "SMX",
+          "value": 3.789505,
+          "reasons": [
+            {
+              "metric": "relativeStrength.12M",
+              "reason": "IMPLAUSIBLE_VALUE",
+              "value": -10.47013,
+              "bound": 10
+            }
+          ]
+        },
+        {
           "ticker": "TROO",
           "value": 4.258351,
           "reasons": [
@@ -4367,6 +4678,18 @@
               "reason": "IMPLAUSIBLE_VALUE",
               "value": 6.196054,
               "bound": 5
+            }
+          ]
+        },
+        {
+          "ticker": "XXII",
+          "value": 2.727276,
+          "reasons": [
+            {
+              "metric": "relativeStrength.12M",
+              "reason": "IMPLAUSIBLE_VALUE",
+              "value": -11.712328,
+              "bound": 10
             }
           ]
         },
@@ -4401,19 +4724,19 @@
           ]
         }
       ],
-      "quarantinedCount": 30,
+      "quarantinedCount": 34,
       "rankingHygiene": {
         "version": "ranking-hygiene-2.0.0",
         "policy": "Quarantine is applied to every full-universe row before sorting and top-K; raw factor rows remain unchanged."
       },
-      "evaluatedOf": 4652,
+      "evaluatedOf": 5003,
       "population": {
         "rule": "ranking-population-1.0.0",
         "rankable": [
           "EQUITY_COMMON",
           "ADR"
         ],
-        "notRanked": 635
+        "notRanked": 671
       },
       "top": [
         {
@@ -4493,6 +4816,10 @@
           "value": 3.282675
         },
         {
+          "ticker": "CRIS",
+          "value": 3.276929
+        },
+        {
           "ticker": "BMGL",
           "value": 3.253848
         },
@@ -4501,8 +4828,16 @@
           "value": 3.230643
         },
         {
+          "ticker": "JAGX",
+          "value": 3.204473
+        },
+        {
           "ticker": "TWG",
           "value": 3.185463
+        },
+        {
+          "ticker": "NCPL",
+          "value": 3.16872
         },
         {
           "ticker": "NXAT",
@@ -4515,6 +4850,10 @@
         {
           "ticker": "CAPR",
           "value": 3.052583
+        },
+        {
+          "ticker": "GCTK",
+          "value": 3.047224
         },
         {
           "ticker": "ESLA",
@@ -4549,6 +4888,10 @@
           "value": 2.886251
         },
         {
+          "ticker": "VGAS",
+          "value": 2.852975
+        },
+        {
           "ticker": "AEHL",
           "value": 2.835706
         },
@@ -4569,6 +4912,10 @@
           "value": 2.817589
         },
         {
+          "ticker": "MYND",
+          "value": 2.81712
+        },
+        {
           "ticker": "BDRX",
           "value": 2.811521
         },
@@ -4581,40 +4928,16 @@
           "value": 2.786997
         },
         {
+          "ticker": "OLB",
+          "value": 2.781299
+        },
+        {
           "ticker": "OLOX",
           "value": 2.777073
         },
         {
           "ticker": "SGLY",
           "value": 2.731807
-        },
-        {
-          "ticker": "YAAS",
-          "value": 2.724151
-        },
-        {
-          "ticker": "SLGL",
-          "value": 2.72275
-        },
-        {
-          "ticker": "PMN",
-          "value": 2.719788
-        },
-        {
-          "ticker": "GNLN",
-          "value": 2.715271
-        },
-        {
-          "ticker": "EUDA",
-          "value": 2.703188
-        },
-        {
-          "ticker": "VEEA",
-          "value": 2.700484
-        },
-        {
-          "ticker": "CABA",
-          "value": 2.680566
         }
       ],
       "notEvaluableSample": [
@@ -4627,7 +4950,7 @@
       "kind": "ranked",
       "direction": "asc",
       "metric": "volatility60d",
-      "evaluated": 4621,
+      "evaluated": 4968,
       "notEvaluable": 1,
       "quarantined": [
         {
@@ -4823,6 +5146,24 @@
           ]
         },
         {
+          "ticker": "INVZ",
+          "value": 6.900023,
+          "reasons": [
+            {
+              "metric": "volatility20d",
+              "reason": "IMPLAUSIBLE_VALUE",
+              "value": 11.708991,
+              "bound": 5
+            },
+            {
+              "metric": "volatility60d",
+              "reason": "IMPLAUSIBLE_VALUE",
+              "value": 6.900023,
+              "bound": 5
+            }
+          ]
+        },
+        {
           "ticker": "IVA",
           "value": 3.659946,
           "reasons": [
@@ -4903,6 +5244,18 @@
               "reason": "IMPLAUSIBLE_VALUE",
               "value": 15.13079,
               "bound": 10
+            }
+          ]
+        },
+        {
+          "ticker": "NXXT",
+          "value": 7.229431,
+          "reasons": [
+            {
+              "metric": "volatility60d",
+              "reason": "IMPLAUSIBLE_VALUE",
+              "value": 7.229431,
+              "bound": 5
             }
           ]
         },
@@ -4997,6 +5350,18 @@
           ]
         },
         {
+          "ticker": "SMX",
+          "value": 3.789505,
+          "reasons": [
+            {
+              "metric": "relativeStrength.12M",
+              "reason": "IMPLAUSIBLE_VALUE",
+              "value": -10.47013,
+              "bound": 10
+            }
+          ]
+        },
+        {
           "ticker": "TROO",
           "value": 4.258351,
           "reasons": [
@@ -5017,6 +5382,18 @@
               "reason": "IMPLAUSIBLE_VALUE",
               "value": 6.196054,
               "bound": 5
+            }
+          ]
+        },
+        {
+          "ticker": "XXII",
+          "value": 2.727276,
+          "reasons": [
+            {
+              "metric": "relativeStrength.12M",
+              "reason": "IMPLAUSIBLE_VALUE",
+              "value": -11.712328,
+              "bound": 10
             }
           ]
         },
@@ -5051,19 +5428,19 @@
           ]
         }
       ],
-      "quarantinedCount": 30,
+      "quarantinedCount": 34,
       "rankingHygiene": {
         "version": "ranking-hygiene-2.0.0",
         "policy": "Quarantine is applied to every full-universe row before sorting and top-K; raw factor rows remain unchanged."
       },
-      "evaluatedOf": 4652,
+      "evaluatedOf": 5003,
       "population": {
         "rule": "ranking-population-1.0.0",
         "rankable": [
           "EQUITY_COMMON",
           "ADR"
         ],
-        "notRanked": 635
+        "notRanked": 671
       },
       "top": [
         {
@@ -5277,8 +5654,8 @@
       "kind": "ranked",
       "direction": "desc",
       "metric": "distanceTo52wHigh",
-      "evaluated": 4371,
-      "notEvaluable": 251,
+      "evaluated": 4719,
+      "notEvaluable": 250,
       "quarantined": [
         {
           "ticker": "AXG",
@@ -5473,6 +5850,24 @@
           ]
         },
         {
+          "ticker": "INVZ",
+          "value": -0.995779,
+          "reasons": [
+            {
+              "metric": "volatility20d",
+              "reason": "IMPLAUSIBLE_VALUE",
+              "value": 11.708991,
+              "bound": 5
+            },
+            {
+              "metric": "volatility60d",
+              "reason": "IMPLAUSIBLE_VALUE",
+              "value": 6.900023,
+              "bound": 5
+            }
+          ]
+        },
+        {
           "ticker": "IVA",
           "value": -0.907243,
           "reasons": [
@@ -5553,6 +5948,18 @@
               "reason": "IMPLAUSIBLE_VALUE",
               "value": 15.13079,
               "bound": 10
+            }
+          ]
+        },
+        {
+          "ticker": "NXXT",
+          "value": -0.994478,
+          "reasons": [
+            {
+              "metric": "volatility60d",
+              "reason": "IMPLAUSIBLE_VALUE",
+              "value": 7.229431,
+              "bound": 5
             }
           ]
         },
@@ -5647,6 +6054,18 @@
           ]
         },
         {
+          "ticker": "SMX",
+          "value": -0.999969,
+          "reasons": [
+            {
+              "metric": "relativeStrength.12M",
+              "reason": "IMPLAUSIBLE_VALUE",
+              "value": -10.47013,
+              "bound": 10
+            }
+          ]
+        },
+        {
           "ticker": "TROO",
           "value": -0.9368,
           "reasons": [
@@ -5667,6 +6086,18 @@
               "reason": "IMPLAUSIBLE_VALUE",
               "value": 6.196054,
               "bound": 5
+            }
+          ]
+        },
+        {
+          "ticker": "XXII",
+          "value": -0.999992,
+          "reasons": [
+            {
+              "metric": "relativeStrength.12M",
+              "reason": "IMPLAUSIBLE_VALUE",
+              "value": -11.712328,
+              "bound": 10
             }
           ]
         },
@@ -5701,19 +6132,19 @@
           ]
         }
       ],
-      "quarantinedCount": 30,
+      "quarantinedCount": 34,
       "rankingHygiene": {
         "version": "ranking-hygiene-2.0.0",
         "policy": "Quarantine is applied to every full-universe row before sorting and top-K; raw factor rows remain unchanged."
       },
-      "evaluatedOf": 4652,
+      "evaluatedOf": 5003,
       "population": {
         "rule": "ranking-population-1.0.0",
         "rankable": [
           "EQUITY_COMMON",
           "ADR"
         ],
-        "notRanked": 635
+        "notRanked": 671
       },
       "top": [
         {
@@ -5805,8 +6236,16 @@
           "value": -0.001375
         },
         {
+          "ticker": "TRGP",
+          "value": -0.001404
+        },
+        {
           "ticker": "PBA",
           "value": -0.001409
+        },
+        {
+          "ticker": "VRSN",
+          "value": -0.001473
         },
         {
           "ticker": "BMBL",
@@ -5823,6 +6262,10 @@
         {
           "ticker": "HVMC",
           "value": -0.001921
+        },
+        {
+          "ticker": "GEN",
+          "value": -0.002096
         },
         {
           "ticker": "SAFT",
@@ -5861,6 +6304,10 @@
           "value": -0.002913
         },
         {
+          "ticker": "ZIM",
+          "value": -0.003237
+        },
+        {
           "ticker": "EXTR",
           "value": -0.003454
         },
@@ -5897,24 +6344,8 @@
           "value": -0.004378
         },
         {
-          "ticker": "CHT",
-          "value": -0.004543
-        },
-        {
-          "ticker": "DCBO",
-          "value": -0.004773
-        },
-        {
-          "ticker": "NTSK",
-          "value": -0.004797
-        },
-        {
-          "ticker": "PANL",
-          "value": -0.005
-        },
-        {
-          "ticker": "RPD",
-          "value": -0.005027
+          "ticker": "VZ",
+          "value": -0.00445
         }
       ],
       "notEvaluableSample": [
@@ -5936,8 +6367,8 @@
       "kind": "ranked",
       "direction": "asc",
       "metric": "maxDrawdown252d",
-      "evaluated": 4371,
-      "notEvaluable": 251,
+      "evaluated": 4719,
+      "notEvaluable": 250,
       "quarantined": [
         {
           "ticker": "AXG",
@@ -6132,6 +6563,24 @@
           ]
         },
         {
+          "ticker": "INVZ",
+          "value": -0.996199,
+          "reasons": [
+            {
+              "metric": "volatility20d",
+              "reason": "IMPLAUSIBLE_VALUE",
+              "value": 11.708991,
+              "bound": 5
+            },
+            {
+              "metric": "volatility60d",
+              "reason": "IMPLAUSIBLE_VALUE",
+              "value": 6.900023,
+              "bound": 5
+            }
+          ]
+        },
+        {
           "ticker": "IVA",
           "value": -0.92779,
           "reasons": [
@@ -6212,6 +6661,18 @@
               "reason": "IMPLAUSIBLE_VALUE",
               "value": 15.13079,
               "bound": 10
+            }
+          ]
+        },
+        {
+          "ticker": "NXXT",
+          "value": -0.998714,
+          "reasons": [
+            {
+              "metric": "volatility60d",
+              "reason": "IMPLAUSIBLE_VALUE",
+              "value": 7.229431,
+              "bound": 5
             }
           ]
         },
@@ -6306,6 +6767,18 @@
           ]
         },
         {
+          "ticker": "SMX",
+          "value": -0.999963,
+          "reasons": [
+            {
+              "metric": "relativeStrength.12M",
+              "reason": "IMPLAUSIBLE_VALUE",
+              "value": -10.47013,
+              "bound": 10
+            }
+          ]
+        },
+        {
           "ticker": "TROO",
           "value": -0.933486,
           "reasons": [
@@ -6326,6 +6799,18 @@
               "reason": "IMPLAUSIBLE_VALUE",
               "value": 6.196054,
               "bound": 5
+            }
+          ]
+        },
+        {
+          "ticker": "XXII",
+          "value": -0.999992,
+          "reasons": [
+            {
+              "metric": "relativeStrength.12M",
+              "reason": "IMPLAUSIBLE_VALUE",
+              "value": -11.712328,
+              "bound": 10
             }
           ]
         },
@@ -6360,19 +6845,19 @@
           ]
         }
       ],
-      "quarantinedCount": 30,
+      "quarantinedCount": 34,
       "rankingHygiene": {
         "version": "ranking-hygiene-2.0.0",
         "policy": "Quarantine is applied to every full-universe row before sorting and top-K; raw factor rows remain unchanged."
       },
-      "evaluatedOf": 4652,
+      "evaluatedOf": 5003,
       "population": {
         "rule": "ranking-population-1.0.0",
         "rankable": [
           "EQUITY_COMMON",
           "ADR"
         ],
-        "notRanked": 635
+        "notRanked": 671
       },
       "top": [
         {
@@ -6456,6 +6941,10 @@
           "value": -0.999431
         },
         {
+          "ticker": "JAGX",
+          "value": -0.999337
+        },
+        {
           "ticker": "BRNX",
           "value": -0.999267
         },
@@ -6466,6 +6955,10 @@
         {
           "ticker": "TRUG",
           "value": -0.999183
+        },
+        {
+          "ticker": "GCTK",
+          "value": -0.999148
         },
         {
           "ticker": "LGHL",
@@ -6520,6 +7013,10 @@
           "value": -0.998371
         },
         {
+          "ticker": "FRGT",
+          "value": -0.998295
+        },
+        {
           "ticker": "CODX",
           "value": -0.998261
         },
@@ -6534,6 +7031,10 @@
         {
           "ticker": "SLXN",
           "value": -0.997865
+        },
+        {
+          "ticker": "CRIS",
+          "value": -0.997862
         },
         {
           "ticker": "NUWE",
@@ -6558,22 +7059,6 @@
         {
           "ticker": "WNW",
           "value": -0.997323
-        },
-        {
-          "ticker": "LGCL",
-          "value": -0.997086
-        },
-        {
-          "ticker": "MKDW",
-          "value": -0.996948
-        },
-        {
-          "ticker": "VMAR",
-          "value": -0.996489
-        },
-        {
-          "ticker": "NXTT",
-          "value": -0.996398
         }
       ],
       "notEvaluableSample": [

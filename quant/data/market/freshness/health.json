@@ -1,22 +1,22 @@
 {
   "schemaVersion": "freshness-health-1.0.0",
   "contractVersion": "freshness-contract-1.0.0",
-  "checkedAt": "2026-12-30T06:50:50.845Z",
+  "checkedAt": "2026-12-30T11:01:36.636Z",
   "target": "repository",
   "market": {
-    "state": "CLOSED",
+    "state": "PRE_MARKET",
     "localDate": "2026-12-30",
-    "localTime": "01:50:50",
+    "localTime": "06:01:36",
     "lastCompletedSession": "2026-12-29",
     "currentSession": "2026-12-30",
     "expectedIntradaySession": "2026-12-29"
   },
   "intraday": {
-    "indexGeneratedAt": "2026-12-29T22:36:00.034Z",
+    "indexGeneratedAt": "2026-12-30T08:31:26.109Z",
     "indexSchema": "intraday-index-1.1.0",
     "displaySession": {
       "sessionDate": "2026-12-29",
-      "kind": "current",
+      "kind": "last",
       "isRunning": false,
       "isComplete": true
     },
@@ -25,26 +25,26 @@
       "asOf": "2026-12-29T21:55:00.000Z",
       "asOfLocal": "16:55",
       "regularComplete": false,
-      "snapshots": 4730,
+      "snapshots": 4729,
       "fetchedAfterClose": true,
-      "afterCloseSnapshots": 4730,
+      "afterCloseSnapshots": 4729,
       "finalSlotSnapshots": 4286,
       "universe": true
     },
     "dataState": "LAST_SESSION",
     "dataReason": "sessionCompleteNoLateTrades",
     "dataLabel": "Letzter Handelstag · Dienstag",
-    "entries": 1836,
+    "entries": 1774,
     "byState": {
       "LIVE": 0,
-      "LAST_SESSION": 1817,
-      "STALE": 19,
+      "LAST_SESSION": 1752,
+      "STALE": 22,
       "UNAVAILABLE": 0
     },
     "byReason": {
-      "lastCompletedSession": 1758,
-      "sessionCompleteNoLateTrades": 59,
-      "lastSessionMissing": 19
+      "lastCompletedSession": 1687,
+      "sessionCompleteNoLateTrades": 65,
+      "lastSessionMissing": 22
     },
     "staleSample": [
       "AKA",
@@ -54,15 +54,18 @@
       "CETY",
       "CIG-C",
       "CRE",
-      "FEBO",
+      "ELLO",
       "FUSB",
-      "HNNA",
+      "GTIM",
+      "JBK",
       "JVA",
       "LITB",
       "MGLD",
       "MSC",
+      "NODK",
       "NOMA",
       "NTIP",
+      "ORIO",
       "SOTK",
       "THCH",
       "WXM"
@@ -76,7 +79,7 @@
   },
   "daily": {
     "universeAsOf": "2026-12-29",
-    "generatedAt": "2026-12-30T06:50:46.727Z",
+    "generatedAt": "2026-12-30T11:01:30.702Z",
     "state": "LAST_SESSION",
     "basis": "series",
     "summaryState": "LAST_SESSION",
@@ -97,7 +100,7 @@
         "lastCompletedSession": 40
       },
       "staleSample": [],
-      "seriesIndexCount": 5738
+      "seriesIndexCount": 5733
     }
   },
   "overall": "OK",
