@@ -1,7 +1,7 @@
 {
  "schemaVersion": "pattern-research-study-1.0.0",
  "methodologyVersion": "pattern-research-1.1.0",
- "generatedAt": "2026-12-30T07:57:02.000Z",
+ "generatedAt": "2026-12-30T10:29:20.000Z",
  "backtest": "NOT_CERTIFIED",
  "publication": {
   "predictionAllowed": false,
@@ -12,29 +12,29 @@
  "question": "Sahen Titel, die spaeter sehr stark gestiegen sind, VORHER anders aus als Titel, die es nicht taten - und zwar messbar, ueber viele Faelle, ohne Rueckschau?",
  "population": {
   "source": "quant/data/market/discover-series-long (discover-series-long-1.0.0)",
-  "seriesConsidered": 5600,
-  "seriesUsed": 4794,
+  "seriesConsidered": 5595,
+  "seriesUsed": 4792,
   "seriesRejected": {
    "status": 0,
    "grain": 0,
    "basis": 0,
-   "short": 806
+   "short": 803
   },
   "priceSeriesType": "SPLIT_ADJUSTED",
   "totalReturn": false,
   "totalReturnNote": "Split-, nicht dividendenbereinigt. Ein Titel mit hoher Ausschuettung ist hier systematisch schwaecher als seine Gesamtrendite. Das betrifft Gewinner und Nicht-Gewinner gleichermassen und wird nicht durch einen Schaetzwert ersetzt.",
-  "observations": 926455,
+  "observations": 926429,
   "skippedNoFeatures": 0,
   "volumeCoverage": {
    "source": "CANONICAL_DAILY_HISTORY",
-   "seriesWithDailyBars": 4794,
+   "seriesWithDailyBars": 4792,
    "seriesWithoutDailyBars": 0,
-   "observations": 926455,
-   "observationsWithAnyVolumeFeature": 923676,
+   "observations": 926429,
+   "observationsWithAnyVolumeFeature": 923650,
    "perFeature": {
-    "udv50": 922677,
-    "acc63": 923668,
-    "dryUp10over50": 923547
+    "udv50": 922657,
+    "acc63": 923642,
+    "dryUp10over50": 923521
    }
   },
   "firstDate": "1992-01-31",
@@ -71,9 +71,9 @@
   "horizonMonths": 24,
   "winnerThreshold": "W100",
   "winnerMinReturn": 1,
-  "observations": 926455,
+  "observations": 926429,
   "usableObservations": 812191,
-  "outcomeUnavailable": 114264,
+  "outcomeUnavailable": 114238,
   "winners": 88222,
   "baseRate": 0.108622,
   "folds": [
@@ -9632,7 +9632,7 @@
    "usableObservations": 868880,
    "winners": 48789,
    "baseRate": 0.056152,
-   "outcomeUnavailable": 57575
+   "outcomeUnavailable": 57549
   },
   {
    "horizon": "H12",
@@ -9642,7 +9642,7 @@
    "usableObservations": 868880,
    "winners": 16248,
    "baseRate": 0.0187,
-   "outcomeUnavailable": 57575
+   "outcomeUnavailable": 57549
   },
   {
    "horizon": "H12",
@@ -9652,7 +9652,7 @@
    "usableObservations": 868880,
    "winners": 5093,
    "baseRate": 0.005862,
-   "outcomeUnavailable": 57575
+   "outcomeUnavailable": 57549
   },
   {
    "horizon": "H24",
@@ -9662,7 +9662,7 @@
    "usableObservations": 812191,
    "winners": 88222,
    "baseRate": 0.108622,
-   "outcomeUnavailable": 114264
+   "outcomeUnavailable": 114238
   },
   {
    "horizon": "H24",
@@ -9672,7 +9672,7 @@
    "usableObservations": 812191,
    "winners": 31828,
    "baseRate": 0.039188,
-   "outcomeUnavailable": 114264
+   "outcomeUnavailable": 114238
   },
   {
    "horizon": "H24",
@@ -9682,7 +9682,7 @@
    "usableObservations": 812191,
    "winners": 10478,
    "baseRate": 0.012901,
-   "outcomeUnavailable": 114264
+   "outcomeUnavailable": 114238
   },
   {
    "horizon": "H36",
@@ -9692,7 +9692,7 @@
    "usableObservations": 757398,
    "winners": 118881,
    "baseRate": 0.15696,
-   "outcomeUnavailable": 169057
+   "outcomeUnavailable": 169031
   },
   {
    "horizon": "H36",
@@ -9702,7 +9702,7 @@
    "usableObservations": 757398,
    "winners": 45494,
    "baseRate": 0.060066,
-   "outcomeUnavailable": 169057
+   "outcomeUnavailable": 169031
   },
   {
    "horizon": "H36",
@@ -9712,7 +9712,7 @@
    "usableObservations": 757398,
    "winners": 15202,
    "baseRate": 0.020071,
-   "outcomeUnavailable": 169057
+   "outcomeUnavailable": 169031
   },
   {
    "horizon": "H60",
@@ -9722,7 +9722,7 @@
    "usableObservations": 661321,
    "winners": 167892,
    "baseRate": 0.253874,
-   "outcomeUnavailable": 265134
+   "outcomeUnavailable": 265108
   },
   {
    "horizon": "H60",
@@ -9732,7 +9732,7 @@
    "usableObservations": 661321,
    "winners": 77653,
    "baseRate": 0.117421,
-   "outcomeUnavailable": 265134
+   "outcomeUnavailable": 265108
   },
   {
    "horizon": "H60",
@@ -9742,7 +9742,7 @@
    "usableObservations": 661321,
    "winners": 27389,
    "baseRate": 0.041416,
-   "outcomeUnavailable": 265134
+   "outcomeUnavailable": 265108
   }
  ],
  "secondaryHorizons": [
@@ -47820,6 +47820,6 @@
    "verdict": "INSUFFICIENT_SUPPORT"
   }
  ],
- "runtimeMs": 372091,
- "contentHash": "4b5b03ecd9d194a8"
+ "runtimeMs": 289871,
+ "contentHash": "1faf664edc87bca9"
 }
