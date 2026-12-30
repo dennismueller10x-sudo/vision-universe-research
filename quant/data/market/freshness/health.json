@@ -1,14 +1,14 @@
 {
   "schemaVersion": "freshness-health-1.0.0",
   "contractVersion": "freshness-contract-1.0.0",
-  "checkedAt": "2026-12-29T22:36:24.105Z",
+  "checkedAt": "2026-12-30T06:50:50.845Z",
   "target": "repository",
   "market": {
-    "state": "AFTER_HOURS",
-    "localDate": "2026-12-29",
-    "localTime": "17:36:24",
+    "state": "CLOSED",
+    "localDate": "2026-12-30",
+    "localTime": "01:50:50",
     "lastCompletedSession": "2026-12-29",
-    "currentSession": "2026-12-29",
+    "currentSession": "2026-12-30",
     "expectedIntradaySession": "2026-12-29"
   },
   "intraday": {
@@ -33,7 +33,7 @@
     },
     "dataState": "LAST_SESSION",
     "dataReason": "sessionCompleteNoLateTrades",
-    "dataLabel": "Heute · Schluss · letzter Kurs 16:55",
+    "dataLabel": "Letzter Handelstag · Dienstag",
     "entries": 1836,
     "byState": {
       "LIVE": 0,
@@ -75,13 +75,13 @@
     "state": "OK"
   },
   "daily": {
-    "universeAsOf": "2026-12-28",
-    "generatedAt": "2026-12-29T07:14:32.644Z",
+    "universeAsOf": "2026-12-29",
+    "generatedAt": "2026-12-30T06:50:46.727Z",
     "state": "LAST_SESSION",
     "basis": "series",
     "summaryState": "LAST_SESSION",
-    "reason": "closePendingWithinGrace",
-    "label": "Schluss Mo., 28.12. · Dienstag folgt",
+    "reason": "lastCompletedSession",
+    "label": "Schluss Dienstag",
     "seriesState": "LAST_SESSION",
     "summaryContradictsSeries": false,
     "expectedSession": "2026-12-29",
@@ -94,10 +94,10 @@
         "UNAVAILABLE": 0
       },
       "byReason": {
-        "closePendingWithinGrace": 40
+        "lastCompletedSession": 40
       },
       "staleSample": [],
-      "seriesIndexCount": 5734
+      "seriesIndexCount": 5738
     }
   },
   "overall": "OK",
