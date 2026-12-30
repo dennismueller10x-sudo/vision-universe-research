@@ -313,7 +313,9 @@ export function isinLand(isin, klasse) {
     Hinterlegungsscheinen das Boersenland); sonst Mehrheitswert je ISIN, Sitzland, ISIN-Kennzeichen. Ein Hinterlegungsschein ohne
     jede Angabe bleibt offen, statt als USA zu zaehlen. */
 const SCHEIN_RE = /\b(ADR|ADS|GDR|NY REG|DEPOSITA?RY|SPON(SORED)?)\b/i;
+const FONDS_RE = /\bUCITS\b/i; // Dach-ETF: Sitz des enthaltenen Fonds (Irland, Luxemburg) ist kein Anlageland
 export function positionsLand(p, { stamm = null, usTicker = false, euLand = null } = {}) {
+  if (FONDS_RE.test(p.name || "")) return null;
   const us = /^US/.test(p.isin || ""), eigen = normLand(p.land), mehrheit = (p.isin && stamm?.get(p.isin)?.l) || null;
   const l = us ? mehrheit || eigen : eigen || mehrheit;
   if (l) return l;
@@ -493,7 +495,7 @@ async function main() {
       if (A?.y) for (const k of Object.keys(ys)) if (A.y[k] != null) { ys[k][0] += A.y[k] * w; ys[k][1] += w; }
       let l = positionsLand(p, { stamm: isinStamm, usTicker: !!A, euLand: euByIsin.get(p.isin)?.country }), s = A?.s || normSektor(p.sektor) || isinStamm.get(p.isin)?.s || null;
       // Kasse, Forderungen, Margin, Devisengeschaefte (z. B. HSBC "Capital Cash Ctrl"): kein Land, aber auch keine Luecke
-      if (!l && !p.isin && KASSE_RE.test(p.name || "")) { l = "Liquidität"; s = s || "Liquidität & Derivate"; }
+      if (!l && !p.isin && (KASSE_RE.test(p.name || "") || /^cash$/i.test(p.klasse || ""))) { l = "Liquidität"; s = s || "Liquidität & Derivate"; }
       land[l || "Ohne Angabe"] = (land[l || "Ohne Angabe"] || 0) + w;
       sektor[s || "Ohne Angabe"] = (sektor[s || "Ohne Angabe"] || 0) + w;
       const k = /EQUITY|AKTIE|STOCK|SHARE/i.test(p.klasse || "") ? "Aktien" : /BOND|FIXED|ANLEIH|RENTEN|DEBT/i.test(p.klasse || "") ? "Anleihen" : /CASH|MONEY|GELD|LIQU/i.test(p.klasse || "") ? "Liquidität" : p.klasse ? "Sonstige" : null;

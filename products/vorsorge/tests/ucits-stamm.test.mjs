@@ -40,3 +40,8 @@ test("Positionsland: auslaendische Aktien mit US-Ticker zaehlen nicht als USA (V
   assert.equal(L({ name: "YPF S.A.-SPONSORED ADR", isin: "US9842451000", land: null }), null, "Hinterlegungsschein ohne Angabe bleibt offen");
   assert.equal(L({ name: "Siemens", isin: "DE0007236101", land: null }, { usTicker: false }), "Deutschland");
 });
+
+test("Land einer Position: Fonds im Fonds zaehlt nicht nach seinem Sitz (Irland, Luxemburg)", () => {
+  assert.equal(positionsLand({ name: "Xtrackers MSCI USA UCITS ETF 1C", isin: "IE00BJ0KDR00", klasse: "Aktien" }), null);
+  assert.equal(positionsLand({ name: "CRH PLC", isin: "IE0001827041", klasse: "Aktien" }), "Irland");
+});
