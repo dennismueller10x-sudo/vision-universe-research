@@ -18,7 +18,8 @@
    ingest-tiingo.mjs#initialFromFor). Keine Kerze wird veraendert, nur der
    Vorlauf vor dem Fenster faellt aus der runner-privaten Arbeitsablage; die
    dauerhafte Ablage bleibt unberuehrt. Titel ausserhalb des Umfangs bleiben
-   wie sie sind.
+   wie sie sind. Einer zurueckgeholten Reihe ohne Herkunft (kein fetchedAt)
+   faellt die letzte Kerze weg, damit der Import sie mit Herkunft neu holt.
 
    node scripts/market/trim-restored-window.mjs [--root <dir>] [--work-dir <dir>]
    ========================================================================= */
@@ -45,7 +46,7 @@ export function windowFor(root) {
 /** Kuerzt die Dateien der Arbeitsablage auf das Fenster. Gibt Zaehlung zurueck. */
 export function trimWorkDir(root, workDir, from = windowFor(root)) {
   const dir = join(workDir, "tiingo", "daily");
-  const tally = { files: 0, trimmed: 0, barsDropped: 0, outOfScope: 0 };
+  const tally = { files: 0, trimmed: 0, barsDropped: 0, outOfScope: 0, provenanceRefetch: 0 };
   if (!existsSync(dir)) return tally;
   for (const name of readdirSync(dir).sort()) {
     if (!name.endsWith(".json")) continue;
@@ -56,7 +57,14 @@ export function trimWorkDir(root, workDir, from = windowFor(root)) {
     const file = join(dir, name);
     const payload = JSON.parse(readFileSync(file, "utf8"));
     const bars = Array.isArray(payload.bars) ? payload.bars : [];
-    const kept = bars.filter((b) => String(b.date).slice(0, 10) >= start);
+    let kept = bars.filter((b) => String(b.date).slice(0, 10) >= start);
+    /* Herkunft (30.12.2026, Lauf 52725440814): die Ablage haelt nur Kurse. Eine zurueckgeholte Reihe ohne fetchedAt
+       traegt weder Boerse, MIC, Waehrung noch Bereinigungsdeklaration; ist ihr letzter Tag schon der juengste, ueberspringt
+       der Import sie als aktuell und schreibt die Herkunft nie (golden-preview updatedAt null, INVALID_SIGNAL_PROVENANCE).
+       Deshalb faellt die LETZTE Kerze einer solchen Reihe aus der Arbeitsablage: der Import holt sie mit dem ueblichen
+       Anschluss neu, prueft sie und schreibt die Herkunft aus einem echten Abruf. Nichts wird erfunden. */
+    const ohneHerkunft = payload.restoredFrom === "history-store" && !payload.fetchedAt && kept.length > 1;
+    if (ohneHerkunft) { kept = kept.slice(0, -1); tally.provenanceRefetch++; }
     if (kept.length === bars.length) continue;
     tally.trimmed++; tally.barsDropped += bars.length - kept.length;
     const out = { ...payload, bars: kept, barCount: kept.length,
@@ -74,5 +82,6 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const workDir = arg("--work-dir") || join(root, ".market-cache");
   const t = trimWorkDir(root, workDir);
   console.log(`Arbeitsablage auf das Abruffenster gekuerzt: ${t.trimmed} von ${t.files} Dateien, ` +
-              `${t.barsDropped} Kerzen vor dem Fenster entfernt, ${t.outOfScope} ausserhalb des Umfangs unveraendert.`);
+              `${t.barsDropped} Kerzen vor dem Fenster entfernt, ${t.outOfScope} ausserhalb des Umfangs unveraendert, ` +
+              `${t.provenanceRefetch} ohne Herkunft: letzte Kerze holt der Import neu.`);
 }

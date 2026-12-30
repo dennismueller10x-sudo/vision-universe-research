@@ -32,7 +32,7 @@ function days(from, to) {
   while (d <= end) { const w = d.getUTCDay(); if (w && w < 6) out.push(d.toISOString().slice(0, 10)); d.setUTCDate(d.getUTCDate() + 1); }
   return out;
 }
-const series = (id, ticker, dates, level) => ({ ticker, securityId: id, provider: "tiingo", restoredFrom: "history-store",
+const series = (id, ticker, dates, level, extra = {}) => ({ ticker, securityId: id, provider: "tiingo", restoredFrom: "history-store", fetchedAt: "2026-12-29T23:00:00Z", ...extra,
   bars: dates.map((date) => ({ date, close: 100, adjClose: date < "2015-01-01" ? 100 * level : 100 })) });
 
 test("RW-1 Fenster wie der Import: fullHistory ab initialFrom, sonst ab historyFrom", () => {
@@ -75,8 +75,28 @@ test("RW-3 Workflow: Fehltreffer -> Ablage holen -> kuerzen -> erst dann abrufen
   assert.doesNotMatch(refresh, /discover-market-cache-(v2-)?\$\{\{/, "kein Schluessel mit altem Praefix");
   const pull = step("Arbeitsablage bei Cache-Fehltreffer aus der dauerhaften Ablage holen");
   assert.match(pull.body, /if: steps\.restore\.outputs\.cache-matched-key == ''/);
-  const iPull = pull.body.indexOf("sync-history-store.mjs --pull"), iTrim = pull.body.indexOf("trim-restored-window.mjs");
-  assert.ok(iPull > 0 && iTrim > iPull, "erst holen, dann kuerzen");
-  assert.ok(pull.start > restore.start && pull.start < step("Tageskurse fuer das Produktuniversum (inkrementell) + kompakte Discover-Reihen").start,
-    "Ablage vor dem Abruf, sonst kalter Neuabruf mit Rumpfhistorie");
+  assert.ok(pull.body.includes("sync-history-store.mjs --pull"));
+  const trim = step("Arbeitsablage auf Abruffenster und Herkunft pruefen");
+  assert.match(trim.body, /node scripts\/market\/trim-restored-window\.mjs/);
+  assert.doesNotMatch(trim.body, /^\s+if:/m, "auch bei Cache-Treffer: ein aus der Ablage gefuellter Cache traegt denselben Mangel");
+  const abruf = step("Tageskurse fuer das Produktuniversum (inkrementell) + kompakte Discover-Reihen").start;
+  assert.ok(restore.start < pull.start && pull.start < trim.start && trim.start < abruf,
+    "Cache -> Ablage holen -> kuerzen -> erst dann abrufen");
+});
+
+test("RW-4 zurueckgeholte Reihe ohne Herkunft gibt nur ihre letzte Kerze ab; eine mit Herkunft bleibt", () => {
+  const w = windowFor(root);
+  const work = mkdtempSync(join(tmpdir(), "vu-rw4-"));
+  const dir = join(work, "tiingo", "daily"); mkdirSync(dir, { recursive: true });
+  const d = days("2015-01-02", "2026-12-29");
+  writeFileSync(join(dir, "ref_MSFT.json"), JSON.stringify(series("ref_MSFT", "MSFT", d, 1, { fetchedAt: undefined, updatedAt: null })));
+  writeFileSync(join(dir, "ref_AAPL.json"), JSON.stringify(series("ref_AAPL", "AAPL", d, 1)));
+  const t = trimWorkDir(root, work, w);
+  assert.equal(t.provenanceRefetch, 1);
+  const msft = JSON.parse(readFileSync(join(dir, "ref_MSFT.json"), "utf8"));
+  assert.equal(msft.bars.length, d.length - 1); assert.equal(msft.last, d.at(-2));
+  assert.equal(JSON.parse(readFileSync(join(dir, "ref_AAPL.json"), "utf8")).bars.length, d.length, "mit Herkunft unveraendert");
+  /* Nach dem Abruf traegt die Reihe fetchedAt; ein zweiter Lauf nimmt nichts mehr weg. */
+  writeFileSync(join(dir, "ref_MSFT.json"), JSON.stringify({ ...msft, fetchedAt: "2026-12-30T12:00:00Z" }));
+  assert.equal(trimWorkDir(root, work, w).trimmed, 0);
 });
