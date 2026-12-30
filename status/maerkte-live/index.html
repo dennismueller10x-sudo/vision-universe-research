@@ -18,7 +18,14 @@
 <p class="vu-lead" id="ml-stand" role="status">Kurse werden geladen …</p>
 <p class="ml-note" id="ml-phase" hidden></p>
 <div class="ml-list" id="ml-list"></div>
-<p class="ml-foot">Veränderung seit dem letzten Handelsschluss. Indizes, Rohstoffe, Währungen, Krypto und US-Renditen: Hyperliquid, keine offiziellen Börsenkurse. US-Tech 100 ist nicht der offizielle Nasdaq-100. Rendite Deutschland: Deutsche Bundesbank, Tageswert, Veränderung in Prozentpunkten. US-Aktien: Tiingo. Deutsche Aktien: letzter Xetra-Schlusskurs, nicht live. Keine Anlageberatung.</p>
+<p class="ml-foot">Veränderung seit dem letzten Handelsschluss. Indizes, Rohstoffe, Währungen und Krypto: Hyperliquid, keine offiziellen Börsenkurse. US-Tech 100 ist nicht der offizielle Nasdaq-100. DAX und Dow Jones: Marketstack, verzögert. Renditen USA: US-Finanzministerium, Deutschland: Deutsche Bundesbank, jeweils Tageswert, Veränderung in Prozentpunkten zum Vortag. US-Aktien: Tiingo. Deutsche Aktien: letzter Xetra-Schlusskurs, nicht live. Keine Anlageberatung.</p>
+<dialog class="ml-detail" id="ml-detail" aria-labelledby="ml-d-name"><div class="ml-detail__in">
+<div class="ml-detail__top"><h2 id="ml-d-name"></h2><button type="button" class="ml-close" aria-label="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<p class="ml-detail__price"><b id="ml-d-price"></b> <small id="ml-d-tag"></small></p>
+<p class="ml-detail__chg" id="ml-d-chg"></p>
+<div id="ml-d-chart"></div>
+<p class="ml-foot" id="ml-d-src"></p>
+</div></dialog>
 </main>
 <script src="/assets/vu-ui.js"></script>
 <script src="/assets/vu-chart.js"></script>

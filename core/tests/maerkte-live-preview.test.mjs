@@ -25,7 +25,7 @@ test("Phase: offen, Pause 17 bis 18 Uhr, Wochenende", () => {
 });
 
 test("Veränderung nur mit belegtem Bezug: Kerze vor dem Schluss, nicht älter als zwei Stunden", () => {
-  const ref = at("2026-12-28T22:00:00Z"), k = (min, c) => ({ t: ref + min * 60000, c: String(c) });
+  const ref = at("2026-12-28T22:00:00Z"), k = (min, c) => [ref + min * 60000, c];
   assert.equal(L.reference([k(-30, 1), k(-15, 27921), k(0, 5)], ref), 27921);
   assert.equal(L.reference([k(-150, 1), k(0, 5)], ref), null);
   assert.equal(L.reference(undefined, ref), null);
@@ -34,12 +34,6 @@ test("Veränderung nur mit belegtem Bezug: Kerze vor dem Schluss, nicht älter a
   assert.match(L.pill(null), /–/);
   assert.match(L.pill(-0.001), /vu-chg--flat/);
   assert.match(L.pill(-0.31), /vu-chg--down.*▼.*−0,31 %/);
-});
-
-test("Kurse: Zuordnung über den Namen, leere und eingestellte Märkte fallen weg", () => {
-  const meta = [{ universe: [{ name: "xyz:A" }, { name: "xyz:B" }, { name: "xyz:C", isDelisted: true }] }, [{ markPx: "1.5" }, { markPx: null }, { markPx: "2" }]];
-  assert.deepEqual(L.prices(meta), { "xyz:A": 1.5 });
-  assert.deepEqual(L.prices(null), {});
 });
 
 test("Listenschnitt nur, wenn jede Aktie einen Wert hat; höchstens 20 Aktien je Karte (Grenze des Kursdienstes), keine doppelt", () => {
@@ -58,13 +52,42 @@ test("Ausreißer neben enger Geld-Brief-Spanne wird durch deren Mitte ersetzt, s
   assert.equal(L.shown(undefined), null);
 });
 
-test("Renditen: Orakelwert statt dünn gehandeltem Kurs; Bundesbank-Werte ohne leere Tage; Indizes stehen oben und offen", () => {
-  assert.deepEqual(L.prices([{ universe: [{ name: "para:10Y" }] }, [{ markPx: "5.02", oraclePx: "5.057" }]]), { "para:10Y": 5.057 });
-  assert.deepEqual(L.bund("A;TIME_PERIOD;OBS_VALUE\nx;2026-12-24;3.38\nx;2026-12-25;\nx;2026-12-28;3.41\n"), [["2026-12-24", 3.38], ["2026-12-28", 3.41]]);
-  assert.deepEqual(L.bund("Fehler"), []);
+test("Indizes stehen oben und offen; DAX und Dow sind dabei, Russell und Fonds nicht als Zeile", () => {
   assert.match(L.pill(0.03, " Pkt."), /\+0,03 Pkt\./);
   assert.deepEqual(L.GROUPS.filter((g) => g.open).map((g) => g.id), ["indizes"]);
-  assert.equal(L.GROUPS[0].id, "indizes");
+  assert.deepEqual(L.GROUPS[0].rows.map((r) => r.name), ["US-Tech 100", "S&P 500", "Dow Jones", "DAX", "Nikkei 225"]);
+});
+
+test("Zeiträume: kurz aus dem Markt, lang aus dem Fonds; US-Tech 100 hat ein eigenes Jahr, der S&P 500 noch nicht", () => {
+  const z = (name) => L.ranges(L.ROWS.find((r) => r.name === name)).map((r) => r.id + (r.fund ? " Fonds" : ""));
+  assert.deepEqual(z("US-Tech 100"), ["1T", "1W", "1M", "1J", "10J Fonds"]);
+  assert.deepEqual(z("S&P 500"), ["1T", "1W", "1M", "1J Fonds", "10J Fonds"]);
+  assert.deepEqual(z("DAX"), ["1J Fonds", "10J Fonds"]);
+  assert.deepEqual(z("Nikkei 225"), ["1T", "1W", "1M"]);
+});
+
+test("Fonds: nur Prozent ab null, nie der Fondskurs; zu kurze oder kaputte Reihen bleiben leer", () => {
+  const n = 600, reihe = (v) => ({ price: { weekly: { t0: "2015-01-02", dt: v.map((_, i) => (i ? 7 : 0)), v }, daily: { t0: "2025-12-23", dt: [0, 180, 185], v: [600, 630, 660] } } });
+  const p = L.percentSeries(reihe(Array.from({ length: n }, (_, i) => 100 + i * 10)), "QQQ", 10);
+  assert.equal(p[0][1], 0); assert.ok(p.at(-1)[1] > 0);
+  const jahr = L.percentSeries(reihe([1, 2]), "SPY", 1);
+  assert.equal(jahr.at(-1)[0], "2026-12-23"); assert.equal(jahr.at(-1)[1].toFixed(2), "10.00");
+  assert.deepEqual(L.percentSeries(reihe([100, 110, 120]), "QQQ", 10), []);
+  assert.deepEqual(L.percentSeries({ X: { serie: { von: "2016-12-29", bis: "2026-12-29", w: [100, 0, 200] } } }, "X", 10), []);
+  assert.equal(L.percentSeries({ X: { serie: { von: "2016-12-29", bis: "2026-12-29", w: [100, 150, 220] } } }, "X", 10).at(-1)[1].toFixed(0), "120");
+  assert.deepEqual(L.percentSeries(null, "QQQ", 10), []);
+});
+
+test("DAX-Fonds liegt in derselben Ablage, die die ETF-Welt benutzt", () => {
+  const src = readFileSync(new URL("../../vorsorge/ui/etfwelt.js", import.meta.url), "utf8");
+  assert.match(src, /SHARDS = 128;/);
+  assert.equal(L.fundUrl("DE0005933931"), "/vorsorge/data/ucits/d/100.json");
+  assert.equal(L.fundUrl("QQQ"), "/vorsorge/data/series/QQQ.json");
+});
+
+test("Der Browser fragt nur eigene Adressen, keinen fremden Anbieter", () => {
+  const src = readFileSync(new URL("../../status/maerkte-live/maerkte-live.js", import.meta.url), "utf8");
+  assert.deepEqual([...new Set(src.match(/https?:\/\/[^'"\s/)]+/g))], ["https://live.visionuniverse.de"]);
 });
 
 test("Vorschau bleibt intern: noindex und nirgends verlinkt", () => {
