@@ -91,6 +91,7 @@ const OHNE_NACHFOLGE = {
   "scripts/market/ingest-tiingo.mjs": "Schreiber: fuehrt die eigene Reihe je ID fort",
   "scripts/market/ingest-intraday.mjs": "Schreiber: Intraday je ID",
   "scripts/market/sync-history-store.mjs": "Ablage-Abgleich je Schluessel",
+  "scripts/market/trim-restored-window.mjs": "Ablage-Kuerzung je gespeicherter ID auf das Abruffenster",
   "scripts/market/repair-total-return-history.mjs": "Reparatur der gespeicherten Reihe je ID",
   "scripts/market/refresh-benchmark-history.mjs": "nur die Vergleichsreihe SPY",
   "scripts/market/guard-listing-continuity.mjs": "Pruefung der gespeicherten Reihe je Listing",
