@@ -52,6 +52,7 @@
 .es-tour[data-es-bild=ende] .es-skip{visibility:hidden}
 .es-slides{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;outline-offset:-3px!important}
 .es-slides::-webkit-scrollbar{display:none}
+@media(hover:none){.es .es-slides:focus-visible{outline:none}}
 .es-slide{flex:0 0 100%;min-width:0;scroll-snap-align:center;scroll-snap-stop:always;display:flex;flex-direction:column;padding:12px max(20px,calc((100% - 640px)/2)) 0;overflow:hidden}
 .es-k{color:var(--es-neon);font-weight:750;margin-bottom:8px!important}
 .es-slide h2{font-size:clamp(28px,9.6vw,44px);line-height:1.03;letter-spacing:-.045em;font-weight:850;text-wrap:balance}
@@ -76,6 +77,8 @@ html.es-tour-offen .es-ft{display:none}
 .es-ft ul{display:flex;flex-wrap:wrap;gap:0 18px;margin:0 0 14px;padding:0;list-style:none}
 .es-ft a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:none;font-weight:600}.es-ft a:hover{color:#fff}
 .es-ft p{margin:0;font-size:13px;max-width:80ch}
+/* Web-App vom Home-Bildschirm: Startbildschirm fest wie in der App; Bereiche, Preise und Verträge stehen im Menü */
+@media(display-mode:standalone){html{overscroll-behavior:none}.es-ft{display:none}}
 
 @media(max-height:720px){
   .es-trio small{display:none}.es-trio ul{--w:min(29cqw,calc((100cqh - 32px)*600/1298))}

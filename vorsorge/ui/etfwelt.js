@@ -439,7 +439,7 @@
         '<h1 class="ew-lt">' + nPass + ' ETFs passen zu deinen Antworten</h1><p class="ew-lead">Wir blenden nichts aus. Unter jedem Index steht, welche ETFs nicht ganz passen und warum. Alle ETFs auf einen Index kaufen dieselben Firmen; sie unterscheiden sich vor allem in Kosten und Wertentwicklung.</p>' +
         '<div class="ew-fsort" role="group" aria-label="Sortieren nach">' + FSORT.map(function (x) { return '<a href="#/etfs/finder?s=5&sort=' + x[0] + '" aria-pressed="' + (x[0] === sort) + '">' + esc(x[1]) + '</a>'; }).join("") + '</div>' +
         '<p class="ew-legend">Gleicher Name, zwei Einträge? Das sind Varianten desselben Fonds mit eigener WKN. ' + gl("varianten", "Varianten") + gl("ev", "Dividenden") + gl("repl", "Bauart") + '</p></section>' +
-        secs + '<p class="ew-note">Sortiert nach Fakten aus den Basisinformationsblättern und Kursdaten. Vergangene Wertentwicklung ist kein verlässlicher Hinweis auf künftige. Keine Empfehlung und keine Anlageberatung.</p>';
+        secs + '<p class="ew-note">Sortiert nach Fakten aus den Basisinformationsblättern und Kursdaten.</p>';
       VS.dm([], L.meta.generatedAt);
     }).catch(fail);
   };

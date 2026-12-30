@@ -768,7 +768,7 @@
     weitere.insertAdjacentHTML('beforeend', U().help('bp = Basispunkt. 100 bp sind 1 Prozentpunkt. Renditen und Zinsen bekommen keine Plus- oder Minusfarbe.'));
     page.appendChild(weitere);
     page.insertAdjacentHTML('beforeend', '<a class="vu-navcard" href="#/maerkte/einordnung">' + U().hud('discover', 42) + '<span class="vu-navcard__text"><b>Die ganze Einordnung</b><span>Marktbarometer: Stufe, Gründe, Verlauf und Prüfung seit 1929</span></span>' + U().glyph('next', 18) + '</a>' +
-      U().help('Informationen zur eigenen Recherche, keine Anlageberatung. Beträge in der gewählten Anzeigewährung; Punkte, Prozent und Zinssätze werden nicht umgerechnet.'));
+      U().help('Beträge in der gewählten Anzeigewährung; Punkte, Prozent und Zinssätze werden nicht umgerechnet.'));
   }
   function marketRow(c, layer, typ) {
     var M = D.Markets, k = M.kopfText(c), q = c.quote || {}, wert = M.wertText(c, layer), ch = q.change, bp = ch && ch.semantics === 'BASIS_POINTS';

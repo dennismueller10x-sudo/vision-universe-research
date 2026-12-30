@@ -25,7 +25,11 @@ html[data-vu-tabs]{--vu-navigation-height:64px}
 /* Die Bereichs-Reiter im Inhalt der Modul-Startseiten entfallen ebenso: die Bereiche stehen im Knopf oben links. */
 html[data-vu-dock] :is(.dp-tabs,.qp-tabs,.tk-tabs,.ek-tabs,.fp-tabs,.pfp-tabs,.vsp-tabs,.stp-tabs,.hp-tabw,.hp-tabs,.sc-ak-tabs){display:none!important}
 /* Owner 22.11.2026: jede Seite endet mit ihrem letzten Knopf (meist der „Weiter“-Karte). Kleine Hinweistexte, „Daten & Hinweise“,
-   Quellen, Haftungssätze und RSS stehen nicht mehr am Seitenende, sondern nur im Menü (Rechtliches & Infos, Quellen). */
+   Quellen, Haftungssätze und RSS stehen nicht mehr am Seitenende, sondern nur im Menü (Rechtliches & Infos, Quellen).
+   Owner 30.12.2026: gilt ausnahmslos für jede Seite; hier die Hinweise, die der ersten Runde entgangen waren. */
+html[data-vu-dock] :is(.qp-foot,.qk-foot:not([data-profile]),.fu-foot,.pfp-mt16.pfp-legal,.in-wrap>.in-klein,#infoNote,.mfooter,.vu-a-foot-note,.rl-note,.app>.legal,.sources>small,p.wl-fine:not([class*=" "]),#md-watch-fine){display:none!important}
+/* Web-App vom Home-Bildschirm: am Anfang und Ende einer Seite federt nichts nach */
+@media(display-mode:standalone){html{overscroll-behavior:none}}
 html[data-vu-dock] :is(.q-foot,.tk-end,.ek-end,.ew-end-l,.fp-lk,.fp-foot,.stp-end,.hp-endl,.sc-ak-end,.pfp-end,.wk-end,.in-end,.in-fuss,.in-ueber,.vs-dm,.vs-disclaimer,.dp-end,.vu-dm,.st-foot,.tc-foot,.sc-foot,.ew-dm,.k-end,.fu-k2-foot,main .hf-dm,main .hf-legal){display:none!important}
 /* Schalter des Rahmens (site-navigation.js, VUNavigation.rahmen):
    <html data-vu-tabs="inhalt">  Die Seite zeigt ihre Reiter selbst im Inhalt; die Zeile des Rahmens und ihr Platz entfallen.

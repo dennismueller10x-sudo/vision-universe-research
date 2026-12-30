@@ -54,6 +54,12 @@ einem Anwalt läuft. L1, L2 und L3 entfallen damit.
 
 Das Ergebnis der Anwaltsklärung entscheidet, ob angezeigt oder umgebaut wird.
 
+**Owner-Entscheidung 30.12.2026 (Seitenende):** Rechtliche Hinweise stehen auf keiner Seite mehr am Ende, auch nicht auf der Startseite
+und in den Musterdepots; Satz und Links stehen nur im Menü „Rechtliches & Infos“ und führen auf die Webseite. Bleiben: Kennzeichnungen
+direkt an einer Rückrechnung („Forschung, nicht zertifiziert“), der Datenschutzhinweis der KI und die gesetzlichen Knöpfe zum Kündigen
+und Widerrufen auf Konto- und Preisseiten. Restrisiko: Der Risikohinweis ist nicht mehr dort zu sehen, wo die Ergebnisse stehen;
+die Anwaltsklärung umfasst das.
+
 **Owner-Entscheidung 23.11.2026 (Elliott „Großes Bild“):** Das Elliott-Aktienbild zeigt im Abschnitt „Großes Bild“ Kursziele,
 eine Einstiegszone und eine Absicherung nach der Elliott-Methode (Zählung von oben, `quant/engines/technical/elliott/elliott-topdown.js`),
 mit Prozentabstand, ohne Zeitangabe, mit „keine Anlageberatung“. Das Restrisiko ist dasselbe wie bei den Supertrader-Kursmarken oben
