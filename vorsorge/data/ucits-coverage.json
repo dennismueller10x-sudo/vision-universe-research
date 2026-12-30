@@ -1,14 +1,14 @@
 {
  "schemaVersion": "vu-vorsorge-ucits-coverage-1.0.0",
- "asOf": "2026-12-24",
+ "asOf": "2026-12-29",
  "measuredOn": "TIINGO_ETF_INGEST",
  "catalogEtfRowsOnEuropeanExchanges": 0,
  "catalogExchanges": {
   "SHE": 443,
-  "SHG": 456,
-  "NYSE": 2956,
+  "SHG": 457,
+  "NYSE": 2954,
   "BATS": 1924,
-  "NYSE ARCA": 1694,
+  "NYSE ARCA": 1697,
   "NASDAQ": 1684,
   "NYSE MKT": 24,
   "PINK": 552,
@@ -23,7 +23,7 @@
   "OTCCE": 1
  },
  "listingsOnEuropeanExchanges": 0,
- "listingsNamedUcits": 444,
+ "listingsNamedUcits": 451,
  "listingsInEurGbpChf": 0,
  "isinAvailable": 0,
  "examples": [
@@ -60,6 +60,12 @@
   {
    "symbol": "AMCBF",
    "name": "Amundi Core USD Corporate Bond UCITS ETF Acc",
+   "exchange": "OTCMKTS",
+   "currency": "USD"
+  },
+  {
+   "symbol": "AMCEF",
+   "name": "Avantis Emerging Markets Equity UCITS ETF",
    "exchange": "OTCMKTS",
    "currency": "USD"
   },
@@ -140,20 +146,14 @@
    "name": "Xtrackers S&P 500 Equal Weight UCITS ETF 1C USD",
    "exchange": "PINK",
    "currency": "USD"
-  },
-  {
-   "symbol": "CSKRF",
-   "name": "BlackRock iShares MSCI Korea UCITS ETF USD (Acc)",
-   "exchange": "PINK",
-   "currency": "USD"
   }
  ],
- "conclusion": "Im US-Kursdatenbestand (externer Anbieter) erscheinen 444 Zeilen mit „UCITS“ im Namen nur als US-Freiverkehrszeilen (OTC, in USD) – das sind keine europäischen Börsenlistings und sie werden nicht als solche gezeigt. Europäische Anteilklassen mit ISIN und Handelsplätzen kommen aus dem amtlichen ESMA-Register (Bereich Europa).",
+ "conclusion": "Im US-Kursdatenbestand (externer Anbieter) erscheinen 451 Zeilen mit „UCITS“ im Namen nur als US-Freiverkehrszeilen (OTC, in USD) – das sind keine europäischen Börsenlistings und sie werden nicht als solche gezeigt. Europäische Anteilklassen mit ISIN und Handelsplätzen kommen aus dem amtlichen ESMA-Register (Bereich Europa).",
  "ucitsByExchange": {
-  "OTCMKTS": 111,
+  "OTCMKTS": 117,
   "PINK": 301,
   "OTCQB": 2,
-  "OTCGREY": 27,
+  "OTCGREY": 28,
   "OTCD": 2,
   "EXPM": 1
  }
