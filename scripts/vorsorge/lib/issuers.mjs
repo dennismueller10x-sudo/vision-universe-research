@@ -207,6 +207,15 @@ const vanguard = {
 
 /* ---------------------------------------------------------------- Xtrackers */
 const XT = "https://etf.deutsche-am.com/api/pdp/de-de/etf/";
+/** Bestandsliste aus der Antwort /holdings. Dach-ETFs (z. B. IE00B3Y8D011) schicken davor eine Tabelle "Top Bestandteile" mit Links als Namen
+    und der ISIN in Spalte 1: gelesen wird nur die Tabelle mit der ISIN als Zeilenkopf und dem Gewicht in Spalte 1. */
+export function xtrackersBestand(h) {
+  const kopf = (t, key) => String((t.columns || []).find((c) => c.key === key)?.value || "");
+  const tab = h?.tables || [], t = tab.find((x) => /^ISIN$/i.test(kopf(x, "header")) && /gewicht/i.test(kopf(x, "column_1"))) || tab.find((x) => !(x.columns || []).length) || {};
+  const cell = (c) => { const v = c && typeof c === "object" ? c.sortValue ?? c.value : c; return v && typeof v === "object" ? null : v; };
+  const positionen = (t.values || []).map((r) => ({ name: cell(r.column_0), isin: /^[A-Z]{2}[A-Z0-9]{9}\d$/.test(cell(r.header) || "") ? cell(r.header) : null, ticker: null, gewicht: num(cell(r.column_1)), land: cell(r.column_3) || null, sektor: cell(r.column_4) || null, klasse: cell(r.column_5) || null })).map((p) => ({ ...p, name: /\p{L}/u.test(p.name || "") ? p.name : p.isin })).filter((p) => p.name);
+  return { positionen, stand: isoDate((String(t.disclaimers?.[0]?.text || "").match(/(\d{1,2}\.\d{1,2}\.\d{4})/) || [])[1]) };
+}
 const xtrackers = {
   id: "xtrackers",
   /** Gehoert die ISIN zu DWS/Xtrackers? Fremde ISINs liefern eine fast leere Antwort. */
@@ -228,11 +237,7 @@ const xtrackers = {
     const kv = (re) => { const it = items.find((i) => re.test(String(i.key))); return it ? (typeof it.value === "object" ? it.value?.value ?? JSON.stringify(it.value) : it.value) : null; };
     const fakten = { name: kv(/^(Fondsname|Name)$/i), ter: num(kv(/Pauschalgeb/i)), sri: num(kv(/Risiko-Indikator/i)), laufendeKosten: num(kv(/^Gesamte laufende Kosten/i) ?? kv(/laufende Kosten/i)), transaktionskosten: num(kv(/davon Transaktionskosten/i)),
       auflage: isoDate(kv(/Auflegungstermin der Anteilsklasse/i)), replikation: kv(/Produktmethode/i), ertragsverwendung: kv(/Ertragsverwendung/i), fondsvolumen: num(kv(/Gesamtes Fondsverm/i)), waehrung: kv(/Fondsw.hrung|W.hrung/i) };
-    const h = await http.req(XT + isin + "/holdings");
-    const t = h?.tables?.[0] || {};
-    const cell = (c) => (c && typeof c === "object" ? c.sortValue ?? c.value : c);
-    const positionen = (t.values || []).map((r) => ({ name: cell(r.column_0), isin: cell(r.header) || null, ticker: null, gewicht: num(cell(r.column_1)), land: cell(r.column_3) || null, sektor: cell(r.column_4) || null, klasse: cell(r.column_5) || null }));
-    const stand = isoDate((String(t.disclaimers?.[0]?.text || "").match(/(\d{1,2}\.\d{1,2}\.\d{4})/) || [])[1]);
+    const { stand, positionen } = xtrackersBestand(await http.req(XT + isin + "/holdings"));
     let nav = null;
     try { nav = await this.nav(http, isin); if (nav?.waehrung && !fakten.waehrung) fakten.waehrung = nav.waehrung; } catch { /* NAV optional */ }
     return { fakten, holdings: { stand, positionen: pctRows(positionen) }, kidUrl: null, nav };

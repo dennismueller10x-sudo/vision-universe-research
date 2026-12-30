@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "generated": true,
-  "generated_at_utc": "2026-12-29T06:29:26.967Z",
+  "generated_at_utc": "2026-12-30T06:25:51.173Z",
   "generator": "scripts/universe/build-sec-universe.mjs",
   "description": "SEC-Universum aus dem kanonischen Company Master. NICHT von Hand pflegen - Aenderungen gehoeren in den Master oder in die CIK-Zuordnung. quant/config/sec-universe.json bleibt der handgepflegte Validierungssatz und steht hier an erster Stelle; eine Regression an diesen fuenf Titeln faellt damit weiterhin zuerst auf. Das Feld `cik` ist wie dort ein Hinweis: die Pipeline loest den Ticker gegen die SEC-Ticker-Map auf. Fuer ein generiertes Universum gehoert `--skip-unresolved` dazu - ein Kuerzel, das die SEC nicht kennt, ist hier der Normalfall und kein Konfigurationsfehler.",
   "sources": {
@@ -27,7 +27,7 @@
     "candidates": 5479,
     "companies": 5480,
     "validationSet": 5,
-    "withDeliveredStockPage": 5169,
+    "withDeliveredStockPage": 5166,
     "excluded": {
       "noCik": 1199,
       "notUs": 0,
@@ -44884,17 +44884,6 @@
       "role": "deliveredStockPage"
     },
     {
-      "ticker": "RIME",
-      "name": "Algorhythm Holdings, Inc.",
-      "cik": "0000923601",
-      "instrumentId": "vu_dd96f31cc44181",
-      "exchange": "NASDAQ",
-      "active": true,
-      "cikSource": "sec:company_tickers_exchange",
-      "why": "Traegt heute eine Aktienseite.",
-      "role": "deliveredStockPage"
-    },
-    {
       "ticker": "RIO",
       "name": "Rio Tinto Plc",
       "cik": "0000863064",
@@ -45236,20 +45225,6 @@
       "active": true,
       "cikSource": "sec:company_tickers_exchange",
       "why": "Traegt heute eine Aktienseite.",
-      "role": "deliveredStockPage"
-    },
-    {
-      "ticker": "RMSG",
-      "name": "Real Messenger Corp",
-      "cik": "0001983324",
-      "instrumentId": "vu_e7382d50f74ff6",
-      "exchange": "NASDAQ",
-      "active": true,
-      "cikSource": "sec:company_tickers_exchange",
-      "why": "Traegt heute eine Aktienseite.",
-      "alsoTickers": [
-        "RMSGW"
-      ],
       "role": "deliveredStockPage"
     },
     {
@@ -57603,17 +57578,6 @@
       "role": "deliveredStockPage"
     },
     {
-      "ticker": "XHG",
-      "name": "XChange TEC.INC",
-      "cik": "0001769256",
-      "instrumentId": "vu_f4abee42c1d2f0",
-      "exchange": "NASDAQ",
-      "active": true,
-      "cikSource": "sec:company_tickers_exchange",
-      "why": "Traegt heute eine Aktienseite.",
-      "role": "deliveredStockPage"
-    },
-    {
       "ticker": "XHLD",
       "name": "TEN Holdings, Inc.",
       "cik": "0002030954",
@@ -61744,6 +61708,17 @@
       "role": "universe"
     },
     {
+      "ticker": "RIME",
+      "name": "Algorhythm Holdings, Inc.",
+      "cik": "0000923601",
+      "instrumentId": "vu_dd96f31cc44181",
+      "exchange": "NASDAQ",
+      "active": true,
+      "cikSource": "sec:company_tickers_exchange",
+      "why": "Aus dem Company Master; US-Emittent mit CIK.",
+      "role": "universe"
+    },
+    {
       "ticker": "RLYB",
       "name": "Avenzo Therapeutics",
       "cik": "0001739410",
@@ -61752,6 +61727,20 @@
       "active": true,
       "cikSource": "sec:company_tickers_exchange",
       "why": "Aus dem Company Master; US-Emittent mit CIK.",
+      "role": "universe"
+    },
+    {
+      "ticker": "RMSG",
+      "name": "Real Messenger Corp",
+      "cik": "0001983324",
+      "instrumentId": "vu_e7382d50f74ff6",
+      "exchange": "NASDAQ",
+      "active": true,
+      "cikSource": "sec:company_tickers_exchange",
+      "why": "Aus dem Company Master; US-Emittent mit CIK.",
+      "alsoTickers": [
+        "RMSGW"
+      ],
       "role": "universe"
     },
     {
@@ -62515,6 +62504,17 @@
       "alsoTickers": [
         "WSTNU"
       ],
+      "role": "universe"
+    },
+    {
+      "ticker": "XHG",
+      "name": "XChange TEC.INC",
+      "cik": "0001769256",
+      "instrumentId": "vu_f4abee42c1d2f0",
+      "exchange": "NASDAQ",
+      "active": true,
+      "cikSource": "sec:company_tickers_exchange",
+      "why": "Aus dem Company Master; US-Emittent mit CIK.",
       "role": "universe"
     },
     {
