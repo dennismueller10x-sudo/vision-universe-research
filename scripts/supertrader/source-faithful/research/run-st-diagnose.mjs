@@ -50,10 +50,11 @@ import { CORRELATION_VARIANTS, createCorrelationGroupProvider } from './turtle-c
 import { KK_PARAMS } from '../methods/kullamagi.mjs';
 import { KK_MOMENTUM_INTERPRETATION } from '../product/detectors.mjs';
 import { KK_EP_ADAPTER, EP_VARIANTS, KK_PL_ADAPTER, PL_VARIANTS, PS_VARIANTS, runParabolicShort, KK_EP_PS_VERSION } from './kk-ep-parabolic.mjs';
+import { SWING_ADAPTERS, SWING_VARIANTS, SWING_RULES, SWING_OVERLAY, SWING_METHODS, SWING_VERSION, rsThresholds, rsPass, emaMarketDates } from './swing-leaders.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..', '..', '..', '..');
-export const ST_DIAGNOSE_VERSION = 'st-diagnose-1.5.0'; // 1.5.0: Minervini SEPA Gewinnbedingung (techno)
+export const ST_DIAGNOSE_VERSION = 'st-diagnose-1.6.0'; // 1.6.0: Swing-Leader (O'Neil, Kell, Luk, Leader-Rücksetzer) und RS-/Marktfilter auf vorhandene Methoden (swing)
 export const DIAG_METHODS = Object.freeze(['TURTLE_S1', 'TURTLE_S2', 'DARVAS', 'KK_BREAKOUT', 'HOLY_GRAIL_W_RAS97', 'BUYABLE_GAP_UP', 'WEINSTEIN_INVESTOR']);
 export const COSTS = Object.freeze({ REF: Object.freeze({ slippageBps: 10, commissionBps: 1 }), LOW: Object.freeze({ slippageBps: 3, commissionBps: 1 }), ZERO: Object.freeze({ slippageBps: 0, commissionBps: 0 }) });
 export const SELECTION = Object.freeze({ topK: 5, lookback: 126, rule: 'je Handelstag nur die topK Signale mit der höchsten Rendite über lookback Sitzungen bis zum Signalschluss (kausal)' });
@@ -351,8 +352,8 @@ export function compareTechno(ds, key, { built, window = L.WINDOW, log = () => {
 export const MINERVINI_EARNINGS_READINGS = Object.freeze(['RAW', 'SPLIT', 'SPLIT_Q4']);
 const noSplitBetween = (bars, a, b) => { const x = splitAdjAt(bars, a), y = splitAdjAt(bars, b); return fin(x) && fin(y) && Math.abs(x / y - 1) < 1e-9; };
 const minusDays = (d, n) => new Date(Date.parse(d + 'T00:00:00Z') - n * 864e5).toISOString().slice(0, 10);
-export function minerviniEarningsCheck(sec, date, reading = 'SPLIT') {
-  const C = TECHNO_CONVENTIONS;
+export function minerviniEarningsCheck(sec, date, reading = 'SPLIT', limits = null) {
+  const C = limits ?? TECHNO_CONVENTIONS;
   if (reading === 'RAW') return technoCheck(sec, date, null, ['EARNINGS']);
   const f = fundamentalEvidenceSf6(sec.fund, date, sec.bars);
   if (f.status !== 'EVIDENCE_ONLY') return { pass: false, failed: [`EARNINGS_${f.status}`] };
@@ -562,6 +563,62 @@ export function compareKk(ds, { window = L.WINDOW, log = () => {}, mt = momentum
   return { key: 'KK_BREAKOUT', source: 'KK-005 über KK_MOMENTUM_INTERPRETATION (O-6), KK-012, KK-Marktfilter; EP/PS/PL kk-ep-parabolic.mjs', interpretation: KK_MOMENTUM_INTERPRETATION.id, setupsVersion: KK_EP_PS_VERSION, costs: 'LOW', stepsDescribed: KK_STEPS, steps, episodicPivot, parabolicLong, parabolicShort };
 }
 
+/**
+ * Swing-Leader (30.12.2026): O'Neil, Kell, Luk und Leader-Rücksetzer kumulativ mit den Regeln aus SWING_RULES; dazu dieselbe
+ * RS- und Marktauswahl auf vorhandene Methoden. Kosten LOW, Tageskerze PESSIMISTIC (enge Stopps). Alles vor dem Lauf festgelegt.
+ */
+export function swingAdapter(inner, ds, prepared, { th = null, rs = null, market = null, growth = null, techno = null, unknownGroupPasses = false, built = null, counts = {} }) {
+  const secOf = new Map(); for (const s of ds.securities) { const c = prepared.get(s.id); if (c) secOf.set(c, s); }
+  const no = (k) => { counts[k] = (counts[k] || 0) + 1; return null; };
+  return {
+    ...inner, version: `${inner.version}+swing`,
+    signalAt(ctx, i, c) {
+      const st = inner.signalAt(ctx, i, c); if (!st) return null;
+      const sec = secOf.get(ctx); if (!sec) return null;
+      const d = sec.bars[i].date; counts.checked = (counts.checked || 0) + 1;
+      if (market && !market.has(d)) return no('MARKET_OFF');
+      if (rs && !rsPass(sec.bars, i, th, rs)) return no('RS_BELOW');
+      if (growth && !minerviniEarningsCheck(sec, d, 'SPLIT_Q4', { epsYoyAbove: growth.eps, revenueYoyAbove: growth.revenue }).pass) return no('GROWTH_FAILED');
+      if (techno && !technoCheck(sec, d, built, techno, { unknownGroupPasses }).pass) return no('GROUP_FAILED');
+      counts.passed = (counts.passed || 0) + 1; return st;
+    },
+  };
+}
+export function compareSwing(ds, key, { built, th = rsThresholds(ds), window = L.WINDOW, log = () => {} } = {}) {
+  const top = topByDollarVolumeAtEnd(survivorsOnly(ds), { to: window.to });
+  const overlay = SWING_OVERLAY.includes(key), lc = overlay ? SF5_LIFECYCLES.find((x) => x.key === key) : null;
+  const inner = overlay ? lc?.adapter : SWING_ADAPTERS[key]; if (!inner) throw new Error(`UNKNOWN_METHOD ${key}`);
+  const ref = overlay ? { ...variantConfig(lc, { id: 'REF', changes: {} }), intrabarOrder: 'OPTIMISTIC' } : SWING_VARIANTS[key][0].config;
+  const rules = overlay ? { rs: 90, market: [21, 50], growth: null } : SWING_RULES[key];
+  const market = rules.market === 'SMA200' ? marketDates(ds.benchmark, 'SPY_ABOVE_RISING_SMA200') : emaMarketDates(ds.benchmark, rules.market);
+  const prep = new Map(), prepOf = (cfg) => { if (!prep.has(cfg)) prep.set(cfg, prepareAll(ds, inner, cfg)); return prep.get(cfg); };
+  const run = (f, { d = ds, cfg = ref, costs = COSTS.LOW, ranked = false } = {}) => {
+    const prepared = d === ds ? prepOf(cfg) : subset(prepOf(cfg), d), counts = {};
+    let a = swingAdapter(inner, d, prepared, { th, built, counts, ...f });
+    if (ranked) a = rankedAdapter(a, d, cfg, prepared);
+    const r = runResearchLifecycle(d, { adapter: a, config: cfg, policy: { ...PLATFORM_RESEARCH_PORTFOLIO_POLICY, ...costs }, prepared, from: window.from, to: window.to });
+    return { ...pick(summarizeRun({ run: r, trades: r.trades, metricTrades: r.trades.filter((t) => t.status === 'CLOSED') }, ds), r), filter: counts };
+  };
+  const group = overlay ? { techno: ['GROUP'], unknownGroupPasses: true } : { techno: ['LEADER', 'GROUP'] };
+  const steps = {}, note = (id, v) => { steps[id] = v; log(`${key} ${id}: ${v.trades} trades`); };
+  let f = {}; note('S0_BASE', run(f));
+  f = { ...f, rs: rules.rs }; note('S1_RS', run(f));
+  f = { ...f, market }; note('S2_MARKET', run(f));
+  if (rules.growth) { f = { ...f, growth: rules.growth }; note('S3_GROWTH', run(f)); }
+  const full = f, withGroup = { ...f, ...group };
+  if (built) note('S4_GROUP', run(withGroup));
+  note('S5_RANKED', run(full, { ranked: true }));
+  // dieselbe volle Regel: Kosten wie die Referenz, und (mit heutigem Wissen, geschönt) nur die heute 1.000 größten
+  note('X_COST_REF', run(full, { costs: COSTS.REF }));
+  note('X_TOP1000_NOW', run(full, { d: top }));
+  if (overlay) { note('X_MARKET_ONLY', run({ market })); if (built) note('X_GROUP_ONLY', run(group)); }
+  else {
+    note('X_INTRABAR_OPTIMISTIC', run(full, { cfg: { ...ref, intrabarOrder: 'OPTIMISTIC' } }));
+    for (const v of SWING_VARIANTS[key].slice(1)) { prep.clear(); note(`V_${v.id}`, run(full, { cfg: v.config })); }
+  }
+  return { key, version: SWING_VERSION, rules, overlay, costs: 'LOW', marketShare: market.size / ds.benchmark.length, steps };
+}
+
 export function publicPart(result) {
   return { schema: 'st-diagnose-public-1.0.0', ...LABEL, receipt: result.receipt, methods: Object.fromEntries(Object.entries(result.methods).map(([k, m]) => [k, m.steps
     ? { population: m.population, steps: Object.fromEntries(Object.entries(m.steps).map(([s, x]) => [s, { trades: x.trades ?? null }])) }
@@ -579,8 +636,8 @@ async function main() {
   const reviewerPem = arg('--reviewer-key') ? fs.readFileSync(arg('--reviewer-key'), 'utf8') : null;
   if (!reviewerPem || !/BEGIN PUBLIC KEY/.test(reviewerPem)) die('REVIEWER_KEY_REQUIRED');
   const kind = arg('--kind') || 'waterfall';
-  if (!['waterfall', 'top1000', 'techno', 'engine', 'kk'].includes(kind)) die('KIND_INVALID');
-  const allowed = kind === 'kk' ? ['KK_BREAKOUT'] : kind === 'top1000' ? TOP1000_METHODS : kind === 'techno' ? TECHNO_METHODS : kind === 'engine' ? ENGINE_METHODS : DIAG_METHODS;
+  if (!['waterfall', 'top1000', 'techno', 'engine', 'kk', 'swing'].includes(kind)) die('KIND_INVALID');
+  const allowed = kind === 'swing' ? SWING_METHODS : kind === 'kk' ? ['KK_BREAKOUT'] : kind === 'top1000' ? TOP1000_METHODS : kind === 'techno' ? TECHNO_METHODS : kind === 'engine' ? ENGINE_METHODS : DIAG_METHODS;
   const methods = (arg('--methods') || allowed.join(',')).split(',').filter(Boolean);
   for (const m of methods) if (!allowed.includes(m)) die(`METHOD_INVALID ${m}`);
   const t0 = Date.now(), log = (m) => console.log(`[st-hist-top5 +${Math.round((Date.now() - t0) / 1000)}s] ${m}`);
@@ -598,21 +655,22 @@ async function main() {
   const ds0 = datasetFromPit(pit); attachSecPit(ds0, secPit);
   const datasetSha256 = K.sha256(K.canonicalJson(v.dataset));
   // Speicher: CIK-Kandidaten aus den Segmenten jetzt, danach die Rohreihen freigeben (ds0 trägt eigene Bars)
-  const cikCandidates = kind === 'techno' || kind === 'engine' ? cikCandidatesFromSegments(pit.segs, Object.fromEntries(Object.entries(secPit).map(([k, v]) => [k, { cik: v.cik, how: v.how }]))) : null;
+  const cikCandidates = ['techno', 'engine', 'swing'].includes(kind) ? cikCandidatesFromSegments(pit.segs, Object.fromEntries(Object.entries(secPit).map(([k, v]) => [k, { cik: v.cik, how: v.how }]))) : null;
   for (const seg of pit.segs) seg.raw = null;
   const qa = S.applyQuarantine(ds0, { mode: 'DQ-K5-BOOK' });
   log(`universe A: ${ds0.securities.length} segments`);
   const result = { schema: 'st-diagnose-result-1.0.0', ...LABEL, window: { name: L.WINDOW_NAME, ...L.WINDOW }, costs: COSTS, steps: STEPS, quarantine: qa.census, methods: {} };
   result.kind = kind;
   let built = null;
-  if ((kind === 'techno' && methods.some((m) => TECHNO_RULES[m].rules.some((x) => x !== 'EARNINGS'))) || (kind === 'engine' && methods.some((m) => ENGINE_SPECS[m]?.techno))) {
+  if (kind === 'swing' || (kind === 'techno' && methods.some((m) => TECHNO_RULES[m].rules.some((x) => x !== 'EARNINGS'))) || (kind === 'engine' && methods.some((m) => ENGINE_SPECS[m]?.techno))) {
     const { loadSicHistory } = await import('../../../core/load-sic-history.mjs');
     const classification = loadSicHistory({ ciks: new Set([...cikCandidates.values()].flat().map((c) => c.cik)) });
     built = buildTechnoGroups(qa.ds, { classification, cikCandidates });
     if (built.status !== 'BUILT') die(`GROUPS_NOT_BUILT ${built.reason || ''}`, 3);
     log(`groups built: ${built.groups.size}`);
   }
-  for (const key of methods) result.methods[key] = kind === 'kk' ? compareKk(qa.ds, { log }) : kind === 'top1000' ? compareTop1000(qa.ds, key, { log }) : kind === 'techno' ? compareTechno(qa.ds, key, { built, log }) : kind === 'engine' ? compareEngine(qa.ds, key, { built, log }) : diagnoseMethod(qa.ds, key, { log });
+  const th = kind === 'swing' ? rsThresholds(qa.ds) : null;
+  for (const key of methods) result.methods[key] = kind === 'swing' ? compareSwing(qa.ds, key, { built, th, log }) : kind === 'kk' ? compareKk(qa.ds, { log }) : kind === 'top1000' ? compareTop1000(qa.ds, key, { log }) : kind === 'techno' ? compareTechno(qa.ds, key, { built, log }) : kind === 'engine' ? compareEngine(qa.ds, key, { built, log }) : diagnoseMethod(qa.ds, key, { log });
   result.receipt = { version: ST_DIAGNOSE_VERSION, kind, snapshotId, datasetSha256, datasetVerified: v.datasetVerified, codeVersionChanged: !!v.codeVersionChanged, methods, runId: process.env.GITHUB_RUN_ID || 'local', commit: process.env.GITHUB_SHA || null };
   result.receipt.resultSha256 = sha(result.methods);
   fs.mkdirSync(OUT, { recursive: true });
