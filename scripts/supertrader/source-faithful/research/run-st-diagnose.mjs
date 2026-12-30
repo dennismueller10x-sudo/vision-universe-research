@@ -54,7 +54,7 @@ import { SWING_ADAPTERS, SWING_VARIANTS, SWING_RULES, SWING_OVERLAY, SWING_METHO
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..', '..', '..', '..');
-export const ST_DIAGNOSE_VERSION = 'st-diagnose-1.6.0'; // 1.6.0: Swing-Leader (O'Neil, Kell, Luk, Leader-Rücksetzer) und RS-/Marktfilter auf vorhandene Methoden (swing)
+export const ST_DIAGNOSE_VERSION = 'st-diagnose-1.7.0'; // 1.7.0: Reihenfolge-Probe (order); 1.6.0: Swing-Leader (O'Neil, Kell, Luk, Leader-Rücksetzer) und RS-/Marktfilter auf vorhandene Methoden (swing)
 export const DIAG_METHODS = Object.freeze(['TURTLE_S1', 'TURTLE_S2', 'DARVAS', 'KK_BREAKOUT', 'HOLY_GRAIL_W_RAS97', 'BUYABLE_GAP_UP', 'WEINSTEIN_INVESTOR']);
 export const COSTS = Object.freeze({ REF: Object.freeze({ slippageBps: 10, commissionBps: 1 }), LOW: Object.freeze({ slippageBps: 3, commissionBps: 1 }), ZERO: Object.freeze({ slippageBps: 0, commissionBps: 0 }) });
 export const SELECTION = Object.freeze({ topK: 5, lookback: 126, rule: 'je Handelstag nur die topK Signale mit der höchsten Rendite über lookback Sitzungen bis zum Signalschluss (kausal)' });
@@ -579,7 +579,7 @@ export function swingAdapter(inner, ds, prepared, { th = null, rs = null, market
       if (market && !market.has(d)) return no('MARKET_OFF');
       if (rs && !rsPass(sec.bars, i, th, rs)) return no('RS_BELOW');
       if (growth && !minerviniEarningsCheck(sec, d, 'SPLIT_Q4', { epsYoyAbove: growth.eps, revenueYoyAbove: growth.revenue }).pass) return no('GROWTH_FAILED');
-      if (techno && !technoCheck(sec, d, built, techno, { unknownGroupPasses }).pass) return no('GROUP_FAILED');
+      if (techno && !technoCheck(sec.sourceId ? { ...sec, id: sec.sourceId } : sec, d, built, techno, { unknownGroupPasses }).pass) return no('GROUP_FAILED');
       counts.passed = (counts.passed || 0) + 1; return st;
     },
   };
@@ -619,6 +619,38 @@ export function compareSwing(ds, key, { built, th = rsThresholds(ds), window = L
   return { key, version: SWING_VERSION, rules, overlay, costs: 'LOW', marketShare: market.size / ds.benchmark.length, steps };
 }
 
+/**
+ * Reihenfolge-Probe (30.12.2026): bei mehr Signalen als Geld entscheidet die neutrale Reihenfolge fillRank(Datum, id), welche
+ * Titel gekauft werden. Dieselbe Regel mit n anderen Reihenfolgen (nur die id bekommt ein Präfix, Engine unverändert) zeigt,
+ * wie viel eines Ergebnisses Zufall dieser Auswahl ist. Lauf 0 ist die Reihenfolge der Referenz.
+ */
+export const ORDER_CASES = Object.freeze({
+  KELL_CYCLE: Object.freeze({ S1_RS: { rs: 90 }, S1_RS_COST_REF: { rs: 90, costs: 'REF' }, S2_MARKET: { rs: 90, market: [10] } }),
+  ONEIL_CANSLIM: Object.freeze({ S1_RS: { rs: 80 } }),
+  LEADER_PULLBACK: Object.freeze({ S0_BASE: {}, S1_RS: { rs: 90 } }),
+  POCKET_PIVOT: Object.freeze({ S0_BASE: {}, X_GROUP_ONLY: { group: true } }),
+  WEINSTEIN_INVESTOR: Object.freeze({ S0_BASE: {}, X_GROUP_ONLY: { group: true }, X_GROUP_MARKET: { group: true, market: [21, 50] } }),
+});
+export const reorderedDataset = (ds, k) => (k === 0 ? ds : { ...ds, securities: ds.securities.map((s) => ({ ...s, id: `o${k}~${s.id}`, sourceId: s.id })) });
+export function compareOrder(ds, key, { built = null, th = rsThresholds(ds), window = L.WINDOW, orders = 12, log = () => {} } = {}) {
+  const lc = SF5_LIFECYCLES.find((x) => x.key === key), inner = SWING_ADAPTERS[key] ?? lc.adapter;
+  const cfg = SWING_ADAPTERS[key] ? SWING_VARIANTS[key][0].config : { ...variantConfig(lc, { id: 'REF', changes: {} }), intrabarOrder: 'OPTIMISTIC' };
+  const prep0 = prepareAll(ds, inner, cfg), steps = {};
+  for (const [id, c] of Object.entries(ORDER_CASES[key])) {
+    const market = c.market ? emaMarketDates(ds.benchmark, c.market) : null, runs = [];
+    for (let k = 0; k < orders; k++) {
+      const d = reorderedDataset(ds, k), prepared = k === 0 ? prep0 : new Map([...prep0].map(([sid, x]) => [`o${k}~${sid}`, x]));
+      const a = swingAdapter(inner, d, prepared, { th, rs: c.rs ?? null, market, built, ...(c.group ? { techno: ['GROUP'], unknownGroupPasses: true } : {}) });
+      const r = runResearchLifecycle(d, { adapter: a, config: cfg, policy: { ...PLATFORM_RESEARCH_PORTFOLIO_POLICY, ...COSTS[c.costs ?? 'LOW'] }, prepared, from: window.from, to: window.to });
+      const x = pick(summarizeRun({ run: r, trades: r.trades, metricTrades: r.trades.filter((t) => t.status === 'CLOSED') }, ds), r);
+      runs.push({ trades: x.trades, hitRate: x.hitRate, cagr: x.cagr, maxDrawdown: x.maxDrawdown, sharpe: x.sharpe, annualReturns: x.annualReturns, reconciliation: x.reconciliation });
+    }
+    steps[id] = { trades: runs.reduce((n, x) => n + x.trades, 0), runs };
+    log(`${key} ${id}: ${steps[id].trades} trades`);
+  }
+  return { key, orders, steps };
+}
+
 export function publicPart(result) {
   return { schema: 'st-diagnose-public-1.0.0', ...LABEL, receipt: result.receipt, methods: Object.fromEntries(Object.entries(result.methods).map(([k, m]) => [k, m.steps
     ? { population: m.population, steps: Object.fromEntries(Object.entries(m.steps).map(([s, x]) => [s, { trades: x.trades ?? null }])) }
@@ -636,8 +668,8 @@ async function main() {
   const reviewerPem = arg('--reviewer-key') ? fs.readFileSync(arg('--reviewer-key'), 'utf8') : null;
   if (!reviewerPem || !/BEGIN PUBLIC KEY/.test(reviewerPem)) die('REVIEWER_KEY_REQUIRED');
   const kind = arg('--kind') || 'waterfall';
-  if (!['waterfall', 'top1000', 'techno', 'engine', 'kk', 'swing'].includes(kind)) die('KIND_INVALID');
-  const allowed = kind === 'swing' ? SWING_METHODS : kind === 'kk' ? ['KK_BREAKOUT'] : kind === 'top1000' ? TOP1000_METHODS : kind === 'techno' ? TECHNO_METHODS : kind === 'engine' ? ENGINE_METHODS : DIAG_METHODS;
+  if (!['waterfall', 'top1000', 'techno', 'engine', 'kk', 'swing', 'order'].includes(kind)) die('KIND_INVALID');
+  const allowed = kind === 'order' ? Object.keys(ORDER_CASES) : kind === 'swing' ? SWING_METHODS : kind === 'kk' ? ['KK_BREAKOUT'] : kind === 'top1000' ? TOP1000_METHODS : kind === 'techno' ? TECHNO_METHODS : kind === 'engine' ? ENGINE_METHODS : DIAG_METHODS;
   const methods = (arg('--methods') || allowed.join(',')).split(',').filter(Boolean);
   for (const m of methods) if (!allowed.includes(m)) die(`METHOD_INVALID ${m}`);
   const t0 = Date.now(), log = (m) => console.log(`[st-hist-top5 +${Math.round((Date.now() - t0) / 1000)}s] ${m}`);
@@ -655,22 +687,22 @@ async function main() {
   const ds0 = datasetFromPit(pit); attachSecPit(ds0, secPit);
   const datasetSha256 = K.sha256(K.canonicalJson(v.dataset));
   // Speicher: CIK-Kandidaten aus den Segmenten jetzt, danach die Rohreihen freigeben (ds0 trägt eigene Bars)
-  const cikCandidates = ['techno', 'engine', 'swing'].includes(kind) ? cikCandidatesFromSegments(pit.segs, Object.fromEntries(Object.entries(secPit).map(([k, v]) => [k, { cik: v.cik, how: v.how }]))) : null;
+  const cikCandidates = ['techno', 'engine', 'swing', 'order'].includes(kind) ? cikCandidatesFromSegments(pit.segs, Object.fromEntries(Object.entries(secPit).map(([k, v]) => [k, { cik: v.cik, how: v.how }]))) : null;
   for (const seg of pit.segs) seg.raw = null;
   const qa = S.applyQuarantine(ds0, { mode: 'DQ-K5-BOOK' });
   log(`universe A: ${ds0.securities.length} segments`);
   const result = { schema: 'st-diagnose-result-1.0.0', ...LABEL, window: { name: L.WINDOW_NAME, ...L.WINDOW }, costs: COSTS, steps: STEPS, quarantine: qa.census, methods: {} };
   result.kind = kind;
   let built = null;
-  if (kind === 'swing' || (kind === 'techno' && methods.some((m) => TECHNO_RULES[m].rules.some((x) => x !== 'EARNINGS'))) || (kind === 'engine' && methods.some((m) => ENGINE_SPECS[m]?.techno))) {
+  if (kind === 'swing' || kind === 'order' || (kind === 'techno' && methods.some((m) => TECHNO_RULES[m].rules.some((x) => x !== 'EARNINGS'))) || (kind === 'engine' && methods.some((m) => ENGINE_SPECS[m]?.techno))) {
     const { loadSicHistory } = await import('../../../core/load-sic-history.mjs');
     const classification = loadSicHistory({ ciks: new Set([...cikCandidates.values()].flat().map((c) => c.cik)) });
     built = buildTechnoGroups(qa.ds, { classification, cikCandidates });
     if (built.status !== 'BUILT') die(`GROUPS_NOT_BUILT ${built.reason || ''}`, 3);
     log(`groups built: ${built.groups.size}`);
   }
-  const th = kind === 'swing' ? rsThresholds(qa.ds) : null;
-  for (const key of methods) result.methods[key] = kind === 'swing' ? compareSwing(qa.ds, key, { built, th, log }) : kind === 'kk' ? compareKk(qa.ds, { log }) : kind === 'top1000' ? compareTop1000(qa.ds, key, { log }) : kind === 'techno' ? compareTechno(qa.ds, key, { built, log }) : kind === 'engine' ? compareEngine(qa.ds, key, { built, log }) : diagnoseMethod(qa.ds, key, { log });
+  const th = kind === 'swing' || kind === 'order' ? rsThresholds(qa.ds) : null;
+  for (const key of methods) result.methods[key] = kind === 'order' ? compareOrder(qa.ds, key, { built, th, log }) : kind === 'swing' ? compareSwing(qa.ds, key, { built, th, log }) : kind === 'kk' ? compareKk(qa.ds, { log }) : kind === 'top1000' ? compareTop1000(qa.ds, key, { log }) : kind === 'techno' ? compareTechno(qa.ds, key, { built, log }) : kind === 'engine' ? compareEngine(qa.ds, key, { built, log }) : diagnoseMethod(qa.ds, key, { log });
   result.receipt = { version: ST_DIAGNOSE_VERSION, kind, snapshotId, datasetSha256, datasetVerified: v.datasetVerified, codeVersionChanged: !!v.codeVersionChanged, methods, runId: process.env.GITHUB_RUN_ID || 'local', commit: process.env.GITHUB_SHA || null };
   result.receipt.resultSha256 = sha(result.methods);
   fs.mkdirSync(OUT, { recursive: true });

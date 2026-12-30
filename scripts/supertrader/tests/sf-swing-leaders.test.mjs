@@ -65,3 +65,17 @@ test('SWING-4: Vergleichslauf je Methode: Filter nur kumulativ, Kassenabgleich, 
   for (const k of ['KELL_CYCLE', 'LUK_PULLBACK', 'LEADER_PULLBACK']) assert.ok(methods[k].steps.S0_BASE.trades > 0, k);
   assert.ok(!/cagr|totalReturn|maxDrawdown|hitRate/.test(JSON.stringify(D.publicPart({ receipt: {}, methods }))));
 });
+
+test('SWING-5: Reihenfolge-Probe: Lauf 0 ist die Referenz, andere Reihenfolgen sehen dieselben Setups und Gruppen', async () => {
+  const { buildGroupStrength } = await import('../source-faithful/research/industry-strength.mjs');
+  const d = ds(), th = W.rsThresholds(d), built = buildGroupStrength(d, { groupOf: (s) => (Number((s.id ?? s).slice(-1)) % 2 ? 'G1' : 'G2') }, { minMembers: 2 });
+  const a = D.compareSwing(d, 'KELL_CYCLE', { th, window: WIN }), b = D.compareOrder(d, 'KELL_CYCLE', { th, window: WIN, orders: 3 });
+  assert.equal(b.steps.S1_RS.runs[0].cagr, a.steps.S1_RS.cagr); assert.equal(b.steps.S1_RS.runs.length, 3);
+  const o = D.compareSwing(d, 'POCKET_PIVOT', { th, built, window: WIN }), g = D.compareOrder(d, 'POCKET_PIVOT', { th, built, window: WIN, orders: 3 });
+  assert.equal(g.steps.X_GROUP_ONLY.runs[0].cagr, o.steps.X_GROUP_ONLY.cagr);
+  // Gruppenprüfung läuft auf der ursprünglichen Identität
+  const { SF5_LIFECYCLES } = await import('../source-faithful/research/sf5-lifecycles.mjs'), { prepareAll } = await import('../source-faithful/research/lifecycle-engine.mjs');
+  const lc = SF5_LIFECYCLES.find((x) => x.key === 'POCKET_PIVOT'), cfg = lc.variants.find((v) => v.id === 'REF').config;
+  const passed = [0, 1].map((k) => { const e = D.reorderedDataset(d, k), prep = prepareAll(e, lc.adapter, cfg), counts = {}, w = D.swingAdapter(lc.adapter, e, prep, { built, techno: ['GROUP'], counts }); for (const s of e.securities) { const c = prep.get(s.id); if (c) s.bars.forEach((_, i) => w.signalAt(c, i, cfg)); } return counts; });
+  assert.deepEqual(passed[1], passed[0]); assert.ok(passed[0].passed > 0);
+});
