@@ -63,12 +63,16 @@ export function trimWorkDir(root, workDir, from = windowFor(root)) {
        der Import sie als aktuell und schreibt die Herkunft nie (golden-preview updatedAt null, INVALID_SIGNAL_PROVENANCE).
        Deshalb faellt die LETZTE Kerze einer solchen Reihe aus der Arbeitsablage: der Import holt sie mit dem ueblichen
        Anschluss neu, prueft sie und schreibt die Herkunft aus einem echten Abruf. Nichts wird erfunden. */
-    const ohneHerkunft = payload.restoredFrom === "history-store" && !payload.fetchedAt && kept.length > 1;
-    if (ohneHerkunft) { kept = kept.slice(0, -1); tally.provenanceRefetch++; }
+    /* Nur EINMAL je Reihe (Marke provenanceRefetchFrom): holt der Import den Titel nicht (Fehler, Ablehnung, Sperre,
+       leere Antwort), bliebe fetchedAt leer, und jeder weitere Lauf naehme sonst die naechste echte Kerze (Durchsicht CY). */
+    const ohneHerkunft = payload.restoredFrom === "history-store" && !payload.fetchedAt && !payload.provenanceRefetchFrom && kept.length > 1;
+    let marke = null;
+    if (ohneHerkunft) { marke = kept.at(-1).date; kept = kept.slice(0, -1); tally.provenanceRefetch++; }
     if (kept.length === bars.length) continue;
     tally.trimmed++; tally.barsDropped += bars.length - kept.length;
     const out = { ...payload, bars: kept, barCount: kept.length,
-                  first: kept[0]?.date ?? null, last: kept.at(-1)?.date ?? null, restoredWindowFrom: start };
+                  first: kept[0]?.date ?? null, last: kept.at(-1)?.date ?? null, restoredWindowFrom: start,
+                  ...(marke ? { provenanceRefetchFrom: marke } : {}) };
     writeFileSync(file + ".tmp", JSON.stringify(out));
     renameSync(file + ".tmp", file);
   }
