@@ -2,7 +2,7 @@
  "schemaVersion": "vu-market-pulse-1.1.0",
  "methodVersion": "market-pulse-1.0.0",
  "configVersion": "vu-market-pulse-config-1.0.0",
- "generatedAt": "2026-12-30T06:23:43.204Z",
+ "generatedAt": "2026-12-30T07:05:22.460Z",
  "kind": "DESCRIPTIVE_MARKET_PULSE",
  "notes": {
   "quantMarketRegime": "FAIL_CLOSED - nicht verwendet, nicht imitiert",
@@ -11,9 +11,10 @@
   "forecast": "Beschreibung des beobachteten Zustands, keine Prognose, keine Anlageberatung."
  },
  "headline": {
-  "text": "Abwärtstrend bei den großen US-Markt-Trackern · Schwankungen erhöht",
+  "text": "Abwärtstrend – die Mehrheit der Aktien ist schwach · Schwankungen erhöht",
   "basis": [
    "TREND",
+   "BREADTH",
    "RISK"
   ],
   "state": "AVAILABLE"
@@ -45,8 +46,8 @@
     "label": "Breit konstruktiv"
    }
   ],
-  "statement": "Abwärtstrend, negative Dynamik, erhöhtes Risiko.",
-  "explanation": "Die großen US-Märkte liegen im Abwärtstrend und die Dynamik ist negativ und das Risiko ist erhöht. Die Marktbreite ist nicht aktuell – sie zählt deshalb weder dafür noch dagegen.",
+  "statement": "Abwärtstrend, negative Dynamik, schmale Beteiligung, erhöhtes Risiko.",
+  "explanation": "Die großen US-Märkte liegen im Abwärtstrend und die Dynamik ist negativ und nur wenige Aktien tragen die Bewegung und das Risiko ist erhöht.",
   "investor": "Das Marktbild spricht derzeit für erhöhte Vorsicht bei neuen Positionen.",
   "why": {
    "support": [],
@@ -64,6 +65,12 @@
      "text": "Die Märkte sind über drei und sechs Monate gefallen."
     },
     {
+     "dimension": "BREADTH",
+     "state": "NARROW",
+     "label": "Schmal",
+     "text": "Nur eine Minderheit der Aktien liegt über ihrem Trend – die Bewegung hängt an wenigen Titeln."
+    },
+    {
      "dimension": "RISK",
      "state": "ELEVATED",
      "label": "Erhöht",
@@ -71,14 +78,7 @@
     }
    ],
    "neutral": [],
-   "open": [
-    {
-     "dimension": "BREADTH",
-     "state": "NOT_CURRENT",
-     "label": "Nicht aktuell",
-     "text": "Die Marktbreite ist nicht aktuell – sie zählt deshalb weder dafür noch dagegen."
-    }
-   ],
+   "open": [],
    "context": [
     {
      "dimension": "CROSS_ASSET",
@@ -91,21 +91,21 @@
   "counts": {
    "support": 0,
    "neutral": 0,
-   "headwind": 3,
-   "open": 1
+   "headwind": 4,
+   "open": 0
   },
   "states": {
    "TREND": "NEGATIVE",
    "MOMENTUM": "FALLING",
    "RISK": "ELEVATED",
-   "BREADTH": "NOT_CURRENT",
+   "BREADTH": "NARROW",
    "CROSS_ASSET": "OBSERVED"
   },
   "methodology": "Feste Entscheidungstabelle (market-environment-1.0.0): Trend und Momentum bilden gemeinsam die Basisstufe (sie überschneiden sich und zählen deshalb nicht doppelt). Das Risiko begrenzt nach oben (erhöht: höchstens „Selektiv“, hoch: höchstens „Vorsichtig“). Die Marktbreite bestätigt: „Breit konstruktiv“ nur mit aktueller breiter Beteiligung; schmale Breite begrenzt auf „Selektiv“. Fehlt die Marktbreite, zählt sie weder dafür noch dagegen. Der Cross-Asset-Kontext beschreibt Beziehungen und stimmt nicht mit ab. Kein Score, keine Gewichte, keine Prognose.",
   "disclaimer": "Einordnung des Marktumfelds aus festen Regeln – keine Anlageberatung, keine Kauf- oder Verkaufsempfehlung, keine Prognose."
  },
  "evaluation": {
-  "generatedAt": "2026-12-30T06:23:43.204Z",
+  "generatedAt": "2026-12-30T07:05:22.460Z",
   "dataAsOf": "2026-12-29",
   "previousDataAsOf": "2026-12-28",
   "schedule": {
@@ -142,11 +142,11 @@
     "key": "BREADTH",
     "label": "Marktbreite",
     "from": "Schmale Beteiligung",
-    "to": "Nicht aktuell",
-    "change": "UNKNOWN",
+    "to": "Schmale Beteiligung",
+    "change": "UNCHANGED",
     "fromValue": "35 % über 50 Tage",
-    "toValue": null,
-    "delta": null
+    "toValue": "35 % über 50 Tage",
+    "delta": -0.68
    },
    {
     "key": "MOMENTUM",
@@ -277,19 +277,6 @@
    "anchor": "puls-trend"
   },
   {
-   "dimension": "BREADTH",
-   "title": "Marktbreite",
-   "state": "NOT_CURRENT",
-   "stateLabel": "Nicht aktuell",
-   "why": "Aktuelle Breitendaten fehlen. Sie würden zeigen, ob viele Aktien die Bewegung mittragen – erst dann ist „Breit konstruktiv“ möglich.",
-   "watch": [
-    "Die Breitendaten stammen vom 2026-12-28 und sind älter als der letzte Handelstag (2026-12-29). Keine Einordnung."
-   ],
-   "symbols": [],
-   "near": false,
-   "anchor": "maerkte-breite"
-  },
-  {
    "dimension": "CROSS_ASSET",
    "title": "Kontext: Der Euro ist zum Dollar deutlich schwächer",
    "state": "OBSERVED",
@@ -345,18 +332,18 @@
    "previousDate": "2026-12-28"
   },
   "BREADTH": {
-   "value": 35.46,
+   "value": 34.78,
    "min": 0,
    "max": 100,
    "unit": "PERCENT",
-   "current": false,
+   "current": true,
    "marks": [
     {
      "at": 50,
      "label": "Mehrheit"
     }
    ],
-   "valueText": "35 % über der 50-Tage-Linie (Stand 2026-12-28, nicht aktuell)",
+   "valueText": "35 % über der 50-Tage-Linie",
    "zones": [
     {
      "from": 0,
@@ -522,57 +509,71 @@
   },
   "BREADTH": {
    "id": "BREADTH",
-   "state": "NOT_CURRENT",
-   "label": "Nicht aktuell",
-   "summary": "Die Breitendaten stammen vom 2026-12-28 und sind älter als der letzte Handelstag (2026-12-29). Keine Einordnung.",
+   "state": "NARROW",
+   "label": "Schmal",
+   "summary": "35 % der beobachteten Aktien liegen über ihrem 50-Tage-Trend, 30 % über dem 200-Tage-Trend.",
    "evidence": [
     {
      "key": "above50",
      "label": "Über 50-Tage-Linie",
-     "text": "35,5 % (1782 von 5025)",
-     "value": 35.46,
-     "matched": 1782,
-     "evaluated": 5025,
-     "asOf": "2026-12-28",
-     "current": false
+     "text": "34,8 % (1623 von 4666)",
+     "value": 34.78,
+     "matched": 1623,
+     "evaluated": 4666,
+     "asOf": "2026-12-29",
+     "current": true
     },
     {
      "key": "above200",
      "label": "Über 200-Tage-Linie",
-     "text": "31,0 % (1501 von 4838)",
-     "value": 31.03,
-     "matched": 1501,
-     "evaluated": 4838,
-     "asOf": "2026-12-28",
-     "current": false
+     "text": "30,3 % (1359 von 4483)",
+     "value": 30.31,
+     "matched": 1359,
+     "evaluated": 4483,
+     "asOf": "2026-12-29",
+     "current": true
     },
     {
      "key": "newHighs",
      "label": "Schluss auf 52-Wochen-Hoch",
-     "text": "6 von 4773",
-     "value": 6,
-     "evaluated": 4773,
-     "asOf": "2026-12-28",
-     "current": false
+     "text": "8 von 4415",
+     "value": 8,
+     "evaluated": 4415,
+     "asOf": "2026-12-29",
+     "current": true
     },
     {
      "key": "newLows",
      "label": "Schluss auf 52-Wochen-Tief",
-     "text": "12 von 4773",
-     "value": 12,
-     "evaluated": 4773,
-     "asOf": "2026-12-28",
-     "current": false
+     "text": "6 von 4415",
+     "value": 6,
+     "evaluated": 4415,
+     "asOf": "2026-12-29",
+     "current": true
+    },
+    {
+     "key": "advDecl",
+     "label": "Gestiegen / gefallen",
+     "text": "1843 / 2631 von 4659 (40 % gestiegen)",
+     "advancers": 1843,
+     "decliners": 2631,
+     "unchanged": 185,
+     "evaluated": 4659,
+     "session": "2026-12-29",
+     "previousSession": "2026-12-28",
+     "complete": true,
+     "asOf": "2026-12-29",
+     "current": true
     }
    ],
    "explanation": "Eine Bewegung ist breiter getragen, wenn viele Aktien gleichzeitig mitziehen. Steigen die großen Indizes, während nur wenige Aktien zulegen, hängt der Anstieg an wenigen Titeln.",
    "methodology": "Grundlage: US-Aktienuniversum von Vision Universe (Stammaktien, ADR und REIT mit Faktorzeile). Anteil der Titel mit Schlusskurs über dem 50- bzw. 200-Tage-Durchschnitt (Nenner: Titel mit ausreichender Historie). Breit, wenn jeweils mehr als die Hälfte darüber liegt; schmal, wenn jeweils weniger als die Hälfte; sonst gemischt. Die 50-%-Schwelle ist die Mehrheit, keine optimierte Zahl. Neue 52-Wochen-Hochs/-Tiefs und steigende/fallende Titel werden gezeigt, fließen aber nicht in den Zustand ein; neue Hochs und Tiefs zählen beide den Schlusskurs am höchsten Tageshoch bzw. tiefsten Tagestief der letzten 252 Handelstage. Veraltete Daten ergeben keinen Zustand.",
    "raw": {
-    "above50Pct": 35.46,
-    "above200Pct": 31.03,
+    "above50Pct": 34.78,
+    "above200Pct": 30.31,
     "state": "NARROW"
    },
-   "asOf": "2026-12-28",
+   "asOf": "2026-12-29",
    "expectedAsOf": "2026-12-29"
   },
   "MOMENTUM": {
@@ -735,14 +736,79 @@
  },
  "dimensionStates": {
   "TREND": "NEGATIVE",
-  "BREADTH": "NOT_CURRENT",
+  "BREADTH": "NARROW",
   "MOMENTUM": "FALLING",
   "RISK": "ELEVATED",
   "CROSS_ASSET": "OBSERVED"
  },
  "movers": {
-  "state": "UNAVAILABLE",
-  "reason": "Keine Tagesreihe der Benchmark fuer die letzte Sitzung - ohne Sitzung und Vorsitzung keine Tagesaenderung."
+  "session": "2026-12-29",
+  "previousSession": "2026-12-28",
+  "complete": true,
+  "asOf": "2026-12-29",
+  "methodVersion": "movers-eod-1.0.0",
+  "basis": "EOD_PUBLISHED_SERIES",
+  "universe": "Discover-Aktienuniversum (stock-index US_REAL)",
+  "filter": {
+   "minAvgDollarVolume20d": 20000000,
+   "minPrice": 5
+  },
+  "eligible": 1669,
+  "gainers": [
+   {
+    "symbol": "YAAS",
+    "name": "Youxin Technology Class A",
+    "changePercent": 33.58
+   },
+   {
+    "symbol": "CYPH",
+    "name": "Cypherpunk Technologies",
+    "changePercent": 16.9
+   },
+   {
+    "symbol": "SES",
+    "name": "SES AI Class A",
+    "changePercent": 16.43
+   },
+   {
+    "symbol": "QMCO",
+    "name": "Quantum",
+    "changePercent": 9.19
+   },
+   {
+    "symbol": "IONQ",
+    "name": "IonQ Inc",
+    "changePercent": 8.39
+   }
+  ],
+  "losers": [
+   {
+    "symbol": "DPU",
+    "name": "Nexpu",
+    "changePercent": -18.23
+   },
+   {
+    "symbol": "KRSA",
+    "name": "Korsana Biosciences",
+    "changePercent": -10.2
+   },
+   {
+    "symbol": "PURR",
+    "name": "Hyperliquid Strategies",
+    "changePercent": -8.46
+   },
+   {
+    "symbol": "AEHR",
+    "name": "Aehr Test Systems",
+    "changePercent": -6.47
+   },
+   {
+    "symbol": "UUUU",
+    "name": "Energy Fuels",
+    "changePercent": -6.3
+   }
+  ],
+  "method": "Tagesaenderung = Schluss der letzten Sitzung gegen Schluss der Vorsitzung aus der veroeffentlichten Tagesreihe (split-bereinigt, dieselbe Definition wie Discover-Karte und Aktienseite). Titel mit Luecke zaehlen nicht. Nur liquide Titel (Dollarumsatz 20 Tage >= 20 Mio., Kurs >= 5 USD). Vor movers-eod-1.0.0: letzter IEX-5-Minuten-Kurs zweier Sitzungen."
  },
  "sectors": {
   "state": "NOT_IMPLEMENTED",
@@ -1751,11 +1817,17 @@
    }
   },
   "breadth": {
-   "asOf": "2026-12-28",
+   "asOf": "2026-12-29",
    "expectedAsOf": "2026-12-29",
-   "universeSize": 5025,
+   "universeSize": 4666,
    "source": "quant/data/market/factors/factors-FULL_UNIVERSE.json"
   },
-  "eodMoves": null
+  "eodMoves": {
+   "session": "2026-12-29",
+   "previousSession": "2026-12-28",
+   "asOf": "2026-12-29",
+   "methodVersion": "movers-eod-1.0.0",
+   "source": "quant/data/market/discover-series"
+  }
  }
 }
