@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| Stand der Messung | 2026-12-30T09:01:16.000Z |
+| Stand der Messung | 2026-12-30T10:11:10.000Z |
 | Bestand | `CANONICAL_HISTORY` |
 | Studienlogik | `1.0.0` · Reihen `vu-return-series-1.0.0` · Vergleich `vu-return-basis-comparison-1.0.0` |
 | Entscheidung | **PENDING_METHOD_DECISION** |
@@ -95,8 +95,8 @@ Diese Frage stand im Return-Semantics-Vertrag als `UNKNOWN_UNTIL_MEASURED`. Sie 
 | | |
 |---|---|
 | Artefakt | `quant/data/product/factor-evidence-v1` |
-| Einträge | 5.268 |
-| Preisbasis | `close` 5.268 |
+| Einträge | 5.266 |
+| Preisbasis | `close` 5.266 |
 | gemessene Quant-V2-Momentumbasis | **MIXED_OR_UNCONFIRMED** |
 
 **Befund: Methodiktext und Rechnung sagen nicht dasselbe.**
@@ -247,7 +247,7 @@ Die Momentumnote wird auf beiden Basen aus denselben sechs Komponenten und dense
 | Momentum Leader (`momentum-leader`) | 366 | 357 | 15 | 6 | 5,7 % |
 | Quality Momentum (`quality-momentum`) | 41 | 38 | 3 | 0 | 7,3 % |
 | Future Leader (`future-leader`) | 20 | 18 | 2 | 0 | 10,0 % |
-| Value Momentum (`value-momentum`) | 178 | 177 | 6 | 5 | 6,2 % |
+| Value Momentum (`value-momentum`) | 177 | 176 | 6 | 5 | 6,2 % |
 
 Keine Produktionsstrategie wurde dabei überschrieben. Die Simulation läuft neben der Produktion.
 
