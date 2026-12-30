@@ -1,92 +1,10 @@
 {
   "version": "fundamentals-store-1.0.0",
-  "generatedAt": "2026-12-29T06:29:40.137Z",
+  "generatedAt": "2026-12-30T06:25:52.718Z",
   "driver": "s3",
   "endpointKind": "s3",
   "prefix": "v1/sec/fundamentals",
   "localFactbooks": 5500,
-  "push": {
-    "changed": 4,
-    "unchanged": 5496,
-    "objectCount": 5500,
-    "bytesUploaded": 241327,
-    "dryRun": false,
-    "spent": {
-      "classA": 6,
-      "classB": 1,
-      "bytesUploaded": 241327,
-      "bytesDownloaded": 0,
-      "writesSkipped": 5496
-    }
-  },
-  "persisted": {
-    "PERSISTED_ISSUERS": 5500,
-    "PERSISTED_ANNUAL_HISTORIES": 5331,
-    "PERSISTED_QUARTERLY_HISTORIES": 5368,
-    "PERSISTED_PIT_HISTORIES": 5368,
-    "PERSISTED_METADATA": 5419,
-    "PERSISTED_STORAGE_BYTES": 652105359,
-    "PERSISTENCE_LOCATION": "r2:vision-universe-history/v1/sec/fundamentals/",
-    "byNormalizationVersion": {
-      "1.10.0": 253,
-      "1.14.0": 3261,
-      "1.9.0": 1216,
-      "1.15.0": 626,
-      "1.20.0": 110,
-      "1.13.0": 34
-    },
-    "currencies": {
-      "USD": 5009,
-      "TWD": 9,
-      "EUR": 94,
-      "CAD": 123,
-      "INR": 7,
-      "JPY": 21,
-      "PHP": 1,
-      "GBP": 30,
-      "ZAR": 5,
-      "DKK": 2,
-      "NZD": 1,
-      "SEK": 2,
-      "CNY": 179,
-      "MXN": 13,
-      "KRW": 10,
-      "CLP": 5,
-      "AFN": 3,
-      "ARS": 12,
-      "BRL": 28,
-      "ILS": 15,
-      "PEN": 4,
-      "IDR": 1,
-      "TRY": 3,
-      "AUD": 19,
-      "COP": 3,
-      "HKD": 36,
-      "RUB": 1,
-      "CHF": 8,
-      "SAR": 1,
-      "BSD": 1,
-      "SGD": 26,
-      "VND": 2,
-      "MYR": 5,
-      "KZT": 1,
-      "AED": 1,
-      "MOP": 1
-    }
-  },
-  "restore": {
-    "indexObjects": 5499,
-    "alreadyLocal": 5499,
-    "restored": 0,
-    "mismatched": 0,
-    "spent": {
-      "classA": 0,
-      "classB": 1,
-      "bytesUploaded": 0,
-      "bytesDownloaded": 0,
-      "writesSkipped": 0
-    }
-  },
   "reload": {
     "requested": 4,
     "passed": 3,
@@ -239,9 +157,96 @@
       "writesSkipped": 0
     }
   },
+  "restore": {
+    "indexObjects": 5500,
+    "alreadyLocal": 5500,
+    "restored": 0,
+    "mismatched": 0,
+    "spent": {
+      "classA": 0,
+      "classB": 1,
+      "bytesUploaded": 0,
+      "bytesDownloaded": 0,
+      "writesSkipped": 0
+    }
+  },
+  "dailyState": {
+    "key": "v1/sec/fundamentals/_daily-state.json",
+    "bytes": 1798090,
+    "pushed": true
+  },
+  "push": {
+    "changed": 0,
+    "unchanged": 5500,
+    "objectCount": 5500,
+    "bytesUploaded": 0,
+    "dryRun": false,
+    "spent": {
+      "classA": 0,
+      "classB": 1,
+      "bytesUploaded": 0,
+      "bytesDownloaded": 0,
+      "writesSkipped": 5500
+    }
+  },
+  "persisted": {
+    "PERSISTED_ISSUERS": 5500,
+    "PERSISTED_ANNUAL_HISTORIES": 5331,
+    "PERSISTED_QUARTERLY_HISTORIES": 5368,
+    "PERSISTED_PIT_HISTORIES": 5368,
+    "PERSISTED_METADATA": 5419,
+    "PERSISTED_STORAGE_BYTES": 652105359,
+    "PERSISTENCE_LOCATION": "r2:vision-universe-history/v1/sec/fundamentals/",
+    "byNormalizationVersion": {
+      "1.10.0": 253,
+      "1.14.0": 3261,
+      "1.9.0": 1216,
+      "1.15.0": 626,
+      "1.20.0": 110,
+      "1.13.0": 34
+    },
+    "currencies": {
+      "USD": 5009,
+      "TWD": 9,
+      "EUR": 94,
+      "CAD": 123,
+      "INR": 7,
+      "JPY": 21,
+      "PHP": 1,
+      "GBP": 30,
+      "ZAR": 5,
+      "DKK": 2,
+      "NZD": 1,
+      "SEK": 2,
+      "CNY": 179,
+      "MXN": 13,
+      "KRW": 10,
+      "CLP": 5,
+      "AFN": 3,
+      "ARS": 12,
+      "BRL": 28,
+      "ILS": 15,
+      "PEN": 4,
+      "IDR": 1,
+      "TRY": 3,
+      "AUD": 19,
+      "COP": 3,
+      "HKD": 36,
+      "RUB": 1,
+      "CHF": 8,
+      "SAR": 1,
+      "BSD": 1,
+      "SGD": 26,
+      "VND": 2,
+      "MYR": 5,
+      "KZT": 1,
+      "AED": 1,
+      "MOP": 1
+    }
+  },
   "witness": {
     "allowedPrefix": "v1/sec/fundamentals/",
-    "touchedKeys": 4,
+    "touchedKeys": 2,
     "keysOutsidePrefix": 0,
     "priceStoreUntouched": true,
     "note": "Der Zeuge um den Treiber wirft bei jedem Schluessel ausserhalb von v1/sec/fundamentals/. Dass hier 0 steht, ist deshalb kein Zaehlergebnis, sondern eine Eigenschaft: das Skript KANN v1/tiingo/ nicht anfassen."
