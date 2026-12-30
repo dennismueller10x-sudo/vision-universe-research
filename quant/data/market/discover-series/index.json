@@ -324,7 +324,6 @@
       "AMS",
       "AMSC",
       "AMSF",
-      "AMSS",
       "AMST",
       "AMT",
       "AMTB",
@@ -1691,6 +1690,7 @@
       "EHTH",
       "EIC",
       "EIG",
+      "EIGQ",
       "EIIA",
       "EIKN",
       "EIX",
@@ -2902,7 +2902,6 @@
       "KOPN",
       "KOS",
       "KOSS",
-      "KOYN",
       "KPET",
       "KPLT",
       "KPRX",
@@ -3681,7 +3680,6 @@
       "NVEC",
       "NVGS",
       "NVMI",
-      "NVNIW",
       "NVNO",
       "NVO",
       "NVR",
@@ -4800,8 +4798,6 @@
       "SPHL",
       "SPHR",
       "SPIR",
-      "SPKLU",
-      "SPKLW",
       "SPMA",
       "SPMC",
       "SPME",
@@ -5750,7 +5746,7 @@
     ],
     "universeFile": "quant/data/market/security-master/eligibility.json"
   },
-  "count": 5738,
+  "count": 5733,
   "tickers": [
     "A",
     "AA",
@@ -6072,7 +6068,6 @@
     "AMS",
     "AMSC",
     "AMSF",
-    "AMSS",
     "AMST",
     "AMT",
     "AMTB",
@@ -8648,7 +8643,6 @@
     "KOPN",
     "KOS",
     "KOSS",
-    "KOYN",
     "KPET",
     "KPLT",
     "KPRX",
@@ -9427,7 +9421,6 @@
     "NVEC",
     "NVGS",
     "NVMI",
-    "NVNIW",
     "NVNO",
     "NVO",
     "NVR",
@@ -10545,8 +10538,6 @@
     "SPHL",
     "SPHR",
     "SPIR",
-    "SPKLU",
-    "SPKLW",
     "SPMA",
     "SPMC",
     "SPME",
@@ -11499,6 +11490,10 @@
     {
       "ticker": "ANT",
       "reason": "insufficientHistory"
+    },
+    {
+      "ticker": "EIGQ",
+      "reason": "noWorkingData"
     },
     {
       "ticker": "FFTT",

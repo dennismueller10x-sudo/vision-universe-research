@@ -1,49 +1,49 @@
 {
  "schemaVersion": "vu-vorsorge-data-qa-2.0.0",
- "asOf": "2026-12-24",
+ "asOf": "2026-12-29",
  "scope": "TIINGO_ETF_INGEST",
  "ingest": {
   "status": "COMPLETE",
   "report": {
    "schemaVersion": "vu-vorsorge-ingest-report-1.0.0",
    "ingest": "vorsorge-ingest-2.0.0",
-   "activeTickers": 405,
+   "activeTickers": 407,
    "extraEtfs": 272,
    "onlyExtra": true,
-   "universeRows": 7571,
+   "universeRows": 7702,
    "keptFromPreviousRuns": 7300,
-   "processedOk": 271,
+   "processedOk": 402,
    "notFound": 0,
-   "noPrices": 134,
-   "failed": 138,
+   "noPrices": 5,
+   "failed": 5,
    "pending": 0,
    "complete": true,
    "stoppedBecause": null,
    "thisRun": {
-    "requests": 1,
+    "requests": 815,
     "rateLimited": 0,
-    "minutes": 0,
-    "newlyAttempted": 0
+    "minutes": 11,
+    "newlyAttempted": 407
    }
   },
   "catalog": {
    "schemaVersion": "vu-vorsorge-catalog-stats-1.0.0",
    "source": "https://apimedia.tiingo.com/docs/tiingo/daily/supported_tickers.zip",
-   "catalogRows": 109882,
-   "etfRows": 10334,
-   "malformedRows": 222,
-   "activeRows": 7436,
+   "catalogRows": 109899,
+   "etfRows": 10338,
+   "malformedRows": 224,
+   "activeRows": 7438,
    "inactiveRows": 2676,
    "rowsWithoutPriceDates": 0,
-   "uniqueTickers": 9881,
+   "uniqueTickers": 9883,
    "tickersWithMultipleRows": 226,
-   "activeUniqueTickers": 7433,
+   "activeUniqueTickers": 7435,
    "byExchange": {
     "SHE": 443,
-    "SHG": 456,
-    "NYSE": 2956,
+    "SHG": 457,
+    "NYSE": 2954,
     "BATS": 1924,
-    "NYSE ARCA": 1694,
+    "NYSE ARCA": 1697,
     "NASDAQ": 1684,
     "NYSE MKT": 24,
     "PINK": 552,
@@ -58,16 +58,16 @@
     "OTCCE": 1
    },
    "byCurrency": {
-    "USD": 9355,
+    "USD": 9357,
     "CNY": 755,
     "AUD": 2
    },
    "activeByExchange": {
     "SHE": 415,
-    "SHG": 454,
-    "NYSE": 2642,
+    "SHG": 455,
+    "NYSE": 2640,
     "BATS": 1574,
-    "NYSE ARCA": 352,
+    "NYSE ARCA": 355,
     "NASDAQ": 1348,
     "PINK": 454,
     "OTCMKTS": 118,
@@ -79,51 +79,51 @@
     "NMFQS": 1
    },
    "otherAssetTypes": {
-    "Stock": 49625,
+    "Stock": 49638,
     "Mutual Fund": 49923
    },
-   "staleBefore": "2026-11-28",
-   "maxEndDate": "2026-12-28"
+   "staleBefore": "2026-11-29",
+   "maxEndDate": "2026-12-29"
   },
-  "failedCount": 138
+  "failedCount": 5
  },
  "layers": {
-  "raw": 10334,
-  "canonical": 7569,
-  "listings": 7582,
-  "publicAnalysis": 3970,
-  "complex": 2130,
+  "raw": 10338,
+  "canonical": 7700,
+  "listings": 7713,
+  "publicAnalysis": 4044,
+  "complex": 2170,
   "archive": 10,
-  "review": 1472
+  "review": 1489
  },
  "counts": {
-  "rowsRead": 15564,
-  "listings": 7582,
-  "canonicalFunds": 7569,
-  "shareClasses": 7569,
-  "uniqueTickers": 7581,
-  "publicAnalysis": 3970,
-  "complex": 2130,
+  "rowsRead": 15696,
+  "listings": 7713,
+  "canonicalFunds": 7700,
+  "shareClasses": 7700,
+  "uniqueTickers": 7712,
+  "publicAnalysis": 4044,
+  "complex": 2170,
   "archive": 10,
-  "review": 1472,
-  "consumerVisible": 6100,
-  "withPriceHistory": 7572,
-  "withHistory1Y": 5375,
+  "review": 1489,
+  "consumerVisible": 6214,
+  "withPriceHistory": 7703,
+  "withHistory1Y": 5394,
   "withHistory3Y": 3621,
   "withHistory5Y": 2804,
   "withHistory10Y": 1640,
-  "withTotalReturn": 7201,
-  "leveragedOrInverse": 839,
+  "withTotalReturn": 7337,
+  "leveragedOrInverse": 846,
   "inactive": 10
  },
  "priceCoverage": {
-  "withAnyHistory": 7572,
-  "ratio": 0.9986810867844896,
-  "y1": 5375,
+  "withAnyHistory": 7703,
+  "ratio": 0.9987034876183067,
+  "y1": 5394,
   "y3": 3621,
   "y5": 2804,
   "y10": 1640,
-  "totalReturn": 7201
+  "totalReturn": 7337
  },
  "metadataCoverage": {
   "symbol": 1,
@@ -131,43 +131,43 @@
   "exchange": 1,
   "currency": 1,
   "country": 1,
-  "assetClass": 0.881,
-  "issuer": 0.565,
-  "index": 0.148,
+  "assetClass": 0.88,
+  "issuer": 0.562,
+  "index": 0.149,
   "category": 1,
   "region": 0.448,
   "sector": 0,
-  "theme": 0.206,
+  "theme": 0.207,
   "leverage": 1,
   "inverse": 1,
-  "distributionPolicy": 0.671,
+  "distributionPolicy": 0.672,
   "replicationMethod": 0,
   "ter": 0,
   "fundSize": 0,
   "inceptionDate": 0,
   "holdingsCount": 0,
-  "benchmark": 0.148,
+  "benchmark": 0.149,
   "isin": 0,
   "wkn": 0,
   "tiingoAvailable": 1,
   "priceHistoryAvailable": 1
  },
  "missingMetadata": {
-  "issuer": 3299,
-  "sector": 7582,
-  "theme": 6019,
-  "distributionPolicy": 2496,
-  "replicationMethod": 7582,
-  "ter": 7582,
-  "fundSize": 7582,
-  "inceptionDate": 7582,
-  "holdingsCount": 7582,
-  "isin": 7582,
-  "wkn": 7582,
-  "index": 6461,
-  "benchmark": 6461,
-  "assetClass": 902,
-  "region": 4186,
+  "issuer": 3379,
+  "sector": 7713,
+  "theme": 6119,
+  "distributionPolicy": 2531,
+  "replicationMethod": 7713,
+  "ter": 7713,
+  "fundSize": 7713,
+  "inceptionDate": 7713,
+  "holdingsCount": 7713,
+  "isin": 7713,
+  "wkn": 7713,
+  "index": 6562,
+  "benchmark": 6562,
+  "assetClass": 922,
+  "region": 4257,
   "name": 12
  },
  "missingName": 12,
@@ -510,14 +510,6 @@
    ]
   },
   {
-   "symbol": "BCPL",
-   "exchange": "NYSE",
-   "conflict": "NAME_WITHOUT_FUND_EVIDENCE",
-   "names": [
-    "BNY Mellon Core Plus"
-   ]
-  },
-  {
    "symbol": "BDDXF",
    "exchange": "PINK",
    "conflict": "NAME_WITHOUT_FUND_EVIDENCE",
@@ -531,14 +523,6 @@
    "conflict": "NAME_WITHOUT_FUND_EVIDENCE",
    "names": [
     "BALDOR ELECTRIC CO"
-   ]
-  },
-  {
-   "symbol": "BKFI",
-   "exchange": "NYSE",
-   "conflict": "NAME_WITHOUT_FUND_EVIDENCE",
-   "names": [
-    "BNY Mellon Active Core Bond"
    ]
   },
   {
@@ -1316,14 +1300,6 @@
    "conflict": "NAME_WITHOUT_FUND_EVIDENCE",
    "names": [
     "Guggenheim Taxbl Muni Bnd & Invtmnt Grd Debt Trst Com Shrs Of benf Int"
-   ]
-  },
-  {
-   "symbol": "GBND",
-   "exchange": "NYSE",
-   "conflict": "NAME_WITHOUT_FUND_EVIDENCE",
-   "names": [
-    "GENERAL BINDING LLC"
    ]
   },
   {
@@ -2651,14 +2627,6 @@
    ]
   },
   {
-   "symbol": "STEN",
-   "exchange": "BATS",
-   "conflict": "NAME_WITHOUT_FUND_EVIDENCE",
-   "names": [
-    "STEN CORP"
-   ]
-  },
-  {
    "symbol": "STHH",
    "exchange": "NYSE",
    "conflict": "NAME_WITHOUT_FUND_EVIDENCE",
@@ -2776,14 +2744,6 @@
    "conflict": "NAME_SUGGESTS_OPERATING_COMPANY",
    "names": [
     "European Smaller Companies Trust Plc"
-   ]
-  },
-  {
-   "symbol": "THMR",
-   "exchange": "NYSE",
-   "conflict": "NAME_WITHOUT_FUND_EVIDENCE",
-   "names": [
-    "THOR AdaptiveRisk Dynamic"
    ]
   },
   {
@@ -2928,14 +2888,6 @@
    "conflict": "NAME_WITHOUT_FUND_EVIDENCE",
    "names": [
     "Corgi Battery Energy Storage Systems"
-   ]
-  },
-  {
-   "symbol": "WCAP",
-   "exchange": "NYSE",
-   "conflict": "NAME_WITHOUT_FUND_EVIDENCE",
-   "names": [
-    "WINFIELD CAPITAL CORP"
    ]
   },
   {
@@ -3182,6 +3134,7 @@
   "IPPIF",
   "ISAGF",
   "ISCKF",
+  "ISESF",
   "ISHAF",
   "ISHHF",
   "ISHNF",
@@ -3313,6 +3266,7 @@
   "VEXNF",
   "VGDVF",
   "VGFNF",
+  "VGRRF",
   "VLGDF",
   "VNFTF",
   "VNRDF",
@@ -3338,6 +3292,10 @@
   "ZYN"
  ],
  "priceAnomalies": [
+  {
+   "symbol": "ANSS",
+   "anomaly": "SPRUNG_2026-11-27"
+  },
   {
    "symbol": "APRM",
    "anomaly": "SPRUNG_2017-06-16"
@@ -3404,128 +3362,128 @@
   }
  ],
  "productTypes": {
-  "ETF": 7476,
-  "ETN": 27,
+  "ETF": 7605,
+  "ETN": 29,
   "CEF": 38,
   "ETP": 33,
   "ETC": 8
  },
  "strategies": {
-  "EQUITY": 3074,
-  "THEMATIC": 513,
-  "MULTI_ASSET": 68,
-  "BOND": 1152,
+  "EQUITY": 3133,
+  "THEMATIC": 524,
+  "MULTI_ASSET": 71,
+  "BOND": 1169,
   "COMMODITY": 140,
-  "UNKNOWN": 781,
-  "ALTERNATIVE": 153,
-  "LEVERAGED": 635,
+  "UNKNOWN": 796,
+  "ALTERNATIVE": 156,
+  "SINGLE_STOCK": 81,
+  "LEVERAGED": 642,
   "LEVERAGED_INVERSE": 157,
   "INVERSE": 47,
-  "SINGLE_STOCK": 77,
-  "BUFFER": 356,
+  "BUFFER": 366,
   "DEFINED_OUTCOME": 74,
-  "OPTION_INCOME": 146,
+  "OPTION_INCOME": 148,
   "COVERED_CALL": 45,
   "CRYPTO": 136,
   "MONEY_MARKET": 28
  },
  "retirementClasses": {
-  "STANDARD": 4599,
-  "KOMPLEX": 1379,
-  "NICHT_EINORDENBAR": 688,
-  "SEHR_KOMPLEX": 916
+  "STANDARD": 4680,
+  "KOMPLEX": 1407,
+  "NICHT_EINORDENBAR": 699,
+  "SEHR_KOMPLEX": 927
  },
- "leveragedInverse": 839,
- "singleStock": 440,
+ "leveragedInverse": 846,
+ "singleStock": 444,
  "currencies": {
-  "USD": 6855,
+  "USD": 6986,
   "CNY": 725,
   "AUD": 2
  },
  "exchanges": {
-  "SHE": 408,
-  "SHG": 433,
+  "SHE": 415,
+  "SHG": 454,
   "NYSE": 2735,
-  "BATS": 1679,
-  "NYSE ARCA": 330,
-  "NASDAQ": 1355,
+  "BATS": 1721,
+  "NYSE ARCA": 357,
+  "NASDAQ": 1381,
   "PINK": 454,
-  "OTCMKTS": 112,
+  "OTCMKTS": 118,
   "AMEX": 31,
   "OTCQB": 7,
-  "OTCGREY": 29,
+  "OTCGREY": 30,
   "OTCD": 2,
-  "EXPM": 6,
+  "EXPM": 7,
   "NMFQS": 1
  },
  "countries": {
-  "CN": 841,
-  "US": 6741
+  "CN": 869,
+  "US": 6844
  },
  "assetClasses": {
-  "EQUITY": 4701,
-  "MULTI_ASSET": 293,
-  "BOND": 1202,
-  "COMMODITY": 173,
-  "UNKNOWN": 902,
-  "REAL_ESTATE": 73,
-  "CRYPTO": 185,
+  "EQUITY": 4781,
+  "MULTI_ASSET": 299,
+  "BOND": 1219,
+  "COMMODITY": 177,
+  "UNKNOWN": 922,
+  "REAL_ESTATE": 74,
+  "CRYPTO": 188,
   "MONEY_MARKET": 53
  },
  "regions": {
-  "CHINA": 893,
+  "CHINA": 921,
   "GERMANY": 6,
-  "USA": 1467,
-  "UNKNOWN": 4186,
-  "GLOBAL": 423,
+  "USA": 1495,
+  "UNKNOWN": 4257,
+  "GLOBAL": 424,
   "JAPAN": 42,
-  "INTERNATIONAL": 221,
-  "EMERGING_MARKETS": 171,
+  "INTERNATIONAL": 223,
+  "EMERGING_MARKETS": 172,
   "EUROPE": 75,
   "INDIA": 23,
   "DEVELOPED_EX_US": 73,
   "VIETNAM": 2
  },
  "issuers": {
-  "UNKNOWN": 3299,
+  "UNKNOWN": 3379,
   "Invesco": 313,
   "UBS": 13,
-  "Corgi": 205,
+  "Corgi": 217,
   "Columbia Threadneedle": 26,
-  "PGIM": 70,
+  "PGIM": 71,
   "Pacer": 74,
-  "Goldman Sachs": 49,
-  "Leverage Shares": 112,
+  "Goldman Sachs": 51,
+  "Direxion": 147,
+  "Leverage Shares": 116,
   "Tradr": 86,
-  "GraniteShares": 91,
-  "Direxion": 143,
+  "GraniteShares": 94,
   "Innovator": 181,
   "REX Shares (T-Rex)": 43,
   "Tema": 16,
-  "BlackRock (iShares)": 735,
+  "BlackRock (iShares)": 742,
   "VictoryShares": 27,
   "American Century": 18,
-  "Global X": 132,
+  "Global X": 133,
   "ProShares": 164,
-  "State Street (SPDR)": 226,
-  "First Trust": 332,
-  "VanEck": 97,
+  "State Street (SPDR)": 231,
+  "First Trust": 333,
+  "VanEck": 100,
   "Simplify": 38,
-  "WisdomTree": 114,
+  "WisdomTree": 116,
   "SoFi": 5,
   "KraneShares": 35,
   "Defiance": 97,
   "Amundi": 11,
   "Alger": 5,
+  "Avantis": 32,
   "ARK": 12,
   "DWS (Xtrackers)": 67,
-  "Avantis": 31,
-  "Bitwise": 13,
-  "J.P. Morgan": 89,
+  "Bitwise": 15,
+  "J.P. Morgan": 90,
   "Baron": 7,
   "Principal": 19,
   "Grayscale": 16,
-  "Vanguard": 156,
+  "Vanguard": 157,
   "MFS": 15,
   "AllianceBernstein": 22,
   "Franklin Templeton": 70,
@@ -3538,38 +3496,38 @@
   "Fidelity": 77,
   "Schwab": 34,
   "HSBC": 1,
-  "Nuveen": 60,
+  "Nuveen": 61,
   "Amundi (Lyxor)": 5,
   "T. Rowe Price": 36
  },
  "statuses": {
-  "ACTIVE": 7231,
-  "REVIEW": 341,
+  "ACTIVE": 7368,
+  "REVIEW": 335,
   "INACTIVE": 10
  },
- "unknownClassification": 902,
+ "unknownClassification": 922,
  "intelligence": {
-  "publicUniverse": 6100,
+  "publicUniverse": 6214,
   "coverage": {
    "costs": {
     "count": 3918,
-    "ratio": 0.6423
+    "ratio": 0.6305
    },
    "aum": {
-    "count": 4075,
-    "ratio": 0.668
+    "count": 4079,
+    "ratio": 0.6564
    },
    "holdings": {
-    "count": 4075,
-    "ratio": 0.668
+    "count": 4079,
+    "ratio": 0.6564
    },
    "domicile": {
-    "count": 4075,
-    "ratio": 0.668
+    "count": 4079,
+    "ratio": 0.6564
    },
    "ucitsStatus": {
-    "count": 4075,
-    "ratio": 0.668
+    "count": 4079,
+    "ratio": 0.6564
    },
    "isin": {
     "count": 0,
@@ -3679,8 +3637,8 @@
     "id": "TIINGO",
     "type": "MARKET_DATA_PROVIDER",
     "status": "HEALTHY",
-    "lastSuccessfulFetch": "2026-12-24",
-    "items": 7572,
+    "lastSuccessfulFetch": "2026-12-29",
+    "items": 7703,
     "fields": "Kurse, Ausschüttungen, Splits, Namen"
    },
    {

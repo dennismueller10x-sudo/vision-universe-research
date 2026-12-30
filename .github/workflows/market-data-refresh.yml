@@ -93,6 +93,9 @@ jobs:
       # Die Arbeitsablage zwischen Laeufen erhalten: der zweite Lauf laedt nur
       # die Tage seit dem ersten nach. Eigener Schluessel, damit der 7-GB-Stand
       # des Skalierungs-Workflows (volle Historie ab 1990) hier nicht landet.
+      # Schluessel v3 (30.12.2026, Lauf 52686743544): der v2-Stand traegt die volle Ablage ab 1990; ihr Vorlauf hat eine andere
+      # Bereinigung, der Faktorlauf sperrte 386 statt 6 Titel (unexplained_adjustment_step), 361 Aktienseiten fielen aus Discover.
+      # Seitdem kuerzt trim-restored-window.mjs die geholte Ablage auf das Abruffenster des Imports.
       # Schluessel v2 (30.12.2026): Am 29.12. um 22:30 fehlte der Cache (verdraengt), der Import holte alles neu bei Tiingo,
       # und der Anbieter lieferte fuer 39 Titel im Umfang nur eine Rumpfhistorie (Startdatum-Anomalie 2025-11-05, AHT 16 statt
       # 1.001 Bars). Der Publisher wollte deshalb ihre vollen Discover-Reihen loeschen, der Forschungsreihen-Schutz brach ab
@@ -103,9 +106,9 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: .market-cache
-          key: discover-market-cache-v2-${{ github.run_id }}
+          key: discover-market-cache-v3-${{ github.run_id }}
           restore-keys: |
-            discover-market-cache-v2-
+            discover-market-cache-v3-
 
       # Kein Cache-Treffer heisst nicht "keine Historie": die dauerhafte Ablage (R2) traegt jede Reihe. Ein kalter Neuabruf
       # beim Anbieter ersetzt sie nicht (siehe oben). Deshalb zuerst die Ablage in die leere Arbeitsablage holen (derselbe
@@ -128,6 +131,9 @@ jobs:
           node scripts/market/sync-history-store.mjs --pull --gate FULL_UNIVERSE --concurrency 24 \
             --preflight "$RUNNER_TEMP/refresh-recovery-preflight.json" \
             --report "$RUNNER_TEMP/refresh-recovery-sync.json"
+          # Nur das Abruffenster des Imports behalten (fullHistory ab initialFrom, sonst ab historyFrom): derselbe Stand wie ein
+          # warmer Cache, ohne den anders bereinigten Vorlauf der Ablage. Die dauerhafte Ablage bleibt unberuehrt.
+          node scripts/market/trim-restored-window.mjs
 
       - name: Universumsquelle
         run: node scripts/market/universe-source.mjs
@@ -362,7 +368,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: .market-cache
-          key: discover-market-cache-v2-${{ github.run_id }}
+          key: discover-market-cache-v3-${{ github.run_id }}
 
       - name: Commit und Push
         # Erzeugerpfade dieses Laufs (core/registry/domains.json, Erzeuger
