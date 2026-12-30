@@ -65,3 +65,11 @@ test("ES-6 index.html lädt die Stile der Aktienseite in derselben Fassung und e
   for (const p of ["/assets/vu-stock-sheet.css", "/aktie/app.css", "/aktie/bericht.css", "/aktie/score.css", "/aktie/netz.css"]) { const re = new RegExp(p.replace(/[/.]/g, "\\$&") + "[^\"]*"); assert.equal(re.exec(v)?.[0], re.exec(a)[0], p); }
   assert.match(v, /etfseite\.js[\s\S]*etfwelt\.js/);
 });
+
+test("ES-7 Dach-ETF: Positionen heißen Fonds, kurze Namen, kein „Irland 0 %“, nicht „Konzentriert“", () => {
+  const f = { ...d(), top10: 82, fx: null, mu: null, la: [["Ohne Angabe", 99.9], ["Irland", 0.02]], se: [["Ohne Angabe", 100]], h: [["iShares II EUR Corporate Bond SRI PAB UCITS ETF 1C", 6000, null, null, null, null],
+    ["iShares USD High Yield UCITS ETF 2C EUR Hedged", 3990, null, null, null, null], ["EURO CURRENCY", 10, null, "Liquidität", "Liquidität & Derivate", null]] };
+  const x = ES.modell({ ...A, kl: "Multi-Asset", ix: null, q: null, kgv: null, hn: 3 }, f, null, L, F), h = sauber(alles(x));
+  assert.deepEqual(x.h.map((p) => p[0]), ["EUR Corporate Bond SRI PAB", "USD High Yield (gesichert)"]);
+  assert.equal(x.hn, 2); assert.match(h, /Fonds im Fonds/); assert.doesNotMatch(h, /Irland|Konzentriert|data-es-s="mix"/);
+});
