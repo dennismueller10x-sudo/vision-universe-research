@@ -110,3 +110,8 @@ test('SWING-7: Cash-Probe: ohne Marktregel gleich dem bisherigen Lauf; mit CASH 
   let checked = 0; for (let i = 1; i < run.curve.length; i++) if (st.get(run.curve[i - 1].date).exit) { checked++; assert.equal(run.curve[i].positions, 0, run.curve[i].date); }
   assert.ok(checked > 5 && run.trades.length > 0);
 });
+
+test('SWING-8: Branchengruppen werden genau dann vorbereitet, wenn eine Methode sie nutzt', () => {
+  for (const [k, c] of Object.entries(D.CASH_CASES)) assert.equal(D.needsGroups('cash', [k]), !!c.group, k);
+  assert.ok(D.needsGroups('swing', ['KELL_CYCLE']) && D.needsGroups('order', ['KELL_CYCLE']) && !D.needsGroups('waterfall', ['DARVAS']));
+});

@@ -664,7 +664,7 @@ export const CASH_CASES = Object.freeze({
   WEINSTEIN_INVESTOR: Object.freeze({ group: true }),
   POCKET_PIVOT: Object.freeze({}),
 });
-export const CASH_STEPS = Object.freeze(['NONE', 'CASH', 'BLOCK', 'CASH_FAST', 'CASH_200', 'CASH_PLACEBO', 'CASH_SPY']);
+export const CASH_STEPS = Object.freeze(['NONE', 'CASH', 'BLOCK', 'CASH_FAST', 'CASH_200', 'CASH_PLACEBO', 'CASH_SPY', 'CASH_200_PLACEBO']);
 export function marketAdapter(inner, gated, dateOf, states) {
   return {
     ...inner, version: `${inner.version}+market`,
@@ -689,9 +689,9 @@ export function compareCash(ds, key, { qqq, built = null, th = rsThresholds(ds),
   }
   all.clear();
   const base0 = { ...ds, securities: ds.securities.filter((s) => prep0.has(s.id)) }, dateOf = (ctx, i) => barsOf.get(ctx)[i].date;
-  const dates = ds.calendar.filter((d) => d >= window.from && d <= window.to), cash = marketStates(qqq, 'CASH');
+  const dates = ds.calendar.filter((d) => d >= window.from && d <= window.to), cash = marketStates(qqq, 'CASH'), slow = marketStates(qqq, 'CASH_200');
   const missing = dates.filter((d) => !cash.has(d)); if (missing.length > 5) throw new Error(`QQQ_DATES_MISSING ${missing.length}`);
-  const statesOf = (step, k) => (step === 'CASH_SPY' ? marketStates(ds.benchmark, 'CASH') : step === 'CASH_PLACEBO' ? shiftedStates(cash, dates, Math.round(((k + 1) / (orders + 1)) * dates.length)) : marketStates(qqq, step));
+  const statesOf = (step, k) => (step === 'CASH_SPY' ? marketStates(ds.benchmark, 'CASH') : step.endsWith('_PLACEBO') ? shiftedStates(step === 'CASH_PLACEBO' ? cash : slow, dates, Math.round(((k + 1) / (orders + 1)) * dates.length)) : marketStates(qqq, step));
   const steps = {};
   for (const step of CASH_STEPS) {
     if (outOfTime()) { log(`${key} ${step}: SKIPPED_TIME_BUDGET`); steps[step] = { trades: null, runs: [], skipped: 'TIME_BUDGET' }; continue; }
@@ -715,6 +715,9 @@ export function publicPart(result) {
     : m.steps && m.source ? { steps: Object.fromEntries(Object.entries(m.steps).map(([k2, x]) => [k2, { trades: x.trades ?? null }])) }
     : { population: m.population, tradesAll: m.honest?.trades ?? null, tradesTop1000: m.top1000?.trades ?? null }])) };
 }
+
+/** Braucht dieser Lauf Branchengruppen? Dieselbe Antwort steuert die CIK-Zuordnung und den Gruppenbau. */
+export const needsGroups = (kind, methods) => kind === 'swing' || kind === 'order' || (kind === 'cash' && methods.some((m) => CASH_CASES[m].group)) || (kind === 'techno' && methods.some((m) => TECHNO_RULES[m].rules.some((x) => x !== 'EARNINGS'))) || (kind === 'engine' && methods.some((m) => ENGINE_SPECS[m]?.techno));
 
 async function main() {
   const argv = process.argv.slice(2), arg = argOf(argv), die = (c, n = 2) => { console.error(c); process.exit(n); };
@@ -744,14 +747,14 @@ async function main() {
   const ds0 = datasetFromPit(pit); attachSecPit(ds0, secPit);
   const datasetSha256 = K.sha256(K.canonicalJson(v.dataset));
   // Speicher: CIK-Kandidaten aus den Segmenten jetzt, danach die Rohreihen freigeben (ds0 trägt eigene Bars)
-  const cikCandidates = ['techno', 'engine', 'swing', 'order'].includes(kind) ? cikCandidatesFromSegments(pit.segs, Object.fromEntries(Object.entries(secPit).map(([k, v]) => [k, { cik: v.cik, how: v.how }]))) : null;
+  const cikCandidates = needsGroups(kind, methods) ? cikCandidatesFromSegments(pit.segs, Object.fromEntries(Object.entries(secPit).map(([k, v]) => [k, { cik: v.cik, how: v.how }]))) : null;
   for (const seg of pit.segs) seg.raw = null;
   const qa = S.applyQuarantine(ds0, { mode: 'DQ-K5-BOOK' });
   log(`universe A: ${ds0.securities.length} segments`);
   const result = { schema: 'st-diagnose-result-1.0.0', ...LABEL, window: { name: L.WINDOW_NAME, ...L.WINDOW }, costs: COSTS, steps: STEPS, quarantine: qa.census, methods: {} };
   result.kind = kind;
   let built = null;
-  if (kind === 'swing' || kind === 'order' || (kind === 'cash' && methods.some((m) => CASH_CASES[m].group)) || (kind === 'techno' && methods.some((m) => TECHNO_RULES[m].rules.some((x) => x !== 'EARNINGS'))) || (kind === 'engine' && methods.some((m) => ENGINE_SPECS[m]?.techno))) {
+  if (needsGroups(kind, methods)) {
     const { loadSicHistory } = await import('../../../core/load-sic-history.mjs');
     const classification = loadSicHistory({ ciks: new Set([...cikCandidates.values()].flat().map((c) => c.cik)) });
     built = buildTechnoGroups(qa.ds, { classification, cikCandidates });
