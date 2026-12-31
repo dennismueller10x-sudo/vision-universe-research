@@ -24,6 +24,7 @@ const axeSource = await readFile(axePath, 'utf8');
 export const PAGES = [
   ['start', '/'],
   ['willkommen', '/willkommen/'],
+  ['bereich', '/willkommen/bereich/#/technical'],
   ['discover-start', '/discover/#/'],
   ['discover-aktie', '/discover/#/s/US_REAL/NVDA'],
   ['discover-suche', '/discover/#/suche'],
