@@ -6,7 +6,12 @@
    factors.js bildet die 200-Tage-Linie auf `close`. Die Bars des Tests sind
    echte MSFT-Tageskurse bis 2026-09-18 mit einem eingebauten Reverse Split 1:8,
    dessen Rohkurse VOR dem Split durch 8 geteilt sind - der bereinigte Preis ist
-   damit durchgehend der echte MSFT-Verlauf. */
+   damit durchgehend der echte MSFT-Verlauf.
+
+   Seit 31.12.2026 liest der Test die eingefrorene Kopie unter
+   quant/tests/fixtures/golden-preview (Quell-Commit in der README) statt der
+   Live-Reihe: als reiner Code-Test steht er in Gate A des Marktdaten-Refreshs
+   und darf nicht vom Stand abhaengen, den dieser Lauf erst heilt. */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
@@ -19,13 +24,13 @@ const Policy = require('../engines/display-policy.js');
 const Query = require('../engines/query.js');
 const Canonical = require('../engines/technical/canonical-bars.js');
 const CUTOFF = '2026-09-18';
-const read = (p) => JSON.parse(readFileSync(new URL('../..' + p, import.meta.url)));
-const api = Service.create({ loadJSON: (p) => Promise.resolve(read(p)), displayPolicy: Policy, queryEngine: Query });
+const golden = () => JSON.parse(readFileSync(new URL('./fixtures/golden-preview/ref_MSFT.json', import.meta.url)));
+const api = Service.create({ loadJSON: () => Promise.reject(new Error('Test laedt keine Produktdaten')), displayPolicy: Policy, queryEngine: Query });
 const recipes = api.getRecipes();
 const DAYS = 40;   // Split 40 Handelstage vor dem Ende: im 60-Tage-Fenster, MSFT liegt davor unter der 200-Tage-Linie
 
 function mitReverseSplit(ratio, daysFromEnd) {
-  const src = read('/quant/data/market/golden-preview/daily/ref_MSFT.json');
+  const src = golden();
   src.bars = src.bars.filter((b) => b.date <= CUTOFF);
   const k = src.bars.length - daysFromEnd;
   const bars = src.bars.map((b, i) => {
@@ -77,7 +82,7 @@ test('Volumen und Rohdaten der Bars bleiben unberuehrt; nur Preisspalten sind be
 });
 
 test('ohne Split ist das Ergebnis unveraendert (kein Nebeneffekt auf Titel ohne Kapitalmassnahme)', () => {
-  const src = read('/quant/data/market/golden-preview/daily/ref_MSFT.json');
+  const src = golden();
   src.bars = src.bars.filter((b) => b.date <= CUTOFF);
   const series = Canonical.fromPriceBars(src.bars, [], { instrumentId: 'MSFT', source: 'tiingo', sourceRevision: src.updatedAt, currency: 'USD', exchange: 'US' }).SPLIT_ADJUSTED;
   const mit = splitAdjustedSignalBars(src.bars, series);

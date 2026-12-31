@@ -25,7 +25,7 @@ Die Liste stammt aus zwei Quellen: Text-Scan (`scripts/quality/test-inputs.mjs`,
 |---|---|
 | datenzustand-offen (Ziel: Datenqualitaet) | 7 |
 | fixture-offen (Ziel: eingefrorene Kopie) | 29 |
-| schema-vertrag (darf lesen) | 196 |
+| schema-vertrag (darf lesen) | 195 |
 | scan-fehlalarm (Scan meldet, Test liest nicht) | 34 |
 
 Bereits umgestellt: `discover/tests/market-detail.test.mjs` und `core/tests/chart-standard.test.mjs` (Fixtures mit Quell-Commit), neu: `quant/tests/evidence-states.test.mjs`. Seit S2 (10.11.2026) sind Tests auf Fixtures umgestellt (Quell-Commits in den READMEs unter tests/fixtures) und Zustandspruefungen als DQ-PQ-1..9 in der Datenqualitaet (`core/product-quality.js`).
@@ -51,7 +51,7 @@ Bereits umgestellt: `discover/tests/market-detail.test.mjs` und `core/tests/char
 | `core/tests/stock-context.test.mjs` | 16 | fixture-offen | HOCH | discover/data, quant/data, supertrader/data, technical/data |
 | `discover/tests/europe-continuity-rematerialization.test.mjs` | 19 | fixture-offen | MITTEL | discover/data |
 | `core/tests/health.test.mjs` | – | schema-vertrag (dyn.) | unbekannt | core/data, discover/data, quant/data, supertrader/data, technical/data |
-| `core/tests/legal-notices-frontend.test.mjs` | 120 | schema-vertrag | NIEDRIG | supertrader/data |
+| `core/tests/legal-notices-frontend.test.mjs` | 124 | schema-vertrag | NIEDRIG | supertrader/data |
 | `core/tests/long-series-repair.test.mjs` | 67 | schema-vertrag | NIEDRIG | – |
 | `core/tests/product-contracts.test.mjs` | – | schema-vertrag (dyn.) | unbekannt | quant/data, technical/data |
 | `core/tests/query-engine-universe.test.mjs` | 37 | schema-vertrag | NIEDRIG | technical/data |
@@ -186,7 +186,6 @@ Bereits umgestellt: `discover/tests/market-detail.test.mjs` und `core/tests/char
 | `quant/tests/v13b-largecap-strict.test.mjs` | 20 | fixture-offen | HOCH | quant/data |
 | `quant/tests/weekly-benchmark-batch.test.mjs` | 42 | fixture-offen | HOCH | quant/data |
 | `scripts/supertrader/tests/sf-sf8-candidates.test.mjs` | 251 | fixture-offen | HOCH | supertrader/data |
-| `technical/tests/technical-world-context.test.mjs` | 25 | fixture-offen | HOCH | quant/data, supertrader/data |
 | `core/tests/europe-exchange-calendar-history.test.mjs` | 15 | schema-vertrag | MITTEL | – |
 | `core/tests/rights-derived-analytics.test.mjs` | 37 | schema-vertrag | MITTEL | – |
 | `discover/tests/europe-classification.test.mjs` | 33 | schema-vertrag | NIEDRIG | discover/data, quant/data |
@@ -241,7 +240,6 @@ Bereits umgestellt: `discover/tests/market-detail.test.mjs` und `core/tests/char
 | `quant/tests/setup-state-contract.test.mjs` | – | schema-vertrag (dyn.) | unbekannt | quant/data |
 | `quant/tests/sic-peer-taxonomy.test.mjs` | – | schema-vertrag (dyn.) | unbekannt | quant/data |
 | `quant/tests/signal-backtest.test.mjs` | 13 | schema-vertrag | NIEDRIG | quant/data |
-| `quant/tests/signal-split-adjusted-bars.test.mjs` | – | schema-vertrag (dyn.) | unbekannt | quant/data |
 | `quant/tests/split-adjust-single-definition.test.mjs` | 26 | schema-vertrag | NIEDRIG | quant/data |
 | `quant/tests/stock-chart-basis.test.mjs` | 36 | schema-vertrag | NIEDRIG | quant/data |
 | `quant/tests/stock-page-payload.test.mjs` | 40 | schema-vertrag | NIEDRIG | discover/data, quant/data |
@@ -281,8 +279,6 @@ Bereits umgestellt: `discover/tests/market-detail.test.mjs` und `core/tests/char
 | `scripts/supertrader/tests/discover-availability.test.mjs` | 18 | scan-fehlalarm | MITTEL | – |
 | `scripts/supertrader/tests/payload-slices.test.mjs` | 13 | schema-vertrag | NIEDRIG | supertrader/data |
 | `scripts/supertrader/tests/prune-dead-refs.test.mjs` | 19 | scan-fehlalarm | HOCH | – |
-| `scripts/supertrader/tests/r5.test.mjs` | 9 | schema-vertrag | NIEDRIG | supertrader/data |
-| `scripts/supertrader/tests/r6.test.mjs` | 13 | schema-vertrag | NIEDRIG | supertrader/data |
 | `scripts/supertrader/tests/seitenhuellen-drift.test.mjs` | 16 | schema-vertrag | NIEDRIG | supertrader/data, supertrader/stock |
 | `scripts/supertrader/tests/sf-completion.test.mjs` | – | schema-vertrag (dyn.) | unbekannt | supertrader/data |
 | `scripts/supertrader/tests/sf-mc3-evidence-matrix.test.mjs` | – | schema-vertrag (dyn.) | unbekannt | quant/data, supertrader/data |
@@ -297,6 +293,9 @@ Bereits umgestellt: `discover/tests/market-detail.test.mjs` und `core/tests/char
 | `scripts/supertrader/tests/st-recipe-names.test.mjs` | 28 | schema-vertrag | NIEDRIG | supertrader/data |
 | `scripts/supertrader/tests/validation.test.mjs` | 161 | scan-fehlalarm | HOCH | – |
 | `scripts/vu2/browser-qa.mjs` | 37 | scan-fehlalarm | MITTEL | – |
+| `technical/tests/technical-world-context.test.mjs` | 25 | fixture-offen | HOCH | quant/data, supertrader/data |
+| `scripts/supertrader/tests/r5.test.mjs` | 9 | schema-vertrag | NIEDRIG | supertrader/data |
+| `scripts/supertrader/tests/r6.test.mjs` | 13 | schema-vertrag | NIEDRIG | supertrader/data |
 | `technical/tests/technical-assistant.test.mjs` | 18 | schema-vertrag | NIEDRIG | technical/data |
 | `technical/tests/technical-data-contract.test.mjs` | 15 | schema-vertrag | NIEDRIG | technical/data |
 | `technical/tests/technical-e2e-consistency.test.mjs` | 24 | schema-vertrag | NIEDRIG | quant/data, technical/data |
