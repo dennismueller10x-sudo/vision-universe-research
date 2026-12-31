@@ -271,12 +271,15 @@ export const INDEXNAH = new Set(["msci-world", "msci-world:h", "msci-acwi", "msc
   "msci-japan", "msci-japan:h", "msci-china", "msci-china-a", "msci-india", "msci-em-exchina", "msci-world-exusa", "msci-world-exusa:h", "msci-world-sc", "sp500", "sp500:h",
   "sp500-ew", "nasdaq100", "nasdaq100:h", "eurostoxx50", "stoxx600", "ftse-allworld", "ftse-devworld", "ftse-em", "ftse100", "mdax", "nikkei225", "topix", "topix:h", "csi300", "russell2000"]);
 const FILTER_RE = /ESG|SRI\b|PAB|CLIMATE|SCREENED|PARIS|ISLAMIC|EQUAL|COVERED|BUFFER|\b[23]X\b|LEVERAGED|SHORT|FACTOR|MOMENTUM|QUALITY|VALUE|DIVIDEND|MIN(IMUM)?\s*VOL|ENHANCED|ACTIVE|SMALL|MID\s*CAP|UNIVERSAL|MEGA|TECH|METAL|ROBOT|LAT\.?\s*AM|\bCLI\b|\bHIG\b|\bSCR\b|\bA\s*50\b|ALL\s*SHARES|STOCK\s*CONNECT|SELECT|SECTOR|INCOME|GROWTH|FILTERED|TILT|SUSTAIN|CTB|\bIMI\b|ISLAM|OPTIM|OPT\s+[A-Z&]+\s+UC|LEVERAG|LEVLER|INVERSE|DAILY|BEAR|BULL|BANKS?\b/i;
-/** Puffer- und Prämien-ETFs, deren Vermoegen ueber Optionen oder Swaps einem Index folgt (31.12.2026): Gezeigt wird der Index
+/** Puffer-, Prämien- und Hebel-ETFs, deren Vermoegen ueber Optionen oder Swaps einem Index folgt (31.12.2026): Gezeigt wird der Index
  *  dahinter, gekennzeichnet als „basis“ und ohne Quant-Wert, weil das Auszahlungsprofil ein anderes ist. Nur Namen, die den Index eindeutig festlegen. */
-const BASIS = [[/^ISHARES US LARGE CAP\b.*\bBUFFER\b/i, "sp500"], [/^FIRST TRUST VEST U\.?S\.? EQUITY\b.*\bBUFFER\b/i, "sp500"], [/^FIRST TRUST VEST NASDAQ-?100\b.*\bBUFFER\b/i, "nasdaq100"], [/^(GLOBAL X )?NASDAQ[- ]?100 COVERED CALL\b/i, "nasdaq100"]];
+const BASIS = [[/^ISHARES US LARGE CAP\b.*\bBUFFER\b/i, "sp500"], [/^FIRST TRUST VEST U\.?S\.? EQUITY\b.*\bBUFFER\b/i, "sp500"], [/^FIRST TRUST VEST NASDAQ-?100\b.*\bBUFFER\b/i, "nasdaq100"], [/^(GLOBAL X )?NASDAQ[- ]?100 COVERED CALL\b/i, "nasdaq100"],
+  [/^L&G DAX DAILY 2X (LONG|SHORT)\b/i, "dax"], [/^L&G FTSE 100 (LEVERAGED|SUPER SHORT STRATEGY) \(DAILY 2X\)/i, "ftse100"]];
 export const basisIndex = (name) => { const n = String(name || "").replace(/[®™]/g, "").trim(); return (BASIS.find(([re]) => re.test(n)) || [])[1] || null; };
 /** Swap-ETFs auf Indizes ohne eigenen Schluessel in der Taxonomie: ISIN -> physischer ETF auf denselben Index. */
-const INDEX_QUELLE = { IE000H444PH5: "IE00B4YBJ215" }; // S&P MidCap 400
+const INDEX_QUELLE = { IE000H444PH5: "IE00B4YBJ215", // S&P MidCap 400
+  IE0000ZUYO74: "IE00B3YLTY66", IE000AXZGHD3: "IE00B3YLTY66", // MSCI ACWI IMI
+  IE00BVDPJP67: "IE00B14X4N27" }; // MSCI Europe ex-UK, in Pfund gesichert
 export function indexNahErlaubt(key, name, quelleName) {
   if (!key || !INDEXNAH.has(key)) return false;
   const a = String(name || "").match(new RegExp(FILTER_RE.source, "gi")) || [], b = String(quelleName || "").match(new RegExp(FILTER_RE.source, "gi")) || [];
@@ -603,7 +606,7 @@ async function main() {
       if ((!sib || sib === u.isin) && u.lei && leiProxy.get(u.lei) && leiProxy.get(u.lei) !== u.isin) sib = ixProxy = leiProxy.get(u.lei);
     }
     if (!best[u.isin]?.positionen?.length && (!sib || sib === u.isin)) {
-      const q = INDEX_QUELLE[u.isin]; if (best[q]?.positionen?.length) sib = q;
+      const q = INDEX_QUELLE[u.isin]; if (best[q]?.positionen?.length) sib = ixProxy = q;
       const b = ixPhys.get(basisIndex(nm0))?.[0]; if (b && !q) sib = basis = b;
     }
     if (sib === u.isin) sib = null;
