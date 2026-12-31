@@ -79,3 +79,34 @@ test('SWING-5: Reihenfolge-Probe: Lauf 0 ist die Referenz, andere Reihenfolgen s
   const passed = [0, 1].map((k) => { const e = D.reorderedDataset(d, k), prep = prepareAll(e, lc.adapter, cfg), counts = {}, w = D.swingAdapter(lc.adapter, e, prep, { built, techno: ['GROUP'], counts }); for (const s of e.securities) { const c = prep.get(s.id); if (c) s.bars.forEach((_, i) => w.signalAt(c, i, cfg)); } return counts; });
   assert.deepEqual(passed[1], passed[0]); assert.ok(passed[0].passed > 0);
 });
+
+test('SWING-6: Marktzustände sind kausal; kaufen und aussteigen schließen sich aus; Placebo hat gleich viel Cash', () => {
+  const q = CAL.map((date, i) => ({ date, close: 100 + 0.05 * i + 25 * Math.sin(i / 60) }));
+  for (const rule of W.MARKET_RULES) {
+    const full = W.marketStates(q, rule), part = W.marketStates(q.slice(0, 600), rule);
+    for (const [d, s] of part) assert.deepEqual(s, full.get(d), rule);
+    assert.ok([...full.values()].every((s) => !(s.buy && s.exit)), rule);
+    assert.equal([...full.values()].some((s) => s.exit), rule.startsWith('CASH'), rule);
+  }
+  const cash = W.marketStates(q, 'CASH'), dates = CAL.slice(300, 700), n = (m, k) => dates.filter((d) => m.get(d)[k]).length, sh = W.shiftedStates(cash, dates, 90);
+  assert.equal(n(sh, 'exit'), n(cash, 'exit')); assert.equal(n(sh, 'buy'), n(cash, 'buy'));
+  assert.deepEqual(sh.get(dates[0]), cash.get(dates[90]));
+});
+
+test('SWING-7: Cash-Probe: ohne Marktregel gleich dem bisherigen Lauf; mit CASH ist das Depot am Tag nach dem Signal leer', () => {
+  const d = ds(), th = W.rsThresholds(d), qqq = d.benchmark, methods = {};
+  for (const key of Object.keys(D.CASH_CASES)) {
+    const r = methods[key] = D.compareCash(d, key, { qqq, th, window: WIN, orders: 2 });
+    for (const x of Object.values(r.steps)) for (const y of x.runs) assert.equal(y.reconciliation, true, key);
+  }
+  for (const k of ['KELL_CYCLE', 'ONEIL_CANSLIM']) assert.equal(methods[k].steps.NONE.runs[0].cagr, D.compareSwing(d, k, { th, window: WIN }).steps.S1_RS.cagr, k);
+  assert.ok(methods.LEADER_MIX.steps.CASH.runs[0].marketExits > 0);
+  assert.deepEqual(methods.LEADER_MIX.steps.CASH_SPY.runs, methods.LEADER_MIX.steps.CASH.runs, 'gleicher Index, gleiches Ergebnis');
+  assert.ok(!/cagr|maxDrawdown|hitRate/.test(JSON.stringify(D.publicPart({ receipt: {}, methods }))));
+  // Depotkurve direkt: am Sitzungsende nach einem Ausstiegssignal keine Position
+  const inner = W.LEADER_MIX_ADAPTER, cfg = W.LEADER_MIX_CONFIG, gated = new Map(), barsOf = new Map(), prepared = new Map(), st = W.marketStates(qqq, 'CASH');
+  for (const s of d.securities) { const c = inner.prepare(s, cfg); if (c) { prepared.set(s.id, c); gated.set(c, c.setups); barsOf.set(c, s.bars); } }
+  const run = runResearchLifecycle(d, { adapter: D.marketAdapter(inner, gated, (c, i) => barsOf.get(c)[i].date, st), config: cfg, prepared });
+  let checked = 0; for (let i = 1; i < run.curve.length; i++) if (st.get(run.curve[i - 1].date).exit) { checked++; assert.equal(run.curve[i].positions, 0, run.curve[i].date); }
+  assert.ok(checked > 5 && run.trades.length > 0);
+});

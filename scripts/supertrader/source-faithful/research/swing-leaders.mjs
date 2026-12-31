@@ -19,6 +19,8 @@ export const ONEIL_CONFIG = Object.freeze({ baseMin: 25, baseMax: 325, baseDepth
 export const KELL_CONFIG = Object.freeze({ entries: 'POP,CROSSBACK,BASE', stopMax: 0.08, extensionMax: 0.20, trimAbove: 0.30, trail: 'EMA20', intrabarOrder: 'PESSIMISTIC', sizing: risk });
 export const LUK_CONFIG = Object.freeze({ stopMax: 0.03, partialR: 3, trail: 'EMA9', intrabarOrder: 'PESSIMISTIC', sizing: risk });
 export const LEADER_PULLBACK_CONFIG = Object.freeze({ stopMax: 0.04, partialAt: 0.20, trail: 'EMA21', trailCloses: 2, intrabarOrder: 'PESSIMISTIC', sizing: risk });
+/** Mischung der drei Einstiegsarten (O'Neil-Ausbruch, Kell, Leader-Rücksetzer) mit dem Verkaufsplan des Leader-Rücksetzers. */
+export const LEADER_MIX_CONFIG = Object.freeze({ stopMax: 0.04, partialAt: 0.20, trail: 'EMA21', trailCloses: 2, intrabarOrder: 'PESSIMISTIC', sizing: risk });
 export const SWING_VARIANTS = Object.freeze({
   ONEIL_CANSLIM: freeze(ONEIL_CONFIG, [['REF', {}], ['ALT-NO-TARGET', { target: null }]]),
   KELL_CYCLE: freeze(KELL_CONFIG, [['REF', {}], ['ALT-POP-ONLY', { entries: 'POP' }], ['ALT-CROSSBACK-ONLY', { entries: 'CROSSBACK' }], ['ALT-BASE-ONLY', { entries: 'BASE' }]]),
@@ -111,6 +113,23 @@ export function leaderPullbackSetups(bars, cfg = LEADER_PULLBACK_CONFIG) {
   }
   return out;
 }
+/** Trend-Template nach Minervini, kausal je Balken. */
+function trendTemplate(bars) {
+  const closes = bars.map((b) => b.close), s50 = smaSeries(closes, 50), s150 = smaSeries(closes, 150), s200 = smaSeries(closes, 200);
+  return (i) => {
+    if (i < 252 || !okBar(bars[i]) || !fin(s200[i - 22])) return false;
+    const c = closes[i]; if (!(c > s50[i] && s50[i] > s150[i] && s150[i] > s200[i] && s200[i] > s200[i - 22])) return false;
+    let hi = -Infinity, lo = Infinity; for (let k = i - 251; k <= i; k++) { if (!fin(bars[k].high) || !fin(bars[k].low)) return false; hi = Math.max(hi, bars[k].high); lo = Math.min(lo, bars[k].low); }
+    return lo > 0 && c >= 0.75 * hi && c >= 1.3 * lo;
+  };
+}
+/** Alle drei Einstiegsarten im Trend-Template; der Stopp liegt höchstens stopMax unter dem Kauf (weiter entfernte rücken heran). */
+export function leaderMixSetups(bars, cfg = LEADER_MIX_CONFIG) {
+  const out = new Map(), ok = trendTemplate(bars);
+  const parts = [perBar(oneilSetup)(bars, ONEIL_CONFIG), kellSetups(bars, KELL_CONFIG), leaderPullbackSetups(bars, { ...LEADER_PULLBACK_CONFIG, stopMax: Math.max(cfg.stopMax, 0.08) })];
+  for (const m of parts) for (const [i, s] of m) if (!out.has(i) && ok(i)) out.set(i, { stop: Math.max(s.stop, bars[i].close * (1 - cfg.stopMax)), type: 'ON_CLOSE', tag: s.tag });
+  return new Map([...out].sort((a, b) => a[0] - b[0]));
+}
 const perBar = (fn) => (bars, cfg) => { const m = new Map(); for (let i = 0; i < bars.length; i++) { const s = fn(bars, i, cfg); if (s) m.set(i, s); } return m; };
 
 // ------------------------------------------------------------------ Adapter
@@ -136,6 +155,12 @@ function adapter(strategy, setupsOf, onClose) {
 const belowTrail = (c, ctx, i) => fin(ctx.trail[i]) && c < ctx.trail[i];
 function third(pos, api, rule) { pos.state.partialDone = true; api.scheduleExit(1 / 3, `${rule}_PARTIAL`); api.raiseStop(pos.entry, `${rule}_BREAKEVEN`); }
 
+const leaderExit = (pos, c, ctx, i, api, cfg) => {
+  pos.state.under = belowTrail(c, ctx, i) ? (pos.state.under || 0) + 1 : 0;
+  if (pos.state.under >= cfg.trailCloses) { api.scheduleExit(1, 'LEADER_TRAIL'); return; }
+  if (!pos.state.partialDone && c >= pos.entry * (1 + cfg.partialAt)) third(pos, api, 'LEADER_20PCT');
+};
+export const LEADER_MIX_ADAPTER = adapter('LEADER_MIX', leaderMixSetups, leaderExit);
 export const SWING_ADAPTERS = Object.freeze({
   ONEIL_CANSLIM: adapter('ONEIL_CANSLIM', perBar(oneilSetup), (pos, c, ctx, i, api, cfg) => {
     const held = i - pos.entryIndex;
@@ -153,11 +178,7 @@ export const SWING_ADAPTERS = Object.freeze({
     if (belowTrail(c, ctx, i)) { api.scheduleExit(1, 'LUK_TRAIL'); return; }
     if (cfg.partialR && !pos.state.partialDone && c >= pos.entry + cfg.partialR * (pos.entry - pos.initialStop)) third(pos, api, 'LUK_3R');
   }),
-  LEADER_PULLBACK: adapter('LEADER_PULLBACK', leaderPullbackSetups, (pos, c, ctx, i, api, cfg) => {
-    pos.state.under = belowTrail(c, ctx, i) ? (pos.state.under || 0) + 1 : 0;
-    if (pos.state.under >= cfg.trailCloses) { api.scheduleExit(1, 'LEADER_TRAIL'); return; }
-    if (!pos.state.partialDone && c >= pos.entry * (1 + cfg.partialAt)) third(pos, api, 'LEADER_20PCT');
-  }),
+  LEADER_PULLBACK: adapter('LEADER_PULLBACK', leaderPullbackSetups, leaderExit),
 });
 
 // ------------------------------------------------------------------ Relative Stärke und Marktlage
@@ -194,3 +215,30 @@ export const SWING_RULES = Object.freeze({
 /** Vorhandene Methoden, auf die dieselbe Auswahl (RS 90, Marktlage SPY > EMA21 und EMA50) übertragen wird. */
 export const SWING_OVERLAY = Object.freeze(['POCKET_PIVOT', 'WEINSTEIN_INVESTOR', 'WEINSTEIN_TRADER', 'DARVAS']);
 export const SWING_METHODS = Object.freeze([...Object.keys(SWING_RULES), ...SWING_OVERLAY]);
+
+// ------------------------------------------------------------------ Kompletter Ausstieg bei schwachem Markt (31.12.2026)
+/**
+ * Marktzustände je Handelstag aus dem Schluss eines Index (kausal). buy = neue Käufe erlaubt, exit = alles zum nächsten Eröffnungskurs
+ * verkaufen. Quelle: öffentliche Beiträge des Kanals (QQQ unter EMA21 und EMA50: 100 % Cash; Käufe wieder darüber).
+ *  BLOCK      kaufen nur über EMA21 und EMA50, bestehende Positionen laufen weiter (bisheriger Test, jetzt mit QQQ);
+ *  CASH       wie BLOCK, dazu Komplettausstieg unter EMA21 und EMA50;
+ *  CASH_FAST  kaufen über EMA21, Komplettausstieg darunter;
+ *  CASH_200   kaufen über SMA200, Komplettausstieg darunter.
+ */
+export const MARKET_RULES = Object.freeze(['NONE', 'BLOCK', 'CASH', 'CASH_FAST', 'CASH_200']);
+export function marketStates(benchmark, rule) {
+  const c = benchmark.map((b) => b.close), e21 = emaSeries(c, 21), e50 = emaSeries(c, 50), s200 = smaSeries(c, 200), out = new Map();
+  if (!MARKET_RULES.includes(rule)) throw new Error(`UNKNOWN_MARKET_RULE ${rule}`);
+  benchmark.forEach((b, i) => {
+    const l = rule === 'CASH_FAST' ? [e21[i]] : rule === 'CASH_200' ? [s200[i]] : [e21[i], e50[i]];
+    if (rule === 'NONE') { out.set(b.date, { buy: true, exit: false }); return; }
+    const known = fin(c[i]) && l.every(fin);
+    out.set(b.date, { buy: known && l.every((x) => c[i] > x), exit: known && rule !== 'BLOCK' && l.every((x) => c[i] < x) });
+  });
+  return out;
+}
+/** Placebo: dieselbe Folge von Zuständen, um n Handelstage im Kreis verschoben (gleich viel Cash, falscher Zeitpunkt). */
+export function shiftedStates(states, dates, n) {
+  const v = dates.map((d) => states.get(d) ?? { buy: false, exit: false });
+  return new Map(dates.map((d, i) => [d, v[(i + n) % v.length]]));
+}
