@@ -23,3 +23,10 @@ test('jede Wahl hat ein Ziel in der App; mit Sitzung führt jede auf Home', () =
   assert.match(main, /if \(!signedIn && \(event\.detail === 'anmelden' \|\| event\.detail === 'dabei'\)\) \{ show\('account'\); return; \}/);
   assert.doesNotMatch(main, /einstiegBekannt|vu\.einstieg\.v1/);
 });
+test('immer dunkel (Owner 31.12.2026): dunkle Bilder im Bundle, Rand und Statusleiste ziehen mit und gehen danach zurück', () => {
+  assert.doesNotMatch(html, /einstieg\/[a-z]+-hell\.webp/);
+  assert.match(html, /class="es-bg" src="einstieg\/erde\.webp"/);
+  assert.match(fs.readFileSync(new URL('../www/app.css', import.meta.url), 'utf8'), /html\.einstieg-offen,html\.einstieg-offen body\{background:#02040a\}/);
+  assert.match(main, /einstiegRahmen\(name === 'einstieg'\);/);
+  assert.match(main, /setStyle\?\.\(\{style: an \? 'DARK' : 'DEFAULT'\}\)/);
+});

@@ -38,6 +38,13 @@
 .wk-lead{margin-top:10px!important;font-size:16.5px;line-height:1.34;color:#eceff3;text-wrap:pretty}
 .wk-act{display:flex;gap:10px;margin-top:16px}.wk-act .wk-btn{flex:1}
 .wk .wk-slide--1 #wk-hero-play{background:#c8f531}
+/* Hinweis unter dem Kopf (config/hinweis.json): schwarz auf hell, weiß auf dunkel, wie die Leiste unten */
+.wk-hinweis{position:absolute;z-index:3;top:calc(var(--vu-navigation-height,64px) + 14px);left:max(16px,calc((100% - 560px)/2));right:max(16px,calc((100% - 560px)/2));display:flex;align-items:center;border-radius:20px;background:#fff;color:#08080a}
+.wk .wk-hinweis a{flex:1;min-width:0;display:flex;align-items:center;gap:12px;min-height:72px;padding:10px 0 10px 12px;border-radius:20px}
+.wk-hinweis-i{display:grid;place-items:center;width:46px;height:46px;flex:none;border-radius:14px;background:#c8f531;color:#08080a}.wk-hinweis-i svg{width:26px;height:26px}
+.wk-hinweis-t{min-width:0;display:grid;gap:2px}.wk-hinweis b{font-size:16px;line-height:1.15;letter-spacing:-.02em;font-weight:800}.wk-hinweis small{font-size:13.5px;line-height:1.3;color:#4d5258}
+.wk .wk-hinweis-x{width:48px;height:56px;flex:none;font-size:26px;line-height:1;text-align:center;opacity:.75}
+.hat-hinweis .wk-slide{padding-top:calc(var(--vu-navigation-height,64px) + 100px)}
 .wk-dots{position:absolute;left:0;right:0;bottom:4px;display:flex;justify-content:center}
 .wk .wk-dots button{display:grid;place-items:center;width:26px;height:28px}
 .wk-dots i{width:7px;height:7px;border-radius:9px;background:rgba(255,255,255,.42);transition:width .3s}.wk-dots [aria-current] i{width:20px;background:#fff}
@@ -124,6 +131,7 @@
 :root:not([data-theme=dark]) :is(.wk,.wk-pop) :focus-visible{outline-color:#08080a}
 :root:not([data-theme=dark]) .wk-ip{background:#fff;box-shadow:0 0 0 1.5px #c9ced4,0 0 0 4px #14171c,0 0 0 5px #6f7780,0 18px 34px rgba(20,26,10,.24)}
 :root:not([data-theme=dark]) .wk-stage{background:#fff}:root:not([data-theme=dark]) .wk-slide{background:linear-gradient(#eaf5c4,#f8fbee 55%,#fff 94%)}
+:root:not([data-theme=dark]) .wk-hinweis{background:#0d0f12;color:#fff}:root:not([data-theme=dark]) .wk-hinweis small{color:#c9ced6}:root:not([data-theme=dark]) .wk-hinweis :focus-visible{outline-color:#c8f531}
 :root:not([data-theme=dark]) .wk-kick{color:inherit}:root:not([data-theme=dark]) .wk-kick svg{width:26px;height:26px;padding:3px;border-radius:7px;background:#c8f531}
 :root:not([data-theme=dark]) .wk-lead{color:#33373c}
 :root:not([data-theme=dark]) .wk .wk-btn{background:#08080a;color:#fff}:root:not([data-theme=dark]) .wk .wk-btn--g{background:#e9e9e9;color:#08080a}
@@ -201,4 +209,5 @@ html.wk-story-open,html.wk-story-open body{overflow:hidden}
 .wk-story-card.is-animated>:nth-child(5){animation-delay:.3s}
 @keyframes wk-story-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.wk-story-ring{transition:none}}
-
+/* Niedrige Bildschirme: mit Hinweis bekommt die Bühne mehr Höhe, sonst werden die Handybilder zu klein */
+@media(max-height:800px){.wk-stage.hat-hinweis{height:600px}}

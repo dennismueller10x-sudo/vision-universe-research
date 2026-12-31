@@ -29,7 +29,9 @@ button.secondary{background:transparent;color:var(--accent);border:1px solid var
 .native .view.panel{bottom:0;padding-bottom:max(24px,env(safe-area-inset-bottom))}
 /* Einstieg (Owner 30.12.2026): genau so hoch wie der Platz unter der Statusleiste. Der body hält sie schon frei; 100svh und ein zweiter
    Rand oben machten den Startbildschirm höher als das Display, der untere Knopf war abgeschnitten. */
-#v-einstieg{overflow:hidden auto;overscroll-behavior:none;background:#fff}.native #v-einstieg{bottom:0}
+/* Der Einstieg ist dunkel (Owner 31.12.2026), auch der Rand unter der Statusleiste; ihre Schrift stellt main.js auf hell. */
+html.einstieg-offen,html.einstieg-offen body{background:#02040a}
+#v-einstieg{overflow:hidden auto;overscroll-behavior:none;background:#02040a}.native #v-einstieg{bottom:0}
 #v-einstieg .es{min-height:100%}
 #v-einstieg .es,#v-einstieg .es-start,#v-einstieg.view .es-tour{height:100%}
 #v-einstieg .es-start{min-height:480px}#v-einstieg .es-tour{min-height:460px}

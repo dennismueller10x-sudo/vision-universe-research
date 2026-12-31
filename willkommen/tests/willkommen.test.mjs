@@ -145,3 +145,17 @@ test('Marktbriefing: alle Szenen über das Menü, nur mit gueltiger Datei vom Ge
   assert.match(read('products/insights/module.json'),/"Marktbriefing", "\/insights\/marktbriefing\/"/);
   assert.match(read('insights/marktbriefing/index.html'),/url=\/willkommen\/#marktbriefing/);
 });
+
+test('Hinweis auf Home: Datei gültig, erscheint nur aktiv, nicht geschlossen und bis zum letzten Tag (Owner 31.12.2026)',()=>{
+  const c=JSON.parse(read('willkommen/config/hinweis.json'));
+  assert.deepEqual(W.validateHinweis(c),[]);
+  assert(read('assets/product-icons.svg').includes('id="'+c.icon+'"'),'Icon');
+  assert(existsSync(new URL(c.href.split(/[#?]/)[0].slice(1)+'index.html',root)),'Ziel');
+  const an={...c,aktiv:true,bis:'2027-01-10'};
+  assert.equal(W.hinweisZeigen(an,'2027-01-10',null),true);
+  assert.equal(W.hinweisZeigen(an,'2027-01-11',null),false,'abgelaufen');
+  assert.equal(W.hinweisZeigen(an,'2027-01-01',c.id),false,'geschlossen');
+  assert.equal(W.hinweisZeigen(an,'2027-01-01','altes-thema'),true,'neues Thema erscheint wieder');
+  assert.equal(W.hinweisZeigen({...an,aktiv:false},'2027-01-01',null),false);
+  for(const falsch of [{href:'//evil.example'},{href:'https://evil.example'},{titel:'x'.repeat(35)},{text:''},{id:'A B'},{bis:'10.01.2027'}])assert(W.validateHinweis({...an,...falsch}).length,JSON.stringify(falsch));
+});

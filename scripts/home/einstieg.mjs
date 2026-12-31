@@ -28,14 +28,13 @@ export const TOUR = [
   { k: 'Vorsorgen', h: 'Reicht das später für mich?', s: 'Wie viel musst du sparen, und was legt der Staat dazu?', n: [['sparplan', 'Sparplan'], ['etfs', 'ETFs'], ['foerderung', 'Förderung']], b: ['plan', 'foerderung'] }
 ];
 
-/** o.dunkel: auch die dunklen Bilder ausgeben (die native App zeigt den Einstieg vor jeder Wahl und damit immer hell). o.bild: Ordner der Bilder, o.logo: Logodatei, o.menue: Knopf für das zentrale Menü (nur im Web), o.ue: Überschrift der ersten Seite (h1/h2). */
-export function einstieg({ bild = '/assets/einstieg/', logo = '/assets/vision-universe-logo-web.png', menue = true, ue = 'h1', dunkel = true } = {}) {
-  /* Je Handy eine helle und eine dunkle Aufnahme; das CSS zeigt die passende. Dank loading="lazy" lädt der Browser die ausgeblendete nicht. */
-  const img = (datei, cls) => `<img${cls} src="${bild}${datei}.webp" width="540" height="1168" alt="" decoding="async" loading="lazy">`;
-  const phone = name => `<span class="es-ip">${img(name + '-hell', dunkel ? ' class="es-h"' : '')}${dunkel ? img(name, ' class="es-d"') : ''}</span>`;
+/** Der Einstieg ist in App und Web immer dunkel, unabhängig vom gewählten Farbschema (Owner 31.12.2026); ab Home gilt die Wahl, Standard hell. o.bild: Ordner der Bilder, o.logo: Logodatei, o.menue: Knopf für das zentrale Menü (nur im Web), o.ue: Überschrift der ersten Seite (h1/h2). */
+export function einstieg({ bild = '/assets/einstieg/', logo = '/assets/vision-universe-logo-web.png', menue = true, ue = 'h1' } = {}) {
+  const phone = name => `<span class="es-ip"><img src="${bild}${name}.webp" width="540" height="1168" alt="" decoding="async" loading="lazy"></span>`;
   const logoImg = `<img src="${logo}" width="150" height="50" alt="Vision Universe">`;
   return `<div class="es" id="einstieg">
-${dunkel ? `  <img class="es-bg" src="${bild}erde.webp" alt="" decoding="async" loading="lazy">\n` : ''}  <section class="es-start" id="es-start" aria-labelledby="es-title">
+  <img class="es-bg" src="${bild}erde.webp" alt="" decoding="async" loading="lazy">
+  <section class="es-start" id="es-start" aria-labelledby="es-title">
     <header class="hd es-hd">${menue ? `<a class="hd-logo" href="/?start" aria-label="Vision Universe Startseite">${logoImg}</a><button type="button" class="es-menu" data-vu-menu-toggle aria-label="Menü öffnen" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>` : `<span class="hd-logo">${logoImg}</span>`}</header>
     <div class="es-in">
       <div class="es-copy">
