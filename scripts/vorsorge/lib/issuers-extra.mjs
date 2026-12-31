@@ -339,5 +339,6 @@ const janus = {
 };
 
 import { lg, firsttrust } from "./issuers-zielgruppe.mjs";
-export const EXTRA_ADAPTERS = { hsbc, janus, lg, firsttrust };
+import { KLEIN_ADAPTERS } from "./issuers-klein.mjs";
+export const EXTRA_ADAPTERS = { hsbc, janus, lg, firsttrust, ...KLEIN_ADAPTERS };
 export { hsbc, janus };
