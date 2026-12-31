@@ -1,10 +1,10 @@
 {
  "version": "company-names-1.0.0",
- "generatedAt": "2026-12-30T09:48:07.639Z",
+ "generatedAt": "2026-12-31T08:55:07.397Z",
  "master": {
   "file": "quant/data/market/security-master/eligibility.json",
   "version": "us-security-master-1.3.0",
-  "sha256": "3b7d320c0b3e023378424901a7d6c44d468d69b726bb977d13e581f16d81ea06",
+  "sha256": "df3e0a3a2e5cee2158b5f7682e70b2b2dc2cd13fab93110419791f75399a3dbe",
   "productUniverse": 5739
  },
  "sourcePriority": [
@@ -19,28 +19,21 @@
   "membership": "Zeilen = Produktuniversum des Company Masters; diese Datei aendert keine Mitgliedschaft"
  },
  "stats": {
-  "sec": {
-   "entries": 10304,
-   "matched": 6203,
-   "unmatched": 1634,
-   "nyseAmericanAsNyse": 211,
-   "asOf": "2026-12-30",
-   "source": "https://www.sec.gov/files/company_tickers_exchange.json"
-  },
+  "sec": null,
   "tiingo": null
  },
  "counts": {
-  "rows": 7837,
+  "rows": 7839,
   "productRows": 5739,
-  "resolved": 5733,
-  "unresolved": 6,
+  "resolved": 5731,
+  "unresolved": 8,
   "bySource": {
-   "TIINGO_METADATA": 5506,
+   "TIINGO_METADATA": 5504,
    "SEC_COMPANY_TICKERS": 227
   },
   "conflicts": 186,
   "unresolvedReasons": {
-   "PROVIDER_NOT_QUERIED_YET": 3,
+   "PROVIDER_NOT_QUERIED_YET": 5,
    "PROVIDER_HAS_NO_NAME": 3
   },
   "rejectedRules": {
@@ -22433,13 +22426,13 @@
    "ticker": "AXG",
    "exchange": "NASDAQ",
    "providerSymbol": "AXG",
-   "inProductUniverse": true,
+   "inProductUniverse": false,
    "companyName": "Solowin Holdings",
    "displayName": "Solowin Holdings",
    "nameSource": "TIINGO_METADATA",
    "nameAsOf": "2026-09-14",
    "cik": "0001959224",
-   "status": "RESOLVED",
+   "status": "RESOLVED_OUTSIDE_PRODUCT",
    "reason": null,
    "nameConflict": null,
    "confirmedBy": null,
@@ -22600,6 +22593,23 @@
      "asOf": "2026-09-14"
     }
    }
+  },
+  {
+   "securityId": "ref_AXMVV",
+   "ticker": "AXMVV",
+   "exchange": "NASDAQ",
+   "providerSymbol": "AXMVV",
+   "inProductUniverse": true,
+   "companyName": null,
+   "displayName": null,
+   "nameSource": null,
+   "nameAsOf": null,
+   "cik": null,
+   "status": "UNRESOLVED",
+   "reason": "PROVIDER_NOT_QUERIED_YET",
+   "nameConflict": null,
+   "confirmedBy": null,
+   "candidates": {}
   },
   {
    "securityId": "ref_AXNX",
@@ -79273,6 +79283,23 @@
    }
   },
   {
+   "securityId": "ref_FLEXV",
+   "ticker": "FLEXV",
+   "exchange": "NASDAQ",
+   "providerSymbol": "FLEXV",
+   "inProductUniverse": true,
+   "companyName": null,
+   "displayName": null,
+   "nameSource": null,
+   "nameAsOf": null,
+   "cik": null,
+   "status": "UNRESOLVED",
+   "reason": "PROVIDER_NOT_QUERIED_YET",
+   "nameConflict": null,
+   "confirmedBy": null,
+   "candidates": {}
+  },
+  {
    "securityId": "ref_FLG",
    "ticker": "FLG",
    "exchange": "NYSE",
@@ -86019,13 +86046,13 @@
    "ticker": "GCTK",
    "exchange": "NASDAQ",
    "providerSymbol": "GCTK",
-   "inProductUniverse": true,
+   "inProductUniverse": false,
    "companyName": "GlucoTrack Inc",
    "displayName": "GlucoTrack",
    "nameSource": "TIINGO_METADATA",
    "nameAsOf": "2026-09-14",
    "cik": "0001506983",
-   "status": "RESOLVED",
+   "status": "RESOLVED_OUTSIDE_PRODUCT",
    "reason": null,
    "nameConflict": null,
    "confirmedBy": null,

@@ -8,13 +8,13 @@
   "denominator": {
     "PRODUCT_TITLES": 5739
   },
-  "TITLES_WITH_SUFFICIENT_FUNDAMENTALS": 4820,
-  "TITLES_WITH_GAP": 919,
+  "TITLES_WITH_SUFFICIENT_FUNDAMENTALS": 4818,
+  "TITLES_WITH_GAP": 921,
   "byCause": [
     {
       "cause": "VERY_YOUNG_LISTING",
-      "count": 401,
-      "percent": 6.9873,
+      "count": 403,
+      "percent": 7.0221,
       "recoverability": "RESOLVES_WITH_TIME",
       "examples": [
         {
@@ -269,7 +269,7 @@
   "byRecoverability": {
     "SEC_RECOVERABLE": 2,
     "EXTERNAL_PROVIDER_CANDIDATE": 96,
-    "RESOLVES_WITH_TIME": 441,
+    "RESOLVES_WITH_TIME": 443,
     "BY_DESIGN": 354,
     "REQUIRES_REVIEW": 26
   },
@@ -288,7 +288,7 @@
   "byRecoverabilityCoarse": {
     "SEC_RECOVERABLE": 137,
     "EXTERNAL_PROVIDER_CANDIDATE": 57,
-    "RESOLVES_WITH_TIME": 401,
+    "RESOLVES_WITH_TIME": 403,
     "BY_DESIGN": 301,
     "REQUIRES_REVIEW": 23
   },
@@ -313,8 +313,8 @@
       {
         "priority": "PRIORITY_1_TECHNICAL_WITHOUT_ANY_FUNDAMENTALS",
         "description": "Technisch gedeckt, aber keinerlei Fundamentaldaten",
-        "COUNT": 317,
-        "PERCENT": 5.5236,
+        "COUNT": 319,
+        "PERCENT": 5.5585,
         "TOP_CAUSES": [
           {
             "cause": "SPECIAL_SECURITY_STRUCTURE",
@@ -325,11 +325,11 @@
             "count": 18
           },
           {
-            "cause": "NO_SEC_COMPANY_FACTS",
-            "count": 1
+            "cause": "VERY_YOUNG_LISTING",
+            "count": 3
           },
           {
-            "cause": "VERY_YOUNG_LISTING",
+            "cause": "NO_SEC_COMPANY_FACTS",
             "count": 1
           }
         ],
@@ -409,8 +409,8 @@
       {
         "priority": "PRIORITY_5_EDGE_CASES",
         "description": "Spezial- und Randfaelle",
-        "COUNT": 713,
-        "PERCENT": 12.4238,
+        "COUNT": 714,
+        "PERCENT": 12.4412,
         "TOP_CAUSES": [
           {
             "cause": "SPECIAL_SECURITY_STRUCTURE",
@@ -418,7 +418,7 @@
           },
           {
             "cause": "VERY_YOUNG_LISTING",
-            "count": 148
+            "count": 147
           },
           {
             "cause": "SEC_DATA_PRESENT_BUT_NOT_NORMALIZED",
@@ -438,5 +438,5 @@
       }
     ]
   },
-  "generatedAtUtc": "2026-12-31T06:29:42+00:00"
+  "generatedAtUtc": "2026-12-31T08:55:17+00:00"
 }
