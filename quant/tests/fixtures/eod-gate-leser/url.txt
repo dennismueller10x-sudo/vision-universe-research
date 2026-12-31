@@ -1,0 +1,2 @@
+const read = (p) => JSON.parse(readFileSync(new URL('../..' + p, import.meta.url)));
+const s = read('/quant/data/market/golden-preview/daily/ref_MSFT.json');

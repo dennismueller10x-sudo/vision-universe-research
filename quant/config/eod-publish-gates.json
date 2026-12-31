@@ -18,8 +18,7 @@
         "job": "refresh"
       },
       "alsoBlocking": [],
-      "neverBlocking": ["quant/tests/signal-split-adjusted-bars.test.mjs"],
-      "neverBlockingWhy": {"quant/tests/signal-split-adjusted-bars.test.mjs": "Befristet (Owner-Freigabe 30./31.12.2026): liest den erzeugten Datenstand quant/data/market/golden-preview/daily/ref_MSFT.json ueber read('/quant/data/...'); DATA_READ_PATTERN erkennt den fuehrenden Schraegstrich nicht, deshalb stand die Datei gegen die Regel dieser Klasse in Gate A und sperrte seit Lauf 52754808930 den Refresh, der genau diesen Datenstand heilt. Entfaellt mit dem Folge-PR, der den Klassifizierer korrigiert (Vorher/Nachher-Liste)."},
+      "neverBlocking": [],
       "note": "alsoBlocking/neverBlocking nur mit Begruendung im Commit. Erklaerung je Datei: node scripts/market/run-eod-publish-gates.mjs --explain"
     },
     "POST_FETCH_DATA_INTEGRITY": {

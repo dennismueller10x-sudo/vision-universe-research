@@ -198,3 +198,44 @@ test("EG-CACHE · die Arbeitsablage wird nur gesichert, wenn sie zurueckgeholt w
   assert.ok(save && /steps\.restore\.outcome == 'success'/.test(save), "Sichern ohne Bedingung auf das Zurueckholen");
   assert.ok(workflow.indexOf("Gate A") < workflow.indexOf("Arbeitsablage aus dem letzten Lauf holen"), "Reihenfolge geaendert - Test neu bewerten");
 });
+
+test("EG-LESER · ein Lesezugriff auf den erzeugten Stand zaehlt, ein Pfad-String in einem Mock oder einer Fixture nicht", async () => {
+  /* 30./31.12.2026: signal-split-adjusted-bars las golden-preview ueber read('/quant/data/...') mit einem Leser auf die
+     Repository-Wurzel; der fuehrende Schraegstrich entging dem Muster, die Datei stand gegen die Regel in Gate A und
+     sperrte den Refresh, der genau diesen Stand heilt (Laeufe 52754808930, 52853393046, 52871650796). Ein breiteres
+     Muster haette 7 Code-Tests mit Mock- oder Fixture-Pfaden ebenso hinausgeschoben. Die Schnipsel liegen als Text unter
+     fixtures/eod-gate-leser/ (README). */
+  const { readsGeneratedData } = await import("../../scripts/market/eod-gate-classes.mjs");
+  const FX = join(ROOT, "quant", "tests", "fixtures", "eod-gate-leser");
+  const dir = mkdtempSync(join(tmpdir(), "vu-eg-leser-"));
+  try {
+    const f = (name) => { writeFileSync(join(dir, name + ".test.mjs"), readFileSync(join(FX, name + ".txt"), "utf8")); return readsGeneratedData(dir, name + ".test.mjs"); };
+    assert.equal(f("url"), true);
+    assert.equal(f("join"), true, "eine Stufe Verkettung");
+    assert.equal(f("ohne-strich"), true, "das bisherige Muster gilt weiter");
+    assert.equal(f("mock"), false, "Schluessel eines Mocks");
+    assert.equal(f("fetch"), false, "fetch-Mock");
+    assert.equal(f("fixture"), false, "Fixture-Verzeichnis");
+    assert.equal(f("code"), false, "Leser auf Quellcode");
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test("EG-AUSNAHME · neverBlocking nur mit Begruendung und nie fuer eine Datei, die der Klassifizierer selbst einordnet", async () => {
+  const { readsGeneratedData } = await import("../../scripts/market/eod-gate-classes.mjs");
+  const a = manifest.classes.PRE_FETCH_CODE_REGRESSION;
+  const why = a.neverBlockingWhy || {};
+  for (const f of a.neverBlocking || []) {
+    assert.ok(typeof why[f] === "string" && why[f].length > 40, "neverBlocking ohne Begruendung in neverBlockingWhy: " + f);
+    assert.equal(readsGeneratedData(ROOT, f), false, "neverBlocking fuer eine Datei, die den erzeugten Stand liest - der Klassifizierer ordnet sie schon ein, Eintrag entfernen: " + f);
+  }
+  for (const f of Object.keys(why)) assert.ok((a.neverBlocking || []).includes(f), "Begruendung ohne Eintrag: " + f);
+  /* der Vorfall selbst: ueber den Klassifizierer ausserhalb von Gate A, nicht ueber eine Ausnahme */
+  assert.ok(!(a.neverBlocking || []).includes("quant/tests/signal-split-adjusted-bars.test.mjs"));
+  /* Seit 31.12.2026 liest der Test die eingefrorene Kopie unter quant/tests/fixtures/golden-preview: reiner Code-Test, gehoert in Gate A. */
+  assert.ok(list("pre").includes("quant/tests/signal-split-adjusted-bars.test.mjs"), "Code-Test auf Fixture gehoert in Gate A");
+  assert.equal(readsGeneratedData(ROOT, "quant/tests/signal-split-adjusted-bars.test.mjs"), false);
+  for (const f of ["discover/tests/global-search-lazy-europe.test.mjs", "discover/tests/neuemission-kurve.test.mjs", "quant/tests/analysis-lag.test.mjs",
+                   "quant/tests/tiingo2-policy.test.mjs", "quant/tests/quarterly-delivery.test.mjs", "discover/tests/live-hub.test.mjs", "discover/tests/europe-product.test.mjs"]) {
+    assert.ok(list("pre").includes(f), "Code-Test mit Mock-/Fixture-Pfad hat Gate A verlassen: " + f);
+  }
+});
