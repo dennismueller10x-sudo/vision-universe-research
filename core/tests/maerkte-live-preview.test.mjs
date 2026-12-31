@@ -58,31 +58,59 @@ test("Indizes stehen oben und offen; DAX und Dow sind dabei, Russell und Fonds n
   assert.deepEqual(L.GROUPS[0].rows.map((r) => r.name), ["US-Tech 100", "S&P 500", "Dow Jones", "DAX", "Nikkei 225"]);
 });
 
-test("Zeiträume: kurz aus dem Markt, lang aus dem Fonds; US-Tech 100 hat ein eigenes Jahr, der S&P 500 noch nicht", () => {
-  const z = (name) => L.ranges(L.ROWS.find((r) => r.name === name)).map((r) => r.id + (r.fund ? " Fonds" : ""));
-  assert.deepEqual(z("US-Tech 100"), ["1T", "1W", "1M", "1J", "10J Fonds"]);
-  assert.deepEqual(z("S&P 500"), ["1T", "1W", "1M", "1J Fonds", "10J Fonds"]);
-  assert.deepEqual(z("DAX"), ["1J Fonds", "10J Fonds"]);
-  assert.deepEqual(z("Nikkei 225"), ["1T", "1W", "1M"]);
+test("Jede Zeile hat dieselbe Leiste; grau nur, wo es keine Werte gibt, und dann mit Grund", () => {
+  for (const m of L.ROWS) assert.deepEqual(L.ranges(m).map((r) => r.id), ["1T", "1W", "1M", "1J", "3J", "5J", "10J"], m.name);
+  const aus = L.ROWS.filter((m) => L.ranges(m).some((r) => r.off));
+  assert.ok(aus.every((m) => m.rate || m.de || m.idx === "de40"));
+  assert.ok(aus.every((m) => L.ranges(m).every((r) => !r.off || r.off.length > 20)));
+  const z = (name) => L.ranges(L.ROWS.find((r) => r.name === name)).map((r) => r.src).join(" ");
+  assert.equal(z("US-Tech 100"), "hl hl hl hl %QQQ %QQQ %QQQ");
+  assert.equal(z("Nikkei 225"), "hl hl hl N225 N225 N225 N225");
+  assert.equal(z("Dow Jones"), "%DIA %DIA %DIA %DIA %DIA %DIA %DIA");
+  assert.equal(z("USA 10 Jahre"), Array(7).fill("US10Y").join(" "));
 });
 
-test("Fonds: nur Prozent ab null, nie der Fondskurs; zu kurze oder kaputte Reihen bleiben leer", () => {
-  const n = 600, reihe = (v) => ({ price: { weekly: { t0: "2015-01-02", dt: v.map((_, i) => (i ? 7 : 0)), v }, daily: { t0: "2025-12-23", dt: [0, 180, 185], v: [600, 630, 660] } } });
-  const p = L.percentSeries(reihe(Array.from({ length: n }, (_, i) => 100 + i * 10)), "QQQ", 10);
-  assert.equal(p[0][1], 0); assert.ok(p.at(-1)[1] > 0);
-  const jahr = L.percentSeries(reihe([1, 2]), "SPY", 1);
-  assert.equal(jahr.at(-1)[0], "2026-12-23"); assert.equal(jahr.at(-1)[1].toFixed(2), "10.00");
-  assert.deepEqual(L.percentSeries(reihe([100, 110, 120]), "QQQ", 10), []);
-  assert.deepEqual(L.percentSeries({ X: { serie: { von: "2016-12-29", bis: "2026-12-29", w: [100, 0, 200] } } }, "X", 10), []);
-  assert.equal(L.percentSeries({ X: { serie: { von: "2016-12-29", bis: "2026-12-29", w: [100, 150, 220] } } }, "X", 10).at(-1)[1].toFixed(0), "120");
-  assert.deepEqual(L.percentSeries(null, "QQQ", 10), []);
+test("Ein Fonds oder fremder Vergleichswert steht nie ohne Prozentzeichen in den Quellen", () => {
+  for (const m of L.ROWS) for (const r of L.ranges(m)) if (/QQQ|SPY|DIA|GLD|SLV|BRENT|DE0005933931/.test(r.src)) assert.ok(r.pct, m.name + " " + r.id);
+});
+
+const TAG = 864e5, reihe = (von, bis, step = 1) => { const o = []; for (let t = at(von); t <= at(bis); t += step * TAG) o.push([t, 100 + o.length]); return o; };
+test("Zuschnitt: vom letzten Punkt zurück, nie kürzer als beschriftet, lange Verläufe ausgedünnt", () => {
+  const p = reihe("1949-05-16T00:00:00Z", "2026-12-30T00:00:00Z");
+  const start = (id) => new Date(L.cut(p, id)[0][0]).toISOString().slice(0, 10);
+  assert.deepEqual(["1W", "1M", "1J", "3J", "5J", "10J"].map(start), ["2026-12-23", "2026-11-30", "2025-12-30", "2023-12-30", "2021-12-30", "2016-12-30"]);
+  assert.ok(L.cut(p, "10J").length < 800); assert.equal(L.cut(p, "10J").at(-1)[0], p.at(-1)[0]);
+  assert.deepEqual(L.cut(reihe("2022-01-25T00:00:00Z", "2026-12-30T00:00:00Z"), "5J"), []);
+  assert.deepEqual(L.cut([[1, 0], [2, 0], [3, 5]], "1W"), []); assert.deepEqual(L.cut(null, "1J"), []);
+  const minus = p.map((x) => [x[0], -0.3]);
+  assert.ok(L.cut(minus, "10J", true).length > 100, "negative Rendite"); assert.deepEqual(L.cut(minus, "10J"), []);
+  assert.deepEqual(L.toPercent([[1, 200], [2, 220]]).map((x) => +x[1].toFixed(6)), [0, 10]);
+  assert.equal(L.toPercent([[1, 200]], 250)[0][1].toFixed(0), "-20");
+});
+
+test("Dateien: Tagesreihe, Fondsarchiv und ETF-Welt; Tagesverlauf in echter Uhrzeit", () => {
+  assert.deepEqual(L.readSeries({ points: [["2026-12-30", 5.07]] }), [[at("2026-12-30T00:00:00Z"), 5.07]]);
+  const f = { price: { weekly: { t0: "2026-12-18", dt: [0, 7], v: [10, 11] }, daily: { t0: "2026-12-22", dt: [0, 1], v: [1, 2] } } };
+  assert.equal(L.readSeries(f, "GLD", "5J")[1][0], at("2026-12-25T00:00:00Z")); assert.equal(L.readSeries(f, "GLD", "1J")[1][1], 2);
+  assert.deepEqual(L.readSeries({ X: { serie: { von: "2026-12-01", bis: "2026-12-15", w: [1, 2, 3] } } }, "X").map((x) => iso(x[0]).slice(0, 10)), ["2026-12-01", "2026-12-08", "2026-12-15"]);
+  assert.deepEqual(L.readSeries({}, "X"), []);
+  assert.equal(iso(L.sessionPoints({ sessionOpen: "2026-12-28T14:30:00.000Z", sessionOpenLocal: "09:30", points: [["15:55", 141.87]] })[0][0]), "2026-12-28T20:55");
+});
+
+test("Aktualität: live nur bis 5 Minuten, sonst steht Tag oder Zeit dabei", () => {
+  const now = at("2026-12-31T17:45:10Z"), f = (m, x) => L.freshness(m, x, now);
+  assert.deepEqual(f({ coin: "BTC" }, { at: "2026-12-31T17:45:02Z" }), { kind: "LIVE", short: "", long: "Live · 31.12.2026, 18:45:02 Uhr" });
+  assert.equal(f({ stock: "KO" }, { at: "2026-12-31T17:20:00Z" }).short, "Stand 31.12., 18:20");
+  assert.equal(f({ idx: "de40" }, { date: "2026-12-31", fetchedAt: "2026-12-31T17:44:00Z" }).long, "Verzögert · abgerufen 31.12.2026, 18:44 Uhr");
+  assert.equal(f({ idx: "de40" }, { date: "2026-12-30" }).short, "Stand 30.12.");
+  assert.equal(f({ rate: "2Y" }, { date: "2026-12-30" }).long, "Tageswert vom 30.12.2026");
+  assert.equal(f({ coin: "BTC" }, null).kind, "NONE");
 });
 
 test("DAX-Fonds liegt in derselben Ablage, die die ETF-Welt benutzt", () => {
-  const src = readFileSync(new URL("../../vorsorge/ui/etfwelt.js", import.meta.url), "utf8");
-  assert.match(src, /SHARDS = 128;/);
-  assert.equal(L.fundUrl("DE0005933931"), "/vorsorge/data/ucits/d/100.json");
-  assert.equal(L.fundUrl("QQQ"), "/vorsorge/data/series/QQQ.json");
+  assert.match(readFileSync(new URL("../../vorsorge/ui/etfwelt.js", import.meta.url), "utf8"), /SHARDS = 128;/);
+  assert.equal(L.seriesUrl("DE0005933931"), "/vorsorge/data/ucits/d/100.json");
+  assert.equal(L.seriesUrl("QQQ"), "/quant/data/market/multi-asset/series/QQQ.json");
 });
 
 test("Der Browser fragt nur eigene Adressen, keinen fremden Anbieter", () => {

@@ -3,6 +3,7 @@
 
    GET /markets                       Stand aller Märkte der Seite
    GET /markets/bars?coin=&range=     Verlauf eines Marktes (T, W, M, J)
+   GET /markets/bars?symbol=&range=    Verlauf einer US-Aktie oder von DIA (T, W; Tiingo 24x5)
 
    Warum hier und nicht im Browser (Messung 29.12.2026,
    docs/VU_FREE_DATA_SOURCE_MAP.md §23): Hyperliquid begrenzt je IP-Adresse,
@@ -109,7 +110,12 @@ function abruf(env) {
     return text ? r.text() : r.json();
   };
 }
-const hl = (hole, body) => hole(HL, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+/* Bei Überlast antwortet Hyperliquid mit 429 oder schlicht `null` (gemessen 30.12.2026): einmal kurz warten, dann ein zweiter Versuch. */
+async function hl(hole, body) {
+  const frage = () => hole(HL, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+  const a = await frage().catch(() => null); if (a != null) return a;
+  await new Promise((ok) => setTimeout(ok, 1200)); return frage();
+}
 
 export async function handleMarkets(request, env, ctx, antworte) {
   const now = typeof env.__now === "function" ? env.__now() : Date.now(), hole = abruf(env), key = env.MARKETSTACK_API_KEY;
@@ -143,7 +149,21 @@ export async function handleMarkets(request, env, ctx, antworte) {
   }, 200, 10);
 }
 
+/* US-Aktien und DIA: Tag und Woche. Monat und Jahre hat die Seite schon aus vorhandenen Dateien. */
+async function handleStockBars(symbol, range, env, ctx, antworte) {
+  const now = typeof env.__now === "function" ? env.__now() : Date.now(), hole = abruf(env), R = RANGES[range];
+  const e = await gepuffert("aktie-" + symbol + "-" + range, R.ttl, 6 * STD, now, ctx, async () => {
+    if (!env.TIINGO_API_KEY) throw new Error("KEIN SCHLUESSEL");
+    const c = await hole("https://api.tiingo.com/tiingo/equity/intraday/" + symbol.toLowerCase() + "/prices?startDate=" + new Date(now - R.back).toISOString().slice(0, 10) +
+      "&resampleFreq=" + (range === "T" ? "15min" : "1hour") + "&afterHours=true&columns=open,high,low,close", { headers: { Authorization: "Token " + env.TIINGO_API_KEY } });
+    return (Array.isArray(c) ? c : []).map((k) => [Date.parse(k?.date), zahl(k?.close)]).filter((p) => p[0] >= now - R.back && p[0] <= now && p[1] > 0);
+  });
+  return antworte({ schemaVersion: BARS_SCHEMA, symbol, range, interval: R.interval, state: e.data ? "AVAILABLE" : "UNAVAILABLE", fetchedAt: e.data ? new Date(e.at).toISOString() : null, points: e.data || [] }, 200, 30);
+}
+
 export async function handleMarketBars(request, env, ctx, antworte) {
+  const aktie = new URL(request.url).searchParams;
+  if (aktie.has("symbol")) return /^[A-Z][A-Z0-9.-]{0,9}$/.test(aktie.get("symbol")) && /^[TW]$/.test(aktie.get("range")) ? handleStockBars(aktie.get("symbol"), aktie.get("range"), env, ctx, antworte) : antworte({ error: "badRequest", message: "symbol=NVDA, range=T oder W" }, 400);
   const q = new URL(request.url).searchParams, coin = q.get("coin"), range = q.get("range"), R = Object.hasOwn(RANGES, range || "") ? RANGES[range] : null;
   if (!COINS.includes(coin) || !R) return antworte({ error: "badRequest", message: "coin aus der Liste, range = T, W, M oder J" }, 400);
   const now = typeof env.__now === "function" ? env.__now() : Date.now(), hole = abruf(env);

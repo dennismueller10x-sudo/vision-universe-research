@@ -23,6 +23,7 @@ async function quelle(url, init) {
   if (url.includes("treasury.gov")) return new Response(url.includes("/2027/") ? 'Date,"2 Yr","10 Yr","30 Yr"\n01/04/2027,4.90,5.10,5.50\n' : UST);
   if (url.includes("bundesbank")) return new Response(BUBA);
   if (url.includes("marketstack")) return J({ data: [IDX[new URL(url).searchParams.get("index")]] });
+  if (url.includes("tiingo.com")) { assert.equal(init.headers.Authorization, "Token " + KEY); return J([{ date: "2026-12-20T10:00:00Z", close: 1 }, { date: "2026-12-29T10:00:00Z", close: 133.5 }, { date: "2026-12-29T11:00:00Z", close: null }, { date: "2026-12-29T20:00:00Z", close: 9 }]); }
   const b = JSON.parse(init.body);
   if (b.type === "candleSnapshot") return J([{ t: 1, c: "10" }, { t: 2, c: null }, { t: 3, c: "11" }]);
   return J(b.dex ? [{ universe: [{ name: "xyz:SP500" }, { name: "xyz:GOLD", isDelisted: true }, { name: "xyz:TSLA" }] }, [{ markPx: "7400" }, { markPx: "1" }, { markPx: "2" }]] : [{ universe: [{ name: "BTC" }] }, [{ markPx: "48000" }]]);
@@ -76,4 +77,16 @@ test("MK-5 Jahreswechsel: Veränderung der US-Renditen gegen den letzten Tag des
 test("MK-6 Verlauf: nur Märkte und Zeiträume der Liste, leere Kerzen fallen weg", async () => {
   const { d } = await frage("/markets/bars?coin=xyz:SP500&range=T"); assert.deepEqual(d.points, [[1, 10], [3, 11]]);
   for (const p of ["coin=xyz:TSLA&range=T", "coin=BTC&range=5m", "coin=BTC&range=constructor", ""]) assert.equal((await frage("/markets/bars?" + p)).status, 400, p);
+});
+
+test("MK-7 Aktien: Tag und Woche, ohne Werte vor dem Zeitraum oder aus der Zukunft, Schlüssel nur im Kopf", async () => {
+  const { d } = await frage("/markets/bars?symbol=NVDA&range=W", { TIINGO_API_KEY: KEY });
+  assert.deepEqual(d.points, [[Date.UTC(2026, 11, 29, 10), 133.5]]); assert.ok(aufrufe.every((u) => !u.includes(KEY)));
+  for (const p of ["symbol=NVDA&range=J", "symbol=nv/../x&range=W", "symbol=&range=W"]) assert.equal((await frage("/markets/bars?" + p)).status, 400, p);
+  assert.equal((await frage("/markets/bars?symbol=AAPL&range=W")).d.state, "UNAVAILABLE");
+});
+
+test("MK-8 Überlast bei Hyperliquid: leere Antwort wird einmal wiederholt", async () => {
+  let n = 0; const f = (u, i) => (u.includes("hyperliquid") && ++n === 1 ? Promise.resolve(J(null)) : quelle(u, i));
+  assert.equal((await frage("/markets/bars?coin=BTC&range=T", { __fetch: f })).d.points.length, 2); assert.equal(n, 2);
 });

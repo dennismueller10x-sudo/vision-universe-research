@@ -7,20 +7,20 @@
   var SERVICE = 'https://live.visionuniverse.de', QUOTES = SERVICE + '/quote?symbols=';
   /* coin: Hyperliquid (rund um die Uhr). stock: eigener Kursdienst, derselbe wie auf der Aktienseite (Tiingo 24x5). de: veröffentlichter Xetra-Schlusskurs, kein Livekurs.
      idx: Marketstack, verzögert und ohne Uhrzeit. rate: Tageswert der Staatsanleihen, Veränderung in Prozentpunkten.
-     fund: Fonds für lange Zeiträume. Sein Kurs hat eine andere Größe als der Index (QQQ 677 $, US-Tech 100 27.800 Punkte) und wird deshalb
-     NIE angezeigt, nur seine Veränderung in Prozent. year: Hyperliquid hat selbst ein volles Jahr.
+     long: Quelle für 1, 3, 5 und 10 Jahre. 'hl' = Hyperliquid, 'N225' = Tagesreihe in der Einheit der Zeile, '%QQQ' = nur in Prozent, weil der
+     Vergleichswert eine andere Größe hat (QQQ 677 $, US-Tech 100 27.800 Punkte). Sein Kurs wird NIE angezeigt.
      Je Karte höchstens 20 Aktien, das ist die Grenze eines Abrufs beim Kursdienst. */
   var GROUPS = [
     { id: 'indizes', name: 'Indizes', open: true, rows: [
-      { coin: 'xyz:XYZ100', name: 'US-Tech 100', digits: 0, year: true, fund: 'QQQ' }, { coin: 'xyz:SP500', name: 'S&P 500', digits: 0, fund: 'SPY' },
-      { idx: 'us30', name: 'Dow Jones', digits: 0, fund: 'DIA' }, { idx: 'de40', name: 'DAX', digits: 0, fund: 'DE0005933931' }, { coin: 'xyz:JP225', name: 'Nikkei 225', digits: 0 }] },
+      { coin: 'xyz:XYZ100', name: 'US-Tech 100', digits: 0, long: ['hl', '%QQQ', '%QQQ', '%QQQ'] }, { coin: 'xyz:SP500', name: 'S&P 500', digits: 0, long: ['%SPY', '%SPY', '%SPY', '%SPY'] },
+      { idx: 'us30', name: 'Dow Jones', digits: 0, proxy: 'DIA', long: ['%DIA', '%DIA', '%DIA', '%DIA'] }, { idx: 'de40', name: 'DAX', digits: 0, long: ['%DE0005933931', '%DE0005933931', '%DE0005933931', '%DE0005933931'] }, { coin: 'xyz:JP225', name: 'Nikkei 225', digits: 0, long: ['N225', 'N225', 'N225', 'N225'] }] },
     { id: 'rohstoffe', name: 'Rohstoffe und Währungen', rows: [
-      { coin: 'xyz:GOLD', name: 'Gold', digits: 2, year: true, unit: ' $' }, { coin: 'xyz:SILVER', name: 'Silber', digits: 2, year: true, unit: ' $' },
-      { coin: 'xyz:BRENTOIL', name: 'Öl (Brent)', digits: 2, unit: ' $' }, { coin: 'xyz:EUR', name: 'EUR/USD', digits: 4, year: true }] },
+      { coin: 'xyz:GOLD', name: 'Gold', digits: 2, long: ['XAUUSD', 'XAUUSD', '%GLD', '%GLD'], unit: ' $' }, { coin: 'xyz:SILVER', name: 'Silber', digits: 2, long: ['XAGUSD', 'XAGUSD', '%SLV', '%SLV'], unit: ' $' },
+      { coin: 'xyz:BRENTOIL', name: 'Öl (Brent)', digits: 2, long: ['%BRENT', '%BRENT', '%BRENT', '%BRENT'], unit: ' $' }, { coin: 'xyz:EUR', name: 'EUR/USD', digits: 4, long: ['EURUSD', 'EURUSD', 'EURUSD', 'EURUSD'] }] },
     { id: 'zinsen', name: 'Anleiherenditen', rows: [
-      { rate: '2Y', name: 'USA 2 Jahre', digits: 2, unit: ' %' }, { rate: '10Y', name: 'USA 10 Jahre', digits: 2, unit: ' %' }, { rate: '30Y', name: 'USA 30 Jahre', digits: 2, unit: ' %' },
-      { rate: 'DE10Y', name: 'Deutschland 10 Jahre', digits: 2, unit: ' %' }] },
-    { id: 'krypto', name: 'Krypto', rows: [{ coin: 'BTC', name: 'Bitcoin', digits: 0, year: true, unit: ' $' }, { coin: 'ETH', name: 'Ethereum', digits: 0, year: true, unit: ' $' }] },
+      { rate: '2Y', series: 'US2Y', name: 'USA 2 Jahre', digits: 2, unit: ' %' }, { rate: '10Y', series: 'US10Y', name: 'USA 10 Jahre', digits: 2, unit: ' %' }, { rate: '30Y', series: 'US30Y', name: 'USA 30 Jahre', digits: 2, unit: ' %' },
+      { rate: 'DE10Y', series: 'DE10Y', name: 'Deutschland 10 Jahre', digits: 2, unit: ' %' }] },
+    { id: 'krypto', name: 'Krypto', rows: [{ coin: 'BTC', name: 'Bitcoin', digits: 0, long: ['BTCUSD', 'BTCUSD', 'BTCUSD', 'BTCUSD'], unit: ' $' }, { coin: 'ETH', name: 'Ethereum', digits: 0, long: ['ETHUSD', 'ETHUSD', 'ETHUSD', 'ETHUSD'], unit: ' $' }] },
     { id: 'mag7', name: 'Magnificent 7', average: true, rows: [
       { stock: 'NVDA', name: 'NVIDIA' }, { stock: 'AAPL', name: 'Apple' }, { stock: 'MSFT', name: 'Microsoft' }, { stock: 'AMZN', name: 'Amazon' },
       { stock: 'GOOGL', name: 'Alphabet' }, { stock: 'META', name: 'Meta' }, { stock: 'TSLA', name: 'Tesla' }] },
@@ -79,41 +79,73 @@
   }
   function berlin(ms) { return new Date(ms).toLocaleString('sv-SE', { timeZone: 'Europe/Berlin' }).replace(' ', 'T').slice(0, 16); }
   function dayMonth(iso) { return iso.slice(8, 10) + '.' + iso.slice(5, 7) + '.'; }
-  /* Zeiträume der Ansicht: Verlauf des Marktes, soweit vorhanden, danach der Fonds in Prozent. */
+  /* Dieselbe Leiste bei jeder Zeile. off: Grund, warum ein Zeitraum hier grau bleibt. */
+  var RANGES = ['1T', '1W', '1M', '1J', '3J', '5J', '10J'], YEARS = { '1J': 1, '3J': 3, '5J': 5, '10J': 10 };
   function ranges(m) {
-    return (m.coin ? [['1T', 'T'], ['1W', 'W'], ['1M', 'M']].concat(m.year ? [['1J', 'J']] : []).map(function (x) { return { id: x[0], range: x[1] }; }) : [])
-      .concat(m.fund ? (m.year ? ['10J'] : ['1J', '10J']).map(function (id) { return { id: id, fund: true }; }) : []);
+    return RANGES.map(function (id, i) {
+      var src = i < 3 ? (m.coin ? 'hl' : m.proxy ? '%' + m.proxy : m.idx ? m.long[0] : m.rate ? m.series : 'kurs') : m.long ? m.long[i - 3] : m.rate ? m.series : 'kurs';
+      var off = id === '1T' && m.rate ? 'Renditen gibt es nur als einen Wert je Tag.' : id === '1T' && m.de ? 'Für deutsche Aktien gibt es nur Schlusskurse.' :
+        (id === '1T' || id === '1W') && m.idx && !m.proxy ? 'Für den DAX liegt noch kein Verlauf für Tag und Woche vor.' : '';
+      return { id: id, src: src, pct: src[0] === '%', off: off };
+    });
   }
-  /* Fondsreihe -> [[Tag, Veränderung in Prozent seit Beginn des Zeitraums]]. Der Fondskurs selbst verlässt diese Funktion nicht.
-     US-Fonds: vorsorge/data/series (price, ohne Ausschüttungen), DAX-Fonds: Wochenreihe der ETF-Welt (von, bis, w). Reicht die Reihe nicht bis zum
-     Beginn (höchstens 10 Tage Abstand), bleibt sie leer: Ein kürzerer Verlauf hieße sonst „10 Jahre“. */
-  function percentSeries(d, isin, years) {
-    var pts = [], g = d && d.price && d.price[years > 1 ? 'weekly' : 'daily'], s = d && d[isin] && d[isin].serie;
-    if (g) { var t = Date.parse(g.t0); pts = g.v.map(function (v, i) { t += g.dt[i] * DAY; return [t, v]; }); }
-    else if (s && s.w && s.w.length > 1) { var a = Date.parse(s.von), step = (Date.parse(s.bis) - a) / (s.w.length - 1); pts = s.w.map(function (v, i) { return [a + i * step, v]; }); }
-    if (pts.length < 2 || pts.some(function (p) { return !(p[1] > 0) || !isFinite(p[0]); })) return [];
-    var from = new Date(pts[pts.length - 1][0]); from.setUTCFullYear(from.getUTCFullYear() - years);
-    var before = pts.filter(function (p) { return p[0] <= from.getTime(); }).length, cut = pts.slice(Math.max(0, before - 1));
-    if (Math.abs(cut[0][0] - from.getTime()) > 10 * DAY) return [];
-    return cut.map(function (p) { return [new Date(p[0]).toISOString().slice(0, 10), (p[1] / cut[0][1] - 1) * 100]; });
+  /* Punkte [ms, Wert] auf einen Zeitraum schneiden, vom letzten Punkt zurück. Reicht die Reihe nicht bis zum Beginn (Spielraum 10 Tage, beim
+     Monat 8, bei der Woche 5), bleibt sie leer: Ein kürzerer Verlauf hieße sonst „10 Jahre“. Lange Verläufe werden auf Wochenwerte ausgedünnt. */
+  /* rate: Renditen dürfen null oder negativ sein (Bund 2019 bis 2022), Kurse nicht. */
+  function cut(points, id, rate) {
+    var p = (points || []).filter(function (x) { return isFinite(x[0]) && (rate ? isFinite(x[1]) : x[1] > 0); }); if (p.length < 2 || p.length < (points || []).length * 0.99) return [];
+    var last = p[p.length - 1], from = new Date(last[0]);
+    if (YEARS[id]) from.setUTCFullYear(from.getUTCFullYear() - YEARS[id]); else if (id === '1M') from.setUTCMonth(from.getUTCMonth() - 1); else from = new Date(last[0] - 7 * DAY);
+    var before = p.filter(function (x) { return x[0] <= from.getTime(); }).length, out = p.slice(Math.max(0, before - 1));
+    if (Math.abs(out[0][0] - from.getTime()) > (YEARS[id] ? 10 : id === '1M' ? 8 : 5) * DAY) return [];
+    var step = out.length > 800 ? 5 : 1; return out.filter(function (_, i) { return i === 0 || (out.length - 1 - i) % step === 0; });
+  }
+  function toPercent(points, base) { var b = base || (points[0] && points[0][1]); return points.map(function (p) { return [p[0], (p[1] / b - 1) * 100]; }); }
+  /* Datei -> Punkte [ms, Wert]. Drei Formen: Tagesreihe (points), Fondsarchiv (price.daily/weekly), ETF-Welt (von, bis, w). */
+  function readSeries(d, name, id) {
+    if (d && Array.isArray(d.points)) return d.points.map(function (p) { return [Date.parse(p[0]), Number(p[1])]; });
+    var g = d && d.price && d.price[YEARS[id] > 1 ? 'weekly' : 'daily'], s = d && d[name] && d[name].serie;
+    if (g) { var t = Date.parse(g.t0); return g.v.map(function (v, i) { t += g.dt[i] * DAY; return [t, v]; }); }
+    if (s && s.w && s.w.length > 1) { var a = Date.parse(s.von), step = (Date.parse(s.bis) - a) / (s.w.length - 1); return s.w.map(function (v, i) { return [a + i * step, v]; }); }
+    return [];
   }
   /* Ablage der ETF-Welt: gleiche Rechnung wie shardOf in vorsorge/ui/etfwelt.js. */
-  function fundUrl(f) {
-    if (f.length !== 12) return '/vorsorge/data/series/' + f + '.json';
+  function seriesUrl(f) {
+    if (f === 'EURUSD') return '/quant/data/market/fx/ecb/EURUSD.json';
+    if (f === 'GLD' || f === 'SLV') return '/vorsorge/data/series/' + f + '.json';
+    if (f.length !== 12) return '/quant/data/market/multi-asset/series/' + f + '.json';
     var h = 0; for (var i = 0; i < f.length; i++) h = (h * 31 + f.charCodeAt(i)) >>> 0;
     return '/vorsorge/data/ucits/d/' + String(h % 128).padStart(3, '0') + '.json';
   }
+  /* Tagesverlauf einer US-Aktie: Hauptsitzung aus der veröffentlichten Datei (Ortszeit), davor und danach die Balken des Kursdienstes. */
+  function sessionPoints(d) {
+    var open = d && Date.parse(d.sessionOpen), m = function (t) { return Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5)); };
+    if (!open || !d.sessionOpenLocal) return [];
+    return (d.points || []).map(function (p) { return [open + (m(p[0]) - m(d.sessionOpenLocal)) * MIN, Number(p[1])]; });
+  }
+  var SOURCES = { QQQ: 'einem Fonds auf den Nasdaq-100 (QQQ)', SPY: 'einem Fonds auf den S&P 500 (SPY)', DIA: 'einem Fonds auf den Dow Jones (DIA)', DE0005933931: 'einem Fonds auf den DAX',
+    GLD: 'einem Goldfonds (GLD)', SLV: 'einem Silberfonds (SLV)', BRENT: 'dem Tagespreis für Brent (US-Energiebehörde EIA)',
+    N225: 'Nikkei Inc. über FRED', XAUUSD: 'Tiingo', XAGUSD: 'Tiingo', BTCUSD: 'Tiingo', ETHUSD: 'Tiingo', EURUSD: 'Europäische Zentralbank', DE10Y: 'Deutsche Bundesbank' };
   /* Mittelwert nur, wenn jede Aktie der Liste einen Wert hat. */
   function average(values) {
     return values.length && values.every(function (v) { return v != null; }) ? values.reduce(function (a, b) { return a + b; }, 0) / values.length : null;
   }
-  var api = { GROUPS: GROUPS, STOCKS: STOCKS, ROWS: ROWS, average: average, shown: shown, ranges: ranges, percentSeries: percentSeries, fundUrl: fundUrl, berlin: berlin, lastClose: lastClose, phase: phase, reference: reference, change: change, pill: pill };
+  function stamp(ms, seconds) { var t = berlin(ms), z = new Date(ms).toLocaleTimeString('de-DE', { timeZone: 'Europe/Berlin' }); return dayMonth(t) + t.slice(0, 4) + ', ' + (seconds ? z : z.slice(0, 5)) + ' Uhr'; }
+  function fullDay(iso) { return dayMonth(iso) + iso.slice(0, 4); }
+  /* Wie aktuell ist diese Zahl? kind LIVE nur, wenn der Kurs höchstens 5 Minuten alt ist; short steht in der Liste, long in der Ansicht. */
+  function freshness(m, x, now) {
+    if (!x) return { kind: 'NONE', short: '', long: '' };
+    if (m.coin || m.stock) { var at = Date.parse(x.at), live = now - at <= 5 * MIN; return { kind: live ? 'LIVE' : 'OLD', short: live ? '' : 'Stand ' + dayMonth(berlin(at)) + ', ' + berlin(at).slice(11), long: (live ? 'Live · ' : 'Letzter Kurs · ') + stamp(at, live) }; }
+    if (m.idx) { var today = x.date === berlin(now).slice(0, 10); return { kind: 'DELAYED', short: today ? 'verzögert' : 'Stand ' + dayMonth(x.date), long: today && x.fetchedAt ? 'Verzögert · abgerufen ' + stamp(Date.parse(x.fetchedAt)) : 'Stand ' + fullDay(x.date) }; }
+    return { kind: 'DAILY', short: m.rate ? dayMonth(x.date) : '', long: (m.rate ? 'Tageswert vom ' : 'Schlusskurs vom ') + fullDay(x.date) };
+  }
+  var api = { GROUPS: GROUPS, STOCKS: STOCKS, ROWS: ROWS, average: average, shown: shown, ranges: ranges, cut: cut, toPercent: toPercent, readSeries: readSeries, seriesUrl: seriesUrl, sessionPoints: sessionPoints, freshness: freshness, berlin: berlin, lastClose: lastClose, phase: phase, reference: reference, change: change, pill: pill };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   if (!global.document) return;
 
   var doc = global.document, list = doc.getElementById('ml-list'), stand = doc.getElementById('ml-stand'), note = doc.getElementById('ml-phase');
   var U = global.VUUI, esc = function (t) { return String(t).replace(/&/g, '&amp;'); };
-  var history = {}, days = {}, german = {}, px = {}, quotes = {}, phaseLabel = '', at = {}, busy = false, due = {}, indices = {}, yields = {}, ready = false, open = null;
+  var history = {}, days = {}, german = {}, px = {}, quotes = {}, phaseLabel = '', at = {}, busy = false, due = {}, indices = {}, yields = {}, open = null;
   list.innerHTML = GROUPS.map(function (g) {
     return '<details class="ml-card" data-g="' + g.id + '"' + (g.open ? ' open' : '') + '><summary><b>' + g.name + '</b><span class="ml-sum"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="ml-rows"></div></details>';
   }).join('');
@@ -144,21 +176,22 @@
   }
   function closes(d) { return (d.points || []).map(function (x) { return Number(x[1]); }).filter(function (v) { return v > 0; }); }
   function row(m, ref) {
-    var v = null, pct = null, line = [], tag = '';
-    if (m.coin) { v = px[m.coin] || null; pct = v ? change(v, reference(history[m.coin] && history[m.coin].points, ref)) : null; line = dayPoints(m.coin, Date.now(), ref).map(function (p) { return p[1]; }); }
-    if (m.idx) { var x = indices[m.idx]; v = x ? x.price : null; pct = x ? x.day : null; tag = x ? (x.date === berlin(Date.now()).slice(0, 10) ? 'verzögert' : 'Stand ' + dayMonth(x.date)) : ''; }
-    if (m.rate) { var y = yields[m.rate]; v = y ? y.value : null; pct = y && y.prev != null ? v - y.prev : null; line = y && y.line ? y.line.slice(0, -1) : []; }
-    if (m.stock) { var q = quotes[m.stock]; v = shown(q); pct = q ? change(v, q.prevClose) : null; line = days[m.stock] ? days[m.stock].closes.slice() : []; }
-    if (m.de) { var d = german[m.de] || []; line = d.slice(-60).map(function (p) { return p[1]; }); v = line.length ? line.pop() : null; pct = d.length > 1 ? change(v, d[d.length - 2][1]) : null; }
-    if (v) line.push(v);
+    var v = null, pct = null, line = [], src = null;
+    if (m.coin) { v = px[m.coin] || null; pct = v ? change(v, reference(history[m.coin] && history[m.coin].points, ref)) : null; line = dayPoints(m.coin, Date.now(), ref).map(function (p) { return p[1]; }); src = v && at.markets ? { at: new Date(at.markets).toISOString() } : null; }
+    if (m.idx) { var x = indices[m.idx]; v = x ? x.price : null; pct = x ? x.day : null; src = x; }
+    if (m.rate) { var y = yields[m.rate]; v = y ? y.value : null; pct = y && y.prev != null ? v - y.prev : null; line = y && y.line ? y.line.slice(0, -1) : []; src = y; }
+    if (m.stock) { var q = quotes[m.stock]; v = shown(q); pct = q ? change(v, q.prevClose) : null; line = days[m.stock] ? days[m.stock].closes.slice() : []; src = v ? q : null; }
+    if (m.de) { var d = german[m.de] || []; line = d.slice(-60).map(function (p) { return p[1]; }); v = line.length ? line.pop() : null; pct = d.length > 1 ? change(v, d[d.length - 2][1]) : null; src = d.length ? { date: d[d.length - 1][0] } : null; }
+    var fresh = freshness(m, v ? src : null, Date.now()); if (v) line.push(v);
     var step = Math.max(1, Math.ceil(line.length / 60)), thin = line.filter(function (_, i) { return (line.length - 1 - i) % step === 0; });
     var share = m.de ? m.logo : m.stock || null;
-    var head = '<span class="ml-row__name">' + (share && U ? U.logo(share) : '') + '<b>' + esc(m.name) + (tag ? ' <small>' + tag + '</small>' : '') + '</b></span>';
+    var head = '<span class="ml-row__name">' + (share && U ? U.logo(share) : '') + '<b>' + esc(m.name) + (fresh.short ? ' <small>' + fresh.short + '</small>' : '') + '</b></span>';
     var html = head + '<span aria-hidden="true">' + (thin.length >= 5 && global.VUChart ? global.VUChart.sparkline(thin, { width: 74, height: 32 }) : '') + '</span><span class="ml-row__price"><span>' +
-      (v ? number(v, m.digits == null ? 2 : m.digits) + (m.unit || (m.stock ? ' $' : m.de ? ' €' : '')) : 'Kein Kurs') + '</span>' + (m.rate ? pill(pct, ' Pkt.') : pill(pct)) + '</span>';
-    var key = m.coin || m.idx;
-    return { pct: pct, value: v, tag: tag, html: share ? '<a class="ml-row" href="/aktie/#/' + (m.de || m.stock) + '">' + html + '</a>' : key ? '<button type="button" class="ml-row" data-key="' + key + '" aria-haspopup="dialog">' + html + '</button>' : '<div class="ml-row">' + html + '</div>' };
+      (v ? number(v, m.digits == null ? 2 : m.digits) + unitOf(m) : 'Kein Kurs') + '</span>' + (m.rate ? pill(pct, ' Pkt.') : pill(pct)) + '</span>';
+    return { pct: pct, value: v, fresh: fresh, html: '<button type="button" class="ml-row" data-key="' + keyOf(m) + '" aria-haspopup="dialog">' + html + '</button>' };
   }
+  function keyOf(m) { return m.coin || m.idx || m.rate || m.stock || m.de; }
+  function unitOf(m) { return m.unit || (m.stock ? ' $' : m.de ? ' €' : ''); }
   /* Tag des Schlusskurses, nur wenn alle Titel der Karte denselben Tag haben. */
   function closeDay() {
     var t = ROWS.filter(function (r) { return r.de; }).map(function (r) { var d = german[r.de]; return d && d.length ? d[d.length - 1][0] : ''; });
@@ -184,63 +217,112 @@
     }));
   }
   /* ---- Ansicht eines Marktes. Oben steht immer der Indexstand; wo der Verlauf aus einem Fonds kommt, gibt es nur Prozent. */
-  var box = doc.getElementById('ml-detail'), funds = {};
-  function fundData(f) { return funds[f] || (funds[f] = get(fundUrl(f)).catch(function (e) { delete funds[f]; throw e; })); }
+  var box = doc.getElementById('ml-detail'), files = {}, $ = function (id) { return doc.getElementById(id); };
+  function file(url) { return files[url] || (files[url] = get(url).catch(function (e) { delete files[url]; throw e; })); }
   function head() {
     if (!open) return;
     var m = open.m, r = row(m, lastClose(Date.now()));
-    doc.getElementById('ml-d-price').textContent = r.value ? number(r.value, m.digits) + (m.unit || '') : 'Kein Kurs';
-    doc.getElementById('ml-d-tag').textContent = r.tag;
-    var p = open.id === '1T' || !open.id ? r.pct : open.pct;
-    doc.getElementById('ml-d-chg').innerHTML = pill(p, ' %', open.id === '10J' ? 0 : 2) + ' <span>' + (open.id ? { '1T': 'seit dem letzten Schluss', '1W': 'in 1 Woche', '1M': 'in 1 Monat', '1J': 'in 1 Jahr', '10J': 'in 10 Jahren' }[open.id] : '') + '</span>';
+    $('ml-d-price').textContent = r.value ? number(r.value, digitsOf(m)) + unitOf(m) : 'Kein Kurs';
+    $('ml-d-stand').textContent = r.fresh.long; $('ml-d-stand').dataset.kind = r.fresh.kind;
+    var own = open.id === '1T' && !open.isPct, p = own ? r.pct : open.pct;
+    $('ml-d-chg').innerHTML = pill(p, m.rate ? ' Pkt.' : ' %', !m.rate && Math.abs(p) >= 100 ? 0 : 2) + ' <span>' + ({ '1T': 'seit dem letzten Schluss', '1W': 'in 1 Woche', '1M': 'in 1 Monat', '1J': 'in 1 Jahr', '3J': 'in 3 Jahren', '5J': 'in 5 Jahren', '10J': 'in 10 Jahren' }[open.id] || '') + '</span>';
+  }
+  function digitsOf(m) { return m.digits == null ? 2 : m.digits; }
+  /* Tag einer US-Aktie (auch DIA): vorige und laufende Sitzung, dazu Vor-, Nach- und Nachthandel. */
+  async function stockDay(sym, now, ref) {
+    var id = global.VUCore.Identity.securityIdForTicker(sym), q = quotes[sym], today = new Date(now).toLocaleDateString('sv-SE', { timeZone: 'America/New_York' });
+    var none = function () { return null; }, dates = [q && q.prevDate, today].filter(function (d, i, a) { return d && a.indexOf(d) === i; });
+    var got = await Promise.all((sym === 'DIA' ? [get('/quant/data/market/multi-asset/intraday/DIA.json').then(readSeries, none)] :
+      dates.map(function (d) { return get('/quant/data/market/intraday/' + d + '/' + encodeURIComponent(id) + '.json').then(sessionPoints, none); }))
+      .concat(get(SERVICE + '/quote/bars?symbol=' + encodeURIComponent(sym)).then(readSeries, none)));
+    var from = Math.min(ref - 2 * 60 * MIN, now - DAY), seen = {};
+    return [].concat.apply([], got.filter(Boolean)).filter(function (p) { return p[0] >= from && p[0] <= now && p[1] > 0 && !seen[p[0]] && (seen[p[0]] = 1); }).sort(function (a, b) { return a[0] - b[0]; });
+  }
+  function stockBars(sym, range, from) {
+    return get(SERVICE + '/markets/bars?symbol=' + encodeURIComponent(sym) + '&range=' + range).then(function (d) { return (d.points || []).filter(function (p) { return p[0] >= from; }); }, function () { return []; });
+  }
+  /* Verlauf eines Zeitraums als [ms, Wert]; was in Punkten läuft, endet beim Kurs, der oben steht. */
+  async function load(m, r, now, ref) {
+    var name = r.src.replace('%', ''), sym = m.stock || m.proxy, p = [], end = m.rate ? null : row(m, ref).value;
+    if (r.src === 'hl') {
+      p = await bars(m.coin, r.id.slice(1));
+      if (r.id === '1T') { var from = Math.min(ref - 2 * 60 * MIN, now - DAY); p = p.filter(function (x) { return x[0] >= from; }); }
+      else if (r.id === '1J') p = cut(p, '1J');
+    } else if (sym && r.id === '1T') {
+      if (m.proxy) await get(QUOTES + sym).then(function (d) { (d.items || []).forEach(function (x) { quotes[x.symbol] = x; }); }, function () {});
+      p = m.proxy ? await stockBars(sym, 'T', Math.min(ref - 2 * 60 * MIN, now - DAY)) : [];
+      if (!p.length) p = await stockDay(sym, now, ref);
+      /* Der letzte Kurs kommt nur dazu, wenn der Verlauf bis heute reicht; sonst entstünde eine gerade Linie über Stunden. */
+      var q = shown(quotes[sym]), old = !p.length || now - p[p.length - 1][0] > 60 * MIN; if (m.proxy && old) return []; if (m.proxy && q) p.push([now, q]); if (old) end = null;
+    }
+    else {
+      if (sym && r.id === '1W') p = await stockBars(sym, 'W', 0);
+      if (!p.length) {
+        var id = m.de || (m.stock && global.VUCore.Identity.securityIdForTicker(m.stock)), far = YEARS[r.id] > 1;
+        var url = r.src !== 'kurs' ? seriesUrl(name) : m.de ? '/discover/data/europe/series' + (far ? '-long/' : '/') + id + '.json' : '/quant/data/market/discover-series' + (far ? '-long/' : '/') + id + '.json';
+        p = readSeries(await file(url), name, r.id); if (p.length && end && !r.pct && !m.de && now - p[p.length - 1][0] < 10 * DAY) p.push([now, end]);
+        return cut(p, r.id, !!m.rate);
+      }
+    }
+    if (p.length && end && !r.pct) p = p.concat([[now, end]]);
+    return p;
   }
   function show(key) {
-    var m = ROWS.filter(function (r) { return (r.coin || r.idx) === key; })[0], ref = lastClose(Date.now()); if (!m) return;
-    open = { m: m, id: null, pct: null };
-    doc.getElementById('ml-d-name').textContent = m.name;
-    var list = ranges(m).map(function (r) {
-      return r.fund ? { id: r.id, base: 0, load: function () { return fundData(m.fund).then(function (d) { return percentSeries(d, m.fund, r.id === '1J' ? 1 : 10); }); } } :
-        { id: r.id, base: r.id === '1T' ? reference(history[key] && history[key].points, ref) : undefined, load: function () {
-          return bars(key, r.range).then(function (p) {
-            if (r.id === '1T') { var from = Math.min(ref - 2 * 60 * MIN, Date.now() - DAY); p = p.filter(function (x) { return x[0] >= from; }); }
-            if (r.id === '1J') { var y = Date.now() - 365 * DAY; p = p.filter(function (x) { return x[0] >= y - DAY; }); if (!p.length || p[0][0] - y > 10 * DAY) return []; }
-            if (px[key] && p.length) p = p.concat([[Date.now(), px[key]]]);
-            return p.map(function (x) { return [berlin(x[0]), x[1]]; });
-          });
-        } };
-    });
-    box.showModal();
-    var opt = { ranges: list, initial: list[0].id, bleed: false, label: m.name }; opt.onRange = function (id, g) {
-      var r = ranges(m).filter(function (x) { return x.id === id; })[0], svg = box.querySelector('.vu-chart-plot svg');
-      open.id = id; open.pct = !g ? null : r.fund ? g.last : g.first > 0 ? (g.last / g.first - 1) * 100 : null;
-      open.text = r.fund ? signed : function (v) { return number(v, m.digits); };
+    var m = ROWS.filter(function (r) { return keyOf(r) === key; })[0], now = Date.now(), ref = lastClose(now); if (!m) return;
+    var list = ranges(m), by = function (id) { return list.filter(function (r) { return r.id === id; })[0]; }, first = list.filter(function (r) { return !r.off; })[0].id;
+    open = { m: m, id: first, pct: null, isPct: by(first).pct };
+    var done = {};   /* schon geladene Zeiträume: der Chart holt sie nicht noch einmal, also auch kein „lädt“ */
+    function emptyNote(id) { setTimeout(function () { var e = box.querySelector('.vu-chart-empty'); if (e && open && open.id === id) e.textContent = YEARS[id] ? 'So lange gibt es hier noch keine Kurse.' : 'Gerade liegt kein aktueller Verlauf vor.'; }); }
+    $('ml-d-name').textContent = m.name;
+    var link = $('ml-d-link'), share = m.stock || m.de; link.hidden = !share; if (share) link.href = '/aktie/#/' + share;
+    var opt = { initial: first, bleed: false, label: m.name, ranges: list.map(function (r) {
+      var o = { id: r.id, label: r.id, disabled: !!r.off, reason: r.off };
+      o.load = async function () {
+        var p = [], base = null;
+        try { p = await load(m, r, now, ref); } finally { done[r.id] = true; if (open && open.id === r.id) box.classList.remove('is-loading'); }
+        if (r.id === '1T') base = m.coin ? reference(history[m.coin] && history[m.coin].points, ref) : quotes[m.stock || m.proxy] ? quotes[m.stock || m.proxy].prevClose : null;
+        if (r.pct && p.length) { p = toPercent(p, base); base = 0; }
+        if (!p.length) emptyNote(r.id);
+        if (base != null) o.base = base;
+        return p.map(function (x) { return [berlin(x[0]), x[1]]; });
+      };
+      return o;
+    }) };
+    /* Nach jeder Wahl: Kopf sofort auf den neuen Zeitraum, die Zahl folgt mit dem Verlauf. */
+    var pick = opt.onSelect = function (id) { var r = by(id); open.id = id; open.pct = null; open.isPct = r.pct; $('ml-d-src').textContent = ''; box.classList.toggle('is-loading', !done[id]); if (done[id]) emptyNote(id); head(); };
+    opt.onRange = function (id, g) {
+      var r = by(id), svg = box.querySelector('.vu-chart-plot svg'), name = r.src.replace('%', '');
+      box.classList.remove('is-loading'); open.id = id; open.isPct = r.pct; open.pct = !g ? null : r.pct ? g.last : m.rate ? g.last - g.first : g.first > 0 ? (g.last / g.first - 1) * 100 : null;
+      open.text = r.pct ? signed : function (v) { return number(v, digitsOf(m)); };
       if (g && svg) {
-        /* Achsen in der Schreibweise der Seite: Fonds nur in Prozent, EUR/USD mit vier Stellen, der Tag mit Uhrzeit. */
+        /* Achsen in der Schreibweise der Seite: Vergleichswerte nur in Prozent, EUR/USD mit vier Stellen, der Tag mit Uhrzeit. */
         [].forEach.call(svg.querySelectorAll('.vu-chart-axis:not([text-anchor])'), function (t) {
           var y = t.getAttribute('y') - 4; t.textContent = open.text(g.yTicks.reduce(function (a, b) { return Math.abs(b.y - y) < Math.abs(a.y - y) ? b : a; }).v);
         });
         if (id === '1T') [].forEach.call(svg.querySelectorAll('.vu-chart-axis[text-anchor]'), function (t, i) { t.textContent = g.xTicks[i].t.slice(11, 16); });
-        svg.setAttribute('aria-label', m.name + ', Verlauf seit ' + dayMonth(g.pts[0].t) + g.pts[0].t.slice(0, 4) + (r.fund ? ', nur Veränderung in Prozent' : '') + ': zuletzt ' + open.text(g.last));
+        svg.setAttribute('aria-label', m.name + ', Verlauf seit ' + fullDay(g.pts[0].t) + (r.pct ? ', nur Veränderung in Prozent' : '') + ': zuletzt ' + open.text(g.last));
+        $('ml-d-src').textContent = r.pct ? 'Verlauf nur in Prozent, gemessen an ' + SOURCES[name] + ', Stand ' + dayMonth(g.pts[g.pts.length - 1].t) :
+          'Verlauf: ' + (r.src === 'hl' ? 'Hyperliquid, kein offizieller Börsenkurs' : m.stock ? 'Tiingo' : m.de ? 'Marketstack, Xetra-Schlusskurse' : SOURCES[name] || 'US-Finanzministerium');
       }
-      doc.getElementById('ml-d-src').textContent = r.fund ? 'Verlauf nur in Prozent, gemessen an einem Fonds auf den ' + (m.idx === 'de40' ? 'DAX' : m.idx ? 'Dow Jones' : m.fund === 'QQQ' ? 'Nasdaq-100' : 'S&P 500') + (m.fund.length < 12 ? ' (' + m.fund + ', ohne Ausschüttungen)' : '') + ', Stand ' + dayMonth(g.pts[g.pts.length - 1].t) : 'Verlauf: Hyperliquid, kein offizieller Börsenkurs';
       head();
     };
-    open.chart = global.VUChart.mount(doc.getElementById('ml-d-chart'), opt);
+    box.showModal(); pick(first);
+    open.chart = global.VUChart.mount($('ml-d-chart'), opt);
     /* 10 Jahre steht hier gleich in der Leiste, nicht hinter „Mehr“. */
     var more = box.querySelector('.vu-ranges-more'); if (more) { more.click(); more.remove(); }
   }
-  function signed(v) { var d = Math.abs(v) >= 100 ? 0 : 1, r = Number(v.toFixed(d)); return (r > 0 ? '+' : r < 0 ? '−' : '') + number(Math.abs(r), d) + ' %'; }
+  function signed(v) { var a = Math.abs(v), d = a >= 100 ? 0 : a >= 10 ? 1 : 2, r = Number(v.toFixed(d)); return (r > 0 ? '+' : r < 0 ? '−' : '') + number(Math.abs(r), d) + ' %'; }
   /* Text am Fadenkreuz in derselben Schreibweise; läuft nach dem Zeigerereignis des Charts. */
   ['pointermove', 'pointerdown'].forEach(function (n) {
     doc.getElementById('ml-d-chart').addEventListener(n, function () {
       var svg = box.querySelector('.vu-chart-plot svg'), g = svg && svg.__vuGeometry, tip = box.querySelector('.vu-chart-tip'), cross = svg && svg.querySelector('.vu-chart-cross');
       if (!open || !open.text || !g || !cross || tip.hidden) return;
       var x = Number(cross.getAttribute('x1')), p = g.pts.reduce(function (a, b) { return Math.abs(b.x - x) < Math.abs(a.x - x) ? b : a; });
-      tip.textContent = open.text(p.v) + ' · ' + dayMonth(p.t) + (open.id === '1T' || open.id === '1W' ? ', ' + p.t.slice(11, 16) + ' Uhr' : p.t.slice(0, 4));
+      tip.textContent = open.text(p.v) + (open.isPct ? '' : unitOf(open.m)) + ' · ' + dayMonth(p.t) + (open.id === '1T' || (open.id === '1W' && !/T0[01]:00$/.test(p.t)) ? ', ' + p.t.slice(11, 16) + ' Uhr' : p.t.slice(0, 4));
     });
   });
   box.addEventListener('close', function () {
-    var key = open && (open.m.coin || open.m.idx); if (open && open.chart) open.chart.dispose(); open = null;
+    var key = open && keyOf(open.m); if (open && open.chart) open.chart.dispose(); open = null;
     var b = key && list.querySelector('[data-key="' + key + '"]'); if (b) b.focus();
   });
   box.addEventListener('click', function (e) { if (e.target === box || e.target.closest('.ml-close')) box.close(); });
@@ -265,7 +347,7 @@
     var late = [];
     if (!at.markets || now - at.markets > 90000) late.push('Märkte' + (at.markets ? ' zuletzt ' + clock(at.markets) + ' Uhr' : ' nicht erreichbar'));
     if (!at.stocks || (!stocksOk && now - at.stocks > 60000)) late.push('Aktien' + (at.stocks ? ' zuletzt ' + clock(at.stocks) + ' Uhr' : ' nicht erreichbar'));
-    stand.textContent = late.length ? 'Gerade keine neuen Kurse: ' + late.join(', ') + '.' : 'Stand ' + clock(at.markets) + ' Uhr' + (phaseLabel ? ' · US-Aktien: ' + phaseLabel : '');
+    stand.textContent = late.length ? 'Gerade keine neuen Kurse: ' + late.join(', ') + '.' : 'Live · ' + stamp(at.markets, true) + (phaseLabel ? ' · US-Aktien: ' + phaseLabel : '');
     var ph = phase(now); note.hidden = ph === 'OPEN';
     note.textContent = ph === 'WEEKEND' ? 'Wochenende: Die Börsen sind zu. Kurse von Indizes, Rohstoffen und Währungen sind nur eine grobe Orientierung.' : 'Die Futures-Börsen machen gerade ihre tägliche Pause von einer Stunde.';
     try { await Promise.all([at.markets ? loadHistory(now, ref) : null, at.stocks ? loadDays(ref) : null]); } finally { busy = false; }
