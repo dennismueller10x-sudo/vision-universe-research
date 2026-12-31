@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Alle Tests rund um das Musterdepot „Bericht plus Kurs“ in Euro, fuer die Liste auf /portfolios/#/bericht (Owner-Freigabe 28.12.2026: alles zeigen, auch
+/* Alle Tests rund um das Musterdepot „Bilanz-Depot“ in Euro, fuer die Liste auf /portfolios/#/bericht (Owner-Freigabe 28.12.2026: alles zeigen, auch
    was schlechter lief). Abgeschlossene Studien mit festem Zeitraum: einmal gebaut, Ergebnis products/portfolios/producer/bericht-tests.json.
    Eingabe: Artefakte der Laeufe (PROTOKOLL.md, Folgetests L, P, R, S, U), FRED-Reihen, French-Faktoren, EZB-Kurse. Regeln werden hier nicht gerechnet.
    Aufruf: build-bericht-tests.mjs --kombi= --wenige= --regeln= --laufen= --makro= --reihen= --french= --ecb= */

@@ -1,4 +1,4 @@
-/* Musterdepot „Bericht plus Kurs“: Erzeuger (Euro-Rechnung, Rückrechnung und Live-Teil getrennt), ausgelieferte Datei und Seite. */
+/* Musterdepot „Bilanz-Depot“: Erzeuger (Euro-Rechnung, Rückrechnung und Live-Teil getrennt), ausgelieferte Datei und Seite. */
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
@@ -34,9 +34,9 @@ test("Seite: Pflichtangaben, Gegenüberstellung, neutrale Worte; ohne Datei blei
   for (const d of alle) {
     assert.ok(B.valid(d)); const all = P.collect({ bericht: d }), h = P.render(all, "#/bericht");
     for (const x of ["Rechenmodell", "Rückrechnung", "Forschung, nicht zertifiziert", "statistisch nicht gesichert", "S&amp;P 500", "Kosten je Trade", "delistete", "Alle Tests offen", d.live ? "Live seit Januar 2027" : "Live ab Januar 2027"]) assert.ok(h.includes(x), x);
-    assert.doesNotMatch(h, /undefined|NaN|\bkauf(en|t|e)?\b|verkauf(en|t|e)\b|schlägt den|signal/i); assert.match(P.render(all, "#/"), /Bericht plus Kurs/);
+    assert.doesNotMatch(h, /undefined|NaN|\bkauf(en|t|e)?\b|verkauf(en|t|e)\b|schlägt den|signal/i); assert.match(P.render(all, "#/"), /Bilanz-Depot/);
   }
-  assert.doesNotMatch(P.render(P.collect({}), "#/"), /Bericht plus Kurs/);
+  assert.doesNotMatch(P.render(P.collect({}), "#/"), /Bilanz-Depot/);
 });
 if (existsSync(new URL("portfolios/data/bericht-kurs-v1.json", root))) test("Ausgelieferte Datei: Verlauf, Bestand und Wechsel passen zusammen", () => {
   const d = JSON.parse(readFileSync(new URL("portfolios/data/bericht-kurs-v1.json", root), "utf8")), R = d.rueckrechnung; assert.equal(d.schemaVersion, SCHEMA); assert.equal(R.tage[0], "2013-01-31"); assert.ok(R.bis <= d.liveAb && R.monate === R.tage.length - 1 && R.monate >= 160);
