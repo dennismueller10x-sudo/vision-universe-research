@@ -3,8 +3,8 @@
  "engineVersion": "vu-setup-1.0.0",
  "mappingVersion": "setup-mapping-1.0.0",
  "methodologyVersion": "setup-state-v1.0.0",
- "generatedAt": "2026-12-30T10:24:29.000Z",
- "asOf": "2026-12-29",
+ "generatedAt": "2026-12-31T08:21:06.000Z",
+ "asOf": "2026-12-30",
  "approval": {
   "state": "APPROVED",
   "approvedBy": "info@visionuniverse.de",
@@ -323,25 +323,25 @@
    "predicateHash": null
   }
  ],
- "universe": 5305,
- "observed": 5305,
+ "universe": 5306,
+ "observed": 5306,
  "unavailable": 0,
  "stateCounts": {
-  "NO_SETUP": 4371,
-  "WATCH": 421,
-  "SETUP_FORMING": 508,
-  "CONFIRMED": 5,
+  "NO_SETUP": 4416,
+  "WATCH": 417,
+  "SETUP_FORMING": 464,
+  "CONFIRMED": 9,
   "ACTIVE": 0,
   "RISK_RISING": 0,
   "INVALIDATED": 0,
   "EXIT": 0
  },
  "ruleCounts": {
-  "setup.forming.complete-setup-awaiting-trigger": 508,
-  "setup.none.fallback": 4371,
-  "setup.watch.bullish-trend": 334,
+  "setup.forming.complete-setup-awaiting-trigger": 464,
+  "setup.none.fallback": 4416,
   "setup.watch.confirmed-structure-near-high": 87,
-  "setup.confirmed.structure-trend-volume": 5
+  "setup.watch.bullish-trend": 330,
+  "setup.confirmed.structure-trend-volume": 9
  },
  "pathTier": {
   "states": [
@@ -423,14 +423,15 @@
    "2026-12-23",
    "2026-12-24",
    "2026-12-28",
-   "2026-12-29"
+   "2026-12-29",
+   "2026-12-30"
   ],
   "minimumRequired": 2
  },
  "inputs": {
   "technical": {
    "artifact": "technical-product-artifact-1.0.0",
-   "instruments": 5305
+   "instruments": 5306
   }
  },
  "shards": [
@@ -1062,26 +1063,16 @@
   "ZY",
   "Z_"
  ],
- "observationDrift": {
-  "asOf": "2026-12-29",
-  "publishedHash": "4e57dbf37ee41a72c4407f1b224f5999",
-  "recomputedHash": "e2cf556ed3333e82df38f40f05e8d888",
-  "rowsPublished": 5252,
-  "rowsToday": 5251,
-  "rowsAdded": 0,
-  "rowsChanged": 1,
-  "addedOnly": false,
-  "columnsDiffer": false,
-  "note": "Die veroeffentlichte Beobachtung bleibt unveraendert. Sie wurde an diesem Stichtag veroeffentlicht und wird nicht durch eine heutige Neuberechnung ersetzt - auch nicht durch eine, die nur Zeilen hinzufuegen wuerde."
- },
+ "observationDrift": null,
  "staleBundles": {
-  "count": 54,
-  "cutoff": "2026-12-29",
+  "count": 55,
+  "cutoff": "2026-12-30",
   "rule": "Bundles mit dataCutoff vor dem Stichtag gehen nicht in die Beobachtung dieses Stichtags ein.",
   "byDataCutoff": {
    "2026-12-02": 5,
    "2026-12-04": 4,
    "2026-12-08": 2,
+   "2026-12-29": 1,
    "2026-12-24": 4,
    "2026-11-13": 2,
    "2026-11-20": 3,
@@ -1130,6 +1121,10 @@
    {
     "ticker": "AHT-P-I",
     "dataCutoff": "2026-12-04"
+   },
+   {
+    "ticker": "ALCYF",
+    "dataCutoff": "2026-12-29"
    },
    {
     "ticker": "AYTU",
@@ -1302,10 +1297,6 @@
    {
     "ticker": "TGL",
     "dataCutoff": "2026-12-08"
-   },
-   {
-    "ticker": "UUU",
-    "dataCutoff": "2026-10-16"
    }
   ]
  }
