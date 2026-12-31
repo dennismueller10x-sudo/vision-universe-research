@@ -131,9 +131,14 @@ jobs:
           node scripts/market/sync-history-store.mjs --pull --gate FULL_UNIVERSE --concurrency 24 \
             --preflight "$RUNNER_TEMP/refresh-recovery-preflight.json" \
             --report "$RUNNER_TEMP/refresh-recovery-sync.json"
-          # Nur das Abruffenster des Imports behalten (fullHistory ab initialFrom, sonst ab historyFrom): derselbe Stand wie ein
-          # warmer Cache, ohne den anders bereinigten Vorlauf der Ablage. Die dauerhafte Ablage bleibt unberuehrt.
-          node scripts/market/trim-restored-window.mjs
+
+      # Nur das Abruffenster des Imports behalten (fullHistory ab initialFrom, sonst ab historyFrom): derselbe Stand wie ein
+      # warmer Cache, ohne den anders bereinigten Vorlauf der Ablage. Zurueckgeholte Reihen ohne Herkunft (fetchedAt) geben
+      # ihre letzte Kerze ab, damit der Import sie mit Herkunft neu holt (30.12.2026: golden-preview updatedAt null,
+      # INVALID_SIGNAL_PROVENANCE). Laeuft auch bei Cache-Treffer: ein aus der Ablage gefuellter Cache traegt denselben Mangel;
+      # bei einem gewoehnlichen Cache aendert der Schritt nichts. Die dauerhafte Ablage bleibt unberuehrt.
+      - name: Arbeitsablage auf Abruffenster und Herkunft pruefen
+        run: node scripts/market/trim-restored-window.mjs
 
       - name: Universumsquelle
         run: node scripts/market/universe-source.mjs

@@ -291,6 +291,11 @@ const amundi = {
 };
 
 /* --------------------------------------------------------------- SPDR/SSGA */
+/** Stand der Bestandsdatei: "Holdings As Of:" steht in einer Zelle, das Datum in der naechsten (bis 30.12.2026 nicht gelesen). */
+export function spdrStand(rows) {
+  const z = rows.find((r) => r.some((c) => /Holdings As Of/i.test(c || ""))) || [], i = z.findIndex((c) => /Holdings As Of/i.test(c || ""));
+  return i < 0 ? null : isoDate(String(z[i]).replace(/.*As Of:?\s*/i, "")) || isoDate(z[i + 1]);
+}
 const spdr = {
   id: "spdr",
   async index(http) {
@@ -316,7 +321,7 @@ const spdr = {
     // Manche Fonds (z. B. Swap-ETFs) haben keine taegliche Bestandsliste: dann nur Kennzahlen und NAV.
     let rows = [];
     try { rows = xlsxRows(await http.req(`https://www.ssga.com/library-content/products/fund-data/etfs/emea/holdings-daily-emea-en-${meta.id}.xlsx`, { as: "buffer" })); } catch { /* ohne Bestaende */ }
-    const asOf = rows.flat().find((c) => /Holdings As Of/i.test(c)) || "";
+    const stand = spdrStand(rows);
     const hi = rows.findIndex((r) => r.includes("ISIN") && r.some((c) => /Percent of Fund/i.test(c)));
     const H = rows[hi] || [], at = (re) => H.findIndex((c) => re.test(c));
     const iI = at(/^ISIN$/), iN = at(/Security Name/i), iW = at(/Percent of Fund/i), iC = at(/Country/i), iS = at(/Sector/i);
@@ -325,7 +330,7 @@ const spdr = {
     const kidDe = kidUrl.replace(/language=[a-z]{2}/, "language=de");
     let nav = null;
     try { nav = await this.nav(http, isin, meta); } catch { /* NAV optional */ }
-    return { fakten: { name: meta.name, ter: num(meta.ter), auflage: isoDate(meta.auflage), waehrung: meta.volWaehrung || nav?.waehrung || null, fondsvolumen: meta.volumen }, holdings: { stand: isoDate(asOf.replace(/.*As Of:\s*/i, "")), positionen: pctRows(positionen) }, kidUrl: kidDe, nav };
+    return { fakten: { name: meta.name, ter: num(meta.ter), auflage: isoDate(meta.auflage), waehrung: meta.volWaehrung || nav?.waehrung || null, fondsvolumen: meta.volumen }, holdings: { stand, positionen: pctRows(positionen) }, kidUrl: kidDe, nav };
   },
 };
 
@@ -450,7 +455,7 @@ const jpmorgan = {
       replikation: fd.replicationMethodTypeName || null, ertragsverwendung: sc.distributingCode || null, fondsvolumen: num(fd.aum?.value), waehrung: sc.currencyCode || null };
     const rows = fd.dailyHoldingsAll?.data || [];
     const positionen = rows.map((h) => ({ name: h.securityDescription, isin: h.securityIsin || null, ticker: h.securityTicker || null, gewicht: num(h.marketValuePercent), land: h.country || null, sektor: h.sector || null, klasse: h.assetClass || null }));
-    const stand = isoDate(fd.dailyHoldingsAll?.asOfDate || rows[0]?.asOfDate);
+    const stand = isoDate(fd.dailyHoldingsAll?.effectiveDate || rows[0]?.navDate);
     let nav = null;
     try { nav = await this.nav(http, isin); } catch { /* NAV optional */ }
     return { fakten, holdings: { stand, positionen: pctRows(positionen) }, kidUrl: `https://wl.fundsquare.net/serv/down-doc/request?cdClient=jpmorgan&isin=${isin}&docTypeCode=KIDD&docLang=DE&docCountry=DE`, nav };
@@ -460,6 +465,13 @@ const jpmorgan = {
 /* ------------------------------------------------------------ BNP Paribas */
 const BNP = "https://api.bnpparibas-am.com";
 const bnpGet = (http, path, as = "json") => http.req(BNP + path, { as, headers: { origin: "https://www.bnpparibas-am.com", referer: "https://www.bnpparibas-am.com/" } });
+/** Bestandsliste der Reihe "BNP Paribas Easy II" (Dokument DOC_FUND_INVENTORY_ETF, englische Spalten, Datum je Zeile). */
+export function bnpInventar(rows) {
+  const hi = rows.findIndex((r) => r.includes("ISIN") && r.some((c) => /^Weight/i.test(c || ""))), H = rows[hi] || [], at = (re) => H.findIndex((c) => re.test(c || ""));
+  const iI = at(/^ISIN$/), iN = at(/Security Name/i), iK = at(/Asset Type/i), iW = at(/^Weight/i), iD = at(/Nav Date/i);
+  const z = hi < 0 ? [] : rows.slice(hi + 1).filter((r) => r[iN] && num(r[iW]) != null);
+  return { stand: isoDate(z[0]?.[iD]), positionen: z.map((r) => ({ name: r[iN], isin: /^[A-Z]{2}[A-Z0-9]{10}$/.test(r[iI] || "") ? r[iI] : null, ticker: null, gewicht: num(r[iW]), land: null, sektor: null, klasse: r[iK] || null })) };
+}
 const bnp = {
   id: "bnp",
   async index(http) {
@@ -500,6 +512,8 @@ const bnp = {
       stand = /^\d{5}$/.test(String(raw)) ? new Date(Date.UTC(1899, 11, 30) + Number(raw) * 864e5).toISOString().slice(0, 10) : isoDate(raw);
       positionen = hi < 0 ? [] : scaleToPercent(rows.slice(hi + 1).filter((r) => r[iN]).map((r) => ({ name: r[iN], isin: r[iI] || null, ticker: null, gewicht: num(r[iW]), land: null, sektor: null, klasse: r[iK] || null })));
     }
+    const easy2 = !positionen.length && (f?.publications?.ENG?.documents || []).find((d) => d.doc_type === "DOC_FUND_INVENTORY_ETF")?.url;
+    if (easy2) { try { ({ stand, positionen } = bnpInventar(xlsxRows(await http.req(easy2, { as: "buffer" })))); } catch { /* Bestand optional */ } }
     let nav = null;
     // Die Schnittstelle kennt nur die Waehrung der Klasse; die des Teilfonds liefert bei "UCITS ETF EUR" eines Dollarfonds nichts.
     for (const cur of new Set([bnpWaehrung(fakten.name), fakten.waehrung, "EUR"].filter(Boolean))) {

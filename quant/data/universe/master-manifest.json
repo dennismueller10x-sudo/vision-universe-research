@@ -1,8 +1,8 @@
 {
   "version": "company-master-1.0.0",
   "masterId": "VU_COMPANY_MASTER",
-  "generatedAt": "2026-12-30T08:31:06.461Z",
-  "asOf": "2026-12-30",
+  "generatedAt": "2026-12-31T06:29:32.937Z",
+  "asOf": "2026-12-31",
   "provider": "tiingo",
   "source": {
     "kind": "COMMITTED_GATE_UNIVERSES",
@@ -2692,18 +2692,18 @@
     ]
   },
   "previousState": {
-    "from": "publishedShards",
-    "instruments": 7842
+    "from": "workingStore",
+    "instruments": 7844
   },
   "run": {
     "source": "github-actions",
-    "runId": "52693764439",
-    "commit": "0fd1bae291c47546fed3310c6292308363de23ab",
-    "normalizeMs": 97,
-    "syncMs": 101,
-    "shardsWritten": 5,
-    "shardsUnchanged": 641,
-    "publishedBytes": 10155318
+    "runId": "52914363419",
+    "commit": "739e34fead5e38c367304715b7a2020a1532001b",
+    "normalizeMs": 103,
+    "syncMs": 117,
+    "shardsWritten": 0,
+    "shardsUnchanged": 646,
+    "publishedBytes": 10155421
   },
   "identifiers": {
     "cikMap": {
@@ -2719,8 +2719,8 @@
     "withIssuerId": 6499,
     "distinctIssuers": 5493,
     "withCik": 6499,
-    "withName": 7619,
-    "withoutName": 224,
+    "withName": 7620,
+    "withoutName": 223,
     "note": "isin/cusip/figi/lei bleiben null: keine der vorhandenen Quellen fuehrt sie, und eine neue kostenpflichtige Quelle ist ausgeschlossen (§32). Die Felder stehen im Schema, damit ein spaeterer Anbieter sie fuellen kann, ohne das Modell zu aendern."
   },
   "quality": {
@@ -2766,7 +2766,7 @@
           ]
         }
       ],
-      "missingName": 224,
+      "missingName": 223,
       "missingExchange": 0,
       "missingCurrency": 0,
       "missingCountry": 0,

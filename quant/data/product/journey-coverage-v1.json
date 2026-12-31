@@ -1,10 +1,10 @@
 {
  "schemaVersion": "journey-coverage-1.1.0",
- "generatedAt": "2026-12-30T10:45:13.000Z",
+ "generatedAt": "2026-12-31T08:47:25.000Z",
  "universe": 5739,
  "sample": 500,
  "sampling": "jeder 11. Titel der alphabetisch sortierten Liste - deterministisch, damit zwei Laeufe vergleichbar sind",
- "evidenceAsOf": "2026-12-29",
+ "evidenceAsOf": "2026-12-30",
  "evidenceMethodologyVersion": "vu-factor-evidence-2.0.0",
  "stations": [
   {
@@ -30,25 +30,25 @@
   {
    "id": "factorStrength",
    "label": "Wie stark ist die Aktie",
-   "answered": 464,
+   "answered": 492,
    "findings": 0,
    "findingReasons": {},
-   "withheld": 36,
-   "share": 0.928,
+   "withheld": 8,
+   "share": 0.984,
    "reasons": {
-    "NOT_COVERED_BY_FACTOR_EVIDENCE": 36
+    "NOT_COVERED_BY_FACTOR_EVIDENCE": 8
    }
   },
   {
    "id": "change",
    "label": "Was hat sich veraendert",
-   "answered": 464,
+   "answered": 492,
    "findings": 0,
    "findingReasons": {},
-   "withheld": 36,
-   "share": 0.928,
+   "withheld": 8,
+   "share": 0.984,
    "reasons": {
-    "NO_COMPARABLE_OBSERVATION": 36
+    "NO_COMPARABLE_OBSERVATION": 8
    }
   },
   {
@@ -92,16 +92,16 @@
   {
    "id": "strategy",
    "label": "Welcher Anlagestil passt",
-   "answered": 378,
-   "findings": 116,
+   "answered": 403,
+   "findings": 120,
    "findingReasons": {
-    "NO_PROFILE_FITS_WELL": 116
+    "NO_PROFILE_FITS_WELL": 120
    },
-   "withheld": 122,
-   "share": 0.756,
+   "withheld": 97,
+   "share": 0.806,
    "reasons": {
-    "NO_EVIDENCE": 86,
-    "NOT_COVERED_BY_FACTOR_EVIDENCE": 35,
+    "NO_EVIDENCE": 89,
+    "NOT_COVERED_BY_FACTOR_EVIDENCE": 7,
     "NOT_AN_EQUITY_LISTING": 1
    }
   },
@@ -109,9 +109,9 @@
    "id": "assignmentChange",
    "label": "Hat sich die Zuordnung geaendert",
    "answered": 500,
-   "findings": 492,
+   "findings": 491,
    "findingReasons": {
-    "NO_ASSIGNMENT_CHANGE": 492
+    "NO_ASSIGNMENT_CHANGE": 491
    },
    "withheld": 0,
    "share": 1,
@@ -144,34 +144,34 @@
   "4": 2,
   "6": 44,
   "7": 4,
-  "8": 33,
+  "8": 5,
   "9": 11,
-  "10": 45,
-  "11": 361
+  "10": 48,
+  "11": 386
  },
  "shapes": {
-  "full": 406,
-  "reduced": 94,
+  "full": 434,
+  "reduced": 66,
   "minimal": 0,
-  "noticeBoxesBefore": 545,
-  "noticeBoxesAfter": 246,
+  "noticeBoxesBefore": 439,
+  "noticeBoxesAfter": 224,
   "worstPageNoticeBoxes": 3,
-  "dataPoorPages": 94,
-  "dataPoorNoticeBoxesBefore": 469,
-  "dataPoorNoticeBoxesAfter": 170,
+  "dataPoorPages": 66,
+  "dataPoorNoticeBoxesBefore": 357,
+  "dataPoorNoticeBoxesAfter": 142,
   "substantiveStationsPerTitle": {
    "3": 1,
    "4": 13,
    "5": 29,
    "6": 3,
-   "7": 37,
+   "7": 9,
    "8": 11,
-   "9": 31,
+   "9": 34,
    "10": 14,
-   "11": 361
+   "11": 386
   },
   "causes": {
-   "NO_FIGURES": 122,
+   "NO_FIGURES": 97,
    "SHORT_HISTORY": 75,
    "NO_WEEKLY_SERIES": 17,
    "NOT_AN_EQUITY_LISTING": 1
