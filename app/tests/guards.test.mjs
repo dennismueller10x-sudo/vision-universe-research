@@ -73,6 +73,10 @@ test('Gate-Hygiene: nur App-Pfade und ausdruecklich freigegebene Integrationen',
     'assets/einstieg/einstieg.js', 'scripts/home/index.template.html', 'index.html', 'core/tests/home-render-budget.test.mjs', 'docs/accounts/NUTZERFUEHRUNG.md',
     // Fester Startbildschirm, kein Nachfedern, Rechtliches nur im Menü (Owner-Auftrag 30.12.2026).
     'assets/einstieg/einstieg.css', 'ask/app.js', 'discover/ui/v3.js', 'quant/app/pages.js', 'quant/app/page-stock.js', 'docs/quality/ui-protection-revisions/rechtliches-nur-im-menue-quant-app-pages-js.json', 'docs/quality/ui-protection-revisions/rechtliches-nur-im-menue-quant-app-page-stock-js.json', 'supertrader/assets/st-redesign.js', 'vorsorge/ui/etfziel.js', 'willkommen/app.js', 'willkommen/index.html', 'willkommen/tests/willkommen.test.mjs', 'docs/legal/EINORDNUNG.md', 'docs/quality/ui-protection-revisions/rechtliches-nur-im-menue-assets-site-navigation-css.json',
+    // Einstieg immer dunkel und Hinweis oben auf Home (Owner-Auftrag 31.12.2026).
+    'scripts/home/einstieg.mjs', 'willkommen/config/hinweis.json',
+    // Verweis „Neu bei Vision Universe“ am Seitenende entfernt (Owner-Auftrag 31.12.2026).
+    'willkommen/app.css',
     'supabase/migrations/20261106000400_mobile_push.sql', 'supabase/tests/15_mobile_push.sql']);
   // Handybilder des Einstiegs, mit der neuen Leiste neu aufgenommen (Owner-Auftrag 29.12.2026); die App packt sie ein.
   for (const b of ['discover', 'screener', 'aktie', 'fundamental', 'supertrader', 'hedgefonds', 'plan', 'foerderung']) for (const m of ['', '-hell']) approved.add(`assets/einstieg/${b}${m}.webp`);

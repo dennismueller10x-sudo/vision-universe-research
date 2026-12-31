@@ -110,8 +110,17 @@ auth.onChange(s => {
 });
 
 // ---- Navigation ----------------------------------------------------------
+// Der Einstieg ist dunkel: Rand und Statusleiste ziehen mit (DARK = helle Schrift), danach gilt wieder die Vorgabe der App.
+let dunkel = false;
+function einstiegRahmen(an) {
+  document.documentElement.classList.toggle('einstieg-offen', an);
+  if (an === dunkel) return;
+  dunkel = an;
+  try { Promise.resolve(n?.StatusBar?.setStyle?.({style: an ? 'DARK' : 'DEFAULT'})).catch(() => {}); } catch { /* ohne Plugin weiter */ }
+}
 function show(name) {
   current = name;
+  einstiegRahmen(name === 'einstieg');
   document.querySelectorAll('.view').forEach(v => { v.hidden = v.id !== 'v-' + name; });
   document.querySelectorAll('#tabs button').forEach(b => { if (b.dataset.view === name) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   const view = $('v-' + name);

@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#02040a">
 <meta name="vu-navigation" content="none">
 <!-- Installierte Web-App: wer den Einstieg schon kennt oder angemeldet ist, landet direkt auf Home. Im Browser bleibt / immer der Startbildschirm. -->
-<!-- Hell ist der Standard, Dunkel nur nach einer Wahl in der App (Owner 29.12.2026). Ein "dark" ohne den Merker vu-theme-default-v3 stammt aus
+<!-- Der Einstieg selbst ist immer dunkel (Owner 31.12.2026); das Farbschema gilt hier nur für das Menü. Hell ist der Standard, Dunkel nur nach einer Wahl (Owner 29.12.2026). Ein "dark" ohne den Merker vu-theme-default-v3 stammt aus
      der Zeit vor der Umstellung auf Hell und belegt keine Wahl (Regel themeWanted in assets/site-navigation.js). -->
-<script>(function(){var w="light";try{var l=localStorage;if(l.getItem("vu-discover-theme-v1")==="dark"&&l.getItem("vu-theme-default-v3")==="1")w="dark";}catch(e){}var h=document.documentElement;h.setAttribute("data-theme",w);h.setAttribute("data-theme-mode",w);if(w==="dark")document.querySelector('meta[name="theme-color"]').setAttribute("content","#08080a");})();</script>
+<script>(function(){var w="light";try{var l=localStorage;if(l.getItem("vu-discover-theme-v1")==="dark"&&l.getItem("vu-theme-default-v3")==="1")w="dark";}catch(e){}var h=document.documentElement;h.setAttribute("data-theme",w);h.setAttribute("data-theme-mode",w);})();</script>
 <title>Vision Universe® – Deine Aktien. Deine Entscheidungen. Unsere App.</title>
 <meta name="description" content="Aktien verstehen, nach eigenen Regeln finden und den Sparplan durchrechnen: 13 Werkzeuge in einer App, mit echten Daten und einer Erklärung zu jeder Zahl.">
 <link rel="canonical" href="https://research.visionuniverse.de/">
@@ -29,9 +29,9 @@
 <meta name="twitter:description" content="Firmen verstehen, Aktien nach eigenen Regeln finden, den Sparplan durchrechnen.">
 <meta name="twitter:image" content="https://research.visionuniverse.de/assets/einstieg/og-image.jpg">
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<!-- Vor den Stylesheets, auch hinter der Zugangsmaske: Grund im gewählten Schema ohne Blitz und eine metrisch an Inter angepasste
+<!-- Vor den Stylesheets, auch hinter der Zugangsmaske: dunkler Grund ohne Blitz und eine metrisch an Inter angepasste
      Ersatzschrift, damit der Text beim Schriftwechsel nicht umbricht. -->
-<style>html,body{background:#fff}[data-theme=dark],[data-theme=dark] body{background:#02040a}body{margin:0!important;padding:0!important}@font-face{font-family:"Inter Fallback";src:local("Arial"),local("ArialMT"),local("Helvetica"),local("Liberation Sans");size-adjust:107.4%;ascent-override:90.2%;descent-override:22.48%;line-gap-override:0%}</style>
+<style>html,html body{background:#02040a!important}body{margin:0!important;padding:0!important}@font-face{font-family:"Inter Fallback";src:local("Arial"),local("ArialMT"),local("Helvetica"),local("Liberation Sans");size-adjust:107.4%;ascent-override:90.2%;descent-override:22.48%;line-gap-override:0%}</style>
 <link rel="stylesheet" href="/assets/site-navigation.css">
 <link rel="stylesheet" href="/assets/einstieg/einstieg.css">
 <link rel="manifest" href="/manifest.webmanifest">
