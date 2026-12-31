@@ -26,6 +26,9 @@ das Auszahlungsprofil ein anderes ist. ETFs auf einen Tagesgeldzins per Swap hab
 Weiter ohne Liste: Vanguard, WisdomTree, Fidelity, PIMCO, Pictet, BNY, Morgan Stanley und onemarkets (Sperre, wird nicht umgangen) sowie
 Häuser ohne offene Datei (u. a. Allianz, UniActive, Columbia Threadneedle, Nordea, abrdn, Amundi PEA).
 
+**ESMA-Ausfall (31.12.2026)**: Antwortet das Register nicht, versucht der Lauf es dreimal und nimmt dann das Verzeichnis des letzten
+erfolgreichen Laufs, höchstens 16 Tage alt. So fallen die Tageskurse nicht mit aus; neue ETFs kommen mit dem nächsten ESMA-Abruf dazu.
+
 Regeln:
 - **Quant-Durchschnitt** nur über Positionen mit Wert, ausgewiesen ab **50 % Abdeckung** des Fondsgewichts, Abdeckung daneben
   („Quant 62 · 67 % abgedeckt“). Darunter steht „Nicht ausgewiesen“ mit Grund; der ETF bleibt gelistet.

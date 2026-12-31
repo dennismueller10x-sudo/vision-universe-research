@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import { robecoBestand, arkBestand, kraneBestand, avantisBestand, csvZeilen, KLEIN_ADAPTERS } from "../../../scripts/vorsorge/lib/issuers-klein.mjs";
 import { ADAPTERS, spdrBestand, hanVerzeichnis, adapterForName } from "../../../scripts/vorsorge/lib/issuers.mjs";
 import { basisIndex } from "../producer/build-ucits.mjs";
+import { holen, rueckfallOk } from "../../../scripts/vorsorge/ucits-universe.mjs";
 
 test("KL-1 Robeco: Anteil wird Prozent, Stand und Kasse erkannt, Fusszeilen und Nullzeilen fallen weg", () => {
   const b = robecoBestand([["Portfolio Holdings-Robeco"], ["As Of Date: 30-Dec-2026"], ["Security ISIN", "Security Number", "Security Description", "Asset Classification", "Weight In Percentage"],
@@ -71,4 +72,17 @@ test("KL-10 LifeStrategy ist kein Geldmarkt-ETF, obwohl „ESTR“ im Namen stec
   const T = createRequire(import.meta.url)("../../../vorsorge/engines/ucits-taxonomy.js");
   assert.notEqual(T.classify("Vanguard LifeStrategy 60% Equity UCITS ETF EUR Acc", {}).indexKey, "euro-geldmarkt");
   for (const n of ["Xtrackers II EUR Overnight Rate Swap UCITS ETF", "Amundi Smart Overnight ESTR UCITS ETF", "BNP €STR UCITS ETF"]) assert.equal(T.classify(n, {}).indexKey, "euro-geldmarkt", n);
+});
+
+test("KL-11 ESMA-Ausfall: Wiederholung und Rueckfall nur auf ein frisches, volles Verzeichnis", async () => {
+  let n = 0;
+  const abruf = async () => (++n < 3 ? { ok: false, status: 502 } : { ok: true, json: async () => ({ da: 1 }) });
+  assert.deepEqual(await holen("x", (r) => r.json(), { pausen: [0, 0], abruf }), { da: 1 });
+  assert.equal(n, 3);
+  await assert.rejects(holen("x", (r) => r.json(), { pausen: [0], abruf: async () => ({ ok: false, status: 502 }) }), /FIRDS_HTTP_502/);
+  const u = { schema: "vu-vorsorge-ucits-universe-1.0.0", stand: "2026-12-26", rows: Array(3001).fill({}) };
+  assert.equal(rueckfallOk(u, "2026-12-31"), true);
+  assert.equal(rueckfallOk(u, "2027-01-20"), false);
+  assert.equal(rueckfallOk({ ...u, rows: [] }, "2026-12-31"), false);
+  assert.equal(rueckfallOk({ ...u, stand: null }, "2026-12-31"), false);
 });
