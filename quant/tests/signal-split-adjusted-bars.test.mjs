@@ -27,6 +27,13 @@ const DAYS = 40;   // Split 40 Handelstage vor dem Ende: im 60-Tage-Fenster, MSF
 function mitReverseSplit(ratio, daysFromEnd) {
   const src = read('/quant/data/market/golden-preview/daily/ref_MSFT.json');
   src.bars = src.bars.filter((b) => b.date <= CUTOFF);
+  /* Die Herkunft prueft ein eigener Test (market-signal-contract). Hier geht es nur um die
+     Split-Kante: eine aus dem Verlaufsspeicher zurueckgeholte Reihe ohne Kopf-Waehrung und
+     ohne Abrufzeit (30.12.2026, #3383) darf diesen Test nicht rot machen und damit den
+     Marktdaten-Refresh sperren, der genau diese Reihe heilen soll. Die Bars tragen 'USD';
+     die Abrufzeit liegt nach CUTOFF. */
+  src.currency = src.currency || src.bars.at(-1)?.currency || 'USD';
+  src.updatedAt = src.updatedAt || src.fetchedAt || src.durableUpdatedAt || src.publishedAt;
   const k = src.bars.length - daysFromEnd;
   const bars = src.bars.map((b, i) => {
     const f = i < k ? 1 / ratio : 1;
