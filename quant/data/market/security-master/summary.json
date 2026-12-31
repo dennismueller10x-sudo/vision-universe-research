@@ -1,28 +1,28 @@
 {
-  "generatedAt": "2026-12-30T00:00:00Z",
+  "generatedAt": "2026-12-31T00:00:00Z",
   "version": "us-security-master-1.3.0",
   "provider": "tiingo",
-  "today": "2026-12-30",
+  "today": "2026-12-31",
   "status": "OK",
   "headline": {
-    "BASELINE_COUNT": 7837,
-    "RAW_US_PROVIDER_CANDIDATES": 109857,
-    "MATCHED_EXISTING": 5718,
-    "NEW_ELIGIBLE_ADDITIONS": 128,
-    "REVIEW_EXISTING": 2119,
-    "BASELINE_ACCOUNTED_FOR": 7837,
-    "MATCHED_EXISTING_ROWS": 5718,
-    "REVIEW_EXISTING_ROWS": 2379,
+    "BASELINE_COUNT": 7839,
+    "RAW_US_PROVIDER_CANDIDATES": 109861,
+    "MATCHED_EXISTING": 5716,
+    "NEW_ELIGIBLE_ADDITIONS": 127,
+    "REVIEW_EXISTING": 2123,
+    "BASELINE_ACCOUNTED_FOR": 7839,
+    "MATCHED_EXISTING_ROWS": 5716,
+    "REVIEW_EXISTING_ROWS": 2383,
     "BASELINE_TICKERS_WITH_AMBIGUOUS_MATCH": 247,
-    "EXCLUDED_NEW_CANDIDATES": 61441,
-    "REVIEW_NEW_CANDIDATES": 40250,
-    "ACTIVE_US_COMMON_EQUITIES": 6347,
+    "EXCLUDED_NEW_CANDIDATES": 61443,
+    "REVIEW_NEW_CANDIDATES": 40252,
+    "ACTIVE_US_COMMON_EQUITIES": 6342,
     "ADR": 0,
     "REIT": 0,
     "SPAC": 0,
     "PREFERRED": 1517,
     "TRUST": 0,
-    "ETF_EXCLUDED": 10336,
+    "ETF_EXCLUDED": 10339,
     "ETN_EXCLUDED": 0,
     "ETP_EXCLUDED": 0,
     "FUND_EXCLUDED": 49923,
@@ -32,26 +32,26 @@
     "UNIT": 1554,
     "RIGHT": 444,
     "OTHER": 0,
-    "INACTIVE": 46006,
+    "INACTIVE": 46075,
     "UNKNOWN": 0,
-    "DUPLICATES": 2362,
-    "OTC_COMMON_DEFERRED": 15437,
-    "FINAL_PROPOSED_US_EQUITY_COUNT": 7965
+    "DUPLICATES": 2363,
+    "OTC_COMMON_DEFERRED": 15376,
+    "FINAL_PROPOSED_US_EQUITY_COUNT": 7966
   },
   "counts": {
-    "rowsTotal": 109916,
-    "baselineCount": 7837,
-    "baselinePreserved": 7837,
-    "baselineMemberRows": 8097,
+    "rowsTotal": 109921,
+    "baselineCount": 7839,
+    "baselinePreserved": 7839,
+    "baselineMemberRows": 8099,
     "baselineTickersWithAmbiguousMatch": 247,
     "byInstrumentType": {
-      "EQUITY_COMMON": 43821,
+      "EQUITY_COMMON": 43823,
       "ADR": 0,
       "REIT": 0,
       "SPAC": 0,
       "PREFERRED": 1517,
       "TRUST": 0,
-      "ETF": 10336,
+      "ETF": 10339,
       "ETN": 0,
       "ETP": 0,
       "MUTUAL_FUND": 49923,
@@ -72,7 +72,7 @@
       "SPAC": 0,
       "PREFERRED": 1056,
       "TRUST": 0,
-      "ETF": 10192,
+      "ETF": 10195,
       "ETN": 0,
       "ETP": 0,
       "MUTUAL_FUND": 49923,
@@ -87,18 +87,18 @@
       "UNKNOWN": 0
     },
     "byReconciliationStatus": {
-      "EXISTING": 5718,
-      "ADDED": 128,
-      "REVIEW": 42629,
-      "EXCLUDED_CANDIDATE": 61441
+      "EXISTING": 5716,
+      "ADDED": 127,
+      "REVIEW": 42635,
+      "EXCLUDED_CANDIDATE": 61443
     },
     "byClassificationStatus": {
-      "CLASSIFIED": 100678,
-      "REVIEW": 9238,
+      "CLASSIFIED": 100681,
+      "REVIEW": 9240,
       "UNKNOWN": 0
     },
     "byExchange": {
-      "NASDAQ": 11290,
+      "NASDAQ": 11292,
       "SHE": 3881,
       "PINK": 20148,
       "OTCGREY": 1584,
@@ -110,33 +110,32 @@
       "BATS": 2149,
       "NMFQS": 49870,
       "NYSE ARCA": 1747,
-      "OTCMKTS": 2856,
+      "OTCMKTS": 2859,
       "OTCQB": 477,
       "OTCQX": 208,
       "EXPM": 916,
       "NYSE MKT": 250,
       "OTCCE": 389,
       "OTCD": 45,
-      "AMEX": 370,
-      "UNKNOWN": 281,
+      "AMEX": 369,
+      "UNKNOWN": 283,
       "LSE": 11,
       "NYSE NAT": 3,
-      "BITZYV3": 8,
-      "TXSE": 1
+      "BITZYV3": 8
     },
     "byVenueTier": {
       "PRIMARY": 25061,
       "NON_US_OR_UNKNOWN": 7480,
-      "OTC": 77094,
-      "UNKNOWN": 281
+      "OTC": 77097,
+      "UNKNOWN": 283
     },
     "byActiveStatus": {
-      "ACTIVE": 63910,
-      "INACTIVE": 46006,
+      "ACTIVE": 63846,
+      "INACTIVE": 46075,
       "UNKNOWN": 0
     },
-    "activeUsPrimaryCommonEquities": 6347,
-    "otcCommonDeferred": 15437,
+    "activeUsPrimaryCommonEquities": 6342,
+    "otcCommonDeferred": 15376,
     "providerAvailable": true
   },
   "duplicateResolution": {
@@ -146,7 +145,7 @@
       {
         "securityId": "ref_EDVA",
         "canonicalId": "tiingo:NYSE MKT:EDVA:2019-02-05",
-        "keptEndDate": "2026-12-29",
+        "keptEndDate": "2026-12-30",
         "droppedEndDate": "2026-08-21",
         "accession": "0001731122-26-001040",
         "keptCanonicalId": "tiingo:AMEX:EDVA:2026-08-21"
@@ -154,14 +153,14 @@
       {
         "securityId": "ref_OKE",
         "canonicalId": "tiingo:NYSE:OKE:1985-07-01",
-        "keptEndDate": "2026-12-29",
+        "keptEndDate": "2026-12-30",
         "droppedEndDate": "2026-09-14",
         "accession": "0001193125-26-387972"
       },
       {
         "securityId": "ref_TEL",
         "canonicalId": "tiingo:NYSE:TEL:2007-06-14",
-        "keptEndDate": "2026-12-29",
+        "keptEndDate": "2026-12-30",
         "droppedEndDate": "2024-09-27",
         "accession": "0001104659-24-103940"
       }
@@ -173,16 +172,14 @@
   "exchangeTransfer": {
     "schemaVersion": "security-master-exchange-transfer-1.0.0",
     "records": 1,
-    "applied": [
+    "applied": [],
+    "notApplied": [
       {
         "securityId": "ref_TXCP",
         "ticker": "TXCP",
-        "canonicalId": "tiingo:TXSE:TXCP:2026-11-11",
-        "droppedCanonicalId": "tiingo:NASDAQ:TXCP:2003-08-14",
-        "accession": "0001077428-26-000068"
+        "reason": "FROM_ROW_NOT_FOUND"
       }
     ],
-    "notApplied": [],
     "file": "quant/config/security-master-exchange-transfer.json",
     "sha256": "71142484d9437d6890d72486b246d96b466422ce7e22853ad9678c1db56bd0bd"
   },
@@ -191,9 +188,9 @@
     "startDates": [
       "2025-11-05"
     ],
-    "tickers": 111,
-    "droppedRows": 111,
-    "synthesizedRows": 69,
+    "tickers": 109,
+    "droppedRows": 109,
+    "synthesizedRows": 68,
     "applied": [
       {
         "ticker": "ABL",
@@ -201,13 +198,13 @@
           {
             "exchange": "NYSE",
             "startDate": "2025-11-05",
-            "endDate": "2026-12-29"
+            "endDate": "2026-12-30"
           }
         ],
         "kept": [
           {
             "canonicalId": "tiingo:NYSE:ABL:2026-05-28",
-            "endDate": "2026-12-29",
+            "endDate": "2026-12-30",
             "fromProvider": false
           }
         ]
@@ -251,13 +248,13 @@
           {
             "exchange": "PINK",
             "startDate": "2025-11-05",
-            "endDate": "2026-12-29"
+            "endDate": "2026-12-30"
           }
         ],
         "kept": [
           {
             "canonicalId": "tiingo:PINK:AHT:2026-12-07",
-            "endDate": "2026-12-29",
+            "endDate": "2026-12-30",
             "fromProvider": false
           }
         ]
@@ -285,13 +282,13 @@
           {
             "exchange": "NASDAQ",
             "startDate": "2025-11-05",
-            "endDate": "2026-12-29"
+            "endDate": "2026-12-30"
           }
         ],
         "kept": [
           {
             "canonicalId": "tiingo:NASDAQ:ALDFU:2026-11-06",
-            "endDate": "2026-12-29",
+            "endDate": "2026-12-30",
             "fromProvider": false
           }
         ]
@@ -318,13 +315,13 @@
           {
             "exchange": "NASDAQ",
             "startDate": "2025-11-05",
-            "endDate": "2026-12-29"
+            "endDate": "2026-12-30"
           }
         ],
         "kept": [
           {
             "canonicalId": "tiingo:NASDAQ:ATMV:2026-05-28",
-            "endDate": "2026-12-29",
+            "endDate": "2026-12-30",
             "fromProvider": false
           }
         ]
@@ -335,35 +332,13 @@
           {
             "exchange": "NASDAQ",
             "startDate": "2025-11-05",
-            "endDate": "2026-12-29"
+            "endDate": "2026-12-30"
           }
         ],
         "kept": [
           {
             "canonicalId": "tiingo:NASDAQ:BGL:2026-05-26",
-            "endDate": "2026-12-29",
-            "fromProvider": false
-          }
-        ]
-      },
-      {
-        "ticker": "BIP",
-        "anomalyRows": [
-          {
-            "exchange": "NYSE",
-            "startDate": "2025-11-05",
-            "endDate": "2026-12-29"
-          }
-        ],
-        "kept": [
-          {
-            "canonicalId": "tiingo:NYSE:BIP:2008-01-10",
-            "endDate": "2026-12-29",
-            "fromProvider": true
-          },
-          {
-            "canonicalId": "tiingo:NYSE:BIP:2026-11-23",
-            "endDate": "2026-12-29",
+            "endDate": "2026-12-30",
             "fromProvider": false
           }
         ]
@@ -374,13 +349,13 @@
           {
             "exchange": "NYSE",
             "startDate": "2025-11-05",
-            "endDate": "2026-12-29"
+            "endDate": "2026-12-30"
           }
         ],
         "kept": [
           {
             "canonicalId": "tiingo:NYSE:BIP-P-A:2026-11-23",
-            "endDate": "2026-12-29",
+            "endDate": "2026-12-30",
             "fromProvider": false
           }
         ]
@@ -391,13 +366,13 @@
           {
             "exchange": "NYSE",
             "startDate": "2025-11-05",
-            "endDate": "2026-12-29"
+            "endDate": "2026-12-30"
           }
         ],
         "kept": [
           {
             "canonicalId": "tiingo:NYSE:BIP-P-B:2026-11-23",
-            "endDate": "2026-12-29",
+            "endDate": "2026-12-30",
             "fromProvider": false
           }
         ]
@@ -440,13 +415,13 @@
           {
             "exchange": "NASDAQ",
             "startDate": "2025-11-05",
-            "endDate": "2026-12-29"
+            "endDate": "2026-12-30"
           }
         ],
         "kept": [
           {
             "canonicalId": "tiingo:NASDAQ:BLUWW:2026-05-28",
-            "endDate": "2026-12-29",
+            "endDate": "2026-12-30",
             "fromProvider": false
           }
         ]
@@ -491,7 +466,7 @@
           {
             "exchange": "NYSE",
             "startDate": "2025-11-05",
-            "endDate": "2026-12-29"
+            "endDate": "2026-12-30"
           }
         ],
         "kept": [
@@ -502,7 +477,7 @@
           },
           {
             "canonicalId": "tiingo:NYSE:CDLR:2026-11-05",
-            "endDate": "2026-12-29",
+            "endDate": "2026-12-30",
             "fromProvider": false
           }
         ]
@@ -513,7 +488,7 @@
           {
             "exchange": "NYSE MKT",
             "startDate": "2025-11-05",
-            "endDate": "2026-12-29"
+            "endDate": "2026-12-30"
           }
         ],
         "kept": [
@@ -524,7 +499,7 @@
           },
           {
             "canonicalId": "tiingo:NYSE MKT:CHOW:2026-10-23",
-            "endDate": "2026-12-29",
+            "endDate": "2026-12-30",
             "fromProvider": false
           }
         ]
@@ -552,7 +527,7 @@
           {
             "exchange": "NASDAQ",
             "startDate": "2025-11-05",
-            "endDate": "2026-12-29"
+            "endDate": "2026-12-30"
           }
         ],
         "kept": [
@@ -667,7 +642,7 @@
           {
             "exchange": "NASDAQ",
             "startDate": "2025-11-05",
-            "endDate": "2026-12-29"
+            "endDate": "2026-12-30"
           }
         ],
         "kept": [
@@ -678,7 +653,7 @@
           },
           {
             "canonicalId": "tiingo:NASDAQ:EFTY:2026-10-19",
-            "endDate": "2026-12-29",
+            "endDate": "2026-12-30",
             "fromProvider": false
           }
         ]
@@ -705,13 +680,13 @@
           {
             "exchange": "NASDAQ",
             "startDate": "2025-11-05",
-            "endDate": "2026-12-29"
+            "endDate": "2026-12-30"
           }
         ],
         "kept": [
           {
             "canonicalId": "tiingo:NASDAQ:ELOX:2026-06-09",
-            "endDate": "2026-12-29",
+            "endDate": "2026-12-30",
             "fromProvider": false
           }
         ]
@@ -722,7 +697,7 @@
           {
             "exchange": "NASDAQ",
             "startDate": "2025-11-05",
-            "endDate": "2026-12-29"
+            "endDate": "2026-12-30"
           }
         ],
         "kept": [
@@ -733,7 +708,7 @@
           },
           {
             "canonicalId": "tiingo:NASDAQ:EUDA:2026-11-05",
-            "endDate": "2026-12-29",
+            "endDate": "2026-12-30",
             "fromProvider": false
           }
         ]
@@ -778,13 +753,13 @@
           {
             "exchange": "NYSE",
             "startDate": "2025-11-05",
-            "endDate": "2026-12-29"
+            "endDate": "2026-12-30"
           }
         ],
         "kept": [
           {
             "canonicalId": "tiingo:NYSE:FITBI:2026-06-12",
-            "endDate": "2026-12-29",
+            "endDate": "2026-12-30",
             "fromProvider": false
           }
         ]
@@ -845,7 +820,7 @@
           {
             "exchange": "NASDAQ",
             "startDate": "2025-11-05",
-            "endDate": "2026-12-29"
+            "endDate": "2026-12-30"
           }
         ],
         "kept": [
@@ -856,7 +831,7 @@
           },
           {
             "canonicalId": "tiingo:NASDAQ:FOFO:2026-11-16",
-            "endDate": "2026-12-29",
+            "endDate": "2026-12-30",
             "fromProvider": false
           }
         ]
@@ -867,13 +842,13 @@
           {
             "exchange": "NYSE",
             "startDate": "2025-11-05",
-            "endDate": "2026-12-29"
+            "endDate": "2026-12-30"
           }
         ],
         "kept": [
           {
             "canonicalId": "tiingo:NYSE:FPB:2026-06-10",
-            "endDate": "2026-12-29",
+            "endDate": "2026-12-30",
             "fromProvider": false
           }
         ]
@@ -884,13 +859,13 @@
           {
             "exchange": "NYSE",
             "startDate": "2025-11-05",
-            "endDate": "2026-12-29"
+            "endDate": "2026-12-30"
           }
         ],
         "kept": [
           {
             "canonicalId": "tiingo:NYSE:FPC:2026-06-10",
-            "endDate": "2026-12-29",
+            "endDate": "2026-12-30",
             "fromProvider": false
           }
         ]
@@ -901,13 +876,13 @@
           {
             "exchange": "NYSE",
             "startDate": "2025-11-05",
-            "endDate": "2026-12-29"
+            "endDate": "2026-12-30"
           }
         ],
         "kept": [
           {
             "canonicalId": "tiingo:NYSE:FPD:2026-06-10",
-            "endDate": "2026-12-29",
+            "endDate": "2026-12-30",
             "fromProvider": false
           }
         ]
@@ -918,7 +893,7 @@
           {
             "exchange": "NASDAQ",
             "startDate": "2025-11-05",
-            "endDate": "2026-12-29"
+            "endDate": "2026-12-30"
           }
         ],
         "kept": [
@@ -951,18 +926,18 @@
           {
             "exchange": "NASDAQ",
             "startDate": "2025-11-05",
-            "endDate": "2026-12-29"
+            "endDate": "2026-12-30"
           }
         ],
         "kept": [
           {
             "canonicalId": "tiingo:NASDAQ:GFAI:2021-01-08",
-            "endDate": "2026-12-29",
+            "endDate": "2026-12-30",
             "fromProvider": true
           },
           {
             "canonicalId": "tiingo:NASDAQ:GFAI:2026-11-23",
-            "endDate": "2026-12-29",
+            "endDate": "2026-12-30",
             "fromProvider": false
           }
         ]
@@ -1021,13 +996,13 @@
           {
             "exchange": "NASDAQ",
             "startDate": "2025-11-05",
-            "endDate": "2026-12-29"
+            "endDate": "2026-12-30"
           }
         ],
         "kept": [
           {
             "canonicalId": "tiingo:NASDAQ:HCMA:2026-05-28",
-            "endDate": "2026-12-29",
+            "endDate": "2026-12-30",
             "fromProvider": false
           }
         ]
@@ -1038,13 +1013,13 @@
           {
             "exchange": "NASDAQ",
             "startDate": "2025-11-05",
-            "endDate": "2026-12-29"
+            "endDate": "2026-12-30"
           }
         ],
         "kept": [
           {
             "canonicalId": "tiingo:NASDAQ:HCMAW:2026-05-28",
-            "endDate": "2026-12-29",
+            "endDate": "2026-12-30",
             "fromProvider": false
           }
         ]
@@ -1120,7 +1095,7 @@
           {
             "exchange": "NASDAQ",
             "startDate": "2025-11-05",
-            "endDate": "2026-12-29"
+            "endDate": "2026-12-30"
           }
         ],
         "kept": [
@@ -1131,7 +1106,7 @@
           },
           {
             "canonicalId": "tiingo:NASDAQ:JCSE:2026-09-21",
-            "endDate": "2026-12-29",
+            "endDate": "2026-12-30",
             "fromProvider": false
           }
         ]
@@ -1159,13 +1134,13 @@
           {
             "exchange": "NASDAQ",
             "startDate": "2025-11-05",
-            "endDate": "2026-12-29"
+            "endDate": "2026-12-30"
           }
         ],
         "kept": [
           {
             "canonicalId": "tiingo:NASDAQ:KOYNU:2026-11-19",
-            "endDate": "2026-12-29",
+            "endDate": "2026-12-30",
             "fromProvider": false
           }
         ]
@@ -1193,13 +1168,13 @@
           {
             "exchange": "NASDAQ",
             "startDate": "2025-11-05",
-            "endDate": "2026-12-29"
+            "endDate": "2026-12-30"
           }
         ],
         "kept": [
           {
             "canonicalId": "tiingo:NASDAQ:LC:2026-06-23",
-            "endDate": "2026-12-29",
+            "endDate": "2026-12-30",
             "fromProvider": false
           }
         ]
@@ -1260,7 +1235,7 @@
           {
             "exchange": "NASDAQ",
             "startDate": "2025-11-05",
-            "endDate": "2026-12-29"
+            "endDate": "2026-12-30"
           }
         ],
         "kept": [
@@ -1277,13 +1252,13 @@
           {
             "exchange": "NASDAQ",
             "startDate": "2025-11-05",
-            "endDate": "2026-12-29"
+            "endDate": "2026-12-30"
           }
         ],
         "kept": [
           {
             "canonicalId": "tiingo:NASDAQ:MAYAR:2026-05-28",
-            "endDate": "2026-12-29",
+            "endDate": "2026-12-30",
             "fromProvider": false
           }
         ]
@@ -1359,31 +1334,14 @@
           {
             "exchange": "NYSE",
             "startDate": "2025-11-05",
-            "endDate": "2026-12-29"
+            "endDate": "2026-12-30"
           }
         ],
         "kept": [
           {
             "canonicalId": "tiingo:NYSE:NEEPU:2026-06-10",
-            "endDate": "2026-12-29",
+            "endDate": "2026-12-30",
             "fromProvider": false
-          }
-        ]
-      },
-      {
-        "ticker": "NG",
-        "anomalyRows": [
-          {
-            "exchange": "NYSE",
-            "startDate": "2025-11-05",
-            "endDate": "2026-12-29"
-          }
-        ],
-        "kept": [
-          {
-            "canonicalId": "tiingo:AMEX:NG:2003-12-04",
-            "endDate": "2026-11-10",
-            "fromProvider": true
           }
         ]
       },
@@ -1459,18 +1417,18 @@
           {
             "exchange": "NASDAQ",
             "startDate": "2025-11-05",
-            "endDate": "2026-12-29"
+            "endDate": "2026-12-30"
           }
         ],
         "kept": [
           {
             "canonicalId": "tiingo:NASDAQ:OPRA:2018-07-27",
-            "endDate": "2026-12-29",
+            "endDate": "2026-12-30",
             "fromProvider": true
           },
           {
             "canonicalId": "tiingo:NASDAQ:OPRA:2026-12-07",
-            "endDate": "2026-12-29",
+            "endDate": "2026-12-30",
             "fromProvider": false
           }
         ]
@@ -1513,18 +1471,18 @@
           {
             "exchange": "NYSE",
             "startDate": "2025-11-05",
-            "endDate": "2026-12-29"
+            "endDate": "2026-12-30"
           }
         ],
         "kept": [
           {
             "canonicalId": "tiingo:NYSE:PBT:1987-12-30",
-            "endDate": "2026-12-29",
+            "endDate": "2026-12-30",
             "fromProvider": true
           },
           {
             "canonicalId": "tiingo:NYSE:PBT:2026-12-02",
-            "endDate": "2026-12-29",
+            "endDate": "2026-12-30",
             "fromProvider": false
           }
         ]
@@ -1583,7 +1541,7 @@
           {
             "exchange": "BATS",
             "startDate": "2025-11-05",
-            "endDate": "2026-12-29"
+            "endDate": "2026-12-30"
           }
         ],
         "kept": [
@@ -1594,7 +1552,7 @@
           },
           {
             "canonicalId": "tiingo:BATS:PTNT:2026-05-06",
-            "endDate": "2026-12-29",
+            "endDate": "2026-12-30",
             "fromProvider": false
           }
         ]
@@ -1639,13 +1597,13 @@
           {
             "exchange": "NASDAQ",
             "startDate": "2025-11-05",
-            "endDate": "2026-12-29"
+            "endDate": "2026-12-30"
           }
         ],
         "kept": [
           {
             "canonicalId": "tiingo:NASDAQ:RITR:2026-09-17",
-            "endDate": "2026-12-29",
+            "endDate": "2026-12-30",
             "fromProvider": false
           }
         ]
@@ -1672,13 +1630,13 @@
           {
             "exchange": "NASDAQ",
             "startDate": "2025-11-05",
-            "endDate": "2026-12-29"
+            "endDate": "2026-12-30"
           }
         ],
         "kept": [
           {
             "canonicalId": "tiingo:NASDAQ:SAVA:2026-05-28",
-            "endDate": "2026-12-29",
+            "endDate": "2026-12-30",
             "fromProvider": false
           }
         ]
@@ -1773,13 +1731,13 @@
           {
             "exchange": "NASDAQ",
             "startDate": "2025-11-05",
-            "endDate": "2026-12-29"
+            "endDate": "2026-12-30"
           }
         ],
         "kept": [
           {
             "canonicalId": "tiingo:NASDAQ:SSSSL:2026-07-01",
-            "endDate": "2026-12-29",
+            "endDate": "2026-12-30",
             "fromProvider": false
           }
         ]
@@ -1790,13 +1748,13 @@
           {
             "exchange": "NASDAQ",
             "startDate": "2025-11-05",
-            "endDate": "2026-12-29"
+            "endDate": "2026-12-30"
           }
         ],
         "kept": [
           {
             "canonicalId": "tiingo:NYSE:STEM:2020-10-08",
-            "endDate": "2026-12-29",
+            "endDate": "2026-12-30",
             "fromProvider": true
           }
         ]
@@ -1807,13 +1765,13 @@
           {
             "exchange": "NASDAQ",
             "startDate": "2025-11-05",
-            "endDate": "2026-12-29"
+            "endDate": "2026-12-30"
           }
         ],
         "kept": [
           {
             "canonicalId": "tiingo:NASDAQ:TDACW:2026-05-28",
-            "endDate": "2026-12-29",
+            "endDate": "2026-12-30",
             "fromProvider": false
           }
         ]
@@ -1824,13 +1782,13 @@
           {
             "exchange": "NASDAQ",
             "startDate": "2025-11-05",
-            "endDate": "2026-12-29"
+            "endDate": "2026-12-30"
           }
         ],
         "kept": [
           {
             "canonicalId": "tiingo:NASDAQ:TGHL:2026-12-09",
-            "endDate": "2026-12-29",
+            "endDate": "2026-12-30",
             "fromProvider": false
           }
         ]
@@ -1857,7 +1815,7 @@
           {
             "exchange": "NYSE MKT",
             "startDate": "2025-11-05",
-            "endDate": "2026-12-29"
+            "endDate": "2026-12-30"
           }
         ],
         "kept": [
@@ -1874,13 +1832,13 @@
           {
             "exchange": "NYSE",
             "startDate": "2025-11-05",
-            "endDate": "2026-12-29"
+            "endDate": "2026-12-30"
           }
         ],
         "kept": [
           {
             "canonicalId": "tiingo:NYSE:TRINI:2026-07-27",
-            "endDate": "2026-12-29",
+            "endDate": "2026-12-30",
             "fromProvider": false
           }
         ]
@@ -1891,13 +1849,13 @@
           {
             "exchange": "NYSE",
             "startDate": "2025-11-05",
-            "endDate": "2026-12-29"
+            "endDate": "2026-12-30"
           }
         ],
         "kept": [
           {
             "canonicalId": "tiingo:NYSE:TRINZ:2026-07-27",
-            "endDate": "2026-12-29",
+            "endDate": "2026-12-30",
             "fromProvider": false
           }
         ]
@@ -1924,13 +1882,13 @@
           {
             "exchange": "NASDAQ",
             "startDate": "2025-11-05",
-            "endDate": "2026-12-29"
+            "endDate": "2026-12-30"
           }
         ],
         "kept": [
           {
             "canonicalId": "tiingo:NASDAQ:VIVK:2026-04-27",
-            "endDate": "2026-12-29",
+            "endDate": "2026-12-30",
             "fromProvider": false
           }
         ]
@@ -2040,13 +1998,13 @@
           {
             "exchange": "NASDAQ",
             "startDate": "2025-11-05",
-            "endDate": "2026-12-29"
+            "endDate": "2026-12-30"
           }
         ],
         "kept": [
           {
             "canonicalId": "tiingo:NASDAQ:WTMA:2026-05-28",
-            "endDate": "2026-12-29",
+            "endDate": "2026-12-30",
             "fromProvider": false
           }
         ]
@@ -2057,7 +2015,7 @@
           {
             "exchange": "NASDAQ",
             "startDate": "2025-11-05",
-            "endDate": "2026-12-29"
+            "endDate": "2026-12-30"
           }
         ],
         "kept": [
@@ -2068,7 +2026,7 @@
           },
           {
             "canonicalId": "tiingo:NASDAQ:XRPN:2026-10-09",
-            "endDate": "2026-12-29",
+            "endDate": "2026-12-30",
             "fromProvider": false
           }
         ]
@@ -2079,7 +2037,7 @@
           {
             "exchange": "NASDAQ",
             "startDate": "2025-11-05",
-            "endDate": "2026-12-29"
+            "endDate": "2026-12-30"
           }
         ],
         "kept": [
@@ -2090,7 +2048,7 @@
           },
           {
             "canonicalId": "tiingo:NASDAQ:XRPNW:2026-10-12",
-            "endDate": "2026-12-29",
+            "endDate": "2026-12-30",
             "fromProvider": false
           }
         ]
@@ -2161,7 +2119,7 @@
     ]
   },
   "exchangeBreakdown": {
-    "NASDAQ": 11290,
+    "NASDAQ": 11292,
     "SHE": 3881,
     "PINK": 20148,
     "OTCGREY": 1584,
@@ -2173,51 +2131,50 @@
     "BATS": 2149,
     "NMFQS": 49870,
     "NYSE ARCA": 1747,
-    "OTCMKTS": 2856,
+    "OTCMKTS": 2859,
     "OTCQB": 477,
     "OTCQX": 208,
     "EXPM": 916,
     "NYSE MKT": 250,
     "OTCCE": 389,
     "OTCD": 45,
-    "AMEX": 370,
-    "UNKNOWN": 281,
+    "AMEX": 369,
+    "UNKNOWN": 283,
     "LSE": 11,
     "NYSE NAT": 3,
-    "BITZYV3": 8,
-    "TXSE": 1
+    "BITZYV3": 8
   },
   "venueBreakdown": {
     "PRIMARY": 25061,
     "NON_US_OR_UNKNOWN": 7480,
-    "OTC": 77094,
-    "UNKNOWN": 281
+    "OTC": 77097,
+    "UNKNOWN": 283
   },
   "activeBreakdown": {
-    "ACTIVE": 63910,
-    "INACTIVE": 46006,
+    "ACTIVE": 63846,
+    "INACTIVE": 46075,
     "UNKNOWN": 0
   },
   "classificationBreakdown": {
-    "CLASSIFIED": 100678,
-    "REVIEW": 9238,
+    "CLASSIFIED": 100681,
+    "REVIEW": 9240,
     "UNKNOWN": 0
   },
   "largestContaminationCategories": [
     {
       "id": "NAME_EVIDENCE_UNAVAILABLE",
       "severity": "HIGH",
-      "count": 109916
+      "count": 109921
     },
     {
       "id": "DUPLICATE_TICKERS",
       "severity": "HIGH",
-      "count": 2362
+      "count": 2363
     },
     {
       "id": "BASELINE_INACTIVE_LISTINGS",
       "severity": "MEDIUM",
-      "count": 592
+      "count": 599
     },
     {
       "id": "BASELINE_WARRANT_CONTAMINATION",
@@ -2246,9 +2203,9 @@
     }
   ],
   "additions": {
-    "total": 128,
+    "total": 127,
     "byExchange": {
-      "NASDAQ": 105,
+      "NASDAQ": 104,
       "NYSE": 15,
       "AMEX": 1,
       "NYSE MKT": 5,
@@ -2274,21 +2231,21 @@
       "2020": 4,
       "2021": 6,
       "2022": 1,
-      "2023": 6,
+      "2023": 7,
       "2024": 5,
       "2025": 5,
-      "2026": 83
+      "2026": 81
     },
     "historyRule": {
       "rule": "select-gate-universe.mjs ruleBasedCandidates(): minHistoryYears = 3",
-      "cutoff": "2023-12-30",
-      "belowRule": 93,
-      "atOrAboveRule": 35,
+      "cutoff": "2023-12-31",
+      "belowRule": 91,
+      "atOrAboveRule": 36,
       "noStartDate": 0,
       "note": "belowRule sind Titel, die das bestehende Universum NICHT wegen ihrer Gattung verfehlt haben, sondern wegen einer Auswahlregel. Diese Klassifikation wendet die Regel auf die Foerderfaehigkeit nicht an - ein Titel von gestern ist eine Aktie. Ob er in ein Momentumuniversum gehoert, ist eine andere Frage und gehoert in die Auswahl, nicht in den Stamm."
     }
   },
-  "newSecuritiesNotInBaseline": 101819,
+  "newSecuritiesNotInBaseline": 101822,
   "providerAggregate": {
     "basis": "COMMITTED_SUMMARY_AGGREGATE",
     "file": "quant/data/market/universe/summary.json",

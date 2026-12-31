@@ -1,18 +1,18 @@
 {
- "generatedAt": "2026-12-30T08:30:54.986Z",
+ "generatedAt": "2026-12-31T08:54:55.224Z",
  "gate": "ELIGIBLE_US_EQUITY",
  "derivedFrom": "quant/data/market/scale/universe-FULL_UNIVERSE.json",
- "derivedFromSha256": "ed60bb22b7b291fed798b8a47c0bf1432bc24ac87b2c007f58bc1e3fa19c3ecd",
+ "derivedFromSha256": "ef41832d93cf8c6721b79a4927b7bae31ad808992d8da095357ac87bf53e8333",
  "version": "us-security-master-1.3.0",
- "today": "2026-12-30",
+ "today": "2026-12-31",
  "method": "PRODUCT_ELIGIBILITY_LAYER",
  "provider": "tiingo",
  "actualSize": 5739,
  "counts": {
-  "ELIGIBLE": 5026,
-  "SEPARATE_CLASS": 680,
-  "REVIEW": 33,
-  "EXCLUDED_NOT_LISTED_HERE": 2098
+  "ELIGIBLE": 5025,
+  "SEPARATE_CLASS": 679,
+  "REVIEW": 35,
+  "EXCLUDED_NOT_LISTED_HERE": 2100
  },
  "note": "Abgeleitet, nicht gepflegt. Die Mitgliedschaft steht in universe-FULL_UNIVERSE.json und bleibt dort vollstaendig. Verdachtsfaelle (REVIEW) sind enthalten und markiert.",
  "securities": [
@@ -9954,7 +9954,7 @@
    "industryStatus": "SOURCE_MISSING",
    "startDate": "1990-03-26",
    "selection": "inheritedFrom:GATE_2000",
-   "productEligibility": "ELIGIBLE"
+   "productEligibility": "REVIEW"
   },
   {
    "securityId": "ref_DWSN",
@@ -26714,7 +26714,7 @@
    "industryStatus": "SOURCE_MISSING",
    "startDate": "1998-06-03",
    "selection": "inheritedFrom:GATE_2000",
-   "productEligibility": "ELIGIBLE"
+   "productEligibility": "REVIEW"
   },
   {
    "securityId": "ref_SENEA",
@@ -48535,26 +48535,6 @@
    "startDate": "2013-04-19",
    "selection": "ruleBased",
    "productEligibility": "ELIGIBLE"
-  },
-  {
-   "securityId": "ref_GCTK",
-   "ticker": "GCTK",
-   "company": null,
-   "exchange": "NASDAQ",
-   "country": "US",
-   "currency": "USD",
-   "assetType": "Stock",
-   "instrumentType": "COMMON_STOCK",
-   "active": true,
-   "providerSymbol": "GCTK",
-   "provider": "tiingo",
-   "sector": null,
-   "sectorStatus": "SOURCE_MISSING",
-   "industry": null,
-   "industryStatus": "SOURCE_MISSING",
-   "startDate": "2013-04-25",
-   "selection": "ruleBased",
-   "productEligibility": "REVIEW"
   },
   {
    "securityId": "ref_AEYE",
@@ -71474,7 +71454,7 @@
    "industryStatus": "SOURCE_MISSING",
    "startDate": "2019-06-20",
    "selection": "ruleBased",
-   "productEligibility": "ELIGIBLE"
+   "productEligibility": "REVIEW"
   },
   {
    "securityId": "ref_PRIF_P_D",
@@ -97477,26 +97457,6 @@
    "productEligibility": "ELIGIBLE"
   },
   {
-   "securityId": "ref_AXG",
-   "ticker": "AXG",
-   "company": null,
-   "exchange": "NASDAQ",
-   "country": "US",
-   "currency": "USD",
-   "assetType": "Stock",
-   "instrumentType": "COMMON_STOCK",
-   "active": true,
-   "providerSymbol": "AXG",
-   "provider": "tiingo",
-   "sector": null,
-   "sectorStatus": "SOURCE_MISSING",
-   "industry": null,
-   "industryStatus": "SOURCE_MISSING",
-   "startDate": "2025-10-09",
-   "selection": "appendedFrom:US_SECURITY_MASTER",
-   "productEligibility": "ELIGIBLE"
-  },
-  {
    "securityId": "ref_AXICY",
    "ticker": "AXICY",
    "company": null,
@@ -111334,7 +111294,7 @@
    "industryStatus": "SOURCE_MISSING",
    "startDate": "2026-02-12",
    "selection": "appendedFrom:US_SECURITY_MASTER",
-   "productEligibility": "SEPARATE_CLASS"
+   "productEligibility": "ELIGIBLE"
   },
   {
    "securityId": "ref_SVCC",
@@ -114787,6 +114747,46 @@
    "instrumentType": "COMMON_STOCK",
    "active": true,
    "providerSymbol": "EIGQ",
+   "provider": "tiingo",
+   "sector": null,
+   "sectorStatus": "SOURCE_MISSING",
+   "industry": null,
+   "industryStatus": "SOURCE_MISSING",
+   "startDate": "2026-12-29",
+   "selection": "appendedFrom:US_SECURITY_MASTER",
+   "productEligibility": "ELIGIBLE"
+  },
+  {
+   "securityId": "ref_AXMVV",
+   "ticker": "AXMVV",
+   "company": null,
+   "exchange": "NASDAQ",
+   "country": "US",
+   "currency": "USD",
+   "assetType": "Stock",
+   "instrumentType": "COMMON_STOCK",
+   "active": true,
+   "providerSymbol": "AXMVV",
+   "provider": "tiingo",
+   "sector": null,
+   "sectorStatus": "SOURCE_MISSING",
+   "industry": null,
+   "industryStatus": "SOURCE_MISSING",
+   "startDate": "2026-12-28",
+   "selection": "appendedFrom:US_SECURITY_MASTER",
+   "productEligibility": "ELIGIBLE"
+  },
+  {
+   "securityId": "ref_FLEXV",
+   "ticker": "FLEXV",
+   "company": null,
+   "exchange": "NASDAQ",
+   "country": "US",
+   "currency": "USD",
+   "assetType": "Stock",
+   "instrumentType": "COMMON_STOCK",
+   "active": true,
+   "providerSymbol": "FLEXV",
    "provider": "tiingo",
    "sector": null,
    "sectorStatus": "SOURCE_MISSING",
