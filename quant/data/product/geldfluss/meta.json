@@ -1,56 +1,39 @@
 {
  "schemaVersion": "geldfluss-1.1.0",
  "method": "geldfluss-m1",
- "generatedAt": "2026-12-30T05:02:07Z",
+ "generatedAt": "2026-12-31T05:01:53Z",
  "source": "SEC EDGAR XBRL (10-K, 20-F, 40-F, 10-Q): Rechenstruktur, Werte und Bezeichnungen der Berichte",
  "shardBy": "core/identity.js#shardKey",
  "rows": "rows/<shardKey>.json",
  "counts": {
-  "universe": 5263,
-  "withCik": 5248,
-  "withFlow": 3650,
-  "skipped": 1598,
-  "unchanged": 5016,
-  "rebuilt": 232,
+  "universe": 5259,
+  "withCik": 5245,
+  "withFlow": 3648,
+  "skipped": 1597,
+  "unchanged": 5012,
+  "rebuilt": 233,
   "errors": 0,
   "deferred": 0,
-  "requests": 5336,
+  "requests": 5353,
   "labelsWithoutGerman": 629,
-  "latestFilings": 5181,
-  "latestFilingsAnnual": 5020,
-  "latestFilingsQuarter": 4187
+  "latestFilings": 5178,
+  "latestFilingsAnnual": 5018,
+  "latestFilingsQuarter": 4183
  },
  "validation": {
   "mode": "SEC-Frames",
-  "referenceValues": 83755,
+  "referenceValues": 83772,
   "tolerance": 0.02,
-  "removed": 2,
-  "mismatches": {
-   "JOB": {
-    "end": "2025-09-30",
-    "art": "Umsatz",
-    "wert": 84686000,
-    "sec": [
-     96504000
-    ]
-   },
-   "TMS": {
-    "end": "2025-12-31",
-    "art": "Umsatz",
-    "wert": 8200259,
-    "sec": [
-     471567000
-    ]
-   }
-  }
+  "removed": 0,
+  "mismatches": {}
  },
  "skippedReasons": {
-  "keine Jahreswerte nach US-GAAP (z. B. IFRS-Bericht)": 546,
+  "keine Jahreswerte nach US-GAAP (z. B. IFRS-Bericht)": 547,
   "Abgleich mit der SEC: Ergebnis weicht ab": 310,
-  "Abgleich mit der SEC: Umsatz weicht ab": 254,
-  "kein Jahresbericht (10-K, 20-F, 40-F)": 228,
-  "keine Jahreswerte (kein 10-K nach US-GAAP)": 115,
-  "keine Berechnungsstruktur im Bericht": 78,
+  "Abgleich mit der SEC: Umsatz weicht ab": 253,
+  "kein Jahresbericht (10-K, 20-F, 40-F)": 227,
+  "keine Jahreswerte (kein 10-K nach US-GAAP)": 114,
+  "keine Berechnungsstruktur im Bericht": 79,
   "Einnahmenseite nur als Zwischensumme berichtet": 51,
   "Abgleich mit der SEC: kein Jahr pruefbar": 16
  },
@@ -646,10 +629,6 @@
     "K2": "0001437749-24-018602",
     "Q": "0001437749-26-034936"
    }
-  },
-  "AMSS": {
-   "grund": "kein Jahresbericht (10-K, 20-F, 40-F)",
-   "basis": {}
   },
   "AMST": {
    "grund": "Abgleich mit der SEC: Ergebnis weicht ab",
@@ -3459,6 +3438,13 @@
     "K2": "0001410578-24-002064"
    }
   },
+  "ESOA": {
+   "grund": "keine Berechnungsstruktur im Bericht",
+   "basis": {
+    "K0": "0001104659-26-136969",
+    "K2": "0001410578-24-002104"
+   }
+  },
   "ESQ": {
    "grund": "Abgleich mit der SEC: kein Jahr pruefbar",
    "basis": {
@@ -5656,13 +5642,6 @@
     "K0": "0001372514-26-000024",
     "K2": "0001372514-24-000026",
     "Q": "0001372514-26-000092"
-   }
-  },
-  "KRAQ": {
-   "grund": "keine Jahreswerte (kein 10-K nach US-GAAP)",
-   "basis": {
-    "K0": "0001140361-26-012031",
-    "Q": "0001140361-26-044237"
    }
   },
   "KRKR": {
@@ -9334,8 +9313,8 @@
   "SRL": {
    "grund": "keine Jahreswerte nach US-GAAP (z. B. IFRS-Bericht)",
    "basis": {
-    "K0": "0001410578-25-001054",
-    "K2": "0001410578-23-000795"
+    "K0": "0001104659-26-141737",
+    "K2": "0001410578-24-000552"
    }
   },
   "SRRK": {
@@ -10038,6 +10017,13 @@
    "grund": "keine Jahreswerte nach US-GAAP (z. B. IFRS-Bericht)",
    "basis": {
     "K0": "0002035304-26-000047"
+   }
+  },
+  "TTE": {
+   "grund": "keine Jahreswerte nach US-GAAP (z. B. IFRS-Bericht)",
+   "basis": {
+    "K0": "0001104659-26-035876",
+    "K2": "0001104659-24-040994"
    }
   },
   "TTEC": {
@@ -10856,14 +10842,6 @@
    "basis": {
     "K0": "0001193125-26-157849",
     "K2": "0001193125-24-098519"
-   }
-  },
-  "XPON": {
-   "grund": "Abgleich mit der SEC: Umsatz weicht ab",
-   "basis": {
-    "K0": "0001903596-26-000075",
-    "K2": "0001903596-24-000170",
-    "Q": "0001903596-26-000436"
    }
   },
   "XRTX": {
