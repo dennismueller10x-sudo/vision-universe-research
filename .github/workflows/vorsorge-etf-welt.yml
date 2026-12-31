@@ -49,10 +49,22 @@ jobs:
         with:
           node-version: '22'
       - name: ESMA FIRDS
+        # Faellt das ESMA-Register aus, haengen daran sonst auch alle Tageskurse: dann gilt das Verzeichnis des letzten
+        # erfolgreichen Laufs auf main, hoechstens 16 Tage alt (rueckfallOk). Der Stand steht als esmaStand in liste.json.
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/u"
-          node scripts/vorsorge/ucits-universe.mjs --out "$RUNNER_TEMP/u/universe.json"
+          if ! node scripts/vorsorge/ucits-universe.mjs --out "$RUNNER_TEMP/u/universe.json"; then
+            for id in $(gh run list -R "$GITHUB_REPOSITORY" -w vorsorge-etf-welt.yml -b main --status success -L 5 --json databaseId --jq '.[].databaseId'); do
+              D="$RUNNER_TEMP/alt/$id"
+              if gh run download "$id" -R "$GITHUB_REPOSITORY" -n etf-welt-universum -D "$D" && node scripts/vorsorge/ucits-universe.mjs --pruefe "$D/universe.json"; then
+                cp "$D/universe.json" "$RUNNER_TEMP/u/universe.json"; echo "::warning::ESMA nicht erreichbar, Verzeichnis aus Lauf $id"; break
+              fi
+            done
+            [ -f "$RUNNER_TEMP/u/universe.json" ] || { echo "::error::ESMA nicht erreichbar und kein brauchbares frueheres Verzeichnis"; exit 1; }
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: etf-welt-universum
