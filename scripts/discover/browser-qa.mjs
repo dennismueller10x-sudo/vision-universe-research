@@ -179,9 +179,9 @@ for(const width of (engine==='webkit'?[390]:[320,390,1440]))for(const colorSchem
   const nav=page.locator('vu-navigation');
   // Menue (Mockup N3): Raster der Produkte, darunter die Unterseiten der aktuellen Welt.
   const destinations=await nav.locator('.here-links a').evaluateAll(nodes=>nodes.map(n=>({label:n.textContent.trim(),href:n.getAttribute('href')})));
-  assert.deepEqual(destinations.map(x=>x.label),['Übersicht','Themen','Strategien','Swipen','Suchen','Märkte','Watchlist','Alle Reihen']);
-  assert.deepEqual(destinations.map(x=>x.href),['/discover/#/','/discover/#/welten','/discover/#/strategien','/discover/#/einzeln/US_REAL','/discover/#/suche','/discover/#/maerkte','/discover/#/watchlist','/discover/#/reihen']);
-  assert.equal(await nav.locator('.tile[data-group="discover"]').getAttribute('href'),'/discover/#/');
+  assert.deepEqual(destinations.map(x=>x.label),['Start','Übersicht','Themen','Strategien','Swipen','Suchen','Märkte','Watchlist','Alle Reihen']);
+  assert.deepEqual(destinations.map(x=>x.href),['/willkommen/bereich/#/discover','/discover/#/','/discover/#/welten','/discover/#/strategien','/discover/#/einzeln/US_REAL','/discover/#/suche','/discover/#/maerkte','/discover/#/watchlist','/discover/#/reihen']);
+  assert.equal(await nav.locator('.tile[data-group="discover"]').getAttribute('href'),'/willkommen/bereich/#/discover'); // Titelseite (Owner 31.12.2026)
   assert.equal(await nav.locator('a[href="/discover-v2/"]').count(),0);
   /* Gemeinsame Shell (Redesign C01): links die Welt (Discover), rechts „i“, Datenstand, Suche und Mein Bereich (atlas = rechtester Knopf); das
      globale Menue „Dein Universe“ oeffnet der runde Universe-Knopf in der Mitte des Docks (#vu-dock). */
@@ -245,7 +245,7 @@ for(const width of (engine==='webkit'?[390]:[320,390,1440]))for(const colorSchem
   assert.equal(head.name,'Discover');assert(head.area,'Bereich unter dem Modulnamen fehlt');assert(!head.strip&&!head.inTabs,'Reiter noch sichtbar: '+JSON.stringify(head));assert(head.grid,'„Ich“ oben rechts fehlt');
   await page.locator('vu-navigation').locator('button.world').click();await page.waitForTimeout(500);
   const areas=await page.evaluate(()=>[...document.querySelector('vu-navigation').shadowRoot.querySelectorAll('.areas-list a')].map(a=>({label:a.querySelector('span').textContent.trim(),current:a.getAttribute('aria-current'),w:a.getBoundingClientRect().width,h:a.getBoundingClientRect().height})));
-  assert.deepEqual(areas.map(a=>a.label),['Start','Swipen','Themen','Strategien','Suchen','Märkte','Watchlist','Alle Reihen'],'Bereiche: '+areas.map(a=>a.label).join(' | '));
+  assert.deepEqual(areas.map(a=>a.label),['Start','Übersicht','Swipen','Themen','Strategien','Suchen','Märkte','Watchlist','Alle Reihen'],'Bereiche: '+areas.map(a=>a.label).join(' | '));
   assert.equal(areas.filter(a=>a.current==='page').length,1,'Current route not identified');assert(areas.every(a=>a.w>=44&&a.h>=44),'Bereiche kleiner als 44px');
   await page.keyboard.press('Escape');await page.waitForTimeout(400);
   assert.equal(state.position,'fixed');const gap=state.height-state.box.bottom;assert(gap>=6&&gap<=24,'Product dock must float just above the viewport edge: '+gap);assert(state.labels.every(i=>i.width>=44&&i.height>=44),'Dock targets smaller than 44px');assert(state.paddingBottom>=0);
