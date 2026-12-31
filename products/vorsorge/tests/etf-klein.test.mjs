@@ -49,6 +49,8 @@ test("KL-7 Index hinter Puffer-ETFs nur bei eindeutigem Namen", () => {
   assert.equal(basisIndex("iShares US Large Cap Max Buffer Sep UCITS ETF"), "sp500");
   assert.equal(basisIndex("First Trust Vest Nasdaq-100® Moderate Buffer UCITS ETF - March"), "nasdaq100");
   assert.equal(basisIndex("Nasdaq 100 Covered Call UCITS ETF"), "nasdaq100");
+  assert.equal(basisIndex("L&G DAX Daily 2x Short UCITS ETF - EUR Thes."), "dax");
+  assert.equal(basisIndex("L&G FTSE 100 Leveraged (Daily 2x) UCITS ETF - GBP Thes."), "ftse100");
   for (const n of ["Fidelity Global Equity Dynamic Buffer UCITS ETF", "BNP Paribas Easy European Equity Buffer June", "iShares Core S&P 500 UCITS ETF", null]) assert.equal(basisIndex(n), null);
 });
 

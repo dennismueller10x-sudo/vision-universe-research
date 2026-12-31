@@ -78,7 +78,7 @@ test("ES-8 Puffer-ETF zeigt den Index dahinter mit Hinweis, ohne Quant-Wert und 
   const x = ES.modell({ ...A, n: "iShares US Large Cap Max Buffer Sep UCITS ETF", q: null, qc: null }, { ...d(), h: null, hsrc: B.i, hart: "basis" }, d(), L, F), h = sauber(alles(x));
   assert.match(h, /hält Optionen oder Tauschgeschäfte auf einen Index statt einzelner Aktien/);
   for (const t of ["Index mit 1.200 Aktien", "Index dahinter", "Der Index hinter", "Tauschgeschäfte auf diesen Index"]) assert.ok(ES.seite(x, {}).includes(t), t);
-  assert.match(ES.analyse(x), /folgt über Optionen oder Tauschgeschäfte einem Index mit/);
+  assert.match(ES.analyse(x), /bezieht sich über Optionen oder Tauschgeschäfte auf einen Index mit/);
   assert.doesNotMatch(h, /bündelt|data-es-s="(quant|wert)"/);
   const leer = { ...d(), h: null, la: null, se: null, fx: null, mu: null, top10: null };
   assert.match(ES.seite(ES.modell({ ...A, hn: null, q: null }, leer, null, L, F), {}), /Für diesen ETF liegt keine Positionsliste vor/);
