@@ -372,10 +372,6 @@
     ui.addEventListener('touchend', letGo); ui.addEventListener('touchcancel', letGo);
     paint();
   }
-  /* „Daten & Hinweise“ am Seitenende: der freigegebene Hinweis aus assets/legal-notices.json (VUUI.legal), unverändert. */
-  function openNotes() {
-    pop({ id: 'wk-notes-pop', cls: 'wk-pop', title: 'Daten & Hinweise', body: U().legal('footer') + '<a class="wk-btn wk-btn--ol wk-tap" href="/infos/#quellen">Datenquellen und Methodik</a>' });
-  }
 
   /* ---------- Vollbild-Ansicht der Highlights ---------- */
   var view = null;
@@ -612,7 +608,6 @@
     });
     doc.getElementById('wk-all').onclick = openAll;
     doc.getElementById('wk-news').onclick = openNews;
-    doc.getElementById('wk-notes').onclick = openNotes;
     flash();
     var films = doc.getElementById('wk-highlights');
     getJSON(STORIES).then(function (c) { stories = c; renderFilms(films); }).catch(function () { films.closest('section').hidden = true; });

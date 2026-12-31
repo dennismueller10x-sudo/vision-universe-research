@@ -12,7 +12,7 @@ on:
       marketing_version:
         description: "Versionsnummer, nie niedriger als app/ci/ios-version-min.txt"
         required: true
-        default: "0.2.3"
+        default: "0.2.4"
       preflight_only:
         description: "Nur Vorpruefung (Geheimnisse, Zertifikat, Profil, Umgebungsfreigabe). Kein Build, kein Upload."
         type: boolean

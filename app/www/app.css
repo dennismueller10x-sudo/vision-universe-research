@@ -1,12 +1,12 @@
 :root{--bg:#fff;--fg:#111827;--muted:#6b7280;--line:#e5e7eb;--accent:#0b5fff;--bad:#b42318;--bar:#fff}
 *{box-sizing:border-box}
-html,body{height:100%;margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+html,body{height:100%;margin:0;overscroll-behavior:none;background:var(--bg);color:var(--fg);font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;-webkit-text-size-adjust:100%}
 body{display:flex;flex-direction:column;overflow:hidden;padding-top:env(safe-area-inset-top)}
 #views{flex:1;min-height:0;position:relative}
 .view{position:absolute;inset:0}
 .view[hidden]{display:none}
 .frame-view iframe{width:100%;height:100%;border:0;display:block;background:var(--bg)}
-.panel{overflow:auto;padding:16px max(16px,env(safe-area-inset-left)) 24px max(16px,env(safe-area-inset-right));-webkit-overflow-scrolling:touch}
+.panel{overflow:auto;overscroll-behavior:none;padding:16px max(16px,env(safe-area-inset-left)) 24px max(16px,env(safe-area-inset-right));-webkit-overflow-scrolling:touch}
 h1{font-size:1.4rem;margin:.2em 0 .6em}
 .muted{color:var(--muted)}.small{font-size:.85rem}
 .banner{background:#fef3c7;color:#78350f;padding:8px 16px;font-size:.9rem;text-align:center}
@@ -27,7 +27,13 @@ button.secondary{background:transparent;color:var(--accent);border:1px solid var
 .native #tabs{display:none}
 .native .view{bottom:max(0px,calc(env(safe-area-inset-bottom) - 14px))}
 .native .view.panel{bottom:0;padding-bottom:max(24px,env(safe-area-inset-bottom))}
-#v-einstieg{overflow:hidden auto;background:#fff}.native #v-einstieg{bottom:0}
+/* Einstieg (Owner 30.12.2026): genau so hoch wie der Platz unter der Statusleiste. Der body hält sie schon frei; 100svh und ein zweiter
+   Rand oben machten den Startbildschirm höher als das Display, der untere Knopf war abgeschnitten. */
+#v-einstieg{overflow:hidden auto;overscroll-behavior:none;background:#fff}.native #v-einstieg{bottom:0}
+#v-einstieg .es{min-height:100%}
+#v-einstieg .es,#v-einstieg .es-start,#v-einstieg.view .es-tour{height:100%}
+#v-einstieg .es-start{min-height:480px}#v-einstieg .es-tour{min-height:460px}
+#v-einstieg .es-start .es-hd{padding-top:0}#v-einstieg .es-top{padding-top:10px}
 .panel .back{margin:0 0 12px}
 
 /* Native Anmeldemaske: Gestaltung der Web-Anmeldung (Limettengruen #c8f531, schwarze Schrift, grosse Knoepfe), aber nativ (Strang AA) */

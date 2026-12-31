@@ -86,14 +86,14 @@ test('Videos: versionierter Name, Rezept im Studio, hoechstens 6 MB',()=>{
 const visibleText=(html,code)=>[html.replace(/<script[\s\S]*?<\/script>|<!--[\s\S]*?-->|<[^>]+>/g,' '),...(code.replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm,'').match(/'[^'\n]*'/g)||[])].join(' ');
 test('Home: Aufbau des Prototyps, alle Bereiche erreichbar',()=>{
   const html=read('willkommen/index.html'),code=read('willkommen/app.js');
-  const order=['id="wk-stage"','id="wk-hero-play"','id="wk-all"','id="wk-goal"','id="wk-products"','id="wk-watch"','id="wk-highlights"','id="wk-groups"','id="wk-news"','id="wk-notes"'].map(x=>html.indexOf(x));
+  const order=['id="wk-stage"','id="wk-hero-play"','id="wk-all"','id="wk-goal"','id="wk-products"','id="wk-watch"','id="wk-highlights"','id="wk-groups"','id="wk-news"'].map(x=>html.indexOf(x));
   assert(order.every((v,i)=>v>0&&(!i||v>order[i-1])),'Reihenfolge der Abschnitte');
   for(const part of ['/assets/vu-ui.css?v=vu-ui-1.4.0','/assets/vu-ui.js?v=vu-ui-1.4.0','href="/mein-dashboard/"','href="/willkommen/start/"','id="wk-flash"'])assert(html.includes(part),part);
   const main=html.slice(html.indexOf('<main'),html.indexOf('</main>'));
   assert(!/style="/.test(main)&&!/\son[a-z]+=/.test(main),'keine Inline-Styles und -Handler im Inhalt');
   assert.equal((html.match(/<h1/g)||[]).length,1);
   // gemeinsame Bausteine statt eigener: Fenster, Logo, Hinweis; Aktien öffnen das Vorschau-Fenster des Rahmens und tragen einen normalen Link
-  for(const part of ['U().popup(','pop({','U().closeSheet(','U().logo(','U().legal('])assert(code.includes(part),part);
+  for(const part of ['U().popup(','pop({','U().closeSheet(','U().logo('])assert(code.includes(part),part);
   assert(code.includes('data-vu-stock="')&&code.includes('data-vu-stock-name="')&&code.includes('class="wk-st wk-tap" href="'));
   // 13 Bereiche, jeder in genau einer Gruppe; die Bühne zeigt eine Auswahl davon
   const ids=W.GROUPS.flatMap(g=>g.areas);
@@ -107,10 +107,12 @@ test('Home: Aufbau des Prototyps, alle Bereiche erreichbar',()=>{
   assert(!/A\.(post|patch)\(/.test(code)&&!/sessionStorage/.test(code),'schreibt nichts ins Konto');
 });
 
-test('Home: Leitsatz ohne Renditeversprechen, mit Risikohinweis',()=>{
+test('Home: Leitsatz ohne Renditeversprechen, Risikohinweis nur im Menü',()=>{
   const html=read('willkommen/index.html');
   assert.match(html,/<h1>Mach mehr aus deinem Vermögen\.<\/h1>/);
-  assert.match(html,/Keine Anlageberatung\. Aktien können bis zum Totalverlust fallen\./);
+  // Owner 30.12.2026: keine rechtlichen Hinweise am Seitenende; der Satz steht im Menü „Rechtliches & Infos“
+  assert.doesNotMatch(html,/Anlageberatung|Totalverlust|Daten &amp; Hinweise/);
+  assert.match(read('assets/site-navigation.js'),/Keine Anlageberatung[^"]*Aktien können bis zum Totalverlust fallen\./);
   const text=visibleText(html,read('willkommen/app.js')).toLowerCase();
   for(const word of ['mehr rendite','bessere rendite','mehr gewinn','schlage den markt','geld verdienen','garantiert','sicher reich'])assert(!text.includes(word),word);
 });
