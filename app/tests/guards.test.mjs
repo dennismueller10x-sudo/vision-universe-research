@@ -77,10 +77,14 @@ test('Gate-Hygiene: nur App-Pfade und ausdruecklich freigegebene Integrationen',
     'scripts/home/einstieg.mjs', 'willkommen/config/hinweis.json',
     // Verweis „Neu bei Vision Universe“ am Seitenende entfernt (Owner-Auftrag 31.12.2026).
     'willkommen/app.css',
+    // Titelseite je Bereich (Owner-Auftrag 31.12.2026).
+    'willkommen/bereich/index.html', 'willkommen/bereich/app.css', 'willkommen/bereich/app.js', 'willkommen/bereich/bereiche.js', 'willkommen/tests/bereich.test.mjs',
+    'scripts/quality/a11y-axe-qa.mjs', 'scripts/discover/browser-qa.mjs', 'scripts/technical/world/browser-qa.mjs', 'scripts/technical/elliott-home/browser-qa.mjs', 'scripts/vu2/browser-qa.mjs', '.github/workflows/ci.yml', 'docs/quality/ui-protection-revisions/titelseiten-site-navigation-js.json', 'docs/quality/ui-protection-revisions/titelseiten-scripts-vu2-browser-qa-mjs.json',
     'supabase/migrations/20261106000400_mobile_push.sql', 'supabase/tests/15_mobile_push.sql']);
   // Handybilder des Einstiegs, mit der neuen Leiste neu aufgenommen (Owner-Auftrag 29.12.2026); die App packt sie ein.
   for (const b of ['discover', 'screener', 'aktie', 'fundamental', 'supertrader', 'hedgefonds', 'plan', 'foerderung']) for (const m of ['', '-hell']) approved.add(`assets/einstieg/${b}${m}.webp`);
-  const bad = files.filter(f => !approved.has(f) && !/^(app\/|docs\/architecture\/ADR-00[4-9]|docs\/mobile\/|docs\/handover\/)/.test(f));
+  // Bildschirme der Titelseiten: nur Aufnahmen der eigenen App (welche genau, prüft willkommen/tests/bereich.test.mjs)
+  const bad = files.filter(f => !approved.has(f) && !/^assets\/bereich\/[a-z]+-\d(-hell)?\.webp$/.test(f) && !/^(app\/|docs\/architecture\/ADR-00[4-9]|docs\/mobile\/|docs\/handover\/)/.test(f));
   assert.deepEqual(bad, []);
 });
 

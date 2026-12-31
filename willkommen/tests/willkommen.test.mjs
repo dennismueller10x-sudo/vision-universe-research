@@ -101,7 +101,10 @@ test('Home: Aufbau des Prototyps, alle Bereiche erreichbar',()=>{
   assert.equal(ids.length,13);assert.deepEqual([...ids].sort(),Object.keys(W.AREAS).sort());
   assert.equal(W.STAGE.length,6);for(const id of W.STAGE)assert(W.AREAS[id],id);
   assert.match(W.AREAS.elliott.kurz,/Experimentell/);assert.match(W.AREAS.elliott.text,/Experimentell/);
-  for(const href of ['/insights/','/news/','/academy/'])assert(code.includes("'"+href+"'"),href);
+  assert(code.includes("'/news/'"));
+  // Jeder Bereich öffnet seine Titelseite (Owner 31.12.2026, willkommen/bereich/)
+  assert(code.includes("BEREICH = '/willkommen/bereich/#/'"));
+  for(const link of ["BEREICH + 'insights'","BEREICH + 'academy'","BEREICH + id"])assert(code.includes(link),link);
   // dieselben Konto-Aufrufe wie bisher
   const calls=[...code.matchAll(/A\.get\('([^']+)'/g)].map(m=>m[1]).sort();
   assert.deepEqual([...new Set(calls)],['/v1/me','/v1/session','/v1/watchlist']);

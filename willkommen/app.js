@@ -9,7 +9,7 @@
 (function (global) {
   'use strict';
   var BRIEFING = '/willkommen/config/marktbriefing.json', BRIEFING_BASE = 'https://www.visionuniverse.de/marktbriefing/';
-  var STORIES = '/willkommen/config/stories.json', HINWEIS = '/willkommen/config/hinweis.json', HINWEIS_KEY = 'vu-home-hinweis-v1', BILD = '/assets/einstieg/';
+  var STORIES = '/willkommen/config/stories.json', HINWEIS = '/willkommen/config/hinweis.json', HINWEIS_KEY = 'vu-home-hinweis-v1', BILD = '/assets/einstieg/', BEREICH = '/willkommen/bereich/#/'; // Titelseite je Bereich (willkommen/bereich/)
   var SEEN_KEY = 'vu-welcome-seen-v1', WATCH_KEY = 'vu-home-watch-v1', ICONS = '/assets/product-icons.svg#';
   var MIN_S = 15, MAX_S = 45;
 
@@ -240,7 +240,7 @@
     rail.insertAdjacentHTML('beforeend', STAGE.map(function (id) {
       var a = AREAS[id];
       return '<div class="wk-slide" role="group" aria-label="' + esc(a.name) + '"><div class="wk-dev">' + phone(id) + '</div><div class="wk-say"><p class="wk-kick">' + glyph(id) + esc(groupOf(id).name) + '</p><h2>' + esc(a.titel || a.name) + '</h2><p class="wk-lead">' + esc(a.kurz) + '</p>' +
-        '<div class="wk-act"><a class="wk-btn wk-tap" href="' + esc(a.href) + '">Öffnen</a>' + (a.video ? '<button class="wk-btn wk-btn--g wk-tap" type="button" data-story="' + esc(a.video) + '">' + PLAY + 'Video</button>' : '') + '</div></div></div>';
+        '<div class="wk-act"><a class="wk-btn wk-tap" href="' + BEREICH + id + '">Öffnen</a>' + (a.video ? '<button class="wk-btn wk-btn--g wk-tap" type="button" data-story="' + esc(a.video) + '">' + PLAY + 'Video</button>' : '') + '</div></div></div>';
     }).join(''));
     var n = rail.children.length, dots = doc.getElementById('wk-dots'), at = 0, timer = 0;
     dots.innerHTML = Array.from({ length: n }, function (_, i) { return '<button type="button" data-wk-dot="' + i + '" aria-label="Bild ' + (i + 1) + ' von ' + n + '"' + (i ? '' : ' aria-current="true"') + '><i></i></button>'; }).join('');
@@ -261,34 +261,19 @@
     }, 6500);
   }
   function renderAreas() {
-    var tile = function (id) { return '<li><button class="wk-app wk-tap" type="button" aria-haspopup="dialog" data-area="' + id + '"><span>' + glyph(id) + '</span>' + esc(AREAS[id].name) + '</button></li>'; };
+    var tile = function (id) { return '<li><a class="wk-app wk-tap" href="' + BEREICH + id + '"><span>' + glyph(id) + '</span>' + esc(AREAS[id].name) + '</a></li>'; };
     var link = function (name, href, svg) { return '<li><a class="wk-app wk-tap" href="' + href + '"><span>' + svg + '</span>' + name + '</a></li>'; };
-    doc.getElementById('wk-products').innerHTML = '<ul class="wk-apps">' + GROUPS.map(function (g) { return g.areas.map(tile).join(''); }).join('') + link('Insights', '/insights/', glyph('insights')) + link('News', '/news/', ZEITUNG) + link('Academy', '/academy/', ACADEMY) + '</ul>';
+    doc.getElementById('wk-products').innerHTML = '<ul class="wk-apps">' + GROUPS.map(function (g) { return g.areas.map(tile).join(''); }).join('') + link('Insights', BEREICH + 'insights', glyph('insights')) + link('News', '/news/', ZEITUNG) + link('Academy', BEREICH + 'academy', ACADEMY) + '</ul>';
     doc.getElementById('wk-groups').innerHTML = GROUPS.map(function (g) {
       return '<section aria-labelledby="wk-g-' + g.id + '"><div class="wk-sh"><h2 id="wk-g-' + g.id + '">' + esc(g.name) + '</h2><small>' + (g.areas.length > 1 ? g.areas.length + ' Werkzeuge' : 'Altersvorsorge') + '</small></div><div class="wk-rail wk-tools' + (g.areas.length > 1 ? '' : ' wk-tools--1') + '">' + g.areas.map(function (id) {
-        return '<div class="wk-tool"><button class="wk-tool-o wk-tap" type="button" aria-haspopup="dialog" data-area="' + id + '"><span class="wk-tool-t">' + glyph(id) + '<b>' + esc(AREAS[id].name) + '</b><small>' + esc(AREAS[id].kurz) + '</small></span>' + phone(id) + '</button>' + subs(AREAS[id]) + '</div>';
+        return '<div class="wk-tool"><a class="wk-tool-o wk-tap" href="' + BEREICH + id + '"><span class="wk-tool-t">' + glyph(id) + '<b>' + esc(AREAS[id].name) + '</b><small>' + esc(AREAS[id].kurz) + '</small></span>' + phone(id) + '</a>' + subs(AREAS[id]) + '</div>';
       }).join('') + '</div></section>';
     }).join('');
   }
-  /* Ein Werkzeug im Fenster: Frage, Bild, direkte Wege, Video, Öffnen. */
-  function openArea(id) {
-    var a = AREAS[id], el;
-    if (!a) return;
-    el = pop({ id: 'wk-area-pop', cls: 'wk-pop', title: a.name, body: '<h3 class="wk-p-h">' + esc(a.frage) + '</h3><p class="wk-p-t">' + esc(a.text) + '</p><div class="wk-p-pic">' + phone(id) + '</div><h4 class="wk-p-d">Direkt zu</h4>' + subs(a) +
-      '<div class="wk-p-act">' + (a.video ? '<button class="wk-btn wk-btn--g wk-tap" type="button" data-video="' + esc(a.video) + '">' + PLAY + 'In 30 Sekunden erklärt</button>' : '') + '<a class="wk-btn wk-tap" href="' + esc(a.href) + '">' + esc(a.name) + ' öffnen</a></div>' });
-    if (el) el.addEventListener('click', function (e) { var b = e.target.closest('[data-video]'); if (b) afterClose(el, function () { openStory(b.dataset.video); }); });
-  }
   function openAll() {
     pop({ id: 'wk-all-pop', cls: 'wk-pop', title: 'Was kann die App?', body: GROUPS.map(function (g) {
-      return '<h3 class="wk-p-d">' + esc(g.name) + '</h3><ul class="wk-all">' + g.areas.map(function (id) { var a = AREAS[id]; return '<li><a href="' + esc(a.href) + '"><span class="wk-all-i">' + glyph(id) + '</span><span><b>' + esc(a.frage) + '</b><small>' + esc(a.name) + '</small></span>' + CHEV + '</a></li>'; }).join('') + '</ul>';
+      return '<h3 class="wk-p-d">' + esc(g.name) + '</h3><ul class="wk-all">' + g.areas.map(function (id) { var a = AREAS[id]; return '<li><a href="' + BEREICH + id + '"><span class="wk-all-i">' + glyph(id) + '</span><span><b>' + esc(a.frage) + '</b><small>' + esc(a.name) + '</small></span>' + CHEV + '</a></li>'; }).join('') + '</ul>';
     }).join('') });
-  }
-  /* Fenster schließen und erst weitermachen, wenn sein Verlaufseintrag wirklich weg ist; sonst nähme history.back() das nächste Fenster mit. */
-  function afterClose(el, next) {
-    var ran = false, run = function () { if (ran) return; ran = true; global.removeEventListener('popstate', later); next(); }, later = function () { setTimeout(run, 0); };
-    global.addEventListener('popstate', later);
-    U().closeSheet(el);
-    setTimeout(run, 400);
   }
   function renderFilms(host) {
     host.innerHTML = stories.stories.filter(function (s) { return s.id !== 'start'; }).map(function (s) {
@@ -615,9 +600,8 @@
     }).catch(function () {});
     if (global.VUNavigation) global.VUNavigation.dock({});
     doc.getElementById('wk-main').addEventListener('click', function (e) {
-      var b = e.target.closest('[data-area],[data-story]');
-      if (!b) return;
-      if (b.dataset.area) openArea(b.dataset.area); else if (stories) openStory(b.dataset.story, b);
+      var b = e.target.closest('[data-story]');
+      if (b && stories) openStory(b.dataset.story, b);
     });
     doc.getElementById('wk-all').onclick = openAll;
     flash();
