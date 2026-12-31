@@ -1017,9 +1017,9 @@
       "cik": "0001805521",
       "name": "FARADAY FUTURE INTELLIGENT ELECTRIC INC.",
       "sic": "3711",
-      "rawFacts": 7005,
-      "mappedFacts": 1815,
-      "unmappedFacts": 5232,
+      "rawFacts": 7765,
+      "mappedFacts": 2051,
+      "unmappedFacts": 5786,
       "calendarYears": 6,
       "industry": null,
       "industryMetrics": {},
@@ -1029,14 +1029,14 @@
       ],
       "status": "INGESTED",
       "annualPeriods": 7,
-      "quarterlyPeriods": 27,
+      "quarterlyPeriods": 28,
       "firstPeriodEnd": "2019-12-31",
-      "lastPeriodEnd": "2026-06-30",
+      "lastPeriodEnd": "2026-09-30",
       "historyYears": 6.0,
       "metrics": {
         "capital_expenditures": {
           "annualPeriods": 6,
-          "quarterlyPeriods": 23,
+          "quarterlyPeriods": 24,
           "firstAvailablePeriod": "2020-12-31",
           "lastAvailablePeriod": "2025-12-31",
           "historyYears": 5.0
@@ -1050,7 +1050,7 @@
         },
         "free_cash_flow": {
           "annualPeriods": 6,
-          "quarterlyPeriods": 23,
+          "quarterlyPeriods": 24,
           "firstAvailablePeriod": "2020-12-31",
           "lastAvailablePeriod": "2025-12-31",
           "historyYears": 5.0,
@@ -1062,60 +1062,60 @@
           ]
         },
         "long_term_debt": {
-          "annualPeriods": 0,
-          "quarterlyPeriods": 0,
-          "firstAvailablePeriod": null,
-          "lastAvailablePeriod": null,
-          "historyYears": 0.0
+          "annualPeriods": 3,
+          "quarterlyPeriods": 8,
+          "firstAvailablePeriod": "2020-12-31",
+          "lastAvailablePeriod": "2022-12-31",
+          "historyYears": 2.0
         },
         "net_income": {
           "annualPeriods": 6,
-          "quarterlyPeriods": 24,
+          "quarterlyPeriods": 25,
           "firstAvailablePeriod": "2020-12-31",
           "lastAvailablePeriod": "2025-12-31",
           "historyYears": 5.0
         },
         "operating_cash_flow": {
           "annualPeriods": 6,
-          "quarterlyPeriods": 23,
+          "quarterlyPeriods": 24,
           "firstAvailablePeriod": "2020-12-31",
           "lastAvailablePeriod": "2025-12-31",
           "historyYears": 5.0
         },
         "revenue": {
           "annualPeriods": 4,
-          "quarterlyPeriods": 17,
+          "quarterlyPeriods": 18,
           "firstAvailablePeriod": "2022-12-31",
           "lastAvailablePeriod": "2025-12-31",
           "historyYears": 3.0
         },
         "short_term_debt": {
-          "annualPeriods": 0,
-          "quarterlyPeriods": 0,
-          "firstAvailablePeriod": null,
-          "lastAvailablePeriod": null,
-          "historyYears": 0.0
+          "annualPeriods": 3,
+          "quarterlyPeriods": 8,
+          "firstAvailablePeriod": "2020-12-31",
+          "lastAvailablePeriod": "2022-12-31",
+          "historyYears": 2.0
         },
         "stockholders_equity": {
           "annualPeriods": 7,
-          "quarterlyPeriods": 27,
+          "quarterlyPeriods": 28,
           "firstAvailablePeriod": "2019-12-31",
           "lastAvailablePeriod": "2025-12-31",
           "historyYears": 6.0
         },
         "total_assets": {
           "annualPeriods": 6,
-          "quarterlyPeriods": 24,
+          "quarterlyPeriods": 25,
           "firstAvailablePeriod": "2020-12-31",
           "lastAvailablePeriod": "2025-12-31",
           "historyYears": 5.0
         },
         "total_debt": {
-          "annualPeriods": 0,
-          "quarterlyPeriods": 0,
-          "firstAvailablePeriod": null,
-          "lastAvailablePeriod": null,
-          "historyYears": 0.0,
+          "annualPeriods": 3,
+          "quarterlyPeriods": 8,
+          "firstAvailablePeriod": "2020-12-31",
+          "lastAvailablePeriod": "2022-12-31",
+          "historyYears": 2.0,
           "derivedFrom": [
             [
               "total_debt"
@@ -1128,47 +1128,48 @@
         }
       },
       "quality": {
-        "HIGH": 164,
-        "MEDIUM": 11
+        "HIGH": 187,
+        "MEDIUM": 16
       },
       "pit": {
         "state": "PIT_READY",
-        "datableValues": 175,
-        "resolvedValues": 175
+        "datableValues": 203,
+        "resolvedValues": 203
       },
       "qualitySummary": {
-        "rules_version": "1.0.0",
-        "total": 5455,
+        "rules_version": "1.1.0",
+        "total": 6039,
         "by_severity": {
-          "INFO": 5232,
-          "WARNING": 223
+          "INFO": 5786,
+          "WARNING": 253
         },
         "by_code": {
-          "CONCEPT_DISAGREEMENT": 119,
+          "CONCEPT_DISAGREEMENT": 145,
           "PERIOD_MISMATCH": 4,
-          "RESTATEMENT_CONFLICT": 64,
+          "RESTATEMENT_CONFLICT": 68,
           "UNEXPECTED_DURATION": 36,
-          "UNKNOWN_CONCEPT": 5232
+          "UNKNOWN_CONCEPT": 5786
         }
       },
       "latestFiling": {
-        "accession": "0001628280-26-056740",
-        "filing_date": "2026-08-13",
-        "form": "10-Q",
-        "periodic_filings": 30
+        "accession": "0001628280-26-081509",
+        "filing_date": "2026-12-30",
+        "form": "10-K/A",
+        "periodic_filings": 32,
+        "acceptance_datetime": "2026-12-30T22:20:43.000Z"
       },
       "versions": {
         "normalization_schema": "1.0.0",
-        "normalization_logic": "1.9.0",
-        "formula": "1.2.0",
+        "normalization_logic": "1.20.0",
+        "formula": "1.6.0",
         "provider_adapter": "sec-edgar-1.0.0",
-        "quality_rules": "1.0.0",
+        "quality_rules": "1.1.0",
         "metric_registry": {
           "schema_version": 1,
-          "mapping_version": "1.5.0"
+          "mapping_version": "1.13.0"
         }
       },
-      "sourceDigest": "8de7137fda5fa8d1b5cb67d9ea5728fed209af5c250b43ed44a324cbb92d8274",
+      "sourceDigest": "afebe7b2379d7bc0180281eec4d712d8b70919234aefaa4d160be3899e6f6b10",
       "issuerId": "iss_cik_0001805521"
     }
   ]
