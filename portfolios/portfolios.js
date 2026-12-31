@@ -8,7 +8,7 @@
    und keine Depot-Wertentwicklung nach. Eine Depot-Wertentwicklung erscheint nur, wenn der
    Export sie selbst führt (Quant: nav mit performance.state = PUBLISHED; KI: nav). Je Position
    steht die Veränderung seit Aufnahme (Schluss laut Export gegen Aufnahmekurs), wie auf
-   /quant/musterdepots/ und im Supertrader-Reiter. Rückgerechnete Werte zeigt nur „Bericht plus Kurs“ (portfolios/bericht-kurs.js,
+   /quant/musterdepots/ und im Supertrader-Reiter. Rückgerechnete Werte zeigt nur „Bilanz-Depot“ (portfolios/bericht-kurs.js,
    Owner-Freigabe 28.12.2026), mit allen Pflichtangaben.
 
      /portfolios/                     alle Depots als Kacheln
@@ -46,7 +46,7 @@
   };
   var BK = root.VUBerichtKurs || (typeof require === "function" ? require("./bericht-kurs.js") : null);
   var GROUPS = [
-    { id: "bericht", label: "Bericht", title: "Bericht plus Kurs", lead: "Starke Geschäftsberichte, die der Kurs bestätigt. Einmal im Monat nach fester Regel." },
+    { id: "bericht", label: "Bilanz", title: "Bilanz-Depot", lead: "Starke Geschäftsberichte, die der Kurs bestätigt. Einmal im Monat nach fester Regel." },
     { id: "supertrader", label: "Supertrader", title: "Supertrader-Musterdepots", lead: "Methoden bekannter Trader, streng nach Regel gerechnet, mit Aufnahme und Ungültig-Marke je Position." },
     { id: "quant", label: "Quant", title: "Quant-Musterdepots", lead: "Fünf Faktor-Profile, einmal im Monat nach Regel umgeschichtet." },
     { id: "ki", label: "KI", title: "KI-Depots", lead: "Zwei Depots, die eine KI nach fester Regel zusammenstellt, mit Begründung je Titel." }
@@ -553,7 +553,7 @@
       var list = all.filter(function (d) { return d.group === x.id; });
       if (!list.length && !g && x.id === "bericht") return "";
       if (!list.length) return sh(x.label, { hid: "pf-g-" + x.id }) + '<div class="pfp-px">' + U.blank("Das Laden hat gerade nicht geklappt. Die Seite versucht es von selbst noch einmal.", { verdict: false }) + "</div>";
-      if (x.id === "bericht") return sh("Neu: Bericht plus Kurs", { hid: "pf-g-bericht", href: "#/bericht", link: "Öffnen" }) + BK.teaser(list[0].doc, { esc: esc });
+      if (x.id === "bericht") return sh("Neu: Bilanz-Depot", { hid: "pf-g-bericht", href: "#/bericht", link: "Öffnen" }) + BK.teaser(list[0].doc, { esc: esc });
       /* Block „Musterdepots“ aus #supertrader: eine Kachel mit den Plätzen je Depot; Tipp öffnet das Fenster der Gruppe. */
       var seats = '<div class="pfp-px"><button type="button" class="pfp-tile pfp-tap pfp-dep" aria-haspopup="dialog" data-pf-pop="pf-t-g-' + x.id + '" data-pf-pop-title="' + esc(x.title) + '" aria-label="' + esc(x.title + ": belegte Plätze je Depot öffnen") + '">' + list.map(function (d) { return depRow(d, false); }).join("") + "</button></div>" + groupSheet(x, list);
       if (g) return sh("Plätze je Depot", { hid: "pf-g-" + x.id, right: "Rechenmodell" }) + seats + sh(list.length === 1 ? "Das Depot" : "Alle " + list.length + " Depots") + '<div class="pfp-px pfp-stack">' + list.map(card).join("") + "</div>";
@@ -584,7 +584,7 @@
   function warten(ms) { return new Promise(function (ok) { root.setTimeout(ok, ms); }); }
   /* Während einer Auslieferung fehlt eine Datei manchmal für einen Moment (Befund 29.12.2026): sofort noch einmal, danach im Hintergrund weiter. */
   function holen(path) { return getJSON(path).catch(function () { return warten(800).then(function () { return getJSON(path); }); }); }
-  /* Dasselbe für die Darstellung des Bericht-Depots: fehlt das Skript, wird es nachgeladen. */
+  /* Dasselbe für die Darstellung des Bilanz-Depots: fehlt das Skript, wird es nachgeladen. */
   function darstellung() {
     if (BK) return Promise.resolve();
     return new Promise(function (ok) { var s = root.document.createElement("script"); s.src = "/portfolios/bericht-kurs.js"; s.onload = s.onerror = function () { BK = root.VUBerichtKurs || null; ok(); }; root.document.head.appendChild(s); });

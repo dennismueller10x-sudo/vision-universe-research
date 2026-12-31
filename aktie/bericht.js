@@ -70,8 +70,8 @@
   /** Letzte Karte: Score und Weg zum Musterdepot. Der KI-Hinweis (KI-Verordnung Art. 50) steht nur hier, nicht mehr unter jeder Karte (Owner 29.12.2026). */
   function schluss(r, name) {
     var x = r.score, s = x ? x.score[x.score.length - 1] : null, d = x && Array.isArray(x.depot) ? x.depot : null;
-    return '<section class="gb-ka li" aria-label="Musterdepot"><div class="gb-in"><div class="gb-ke">Vom Bericht zum Musterdepot</div>' + (Number.isFinite(s) ? '<span class="gb-za">' + s + "<small>von 100</small></span><h3>Bilanz-Score von " + esc(name) + "</h3>" : '<h3 class="xl">Welche Berichte sind gerade stark?</h3>') +
-      "<p>" + (d ? (d[1] ? "Gerade nicht im Musterdepot, zuletzt dabei bis " + monat(d[1]) + "." : "Im Musterdepot dabei seit " + monat(d[0]) + ".") : s === null ? "Unser Musterdepot nimmt Aktien mit starkem Bericht auf, wenn der Kurs mitzieht." : "Diese Aktie war noch nicht im Musterdepot.") + '</p><a class="gb-or" href="/portfolios/#/bericht">Zum Musterdepot</a>' +
+    return '<section class="gb-ka li" aria-label="Musterdepot"><div class="gb-in"><div class="gb-ke">Vom Bericht zum Bilanz-Depot</div>' + (Number.isFinite(s) ? '<span class="gb-za">' + s + "<small>von 100</small></span><h3>Bilanz-Score von " + esc(name) + "</h3>" : '<h3 class="xl">Welche Berichte sind gerade stark?</h3>') +
+      "<p>" + (d ? (d[1] ? "Gerade nicht im Bilanz-Depot, zuletzt dabei bis " + monat(d[1]) + "." : "Im Bilanz-Depot dabei seit " + monat(d[0]) + ".") : s === null ? "Unser Bilanz-Depot nimmt Aktien mit starkem Bericht auf, wenn der Kurs mitzieht." : "Diese Aktie war noch nicht im Bilanz-Depot.") + '</p><a class="gb-or" href="/portfolios/#/bericht">Zum Bilanz-Depot</a>' +
       '<p class="gb-hin">Mit KI zusammengefasst. Keine Empfehlung.</p></div></section>';
   }
   function dialog(r, name) {

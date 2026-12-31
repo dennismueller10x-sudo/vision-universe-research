@@ -39,7 +39,7 @@
     hedgefonds: { name: 'Hedgefonds', href: '/hedgefonds/', frage: 'Was haben große Fonds gemeldet?', text: 'Große Investoren müssen ihre US-Aktien jedes Quartal melden. Hier kannst du nachsehen.', kurz: 'Was große Investoren gemeldet haben.', video: 'hedgefonds',
       sub: [['Investoren', '/hedgefonds/#/investoren'], ['Aktien', '/hedgefonds/#/aktien'], ['Datenbank', '/hedgefonds/#/datenbank'], ['Gruppen-Käufe', '/hedgefonds/#/gruppen-kaeufe']] },
     portfolios: { name: 'Portfolios', href: '/portfolios/', frage: 'Halten Musterdepots ihre Regeln?', text: 'Depots ohne echtes Geld, die streng nach Regeln arbeiten. So siehst du eine Methode im Alltag.', kurz: 'Musterdepots, die streng nach Regeln arbeiten.', video: 'score',
-      sub: [['Supertrader', '/portfolios/#/supertrader'], ['Quant', '/portfolios/#/quant'], ['KI-Depots', '/portfolios/#/ki'], ['Bericht plus Kurs', '/portfolios/#/bericht']] },
+      sub: [['Supertrader', '/portfolios/#/supertrader'], ['Quant', '/portfolios/#/quant'], ['KI-Depots', '/portfolios/#/ki'], ['Bilanz-Depot', '/portfolios/#/bericht']] },
     vorsorge: { name: 'Vorsorge', href: '/vorsorge/#/', bild: 'plan', frage: 'Reicht das später für mich?', text: 'Sparplan, ETFs und Altersvorsorgedepot. Du rechnest mit deinen eigenen Zahlen.', kurz: 'Sparrate, ETFs und staatliche Förderung mit deinen Zahlen durchrechnen.', video: 'vorsorge',
       sub: [['Planer', '/vorsorge/#/plan'], ['ETFs', '/vorsorge/#/etfs'], ['Förderung', '/vorsorge/#/foerderung'], ['Portfolio', '/vorsorge/#/portfolio'], ['Vergleichen', '/vorsorge/#/vergleichen'], ['Wissen', '/vorsorge/#/wissen']] }
   };
