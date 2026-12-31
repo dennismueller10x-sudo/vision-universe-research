@@ -33,7 +33,7 @@ test('the former dock places of every product start with the product name, never
     ['screener', ['Screener','Filter','Treffer','Gespeichert']],
     ['supertrader', ['Supertrader','Methoden','Treffer','Forschung']],
     ['hedgefonds', ['Hedgefonds','Investoren','Aktien','Gruppen-Käufe']],
-    ['portfolios', ['Portfolios','Bericht','Supertrader','Quant','KI']], /* Owner 28.12.2026: Musterdepot „Bericht plus Kurs“ als eigener Reiter vorn */
+    ['portfolios', ['Portfolios','Bilanz','Supertrader','Quant','KI']], /* Owner 28.12.2026: Musterdepot „Bilanz-Depot“ als eigener Reiter vorn */
     ['mein', ['Mein Bereich','Ich','Gespeichert','Konto']] /* Reiter „Ich“ = „Ich“ oben rechts (vorher „Watchlist“) */
   ]);
   for (const p of PRODUCTS) {
@@ -124,7 +124,7 @@ test('product tabs: former dock places first, then the remaining entries of the 
   assert.deepEqual(labels('elliott'), ['Elliott','Zählbar','Neu','Suche','Aufwärts','Abwärts']);
   assert.deepEqual(labels('screener'), ['Screener','Filter','Treffer','Gespeichert','Watchlist']);
   assert.deepEqual(labels('vorsorge'), ['Vorsorge','Planer','ETFs','Portfolio','ETF-Screener','Mein Mix','Vergleichen','Förderung','Veränderungen','Wissen']);
-  assert.deepEqual(labels('portfolios'), ['Portfolios','Bericht','Supertrader','Quant','KI']);
+  assert.deepEqual(labels('portfolios'), ['Portfolios','Bilanz','Supertrader','Quant','KI']);
   assert.deepEqual(labels('mein'), ['Mein Bereich','Ich','Gespeichert','Konto']);
   const key = href => { const u = new URL(href, 'https://x'); return u.pathname + u.search + (/^#\/?$/.test(u.hash) ? '' : u.hash); };
   for (const p of PRODUCTS) {

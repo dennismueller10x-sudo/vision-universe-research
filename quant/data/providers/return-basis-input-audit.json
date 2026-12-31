@@ -1,6 +1,6 @@
 {
  "schemaVersion": "return-basis-input-audit-1.0.0",
- "generatedAt": "2026-12-31T08:05:40.000Z",
+ "generatedAt": "2026-12-31T09:25:48.000Z",
  "versions": {
   "audit_logic": "1.0.0"
  },
@@ -10,24 +10,24 @@
  "scopeNote": "Gelesen wurde der wiederhergestellte kanonische Barstore.",
  "counters": {
   "CANONICAL_PRODUCT_UNIVERSE": 5739,
-  "CANONICAL_HISTORY_UNIVERSE": 5738,
-  "RAW_CLOSE_AVAILABLE": 5738,
-  "SPLIT_FACTOR_AVAILABLE": 5738,
-  "DIVIDEND_COLUMN_AVAILABLE": 5738,
+  "CANONICAL_HISTORY_UNIVERSE": 5736,
+  "RAW_CLOSE_AVAILABLE": 5736,
+  "SPLIT_FACTOR_AVAILABLE": 5736,
+  "DIVIDEND_COLUMN_AVAILABLE": 5736,
   "DIVIDEND_EVENTS_AVAILABLE": 2882,
-  "ADJUSTED_CLOSE_AVAILABLE": 5738,
-  "TRADING_DATES_AVAILABLE": 5738,
-  "ADJUSTMENT_STATUS_PRESENT": 5738,
-  "RETURN_BASIS_IDENTIFIABLE_UNIVERSE": 5738
+  "ADJUSTED_CLOSE_AVAILABLE": 5736,
+  "TRADING_DATES_AVAILABLE": 5736,
+  "ADJUSTMENT_STATUS_PRESENT": 5736,
+  "RETURN_BASIS_IDENTIFIABLE_UNIVERSE": 5736
  },
  "bySource": {
-  "CANONICAL_STORE": 5738
+  "CANONICAL_STORE": 5736
  },
  "byAdjustmentStatus": {
-  "adjusted": 5738
+  "adjusted": 5736
  },
  "exclusions": {
-  "NO_SERIES": 1
+  "NO_SERIES": 3
  },
  "identifiableBySector": {
   "Technology": 18,
@@ -39,7 +39,7 @@
   "Energy": 8,
   "Utilities": 7,
   "Real Estate": 8,
-  "(unclassified)": 5638
+  "(unclassified)": 5636
  },
  "series": [
   {
@@ -29151,18 +29151,6 @@
    "to": "2026-12-30",
    "dividendEvents": 14,
    "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_GCTK",
-   "ticker": "GCTK",
-   "sector": "(unclassified)",
-   "bars": 3416,
-   "from": "2013-04-25",
-   "to": "2026-12-30",
-   "dividendEvents": 0,
-   "splitEvents": 6,
    "adjustmentStatus": "adjusted",
    "source": "CANONICAL_STORE"
   },
@@ -58515,18 +58503,6 @@
    "to": "2026-12-30",
    "dividendEvents": 0,
    "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_AXG",
-   "ticker": "AXG",
-   "sector": "(unclassified)",
-   "bars": 308,
-   "from": "2025-10-09",
-   "to": "2026-12-30",
-   "dividendEvents": 0,
-   "splitEvents": 1,
    "adjustmentStatus": "adjusted",
    "source": "CANONICAL_STORE"
   },

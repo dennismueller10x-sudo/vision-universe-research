@@ -1,9 +1,9 @@
 {
  "schemaVersion": "decision-intelligence-1.0.0",
- "generatedAt": "2026-12-31T08:46:18.390Z",
+ "generatedAt": "2026-12-31T09:59:54.726Z",
  "asOf": "2026-12-30",
  "measures": {
-  "RADAR_EVENTS_TOTAL": 845,
+  "RADAR_EVENTS_TOTAL": 843,
   "RADAR_EVENTS_BY_TYPE": {
    "SETUP_CONFIRMED": 5,
    "SETUP_NEW": 34,
@@ -16,7 +16,7 @@
    "RISK_RISING": 42,
    "SETUP_WEAKENED": 77,
    "SETUP_INVALIDATED": 0,
-   "STRATEGY_MATCH_LOST": 64,
+   "STRATEGY_MATCH_LOST": 62,
    "MOMENTUM_DETERIORATED": 135,
    "TREND_DOWN": 117,
    "EVIDENCE_CHANGED": 0
@@ -27,32 +27,32 @@
   "BACKTEST_ELIGIBLE_RULES": 97,
   "BACKTEST_WITHHELD_RULES": 83,
   "HISTORICAL_REPLAY_COVERAGE": {
-   "universe": 5306,
-   "covered": 5022,
-   "available": 4022,
+   "universe": 5304,
+   "covered": 5021,
+   "available": 4021,
    "sufficient": {
-    "m1": 1928,
-    "m3": 1847,
-    "m6": 1792,
-    "m12": 1716
+    "m1": 1927,
+    "m3": 1846,
+    "m6": 1791,
+    "m12": 1715
    },
    "broad": {
     "m6": 654
    },
    "reasons": {
-    "NOT_COVERED": 284,
+    "NOT_COVERED": 283,
     "NO_PRICE_CONDITION_TODAY": 963,
     "NO_COMPARABLE_CASE": 37
    }
   },
   "WATCHLIST_TRACKABLE_TITLES": 5251,
-  "ALERT_READY_EVENTS": 845
+  "ALERT_READY_EVENTS": 843
  },
  "criteria": [
   {
    "question": "welche Aktien heute interessant werden",
    "pass": true,
-   "measured": "735 Karten aus 845 Ereignissen"
+   "measured": "734 Karten aus 843 Ereignissen"
   },
   {
    "question": "warum",
@@ -77,7 +77,7 @@
   {
    "question": "was historisch bei derselben Lage geschah",
    "pass": true,
-   "measured": "1792 Titel mit ≥ 10 abgeschlossenen 6-Monats-Fällen"
+   "measured": "1791 Titel mit ≥ 10 abgeschlossenen 6-Monats-Fällen"
   },
   {
    "question": "wie belastbar diese Evidenz ist",

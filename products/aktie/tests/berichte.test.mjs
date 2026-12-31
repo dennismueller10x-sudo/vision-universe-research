@@ -37,7 +37,7 @@ test("Datei je Firma: Reihenfolge nach Gewicht, Balken nur in den ersten drei Pu
   assert.equal((h.match(/Mit KI zusammengefasst/g) || []).length, 1, "KI-Hinweis nur auf der letzten Karte"); assert.ok(h.indexOf("Mit KI zusammengefasst") > h.lastIndexOf('class="gb-ka '));
   assert.match(h, /href="\/portfolios\/#\/bericht"/); assert.doesNotMatch(h, /US-Börsenaufsicht/);
   const mit = (depot) => View.dialog({ ...r, score: { score: [90, 96], ...(depot ? { depot } : {}) } }, "Test");
-  assert.match(mit(["2026-08-31", null]), /Im Musterdepot dabei seit August 2026/); assert.match(mit(["2024-08-30", "2026-11-30"]), /zuletzt dabei bis November 2026/); assert.match(mit(), /noch nicht im Musterdepot/);
+  assert.match(mit(["2026-08-31", null]), /Im Bilanz-Depot dabei seit August 2026/); assert.match(mit(["2024-08-30", "2026-11-30"]), /zuletzt dabei bis November 2026/); assert.match(mit(), /noch nicht im Bilanz-Depot/);
   assert.match(View.tile(r), /4 Punkte/); assert.match(View.tile(r), /data-ak-bericht/); assert.doesNotMatch(View.tile(r), /24,1/, "Bild ohne Zahl (Owner 28.12.2026)");
 });
 test("Balken direkt an der Aussage (übrige Firmen) gelten nach derselben Regel", () => {
