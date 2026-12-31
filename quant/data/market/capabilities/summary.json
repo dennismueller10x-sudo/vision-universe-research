@@ -1,6 +1,6 @@
 {
   "version": "capability-matrix-1.0.0",
-  "generatedAt": "2026-12-31T08:55:18.051Z",
+  "generatedAt": "2026-12-31T18:47:09.740Z",
   "master": {
     "file": "quant/data/market/security-master/eligibility.json",
     "version": "us-security-master-1.3.0",
@@ -11,8 +11,8 @@
   "sources": {
     "ingestStatus": "2026-12-31T07:20:14.633Z",
     "factors": "2026-12-31T07:21:07.886Z",
-    "intradaySession": "2026-12-30",
-    "discover": "2026-12-31T07:22:24.272Z"
+    "intradaySession": "2026-12-31",
+    "discover": "2026-12-31T08:59:28.997Z"
   },
   "counts": {
     "companyMasterTotal": 7839,
@@ -23,8 +23,8 @@
     "marketDataFetched": 5737,
     "historicalAvailable": 5374,
     "historicalQualityAccepted": 5736,
-    "intradayAvailable": 4742,
-    "liveCapable": 1805,
+    "intradayAvailable": 1772,
+    "liveCapable": 1772,
     "factorEligible": 5670,
     "fundamentals": 5260,
     "fundamentals10y": 2290,
@@ -36,8 +36,7 @@
     "providerMappingsMissing": 2
   },
   "gapReasons": {
-    "NOT_IN_LIVE_SCOPE": 2937,
-    "NO_IEX_BARS": 988,
+    "NO_INTRADAY_SNAPSHOT": 3929,
     "NO_STOCK_PAGE": 484,
     "NOT_CONSUMER_INSTRUMENT:PREFERRED": 409,
     "NO_FUNDAMENTALS:NO_CIK": 359,
@@ -45,8 +44,8 @@
     "NO_FUNDAMENTALS:NOT_IN_COMPANYFACTS": 120,
     "NO_DISCOVER_CARD": 72,
     "NO_FACTOR_ROW:FAIL": 66,
+    "NO_IEX_BARS": 38,
     "INACTIVE": 29,
-    "NO_INTRADAY_SNAPSHOT": 9,
     "NAME_MISSING": 8,
     "NOT_TRADING:DATA_QUALITY_REVIEW": 7,
     "NO_COMPACT_SERIES": 5,
