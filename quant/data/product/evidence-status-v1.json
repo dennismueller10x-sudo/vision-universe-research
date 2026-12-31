@@ -1,6 +1,6 @@
 {
  "schemaVersion": "evidence-status-1.0.0",
- "generatedAt": "2026-12-30T10:44:18.625Z",
+ "generatedAt": "2026-12-31T08:46:17.185Z",
  "kinds": [
   {
    "id": "HISTORICAL_REPLAY",
@@ -35,7 +35,7 @@
     "outOfSample": "nicht anwendbar - beschreibt, prüft keine Regel"
    },
    "coverage": {
-    "universe": 5305,
+    "universe": 5306,
     "covered": 5022,
     "available": 4022,
     "sufficient": {
@@ -48,7 +48,7 @@
      "m6": 654
     },
     "reasons": {
-     "NOT_COVERED": 283,
+     "NOT_COVERED": 284,
      "NO_PRICE_CONDITION_TODAY": 963,
      "NO_COMPARABLE_CASE": 37
     }
@@ -81,7 +81,7 @@
     "sample": 926429,
     "period": [
      "1992-01-31",
-     "2026-12-28"
+     "2026-12-29"
     ],
     "costs": {
      "roundTripBps": 20,
@@ -116,7 +116,7 @@
      "id": "SURVIVORSHIP",
      "label": "Dekotierte Titel mit Kurshistorie, Überlebenden-Kontrolle",
      "required": "Kontrolle aktiv",
-     "measured": "227 Titel mit Historie, Kontrolle nicht aktiv",
+     "measured": "224 Titel mit Historie, Kontrolle nicht aktiv",
      "state": "FAIL"
     },
     {
@@ -169,7 +169,7 @@
      "id": "PIT",
      "label": "Stände unverändert (contentHash)",
      "required": "bestanden",
-     "measured": "64 von 64 geprüft",
+     "measured": "65 von 65 geprüft",
      "state": "PASS"
     },
     {
@@ -183,14 +183,14 @@
      "id": "HISTORYDATES",
      "label": "veröffentlichte Stichtage",
      "required": "120",
-     "measured": "64",
+     "measured": "65",
      "state": "FAIL"
     },
     {
      "id": "HISTORYSPAN",
      "label": "Spanne der Historie",
      "required": "180 Tage",
-     "measured": "110 Tage",
+     "measured": "111 Tage",
      "state": "FAIL"
     },
     {
@@ -337,7 +337,7 @@
    "setupRules": 9
   },
   "HISTORICAL_REPLAY_COVERAGE": {
-   "universe": 5305,
+   "universe": 5306,
    "covered": 5022,
    "available": 4022,
    "sufficient": {
@@ -350,7 +350,7 @@
     "m6": 654
    },
    "reasons": {
-    "NOT_COVERED": 283,
+    "NOT_COVERED": 284,
     "NO_PRICE_CONDITION_TODAY": 963,
     "NO_COMPARABLE_CASE": 37
    }
