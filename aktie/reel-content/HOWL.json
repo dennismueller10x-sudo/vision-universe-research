@@ -1,42 +1,35 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "HOWL",
-  "stand": "2026-12-09",
+  "stand": "2026-12-30",
   "datenstand": "2026-09-30",
-  "hook": "Aus Werewolf soll bald eine ganz andere Firma werden: *Ambros*.",
-  "satz": "Werewolf Therapeutics entwickelt Krebs-Immunmittel, die sich erst im Tumor einschalten, und will mit Ambros Therapeutics verschmelzen.",
-  "karte": "Krebs-Biotech vor einer Fusion",
+  "hook": "Werewolf heißt jetzt *Ambros* – und forscht an etwas ganz anderem.",
+  "satz": "Ambros Therapeutics hieß bis Dezember 2026 Werewolf Therapeutics (HOWL), testet Neridronat gegen das Schmerzsyndrom CRPS und handelt nun als AMBX.",
+  "karte": "Biotech gegen ein Schmerzsyndrom",
   "bausteine": [
-    { "icon": "flask", "name": "Krebsforschung" },
-    { "icon": "key", "name": "Lizenzen" },
-    { "icon": "users", "name": "Fusion" }
+    { "icon": "flask", "name": "Neridronat" },
+    { "icon": "users", "name": "Phase 3" },
+    { "icon": "key", "name": "Lizenz" }
   ],
-  "schaetzfrage": {
-    "frage": "Wie viel Prozent der fusionierten Firma sollen die bisherigen Werewolf-Aktionäre halten?",
-    "antwort": 6,
-    "einheit": "%",
-    "text": "Laut Quartalsbericht rund 6,4 %. Etwa 72,0 % gehen an die Ambros-Eigner, 21,6 % an neue Geldgeber."
-  },
+  "schaetzfrage": { "frage": "Wie viel Prozent der neuen Firma Ambros gehören den früheren Werewolf-Aktionären?", "antwort": 8, "einheit": "%", "text": "Rund 8,2 % laut Firma (voll verwässert). Etwa 71,0 % halten die früheren Ambros-Eigner, 20,8 % die neuen Geldgeber." },
   "staerken": [
-    { "icon": "flask", "titel": "Schalter im Tumor", "kurz": "Wirkstoff wird erst im Tumor aktiv.", "text": "Das Mittel WTX-124 bringt den Immunbotenstoff IL-2 in den Körper, soll aber erst im Tumor aktiv werden, um Nebenwirkungen zu verringern." },
-    { "icon": "coin", "titel": "Programme verkauft", "kurz": "Geld von Jazz und Merck KGaA.", "text": "2026 verkaufte Werewolf Programme an Jazz Pharmaceuticals und Merck KGaA. Von Jazz kamen 2026 vorab 21,0 Mio. $." },
-    { "icon": "wallet", "titel": "Neues Kapital geplant", "kurz": "150 Mio. $ für die neue Firma.", "text": "Mit der Fusion sollen Investoren 150 Mio. $ einbringen. Die neue Firma Ambros testet Neridronat gegen das Schmerzsyndrom CRPS in Phase 3." }
+    { "icon": "flask", "titel": "Studie in Phase 3", "kurz": "Ergebnisse laut Firma 2028.", "text": "Neridronat gegen CRPS Typ 1 wird in der Phase-3-Studie CRPS-RISE geprüft. Die FDA hat den Wirkstoff als Durchbruchstherapie eingestuft. In Italien ist er zugelassen." },
+    { "icon": "wallet", "titel": "Gefüllte Kasse", "kurz": "Rund 250 Mio. $ nach der Fusion.", "text": "Am 28.12.2026 hatte Ambros laut vorläufiger Schätzung rund 250 Mio. $, inklusive 150 Mio. $ von Investoren. Laut Firma reicht das bis ins zweite Halbjahr 2029." },
+    { "icon": "lock", "titel": "Schutz bis 2045", "kurz": "Patent auf die Auswahl der Patienten.", "text": "Laut Firma läuft ein Patent zur Patientenauswahl bis 2045. Dazu kämen bei Zulassung sieben Jahre Exklusivität als Mittel gegen eine seltene Krankheit." }
   ],
   "risiken": [
-    { "icon": "cal", "titel": "Fusion nicht sicher", "kurz": "Abstimmung am 17. Dezember 2026.", "text": "Die Fusion braucht die Zustimmung der Aktionäre (Sondersitzung am 17.12.2026) und weitere Bedingungen. Das frische Kapital fließt erst kurz vor dem Abschluss." },
-    { "icon": "wallet", "titel": "Knappe Kasse", "kurz": "Geld reicht keine 12 Monate.", "text": "Ende September 2026 lagen 41,9 Mio. $ in der Kasse. Laut Quartalsbericht reicht das nicht für zwölf Monate. Ohne Fusion bräuchte Werewolf neues Kapital." },
-    { "icon": "pct", "titel": "Kleiner Anteil", "kurz": "Rund 6,4 % für Altaktionäre.", "text": "Die bisherigen Werewolf-Aktionäre sollen nur rund 6,4 % der neuen Firma halten. Der Anteil kann sich mit dem Barbestand bei Abschluss ändern." }
+    { "icon": "cal", "titel": "Noch nicht zugelassen", "kurz": "Kein Produkt in den USA.", "text": "Neridronat ist in den USA nicht zugelassen. Zwei Phase-3-Studien von Grünenthal mit anders ausgewählten Patienten wurden nach einer Zwischenprüfung abgebrochen." },
+    { "icon": "wallet", "titel": "Verluste", "kurz": "Minus 30,4 Mio. $ in 9 Monaten 2026.", "text": "Ambros verlor von Januar bis September 2026 30,4 Mio. $ (Vorjahr: 18,7 Mio. $). Umsatz gibt es noch nicht; laut Firma folgen weitere Verluste." },
+    { "icon": "key", "titel": "Abhängig vom Lizenzgeber", "kurz": "Wirkstoff und Ware von Abiogen.", "text": "Ambros hat Neridronat für USA, Kanada und Mexiko von Abiogen aus Italien lizenziert. Abiogen stellt die Ware her und erhält eine Umsatzbeteiligung." }
   ],
-  "quiz": {
-    "frage": "Unter welchem Kürzel soll die fusionierte Firma handeln?",
-    "optionen": ["WOLF", "AMBX", "HOWL2"],
-    "richtig": 1,
-    "text": "Nach der Fusion soll die Firma Ambros Therapeutics heißen und an der Nasdaq als AMBX gehandelt werden."
-  },
+  "quiz": { "frage": "Unter welchem Kürzel handelt die fusionierte Firma seit 29.12.2026?", "optionen": ["WOLF", "AMBX", "HOWL2"], "richtig": 1, "text": "Seit dem 29.12.2026 heißt die Firma Ambros Therapeutics und handelt an der Nasdaq als AMBX." },
+  "zuletzt": [
+    { "datum": "2026-12-28", "art": "uebernahme", "text": "Fusion vollzogen: Werewolf Therapeutics (HOWL) heißt nun Ambros Therapeutics (AMBX). Zuvor wurden je 16 Aktien zu einer zusammengelegt.", "beleg": [0, 1] }
+  ],
   "belege": [
-    { "titel": "Werewolf und Ambros Therapeutics: Fusionsvertrag und Privatplatzierung über 150 Mio. $", "url": "https://finviz.com/news/384484/werewolf-therapeutics-and-ambros-therapeutics-announce-merger-agreement-and-concurrent-oversubscribed-150-million-private-placement", "abgerufen": "2026-12-07" },
-    { "titel": "Werewolf Therapeutics: Ergebnisse zweites Quartal 2026", "url": "https://investors.werewolftx.com/news-releases/news-release-details/werewolf-therapeutics-reports-second-quarter-2026-financial", "abgerufen": "2026-12-07" },
-    { "titel": "Werewolf: Barmittel reichen keine 12 Monate (drittes Quartal 2026)", "url": "https://www.panabee.com/news/werewolf-therapeutics-earnings-q3-2026", "abgerufen": "2026-12-07" },
-    { "titel": "Werewolf Therapeutics: Quartalsbericht 30.09.2026 (10-Q: Jazz 21,0 Mio. $, Privatplatzierung 150,0 Mio. $)", "url": "https://www.sec.gov/Archives/edgar/data/1785530/000178553026000022/howl-20260930.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Ambros Therapeutics: Form 8-K zum Vollzug der Fusion mit Werewolf (Form 8-K, 29.12.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1785530/000119312526513492/d215333d8k.htm", "abgerufen": "2026-12-30" },
+    { "titel": "Ambros Therapeutics: Mitteilung zum Abschluss der Fusion (Anlage 99.1 zum Form 8-K, 29.12.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1785530/000119312526513492/d215333dex991.htm", "abgerufen": "2026-12-30" },
+    { "titel": "Ambros Therapeutics: Firmenpräsentation Dezember 2026 (Anlage 99.3 zum Form 8-K, 29.12.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1785530/000119312526513492/d215333dex993.htm", "abgerufen": "2026-12-30" },
+    { "titel": "Ambros Therapeutics: Abschluss zum 30.09.2026 (Anlage 99.4 zum Form 8-K, 29.12.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1785530/000119312526513492/d215333dex994.htm", "abgerufen": "2026-12-30" }
   ]
 }
