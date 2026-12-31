@@ -9,7 +9,7 @@
 (function (global) {
   'use strict';
   var BRIEFING = '/willkommen/config/marktbriefing.json', BRIEFING_BASE = 'https://www.visionuniverse.de/marktbriefing/';
-  var STORIES = '/willkommen/config/stories.json', NEWS = '/willkommen/config/news.json', BILD = '/assets/einstieg/';
+  var STORIES = '/willkommen/config/stories.json', BILD = '/assets/einstieg/';
   var SEEN_KEY = 'vu-welcome-seen-v1', WATCH_KEY = 'vu-home-watch-v1', ICONS = '/assets/product-icons.svg#';
   var MIN_S = 15, MAX_S = 45;
 
@@ -284,20 +284,6 @@
     paintSeen();
   }
 
-  function newsItem(item, tag) {
-    var li = h(tag || 'li', 'wk-news-item' + (item.pinned ? ' is-pinned' : '')), head = h('p', 'wk-news-meta'), time = h('time', '', formatDate(item.date));
-    time.dateTime = item.date; head.append(h('span', 'wk-news-tag', item.tag || 'Vision Universe'), h('span', 'wk-news-dot', '·'), time);
-    li.append(head, h('h3', '', item.title), h('p', 'wk-news-text', item.text));
-    if (item.link) { var a = h('a', 'wk-news-link', item.link.label + ' →'); a.href = item.link.href; li.appendChild(a); }
-    return li;
-  }
-  function openNews() {
-    getJSON(NEWS).then(function (c) {
-      var list = h('ol', 'wk-sheet-list');
-      sortNews(c.items).forEach(function (item) { list.appendChild(newsItem(item)); });
-      pop({ id: 'wk-news-pop', cls: 'wk-pop', title: 'Neu bei Vision Universe', body: list });
-    }).catch(function () { pop({ id: 'wk-news-pop', cls: 'wk-pop', title: 'Neu bei Vision Universe', body: '<p class="wk-p-t">Neuigkeiten sind gerade nicht erreichbar.</p>' }); });
-  }
 
   /* Briefing-Bilder: erst zeigen, wenn das Bild geladen und dekodiert ist; bis dahin bleibt die vorige Folie stehen. Sonst zeigte iOS-Safari
      beim Weitertippen eine leere oder halb gezeichnete Fläche (Owner 12.12.2026). Höchstens 4 s warten, dann trotzdem zeigen.
@@ -607,7 +593,6 @@
       if (b.dataset.area) openArea(b.dataset.area); else if (stories) openStory(b.dataset.story, b);
     });
     doc.getElementById('wk-all').onclick = openAll;
-    doc.getElementById('wk-news').onclick = openNews;
     flash();
     var films = doc.getElementById('wk-highlights');
     getJSON(STORIES).then(function (c) { stories = c; renderFilms(films); }).catch(function () { films.closest('section').hidden = true; });
