@@ -1,9 +1,9 @@
 {
  "schemaVersion": "backtest-readiness-2.0.0",
- "generatedAt": "2026-12-31T08:45:52.702Z",
+ "generatedAt": "2026-12-31T09:59:32.637Z",
  "signalStudy": {
   "asOf": "2027-01-01",
-  "generatedAt": "2026-12-31T08:42:27.655Z",
+  "generatedAt": "2026-12-31T09:57:17.478Z",
   "returnType": "TOTAL_RETURN",
   "studySchemaVersion": "signal-backtest-study-2.0.0",
   "studyEngineVersion": "signal-backtest-2.0.0",
@@ -17,8 +17,8 @@
    "contract": "canonical-total-return-1.0.0",
    "coverage": {
     "unit": "SECURITY_PRICE_SERIES",
-    "titles": 5595,
-    "withTotalReturn": 5477,
+    "titles": 5593,
+    "withTotalReturn": 5475,
     "share": 0.979,
     "minimumShare": 0.95
    }
@@ -55,7 +55,7 @@
    "spanDays": 111,
    "replay": {
     "titles": 167,
-    "observations": 133928,
+    "observations": 133930,
     "from": "1991-03-08"
    }
   },
@@ -90,14 +90,14 @@
    "id": "priceSplitAdjusted",
    "label": "Kurshistorie splitbereinigt",
    "weekly": {
-    "titles": 5595,
+    "titles": 5593,
     "from": "1990-01-05",
     "grain": "WEEKLY",
     "endedBeforeMarch2026": 0
    },
    "daily": {
     "titlesFullHistory": 5,
-    "titlesLastYear": 5734
+    "titlesLastYear": 5732
    }
   },
   {
@@ -105,14 +105,14 @@
    "label": "Kurshistorie Gesamtrendite",
    "weekly": {
     "unit": "SECURITY_PRICE_SERIES",
-    "titles": 5477,
-    "eligibleTitles": 5595,
+    "titles": 5475,
+    "eligibleTitles": 5593,
     "share": 0.979,
     "state": "AVAILABLE",
     "reason": null,
     "contract": "canonical-total-return-1.0.0",
     "asOf": "2027-01-01",
-    "generatedAt": "2026-12-31T08:42:27.655Z"
+    "generatedAt": "2026-12-31T09:57:17.478Z"
    },
    "daily": {
     "titles": 5,
@@ -140,7 +140,7 @@
    "label": "Muster-Beobachtungen",
    "studyFindings": 163,
    "robust": 97,
-   "matchSnapshots": 51
+   "matchSnapshots": 52
   },
   {
    "id": "technicalStates",
@@ -186,7 +186,7 @@
   {
    "id": "pitFundamentals",
    "label": "Fundamentaldaten point-in-time",
-   "ready": 4917,
+   "ready": 4915,
    "of": 5739
   },
   {
@@ -210,7 +210,7 @@
      "id": "history",
      "label": "Wochenhistorie",
      "state": "PASS",
-     "value": "5595 Titel seit 1990-01-05",
+     "value": "5593 Titel seit 1990-01-05",
      "reason": null
     },
     {
@@ -242,7 +242,7 @@
      "id": "pit",
      "label": "Point-in-Time-Wiederholung",
      "state": "PASS",
-     "value": "9884 veröffentlichte Stände exakt nachgerechnet, 0 Verstöße",
+     "value": "9892 veröffentlichte Stände exakt nachgerechnet, 0 Verstöße",
      "reason": null
     },
     {
@@ -317,14 +317,14 @@
      "id": "history",
      "label": "Wochenhistorie",
      "state": "PASS",
-     "value": "5595 Titel seit 1990-01-05",
+     "value": "5593 Titel seit 1990-01-05",
      "reason": null
     },
     {
      "id": "totalReturn",
      "label": "Gesamtrendite",
      "state": "PASS",
-     "value": "5477 von 5595 Wertpapier-Zeitreihen (97.9 %), canonical-total-return-1.0.0",
+     "value": "5475 von 5593 Wertpapier-Zeitreihen (97.9 %), canonical-total-return-1.0.0",
      "reason": null
     },
     {
@@ -346,40 +346,40 @@
     {
      "id": "MOMENTUM_IMPROVED",
      "trust": "LIMITED",
-     "n": 87163,
-     "titles": 4845,
+     "n": 87149,
+     "titles": 4844,
      "displayAllowed": true,
      "returnType": "TOTAL_RETURN"
     },
     {
      "id": "MOMENTUM_DETERIORATED",
      "trust": "LIMITED",
-     "n": 86963,
-     "titles": 4846,
+     "n": 86949,
+     "titles": 4845,
      "displayAllowed": true,
      "returnType": "TOTAL_RETURN"
     },
     {
      "id": "TREND_UP",
      "trust": "LIMITED",
-     "n": 84505,
-     "titles": 4820,
+     "n": 84495,
+     "titles": 4819,
      "displayAllowed": true,
      "returnType": "TOTAL_RETURN"
     },
     {
      "id": "TREND_DOWN",
      "trust": "LIMITED",
-     "n": 84037,
-     "titles": 4813,
+     "n": 84027,
+     "titles": 4812,
      "displayAllowed": true,
      "returnType": "TOTAL_RETURN"
     },
     {
      "id": "NEW_52W_HIGH",
      "trust": "LIMITED",
-     "n": 55400,
-     "titles": 4618,
+     "n": 55396,
+     "titles": 4617,
      "displayAllowed": true,
      "returnType": "TOTAL_RETURN"
     }
@@ -463,7 +463,7 @@
      "id": "pitFundamentals",
      "label": "Fundamentaldaten datierbar",
      "state": "PASS",
-     "value": "4917 von 5739 Titeln",
+     "value": "4915 von 5739 Titeln",
      "reason": null
     },
     {

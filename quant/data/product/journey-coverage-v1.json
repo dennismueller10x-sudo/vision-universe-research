@@ -1,6 +1,6 @@
 {
  "schemaVersion": "journey-coverage-1.1.0",
- "generatedAt": "2026-12-31T08:47:25.000Z",
+ "generatedAt": "2026-12-31T10:00:49.000Z",
  "universe": 5739,
  "sample": 500,
  "sampling": "jeder 11. Titel der alphabetisch sortierten Liste - deterministisch, damit zwei Laeufe vergleichbar sind",
@@ -20,35 +20,37 @@
   {
    "id": "chart",
    "label": "Kursverlauf",
-   "answered": 500,
+   "answered": 499,
    "findings": 0,
    "findingReasons": {},
-   "withheld": 0,
-   "share": 1,
-   "reasons": {}
+   "withheld": 1,
+   "share": 0.998,
+   "reasons": {
+    "SOURCE_MISSING": 1
+   }
   },
   {
    "id": "factorStrength",
    "label": "Wie stark ist die Aktie",
-   "answered": 492,
+   "answered": 491,
    "findings": 0,
    "findingReasons": {},
-   "withheld": 8,
-   "share": 0.984,
+   "withheld": 9,
+   "share": 0.982,
    "reasons": {
-    "NOT_COVERED_BY_FACTOR_EVIDENCE": 8
+    "NOT_COVERED_BY_FACTOR_EVIDENCE": 9
    }
   },
   {
    "id": "change",
    "label": "Was hat sich veraendert",
-   "answered": 492,
+   "answered": 491,
    "findings": 0,
    "findingReasons": {},
-   "withheld": 8,
-   "share": 0.984,
+   "withheld": 9,
+   "share": 0.982,
    "reasons": {
-    "NO_COMPARABLE_OBSERVATION": 8
+    "NO_COMPARABLE_OBSERVATION": 9
    }
   },
   {
@@ -60,7 +62,8 @@
    "withheld": 49,
    "share": 0.902,
    "reasons": {
-    "INSUFFICIENT_HISTORY": 49
+    "INSUFFICIENT_HISTORY": 48,
+    "SOURCE_MISSING": 1
    }
   },
   {
@@ -72,16 +75,17 @@
    "withheld": 49,
    "share": 0.902,
    "reasons": {
-    "INSUFFICIENT_HISTORY": 49
+    "INSUFFICIENT_HISTORY": 48,
+    "SOURCE_MISSING": 1
    }
   },
   {
    "id": "patterns",
    "label": "Chance und Risiko in aehnlichen Lagen",
    "answered": 425,
-   "findings": 54,
+   "findings": 53,
    "findingReasons": {
-    "NO_PATTERN_HOLDS": 54
+    "NO_PATTERN_HOLDS": 53
    },
    "withheld": 75,
    "share": 0.85,
@@ -92,16 +96,16 @@
   {
    "id": "strategy",
    "label": "Welcher Anlagestil passt",
-   "answered": 403,
+   "answered": 405,
    "findings": 120,
    "findingReasons": {
     "NO_PROFILE_FITS_WELL": 120
    },
-   "withheld": 97,
-   "share": 0.806,
+   "withheld": 95,
+   "share": 0.81,
    "reasons": {
-    "NO_EVIDENCE": 89,
-    "NOT_COVERED_BY_FACTOR_EVIDENCE": 7,
+    "NO_EVIDENCE": 86,
+    "NOT_COVERED_BY_FACTOR_EVIDENCE": 8,
     "NOT_AN_EQUITY_LISTING": 1
    }
   },
@@ -126,7 +130,8 @@
    "withheld": 49,
    "share": 0.902,
    "reasons": {
-    "INSUFFICIENT_HISTORY": 49
+    "INSUFFICIENT_HISTORY": 48,
+    "SOURCE_MISSING": 1
    }
   },
   {
@@ -141,38 +146,41 @@
   }
  ],
  "answeredStationsPerTitle": {
+  "3": 1,
   "4": 2,
-  "6": 44,
-  "7": 4,
+  "6": 42,
+  "7": 5,
   "8": 5,
   "9": 11,
-  "10": 48,
-  "11": 386
+  "10": 47,
+  "11": 387
  },
  "shapes": {
   "full": 434,
-  "reduced": 66,
-  "minimal": 0,
-  "noticeBoxesBefore": 439,
-  "noticeBoxesAfter": 224,
+  "reduced": 65,
+  "minimal": 1,
+  "noticeBoxesBefore": 438,
+  "noticeBoxesAfter": 221,
   "worstPageNoticeBoxes": 3,
   "dataPoorPages": 66,
-  "dataPoorNoticeBoxesBefore": 357,
-  "dataPoorNoticeBoxesAfter": 142,
+  "dataPoorNoticeBoxesBefore": 358,
+  "dataPoorNoticeBoxesAfter": 141,
   "substantiveStationsPerTitle": {
+   "1": 1,
    "3": 1,
-   "4": 13,
-   "5": 29,
+   "4": 12,
+   "5": 28,
    "6": 3,
-   "7": 9,
+   "7": 10,
    "8": 11,
-   "9": 34,
+   "9": 33,
    "10": 14,
-   "11": 386
+   "11": 387
   },
   "causes": {
-   "NO_FIGURES": 97,
-   "SHORT_HISTORY": 75,
+   "NO_FIGURES": 95,
+   "SHORT_HISTORY": 74,
+   "NO_SERIES": 1,
    "NO_WEEKLY_SERIES": 17,
    "NOT_AN_EQUITY_LISTING": 1
   },
