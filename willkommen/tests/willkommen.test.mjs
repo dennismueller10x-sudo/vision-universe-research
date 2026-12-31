@@ -67,7 +67,8 @@ test('Icons, Produktziele und lokale Medien existieren',()=>{
 
 test('Seite laedt Navigation, Stil und Skript; keine Produktwelt wird veraendert',()=>{
   const html=read('willkommen/index.html');
-  for(const part of ['<vu-navigation','/assets/site-navigation.js','/willkommen/app.css','<script src="/willkommen/app.js"></script>','id="wk-highlights"','id="wk-products"','id="wk-news"'])assert(html.includes(part),part);
+  for(const part of ['<vu-navigation','/assets/site-navigation.js','/willkommen/app.css','<script src="/willkommen/app.js"></script>','id="wk-highlights"','id="wk-products"'])assert(html.includes(part),part);
+  assert(!/Neu bei Vision Universe/.test(html+read('willkommen/app.js')),'der Verweis am Seitenende ist entfernt (Owner 31.12.2026)');
 });
 
 test('Videos: versionierter Name, Rezept im Studio, hoechstens 6 MB',()=>{
@@ -86,7 +87,7 @@ test('Videos: versionierter Name, Rezept im Studio, hoechstens 6 MB',()=>{
 const visibleText=(html,code)=>[html.replace(/<script[\s\S]*?<\/script>|<!--[\s\S]*?-->|<[^>]+>/g,' '),...(code.replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm,'').match(/'[^'\n]*'/g)||[])].join(' ');
 test('Home: Aufbau des Prototyps, alle Bereiche erreichbar',()=>{
   const html=read('willkommen/index.html'),code=read('willkommen/app.js');
-  const order=['id="wk-stage"','id="wk-hero-play"','id="wk-all"','id="wk-goal"','id="wk-products"','id="wk-watch"','id="wk-highlights"','id="wk-groups"','id="wk-news"'].map(x=>html.indexOf(x));
+  const order=['id="wk-stage"','id="wk-hero-play"','id="wk-all"','id="wk-goal"','id="wk-products"','id="wk-watch"','id="wk-highlights"','id="wk-groups"'].map(x=>html.indexOf(x));
   assert(order.every((v,i)=>v>0&&(!i||v>order[i-1])),'Reihenfolge der Abschnitte');
   for(const part of ['/assets/vu-ui.css?v=vu-ui-1.4.0','/assets/vu-ui.js?v=vu-ui-1.4.0','href="/mein-dashboard/"','href="/willkommen/start/"','id="wk-flash"'])assert(html.includes(part),part);
   const main=html.slice(html.indexOf('<main'),html.indexOf('</main>'));
