@@ -17,6 +17,15 @@ Stufen je ETF: **voll** (Anbieterdaten und Bestände), **Basis** (ESMA-Name, Han
 Bestände vom Schwesterfonds derselben Anbieterfamilie). Kein ETF fällt heraus, auch nicht ohne Daten.
 US-domizilierte ETFs (für Privatanleger in der EU nicht kaufbar) sind gelistet, aber standardmäßig ausgeblendet.
 
+**Positionslisten kleinerer Häuser (31.12.2026)**: Robeco, ARK Invest Europe mit Rize, KraneShares und Avantis bieten die volle Liste offen
+an (`scripts/vorsorge/lib/issuers-klein.mjs`), State Street auch für CLO- und Rohstoff-ETFs. HANetf-Listen werden über die ISIN im Verzeichnis
+zugeordnet, auch wenn der Fonds den Namen einer anderen Marke trägt; nach der ersten Sperre fragt der Lauf dort nicht weiter an.
+**Index hinter Puffer- und Prämien-ETFs** (`hart: "basis"`): iShares US Large Cap Buffer, First Trust Vest (U.S. Equity, Nasdaq-100) und der
+Nasdaq 100 Covered Call halten Optionen oder Tauschgeschäfte. Gezeigt werden die Aktien des Index mit Hinweis, ohne Quant-Wert und KGV, weil
+das Auszahlungsprofil ein anderes ist. ETFs auf einen Tagesgeldzins per Swap haben keine Positionen; die Seite sagt das.
+Weiter ohne Liste: Vanguard, WisdomTree, Fidelity, PIMCO, Pictet, BNY, Morgan Stanley und onemarkets (Sperre, wird nicht umgangen) sowie
+Häuser ohne offene Datei (u. a. Allianz, UniActive, Columbia Threadneedle, Nordea, abrdn, Amundi PEA).
+
 Regeln:
 - **Quant-Durchschnitt** nur über Positionen mit Wert, ausgewiesen ab **50 % Abdeckung** des Fondsgewichts, Abdeckung daneben
   („Quant 62 · 67 % abgedeckt“). Darunter steht „Nicht ausgewiesen“ mit Grund; der ETF bleibt gelistet.
