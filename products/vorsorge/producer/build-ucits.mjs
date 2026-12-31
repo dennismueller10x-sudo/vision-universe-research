@@ -271,6 +271,12 @@ export const INDEXNAH = new Set(["msci-world", "msci-world:h", "msci-acwi", "msc
   "msci-japan", "msci-japan:h", "msci-china", "msci-china-a", "msci-india", "msci-em-exchina", "msci-world-exusa", "msci-world-exusa:h", "msci-world-sc", "sp500", "sp500:h",
   "sp500-ew", "nasdaq100", "nasdaq100:h", "eurostoxx50", "stoxx600", "ftse-allworld", "ftse-devworld", "ftse-em", "ftse100", "mdax", "nikkei225", "topix", "topix:h", "csi300", "russell2000"]);
 const FILTER_RE = /ESG|SRI\b|PAB|CLIMATE|SCREENED|PARIS|ISLAMIC|EQUAL|COVERED|BUFFER|\b[23]X\b|LEVERAGED|SHORT|FACTOR|MOMENTUM|QUALITY|VALUE|DIVIDEND|MIN(IMUM)?\s*VOL|ENHANCED|ACTIVE|SMALL|MID\s*CAP|UNIVERSAL|MEGA|TECH|METAL|ROBOT|LAT\.?\s*AM|\bCLI\b|\bHIG\b|\bSCR\b|\bA\s*50\b|ALL\s*SHARES|STOCK\s*CONNECT|SELECT|SECTOR|INCOME|GROWTH|FILTERED|TILT|SUSTAIN|CTB|\bIMI\b|ISLAM|OPTIM|OPT\s+[A-Z&]+\s+UC|LEVERAG|LEVLER|INVERSE|DAILY|BEAR|BULL|BANKS?\b/i;
+/** Puffer- und Prämien-ETFs, deren Vermoegen ueber Optionen oder Swaps einem Index folgt (31.12.2026): Gezeigt wird der Index
+ *  dahinter, gekennzeichnet als „basis“ und ohne Quant-Wert, weil das Auszahlungsprofil ein anderes ist. Nur Namen, die den Index eindeutig festlegen. */
+const BASIS = [[/^ISHARES US LARGE CAP\b.*\bBUFFER\b/i, "sp500"], [/^FIRST TRUST VEST U\.?S\.? EQUITY\b.*\bBUFFER\b/i, "sp500"], [/^FIRST TRUST VEST NASDAQ-?100\b.*\bBUFFER\b/i, "nasdaq100"], [/^(GLOBAL X )?NASDAQ[- ]?100 COVERED CALL\b/i, "nasdaq100"]];
+export const basisIndex = (name) => { const n = String(name || "").replace(/[®™]/g, "").trim(); return (BASIS.find(([re]) => re.test(n)) || [])[1] || null; };
+/** Swap-ETFs auf Indizes ohne eigenen Schluessel in der Taxonomie: ISIN -> physischer ETF auf denselben Index. */
+const INDEX_QUELLE = { IE000H444PH5: "IE00B4YBJ215" }; // S&P MidCap 400
 export function indexNahErlaubt(key, name, quelleName) {
   if (!key || !INDEXNAH.has(key)) return false;
   const a = String(name || "").match(new RegExp(FILTER_RE.source, "gi")) || [], b = String(quelleName || "").match(new RegExp(FILTER_RE.source, "gi")) || [];
@@ -586,8 +592,8 @@ async function main() {
     if (fs) lx = { ...lx, reihe: weekly(fs.reihe), perf: perfOf(fs.reihe) };
     const nm0 = pickName(f?.name, u.nurAnbieter ? null : u.name);
     const ixPhysIsin = ixPhys.get(T.classify(nm0, { index: f?.index }).indexKey)?.[0] || null;
-    const ixSwap = isSynth(f, nm0) ? ixPhysIsin : null;
-    let sib = null, ixProxy = null;
+    const ixSwap = isSynth(f, nm0) ? ixPhysIsin || (best[INDEX_QUELLE[u.isin]] ? INDEX_QUELLE[u.isin] : null) : null;
+    let sib = null, ixProxy = null, basis = null;
     if (ixSwap && ixSwap !== u.isin) sib = ixSwap;
     else if (!best[u.isin]?.positionen?.length) {
       sib = (u.lei && byLei.get(u.lei)) || byName.get(nameKey(f?.name || u.name)) || null;
@@ -595,6 +601,10 @@ async function main() {
       // des groessten physischen ETF auf denselben Index, gekennzeichnet als „laut Index“.
       if ((!sib || sib === u.isin) && ixPhysIsin && ixPhysIsin !== u.isin && indexNahErlaubt(T.classify(nm0, { index: f?.index }).indexKey, nm0, fonds.get(ixPhysIsin)?.name)) sib = ixProxy = ixPhysIsin;
       if ((!sib || sib === u.isin) && u.lei && leiProxy.get(u.lei) && leiProxy.get(u.lei) !== u.isin) sib = ixProxy = leiProxy.get(u.lei);
+    }
+    if (!best[u.isin]?.positionen?.length && (!sib || sib === u.isin)) {
+      const q = INDEX_QUELLE[u.isin]; if (best[q]?.positionen?.length) sib = q;
+      const b = ixPhys.get(basisIndex(nm0))?.[0]; if (b && !q) sib = basis = b;
     }
     if (sib === u.isin) sib = null;
     const src = sib && ixSwap === sib ? sib : best[u.isin]?.positionen?.length ? u.isin : sib;
@@ -643,7 +653,7 @@ async function main() {
       tr: !!u.lsx, sc: !!(u.gettex || u.xetra), xe: !!u.xetra, tg: !!u.tradegate, us: !EU_SITZ.test(u.isin),
       ix: tax.indexKey, kl: KLASSEN.has(RECH[u.isin]?.klasse) ? RECH[u.isin].klasse : tax.klasse, re: RECH[u.isin]?.region || tax.region, th: tax.themen, sti: tax.stil,
       p: Object.fromEntries(K.map((k) => [k, zz[k]?.prozent ?? null])), pa5: zz["5J"]?.proJahr ?? null, ps, st: pstand,
-      q: A?.q ?? null, qc: A?.qc ?? null, fc: A?.fc ?? null, hn: A?.n ?? null, kgv: A?.mu?.kgv ?? null, sib: sib || null,
+      q: basis ? null : A?.q ?? null, qc: basis ? null : A?.qc ?? null, fc: basis ? null : A?.fc ?? null, hn: A?.n ?? null, kgv: basis ? null : A?.mu?.kgv ?? null, sib: sib || null,
       d: f ? 2 : A || lx ? 1 : 0,
     };
     rows.push(row);
@@ -653,7 +663,7 @@ async function main() {
       perf: zz, pstand, // Reiner Anteilswert einer ausschuettenden Klasse: wie ein Boersenkurs ohne Ausschuettungen.
       phinweis: ps === "nav" && (f?.wertentwicklung?.hinweis || (navs[u.isin]?.art === "nav" && evR === "A")) ? "ohne Ausschuettungen" : null,
       pab: ps === "kurs" && fs ? fs.ab : null, // ab hier Anteilswerte des Anbieters statt LS-Kurs
-      serie, ri, h: src === u.isin ? A?.h || null : null, hsrc: src && src !== u.isin ? src : null, hart: src && src !== u.isin ? (src === ixSwap ? "index" : src === ixProxy ? "indexnah" : "klasse") : null,
+      serie, ri, h: src === u.isin ? A?.h || null : null, hsrc: src && src !== u.isin ? src : null, hart: src && src !== u.isin ? (src === basis ? "basis" : src === ixSwap ? "index" : src === ixProxy ? "indexnah" : "klasse") : null,
       hstand: A?.stand || null, rest: A?.rest ?? null, fx: A?.fx || null, mu: A?.mu || null, top10: A?.top10 ?? null, la: A?.la || null, se: A?.se || null, kl: A?.kl || null,
       lsxName: lx?.name || null, esma: u.nurAnbieter ? null : { name: u.name, cfi: u.cfi, lei: u.lei },
     };

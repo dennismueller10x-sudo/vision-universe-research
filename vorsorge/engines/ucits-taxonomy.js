@@ -69,7 +69,7 @@
     ["euro-govt", "Euro-Staatsanleihen", /EUR(O)?\s*GOV(ERNMEN)?T/],
     ["euro-corp", "Euro-Unternehmensanleihen", /EUR(O)?\s*CORP/],
     ["usd-corp", "USD-Unternehmensanleihen", /(USD|US)\s*CORP/],
-    ["euro-geldmarkt", "Euro-Geldmarkt (€STR)", /€STR|ESTR|EURO\s*OVERNIGHT|EUR\s*OVERNIGHT|EURO\s*CASH|MONEY\s*MARKET|GELDMARKT|EONIA/],
+    ["euro-geldmarkt", "Euro-Geldmarkt (€STR)", /€STR|\bESTR\b|EURO\s*OVERNIGHT|EUR\s*OVERNIGHT|EURO\s*CASH|MONEY\s*MARKET|GELDMARKT|EONIA/],
     ["gold", "Gold", /\bGOLD\b(?!MAN)/],
   ];
 

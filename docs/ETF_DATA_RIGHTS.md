@@ -73,6 +73,9 @@ nicht nur, ob ein Abruf technisch möglich ist, sondern ob **Anzeige (Redisplay)
    je ISIN aus dem Basisinformationsblatt/Factsheet des Anbieters, ersatzweise einzeln aus öffentlichen
    Fondsportalen nachgeschlagen; Quelle je Wert in `products/vorsorge/producer/recherche/etf-recherche.json`.
    Keine Serienabrufe gegen Fondsportale (Datenbankrecht), keine Umgehung von Sperren, nicht finanzfluss.
+   Ergänzung 31.12.2026 (Owner-Auftrag „alle Lücken schließen“): Unter dieselbe Freigabe fallen die offen verlinkten
+   Positionslisten von Robeco, ARK Invest Europe/Rize, KraneShares und Avantis. PIMCO, Pictet, BNY, Morgan Stanley und
+   onemarkets antworten mit 403 und werden nicht weiter abgefragt.
    Ergänzung 22.12.2026 (Owner-Auftrag „keine Lücken“): Anbieter, die GitHub-Runner sperren, holt
    `scripts/vorsorge/etf-ergaenzung.sh` schonend aus einer Claude-Sitzung nach; das Ergebnis (nur Kennzahlen und
    Bestände, keine NAV-Reihen) liegt auf dem Datenzweig `data/etf-ergaenzung` und wird vom Bau feldweise

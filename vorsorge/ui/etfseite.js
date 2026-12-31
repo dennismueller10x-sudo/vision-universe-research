@@ -97,14 +97,14 @@
     const wo = dach ? "Fonds" : r.kl === "Rohstoffe" || r.kl === "Krypto" ? "Positionen" : GRUND[r.kl] || "Wertpapiere";
     const hn = kaputt ? null : dach && r.hn === (A.h || []).length ? h.length : isN(r.hn) && r.hn > 0 ? r.hn : h.length || null;
     return {
-      r, d, A, h, hn, name, F, wo, serie, fw, meta: L.meta,
+      r, d, A, h, hn, name, F, basis: d.hart === "basis", wo, serie, fw, meta: L.meta,
       dach, ein: dach ? "Fonds" : r.kl === "Aktien" ? "Aktie" : r.kl === "Anleihen" ? "Anleihe" : wo === "Positionen" ? "Position" : "Wertpapier",
       la: genug(clean(A.la)), se: genug(clean(A.se)), top10: isN(A.top10) ? Math.min(100, A.top10) : null,
-      fx: (A.fx || []).filter(isN).length >= 3 && isN(r.q) ? A.fx : null, mu: A.mu && isN(A.mu.kgv) ? A.mu : null, kgvMed: M.kgv,
+      fx: d.hart !== "basis" && (A.fx || []).filter(isN).length >= 3 && isN(r.q) ? A.fx : null, mu: d.hart !== "basis" && A.mu && isN(A.mu.kgv) ? A.mu : null, kgvMed: M.kgv,
       nf: gleich.length, tmin: ts.length ? Math.min(...ts) : null, tmed: med(ts), terKl: M.ter[r.kl],
       rang: selbst && isN(selbst.v) ? gleich.filter(f => (f.v || 0) > selbst.v).length + 1 : null,
       jahre: serie ? ER.jahre(serie) : null, spar: serie ? ER.sparplan(serie, 100) : null, weg: serie ? ER.weg(serie) : null,
-      alt, perIndex, vars: fam && fam.m.length > 1 ? fam.m : [], reel: ER.compose(r, d, sib, L.rows, F)
+      alt, perIndex, vars: fam && fam.m.length > 1 ? fam.m : [], reel: d.hart === "basis" ? ER.compose({ ...r, hn: null }, { ...d, top10: null }, null, L.rows, F) : ER.compose(r, d, sib, L.rows, F)
     };
   }
 
@@ -119,7 +119,7 @@
   const ertrag = r => r.ev === "T" ? "Thesaurierend" : r.ev === "A" ? "Ausschüttend" : "";
   function kopf(x, gemerkt, rng) {
     const r = x.r, n = kurz(x), long = Math.max(...n.split(/\s+/).map(w => w.length)), gr = long > 13 || n.length > 44 ? 21 : long > 9 || n.length > 26 ? 25 : 31, z = zeitraeume(x);
-    return `<div class="k-px ak-an-top"><a class="ak-an-back k-tap" href="#/etfs">‹ ETF-Welt</a></div><header class="k-px k-fl k-g12">${mono(r, 1)}<div class="k-f1"><h1 style="margin:0;font-size:${gr}px;line-height:1.02;overflow-wrap:anywhere">${esc(n)}</h1><div class="k-sm k-mut k-mt4">${[esc(r.el || ""), r.wkn ? "WKN " + esc(r.wkn) : esc(r.i)].filter(Boolean).join(" · ")}</div><div class="k-sm k-mut k-mt4">${[x.hn ? nf(x.hn) + " " + (x.hn === 1 ? x.ein : x.wo) : esc(r.kl || ""), ertrag(r)].filter(Boolean).join(" · ")}</div></div><button type="button" class="k-rnd k-tap k-heart" data-es-merk aria-pressed="${!!gemerkt}" aria-label="Merken" style="width:46px;height:46px">${HEART}</button></header>` +
+    return `<div class="k-px ak-an-top"><a class="ak-an-back k-tap" href="#/etfs">‹ ETF-Welt</a></div><header class="k-px k-fl k-g12">${mono(r, 1)}<div class="k-f1"><h1 style="margin:0;font-size:${gr}px;line-height:1.02;overflow-wrap:anywhere">${esc(n)}</h1><div class="k-sm k-mut k-mt4">${[esc(r.el || ""), r.wkn ? "WKN " + esc(r.wkn) : esc(r.i)].filter(Boolean).join(" · ")}</div><div class="k-sm k-mut k-mt4">${[x.basis ? "Index mit " + nf(x.hn) + " " + x.wo : x.hn ? nf(x.hn) + " " + (x.hn === 1 ? x.ein : x.wo) : esc(r.kl || ""), ertrag(r)].filter(Boolean).join(" · ")}</div></div><button type="button" class="k-rnd k-tap k-heart" data-es-merk aria-pressed="${!!gemerkt}" aria-label="Merken" style="width:46px;height:46px">${HEART}</button></header>` +
       (z.length ? `<div class="k-px k-fl k-g10 k-mt12" style="align-items:flex-end;flex-wrap:wrap"><span class="k-num" style="font-size:35px" id="es-px"></span><div style="padding-bottom:3px" id="es-mv"></div></div><div class="k-px k-xs k-b7 k-mut k-mt4" id="es-since"></div><div class="k-px" id="es-chart"></div><div class="k-px"><div class="vu-ranges" role="group" aria-label="Zeitraum">${z.map(q => `<button type="button" data-es-r="${q[0]}" aria-pressed="${q[0] === rng}">${q[0]}</button>`).join("")}</div><p class="k-xs k-mut es-quelle">${esc(quelle(x))}</p></div>`
         : `<div class="k-px k-mt12"><div class="k-tile"><b>${r.ps ? "Wertentwicklung nicht gezeigt" : "Noch keine Wertentwicklung"}</b><p class="k-sm k-mut k-mt4">${r.ps ? "Die gelieferte Kursreihe hat unsere Prüfung nicht bestanden." : (r.au ? "Aufgelegt am " + dat(r.au) + ". " : "") + "Der Verlauf erscheint, sobald genug Kurse vorliegen."}</p></div></div>`);
   }
@@ -161,7 +161,7 @@
   function saetze(x) {
     const r = x.r, t = x.top10, h = x.h, tf = x.weg && x.weg.tief, C = [];
     const card = (cls, eb, w, gr, s) => C.push(`<div class="k-tile ${cls}" style="width:250px"><div class="k-eb">${eb}</div><div class="k-num k-mt4" style="font-size:23px">${w}</div><div class="k-mt12">${gr}</div><p class="k-sm k-b7 k-mt8 ${cls ? "" : "k-sec"}">${s}</p></div>`);
-    if (h.length > 1 && isN(t)) card("ak-lime", "Inhalt", x.dach ? "Fonds im Fonds" : t < 35 ? "Breit gestreut" : t < 60 ? "Mittel gestreut" : "Konzentriert", bars(h.slice(0, 10).map(p => p[1]), 220, 44), `${nf(x.hn)} ${x.wo}. ${x.hn > 10 ? `Die zehn größten machen ${nf(t)} % aus, vorne` : "Vorne"} ${esc(h[0][0])} mit ${nf(h[0][1] / 100, 1)} %.`);
+    if (h.length > 1 && isN(t)) card("ak-lime", x.basis ? "Index dahinter" : "Inhalt", x.dach ? "Fonds im Fonds" : t < 35 ? "Breit gestreut" : t < 60 ? "Mittel gestreut" : "Konzentriert", bars(h.slice(0, 10).map(p => p[1]), 220, 44), `${nf(x.hn)} ${x.wo}. ${x.hn > 10 ? `Die zehn größten machen ${nf(t)} % aus, vorne` : "Vorne"} ${esc(h[0][0])} mit ${nf(h[0][1] / 100, 1)} %.`);
     if (isN(r.t)) {
       const u = ueblich(x);
       card(C.length ? "" : "ak-lime", "Kosten", eurK(r.t) + " im Jahr", cmp([["Dieser", r.t, nf(r.t, 2) + " %"], [u[0], u[1], nf(u[1], 2) + " %"]]), "Je 10.000 €. " + (r.ix && x.nf > 1 ? (r.t <= x.tmin ? "Kein ETF auf denselben Index kostet weniger." : `Auf denselben Index gibt es ${x.nf} ETFs, ab ${nf(x.tmin, 2)} %.`) : isN(x.terKl) ? `Die Hälfte aller ETFs der Klasse ${esc(r.kl)} kostet höchstens ${nf(x.terKl, 2)} %.` : ""));
@@ -179,7 +179,9 @@
       const N = [[38, 26, 15], [108, 14, 10], [142, 42, 13], [134, 90, 10], [96, 102, 9], [44, 94, 12], [14, 62, 8], [76, 10, 7]].map((n, i) => [n[0], n[1], n[2], i % 3 === 0 ? "g" : i % 3 === 1 ? "" : "b"]).slice(0, Math.max(1, Math.min(8, x.hn)));
       out.push(`<div${breit()}><button type="button" class="nw-te k-tap" data-es-s="pos"><svg aria-hidden="true" viewBox="0 0 160 112">${N.map(n => `<path class="${n[3] === "g" ? "g" : ""}" d="M80 56L${n[0]} ${n[1]}"/>`).join("")}<circle cx="80" cy="56" r="22"/><text x="80" y="60" text-anchor="middle" font-size="${x.hn > 9999 ? 10 : 12}" font-weight="900">${nf(x.hn)}</text>${N.map(n => `<circle class="${n[3]}" cx="${n[0]}" cy="${n[1]}" r="${n[2]}"/>`).join("")}</svg><span class="hs-f"><span><b>Positionen</b><i>Größte: ${esc(x.h[0][0].split(" ").slice(0, 2).join(" "))}</i></span><em aria-hidden="true">›</em></span></button></div>`);
     }
-    return out.length ? `<section class="ak-hs"><h2>Was in ${esc(x.name)} steckt</h2>${out.join("")}</section>` : "";
+    if (x.basis) out.push(`<p class="k-sm k-mut" style="grid-column:1/-1;margin:0">Der ETF hält Optionen oder Tauschgeschäfte auf diesen Index statt einzelner Aktien.</p>`);
+    if (!x.h.length) out.push(`<p class="k-sm k-mut" style="grid-column:1/-1;margin:0">${r.kl === "Geldmarkt" && r.sw ? "Der ETF folgt über ein Tauschgeschäft einem Zinssatz. Einzelne Positionen gibt es dafür nicht." : "Für diesen ETF liegt keine Positionsliste vor."}</p>`);
+    return out.length ? `<section class="ak-hs"><h2>${x.basis ? `Der Index hinter ${esc(x.name)}` : `Was in ${esc(x.name)} steckt`}</h2>${out.join("")}</section>` : "";
   }
   const venues = r => [["Trade Republic", r.tr, "über die LS Exchange"], ["Scalable", r.sc, "über gettex oder Xetra"], ["Xetra", r.xe, "Börse Frankfurt"], ["Tradegate", r.tg, "Börse Berlin"]];
   const avdPill = r => { const b = r.sEst && r.av != null && !/^CH/.test(r.i) ? " (berechnet)" : ""; return /^CH/.test(r.i) || r.av === false ? pill("Nicht fähig" + b, "wh") : r.av === true ? pill("Fähig" + b) : pill("Offen", "dk"); };
@@ -228,7 +230,7 @@
     (artikel || []).some(a => { const p = T.filter(q => (a.ticker || []).indexOf(q[2]) >= 0)[0]; if (p && a.href) out.push({ a, p }); return out.length >= 4; });
     return out;
   }
-  const news = l => l.length ? sh("News zu den Positionen") + `<div class="k-rail">${l.map(n => `<a class="k-cover k-tap" href="${esc(n.a.href)}" style="width:270px;height:170px">${n.a.bildMittel || n.a.bild ? `<img src="${esc(n.a.bildMittel || n.a.bild)}" alt="" loading="lazy" decoding="async">` : ""}<span class="sc"></span><span class="ct2"><span class="k-pill sm">${esc(n.p[0].split(" ")[0])} im ETF</span><span class="k-b8 k-mt4" style="display:block;line-height:1.1">${esc(n.a.titel)}</span></span></a>`).join("")}</div>` : "";
+  const news = (l, basis) => l.length ? sh(basis ? "News zu Aktien im Index" : "News zu den Positionen") + `<div class="k-rail">${l.map(n => `<a class="k-cover k-tap" href="${esc(n.a.href)}" style="width:270px;height:170px">${n.a.bildMittel || n.a.bild ? `<img src="${esc(n.a.bildMittel || n.a.bild)}" alt="" loading="lazy" decoding="async">` : ""}<span class="sc"></span><span class="ct2"><span class="k-pill sm">${esc(n.p[0].split(" ")[0])} im ${basis ? "Index" : "ETF"}</span><span class="k-b8 k-mt4" style="display:block;line-height:1.1">${esc(n.a.titel)}</span></span></a>`).join("")}</div>` : "";
 
   /* ------------------------------------------------------------ ETF-Analyse: Reel oben, darunter Steckbrief, wie /aktie/#/<T>/analyse */
   function analyse(x) {
@@ -237,9 +239,9 @@
     const sec = (id, l, h, b) => K.push([id, l, h, b]);
     const it = (c, s, t, k) => `<div class="ak-an-it"><i class="${c}" aria-hidden="true">${s}</i><div><b>${t}</b>${k ? `<span>${k}</span>` : ""}</div></div>`;
     if (s5.length) sec("es-k1", "Inhalt", `${esc(land(s5[0][0]))} ist mit <mark>${nf(s5[0][1])} %</mark> ${seW === "Branche" ? "die größte Branche" : "das größte Land"}.`, `<div class="ak-an-lab"><span>${seW === "Branche" ? "Branchen" : "Länder"}</span><span>Anteil am Fonds</span></div><div class="ak-an-bar">${S.map((a, i) => `<span style="flex:${a[1]};background:${COL[i]}">${a[1] >= 10 ? nf(a[1]) + " %" : ""}</span>`).join("")}</div><div class="ak-an-leg">${S.map((a, i) => `<span><i style="background:${COL[i]}"></i>${esc(land(a[0]))}</span>`).join("")}</div>`);
-    if (x.h.length > 1) sec("es-k2", "100 €", `Von 100 € gehen <mark>${nf(x.h[0][1] / 100, 2)} €</mark> an ${esc(x.h[0][0])}.`, `<div class="k-mt12">${hb(x.h.slice(0, 6).map(p => [p[0], p[1] / 100]), " €", 2)}</div>`);
+    if (x.h.length > 1) sec("es-k2", "100 €", x.basis ? `Von 100 € im Index stehen <mark>${nf(x.h[0][1] / 100, 2)} €</mark> für ${esc(x.h[0][0])}.` : `Von 100 € gehen <mark>${nf(x.h[0][1] / 100, 2)} €</mark> an ${esc(x.h[0][0])}.`, `<div class="k-mt12">${hb(x.h.slice(0, 6).map(p => [p[0], p[1] / 100]), " €", 2)}</div>`);
     const L = [];
-    if (x.hn > 1 && isN(x.top10)) L.push(x.dach || x.top10 < 60 ? it("p", "+", `${nf(x.hn)} ${x.wo} in einem Papier`, x.hn > 10 ? `Die zehn größten machen ${nf(x.top10)} % aus.` : "") : it("m", "−", x.hn > 10 ? `Zehn ${x.wo} machen ${nf(x.top10)} % aus` : `Nur ${nf(x.hn)} ${x.wo}`, "Wenige Werte bestimmen den Verlauf."));
+    if (x.hn > 1 && isN(x.top10)) L.push(x.dach || x.top10 < 60 ? it("p", "+", x.basis ? `Index mit ${nf(x.hn)} ${x.wo}` : `${nf(x.hn)} ${x.wo} in einem Papier`, x.hn > 10 ? `Die zehn größten machen ${nf(x.top10)} % aus.` : "") : it("m", "−", x.hn > 10 ? `Zehn ${x.wo} machen ${nf(x.top10)} % aus` : `Nur ${nf(x.hn)} ${x.wo}`, "Wenige Werte bestimmen den Verlauf."));
     if (isN(r.v)) L.push(it("p", "+", `${vol(r.v)} Fondsgröße`, x.rang && x.nf > 1 ? `Platz ${x.rang} von ${x.nf} auf diesen Index.` : ""));
     if (isN(r.t) && r.ix && x.nf > 1 && r.t <= x.tmin) L.push(it("p", "+", `${nf(r.t, 2)} % Kosten im Jahr`, "Kein ETF auf denselben Index kostet weniger."));
     if (g) L.push(it("m", "−", `Schon einmal ${nf(-g.pct)} % gefallen`, `Tiefpunkt ${jahrVon(g.wann)}, ${g.monate ? `aufgeholt nach ${monate(g.monate)}` : "noch nicht aufgeholt"}.`));
@@ -254,7 +256,7 @@
     const box = [["Anbieter", esc(r.el || "")], ["Klasse", esc(r.kl || "")], ["ISIN", esc(r.i)], ["WKN", esc(r.wkn || "")], ["Aufgelegt", r.au ? dat(r.au) : ""], ["Aufbau", esc(W.repl(r) || "")], ["Währung", esc(r.w || "")], ["Haltedauer", isN(x.d.halte) ? "mindestens " + x.d.halte + (x.d.halte === 1 ? " Jahr" : " Jahre") + " laut Anbieter" : ""]].filter(a => a[1]);
     return `<div class="ak vsk es"><div class="ak-an"><div class="k-px ak-an-top"><a class="ak-an-back k-tap" href="#/etf/${esc(r.i)}">‹ ${esc(kurz(x))}</a><span class="ak-an-tk">${esc(r.wkn || "")}</span></div>` +
       (reel ? `<div class="ak-an-hw"><button type="button" class="ak-an-hero2 k-tap" data-er-reel aria-haspopup="dialog"><span class="ak-an-seg" aria-hidden="true">${"<i></i>".repeat(reel.scenes.length)}</span><span class="ak-an-kick">Reel</span><span class="ak-an-ic" aria-hidden="true">${["globe", "chart", "coin"].map((c, i) => `<span class="ak-an-i${i}">${icon(c, 28)}</span>`).join("")}</span><span class="ak-an-ht" style="font-size:33px">${hook}</span><span class="ak-an-play"><span class="ak-an-pb"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z"/></svg></span><span><b>Reel starten</b><small>${reel.scenes.length} Szenen · mit Quiz und ETF-Karte</small></span></span></button></div>` : `<h1 class="k-px ak-an-h">${esc(x.name)}</h1>`) +
-      `<p class="ak-an-lead k-px">${esc(x.name)}${x.hn > 1 ? ` bündelt ${nf(x.hn)} ${x.wo} in einem Papier${idx ? " und folgt dem Index " + idx : ""}` : idx ? " folgt dem Index " + idx : ` ist ein ETF der Klasse ${esc(r.kl || "")}`}.${r.ev === "T" ? " Erträge legt der Fonds wieder an." : r.ev === "A" ? " Erträge zahlt der Fonds aus." : ""}</p>` +
+      `<p class="ak-an-lead k-px">${esc(x.name)}${x.basis ? ` folgt über Optionen oder Tauschgeschäfte einem Index mit ${nf(x.hn)} ${x.wo}` : x.hn > 1 ? ` bündelt ${nf(x.hn)} ${x.wo} in einem Papier${idx ? " und folgt dem Index " + idx : ""}` : idx ? " folgt dem Index " + idx : ` ist ein ETF der Klasse ${esc(r.kl || "")}`}.${r.ev === "T" ? " Erträge legt der Fonds wieder an." : r.ev === "A" ? " Erträge zahlt der Fonds aus." : ""}</p>` +
       (facts.length ? `<div class="ak-an-facts k-px"><div>${facts.map(f => `<p><b>${f[0]}</b><span>${f[1]}</span></p>`).join("")}</div></div>` : "") +
       `<dl class="ak-an-box k-px">${box.map(a => `<div class="ak-an-row"><dt>${a[0]}</dt><dd>${a[1]}</dd></div>`).join("")}</dl>` +
       `<nav class="ak-an-nav" aria-label="Kapitel"><div>${K.map(a => `<button type="button" data-es-go="${a[0]}">${a[1]}</button>`).join("")}</div></nav>` +
@@ -267,7 +269,7 @@
     const f = p[2] && x.F && x.F.firmen ? x.F.firmen[p[2]] : null, href = p[2] ? "/aktie/#/" + encodeURIComponent(p[2]) : p[5] ? "/discover/" + p[5] : null;
     return `<${href ? `a href="${esc(href)}"` : "div"} class="k-row"><span class="k-lg s" data-mono="${esc((p[2] || p[0] || "").slice(0, 4))}">${p[2] ? `<img src="/discover/logos/files/${encodeURIComponent(p[2])}.png" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ""}</span><span class="k-f1"><b class="es-cut">${esc(p[0])}</b><span class="k-xs k-mut es-cut">${esc([land(p[3]), p[4]].filter(Boolean).join(" · "))}</span></span><b>${nf(p[1] / 100, 2)} %</b>${f && isN(f.q) ? `<span class="k-pill" title="Quant-Gesamtwert">${nf(f.q)}</span>` : ""}</${href ? "a" : "div"}>`;
   }
-  const SPIEGEL = x => !x.d.hsrc ? "" : `<p class="k-sm k-mut k-mt12">${x.d.hart === "index" ? "Der ETF bildet den Index per Swap nach. Gezeigt sind die Bestände des größten physischen ETF desselben Index" : x.d.hart === "indexnah" ? "Der Anbieter stellt keine frei abrufbare Liste bereit. Gezeigt sind die Bestände des größten physischen ETF auf denselben Index, die Gewichte können leicht abweichen" : "Übernommen von einer anderen Anteilsklasse desselben Fonds"} (${esc(x.d.hsrc)}).</p>`;
+  const SPIEGEL = x => !x.d.hsrc ? "" : `<p class="k-sm k-mut k-mt12">${x.basis ? "Der ETF hält Optionen oder Tauschgeschäfte auf einen Index statt einzelner Aktien. Gezeigt sind die Aktien dieses Index laut größtem physischen ETF" : x.d.hart === "index" ? "Der ETF bildet den Index per Swap nach. Gezeigt sind die Bestände des größten physischen ETF desselben Index" : x.d.hart === "indexnah" ? "Der Anbieter stellt keine frei abrufbare Liste bereit. Gezeigt sind die Bestände des größten physischen ETF auf denselben Index, die Gewichte können leicht abweichen" : "Übernommen von einer anderen Anteilsklasse desselben Fonds"} (${esc(x.d.hsrc)}).</p>`;
   const BLATT = {
     quant: x => ["Quant", nf(x.r.q) + " von 100", `<div class="k-fl" style="justify-content:center;padding:14px 0">${radar(x.fx.map(v => isN(v) ? v : 0), 190)}</div>${x.fx.map((v, i) => isN(v) ? `<div class="es-hb"><span>${FAK[i]}</span><div class="k-bar l"><i style="width:${Math.max(2, v)}%"></i></div><b>${nf(v)}</b></div>` : "").join("")}<p class="k-sm k-mut k-mt12">Gewichteter Schnitt der Aktien im Fonds, gemessen an ${nf(x.r.qc)} % des Fonds. Aktien ohne Quant-Wert zählen nicht mit.</p>`],
     mix: x => ["Länder und Branchen", "", (x.la.length ? `<h3>Länder</h3>${hb(x.la.map(a => [land(a[0]), a[1]]))}` : "") + (x.se.length ? `<h3>Branchen</h3>${hb(x.se)}` : "") + SPIEGEL(x)],
@@ -309,7 +311,7 @@
       const hole = k => k >= ids.length ? leer() : W.detail(ids[k]).then(d => { const s = d && (d.serie || d.serieFw), w = s && root.VUEtfSerie.zeitraum(s, 53); if (!w) return hole(k + 1); el.innerHTML = line(w, 112, 38, last(w) >= w[0]); });
       Promise.resolve(hole(0)).catch(leer);
     });
-    if (x.r.kl === "Aktien" && x.h.some(p => p[2])) W.artikel().then(l => { const n = host.querySelector("#es-news"); if (n) n.innerHTML = news(newsZu(x, l)); }).catch(() => { /* ohne News bleibt der Abschnitt weg */ });
+    if (x.r.kl === "Aktien" && x.h.some(p => p[2])) W.artikel().then(l => { const n = host.querySelector("#es-news"); if (n) n.innerHTML = news(newsZu(x, l), x.basis); }).catch(() => { /* ohne News bleibt der Abschnitt weg */ });
     if (typeof ResizeObserver === "function") { const c = host.querySelector("#es-chart"); if (c) { let b = c.clientWidth; const ro = new ResizeObserver(() => { if (!c.isConnected) return ro.disconnect(); if (c.clientWidth && Math.abs(c.clientWidth - b) > 8) { b = c.clientWidth; zeichne(); } }); ro.observe(c); } }
   }
   /* Zahl und Einheit nie auf zwei Zeilen */
