@@ -231,7 +231,9 @@ test("EG-AUSNAHME · neverBlocking nur mit Begruendung und nie fuer eine Datei, 
   for (const f of Object.keys(why)) assert.ok((a.neverBlocking || []).includes(f), "Begruendung ohne Eintrag: " + f);
   /* der Vorfall selbst: ueber den Klassifizierer ausserhalb von Gate A, nicht ueber eine Ausnahme */
   assert.ok(!(a.neverBlocking || []).includes("quant/tests/signal-split-adjusted-bars.test.mjs"));
-  assert.ok(!list("pre").includes("quant/tests/signal-split-adjusted-bars.test.mjs"), "liest golden-preview, gehoert nicht in Gate A");
+  /* Seit 31.12.2026 liest der Test die eingefrorene Kopie unter quant/tests/fixtures/golden-preview: reiner Code-Test, gehoert in Gate A. */
+  assert.ok(list("pre").includes("quant/tests/signal-split-adjusted-bars.test.mjs"), "Code-Test auf Fixture gehoert in Gate A");
+  assert.equal(readsGeneratedData(ROOT, "quant/tests/signal-split-adjusted-bars.test.mjs"), false);
   for (const f of ["discover/tests/global-search-lazy-europe.test.mjs", "discover/tests/neuemission-kurve.test.mjs", "quant/tests/analysis-lag.test.mjs",
                    "quant/tests/tiingo2-policy.test.mjs", "quant/tests/quarterly-delivery.test.mjs", "discover/tests/live-hub.test.mjs", "discover/tests/europe-product.test.mjs"]) {
     assert.ok(list("pre").includes(f), "Code-Test mit Mock-/Fixture-Pfad hat Gate A verlassen: " + f);
