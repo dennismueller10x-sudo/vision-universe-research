@@ -11,9 +11,13 @@ Ausgabe nur nach --out (außerhalb des Repositorys vorgesehen), nie nach quant/d
   python3 scripts/quant/portfolio/build_pit_fundamentals.py --out DIR [--universe product,delisted] [--bulk | --archive ZIP]
                                                             [--delisted-register docs/quant-recovery/v13/delisted/register-1.0.0.json]
                                                             [--limit N] [--ciks c1,c2] [--nachfolger sec-successor-issuers.json]
+                                                            [--zuordnung quant/data/universe/cik-map.json]
 
 --nachfolger: Zahlen der alten Nummer einer Firma mit neuer SEC-Nummer dazu (Sysco, Exxon). Nur auf Wunsch, damit laufende
 Studien mit festem Verfahren ihre Eingabe behalten.
+--zuordnung (Berichts-Score, Nachtrag Y): schreibt zusaetzlich index-breit.json. Darin stehen auch Titel, denen die Namensliste keine Nummer gibt
+(Boersenwechsel: Coherent, Fifth Third), Titel mit noch unbelegter neuer Nummer unter ihrer alten (Brookfield) und Firmen ohne lesbares Buendel.
+index.json und damit die Haupttafel bleiben Zeichen fuer Zeichen gleich.
 """
 import argparse
 import json
@@ -48,6 +52,32 @@ def delisted_ciks(register_file):
         if r[ix["status"]] != "QUALIFIED" or not r[ix["cik"]]:
             continue
         out.setdefault(normalize_cik(r[ix["cik"]]), []).append("dl_" + r[ix["chainId"]])
+    return out
+
+
+def breite_zuordnung(namen_datei, karte_datei, wanted, belegt=()):
+    """{cik: Eintrag} fuer index-breit.json: alle aus `wanted`, dazu die Titel, deren Nummer nur die CIK-Karte kennt.
+    `belegt`: neue Nummern mit belegtem Vorgaenger (--nachfolger); die bleiben."""
+    karte = json.loads(Path(karte_datei).read_text(encoding="utf-8"))["byTicker"]
+    out = {c: {**e, "tickers": list(e["tickers"]), "securityIds": list(e["securityIds"])} for c, e in wanted.items()}
+    for row in json.loads(Path(namen_datei).read_text(encoding="utf-8")).get("rows", []):
+        k = karte.get(row["ticker"]) or {}
+        if not row.get("inProductUniverse") or not k.get("cik"):
+            continue
+        alt, neu = normalize_cik(row["cik"]) if row.get("cik") else None, normalize_cik(k["cik"])
+        # Die Namensliste traegt eine spaeter vergebene Nummer als die Karte: neue Gesellschaft, die Zahlen stehen (noch) unter der alten.
+        juenger = alt and (k.get("status") == "PENDING_SUCCESSION_EVIDENCE" or k.get("status") == "RESOLVED" and int(alt) > int(neu))
+        if neu == alt or alt in belegt or (alt and not juenger) or (not alt and k.get("status") != "RESOLVED"):
+            continue
+        if alt and alt in out:
+            out[alt]["securityIds"] = [x for x in out[alt]["securityIds"] if x != row["securityId"]]
+            out[alt]["tickers"] = [x for x in out[alt]["tickers"] if x != row["ticker"]]
+        e = out.setdefault(neu, {"tickers": [], "securityIds": [], "name": row.get("companyName")})
+        if row["securityId"] not in e["securityIds"]:
+            e["tickers"].append(row["ticker"])
+            e["securityIds"].append(row["securityId"])
+        if alt:  # Berichte unter der neuen Nummer zaehlen mit, sobald es sie gibt
+            e.setdefault("weitere", []).append(alt)
     return out
 
 
@@ -96,6 +126,7 @@ def main(argv=None):
     ap.add_argument("--annual-years", type=int, default=25)
     ap.add_argument("--workers", type=int, default=1)
     ap.add_argument("--nachfolger", default="")
+    ap.add_argument("--zuordnung", default="")
     args = ap.parse_args(argv)
     out = Path(args.out).resolve()
     if ROOT in out.parents or out == ROOT:
@@ -115,10 +146,14 @@ def main(argv=None):
     if args.ciks:
         keep = {normalize_cik(c) for c in args.ciks.split(",")}
         wanted = {c: e for c, e in wanted.items() if c in keep}
+    breit = breite_zuordnung(args.names, args.zuordnung, wanted, set(load_successor_issuers(args.nachfolger)) if args.nachfolger else ()) if args.zuordnung else {}
+    nur_breit = set(breit) - set(wanted)
+    wanted = {**wanted, **{c: breit[c] for c in nur_breit}}
     ciks = sorted(wanted)
     if args.limit:
         ciks = ciks[: args.limit]
     nachfolger = {c: v for c, v in load_successor_issuers(args.nachfolger).items() if c in ciks} if args.nachfolger else {}
+    nachfolger.update({c: breit[c]["weitere"] for c in nur_breit if c in ciks and breit[c].get("weitere") and c not in nachfolger})
     if args.nachfolger and not Path(args.nachfolger).is_file():
         raise SystemExit("--nachfolger fehlt: " + args.nachfolger)
     lesen = sorted(set(ciks) | {p for v in nachfolger.values() for p in v})
@@ -172,6 +207,20 @@ def main(argv=None):
             index[cik]["sic"] = str(sub.get("sic") or "") or None
         except Exception:  # noqa: BLE001
             index[cik]["sic"] = None
+    if breit:
+        weit = {}
+        for cik, e in breit.items():
+            sic = index[cik]["sic"] if cik in index else sics.get(cik)
+            if cik not in index and not sic:
+                try:
+                    sic = str(provider.get_submissions(cik, include_history=False).get("sic") or "") or None
+                except Exception:  # noqa: BLE001
+                    sic = None
+            weit[cik] = {"securityIds": e["securityIds"], "sic": sic, **({"weitere": e["weitere"]} if e.get("weitere") else {})}
+        (out / "index-breit.json").write_text(json.dumps({"schemaVersion": VERSION, "zusaetzlich": len(nur_breit), "issuers": weit}, separators=(",", ":")), encoding="utf-8")
+        index = {c: v for c, v in index.items() if c not in nur_breit}
+        failures = [f for f in failures if f["cik"] not in nur_breit]
+        ciks = [c for c in ciks if c not in nur_breit]
     summary = {"schemaVersion": VERSION, "policy": POLICY_ORIGINAL, "requested": len(ciks), "written": len(index),
                "failures": len(failures), "failureKinds": sorted({f["error"] for f in failures}),
                "sicFromSubmissions": len(missing), "sicMissing": sum(1 for v in index.values() if not v["sic"])}

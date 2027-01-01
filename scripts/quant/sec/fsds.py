@@ -214,11 +214,22 @@ def month_end_calendar(company_facts):
     return all(_is_month_end(end) for end in main)
 
 
-def supplement_company_facts(company_facts, filings):
+def has_duration_facts(company_facts):
+    return any(entry.get("start") and entry.get("end") and (entry.get("form") or "") in PERIODIC_FORMS
+               for concepts in (company_facts.get("facts") or {}).values()
+               for body in (concepts or {}).values()
+               for entries in ((body or {}).get("units") or {}).values()
+               for entry in entries or [])
+
+
+def supplement_company_facts(company_facts, filings, allow_unjudged=False):
     """(payload, added accessions): FSDS filings companyfacts has nothing of, merged in.
 
     `filings` is one CIK's {accession: Filing} from load_supplement. Nothing
     already in companyfacts is touched; a week-based issuer gets nothing.
+    `allow_unjudged`: an issuer without any duration fact in companyfacts has no
+    calendar to compare with; True lets its filings in (no caller that feeds
+    published fundamentals does).
     """
     if not filings:
         return company_facts, []
@@ -228,7 +239,7 @@ def supplement_company_facts(company_facts, filings):
                for entries in ((body or {}).get("units") or {}).values()
                for entry in entries or []}
     missing = sorted(accn for accn in filings if accn not in present)
-    if not missing or not month_end_calendar(company_facts):
+    if not missing or not (month_end_calendar(company_facts) or allow_unjudged and not has_duration_facts(company_facts)):
         return company_facts, []
     import copy
     merged = copy.deepcopy(company_facts)
