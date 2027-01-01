@@ -1,0 +1,20 @@
+{
+  "schema": "vu-marketstack-display-rights-1",
+  "provider": "MARKETSTACK",
+  "status": "CONFIRMED_BY_OWNER",
+  "source": "OWNER_ATTESTATION",
+  "evidenceRef": "vu-rights-marketstack-index-owner-2026-12-29",
+  "recordedAt": "2026-12-29",
+  "display": true,
+  "commercial": true,
+  "dataPaths": ["INDEX_INFO"],
+  "indices": ["de40", "us30"],
+  "permittedUse": "NORMALIZED_PRODUCT_DISPLAY",
+  "rawRedistribution": false,
+  "products": ["Markt auf einen Blick"],
+  "scope": "Index level and daily change of DAX (de40) and Dow Jones (us30) from the Marketstack v2 indexinfo endpoint, always labelled as delayed.",
+  "ownerStatement": "Ja (Antwort auf die Frage: Darf ich eintragen, dass euer Marketstack-Vertrag auch die öffentliche Anzeige von Indizes erlaubt, und das alles so bauen?)",
+  "evidenceLimit": "Account-owner attestation recorded from the explicit instruction. This registry does not claim an independently inspected provider contract.",
+  "excluded": ["Provider RAW response envelopes", "API credentials", "bulk RAW redistribution", "realtime claims"],
+  "schedulesEnabled": false
+}

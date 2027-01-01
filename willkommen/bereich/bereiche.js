@@ -27,7 +27,7 @@
         ['Märkte', 4, 'Wie steht es um Indizes, Gold, Öl und Bitcoin? Alles auf einen Blick.', '/discover/#/maerkte']],
       video: ['Dein Einstieg in den Markt', 27, 'discover-v1'],
       fragen: [['Was kann ich hier machen?', 'Stöbern. Du siehst Firmen in Listen und Themen und tippst an, was dich interessiert. Zu jeder Aktie gibt es eine eigene Seite.'], ['Warum steht eine Aktie in einer Liste?', 'Weil sie die Regel der Liste erfüllt. Die Regel ist immer dieselbe und steht dabei.'], ['Heißt oben auf der Liste, dass die Aktie gut ist?', 'Nein. Der Platz zeigt nur, wie stark die Regel erfüllt ist. Schau dir die Firma danach genauer an.']],
-      gruen: ['Suchst du eine bestimmte Firma?', 'Name oder Kürzel eintippen, fertig.', '/discover/#/suche'],
+      gruen: ['Suchst du eine bestimmte Firma?', 'Name oder Kürzel eintippen, fertig.', '/markt/#/suche'],
       mehr: [['Übersicht', '/discover/#/'], ['Alle Reihen', '/discover/#/reihen'], ['Watchlist', '/discover/#/watchlist']] },
 
     screener: { name: 'Screener', titel: 'Tausende Aktien. Deine Regeln.', text: 'Du sagst, was dir wichtig ist. Die App siebt alle Aktien durch und zeigt nur, was passt.', buehne: [1, 0, 2],
