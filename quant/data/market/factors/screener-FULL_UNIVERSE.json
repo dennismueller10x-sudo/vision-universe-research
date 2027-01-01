@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T23:32:26.872Z",
+  "generatedAt": "2027-01-01T23:35:01.797Z",
   "gate": "FULL_UNIVERSE",
   "universeSource": "SECURITY_MASTER",
   "universeFile": "quant/data/market/security-master/eligibility.json",
@@ -21,28 +21,28 @@
   },
   "run": {
     "source": "github-actions",
-    "runId": "53048729060",
-    "commit": "0395e745d0fc99cdc329c7dbf2655609f8dcf179",
-    "runtimeMs": 13913,
-    "msPerSymbol": 2
+    "runId": "53209617970",
+    "commit": "c587cb597948f773c5cca9328451c68ef3f95702",
+    "runtimeMs": 21098,
+    "msPerSymbol": 4
   },
   "redistribution": {
     "priceLevels": "WITHHELD",
     "note": "Absolute Kursniveaus (SMA-Werte, 52-Wochen-Hoch/Tief, letzter Kurs) sind Anbieterkurse und bleiben in der Arbeitsablage. Ausgeliefert werden Zustaende, Abstaende und Renditen."
   },
-  "universeSize": 5739,
-  "evaluable": 5670,
-  "notEvaluable": 69,
+  "universeSize": 5755,
+  "evaluable": 5694,
+  "notEvaluable": 61,
   "note": "Jede Frage traegt drei Zahlen: Treffer, Nichttreffer und nicht entscheidbar. Die dritte ist die wichtigste - ohne sie liest sich eine Luecke wie ein Befund.",
   "questions": [
     {
       "id": "aboveSMA20",
       "label": "Alle Aktien ueber SMA20",
       "kind": "boolean",
-      "matched": 1997,
-      "notMatched": 3673,
+      "matched": 1987,
+      "notMatched": 3707,
       "notEvaluable": 0,
-      "evaluatedOf": 5670,
+      "evaluatedOf": 5694,
       "tickers": [
         "AACI",
         "AACO",
@@ -57,6 +57,7 @@
         "ACAD",
         "ACB",
         "ACCS",
+        "ACCV",
         "ACDC",
         "ACGC",
         "ACGL",
@@ -92,8 +93,7 @@
         "AGM-P-E",
         "AGM-P-F",
         "AGM-P-G",
-        "AGMB",
-        "AGNCL"
+        "AGMB"
       ],
       "tickersTruncated": true,
       "notEvaluableSample": [],
@@ -103,10 +103,10 @@
       "id": "aboveSMA50",
       "label": "Alle Aktien ueber SMA50",
       "kind": "boolean",
-      "matched": 1704,
-      "notMatched": 3965,
+      "matched": 1703,
+      "notMatched": 3990,
       "notEvaluable": 1,
-      "evaluatedOf": 5670,
+      "evaluatedOf": 5694,
       "tickers": [
         "A",
         "AACI",
@@ -121,6 +121,7 @@
         "ABVC",
         "ACAA",
         "ACCS",
+        "ACCV",
         "ACDC",
         "ACEL",
         "ACGC",
@@ -156,8 +157,7 @@
         "AHR",
         "AHRT-P-A",
         "AIIA",
-        "AIIR",
-        "AIM"
+        "AIIR"
       ],
       "tickersTruncated": true,
       "notEvaluableSample": [
@@ -169,10 +169,10 @@
       "id": "aboveSMA100",
       "label": "Alle Aktien ueber SMA100",
       "kind": "boolean",
-      "matched": 1533,
-      "notMatched": 4098,
-      "notEvaluable": 39,
-      "evaluatedOf": 5670,
+      "matched": 1526,
+      "notMatched": 4116,
+      "notEvaluable": 52,
+      "evaluatedOf": 5694,
       "tickers": [
         "A",
         "AACI",
@@ -227,6 +227,8 @@
       ],
       "tickersTruncated": true,
       "notEvaluableSample": [
+        "ACCV",
+        "ADRX",
         "AMAC",
         "AUXX",
         "AXNX",
@@ -234,9 +236,7 @@
         "CATL",
         "CGCF",
         "CHTRP",
-        "EDVA",
-        "EWAV",
-        "FBDT"
+        "EDVA"
       ],
       "notEvaluableNote": "Fuer diese Titel ist die Frage nicht entscheidbar - meist zu kurze Historie. Sie zaehlen ausdruecklich weder als Treffer noch als Nichttreffer."
     },
@@ -244,10 +244,10 @@
       "id": "aboveSMA200",
       "label": "Alle Aktien ueber SMA200",
       "kind": "boolean",
-      "matched": 1502,
-      "notMatched": 3913,
-      "notEvaluable": 255,
-      "evaluatedOf": 5670,
+      "matched": 1503,
+      "notMatched": 3922,
+      "notEvaluable": 269,
+      "evaluatedOf": 5694,
       "tickers": [
         "A",
         "AAPL",
@@ -307,11 +307,11 @@
         "AACP",
         "AADX",
         "ACAA",
+        "ACCV",
         "ACGC",
         "ACTS",
         "ADIG",
-        "AHMA",
-        "AIAI"
+        "ADRX"
       ],
       "notEvaluableNote": "Fuer diese Titel ist die Frage nicht entscheidbar - meist zu kurze Historie. Sie zaehlen ausdruecklich weder als Treffer noch als Nichttreffer."
     },
@@ -319,10 +319,10 @@
       "id": "aboveSMA20And50And200",
       "label": "Ueber SMA20 und SMA50 und SMA200",
       "kind": "boolean",
-      "matched": 742,
-      "notMatched": 4673,
-      "notEvaluable": 255,
-      "evaluatedOf": 5670,
+      "matched": 737,
+      "notMatched": 4688,
+      "notEvaluable": 269,
+      "evaluatedOf": 5694,
       "tickers": [
         "ABBV",
         "ABT",
@@ -382,11 +382,11 @@
         "AACP",
         "AADX",
         "ACAA",
+        "ACCV",
         "ACGC",
         "ACTS",
         "ADIG",
-        "AHMA",
-        "AIAI"
+        "ADRX"
       ],
       "notEvaluableNote": "Fuer diese Titel ist die Frage nicht entscheidbar - meist zu kurze Historie. Sie zaehlen ausdruecklich weder als Treffer noch als Nichttreffer."
     },
@@ -394,10 +394,10 @@
       "id": "aboveAllSMA",
       "label": "Ueber allen vier Durchschnitten",
       "kind": "boolean",
-      "matched": 713,
-      "notMatched": 4702,
-      "notEvaluable": 255,
-      "evaluatedOf": 5670,
+      "matched": 708,
+      "notMatched": 4717,
+      "notEvaluable": 269,
+      "evaluatedOf": 5694,
       "tickers": [
         "ABBV",
         "ABT",
@@ -457,11 +457,11 @@
         "AACP",
         "AADX",
         "ACAA",
+        "ACCV",
         "ACGC",
         "ACTS",
         "ADIG",
-        "AHMA",
-        "AIAI"
+        "ADRX"
       ],
       "notEvaluableNote": "Fuer diese Titel ist die Frage nicht entscheidbar - meist zu kurze Historie. Sie zaehlen ausdruecklich weder als Treffer noch als Nichttreffer."
     },
@@ -470,9 +470,9 @@
       "label": "Neue 52-Wochen-Hochs",
       "kind": "boolean",
       "matched": 51,
-      "notMatched": 5264,
-      "notEvaluable": 355,
-      "evaluatedOf": 5670,
+      "notMatched": 5274,
+      "notEvaluable": 369,
+      "evaluatedOf": 5694,
       "tickers": [
         "APXT",
         "BB",
@@ -532,11 +532,11 @@
         "AACP",
         "AADX",
         "ACAA",
+        "ACCV",
         "ACGC",
         "ACTS",
         "ADAC",
-        "ADAMO",
-        "ADIG"
+        "ADAMO"
       ],
       "notEvaluableNote": "Fuer diese Titel ist die Frage nicht entscheidbar - meist zu kurze Historie. Sie zaehlen ausdruecklich weder als Treffer noch als Nichttreffer."
     },
@@ -544,10 +544,10 @@
       "id": "within5PctOf52wHigh",
       "label": "Innerhalb 5 % vom 52-Wochen-Hoch",
       "kind": "boolean",
-      "matched": 326,
-      "notMatched": 4989,
-      "notEvaluable": 355,
-      "evaluatedOf": 5670,
+      "matched": 324,
+      "notMatched": 5001,
+      "notEvaluable": 369,
+      "evaluatedOf": 5694,
       "tickers": [
         "A",
         "ABBV",
@@ -607,11 +607,11 @@
         "AACP",
         "AADX",
         "ACAA",
+        "ACCV",
         "ACGC",
         "ACTS",
         "ADAC",
-        "ADAMO",
-        "ADIG"
+        "ADAMO"
       ],
       "notEvaluableNote": "Fuer diese Titel ist die Frage nicht entscheidbar - meist zu kurze Historie. Sie zaehlen ausdruecklich weder als Treffer noch als Nichttreffer."
     },
@@ -619,10 +619,10 @@
       "id": "volumeBreakout",
       "label": "Volumen-Ausbruch (Tagesvolumen >= 2x 20-Tage-Mittel)",
       "kind": "boolean",
-      "matched": 355,
-      "notMatched": 5308,
-      "notEvaluable": 7,
-      "evaluatedOf": 5670,
+      "matched": 367,
+      "notMatched": 5319,
+      "notEvaluable": 8,
+      "evaluatedOf": 5694,
       "tickers": [
         "ABLV",
         "ABR-P-D",
@@ -683,6 +683,7 @@
         "DINE",
         "LMNX",
         "LQ",
+        "SATS",
         "VRSA"
       ],
       "notEvaluableNote": "Fuer diese Titel ist die Frage nicht entscheidbar - meist zu kurze Historie. Sie zaehlen ausdruecklich weder als Treffer noch als Nichttreffer."
@@ -693,8 +694,8 @@
       "kind": "ranked",
       "direction": "desc",
       "metric": "returns.12M",
-      "evaluated": 4718,
-      "notEvaluable": 252,
+      "evaluated": 4728,
+      "notEvaluable": 265,
       "quarantined": [
         {
           "ticker": "AZTR",
@@ -807,18 +808,6 @@
               "reason": "IMPLAUSIBLE_VALUE",
               "value": 6.011222,
               "bound": 5
-            }
-          ]
-        },
-        {
-          "ticker": "HUBC",
-          "value": -1,
-          "reasons": [
-            {
-              "metric": "relativeStrength.12M",
-              "reason": "IMPLAUSIBLE_VALUE",
-              "value": -17.780549,
-              "bound": 10
             }
           ]
         },
@@ -1033,6 +1022,18 @@
           ]
         },
         {
+          "ticker": "SLTE",
+          "value": -0.977543,
+          "reasons": [
+            {
+              "metric": "volatility20d",
+              "reason": "IMPLAUSIBLE_VALUE",
+              "value": 8.324281,
+              "bound": 5
+            }
+          ]
+        },
+        {
           "ticker": "SLXN",
           "value": -0.999326,
           "reasons": [
@@ -1140,14 +1141,14 @@
         "version": "ranking-hygiene-2.0.0",
         "policy": "Quarantine is applied to every full-universe row before sorting and top-K; raw factor rows remain unchanged."
       },
-      "evaluatedOf": 5001,
+      "evaluatedOf": 5024,
       "population": {
         "rule": "ranking-population-1.0.0",
         "rankable": [
           "EQUITY_COMMON",
           "ADR"
         ],
-        "notRanked": 669
+        "notRanked": 670
       },
       "top": [
         {
@@ -1353,15 +1354,15 @@
       ],
       "notEvaluableSample": [
         "AADX",
+        "ACCV",
         "ACTS",
         "ADAC",
         "ADIG",
+        "ADRX",
         "AGBK",
         "AGMB",
         "AHMA",
-        "AIAI",
-        "AIDX",
-        "AIIR"
+        "AIAI"
       ]
     },
     {
@@ -1370,8 +1371,8 @@
       "kind": "ranked",
       "direction": "desc",
       "metric": "returns.6M",
-      "evaluated": 4904,
-      "notEvaluable": 66,
+      "evaluated": 4914,
+      "notEvaluable": 79,
       "quarantined": [
         {
           "ticker": "AZTR",
@@ -1484,18 +1485,6 @@
               "reason": "IMPLAUSIBLE_VALUE",
               "value": 6.011222,
               "bound": 5
-            }
-          ]
-        },
-        {
-          "ticker": "HUBC",
-          "value": -0.999908,
-          "reasons": [
-            {
-              "metric": "relativeStrength.12M",
-              "reason": "IMPLAUSIBLE_VALUE",
-              "value": -17.780549,
-              "bound": 10
             }
           ]
         },
@@ -1710,6 +1699,18 @@
           ]
         },
         {
+          "ticker": "SLTE",
+          "value": -0.933681,
+          "reasons": [
+            {
+              "metric": "volatility20d",
+              "reason": "IMPLAUSIBLE_VALUE",
+              "value": 8.324281,
+              "bound": 5
+            }
+          ]
+        },
+        {
           "ticker": "SLXN",
           "value": -0.995589,
           "reasons": [
@@ -1817,14 +1818,14 @@
         "version": "ranking-hygiene-2.0.0",
         "policy": "Quarantine is applied to every full-universe row before sorting and top-K; raw factor rows remain unchanged."
       },
-      "evaluatedOf": 5001,
+      "evaluatedOf": 5024,
       "population": {
         "rule": "ranking-population-1.0.0",
         "rankable": [
           "EQUITY_COMMON",
           "ADR"
         ],
-        "notRanked": 669
+        "notRanked": 670
       },
       "top": [
         {
@@ -1838,6 +1839,10 @@
         {
           "ticker": "YDES",
           "value": 3.273684
+        },
+        {
+          "ticker": "AVRX",
+          "value": 3.078014
         },
         {
           "ticker": "RCEL",
@@ -1902,6 +1907,10 @@
         {
           "ticker": "ULBI",
           "value": 1.619787
+        },
+        {
+          "ticker": "AMBX",
+          "value": 1.598046
         },
         {
           "ticker": "BGIN",
@@ -2018,27 +2027,19 @@
         {
           "ticker": "EGG",
           "value": 1.066165
-        },
-        {
-          "ticker": "ZS",
-          "value": 1.043847
-        },
-        {
-          "ticker": "SAIH",
-          "value": 1.040816
         }
       ],
       "notEvaluableSample": [
+        "ACCV",
         "ADIG",
+        "ADRX",
         "APMD",
         "ATTO",
         "AUXX",
         "AXICY",
         "AXNX",
         "BLSM",
-        "BRTM",
-        "BRVE",
-        "CCCT"
+        "BRTM"
       ]
     },
     {
@@ -2047,8 +2048,8 @@
       "kind": "ranked",
       "direction": "desc",
       "metric": "return12M1M",
-      "evaluated": 4718,
-      "notEvaluable": 252,
+      "evaluated": 4728,
+      "notEvaluable": 265,
       "quarantined": [
         {
           "ticker": "AZTR",
@@ -2161,18 +2162,6 @@
               "reason": "IMPLAUSIBLE_VALUE",
               "value": 6.011222,
               "bound": 5
-            }
-          ]
-        },
-        {
-          "ticker": "HUBC",
-          "value": -1,
-          "reasons": [
-            {
-              "metric": "relativeStrength.12M",
-              "reason": "IMPLAUSIBLE_VALUE",
-              "value": -17.780549,
-              "bound": 10
             }
           ]
         },
@@ -2387,6 +2376,18 @@
           ]
         },
         {
+          "ticker": "SLTE",
+          "value": -0.661376,
+          "reasons": [
+            {
+              "metric": "volatility20d",
+              "reason": "IMPLAUSIBLE_VALUE",
+              "value": 8.324281,
+              "bound": 5
+            }
+          ]
+        },
+        {
           "ticker": "SLXN",
           "value": -0.994605,
           "reasons": [
@@ -2494,14 +2495,14 @@
         "version": "ranking-hygiene-2.0.0",
         "policy": "Quarantine is applied to every full-universe row before sorting and top-K; raw factor rows remain unchanged."
       },
-      "evaluatedOf": 5001,
+      "evaluatedOf": 5024,
       "population": {
         "rule": "ranking-population-1.0.0",
         "rankable": [
           "EQUITY_COMMON",
           "ADR"
         ],
-        "notRanked": 669
+        "notRanked": 670
       },
       "top": [
         {
@@ -2707,15 +2708,15 @@
       ],
       "notEvaluableSample": [
         "AADX",
+        "ACCV",
         "ACTS",
         "ADAC",
         "ADIG",
+        "ADRX",
         "AGBK",
         "AGMB",
         "AHMA",
-        "AIAI",
-        "AIDX",
-        "AIIR"
+        "AIAI"
       ]
     },
     {
@@ -2724,8 +2725,8 @@
       "kind": "ranked",
       "direction": "desc",
       "metric": "relativeStrength.12M",
-      "evaluated": 4718,
-      "notEvaluable": 252,
+      "evaluated": 4728,
+      "notEvaluable": 265,
       "quarantined": [
         {
           "ticker": "AZTR",
@@ -2838,18 +2839,6 @@
               "reason": "IMPLAUSIBLE_VALUE",
               "value": 6.011222,
               "bound": 5
-            }
-          ]
-        },
-        {
-          "ticker": "HUBC",
-          "value": -17.780549,
-          "reasons": [
-            {
-              "metric": "relativeStrength.12M",
-              "reason": "IMPLAUSIBLE_VALUE",
-              "value": -17.780549,
-              "bound": 10
             }
           ]
         },
@@ -3064,6 +3053,18 @@
           ]
         },
         {
+          "ticker": "SLTE",
+          "value": -3.847763,
+          "reasons": [
+            {
+              "metric": "volatility20d",
+              "reason": "IMPLAUSIBLE_VALUE",
+              "value": 8.324281,
+              "bound": 5
+            }
+          ]
+        },
+        {
           "ticker": "SLXN",
           "value": -7.353353,
           "reasons": [
@@ -3171,14 +3172,14 @@
         "version": "ranking-hygiene-2.0.0",
         "policy": "Quarantine is applied to every full-universe row before sorting and top-K; raw factor rows remain unchanged."
       },
-      "evaluatedOf": 5001,
+      "evaluatedOf": 5024,
       "population": {
         "rule": "ranking-population-1.0.0",
         "rankable": [
           "EQUITY_COMMON",
           "ADR"
         ],
-        "notRanked": 669
+        "notRanked": 670
       },
       "top": [
         {
@@ -3384,15 +3385,15 @@
       ],
       "notEvaluableSample": [
         "AADX",
+        "ACCV",
         "ACTS",
         "ADAC",
         "ADIG",
+        "ADRX",
         "AGBK",
         "AGMB",
         "AHMA",
-        "AIAI",
-        "AIDX",
-        "AIIR"
+        "AIAI"
       ]
     },
     {
@@ -3401,7 +3402,7 @@
       "kind": "ranked",
       "direction": "desc",
       "metric": "momentumAcceleration",
-      "evaluated": 4968,
+      "evaluated": 4991,
       "notEvaluable": 2,
       "quarantined": [
         {
@@ -3515,18 +3516,6 @@
               "reason": "IMPLAUSIBLE_VALUE",
               "value": 6.011222,
               "bound": 5
-            }
-          ]
-        },
-        {
-          "ticker": "HUBC",
-          "value": -0.602095,
-          "reasons": [
-            {
-              "metric": "relativeStrength.12M",
-              "reason": "IMPLAUSIBLE_VALUE",
-              "value": -17.780549,
-              "bound": 10
             }
           ]
         },
@@ -3741,6 +3730,18 @@
           ]
         },
         {
+          "ticker": "SLTE",
+          "value": -0.623415,
+          "reasons": [
+            {
+              "metric": "volatility20d",
+              "reason": "IMPLAUSIBLE_VALUE",
+              "value": 8.324281,
+              "bound": 5
+            }
+          ]
+        },
+        {
           "ticker": "SLXN",
           "value": -0.555605,
           "reasons": [
@@ -3848,14 +3849,14 @@
         "version": "ranking-hygiene-2.0.0",
         "policy": "Quarantine is applied to every full-universe row before sorting and top-K; raw factor rows remain unchanged."
       },
-      "evaluatedOf": 5001,
+      "evaluatedOf": 5024,
       "population": {
         "rule": "ranking-population-1.0.0",
         "rankable": [
           "EQUITY_COMMON",
           "ADR"
         ],
-        "notRanked": 669
+        "notRanked": 670
       },
       "top": [
         {
@@ -3947,6 +3948,10 @@
           "value": 0.833277
         },
         {
+          "ticker": "TRLN",
+          "value": 0.821312
+        },
+        {
           "ticker": "HIT",
           "value": 0.819135
         },
@@ -3981,10 +3986,6 @@
         {
           "ticker": "QMCO",
           "value": 0.751452
-        },
-        {
-          "ticker": "LAB",
-          "value": 0.727429
         },
         {
           "ticker": "PSIG",
@@ -4043,6 +4044,10 @@
           "value": 0.615794
         },
         {
+          "ticker": "AOMC",
+          "value": 0.614929
+        },
+        {
           "ticker": "FEAM",
           "value": 0.59487
         },
@@ -4053,10 +4058,6 @@
         {
           "ticker": "PLAY",
           "value": 0.578324
-        },
-        {
-          "ticker": "DTSS",
-          "value": 0.573646
         }
       ],
       "notEvaluableSample": [
@@ -4070,7 +4071,7 @@
       "kind": "ranked",
       "direction": "desc",
       "metric": "volatility60d",
-      "evaluated": 4968,
+      "evaluated": 4991,
       "notEvaluable": 2,
       "quarantined": [
         {
@@ -4184,18 +4185,6 @@
               "reason": "IMPLAUSIBLE_VALUE",
               "value": 6.011222,
               "bound": 5
-            }
-          ]
-        },
-        {
-          "ticker": "HUBC",
-          "value": 2.719978,
-          "reasons": [
-            {
-              "metric": "relativeStrength.12M",
-              "reason": "IMPLAUSIBLE_VALUE",
-              "value": -17.780549,
-              "bound": 10
             }
           ]
         },
@@ -4410,6 +4399,18 @@
           ]
         },
         {
+          "ticker": "SLTE",
+          "value": 4.916778,
+          "reasons": [
+            {
+              "metric": "volatility20d",
+              "reason": "IMPLAUSIBLE_VALUE",
+              "value": 8.324281,
+              "bound": 5
+            }
+          ]
+        },
+        {
           "ticker": "SLXN",
           "value": 3.445366,
           "reasons": [
@@ -4517,14 +4518,14 @@
         "version": "ranking-hygiene-2.0.0",
         "policy": "Quarantine is applied to every full-universe row before sorting and top-K; raw factor rows remain unchanged."
       },
-      "evaluatedOf": 5001,
+      "evaluatedOf": 5024,
       "population": {
         "rule": "ranking-population-1.0.0",
         "rankable": [
           "EQUITY_COMMON",
           "ADR"
         ],
-        "notRanked": 669
+        "notRanked": 670
       },
       "top": [
         {
@@ -4538,6 +4539,10 @@
         {
           "ticker": "LICN",
           "value": 4.724256
+        },
+        {
+          "ticker": "EVRL",
+          "value": 4.705491
         },
         {
           "ticker": "NWGL",
@@ -4586,6 +4591,10 @@
         {
           "ticker": "RBNE",
           "value": 3.470785
+        },
+        {
+          "ticker": "VESI",
+          "value": 3.44554
         },
         {
           "ticker": "POAS",
@@ -4718,14 +4727,6 @@
         {
           "ticker": "SVRE",
           "value": 2.77355
-        },
-        {
-          "ticker": "SGLY",
-          "value": 2.759516
-        },
-        {
-          "ticker": "OLOX",
-          "value": 2.758002
         }
       ],
       "notEvaluableSample": [
@@ -4739,7 +4740,7 @@
       "kind": "ranked",
       "direction": "asc",
       "metric": "volatility60d",
-      "evaluated": 4968,
+      "evaluated": 4991,
       "notEvaluable": 2,
       "quarantined": [
         {
@@ -4853,18 +4854,6 @@
               "reason": "IMPLAUSIBLE_VALUE",
               "value": 6.011222,
               "bound": 5
-            }
-          ]
-        },
-        {
-          "ticker": "HUBC",
-          "value": 2.719978,
-          "reasons": [
-            {
-              "metric": "relativeStrength.12M",
-              "reason": "IMPLAUSIBLE_VALUE",
-              "value": -17.780549,
-              "bound": 10
             }
           ]
         },
@@ -5079,6 +5068,18 @@
           ]
         },
         {
+          "ticker": "SLTE",
+          "value": 4.916778,
+          "reasons": [
+            {
+              "metric": "volatility20d",
+              "reason": "IMPLAUSIBLE_VALUE",
+              "value": 8.324281,
+              "bound": 5
+            }
+          ]
+        },
+        {
           "ticker": "SLXN",
           "value": 3.445366,
           "reasons": [
@@ -5186,14 +5187,14 @@
         "version": "ranking-hygiene-2.0.0",
         "policy": "Quarantine is applied to every full-universe row before sorting and top-K; raw factor rows remain unchanged."
       },
-      "evaluatedOf": 5001,
+      "evaluatedOf": 5024,
       "population": {
         "rule": "ranking-population-1.0.0",
         "rankable": [
           "EQUITY_COMMON",
           "ADR"
         ],
-        "notRanked": 669
+        "notRanked": 670
       },
       "top": [
         {
@@ -5305,6 +5306,10 @@
           "value": 0.018313
         },
         {
+          "ticker": "IPXX",
+          "value": 0.018653
+        },
+        {
           "ticker": "PONO",
           "value": 0.019027
         },
@@ -5337,6 +5342,10 @@
           "value": 0.021196
         },
         {
+          "ticker": "FJDI",
+          "value": 0.021296
+        },
+        {
           "ticker": "BDCI",
           "value": 0.021357
         },
@@ -5365,6 +5374,10 @@
           "value": 0.022652
         },
         {
+          "ticker": "TLAC",
+          "value": 0.022895
+        },
+        {
           "ticker": "KPET",
           "value": 0.022961
         },
@@ -5383,18 +5396,6 @@
         {
           "ticker": "GIW",
           "value": 0.024154
-        },
-        {
-          "ticker": "LTGR",
-          "value": 0.024243
-        },
-        {
-          "ticker": "ALOV",
-          "value": 0.024288
-        },
-        {
-          "ticker": "MTNE",
-          "value": 0.025388
         }
       ],
       "notEvaluableSample": [
@@ -5408,8 +5409,8 @@
       "kind": "ranked",
       "direction": "desc",
       "metric": "distanceTo52wHigh",
-      "evaluated": 4719,
-      "notEvaluable": 251,
+      "evaluated": 4729,
+      "notEvaluable": 264,
       "quarantined": [
         {
           "ticker": "AZTR",
@@ -5522,18 +5523,6 @@
               "reason": "IMPLAUSIBLE_VALUE",
               "value": 6.011222,
               "bound": 5
-            }
-          ]
-        },
-        {
-          "ticker": "HUBC",
-          "value": -1,
-          "reasons": [
-            {
-              "metric": "relativeStrength.12M",
-              "reason": "IMPLAUSIBLE_VALUE",
-              "value": -17.780549,
-              "bound": 10
             }
           ]
         },
@@ -5748,6 +5737,18 @@
           ]
         },
         {
+          "ticker": "SLTE",
+          "value": -0.978831,
+          "reasons": [
+            {
+              "metric": "volatility20d",
+              "reason": "IMPLAUSIBLE_VALUE",
+              "value": 8.324281,
+              "bound": 5
+            }
+          ]
+        },
+        {
           "ticker": "SLXN",
           "value": -0.999546,
           "reasons": [
@@ -5855,14 +5856,14 @@
         "version": "ranking-hygiene-2.0.0",
         "policy": "Quarantine is applied to every full-universe row before sorting and top-K; raw factor rows remain unchanged."
       },
-      "evaluatedOf": 5001,
+      "evaluatedOf": 5024,
       "population": {
         "rule": "ranking-population-1.0.0",
         "rankable": [
           "EQUITY_COMMON",
           "ADR"
         ],
-        "notRanked": 669
+        "notRanked": 670
       },
       "top": [
         {
@@ -6068,15 +6069,15 @@
       ],
       "notEvaluableSample": [
         "AADX",
+        "ACCV",
         "ACTS",
         "ADAC",
         "ADIG",
+        "ADRX",
         "AGBK",
         "AGMB",
         "AHMA",
-        "AIAI",
-        "AIDX",
-        "AIIR"
+        "AIAI"
       ]
     },
     {
@@ -6085,8 +6086,8 @@
       "kind": "ranked",
       "direction": "asc",
       "metric": "maxDrawdown252d",
-      "evaluated": 4719,
-      "notEvaluable": 251,
+      "evaluated": 4729,
+      "notEvaluable": 264,
       "quarantined": [
         {
           "ticker": "AZTR",
@@ -6199,18 +6200,6 @@
               "reason": "IMPLAUSIBLE_VALUE",
               "value": 6.011222,
               "bound": 5
-            }
-          ]
-        },
-        {
-          "ticker": "HUBC",
-          "value": -1,
-          "reasons": [
-            {
-              "metric": "relativeStrength.12M",
-              "reason": "IMPLAUSIBLE_VALUE",
-              "value": -17.780549,
-              "bound": 10
             }
           ]
         },
@@ -6425,6 +6414,18 @@
           ]
         },
         {
+          "ticker": "SLTE",
+          "value": -0.97863,
+          "reasons": [
+            {
+              "metric": "volatility20d",
+              "reason": "IMPLAUSIBLE_VALUE",
+              "value": 8.324281,
+              "bound": 5
+            }
+          ]
+        },
+        {
           "ticker": "SLXN",
           "value": -0.999522,
           "reasons": [
@@ -6532,14 +6533,14 @@
         "version": "ranking-hygiene-2.0.0",
         "policy": "Quarantine is applied to every full-universe row before sorting and top-K; raw factor rows remain unchanged."
       },
-      "evaluatedOf": 5001,
+      "evaluatedOf": 5024,
       "population": {
         "rule": "ranking-population-1.0.0",
         "rankable": [
           "EQUITY_COMMON",
           "ADR"
         ],
-        "notRanked": 669
+        "notRanked": 670
       },
       "top": [
         {
@@ -6745,15 +6746,15 @@
       ],
       "notEvaluableSample": [
         "AADX",
+        "ACCV",
         "ACTS",
         "ADAC",
         "ADIG",
+        "ADRX",
         "AGBK",
         "AGMB",
         "AHMA",
-        "AIAI",
-        "AIDX",
-        "AIIR"
+        "AIAI"
       ]
     }
   ]
