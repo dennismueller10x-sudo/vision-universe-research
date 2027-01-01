@@ -93,6 +93,10 @@ nicht nur, ob ein Abruf technisch möglich ist, sondern ob **Anzeige (Redisplay)
    Ergänzung 01.01.2027 (Owner-Auftrag „andere Lösung ohne Anfrage“): Für gesperrte Anbieter zeigt die ETF-Welt Ersatzlisten aus bereits
    erlaubten Quellen (SEC N-PORT, gemeinfrei; Listen anderer ETFs auf denselben Index), immer mit Hinweis. Das FCA-Meldearchiv
    (data.fca.org.uk) wurde geprüft und wird nicht genutzt: Seine robots.txt schließt Claude-Abrufe aus.
+   Ergänzung 01.01.2027 (Owner-Auftrag „händisch prüfen und übernehmen, wöchentlich aktuell halten“): Die größten Positionen
+   einzelner wichtiger Fonds gesperrter Anbieter (derzeit fünf) und Kosten, die kein Datenlauf liefert, werden je Fonds einzeln auf
+   öffentlichen Seiten nachgeschlagen, mit Quelle und Stand gezeigt und wöchentlich geprüft (`products/vorsorge/WOCHENPRUEFUNG.md`).
+   Es bleibt bei Einzelabrufen: kein automatischer Abruf gegen Fondsportale, keine ganzen Listen, keine Umgehung von Sperren.
 6. **ESMA FIRDS** (Finanzinstrumente-Referenzdaten, `registers.esma.europa.eu`, Datei FULINS_C): öffentlich
    und frei. Quelle des ETF-Universums der ETF-Welt (`scripts/vorsorge/ucits-universe.mjs`): ISIN, Name,
    CFI, Emittenten-LEI und die Handelsplätze (HAMN = LS Exchange/Trade Republic, MUND = gettex/Scalable,
