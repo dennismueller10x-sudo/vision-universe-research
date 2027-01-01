@@ -66,8 +66,13 @@ test('D9 · Grundkosten je Lauf einstellbar, Standard unveraendert 1 + 5 bp', ()
   assert.equal(sideBps(5e7), vorher);
 });
 
-test('Nachtrag Y: fuer die breite Tafel beginnt die Reihe am letzten Sprung', () => {
-  const mk = (c) => Object.fromEntries(['o', 'h', 'l', 'c', 'rc', 'v'].map((k) => [k, Float64Array.from(c)])), x = mk([1, 1, 10, 11, NaN, 1, 1.1, 1.2]), y = mk([5, 6, 7]);
-  assert.equal(dqAbSprung(x), 5); assert.deepEqual([...x.c].map((v) => v > 0), [false, false, false, false, false, true, true, true]); assert.ok(Number.isNaN(x.v[2]));
-  assert.equal(dqAbSprung(y), -1); assert.deepEqual([...y.c], [5, 6, 7]);
+test('Nachtrag Y: fuer die breite Tafel gilt der letzte lange Abschnitt zwischen zwei Spruengen', () => {
+  const mk = (c) => Object.fromEntries(['o', 'h', 'l', 'c', 'rc', 'v'].map((k) => [k, Float64Array.from(c)])), n = (k, v) => Array(k).fill(v), da = (x) => [x.c.findIndex((v) => v > 0), x.c.findLastIndex((v) => v > 0)];
+  const alt = mk([...n(300, 1), ...n(260, 10)]); assert.equal(dqAbSprung(alt), -1); assert.deepEqual(da(alt), [300, 559]); assert.ok(Number.isNaN(alt.v[299]));
+  /* frischer Einbruch (EyePoint): Reihe endet davor, wie bei dqCut */
+  const neu = mk([...n(300, 10), NaN, ...n(30, 1)]), wie = mk([...n(300, 10), NaN, ...n(30, 1)]); assert.equal(dqAbSprung(neu), 299); assert.equal(dqCut(wie), 299); assert.deepEqual(da(neu), da(wie));
+  /* alter Sprung und frischer Einbruch: der lange Abschnitt dazwischen */
+  const mitte = mk([...n(300, 1), ...n(253, 10), ...n(30, 1)]); assert.equal(dqAbSprung(mitte), 552); assert.deepEqual(da(mitte), [300, 552]);
+  const kurz = mk([...n(5, 1), ...n(4, 10)]); assert.equal(dqAbSprung(kurz), 4); assert.deepEqual(da(kurz), [0, 4]);
+  const y = mk([5, 6, 7]); assert.equal(dqAbSprung(y), -1); assert.deepEqual([...y.c], [5, 6, 7]);
 });

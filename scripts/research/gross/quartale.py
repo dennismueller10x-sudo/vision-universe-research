@@ -460,8 +460,13 @@ def main(argv=None):
         sys.exit("ZWEITE_QUELLE_NUR_MIT_ERWEITERT_ODER_ERGAENZT")
     if Path(a.out).resolve().is_relative_to(Path(__file__).resolve().parents[3]):
         sys.exit("OUT_INSIDE_REPOSITORY")
-    ciks = {str(c).zfill(10) for c in json.loads(Path(a.fund_index).read_text(encoding="utf-8"))["issuers"]}
+    firmenliste = json.loads(Path(a.fund_index).read_text(encoding="utf-8"))["issuers"]
+    ciks = {str(c).zfill(10) for c in firmenliste}
     vorgaenger = {c: v["predecessors"] for c, v in json.loads(Path(a.nachfolger).read_text(encoding="utf-8"))["successors"].items()} if a.nachfolger else {}
+    # index-breit.json: neue Nummern einer Firma, die hier unter der alten laeuft (Brookfield).
+    for c, v in firmenliste.items():
+        if isinstance(v, dict) and v.get("weitere"):
+            vorgaenger.setdefault(str(c).zfill(10), v["weitere"])
     with zipfile.ZipFile(a.companyfacts) as z:
         namen = [n for n in z.namelist() if n.startswith("CIK") and n[3:13] in ciks]
         da = set(z.namelist())

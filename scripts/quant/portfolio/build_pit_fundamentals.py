@@ -65,7 +65,9 @@ def breite_zuordnung(namen_datei, karte_datei, wanted, belegt=()):
         if not row.get("inProductUniverse") or not k.get("cik"):
             continue
         alt, neu = normalize_cik(row["cik"]) if row.get("cik") else None, normalize_cik(k["cik"])
-        if neu == alt or alt in belegt or (alt and k.get("status") != "PENDING_SUCCESSION_EVIDENCE") or (not alt and k.get("status") != "RESOLVED"):
+        # Die Namensliste traegt eine spaeter vergebene Nummer als die Karte: neue Gesellschaft, die Zahlen stehen (noch) unter der alten.
+        juenger = alt and (k.get("status") == "PENDING_SUCCESSION_EVIDENCE" or k.get("status") == "RESOLVED" and int(alt) > int(neu))
+        if neu == alt or alt in belegt or (alt and not juenger) or (not alt and k.get("status") != "RESOLVED"):
             continue
         if alt and alt in out:
             out[alt]["securityIds"] = [x for x in out[alt]["securityIds"] if x != row["securityId"]]
@@ -74,6 +76,8 @@ def breite_zuordnung(namen_datei, karte_datei, wanted, belegt=()):
         if row["securityId"] not in e["securityIds"]:
             e["tickers"].append(row["ticker"])
             e["securityIds"].append(row["securityId"])
+        if alt:  # Berichte unter der neuen Nummer zaehlen mit, sobald es sie gibt
+            e.setdefault("weitere", []).append(alt)
     return out
 
 
@@ -149,6 +153,7 @@ def main(argv=None):
     if args.limit:
         ciks = ciks[: args.limit]
     nachfolger = {c: v for c, v in load_successor_issuers(args.nachfolger).items() if c in ciks} if args.nachfolger else {}
+    nachfolger.update({c: breit[c]["weitere"] for c in nur_breit if c in ciks and breit[c].get("weitere") and c not in nachfolger})
     if args.nachfolger and not Path(args.nachfolger).is_file():
         raise SystemExit("--nachfolger fehlt: " + args.nachfolger)
     lesen = sorted(set(ciks) | {p for v in nachfolger.values() for p in v})
@@ -211,7 +216,7 @@ def main(argv=None):
                     sic = str(provider.get_submissions(cik, include_history=False).get("sic") or "") or None
                 except Exception:  # noqa: BLE001
                     sic = None
-            weit[cik] = {"securityIds": e["securityIds"], "sic": sic}
+            weit[cik] = {"securityIds": e["securityIds"], "sic": sic, **({"weitere": e["weitere"]} if e.get("weitere") else {})}
         (out / "index-breit.json").write_text(json.dumps({"schemaVersion": VERSION, "zusaetzlich": len(nur_breit), "issuers": weit}, separators=(",", ":")), encoding="utf-8")
         index = {c: v for c, v in index.items() if c not in nur_breit}
         failures = [f for f in failures if f["cik"] not in nur_breit]

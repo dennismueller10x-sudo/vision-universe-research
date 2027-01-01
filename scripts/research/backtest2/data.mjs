@@ -60,13 +60,23 @@ export function dqCut(cols) {
   return -2; // Sprung am ersten Balken: keine gueltigen Balken
 }
 
-/** Nur breite Tafel des Berichts-Scores (PROTOKOLL.md, Nachtrag Y): Die Reihe beginnt am LETZTEN Sprung, statt am ersten zu enden. Sonst faellt ein
- *  Titel fuer immer heraus, der irgendwann um das Fuenffache sprang (Vanda 2009, Riot, QXO). Nicht fuer Renditestudien: dort waere das ein Blick voraus. */
+/** Nur breite Tafel des Berichts-Scores (PROTOKOLL.md, Nachtrag Y): Es gilt der LETZTE Abschnitt zwischen zwei Spruengen, der fuer die Kursmerkmale
+ *  lang genug ist (253 Schlusskurse), statt immer der erste. Sonst faellt ein Titel fuer immer heraus, der irgendwann um das Fuenffache sprang
+ *  (Vanda 2009, Riot, QXO). Ist kein Abschnitt lang genug oder liegt der Sprung erst kurz zurueck (EyePoint, SITE Centers), endet die Reihe am Sprung
+ *  wie bei dqCut. Rueckgabe wie dort: letzter gueltiger Tag, wenn die Reihe vorzeitig endet, sonst -1.
+ *  Nicht fuer Renditestudien: dort waere das ein Blick voraus. */
+export const AB_SPRUNG_MIN = 253;
 export function dqAbSprung(cols) {
-  let prev = NaN, ab = -1;
-  for (let t = 0; t < cols.c.length; t++) { const c = cols.c[t]; if (!(c > 0)) continue; if (prev > 0) { const q = c / prev; if (q >= DQ_K || q <= 1 / DQ_K) ab = t; } prev = c; }
-  if (ab > 0) for (const k of ['o', 'h', 'l', 'c', 'rc', 'v']) cols[k].fill(NaN, 0, ab);
-  return ab;
+  const teile = []; let prev = NaN, da = null;
+  for (let t = 0; t < cols.c.length; t++) {
+    const c = cols.c[t]; if (!(c > 0)) continue;
+    if (!da || c / prev >= DQ_K || c / prev <= 1 / DQ_K) teile.push(da = { von: t, bis: t, n: 0 });
+    da.bis = t; da.n++; prev = c;
+  }
+  if (teile.length < 2) return -1;
+  const w = teile.findLast((x) => x.n >= AB_SPRUNG_MIN) || teile[0], ende = w === teile.at(-1);
+  for (const k of ['o', 'h', 'l', 'c', 'rc', 'v']) { cols[k].fill(NaN, 0, w.von); if (!ende) cols[k].fill(NaN, w.bis + 1); }
+  return ende ? -1 : w.bis;
 }
 
 function loadRawByTicker(dir, wanted) {
@@ -98,9 +108,9 @@ export function loadMarket({ workDir, delistedDir = null, delistedRawDir = null,
       const t = dayIdx.get(String(b.date).slice(0, 10)); if (t === undefined) continue;
       cols.o[t] = +b.adjustedOpen; cols.h[t] = +b.adjustedHigh; cols.l[t] = +b.adjustedLow; cols.c[t] = +b.adjustedClose; cols.rc[t] = +b.close; cols.v[t] = +b.volume;
     }
-    const sprung = abSprung ? dqAbSprung(cols) : -1, cut = abSprung ? -1 : dqCut(cols);
+    const gesprungen = dqJumpAt(cols) >= 0, cut = abSprung ? dqAbSprung(cols) : dqCut(cols);
     if (cut === -2) { counts.dqExcluded++; continue; }
-    if (cut >= 0 || sprung >= 0) counts.dqTruncated++;
+    if (gesprungen) counts.dqTruncated++;
     tally(diagnostics.jumps2to5, 'heutige Titel', cols);
     prepared.push([id, cols, cut >= 0 ? { t: cut, recovery: 1, kind: 'DQ_K5_CUT' } : null]);
   }
