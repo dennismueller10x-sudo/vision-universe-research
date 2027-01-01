@@ -105,7 +105,7 @@ test("SL12 · Meine Strategien: Stand, Änderungen, Fälligkeit, neuer Stand", (
 });
 test("SL13 · Backtest-Ansicht: Kennzeichnung, Pflichtangaben und Paket; die Seite wirbt ohne Zugang nicht mit Renditen", async () => {
   const b = B.build(raw(), opt), p = await P.unpack({ schemaVersion: "strategy-lab-package-1.0.0", gzip: gzipSync(L.encode(b.head, b.cols)).toString("base64") }), html = P.backtest(p, P.clean({ weights: { momentum: 5 }, n: 20, every: 1, universe: 500 }), 3);
-  assert.match(html, /Forschung, nicht zertifiziert/); assert.match(html, /Ehrlichkeits-Check/); assert.match(html, /3 in dieser Sitzung/); assert.match(html, /Interne Ansicht/); assert.doesNotMatch(html, /undefined|NaN/);
+  assert.match(html, /Forschung, nicht zertifiziert/); assert.match(html, /Ehrlichkeits-Check/); assert.match(html, /Kennzahlen für Profis/); assert.match(html, /Trennt die Regel/); assert.match(html, /3 in dieser Sitzung/); assert.match(html, /Interne Ansicht/); assert.doesNotMatch(html, /undefined|NaN/);
   assert.doesNotMatch(readFileSync(new URL("../labor/index.html", import.meta.url), "utf8"), /Backtest|Rendite/);
 });
 
@@ -135,4 +135,19 @@ test("SL17 · Gegenprobe: mit gleichen Regeln sieht die Referenz-Engine nur die 
   const cal = ["a", "b", "c", "d"], panel = { calendar: cal, securities: [{ id: "x", bundle: 1 }, { id: "y", bundle: 2 }] };
   const q = B.sameRules(panel, [[1, new Set([0])], [3, new Set([1])]], [{ bundle: 3 }, { bundle: 4 }]);
   assert.deepEqual(q.securities.map(s => s.sectorAt), [[null, "ALLE", "ALLE", null], [null, null, null, "ALLE"]]); assert.deepEqual(q.securities.map(s => s.bundle), [3, 4]);
+});
+
+test("SL18 · Kennzahlen zum Index: von Hand nachgerechnet", () => {
+  const port = [0.02, -0.1, 0.04, 0.01, 0.03, -0.02, 0.05, 0, 0.01, 0.02, -0.01, 0.03, 0.06], bench = port.map((r, i) => r / 2 + (i % 2 ? 0.01 : 0)); let nav = 1;
+  const months = port.map((r, i) => ({ port: r, bench: bench[i], nav: nav *= 1 + r, to: "m" + i })), x = L.relative({ months }), n = port.length, avg = a => a.reduce((s, v) => s + v, 0) / n, d = port.map((r, i) => r - bench[i]);
+  const te = Math.sqrt(d.reduce((s, v) => s + (v - avg(d)) ** 2, 0) / (n - 1) * 12), mb = avg(bench), mp = avg(port);
+  near(x.trackingError, te); near(x.informationRatio, avg(d) * 12 / te); near(x.beta, port.reduce((s, v, i) => s + (v - mp) * (bench[i] - mb), 0) / bench.reduce((s, v) => s + (v - mb) ** 2, 0));
+  assert.equal(x.monthsAhead, d.filter(v => v > 0).length); near(x.worstYear.value, months[11].nav - 1); assert.equal(x.worstYear.to, "m11"); assert.equal(x.longestUnderwater, 5);
+  assert.equal(L.relative({ months: months.slice(0, 11) }), null);
+});
+test("SL19 · Fünftel-Test: Rang gleich Ertrag ergibt IC 1, umgekehrt −1, Gruppen fallen der Reihe nach", () => {
+  const mk = sign => hand(Array.from({ length: 13 }, () => ({ rows: Array.from({ length: 100 }, (_, i) => [i, sign * (i - 50) / 1000, 0, i]), bench: 0 })), Array.from({ length: 100 }, (_, i) => ["T" + i, 0]));
+  const big = s => { const p = mk(s); p.head.maxUniverse = 100; return p; }, up = L.layers(big(1), { ...cfg, universe: 100 }), dn = L.layers(big(-1), { ...cfg, universe: 100 });
+  near(up.ic, 1); near(dn.ic, -1); assert.equal(up.topAhead, 13); assert.equal(dn.topAhead, 0); for (let i = 1; i < 5; i++) assert.ok(up.cagr[i - 1] > up.cagr[i]);
+  near(up.cagr[0], Math.pow(1 + Array.from({ length: 20 }, (_, i) => (i + 30) / 1000).reduce((a, b) => a + b, 0) / 20, 12) - 1);
 });

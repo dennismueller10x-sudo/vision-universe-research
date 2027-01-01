@@ -130,3 +130,16 @@ export function researchSeriesRoot({ root = REPO, fixture = join(root, RESEARCH_
   process.on("exit", () => rmSync(dest, { recursive: true, force: true }));
   return dest;
 }
+
+/** Eine geeignete Aktie mit zu kurzer Kurshistorie (unter 40 Wochenpunkten; weekly-real-adapter verlangt 55). */
+export function youngListing(seriesRoot) {
+  const rows = JSON.parse(readFileSync(new URL("../../../quant/data/market/security-master/eligibility.json", import.meta.url), "utf8")).decisions
+    .filter((d) => d.product_eligibility === "ELIGIBLE").sort((a, b) => (a.ticker < b.ticker ? -1 : 1));
+  for (const d of rows) {
+    const f = join(seriesRoot, "quant/data/market/discover-series-long", d.securityId + ".json");
+    if (!existsSync(f)) continue;
+    const n = (JSON.parse(readFileSync(f, "utf8")).points || []).length;
+    if (n >= 5 && n < 40) return d.ticker;
+  }
+  throw new Error("NO_YOUNG_LISTING");
+}

@@ -4,14 +4,10 @@ import {createRequire} from 'node:module';
 import fs from 'node:fs';
 import {tmpdir} from 'node:os';
 import {resolve,join} from 'node:path';
-import { researchSeriesRoot } from "../../scripts/quant/lib/data-fixture.mjs";
+import { researchSeriesRoot, youngListing } from "../../scripts/quant/lib/data-fixture.mjs";
 const require=createRequire(import.meta.url),Reader=require('../../server/quant-backtest-reader.cjs'),Selection=require('../api/real-backtest-selection.js'),{materialize}=require('../../scripts/quant/materialize-real-backtest-read.cjs');
-const root=researchSeriesRoot(),/* B2c */output=fs.mkdtempSync(join(tmpdir(),'vu-selection-')),YOUNG=young(),tickers=['NVDA','MSFT','XOM','ARM','AAPL','BGC',YOUNG,'AACT'];
-/* Junge Notierung der Klasse C (unter 55 Wochenpunkten, weekly-real-adapter INSUFFICIENT_HISTORY): aus dem Datenstand gesucht,
-   nicht fest genannt. Ein fester Name altert heraus (ANDG erreichte am 31.12.2026 den 55. Punkt). */
-function young(){const e=JSON.parse(fs.readFileSync(new URL('../data/market/security-master/eligibility.json',import.meta.url),'utf8')).decisions.filter(d=>d.product_eligibility==='ELIGIBLE').sort((a,b)=>a.ticker<b.ticker?-1:1);
- for(const d of e){const f=join(root,'quant/data/market/discover-series-long/'+d.securityId+'.json');if(!fs.existsSync(f))continue;const n=(JSON.parse(fs.readFileSync(f,'utf8')).points||[]).length;if(n>=5&&n<40)return d.ticker;}
- throw Error('NO_YOUNG_LISTING');}
+const root=researchSeriesRoot(),/* B2c */output=fs.mkdtempSync(join(tmpdir(),'vu-selection-')),YOUNG=youngListing(root),tickers=['NVDA','MSFT','XOM','ARM','AAPL','BGC',YOUNG,'AACT'];
+/* Junge Notierung der Klasse C: aus dem Datenstand gesucht, ein fester Name altert heraus (ANDG am 31.12.2026). */
 materialize({root,output,ids:tickers.map(t=>'ref_'+t)});
 const service=Reader.create({directory:output,root,enabled:true,audience:'INTERNAL_REVIEW',allowedTickers:tickers}),client=Selection.create({service});
 test.after(()=>fs.rmSync(output,{recursive:true,force:true}));

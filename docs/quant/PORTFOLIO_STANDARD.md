@@ -136,3 +136,7 @@ Owner-Entscheidung 06.11.2026 (über die Steuerung; `docs/legal/EINORDNUNG.md` �
 - **Datenkorrekturen im Panel:** Aktienzahl mit Tausender-Fehler oder ohne Bestand wird durch die verwässerte Zahl desselben Jahres ersetzt; ein Split nach der letzten Meldung wird eingerechnet; ADRs fallen heraus.
 - **Meine Strategien:** gespeichert auf dem Gerät; gezeigt werden nächster Termin und Änderungen der eigenen Regel. Keine Rendite, keine Push-Meldung (rechtliche Prüfung offen).
 - **Offen:** Menüeintrag nach dem ersten Datenlauf (UI-Schutz-Revision für `assets/site-navigation.js`, Ansicht im Release-Smoke); bis dahin verlinkt `/quant/musterdepots/`. Öffentliche Anzeige der Renditen (Owner und Recht), Speichern im Konto (eigene Welt in `saved_searches`).
+
+**Kein Zertifizierungsstand im Produkt (Owner 01.01.2027):** Quant zeigt weder Zähler („0 von 6“) noch Zieldaten (2028) noch „Was zur Zertifizierung fehlt“. Der Vorwärts-Nachweis (`backtest-certification-v1.json`) wird intern weiter mitgeschrieben. Datengrenzen (z. B. fehlende delistete Titel) bleiben auf den Seiten offengelegt.
+
+**Kennzahlen für Profis im Strategie-Labor (intern, `strategy-lab.js`: `relative`, `layers`):** Tracking Error, Information Ratio, Beta, Monate über dem S&P 500, schlechteste zwölf Monate, längste Zeit unter dem alten Hoch; dazu der Fünftel-Test über alle bewerteten Titel mit Informationskoeffizient und t-Wert (Lesart: ab |t| ≥ 2 „statistisch auffällig“; Monate mit unter 50 bewerteten Titeln zählen nicht).

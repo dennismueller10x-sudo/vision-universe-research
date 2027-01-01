@@ -139,6 +139,35 @@
       years: order.map(function (y) { var o = years[y]; return { year: y, months: o.months, portfolio: o.port - 1, benchmark: o.bench - 1, equal: o.equal - 1, partial: o.n < 12 }; }),
       fiveYear: { windows: n5, ahead: win5 } };
   }
+  /* Kennzahlen gegen den Vergleichsmaßstab, wie sie professionelle Berichte führen; aus Monatserträgen, auf ein Jahr gerechnet. */
+  function relative(run) {
+    var M = run.months, n = M.length, i; if (n < 12) return null;
+    var mean = function (f) { return M.reduce(function (a, m) { return a + f(m); }, 0) / n; };
+    var mp = mean(function (m) { return m.port; }), mb = mean(function (m) { return m.bench; }), cov = 0, vb = 0, peak = 1, since = 0, water = 0, worst = null, ahead = 0;
+    M.forEach(function (m) { cov += (m.port - mp) * (m.bench - mb); vb += (m.bench - mb) * (m.bench - mb); if (m.port > m.bench) ahead++; if (m.nav >= peak) { peak = m.nav; since = 0; } else water = Math.max(water, ++since); });
+    for (i = 11; i < n; i++) { var t = M[i].nav / (i === 11 ? 1 : M[i - 12].nav) - 1; if (!worst || t < worst.value) worst = { value: t, to: M[i].to }; }
+    var te = vol(M.map(function (m) { return m.port - m.bench; }));
+    return { trackingError: te, informationRatio: te > 0 ? (mp - mb) * 12 / te : null, beta: vb > 0 ? cov / vb : null, monthsAhead: ahead, months: n, worstYear: worst, longestUnderwater: water };
+  }
+  /* Mittlere Ränge bei Gleichstand; Grundlage der Rangkorrelation. */
+  function ranksOf(v) { var o = v.map(function (_, i) { return i; }).sort(function (a, b) { return v[a] - v[b]; }), r = new Array(v.length), i = 0, j, k; while (i < o.length) { j = i; while (j + 1 < o.length && v[o[j + 1]] === v[o[i]]) j++; for (k = i; k <= j; k++) r[o[k]] = (i + j) / 2; i = j + 1; } return r; }
+  function corr(a, b) { var n = a.length, ma = 0, mb = 0, x = 0, y = 0, z = 0, i; for (i = 0; i < n; i++) { ma += a[i] / n; mb += b[i] / n; } for (i = 0; i < n; i++) { x += (a[i] - ma) * (b[i] - mb); y += (a[i] - ma) * (a[i] - ma); z += (b[i] - mb) * (b[i] - mb); } return y > 0 && z > 0 ? x / Math.sqrt(y * z) : null; }
+  /* Fünftel-Test: jeden Monat alle bewerteten Titel in fünf gleich große Gruppen, gleich gewichtet, ohne Kosten.
+     Dazu die Rangkorrelation zwischen Punktzahl und Ertrag des Folgemonats (Informationskoeffizient). */
+  function layers(p, c) {
+    var head = p.head, w = checkConfig(head, c), nav = [1, 1, 1, 1, 1], ics = [], months = 0, top = 0;
+    head.periods.forEach(function (per, k) {
+      if (per.open || (c.from && per.from < c.from)) return;
+      var list = pick(p, k, w, { n: Infinity, universe: c.universe }), N = list.length; if (N < 50) return;
+      var ret = list.map(function (x) { return p.ret[x.row] / SCALE - 1; }), sum = [0, 0, 0, 0, 0], cnt = [0, 0, 0, 0, 0];
+      ret.forEach(function (r, i) { var g = Math.floor(i * 5 / N); sum[g] += r; cnt[g]++; });
+      var g = sum.map(function (x, i) { return x / cnt[i]; }); g.forEach(function (x, i) { nav[i] *= 1 + x; }); if (g[0] > g[4]) top++; months++;
+      var ic = corr(ranksOf(list.map(function (x) { return x.score; })), ranksOf(ret)); if (ic !== null) ics.push(ic);
+    });
+    if (months < 12) return null;
+    var m = ics.reduce(function (a, b) { return a + b; }, 0) / ics.length, sd = Math.sqrt(ics.reduce(function (a, b) { return a + (b - m) * (b - m); }, 0) / (ics.length - 1));
+    return { months: months, cagr: nav.map(function (v) { return Math.pow(v, 12 / months) - 1; }), topAhead: top, ic: m, icT: sd > 0 ? m / sd * Math.sqrt(ics.length) : null };
+  }
   return { VERSION: VERSION, SCHEMA: SCHEMA, MISSING: MISSING, RANK: RANK, OPEN: OPEN, SCALE: SCALE, FLAT_BPS: FLAT_BPS, MIN_WEIGHT: MIN_WEIGHT, EVERY: EVERY, UNIVERSES: UNIVERSES, SIZES: SIZES,
-    decode: decode, encode: encode, normalize: normalize, score: score, pick: pick, run: run, summarize: summarize };
+    decode: decode, encode: encode, normalize: normalize, score: score, pick: pick, run: run, summarize: summarize, relative: relative, layers: layers };
 });

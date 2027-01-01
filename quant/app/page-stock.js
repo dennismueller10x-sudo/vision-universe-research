@@ -504,7 +504,7 @@
         b.risk ? el("p", { class: "qx-small", text: "Typisches Risiko dieses Stils: " + b.risk }) : null,
         /* Anlagestil heisst "welche Art von Investment passt" - nicht "getestete Strategie". */
         el("p", { class: "q-setup-evidence" }, [el("span", { class: "q-ev-tier tier-tested is-off", text: "Historische Strategieperformance" }),
-          el("span", { text: " " + (s.fits ? "Der Anlagestil passt aktuell. " : "") + "Wie sich dieser Stil historisch entwickelt hat, ist noch nicht getestet und nicht zertifiziert – dafür fehlen die historische Index-Zugehörigkeit und eine längere Faktorhistorie." })]),
+          el("span", { text: " " + (s.fits ? "Der Anlagestil passt aktuell. " : "") + "Das sagt nichts darüber, wie sich dieser Stil früher entwickelt hat." })]),
         el("h4", { class: "qx-sub-h", text: "Weitere Anlagestile im Vergleich" }),
         el("div", { class: "qx-list" }, s.others.map(function (o) {
         return el("a", { class: "qx-row", href: X.routes.strategy(o.id) }, [
@@ -573,7 +573,7 @@
     var tabB = el("button", { type: "button", role: "tab", "aria-selected": "false", "aria-controls": "qv2-ev-ev-b", text: "Gesamter Markt" });
     function pick(a) { tabA.setAttribute("aria-selected", a ? "true" : "false"); tabB.setAttribute("aria-selected", a ? "false" : "true"); stock.hidden = !a; tested.hidden = a; }
     tabA.addEventListener("click", function () { pick(true); }); tabB.addEventListener("click", function () { pick(false); });
-    var why = el("span", { class: "q-evo-why", text: (main ? (main.completed < 30 ? "wenige Fälle dieser Aktie · " : "") : "kein Rückblick dieser Aktie · ") + "noch kein zertifizierter Backtest" });
+    var why = el("span", { class: "q-evo-why", text: (main ? (main.completed < 30 ? "wenige Fälle dieser Aktie · " : "") : "kein Rückblick dieser Aktie · ") + "Vergangenheit, keine Prognose" });
     var strength = el("p", { class: "q-evo-strength qv2-warn" }, [el("span", { class: "qv2-warn-ico", "aria-hidden": "true" }, [ico("alert")]),
       el("span", {}, [el("span", { class: "vu-status q-evo-pill", dataset: { tone: "warn" }, text: "Aussagekraft begrenzt" }), why])]);
     var node = el("div", { class: "q-evo qv2-evo", role: "group", "aria-label": "Rückblick in Kürze" }, [el("div", { class: "qv2-seg", role: "tablist", "aria-label": "Vergleich" }, [tabA, tabB]),
@@ -627,30 +627,18 @@
     if (wide && wide.state === "AVAILABLE") b.push(X.more("Ähnliche Lagen im ganzen Markt (Musterforschung)", function () { return marketWideDetails(wide); }));
     else if (wide && !(same && same.text === wide.text)) b.push.apply(b, marketWideDetails(wide));
 
-    /* C */
-    var c = [el("p", { class: "q-ev-level-title", text: "C · Zertifizierter Backtest" }), E ? E.certifiedLine(null) : null];
-    var closed = evidence && evidence.state === "AVAILABLE" ? evidence.kinds.filter(function (k) { return k.state === "WITHHELD"; }) : [];
-    if (closed.length) c.push(el("ul", { class: "q-ev-closed" }, closed.map(function (k) { return el("li", { text: closedKindSentence(k) }); })));
-
     if (overview) kids.push(overview.node);
     /* VU3: der Ueberblick oben traegt die Hauptwerte; die Stufen A und B im Einzelnen stehen hinter "Mehr".
        C (Zertifizierung) bleibt sichtbar - es sagt, was noch fehlt. Ein Tipp auf eine Kachel oeffnet die Einzelheiten. */
     /* VU3-Finalisierung: Stufen A, B und C (Zertifizierung mit den offenen Pruefbedingungen) stehen zusammen in
        "Einzelheiten und Methodik"; die Kurzfassung oben nennt die begrenzte Aussagekraft bereits. */
     var detail = el("details", { class: "vu-more qv-ev-more" }, [el("summary", { text: "Einzelheiten und Methodik" }),
-      el("div", { class: "vu-more-body q-ev-levels" }, [el("div", { id: "ev-a" }, a), el("div", { id: "ev-b" }, b), el("div", { class: "is-wide", id: "ev-c" }, c)])]);
+      el("div", { class: "vu-more-body q-ev-levels" }, [el("div", { id: "ev-a" }, a), el("div", { id: "ev-b" }, b)])]);
     if (overview) overview.node.addEventListener("click", function (e) { var t = e.target.closest && e.target.closest("a[href='#ev-a'],a[href='#ev-b']"); if (t) detail.open = true; });
     kids.push(detail);
     kids.push(foot(r.isNot));
     kids.push(el("p", { class: "dx-kapitel-fuss dx-kapitel-fuss--link" }, [X.link("Wie der Rückblick rechnet", X.routes.method("historie")), el("span", { text: " · " }), X.link("Alle getesteten Regelereignisse", X.routes.backtest())]));
     return [el("div", { class: "qx-replay" }, kids)];
-  }
-  /* Ein geschlossener Backtest in einem Satz statt einer Fachliste. */
-  function closedKindSentence(k) {
-    var fail = (k.checks || []).filter(function (ch) { return ch.state === "FAIL"; });
-    var first = fail[0];
-    return k.label + ": noch keine Zahlen." + (first ? " Es fehlt unter anderem: " + first.label + " (nötig " + first.required + ", heute " + first.measured + ")." : "") +
-      (fail.length > 1 ? " Dazu " + (fail.length - 1) + " weitere Bedingung" + (fail.length > 2 ? "en" : "") + "." : "");
   }
   function sameStockDetails(lv, main) {
     var nach = function (label) { return "nach " + String(label || "").replace(/Monate$/, "Monaten"); };
@@ -1483,18 +1471,13 @@
     var alertHost = global.QXEvidence && global.QXEvidence.alertPanel ? global.QXEvidence.alertPanel(ticker) : null;
     var radarMore = el("details", { class: "vu-more qv-more", id: "radar-status" }, [el("summary", { text: "Radar-Status: was Quant für diese Aktie verfolgt" }), el("div", { class: "vu-more-body qv-more-body" }, [trackHost, alertHost].filter(Boolean))]);
     var histOld = card(X.section("Was geschah früher in ähnlichen Situationen?", null, replaySection(vm, words, evidence, signalHost, evOverview).concat([historyHost, radarMore]), { href: X.routes.method("historie"), label: "Methodik" }, global.VUUI ? null : "Historischer Vergleich", global.VUUI ? null : "historie"));
-    if (global.VUUI) grid.append(card(X.section("Was geschah früher bei " + (displayName || ticker) + "?", null, historyV3(vm).concat([historyHost, keepBelow("Alle Belege: diese Aktie, marktweit, Zertifizierung, Radar", histOld)]), { href: X.routes.method("historie"), label: "Methodik" }, "Historie", "historie")));
+    if (global.VUUI) grid.append(card(X.section("Was geschah früher bei " + (displayName || ticker) + "?", null, historyV3(vm).concat([historyHost, keepBelow("Alle Belege: diese Aktie, marktweit, Radar", histOld)]), { href: X.routes.method("historie"), label: "Methodik" }, "Historie", "historie")));
     else grid.append(histOld);
     cardPromise.then(function (rc) {
       if (!signalHost.isConnected) return;
       var card = rc && rc.state === "AVAILABLE" ? rc.card : null;
       signalHost.replaceChildren.apply(signalHost, signalEvidenceFor(card));
       evOverview.setTested(card);
-      /* Ohne ausloesendes Signal spricht die Zertifizierungszeile von der Aktie, nicht von "diesem Signal". */
-      var tested = ((card && card.events) || []).some(function (e) { return e.backtest && e.backtest.state === "AVAILABLE"; });
-      var certHost = signalHost.closest ? signalHost.closest(".qx-replay") : null, certLine = certHost ? certHost.querySelector(".q-ev-cert") : null;
-      if (!tested && certLine && global.QXEvidence) certLine.replaceWith(global.QXEvidence.certifiedLine(null, { subject: "diese Aktie" }));
-      historyWhenVisible(historyHost, card, ctx);
     });
     (api.getSignalTracking ? api.getSignalTracking(ticker).catch(function () { return null; }) : Promise.resolve(null)).then(function (tr) {
       if (!trackHost.isConnected) return;
