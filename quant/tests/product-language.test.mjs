@@ -570,17 +570,42 @@ test("the setup conditions reach the surface as words, not as enums", async () =
   Language.load(dictionary);
   VM.useLanguage(Language);
   try {
-    const obs = await api.getSetupObservation("AAPL");
-    const view = VM.setupView({ setup: { state: "SETUP_FORMING" } }, obs);
-    assert.ok(view.conditions.length > 0);
-    for (const c of view.conditions) {
-      /* Die Beschriftung kommt aus dem Woerterbuch, wo es den Begriff hat. */
-      const field = obs.conditions[view.conditions.indexOf(c)].field;
-      if (Language.has(field)) assert.equal(c.label, Language.label(field));
-      const shown = [c.label, c.demand, c.value].filter(Boolean).join(" ");
-      assert.equal(/\b[A-Z]{3,}(?:_[A-Z]+)+\b/.test(shown), false, "raw enum on the surface: " + shown);
-      assert.equal(/^Technical /.test(c.label), false, "catalogue label on the surface: " + c.label);
+    /* Welche Titel heute Bedingungen tragen, entscheidet der Tageslauf, nicht
+       der Test. Lauf 53048729060 (Stichtag 31.12.2026): AAPL fiel in
+       setup.none.fallback - die Regel ohne Bedingungen -, und ein Test, der
+       nur AAPL ansah, war rot, obwohl an der Oberflaeche nichts falsch war.
+       Darum geht die Pruefung das Universum in fester Reihenfolge durch, bis
+       25 Titel mit Bedingungen gefunden sind: wer Bedingungen hat, zeigt sie
+       als Woerter; wer keine hat, steht in der Rueckfallregel (NO_SETUP) und
+       nirgends sonst. */
+    const tickers = (await api.getUniverse()).stocks.map((s) => s.ticker).sort();
+    assert.ok(tickers.length > 0, "empty universe");
+    let withConditions = 0;
+    for (const ticker of tickers) {
+      if (withConditions >= 25) break;
+      const obs = await api.getSetupObservation(ticker);
+      if (obs.state !== "AVAILABLE") continue;
+      const view = VM.setupView({ setup: { state: obs.classification.state } }, obs);
+      if (!view.conditions.length) {
+        assert.equal(obs.matchedRule.ruleId, "setup.none.fallback", ticker + ": no conditions outside the fallback rule");
+        continue;
+      }
+      withConditions++;
+      for (const c of view.conditions) {
+        /* Die Beschriftung kommt aus dem Woerterbuch, wo es den Begriff hat. */
+        const field = obs.conditions[view.conditions.indexOf(c)].field;
+        if (Language.has(field)) assert.equal(c.label, Language.label(field));
+        const shown = [c.label, c.demand, c.value].filter(Boolean).join(" ");
+        assert.equal(/\b[A-Z]{3,}(?:_[A-Z]+)+\b/.test(shown), false, ticker + ": raw enum on the surface: " + shown);
+        assert.equal(/^Technical /.test(c.label), false, ticker + ": catalogue label on the surface: " + c.label);
+      }
     }
+    assert.ok(withConditions > 0, "no published setup observation carries conditions");
+    /* Der Fall vom 31.12.2026 selbst: ein Titel in der Rueckfallregel hat
+       keine Bedingung, und die Sektion zeigt keine - statt einer erfundenen. */
+    const fallback = VM.setupView({ setup: { state: "NO_SETUP" } }, { state: "AVAILABLE", conditions: [],
+      matchedRule: { ruleId: "setup.none.fallback", state: "NO_SETUP" }, classification: { state: "NO_SETUP" } });
+    assert.deepEqual(fallback.conditions, []);
     /* Ein unbekannter Wert bleibt draussen statt roh zu erscheinen. */
     const unknown = VM.setupView({ setup: { state: "WATCH", next: { state: "SETUP_FORMING", sentence: "x",
       open: [{ field: "technicalTrend", operator: "eq", demand: "SOMETHING_NEW", value: "SOMETHING_NEW", met: false }] } } }, null);
