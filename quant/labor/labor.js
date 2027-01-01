@@ -35,6 +35,15 @@
     ["Günstig und solide", { value: 8, quality: 5, risk: 3 }],
     ["Dividende", { dividend: 8, quality: 4, risk: 4 }]
   ];
+  /* Unsere fünf Quant-Profile als feste Vorlagen: dieselben Faktorfamilien, gleich gewichtet, 25 Aktien, monatlich
+     (scripts/quant/portfolio/model-depots.cjs#PROFILES; Test SL14 vergleicht). Ohne die Branchengrenze der Musterdepots. */
+  var HOUSE = [
+    ["quality-compounder", "Quality Compounder", ["quality", "profitability", "risk", "growth"]],
+    ["momentum-leader", "Momentum Leader", ["momentum", "growth", "risk"]],
+    ["garp", "GARP", ["growth", "value", "quality"]],
+    ["defensive-quality", "Defensive Quality", ["risk", "quality", "profitability", "momentum"]],
+    ["value-momentum", "Value Momentum", ["value", "momentum", "quality"]]
+  ].map(function (h) { var w = {}; h[2].forEach(function (f) { w[f] = 5; }); return { id: h[0], name: h[1], config: { weights: w, n: 25, every: 1, universe: 1500 } }; });
   var EVERY = { 1: "monatlich", 3: "alle 3 Monate", 6: "alle 6 Monate", 12: "jährlich" };
   function esc(s) { return U ? U.esc(s) : String(s == null ? "" : s); }
   function dDe(d) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(d || "")); return m ? m[3] + "." + m[2] + "." + m[1] : "–"; }
@@ -45,7 +54,13 @@
   function clean(c) {
     var d = fresh(), w = {}; c = c || {};
     FACTORS.forEach(function (f) { var v = Math.round(Number(c.weights && c.weights[f[0]])); if (v > 0) w[f[0]] = Math.min(STEP, v); });
-    return { weights: w, n: L.SIZES.indexOf(c.n) >= 0 ? c.n : d.n, every: L.EVERY.indexOf(c.every) >= 0 ? c.every : d.every, universe: L.UNIVERSES.indexOf(c.universe) >= 0 ? c.universe : d.universe };
+    return { weights: w, n: L.SIZES.indexOf(c.n) >= 0 ? c.n : d.n, every: L.EVERY.indexOf(c.every) >= 0 ? c.every : d.every, universe: L.UNIVERSES.indexOf(c.universe) >= 0 ? c.universe : d.universe, from: /^(19|20)\d\d-01-01$/.test(c.from || "") ? c.from : null };
+  }
+  /* Übergabe aus dem Screener: #f=momentum.value&von=screener. Nur bekannte Faktoren, gleich gewichtet. */
+  function fromHash(hash) {
+    var m = /(?:^#|&)f=([a-z.]+)/.exec(hash || ""), w = {}; if (!m) return null;
+    m[1].split(".").forEach(function (f) { if (FACTORS.some(function (x) { return x[0] === f; })) w[f] = 5; });
+    return Object.keys(w).length ? clean({ weights: w }) : null;
   }
   function shares(weights) { return L.normalize(weights, FACTORS.map(function (f) { return f[0]; })) || {}; }
   function rank(doc, c) {
@@ -97,7 +112,7 @@
   function seg(name, items, active, label) { return '<div class="sl-f"><span class="vu-sm">' + esc(label) + "</span>" + '<div class="vu-seg" role="group" aria-label="' + esc(label) + '">' + items.map(function (x) { return '<button type="button" data-set="' + name + '" data-v="' + x[0] + '" aria-pressed="' + (x[0] === active) + '">' + esc(x[1]) + "</button>"; }).join("") + "</div></div>"; }
   function mixer(c) {
     var sh = shares(c.weights);
-    return '<section class="sl-sec vu-box"><div class="sl-pre" role="group" aria-label="Vorlagen">' + PRESETS.map(function (p, i) { return '<button type="button" class="vu-chip" data-preset="' + i + '">' + esc(p[0]) + "</button>"; }).join("") + "</div>" +
+    return '<section class="sl-sec vu-box"><div class="sl-pre" role="group" aria-label="Vorlagen">' + PRESETS.map(function (p, i) { return '<button type="button" class="vu-chip" data-preset="' + i + '">' + esc(p[0]) + "</button>"; }).join("") + '</div><p class="vu-sm sl-ph"><b>Unsere Quant-Profile</b></p><div class="sl-pre" role="group" aria-label="Unsere Quant-Profile">' + HOUSE.map(function (h) { return '<button type="button" class="vu-chip" data-house="' + h.id + '">' + esc(h.name) + "</button>"; }).join("") + "</div>" +
       FACTORS.map(function (f) { var v = c.weights[f[0]] || 0; return '<div class="sl-s"><label for="sl-' + f[0] + '"><b>' + esc(f[1]) + '</b><output id="sl-o-' + f[0] + '" for="sl-' + f[0] + '">' + Math.round((sh[f[0]] || 0) * 100) + ' %</output><span class="vu-xs vu-mu">' + esc(f[2]) + '</span></label><input type="range" id="sl-' + f[0] + '" data-f="' + f[0] + '" min="0" max="' + STEP + '" step="1" value="' + v + '" aria-valuetext="' + v + ' von 10"></div>'; }).join("") +
       seg("universe", L.UNIVERSES.map(function (n) { return [n, n.toLocaleString("de-DE")]; }), c.universe, "Auswahl aus den größten US-Firmen") +
       seg("n", L.SIZES.map(function (n) { return [n, String(n)]; }), c.n, "Anzahl Aktien") +
@@ -107,7 +122,7 @@
     var all = rank(doc, c), top = all.slice(0, c.n), sh = shares(c.weights), names = FACTORS.filter(function (f) { return sh[f[0]]; });
     if (!names.length) return U.blank("Stelle mindestens einen Regler über null.", { verdict: false });
     return '<div class="vu-sect"><h2>Rang nach deiner Regel</h2><span class="vu-xs vu-mu">' + top.length + " von " + all.length.toLocaleString("de-DE") + '</span></div><ol class="sl-list">' + top.map(function (r, i) {
-      var parts = names.map(function (f) { var v = r.ranks[doc.factors.indexOf(f[0])]; return f[1] + " " + (v === null ? "–" : v); }).join(" · ");
+      var parts = names.map(function (f) { var v = r.ranks[doc.factors.indexOf(f[0])]; return f[1] + " " + (v === null ? "–" : Math.round(v)); }).join(" · ");
       return '<li><a class="sl-r" href="/aktie/#/' + encodeURIComponent(r.ticker) + '" data-vu-stock="' + esc(r.ticker) + '" data-vu-stock-name="' + esc(r.name) + '"><span class="sl-r__n">' + (i + 1) + "</span>" + U.logo(r.ticker) + '<span class="sl-r__t"><b>' + esc(r.name) + '</b><span class="vu-xs vu-mu">' + esc(parts) + '</span></span><b class="sl-r__s vu-num">' + Math.round(r.score) + "</b></a></li>";
     }).join("") + "</ol>" + '<p class="vu-xs vu-mu">Rang 0 bis 100 im Vergleich aller ausgewählten Firmen; 100 heißt: am meisten von dem, was du gewichtet hast. Fehlt ein Wert, zählen die übrigen Faktoren, solange sie mindestens 60 % des Gewichts tragen.</p>' + (U.legal("ranking") || "");
   }
@@ -137,13 +152,19 @@
     return '<figure class="sl-c"><svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Verlauf aus 100: eigene Regel gegen S&amp;P 500">' + grid + years + '<path class="sl-b" d="' + path("benchNav") + '"/><path class="sl-p" d="' + path("nav") + '"/></svg><figcaption class="vu-xs"><span class="sl-k sl-k--p">Deine Regel</span><span class="sl-k sl-k--b">S&amp;P 500</span><span class="vu-mu">Start = 100, logarithmisch</span></figcaption></figure>';
   }
   function table(head, rows, cap) { return '<div class="sl-tw" tabindex="0" role="region" aria-label="' + esc(cap) + '"><table class="sl-t"><thead><tr>' + head.map(function (h) { return '<th scope="col">' + esc(h) + "</th>"; }).join("") + "</tr></thead><tbody>" + rows.map(function (r) { return "<tr>" + r.map(function (v, i) { return i ? "<td>" + v + "</td>" : '<th scope="row">' + v + "</th>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>"; }
+  /* Startjahre: erst das letzte mit mindestens zwölf fertigen Monaten. */
+  function period(p, c) {
+    var P = p.head.periods.filter(function (x) { return !x.open; }), a = Number(P[0].from.slice(0, 4)) + 1, z = Number(P[Math.max(0, P.length - 12)].from.slice(0, 4)), o = ['<option value="">Gesamter Zeitraum ab ' + P[0].from.slice(0, 4) + "</option>"];
+    for (; a <= z; a++) o.push('<option value="' + a + '-01-01"' + (c.from === a + "-01-01" ? " selected" : "") + ">Ab " + a + "</option>");
+    return '<label class="sl-per vu-sm"><b>Zeitraum</b><select id="sl-from">' + o.join("") + "</select></label>";
+  }
   function backtest(p, c, variants) {
     if (!L.normalize(c.weights, p.head.factors)) return "";
     var r = L.run(p, c); if (r.state !== "RUN") return "";
     var s = L.summarize(r), P = s.portfolio, B = s.benchmark, h = honesty(p, c), nn = ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"];
     var facts = {}; (U.legalNotice && U.legalNotice("backtest") ? U.legalNotice("backtest").required : []).forEach(function (q) {
       facts[q] = /Zeitraum/.test(q) ? dDe(s.from) + " bis " + dDe(s.to) : /Kosten/.test(q) ? "je Seite 0,06 % plus halber Spread (0,02 bis 0,5 % nach Handelsumsatz), zusammen " + pct(r.costPerYear) + " pro Jahr" : /Vergleich/.test(q) ? p.head.benchmark : /delistete/.test(q) ? (p.head.includesDelisted ? "ja, " + r.distinctDelisted + " davon zeitweise im Bestand" : "nein, Ergebnis zu günstig") : /Varianten/.test(q) ? String(variants) + " in dieser Sitzung" : /Verlust/.test(q) ? pct(P.maxDrawdown) : "–"; });
-    return '<section class="sl-sec" id="sl-bt"><div class="vu-sect"><h2>Backtest deiner Regel</h2>' + U.research() + '</div><p class="vu-xs vu-mu">Interne Ansicht, nicht öffentlich.</p><div class="vu-grid sl-tiles">' +
+    return '<section class="sl-sec" id="sl-bt"><div class="vu-sect"><h2>Backtest deiner Regel</h2>' + U.research() + '</div><p class="vu-xs vu-mu">Interne Ansicht, nicht öffentlich.</p>' + period(p, c) + '<div class="vu-grid sl-tiles">' +
       U.tile("Deine Regel pro Jahr", pct(P.cagr), "S&P 500: " + pct(B.cagr)) + U.tile("Größter Rückgang", pct(P.maxDrawdown), "S&P 500: " + pct(B.maxDrawdown)) + U.tile("Alle Aktien der Auswahl", pct(s.equal.cagr), "pro Jahr, gleich gewichtet, ohne Kosten") + U.tile("Umschlag pro Jahr", Math.round(r.turnoverPerYear * 100) + " %", "Kosten " + pct(r.costPerYear)) + "</div>" + curve(r.months) +
       (s.fiveYear.windows ? '<p class="vu-sm">In ' + s.fiveYear.ahead + " von " + s.fiveYear.windows + " Fünfjahres-Zeiträumen lag die Regel im Backtest über dem Vergleichsmaßstab.</p>" : "") +
       '<div class="vu-sect"><h3>Ehrlichkeits-Check</h3></div><p class="vu-sm vu-mu">Dieselbe Regel, je eine Annahme geändert. Große Abstände heißen: Das Ergebnis hängt an dieser Annahme.</p>' + table(["Annahme", "pro Jahr", "Unterschied", "Größter Rückgang"], [["<b>Deine Regel</b>", pct(P.cagr), "", pct(P.maxDrawdown)]].concat(h.map(function (x) { return [esc(x.title) + '<small class="vu-mu">' + esc(x.why) + "</small>", pct(x.cagr), pct(x.cagr - P.cagr, true).replace(" %", " Pkt."), pct(x.maxDrawdown)]; })), "Ehrlichkeits-Check") +
@@ -153,8 +174,9 @@
   }
 
   function start(d) {
-    var main = d.getElementById("sl-main"), st = store(), doc = null, panel = null, variants = new Set(), msg = "", timer = null, c = fresh();
+    var main = d.getElementById("sl-main"), st = store(), doc = null, panel = null, variants = new Set(), msg = "", timer = null, c = fresh(), given = fromHash(root.location && root.location.hash);
     try { var saved = JSON.parse(root.sessionStorage.getItem(KEY + ".now") || "null"); if (saved) c = clean(saved); } catch (e) { /* Privatmodus */ }
+    if (given) c = given;
     function keep() { try { root.sessionStorage.setItem(KEY + ".now", JSON.stringify(c)); } catch (e) { /* Privatmodus */ } }
     function results() {
       d.getElementById("sl-list").innerHTML = listing(doc, c);
@@ -164,16 +186,21 @@
     function drawMine() { d.getElementById("sl-mine").innerHTML = mine(st.list(), doc); }
     function draw() {
       main.innerHTML = '<header class="sl-head vu-night"><p class="vu-ltag">Quant · Strategie-Labor</p><h1>Was ist dir wichtig?</h1><p>Gewichte acht Faktoren selbst. Die Rangliste rechnet sofort mit, ganz ohne fertigen Score.</p><p class="sl-label">' + U.glyph("check", 14) + "<span>Rechenmodell, keine Empfehlung</span></p></header>" +
+        (given ? '<p class="vu-box vu-sm sl-von" role="status">Aus deiner Suche übernommen: ' + esc(FACTORS.filter(function (f) { return given.weights[f[0]]; }).map(function (f) { return f[1]; }).join(", ")) + '. Das Labor gewichtet diese Themen. Die genauen Grenzen deiner Filter rechnet es nicht mit.</p>' : "") +
         '<div id="sl-mine"></div><div class="sl-two"><div id="sl-mix">' + mixer(c) + "</div>" + '<section class="sl-sec" id="sl-list"></section></div><div id="sl-save">' + saveBox(msg) + '</div><div id="sl-back"></div>' +
         '<p class="sl-foot">Datenstand ' + dDe(doc.asOf) + ". Die " + doc.rows.length.toLocaleString("de-DE") + " größten US-Firmen, die in US-Dollar berichten; ausländische Firmen mit Hinterlegungsscheinen fehlen. Kurse: letzte Wochenschlüsse, Zahlen aus den Geschäftsberichten (SEC).</p>";
       drawMine(); results();
     }
-    function change() { keep(); outputs(); clearTimeout(timer); timer = setTimeout(results, 60); }
+    /* Eigene Änderung: die Übergabe aus dem Screener ist erledigt, sonst käme sie nach dem Neuladen wieder. */
+    function settle() { if (!given) return; given = null; var n = d.querySelector(".sl-von"); if (n) n.remove(); try { root.history.replaceState(null, "", root.location.pathname); } catch (e) { /* egal */ } }
+    function change() { settle(); keep(); outputs(); clearTimeout(timer); timer = setTimeout(results, 60); }
     main.addEventListener("input", function (e) { var f = e.target.getAttribute && e.target.getAttribute("data-f"); if (!f) return; var v = Number(e.target.value); if (v) c.weights[f] = v; else delete c.weights[f]; e.target.setAttribute("aria-valuetext", v + " von 10"); change(); });
+    main.addEventListener("change", function (e) { if (e.target.id !== "sl-from") return; c.from = e.target.value || null; keep(); results(); var s = d.getElementById("sl-from"); if (s) s.focus(); });
     main.addEventListener("submit", function (e) { if (!e.target.hasAttribute("data-save")) return; e.preventDefault(); var ok = Object.keys(shares(c.weights)).length && st.add(d.getElementById("sl-name").value, c, doc); msg = ok ? "„" + ok.name + "“ gespeichert, auf diesem Gerät." : "Nicht gespeichert: höchstens " + MAX + " Strategien, und der Browser muss Speichern erlauben."; d.getElementById("sl-save").innerHTML = saveBox(msg); drawMine(); });
     main.addEventListener("click", function (e) {
       var b = e.target.closest("button"); if (!b) return;
       if (b.hasAttribute("data-preset")) { c.weights = Object.assign({}, PRESETS[Number(b.getAttribute("data-preset"))][1]); d.getElementById("sl-mix").innerHTML = mixer(c); change(); return; }
+      if (b.hasAttribute("data-house")) { var h = HOUSE.filter(function (x) { return x.id === b.getAttribute("data-house"); })[0]; c = clean(Object.assign({}, h.config, { from: c.from })); d.getElementById("sl-mix").innerHTML = mixer(c); change(); return; }
       if (b.hasAttribute("data-set")) { c[b.getAttribute("data-set")] = Number(b.getAttribute("data-v")); Array.prototype.forEach.call(b.parentNode.children, function (x) { x.setAttribute("aria-pressed", String(x === b)); }); change(); return; }
       var card = b.closest("[data-id]"); if (!card) return; var id = card.getAttribute("data-id");
       if (b.hasAttribute("data-load")) { c = clean(st.list().filter(function (s) { return s.id === id; })[0].config); d.getElementById("sl-mix").innerHTML = mixer(c); change(); d.getElementById("sl-mix").scrollIntoView({ block: "start" }); }
@@ -187,5 +214,5 @@
       return S.account().then(function (A) { return A ? A.get(PANEL, { timeoutMs: 60000 }) : null; }).then(function (r) { return r && r.ok ? unpack(r.data) : null; }).then(function (p) { if (p) { panel = p; results(); } }).catch(function () { /* still */ });
     }).catch(function () { main.innerHTML = U.blank("Das Strategie-Labor ist gerade nicht erreichbar. Bitte später noch einmal laden."); });
   }
-  return { DATA: DATA, PANEL: PANEL, FACTORS: FACTORS, PRESETS: PRESETS, clean: clean, rank: rank, follow: follow, addMonths: addMonths, validate: validate, store: store, honesty: honesty, unpack: unpack, listing: listing, mixer: mixer, mine: mine, backtest: backtest, start: start };
+  return { DATA: DATA, PANEL: PANEL, FACTORS: FACTORS, PRESETS: PRESETS, HOUSE: HOUSE, fromHash: fromHash, period: period, clean: clean, rank: rank, follow: follow, addMonths: addMonths, validate: validate, store: store, honesty: honesty, unpack: unpack, listing: listing, mixer: mixer, mine: mine, backtest: backtest, start: start };
 });

@@ -13,7 +13,7 @@ const near = (a, b, e = 1e-9) => assert.ok(Math.abs(a - b) < e, a + " ≠ " + b)
 /* Panel von Hand: je Periode Zeilen [Titel, Ertrag, Spread, Rang m, Rang q], eligible. */
 function hand(periods, titles, extra = {}) {
   const cols = { title: [], ret: [], spread: [], factor: { m: [], q: [] } };
-  const P2 = periods.map((p, k) => { const at = cols.title.length; p.rows.forEach(r => { cols.title.push(r[0]); cols.ret.push(Math.round((1 + r[1]) * L.SCALE)); cols.spread.push(r[2]); cols.factor.m.push(r[3] ?? L.MISSING); cols.factor.q.push(r[4] ?? L.MISSING); });
+  const P2 = periods.map((p, k) => { const at = cols.title.length; p.rows.forEach(r => { cols.title.push(r[0]); cols.ret.push(Math.round((1 + r[1]) * L.SCALE)); cols.spread.push(r[2]); cols.factor.m.push(r[3] == null ? L.MISSING : r[3] * L.RANK); cols.factor.q.push(r[4] == null ? L.MISSING : r[4] * L.RANK); });
     const mm = String(k + 2).padStart(2, "0"); return { from: "2020-" + String(k + 1).padStart(2, "0") + "-28", to: "2020-" + mm + "-28", month: "2020-" + mm, at, rows: p.rows.length, eligible: p.eligible ?? p.rows.length, bench: p.bench ?? 0 }; });
   return L.decode(L.encode({ schemaVersion: L.SCHEMA, factors: ["m", "q"], maxUniverse: 10, rows: cols.title.length, periods: P2, titles, ...extra }, cols));
 }
@@ -94,7 +94,7 @@ test("SL11 · Mischer: Gewicht dreht die Reihenfolge, Ausgabe ist maskiert und o
   assert.equal(P.rank(doc, { weights: { momentum: 5 }, universe: 500 })[0].ticker, "A"); assert.equal(P.rank(doc, { weights: { quality: 5 }, universe: 500 })[0].ticker, "B");
   assert.deepEqual(P.rank(doc, { weights: { dividend: 1 }, universe: 500 }).map(r => r.ticker), ["B", "C"]);
   const html = P.listing(doc, P.clean({ weights: { momentum: 5 }, n: 20, every: 3, universe: 500 })); assert.ok(!html.includes("Gamma <b>")); assert.doesNotMatch(html, /Rendite|Backtest|kaufen|Empfehlung für/i);
-  assert.deepEqual(P.clean({ weights: { momentum: 99, x: 5, value: -1 }, n: 7, every: 9 }), { weights: { momentum: 10 }, n: 20, every: 3, universe: 1000 });
+  assert.deepEqual(P.clean({ weights: { momentum: 99, x: 5, value: -1 }, n: 7, every: 9 }), { weights: { momentum: 10 }, n: 20, every: 3, universe: 1000, from: null });
 });
 test("SL12 · Meine Strategien: Stand, Änderungen, Fälligkeit, neuer Stand", () => {
   const mem = {}, st = P.store({ getItem: k => mem[k] || null, setItem: (k, v) => { mem[k] = v; } }), s = st.add("Test", { weights: { momentum: 5 }, n: 5, every: 1, universe: 500 }, doc);
@@ -107,4 +107,32 @@ test("SL13 · Backtest-Ansicht: Kennzeichnung, Pflichtangaben und Paket; die Sei
   const b = B.build(raw(), opt), p = await P.unpack({ schemaVersion: "strategy-lab-package-1.0.0", gzip: gzipSync(L.encode(b.head, b.cols)).toString("base64") }), html = P.backtest(p, P.clean({ weights: { momentum: 5 }, n: 20, every: 1, universe: 500 }), 3);
   assert.match(html, /Forschung, nicht zertifiziert/); assert.match(html, /Ehrlichkeits-Check/); assert.match(html, /3 in dieser Sitzung/); assert.match(html, /Interne Ansicht/); assert.doesNotMatch(html, /undefined|NaN/);
   assert.doesNotMatch(readFileSync(new URL("../labor/index.html", import.meta.url), "utf8"), /Backtest|Rendite/);
+});
+
+test("SL14 · Feste Vorlagen sind unsere fünf Quant-Profile: gleiche Familien, gleiches Gewicht, 25 Aktien im Monat", () => {
+  const F = require("../engines/portfolio-pit-factors.cjs"), MD = require("../../scripts/quant/portfolio/model-depots.cjs");
+  const ids = [...readFileSync(new URL("../../scripts/quant/portfolio/model-depots.cjs", import.meta.url), "utf8").match(/const PROFILES = \[([^\]]+)\]/)[1].matchAll(/'([a-z-]+)'/g)].map(m => m[1]);
+  assert.ok(MD); assert.deepEqual(P.HOUSE.map(h => h.id), ids);
+  for (const h of P.HOUSE) { assert.deepEqual(Object.keys(h.config.weights).sort(), [...F.PROFILES[h.id]].sort()); assert.equal(new Set(Object.values(h.config.weights)).size, 1); assert.deepEqual(P.clean(h.config), { ...h.config, from: null }); }
+  for (const h of P.HOUSE) assert.ok(P.mixer(P.clean(h.config)).includes('data-house="' + h.id + '"'));
+});
+
+test("SL15 · Zeitraum: ab dem gewählten Jahr beginnt alles bei 100, ungültige Werte fallen auf den ganzen Zeitraum", () => {
+  const rows = r => ({ rows: [[0, r, 0, 90]], bench: 0.01 }), p = hand([rows(-0.5), rows(0.1), rows(0.1)], [["A", 0]]);
+  const all = L.summarize(L.run(p, cfg)), late = L.run(p, { ...cfg, from: "2020-02-01" });
+  near(all.portfolio.total, 0.5 * 1.21 - 1); near(L.summarize(late).portfolio.total, 0.21); near(late.months[0].benchNav, 1.01);
+  assert.equal(P.clean({ from: "2018-01-01" }).from, "2018-01-01"); assert.equal(P.clean({ from: '2018"><b' }).from, null); assert.equal(P.clean({}).from, null);
+  const P40 = Array.from({ length: 40 }, (_, i) => ({ from: (2010 + Math.floor(i / 12)) + "-" + String(i % 12 + 1).padStart(2, "0") + "-28", open: i === 39 })), html = P.period({ head: { periods: P40 } }, { from: "2011-01-01" });
+  assert.match(html, /value="2011-01-01" selected/); assert.match(html, /Gesamter Zeitraum ab 2010/); assert.ok(!html.includes("2013-01-01"), "weniger als zwölf Monate");
+});
+
+test("SL16 · Übergabe aus dem Screener: nur bekannte Faktoren, sonst nichts", () => {
+  assert.deepEqual(P.fromHash("#f=momentum.value&von=screener").weights, { momentum: 5, value: 5 });
+  assert.equal(P.fromHash("#f=quatsch"), null); assert.equal(P.fromHash(""), null); assert.equal(P.fromHash("#x=momentum"), null);
+});
+
+test("SL17 · Gegenprobe: mit gleichen Regeln sieht die Referenz-Engine nur die Titel der jeweiligen Monatsliste", () => {
+  const cal = ["a", "b", "c", "d"], panel = { calendar: cal, securities: [{ id: "x", bundle: 1 }, { id: "y", bundle: 2 }] };
+  const q = B.sameRules(panel, [[1, new Set([0])], [3, new Set([1])]], [{ bundle: 3 }, { bundle: 4 }]);
+  assert.deepEqual(q.securities.map(s => s.sectorAt), [[null, "ALLE", "ALLE", null], [null, null, null, "ALLE"]]); assert.deepEqual(q.securities.map(s => s.bundle), [3, 4]);
 });

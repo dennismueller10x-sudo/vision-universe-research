@@ -577,6 +577,17 @@
    }
   },
   {
+   "id": "research-strategie-labor",
+   "workflow": "research.yml",
+   "cron": "41 14 7 * *",
+   "timer": "waker",
+   "note": "Backtest-Panel des Strategie-Labors, monatlich in die private Ablage",
+   "inputs": {
+    "teil": "portfolio",
+    "mode": "strategie-labor"
+   }
+  },
+  {
    "id": "research-mitlauf-tafel",
    "workflow": "research.yml",
    "cron": "23 2 6 * *",

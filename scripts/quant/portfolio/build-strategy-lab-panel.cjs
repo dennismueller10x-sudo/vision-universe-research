@@ -107,22 +107,22 @@ function snapshot(panel, meta, d, counts) {
   const byCik = new Map(), order = r => { const k = (secs[r.i].bundle.securityIds || []).indexOf(secs[r.i].id); return k < 0 ? 1e9 + r.i : k; };
   for (const r of rows) { const c = String(secs[r.i].bundle.cik || secs[r.i].id), o = byCik.get(c); if (o) counts.duplicateIssuer++; if (!o || r.dv > o.dv || (r.dv === o.dv && order(r) < order(o))) byCik.set(c, r); }
   const uniq = [...byCik.values()].sort((x, y) => y.marketCap - x.marketCap || (secs[x.i].id < secs[y.i].id ? -1 : 1)).slice(0, MAX_UNIVERSE);
-  const fam = F.familyScores(uniq), pct = Object.fromEntries(FACTORS.map(f => [f, F.percentiles(f === 'dividend' || f === 'size' ? uniq.map(r => r[f]) : fam.map(x => x[f])).map(v => v === null ? null : Math.round(v * 100))]));
+  const fam = F.familyScores(uniq), pct = Object.fromEntries(FACTORS.map(f => [f, F.percentiles(f === 'dividend' || f === 'size' ? uniq.map(r => r[f]) : fam.map(x => x[f])).map(v => v === null ? null : Math.round(v * 1000) / 10)]));
   return { uniq, pct };
 }
 
 function build(panel, opt) {
   const cal = panel.calendar, ends = schedule(cal, opt.window), secs = panel.securities, meta = prepare(panel);
-  const ids = new Map(), titles = [], col = { title: [], ret: [], spread: [], factor: Object.fromEntries(FACTORS.map(f => [f, []])) }, periods = [], counts = { clipped: 0, duplicateIssuer: 0, noMarketCap: 0, implausibleMarketCap: 0, illiquid: 0 };
+  const ids = new Map(), titles = [], col = { title: [], ret: [], spread: [], factor: Object.fromEntries(FACTORS.map(f => [f, []])) }, periods = [], sets = [], counts = { clipped: 0, duplicateIssuer: 0, noMarketCap: 0, implausibleMarketCap: 0, illiquid: 0 };
   const titleOf = i => { if (!ids.has(i)) { ids.set(i, titles.length); const t = opt.tickerOf(secs[i].id); titles.push([t && !secs[i].terminal ? t : null, secs[i].terminal || meta[i].last < cal.length - 3 ? 1 : 0]); } return ids.get(i); };
   const enc = r => { const x = Math.round((1 + r) * Lab.SCALE); if (x > Lab.OPEN - 1) { counts.clipped++; return Lab.OPEN - 1; } return Math.max(0, x); };
   ends.forEach((e, k) => {
     const d = e - 1, date = cal[d], e2 = ends[k + 1], open = e2 === undefined, { uniq, pct } = snapshot(panel, meta, d, counts);
     const at = col.title.length, now = new Set();
-    const push = (i, hs, get) => { col.title.push(titleOf(i)); col.ret.push(open ? Lab.OPEN : enc(periodReturn(secs[i], e, e2, meta[i].last))); col.spread.push(Math.min(255, hs)); for (const f of FACTORS) { const v = get(f); col.factor[f].push(v === null ? Lab.MISSING : v); } };
+    const push = (i, hs, get) => { col.title.push(titleOf(i)); col.ret.push(open ? Lab.OPEN : enc(periodReturn(secs[i], e, e2, meta[i].last))); col.spread.push(Math.min(255, hs)); for (const f of FACTORS) { const v = get(f); col.factor[f].push(v === null ? Lab.MISSING : Math.round(v * Lab.RANK)); } };
     uniq.forEach((r, j) => { now.add(r.i); push(r.i, r.hs, f => pct[f][j]); });
     secs.forEach((s, i) => { const m = meta[i]; if (now.has(i) || k - m.seen >= HOLD_MONTHS || m.seen < 0) return; if (m.last < e || (s.terminal && s.terminal.lastIdx < e) || !(s.adj[e] > 0)) return; push(i, 50, () => null); });
-    now.forEach(i => { meta[i].seen = k; });
+    now.forEach(i => { meta[i].seen = k; }); sets.push([d, now]);
     periods.push({ from: cal[e], to: open ? null : cal[e2], month: nextMonth(cal[e]), decision: date, at, rows: col.title.length - at, eligible: uniq.length, bench: open ? null : panel.benchmark.levels[e2] / panel.benchmark.levels[e] - 1, ...(open ? { open: true } : {}) });
   });
   // Anfang ohne genügend Titel (SEC-Zahlen beginnen um 2010) fällt weg: ein Backtest über zehn Aktien sagt nichts.
@@ -134,7 +134,13 @@ function build(panel, opt) {
   const head = { schemaVersion: Lab.SCHEMA, label: 'Forschung, nicht zertifiziert', certification: 'NOT_CERTIFIED', asOf: periods.at(-1).from, factors: FACTORS, maxUniverse: MAX_UNIVERSE, rows: col.title.length,
     basis: panel.basis, benchmark: tr ? 'S&P 500 (SPY) mit Dividenden' : 'S&P 500 (SPY) ohne Dividenden', includesDelisted: secs.some(s => s.terminal), pitFundamentals: panel.meta.fundamentalsSource === 'PIT_ORIGINAL_FILING',
     terminalRecovery: BT.DEFAULTS.terminalRecovery, counts: { titles: titles.length, delisted, ...counts }, provenance: { datasetHash: panel.provenance.datasetHash, engines: [MP.VERSION, F.VERSION, C.VERSION] }, periods, titles };
-  return { head, cols: col };
+  return { head, cols: col, sets, meta };
+}
+// Dieselbe Auswahlmenge wie das Labor für die Referenz-Engine: nur die Titel der letzten Monatsliste, eine Branche für alle
+// (keine Branchengrenze), bereinigte Aktienzahlen. Was danach noch abweicht, liegt an der Rechnung und nicht an den Regeln.
+function sameRules(panel, sets, meta) {
+  const T = panel.calendar.length;
+  return { ...panel, securities: panel.securities.map((s, i) => { const at = Array(T).fill(null); sets.forEach(([d, now], k) => { if (now.has(i)) at.fill('ALLE', d, k + 1 < sets.length ? sets[k + 1][0] : T); }); return { ...s, sector: 'ALLE', sectorAt: at, bundle: meta[i].bundle }; }) };
 }
 
 // Ränge von heute, ohne Rendite und ohne Kurs: letzte Woche, in der mindestens 80 % der Titel einen Schluss haben.
@@ -163,7 +169,7 @@ function main() {
     fs.mkdirSync(path.dirname(path.resolve(a.current)), { recursive: true }); fs.writeFileSync(a.current, JSON.stringify(doc) + '\n');
     console.log(JSON.stringify({ asOf: doc.asOf, rows: doc.rows.length })); return;
   }
-  const panel = MP.buildPanel(a), { head, cols } = build(panel, { window: a.window, tickerOf: id => (listed.get(id) || {}).s || null });
+  const panel = MP.buildPanel(a), { head, cols, sets, meta } = build(panel, { window: a.window, tickerOf: id => (listed.get(id) || {}).s || null });
   const raw = Lab.encode(head, cols), gz = zlib.gzipSync(raw, { level: 9, mtime: 0 });
   Lab.decode(raw); // Gegenprobe
   fs.mkdirSync(path.dirname(path.resolve(a.out)), { recursive: true }); fs.writeFileSync(a.out, /\.json$/.test(a.out) ? JSON.stringify({ state: 'OK', schemaVersion: 'strategy-lab-package-1.0.0', label: head.label, certification: head.certification, asOf: head.asOf, gzip: gz.toString('base64') }) : gz);
@@ -172,14 +178,16 @@ function main() {
   console.log(JSON.stringify(sum));
   // Gegenprobe (Forschung, nicht zertifiziert): dieselbe Familie mit der Referenz-Engine portfolio-backtest.cjs (Wochenbasis,
   // Branchen- und Gewichtsgrenzen, ganzes Universum). Gleich müssen die Zahlen nicht sein, nur in derselben Größenordnung.
+  // `referenzGleicheRegeln` rechnet sie auf der Auswahl des Labors und ohne Branchengrenze: dann bleibt fast nur der
+  // Takt (4 Wochen statt Monat). Wie viel der ausmacht, zeigen vier um je eine Woche versetzte Starts [Ertrag, Rückgang].
   if (a.check) {
-    const p = Lab.decode(raw), from = periods[0].from, to = periods.at(-1).from, x = v => Number((100 * v).toFixed(1));
+    const p = Lab.decode(raw), from = periods[0].from, to = periods.at(-1).from, x = v => Number((100 * v).toFixed(1)), same = sameRules(panel, sets, meta);
     for (const f of a.check.split(',')) {
       const own = o => { const s = Lab.summarize(Lab.run(p, { weights: { [f]: 1 }, n: 25, every: 1, universe: MAX_UNIVERSE, ...o })); return { cagr: x(s.portfolio.cagr), maxDrawdown: x(s.portfolio.maxDrawdown), benchmark: x(s.benchmark.cagr), equal: x(s.equal.cagr) }; };
-      const r = BT.runModelPortfolio(panel, { profileId: 'check-' + f, profileFamilies: [f], weighting: 'EQUAL', window: [from, to] }), m = r.metrics && (r.metrics.portfolio || r.metrics) || {};
-      console.log('GEGENPROBE ' + f + ' ' + JSON.stringify({ labor: own({}), ohneDelistete: own({ survivorsOnly: true }), referenz: { state: r.state, cagr: m.cagr === undefined ? null : x(m.cagr), maxDrawdown: m.maxDrawdown === undefined ? null : x(m.maxDrawdown) } }));
+      const ref = q => { const r = BT.runModelPortfolio(q.panel, { profileId: 'check-' + f, profileFamilies: [f], weighting: 'EQUAL', window: [from, to], ...q.cfg }), m = r.metrics && (r.metrics.portfolio || r.metrics) || {}; return { state: r.state, cagr: m.cagr === undefined ? null : x(m.cagr), maxDrawdown: m.maxDrawdown === undefined ? null : x(m.maxDrawdown) }; };
+      console.log('GEGENPROBE ' + f + ' ' + JSON.stringify({ labor: own({}), ohneDelistete: own({ survivorsOnly: true }), referenz: ref({ panel }), referenzGleicheRegeln: [0, 1, 2, 3].map(k => ref({ panel: same, cfg: { standard: { maxSectorWeight: 1 }, window: [new Date(Date.parse(from) + 7 * 86400000 * k).toISOString().slice(0, 10), to] } })).map(r => [r.cagr, r.maxDrawdown]) }));
     }
   }
 }
 if (require.main === module) main();
-module.exports = { build, current, snapshot, prepare, cleanBundle, splitSince, schedule, periodReturn, FACTORS, MAX_UNIVERSE };
+module.exports = { build, sameRules, current, snapshot, prepare, cleanBundle, splitSince, schedule, periodReturn, FACTORS, MAX_UNIVERSE };

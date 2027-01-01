@@ -8,7 +8,8 @@
      Entscheidung zum vorletzten Wochenschluss eines Monats, Ausführung zum letzten. Periode k läuft von der
      Ausführung k bis zur Ausführung k+1 und heißt nach dem Monat, in dem sie fast ganz liegt (Folgemonat).
      Je Periode: zuerst die handelbaren Titel nach Börsenwert, danach nur noch gehaltene („carry“, nicht wählbar).
-     Ränge 0–100 (höher = mehr von der Eigenschaft), 255 = fehlt. Monatsertrag als (1+r)·5000, 65535 = noch offen.
+     Ränge 0–1000 in Zehnteln (höher = mehr von der Eigenschaft), 65535 = fehlt; ganze Zahlen ließen sich bis zu
+     15 von 1.500 Titeln einen Rang teilen, und der Börsenwert entschied über kleine Depots. Monatsertrag als (1+r)·5000, 65535 = noch offen.
    ========================================================================= */
 (function (root, factory) {
   "use strict";
@@ -17,8 +18,8 @@
   root.VUStrategyLab = api;
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   "use strict";
-  var VERSION = "strategy-lab-1.0.0", SCHEMA = "strategy-lab-panel-1.0.0";
-  var MISSING = 255, OPEN = 65535, SCALE = 5000;
+  var VERSION = "strategy-lab-1.1.0", SCHEMA = "strategy-lab-panel-1.1.0";
+  var MISSING = 65535, RANK = 10, OPEN = 65535, SCALE = 5000;
   var MIN_WEIGHT = 0.6;      /* wie der Quant Score: Rang nur, wenn mindestens 60 % des Gewichts belegt sind */
   var FLAT_BPS = 6;          /* Gebühr 1 + Slippage 5 je Seite (portfolio-construction STANDARD); halber Spread kommt je Titel dazu */
   var EVERY = [1, 3, 6, 12], UNIVERSES = [500, 1000, 1500], SIZES = [5, 10, 15, 20, 25, 30, 50];
@@ -32,19 +33,19 @@
     var head = JSON.parse(new TextDecoder().decode(bytes.subarray(4, 4 + len)));
     if (head.schemaVersion !== SCHEMA) fail("PANEL_SCHEMA_UNKNOWN");
     var n = head.rows, at = 4 + len;
-    if (bytes.byteLength !== at + n * (5 + head.factors.length)) fail("PANEL_LENGTH_MISMATCH");
+    if (bytes.byteLength !== at + n * (5 + 2 * head.factors.length)) fail("PANEL_LENGTH_MISMATCH");
     function u16() { var a = new Uint16Array(n), i; for (i = 0; i < n; i++) a[i] = dv.getUint16(at + 2 * i, true); at += 2 * n; return a; }
     function u8() { var a = bytes.slice(at, at + n); at += n; return a; }
     var p = { head: head, title: u16(), ret: u16(), spread: u8(), factor: {} };
-    head.factors.forEach(function (f) { p.factor[f] = u8(); });
+    head.factors.forEach(function (f) { p.factor[f] = u16(); });
     return p;
   }
   function encode(head, cols) {
-    var h = new TextEncoder().encode(JSON.stringify(head)), n = head.rows, out = new Uint8Array(4 + h.length + n * (5 + head.factors.length)), dv = new DataView(out.buffer), at = 4 + h.length, i;
+    var h = new TextEncoder().encode(JSON.stringify(head)), n = head.rows, out = new Uint8Array(4 + h.length + n * (5 + 2 * head.factors.length)), dv = new DataView(out.buffer), at = 4 + h.length, i;
     dv.setUint32(0, h.length, true); out.set(h, 4);
     [cols.title, cols.ret].forEach(function (c) { for (i = 0; i < n; i++) dv.setUint16(at + 2 * i, c[i], true); at += 2 * n; });
     out.set(cols.spread, at); at += n;
-    head.factors.forEach(function (f) { out.set(cols.factor[f], at); at += n; });
+    head.factors.forEach(function (f) { var c = cols.factor[f]; for (i = 0; i < n; i++) dv.setUint16(at + 2 * i, c[i], true); at += 2 * n; });
     return out;
   }
 
@@ -74,7 +75,7 @@
     var per = p.head.periods[k], end = per.at + Math.min(per.eligible, c.universe), list = [], i, s;
     for (i = per.at; i < end; i++) {
       if (c.survivorsOnly && p.head.titles[p.title[i]][1]) continue;
-      s = score(w, function (f) { var v = p.factor[f][i]; return v === MISSING ? null : v; });
+      s = score(w, function (f) { var v = p.factor[f][i]; return v === MISSING ? null : v / RANK; });
       if (s !== null) list.push([s, i]);
     }
     list.sort(function (a, b) { return b[0] - a[0] || a[1] - b[1]; });
@@ -138,6 +139,6 @@
       years: order.map(function (y) { var o = years[y]; return { year: y, months: o.months, portfolio: o.port - 1, benchmark: o.bench - 1, equal: o.equal - 1, partial: o.n < 12 }; }),
       fiveYear: { windows: n5, ahead: win5 } };
   }
-  return { VERSION: VERSION, SCHEMA: SCHEMA, MISSING: MISSING, OPEN: OPEN, SCALE: SCALE, FLAT_BPS: FLAT_BPS, MIN_WEIGHT: MIN_WEIGHT, EVERY: EVERY, UNIVERSES: UNIVERSES, SIZES: SIZES,
+  return { VERSION: VERSION, SCHEMA: SCHEMA, MISSING: MISSING, RANK: RANK, OPEN: OPEN, SCALE: SCALE, FLAT_BPS: FLAT_BPS, MIN_WEIGHT: MIN_WEIGHT, EVERY: EVERY, UNIVERSES: UNIVERSES, SIZES: SIZES,
     decode: decode, encode: encode, normalize: normalize, score: score, pick: pick, run: run, summarize: summarize };
 });
