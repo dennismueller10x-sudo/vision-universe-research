@@ -27,7 +27,7 @@
         ['Märkte', 4, 'Wie steht es um Indizes, Gold, Öl und Bitcoin? Alles auf einen Blick.', '/discover/#/maerkte']],
       video: ['Dein Einstieg in den Markt', 27, 'discover-v1'],
       fragen: [['Was kann ich hier machen?', 'Stöbern. Du siehst Firmen in Listen und Themen und tippst an, was dich interessiert. Zu jeder Aktie gibt es eine eigene Seite.'], ['Warum steht eine Aktie in einer Liste?', 'Weil sie die Regel der Liste erfüllt. Die Regel ist immer dieselbe und steht dabei.'], ['Heißt oben auf der Liste, dass die Aktie gut ist?', 'Nein. Der Platz zeigt nur, wie stark die Regel erfüllt ist. Schau dir die Firma danach genauer an.']],
-      gruen: ['Suchst du eine bestimmte Firma?', 'Name oder Kürzel eintippen, fertig.', '/discover/#/suche'],
+      gruen: ['Suchst du eine bestimmte Firma?', 'Name oder Kürzel eintippen, fertig.', '/markt/#/suche'],
       mehr: [['Übersicht', '/discover/#/'], ['Alle Reihen', '/discover/#/reihen'], ['Watchlist', '/discover/#/watchlist']] },
 
     screener: { name: 'Screener', titel: 'Tausende Aktien. Deine Regeln.', text: 'Du sagst, was dir wichtig ist. Die App siebt alle Aktien durch und zeigt nur, was passt.', buehne: [1, 0, 2],
@@ -53,8 +53,9 @@
       wege: [['Beispiele', 1, 'Schau dir ein fertiges Reel an, zum Beispiel zu Amazon oder NVIDIA.', '/reels/#beispiele'],
         ['Reel suchen', 2, 'Gib eine Firma ein. Zu über 5.000 Aktien gibt es ein Reel.', '/reels/#suche', 'Reel\nsuchen'],
         ['So geht’s', 3, 'Auf jeder Aktienseite wartet das Reel oben. Hier siehst du, wo.', '/reels/#finden']],
-      fragen: [['Was sehe ich in einem Reel?', 'Das Geschäft, die Geldquellen, die Stärken und die Kehrseite. Am Ende ein kleines Quiz.'], ['Woher kommen die Angaben?', 'Aus den Pflichtberichten der Firmen. Die Quelle steht dabei.'], ['Für wen ist das?', 'Für alle, die eine Firma erst verstehen wollen, bevor sie auf Zahlen schauen.']],
-      zahlen: { titel: 'Kurz und vollständig', werte: [['2 Min.', 'je Firma, ungefähr'], ['5.000+', 'Aktien mit Reel'], ['1', 'Quiz am Ende']] },
+      video: ['Eine Firma in zwei Minuten', 31, 'reels-v1'],
+      fragen: [['Was sehe ich in einem Reel?', 'Das Geschäft, die Geldquellen, die Stärken und die Kehrseite.'], ['Woher kommen die Angaben?', 'Aus den Pflichtberichten der Firmen. Die Quelle steht dabei.'], ['Für wen ist das?', 'Für alle, die eine Firma erst verstehen wollen, bevor sie auf Zahlen schauen.']],
+      zahlen: { titel: 'Kurz und vollständig', werte: [['2 Min.', 'je Firma, ungefähr'], ['5.000+', 'Aktien mit Reel'], ['4', 'Beispiele zum Start']] },
       gruen: ['Kennst du eine Firma nur vom Namen?', 'Such sie und lass sie dir erklären.', '/reels/#suche'],
       mehr: [['Übersicht', '/reels/']] },
 
@@ -173,6 +174,7 @@
         ['Marktbriefing', 1, 'Der Börsentag in wenigen Bildern. Zum Durchtippen, in zwei Minuten.', '/insights/marktbriefing/', 'Markt-\nbriefing'],
         ['Aktienmagazin', 2, 'Das Heft zum Blättern, mit längeren Geschichten und Vergleichen.', '/insights/magazin/', 'Aktien-\nmagazin'],
         ['Reports', 3, 'Ausführliche Hefte zu einem Thema, als PDF zum Speichern.', '/insights/reports/']],
+      video: ['Verstehen, was die Börse bewegt', 33, 'insights-v1'],
       fragen: [['Wer schreibt die Artikel?', 'Vision Universe, mit den eigenen Daten. Die Quellen stehen unter jedem Artikel.'], ['Was ist das Marktbriefing?', 'Eine kurze Zusammenfassung des Börsentags: Was ist gestiegen, was ist gefallen und warum?'], ['Muss ich mich auskennen?', 'Nein. Fachwörter werden erklärt, und jeder Artikel steht für sich.']],
       gruen: ['Der Börsentag in zwei Minuten', 'Die neueste Ausgabe wartet schon.', '/insights/marktbriefing/'],
       mehr: [['News', '/news/']] },

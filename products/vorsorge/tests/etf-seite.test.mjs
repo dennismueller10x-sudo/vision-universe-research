@@ -95,3 +95,8 @@ test("ES-10 Fonds im Fonds: Hinweis auf die Nachbildung schon auf der Hauptseite
   const x = ES.modell({ ...A, n: "Vanguard LifeStrategy 60% Equity UCITS ETF" }, { ...d(), hsrc: null, hart: "mix", htext: "Gezeigt ist der Inhalt dieser Bausteine" }, d(), L, F);
   assert.match(sauber(alles(x)), /mit ähnlichen ETFs nachgebildet/);
 });
+
+test("ES-11 Nachgeschlagene Positionen: eigene Liste mit Gesamtzahl und Hinweis; Kosten nennen das Pruefdatum", () => {
+  const x = ES.modell({ ...A, n: "Vanguard FTSE All-World High Dividend Yield UCITS ETF", hn: 2429, q: null, qc: null }, { ...d(), hsrc: null, hart: "top", htext: "Gezeigt sind die 25 größten Positionen laut beispiel.de, Stand 30.11.2026", tgp: "2027-01-01" }, null, L, F), h = sauber(alles(x));
+  assert.match(h, /größten von 2\.429/); assert.match(h, /25 größten Positionen laut beispiel\.de/); assert.match(h, /Kosten zuletzt geprüft(<[^>]*>|\s)*01\.01\.2027/); assert.doesNotMatch(h, /US-Vergleichsfonds/);
+});

@@ -86,7 +86,10 @@ test('Gate-Hygiene: nur App-Pfade und ausdruecklich freigegebene Integrationen',
   // Handybilder des Einstiegs, mit der neuen Leiste neu aufgenommen (Owner-Auftrag 29.12.2026); die App packt sie ein.
   for (const b of ['discover', 'screener', 'aktie', 'fundamental', 'supertrader', 'hedgefonds', 'plan', 'foerderung']) for (const m of ['', '-hell']) approved.add(`assets/einstieg/${b}${m}.webp`);
   // Bildschirme der Titelseiten: nur Aufnahmen der eigenen App (welche genau, prüft willkommen/tests/bereich.test.mjs)
-  const bad = files.filter(f => !approved.has(f) && !/^assets\/bereich\/[a-z]+-\d(-hell)?\.webp$/.test(f) && !/^(app\/|docs\/architecture\/ADR-00[4-9]|docs\/mobile\/|docs\/handover\/)/.test(f));
+  // Erklaervideos Reels, Insights, Reports samt Rezept (Owner-Auftrag 01.01.2027); stories.json traegt sie ein, insights/index.html baut products/insights/build.mjs daraus.
+  for (const f of ['willkommen/config/stories.json', 'insights/index.html']) approved.add(f);
+  const video = /^(assets\/stories\/(reels|insights|reports)-v\d+(-thumb)?\.(mp4|jpg)|studio\/stories\/(README\.md|(kit|reels|insights|reports)\/.+))$/;
+  const bad = files.filter(f => !approved.has(f) && !video.test(f) && !/^assets\/bereich\/[a-z]+-\d(-hell)?\.webp$/.test(f) && !/^(app\/|docs\/architecture\/ADR-00[4-9]|docs\/mobile\/|docs\/handover\/)/.test(f));
   assert.deepEqual(bad, []);
 });
 
