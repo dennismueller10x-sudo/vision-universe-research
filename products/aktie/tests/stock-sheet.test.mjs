@@ -51,7 +51,7 @@ test("AK-1 · Modell: drei Urteile, Kurs und Module aus den Quellen der Modulsei
   const v = M.summarize({ ticker: "test", detail: detail(), watch: watch(), tech: tech(), sf: sf(), stNames: NAMES, ew: ew(), avail: avail(["supertrader", "technik"]) });
   assert.equal(v.ticker, "TEST"); assert.equal(v.href, "/aktie/#/TEST"); assert.equal(v.what, "Baut Prüfstände");
   assert.deepEqual(v.price, { value: 101.5, currency: "USD", changePct: 2, date: "2026-11-13" });
-  assert.deepEqual([v.business.word, v.business.tone, v.business.sentence], ["Solide", "mid", "Wächst stark und verdient solide. Umsatz +65 % in zwölf Monaten."], "Urteil der Fundamental-Seite: die schwächere Stufe");
+  assert.deepEqual([v.business.word, v.business.tone, v.business.sentence], ["Solide", "mid", "Wächst stark und verdient solide. Umsatz +45 % pro Jahr über 10 Jahre, zuletzt +65 % in zwölf Monaten."], "Urteil der Fundamental-Seite: die schwächere Stufe");
   assert.deepEqual([v.chart.word, v.chart.tone], ["Aufwärtstrend intakt", "strong"], "Urteil der Technical-Seite (SMA 50/200), nicht die Marktstruktur der Übersicht");
   assert.deepEqual([v.valuation.word, v.valuation.tone, v.valuation.sentence], ["Teurer als der Markt", "weak", "KGV 31,2, Markt 20,1."]);
   assert.deepEqual(Object.keys(v.modules).sort(), ["discover", "elliott", "fundamental", "hedgefonds", "quant", "supertrader", "technical"]);
@@ -143,7 +143,7 @@ test("AK-5 · Vergleich: nur Eigenschaften, die beide tragen; keine Gesamtnote",
 test("AK-6 · Vorschau wie im Prototyp: Kopf, Herz, Chartfläche, drei Urteile, Pillen, „Ganz öffnen“; „Vergleichen“ nur mit Partner", () => {
   const v = M.summarize({ ticker: "TEST", detail: detail(), watch: watch(), tech: tech(), sf: sf(), stNames: NAMES });
   const html = S.html.preview(v, { saved: true, compare: true, values: [1, 2, 3] });
-  for (const re of [/class="k-lg b"/, /<h2 class="k-h2" style="font-size:24px">Test AG<\/h2>/, /data-vsk-heart="TEST" aria-pressed="true"/, /data-vsk-chart/, /In diesen Modulen/, /href="\/aktie\/#\/TEST" data-vsk-open>Ganz öffnen/, /data-vsk-compare>Vergleichen/]) assert.match(html, re);
+  for (const re of [/class="k-lg b"/, /<h2 class="k-h2" style="font-size:20px">Test AG<\/h2>/, /data-vsk-heart="TEST" aria-pressed="true"/, /data-vsk-chart/, /In diesen Modulen/, /href="\/aktie\/#\/TEST" data-vsk-open>Ganz öffnen/, /data-vsk-compare>Vergleichen/]) assert.match(html, re);
   assert.equal((html.match(/class="k-f1 k-card"/g) || []).length, 3);
   assert.equal((html.match(/class="k-pill dk k-tap"/g) || []).length, 4);
   assert.doesNotMatch(S.html.preview(v, {}), /data-vsk-compare/);

@@ -1,0 +1,9 @@
+{
+  "date": "2027-01-01",
+  "pr": 3440,
+  "ownerApproval": "Owner-Freigabe UI-Schutz für quant/tests/product-language.test.mjs: Der Sprachtest für Chartmuster prüft bis zu 25 Aktien statt nur Apple, verlangt weiter, dass Bedingungen als Wörter statt als Kürzel erscheinen, und prüft zusätzlich, dass Aktien ohne Chartmuster keine Bedingungen anzeigen; die App selbst bleibt unverändert.",
+  "file": "quant/tests/product-language.test.mjs",
+  "from": "1ad66b056beff83ecf1bbf87f57682964e1e77d30d2273b010c9ce7444f0b6d1",
+  "to": "8073af9b97b2249902848087f8a193eb4009cf9d2d74701e26b09c906bc99ca3",
+  "scope": "Vertragstest: die Setup-Bedingungen werden an bis zu 25 Titeln mit Bedingungen aus dem Universum geprüft statt nur an AAPL; Titel ohne Bedingungen müssen in setup.none.fallback stehen. Anlass: Lauf 53048729060, AAPL am 31.12.2026 in NO_SETUP. Keine Produktdatei geändert."
+}

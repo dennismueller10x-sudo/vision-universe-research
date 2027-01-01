@@ -33,7 +33,8 @@ test("Storyboard für eine deutsche Aktie: Euro, Quellen, Wortwahl, keine Kosten
   assert.equal(r.data.rev.now.show, "36,8 Mrd. €");
   assert.match(r.script, /\{sechsunddreißig Komma acht Milliarden Euro\|\*\*36,8 Mrd\. €\*\*\}/);
   assert.match(r.script, /\[\[s1\]\][\s\S]*\[\[s6\]\]/);
-  assert.match(r.caption, /Fiscal\.ai/);
+  assert.match(r.caption, /Geschäftsberichte des Unternehmens, Stand/);
+  assert.doesNotMatch(r.caption + JSON.stringify(r.storyboard.quellen || []), /Fiscal|Firecrawl|Marketstack/, "kein Datenlieferant im Bildtext (Owner 29.12.2026)");
   assert.match(r.caption, /Xetra/);
   assert.match(r.caption, /Keine Anlageberatung/);
   assert.equal(r.storyboard.wortwahl.ok, true);

@@ -77,7 +77,7 @@ test("Browser und App ohne Seitenfuß; Menü trägt jeden Fuß-Link und den Fuß
 
 test("Seiten mit eigenem Kopf öffnen dasselbe zentrale Menü", () => {
   // /ask/ (Atlas) trägt seit App-Konzept 2 (16.11.2026) den Rahmen wie jede Seite; geprüft in core/tests/shell-navigation.test.mjs.
-  for (const file of ["index.html", "scripts/home/index.template.html", "preise/index.html", "willkommen/start/index.html"]) {
+  for (const file of ["index.html", "preise/index.html", "willkommen/start/index.html"]) {
     const page = readFileSync(file, "utf8");
     assert.match(page, /<vu-navigation menu-only no-dock/, file);
     assert.match(page, /data-vu-menu-toggle/, file);
@@ -108,11 +108,15 @@ test("keine ausgelieferte HTML-Seite enthält den Fuß-Satz außerhalb des Menü
   }
 });
 
-test("Datenquellen & Methodik: /infos/ nennt die Anbieter, die Produktseiten nicht mehr", () => {
+test("Datenquellen & Methodik: /infos/ nennt amtliche und öffentliche Quellen, lizenzierte Kursdatenanbieter nur als Kategorie (Owner 29.12.2026); die Produktseiten nennen keine Anbieter", () => {
   const page = readFileSync("infos/index.html", "utf8");
   assert.ok(json.links.quellen.endsWith("/infos/#quellen"));
   assert.match(page, /id="quellen"/);
-  for (const name of ["Tiingo", "IEX", "SEC", "Marketstack", "FRED", "Europäische Zentralbank", "ESMA", "TraderFox", "/supertrader/sources/"]) assert.ok(page.includes(name), name);
+  for (const name of ["Lizenzierter Kursdatenanbieter", "IEX", "SEC", "FRED", "Europäische Zentralbank", "ESMA", "TraderFox", "/supertrader/sources/"]) assert.ok(page.includes(name), name);
+  assert.doesNotMatch(page, /Tiingo|Marketstack|apilayer|Twelve Data|Finnhub|Financial Modeling Prep|Benzinga|Fiscal\.ai/, "/infos/ nennt keine bezahlten Datenlieferanten beim Namen (auch nicht unter „Angaben Dritter“)");
+  assert.match(page, /Kursziele Dritter über lizenzierte Datenanbieter; unverändert mit Datum/);
+  assert.match(JSON.stringify(json), /Analystenhaus wird genannt, der Datenlieferant nicht/, "Begründung in legal-notices.json (Owner 29.12.2026)");
+  for (const [f, re] of [["discover/ui/daten.js", /Tiingo-Feed/], ["supertrader/assets/supertrader.js", /über Tiingo/], ["technical/app.js", /Tagesschlüsse \(Marketstack/]]) assert.doesNotMatch(readFileSync(f, "utf8"), re, f);
   for (const k of ["impressum", "kontakt", "datenschutz", "bedingungen", "risikohinweise"]) assert.ok(page.includes(json.links[k]), k);
   const U = require("../../assets/vu-ui.js");
   assert.equal(U.neutralSourceText("Fremdregel: TraderFox / Sekundärrekonstruktion"), "Fremdregel: Sekundärrekonstruktion");

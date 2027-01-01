@@ -51,7 +51,7 @@ d.addEventListener("keydown",function(v){if(v.key==="/"&&!/^(INPUT|TEXTAREA|SELE
 <link rel="stylesheet" href="/assets/site-navigation.css">
 <!-- Farbschema vor dem ersten Bild: Hell oder die ausdruecklich gemerkte dunkle Wahl.
      Dieselbe Logik lebt in /discover/engines/theme.js. -->
-<script>(function(){var w="dark";try{if(localStorage.getItem("vu-discover-theme-v1")==="light")w="light";}catch(e){}var h=document.documentElement;h.setAttribute("data-theme",w);h.setAttribute("data-theme-mode",w);var t=document.querySelector('meta[name="theme-color"]');if(t)t.setAttribute("content",w==="dark"?"#08080a":"#ffffff");})();</script>
+<script>(function(){var w="light";try{if(localStorage.getItem("vu-discover-theme-v1")==="dark")w="dark";}catch(e){}var h=document.documentElement;h.setAttribute("data-theme",w);h.setAttribute("data-theme-mode",w);var t=document.querySelector('meta[name="theme-color"]');if(t)t.setAttribute("content",w==="dark"?"#08080a":"#ffffff");})();</script>
 <!-- dx-fw: Absatz im Top-10-Kopf bis zur Schrift verstecken (Ladezeit 06.12.2026, Regeln in discover/ui/reihen.css). Nie bei bekannter Schrift im Cache (Merker 10 min = max-age der Schrift),
      nie ohne JS, nie laenger als 0,6 s nach DOMContentLoaded (= Seite gezeichnet; die Zugangshuelle schreibt das Dokument, requestAnimationFrame laeuft dort schon vorher) und 3 s absolut; Fehler und fehlendes document.fonts nehmen die Klasse sofort weg. -->
 <script>(function(d,w){var h=d.documentElement,K="vu-inter-seen-v1",gone=false;try{var s=+w.localStorage.getItem(K);if(s&&Date.now()-s<6e5)return}catch(e){}

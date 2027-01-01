@@ -312,11 +312,10 @@ test('future catalog dates and future series bars cannot be published as current
   assert.equal((await client({loadSeries:async()=>series({points:[['2029-01-01',200]]})}).getPriceSeries(ref)).reason,'INVALID_CANONICAL_SERIES');
 });
 
-test('existing news, stock page and Discover index methods retain exact US forwarding', async () => {
-  const value={legacy:true},news={ticker:'AAPL'},ticker='AAPL',args={scope:'US_REAL'},calls=[];
-  const c=client({usClient:{getNews(arg){calls.push(arg);return value;},stockPage(arg){calls.push(arg);return value;},discoverIndex(arg){calls.push(arg);return value;}}});
-  assert.equal(await c.getNews(news),value);
+test('existing stock page and Discover index methods retain exact US forwarding', async () => {
+  const value={legacy:true},ticker='AAPL',args={scope:'US_REAL'},calls=[];
+  const c=client({usClient:{stockPage(arg){calls.push(arg);return value;},discoverIndex(arg){calls.push(arg);return value;}}});
   assert.equal(await c.stockPage(ticker),value);
   assert.equal(await c.discoverIndex(args),value);
-  assert.deepEqual(calls,[news,ticker,args]);
+  assert.deepEqual(calls,[ticker,args]);
 });

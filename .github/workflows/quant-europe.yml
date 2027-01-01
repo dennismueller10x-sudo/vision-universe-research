@@ -8,6 +8,7 @@ name: Quant Europa (Kursfaktoren und Supertrader-Schattenlauf)
 # Supertrader Europa: Schattenlauf der unveraenderten Erkenner auf denselben Titeln (scripts/supertrader/source-faithful/research/europe-shadow-run.mjs).
 # Der Pruefbericht geht nur als Lauf-Artefakt heraus, nie ins Repository und auf keine Seite: Europa ist bis zur
 # Validierung intern, und Aussagen ueber Wertentwicklung brauchen die Owner-Freigabe.
+# Amtliche ESEF-Jahreswerte (discover/data/europe-esef/quant-inputs.json, Job esef in europe-fundamentals.yml) ergaenzen fehlende Geschaeftszahlen.
 # Kein Anbieteraufruf, kein Schluessel. Ausloeser: nach jedem Lauf, der die Europa-Reihen oder die Europa-Geschaeftszahlen
 # aendert, oder von Hand.
 
@@ -42,7 +43,7 @@ jobs:
         with:
           node-version: "22"
       - name: Tests Quant Europa und Schattenlauf
-        run: node --test quant/tests/europe-quant.test.mjs scripts/supertrader/tests/sf-europe-shadow-run.test.mjs scripts/marketstack/tests/europe-price-jump-review.test.mjs
+        run: node --test quant/tests/europe-quant.test.mjs quant/tests/europe-esef-supplement.test.mjs scripts/supertrader/tests/sf-europe-shadow-run.test.mjs scripts/marketstack/tests/europe-price-jump-review.test.mjs
       # Aktueller EZB-Stand liegt auf dem Datenzweig (main fuehrt nur eine alte Kopie): wie pipeline-daily
       # ueberlagern, damit Euro-Kurse und Boersenwerte in Berichtswaehrung nicht an der Haltedauer scheitern.
       - name: EZB-Referenzkurse aus dem Datenzweig

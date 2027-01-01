@@ -168,7 +168,7 @@
   function loadScript(src) {
     return new Promise(function (ok) {
       var doc = root.document;
-      if (!doc || doc.querySelector('script[src="' + src + '"]')) return ok();
+      if (!doc || doc.querySelector('script[src="' + src + '"],script[src^="' + src + '?"]')) return ok();
       var s = doc.createElement("script"); s.src = src; s.async = false; s.onload = s.onerror = function () { ok(); };
       (doc.head || doc.documentElement).appendChild(s);
     });

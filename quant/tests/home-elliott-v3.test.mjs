@@ -13,7 +13,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const shardOf = (t) => join(ROOT, "quant/data/technical-intelligence/v3/shards", (t + "_").slice(0, 2) + ".json.gz");
 
-test("Startseite: keine Elliott-Aussage ausser dem Chartbild, nur der Weg auf /elliott/", { skip: !existsSync(shardOf("NVDA")) && "v3-Daten fehlen" }, () => {
+test("Startseite: keine Elliott-Aussage ausser dem Chartbild, kein Link auf eine feste Aktie", { skip: !existsSync(shardOf("NVDA")) && "v3-Daten fehlen" }, () => {
   const out = join(mkdtempSync(join(tmpdir(), "home-")), "index.html");
   const log = execFileSync(process.execPath, [join(ROOT, "scripts/home/build-home.mjs"), "--out=" + out], { cwd: ROOT }).toString();
   const html = readFileSync(out, "utf8");
@@ -24,8 +24,7 @@ test("Startseite: keine Elliott-Aussage ausser dem Chartbild, nur der Weg auf /e
   assert.doesNotMatch(log, /Elliott [0-9(]/);
   /* Kein V1-Wortlaut und kein Link mehr auf die abgeloeste Technikseite */
   assert.doesNotMatch(html, /regelbasiert · Beta|Method Fit|technik\?elliott=1/);
-  /* Elliott ist ein Produkt: die Startseite fuehrt auf /elliott/, nicht auf eine feste Aktie. */
-  assert.match(html, /href="\/elliott\/"/);
+  /* Elliott ist ein Produkt: kein Link auf eine feste Aktie. Der Weg auf /elliott/ geht ueber das Menue (EH-17). */
   assert.doesNotMatch(html, /aktie\/NVDA\/chartbild/);
-  assert.match(html, /experimentell/);
+  /* Dass Elliott experimentell ist, steht auf Home (/willkommen/, Test dort). */
 });

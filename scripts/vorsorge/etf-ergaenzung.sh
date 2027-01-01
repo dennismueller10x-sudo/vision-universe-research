@@ -9,7 +9,12 @@ REPO="${GITHUB_REPOSITORY:-dennismueller10x-sudo/vision-universe-research}"
 OHNE=""; [ "${1:-}" = "--ohne" ] && OHNE="${2:-}"
 W="$(mktemp -d)"; trap 'rm -rf "$W"' EXIT
 
-RUN=$(gh api "repos/$REPO/actions/workflows/vorsorge-etf-welt.yml/runs?branch=main&status=success&per_page=1" --jq '.workflow_runs[0].id')
+# Nur der Vollauf (umfang=voll) hat Emittentendaten; die werktaeglichen Kurslaeufe dazwischen haben keine.
+RUN=""
+for id in $(gh api "repos/$REPO/actions/workflows/vorsorge-etf-welt.yml/runs?branch=main&status=success&per_page=15" --jq '.workflow_runs[].id'); do
+  if [ -n "$(gh api "repos/$REPO/actions/runs/$id/artifacts" --jq '.artifacts[] | select(.name=="etf-welt-emittenten" and (.expired|not)) | .id')" ]; then RUN="$id"; break; fi
+done
+[ -n "$RUN" ] || { echo "Kein Vollauf mit Emittentendaten (Aufbewahrung 9 Tage)" >&2; exit 1; }
 echo "Letzter Datenlauf: $RUN"
 for name in etf-welt-universum etf-welt-emittenten; do
   id=$(gh api "repos/$REPO/actions/runs/$RUN/artifacts" --jq ".artifacts[] | select(.name==\"$name\") | .id")

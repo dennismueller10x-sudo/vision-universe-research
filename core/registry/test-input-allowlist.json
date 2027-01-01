@@ -94,16 +94,6 @@
       "einfrierenVersucht": "22.11.2026 freeze-frozen-data.mjs: Bündel 14.7 MB (> 2 MB)"
     },
     {
-      "file": "core/tests/europe-discover-schedule.test.mjs",
-      "kategorie": "fixture-offen",
-      "liest": [
-        "discover/data"
-      ],
-      "grund": "Altbestand 10.11.2026 (Inventur Strang S): feste Erwartungen (Datum/Ticker/Zaehlung) in einer Datei, die Live-Artefakte liest; auf Fixture umstellen.",
-      "harteWerte": 1,
-      "einfrierenVersucht": "22.11.2026 freeze-frozen-data.mjs: Bündel 14.7 MB (> 2 MB)"
-    },
-    {
       "file": "core/tests/global-published-contract.test.mjs",
       "kategorie": "schema-vertrag",
       "dynamisch": true,
@@ -181,6 +171,16 @@
       "file": "core/tests/state-gate.test.mjs",
       "kategorie": "schema-vertrag",
       "grund": "Altbestand 10.11.2026 (Inventur Strang S): liest Live-Artefakte fuer Struktur-/Vertragspruefung; heuristisch ohne feste Datenwerte.",
+      "harteWerte": 0
+    },
+    {
+      "file": "core/tests/state/reel-fakten.test.mjs",
+      "kategorie": "schema-vertrag",
+      "liest": [
+        "quant/data",
+        "discover/data"
+      ],
+      "grund": "24.12.2026: Zustandstest (state-gate, nicht jeder PR): jede Reel-Inhaltsdatei gegen die committeten SEC-Buendel ueber die CIK der Aktiendatei. Muss den Live-Stand lesen, sonst prueft er nichts; vorher in RL-10 (reel.test.mjs), wo ein nachgereichter 10-Q (AIAI) jeden PR rot machte. Keine festen Datenwerte.",
       "harteWerte": 0
     },
     {
@@ -351,15 +351,6 @@
       "kategorie": "scan-fehlalarm",
       "grund": "10.11.2026 (S2): Laufzeitmessung zeigt 0 Zugriffe auf */data; der Test baut ein Temp-Root oder nennt den Pfad nur als Zeichenkette. Der Scan meldet ihn trotzdem.",
       "harteWerte": 29
-    },
-    {
-      "file": "discover/tests/indicators.test.mjs",
-      "kategorie": "schema-vertrag",
-      "liest": [
-        "quant/data"
-      ],
-      "grund": "Altbestand 10.11.2026 (Inventur Strang S): liest Live-Artefakte fuer Struktur-/Vertragspruefung; heuristisch ohne feste Datenwerte.",
-      "harteWerte": 0
     },
     {
       "file": "discover/tests/klartext.test.mjs",
@@ -1108,6 +1099,12 @@
       "harteWerte": 0
     },
     {
+      "file": "quant/tests/history-sync-closed-days.test.mjs",
+      "kategorie": "scan-fehlalarm",
+      "grund": "26.12.2026: baut ein Temp-Root mit eigenem Kalender und eigener Universumsdatei; der Pfad quant/data steht nur als Ziel im Temp-Baum. Kein Zugriff auf Produktionsdaten.",
+      "harteWerte": 0
+    },
+    {
       "file": "quant/tests/history-sync-boundary.test.mjs",
       "kategorie": "scan-fehlalarm",
       "grund": "10.11.2026 (S2): Laufzeitmessung zeigt 0 Zugriffe auf */data; der Test baut ein Temp-Root oder nennt den Pfad nur als Zeichenkette. Der Scan meldet ihn trotzdem.",
@@ -1775,16 +1772,6 @@
       "harteWerte": 3
     },
     {
-      "file": "quant/tests/signal-split-adjusted-bars.test.mjs",
-      "kategorie": "schema-vertrag",
-      "dynamisch": true,
-      "liest": [
-        "quant/data"
-      ],
-      "grund": "Altbestand 10.11.2026 (Inventur Strang S): liest Live-Artefakte fuer Struktur-/Vertragspruefung; heuristisch ohne feste Datenwerte.",
-      "harteWerte": 0
-    },
-    {
       "file": "quant/tests/split-adjust-single-definition.test.mjs",
       "kategorie": "schema-vertrag",
       "liest": [
@@ -1898,15 +1885,6 @@
       ],
       "grund": "Altbestand 10.11.2026 (Inventur Strang S): liest Live-Artefakte fuer Struktur-/Vertragspruefung; heuristisch ohne feste Datenwerte.",
       "harteWerte": 2
-    },
-    {
-      "file": "quant/tests/technical-ema200-materialization.test.mjs",
-      "kategorie": "schema-vertrag",
-      "liest": [
-        "quant/data"
-      ],
-      "grund": "Altbestand 10.11.2026 (Inventur Strang S): liest Live-Artefakte fuer Struktur-/Vertragspruefung; heuristisch ohne feste Datenwerte.",
-      "harteWerte": 0
     },
     {
       "file": "quant/tests/technical-evidence-phases.test.mjs",

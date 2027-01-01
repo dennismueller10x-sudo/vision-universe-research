@@ -19,7 +19,7 @@ const priceOf = (p) => p.fundamentals.valuation.marketCap.value / p.fundamentals
 
 test('SAP: KGV und Dividendenrendite wie die Projektion, Spalten wie US, keine erfundene Dividendenhistorie', () => {
   const p = proj('ref_SAP_DE_XETR');
-  const r = rowFundamentals(p, { price: priceOf(p), date: p.asOf }, EF.converter(null));
+  const r = rowFundamentals(p, { price: priceOf(p), date: '2026-06-15' }, EF.converter(null));
   assert.equal(r.reportingCurrency, 'EUR');
   assert.deepEqual(Object.keys(r.fund).sort(), [...FUND_COLUMNS].sort());
   assert.ok(Math.abs(r.fund.pe - p.geschaeftszahlen.kgv) < 0.05, 'KGV ' + r.fund.pe);
@@ -32,9 +32,19 @@ test('SAP: KGV und Dividendenrendite wie die Projektion, Spalten wie US, keine e
 
 test('Allianz (Versicherer): EV-Kennzahlen „für Banken und Versicherer nicht definiert“', () => {
   const p = proj('ref_ALV_DE_XETR');
-  const r = rowFundamentals(p, { price: priceOf(p), date: p.asOf }, EF.converter(null));
+  const r = rowFundamentals(p, { price: priceOf(p), date: '2026-06-15' }, EF.converter(null));
   for (const c of ['ev', 'evEbitda', 'evSales']) { assert.equal(r.fund[c], null); assert.equal(r.reasons[c], 'FIN_NA'); }
   assert.ok(r.fund.pe > 0 && r.fund.divYld > 0);
+});
+
+test('Dividende eines alten Geschäftsjahrs: keine Rendite, Grund in Worten', () => {
+  const p = proj('ref_SAP_DE_XETR'), r = rowFundamentals(p, { price: priceOf(p), date: '2026-12-23' }, EF.converter(null));
+  assert.equal(r.fund.divYld, null);
+  assert.equal(r.reasons.divYld, 'DIVIDEND_PERIOD_STALE');
+  const a = { schema: 'vu-screener-universe-1.0.0', asOf: '2026-12-23', cols: { s: ['NVDA'], n: ['NVIDIA'], ex: ['NASDAQ'], co: ['US'], cls: ['EQUITY_COMMON'], sec: [null], ipo: [null], idx: [null], price: [180], mcap: [4e12], pe: [50] } };
+  Adapters.mergeEurope(a, { schema: 'vu-screener-europe-1', asOf: '2026-12-23', currency: { display: 'EUR' }, fundamentals: { withData: 1, convertedFromOther: 0, source: 'test' },
+    rows: [{ securityId: 'ref_SAP_DE_XETR', ticker: 'SAP.DE', name: 'SAP SE', exchangeCountry: 'DE', price: 187, currency: 'EUR', fund: r.fund, fundReasons: r.reasons, reportingCurrency: 'EUR' }] });
+  assert.equal(Engine.createDataset(a).text('dividendYield', 1), 'jüngste Dividende noch nicht in den Daten');
 });
 
 test('Ohne Euro-Kurs keine Bewertung; mit Projektion ohne Daten keine Zeile', () => {

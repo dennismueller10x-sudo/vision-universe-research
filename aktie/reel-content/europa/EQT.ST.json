@@ -1,0 +1,80 @@
+{
+ "schema": "vu-reel-content-1",
+ "ticker": "EQT.ST",
+ "securityId": "ref_EQT_ST_XSTO",
+ "stand": "2026-12-25",
+ "datenstand": "2026-06-30",
+ "hook": "Bei EQT sind gut *4 von 5* Euro Umsatz Gebühren für das Verwalten von Fondsgeld.",
+ "satz": "Schwedische Investmentfirma: Sie legt das Geld großer Anleger in Fonds an, die Firmen, Infrastruktur und Immobilien erwerben, und erhält dafür Gebühren.",
+ "karte": "Fonds für private Anlagen",
+ "bausteine": [
+  {"icon": "wallet", "name": "Fondsgeld"},
+  {"icon": "building", "name": "Beteiligungen"},
+  {"icon": "pct", "name": "Gebühren"}
+ ],
+ "segmente": {
+  "gj": 2025,
+  "einheit": "Mrd. €",
+  "ohneSummenabgleich": "Bereinigte Segmentumsätze ohne Zentrale; der Konzernumsatz nach IFRS lag bei 2,63 Mrd. €.",
+  "items": [
+   {"name": "Private Capital", "icon": "building", "umsatz": 1.64, "gewinn": 1.32, "text": "Fonds für Firmenbeteiligungen: 1,64 Mrd. € Umsatz 2025, 1,32 Mrd. € Segmentergebnis (bereinigt)."},
+   {"name": "Real Assets", "icon": "factory", "umsatz": 1.05, "gewinn": 0.78, "text": "Fonds für Infrastruktur und Immobilien: 1,05 Mrd. € Umsatz, 0,78 Mrd. € Segmentergebnis (bereinigt)."}
+  ]
+ },
+ "geldquellen": {
+  "gj": 2025,
+  "items": [
+   {"name": "Verwaltungsgebühren", "icon": "loop", "anteil": 83, "text": "2,17 von 2,63 Mrd. € Umsatz: laufende Gebühren auf das verwaltete Fondsgeld."},
+   {"name": "Sonstige Gebühren", "icon": "gear", "anteil": 4, "text": "Gebühren für Transaktionen und Beratung sowie kleine erfolgsabhängige Gebühren."},
+   {"name": "Gewinnanteil, Anlagen", "icon": "up", "anteil": 13, "text": "Anteil am Fondserfolg (Carried Interest) und Erträge aus eigenen Anlagen: 349 Mio. €."}
+  ]
+ },
+ "geschaeft": {
+  "schritte": [
+   {"icon": "wallet", "titel": "Wer zahlt", "text": "Große Anleger und zunehmend vermögende Privatleute, die ihr Geld in EQT-Fonds stecken."},
+   {"icon": "building", "titel": "Wofür", "text": "EQT wählt Firmen, Infrastruktur und Immobilien aus, entwickelt sie und gibt sie später wieder ab."},
+   {"icon": "loop", "titel": "Wie das Geld fließt", "text": "Jährliche Verwaltungsgebühr, dazu ein Gewinnanteil, wenn die Fonds gut abschneiden."}
+  ],
+  "beleg": [1]
+ },
+ "burggraben": {
+  "fall": "nische",
+  "arten": ["wechselkosten"],
+  "satz": "Anleger binden ihr Geld in geschlossenen Fonds meist 10 Jahre, dazu bis zu zwei Verlängerungen; laut Rangliste PEI 2025 ist EQT weltweit Nr. 2 im Private Equity.",
+  "beleg": [1]
+ },
+ "zuletzt": [
+  {"datum": "2026-08-31", "art": "uebernahme", "text": "EQT schließt die Übernahme von Coller Capital ab, einem Anbieter von Fonds für gebrauchte Fondsanteile (Secondaries).", "beleg": [3]},
+  {"datum": "2026-10-15", "art": "uebernahme", "text": "EQT vereinbart, den US-Immobilienverwalter Stockbridge mit rund 17 Mrd. $ gebührenpflichtigem Vermögen zu übernehmen.", "beleg": [4]},
+  {"datum": "2026-10-15", "art": "ergebnis", "text": "Meldung zum 3. Quartal 2026: 41,6 Mrd. € Bruttozuflüsse, gebührenpflichtiges Vermögen 195 Mrd. €.", "beleg": [4]}
+ ],
+ "schaetzfrage": {
+  "frage": "Wie viel Prozent vom Umsatz im Segment Private Capital blieben 2025 als Segmentergebnis?",
+  "antwort": 81,
+  "einheit": "%",
+  "text": "1.324 von 1.635 Mio. € bereinigtem Umsatz, also rund 81 %; Kosten der Zentrale sind darin noch nicht enthalten."
+ },
+ "staerken": [
+  {"icon": "lock", "titel": "Geld lange gebunden", "kurz": "Fonds laufen meist 10 Jahre.", "text": "Geschlossene Fonds laufen typischerweise 10 Jahre, plus bis zu zweimal Verlängerung; daraus entstehen vertraglich gut planbare Verwaltungsgebühren."},
+  {"icon": "scale", "titel": "Sehr groß in der Branche", "kurz": "Nr. 2 im Private Equity laut PEI 2025.", "text": "In der Rangliste PEI 300 (2025, nach eingesammeltem Geld) steht EQT weltweit auf Platz 2 im Private Equity."},
+  {"icon": "up", "titel": "Viel neues Geld", "kurz": "41,6 Mrd. € Zuflüsse im 3. Quartal.", "text": "Von Juli bis September 2026 flossen brutto 41,6 Mrd. € zu; das gebührenpflichtige Vermögen stieg auf 195 Mrd. €, auch durch Coller Capital."}
+ ],
+ "risiken": [
+  {"icon": "clock", "titel": "Neues Geld schwerer", "kurz": "Fonds sammeln dauert länger.", "text": "Laut Jahresbericht 2025 können viele Anleger weniger neu zusagen; das Einsammeln dauert länger, vor allem bei neueren und kleineren Strategien."},
+  {"icon": "pct", "titel": "Gewinnanteil schwankt", "kurz": "Hängt am Erfolg der Fonds.", "text": "Der Anteil am Fondserfolg hängt von Bewertungen und Ausstiegen ab; verzögern sich Börsengänge oder Abgaben, kommt er später oder gar nicht."},
+  {"icon": "down", "titel": "Gebührenmarge gesunken", "kurz": "50 % statt 54 % im 1. Halbjahr.", "text": "Die bereinigte Marge aus dem Gebührengeschäft fiel im 1. Halbjahr 2026 auf 50 % (Vorjahr 54 %), laut EQT vor allem wegen höherer Nachholgebühren 2025."}
+ ],
+ "quiz": {
+  "frage": "Wie lange läuft ein geschlossener EQT-Fonds typischerweise?",
+  "optionen": ["3 Jahre", "10 Jahre", "25 Jahre"],
+  "richtig": 1,
+  "text": "Typisch sind 10 Jahre, die EQT um bis zu zwei weitere Jahre verlängern kann."
+ },
+ "belege": [
+  {"titel": "EQT AB: Year-end Report 2025", "url": "https://mb.cision.com/Main/87/4296063/3891019.pdf", "abgerufen": "2026-12-25"},
+  {"titel": "EQT AB: Annual and Sustainability Report 2025", "url": "https://mb.cision.com/Main/87/4324934/3996686.pdf", "abgerufen": "2026-12-25"},
+  {"titel": "EQT AB: Half-year Report 2026", "url": "https://mb.cision.com/Main/87/4375599/4196992.pdf", "abgerufen": "2026-12-25"},
+  {"titel": "EQT: EQT closes combination with Coller Capital (31.08.2026)", "url": "https://eqtgroup.com/news/eqt-closes-combination-with-coller-capital-2026-08-31", "abgerufen": "2026-12-25"},
+  {"titel": "EQT AB: Q3 Announcement 2026 (15.10.2026)", "url": "https://eqtgroup.com/news/eqt-ab-publ-q3-announcement-2026-2026-10-15", "abgerufen": "2026-12-25"}
+ ]
+}

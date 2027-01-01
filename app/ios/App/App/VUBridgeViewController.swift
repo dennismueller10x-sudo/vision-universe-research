@@ -60,6 +60,11 @@ class VUBridgeViewController: CAPBridgeViewController, UIGestureRecognizerDelega
         super.capacitorDidLoad()
         guard let webView = webView else { return }
         webView.allowsBackForwardNavigationGestures = false   // eigene Geste, siehe oben
+        // Die Hülle selbst scrollt nie, nur die Seite darin. Ohne diese Zeilen ließ sich am Seitenende die ganze Ansicht samt Leiste
+        // hochschieben (Owner 30.12.2026).
+        webView.scrollView.bounces = false
+        webView.scrollView.alwaysBounceVertical = false
+        webView.scrollView.alwaysBounceHorizontal = false
         let left = UIScreenEdgePanGestureRecognizer(target: self, action: #selector(handleEdge(_:)))
         left.edges = .left
         left.delegate = self
@@ -127,8 +132,11 @@ class VUBridgeViewController: CAPBridgeViewController, UIGestureRecognizerDelega
     }
 
     func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer, shouldBeRequiredToFailBy other: UIGestureRecognizer) -> Bool {
-        // Scrollen/Karussells der Seite warten nicht auf die Randgeste; sie beginnen nur am äußersten Rand nicht.
-        false
+        // Scroller INNERHALB der Seite (Karussells, Tabellen, Fenster) sind eigene UIScrollViews; die Bindung in capacitorDidLoad gilt
+        // nur für den Hauptscroller. Sie warten auf die Randgeste, sonst gewinnt am Rand mal der eine, mal der andere (28.12.2026).
+        // Abseits des Rands scheitert die Randgeste sofort, dort ändert sich nichts.
+        (gestureRecognizer === leftEdge || gestureRecognizer === rightEdge)
+            && other is UIPanGestureRecognizer && !(other is UIScreenEdgePanGestureRecognizer)
     }
 
     @objc private func handleEdge(_ recognizer: UIScreenEdgePanGestureRecognizer) {
@@ -213,9 +221,10 @@ class VUBridgeViewController: CAPBridgeViewController, UIGestureRecognizerDelega
         UIView.animate(withDuration: 0.22, delay: 0, options: [.curveEaseOut, .allowUserInteraction]) {
             self.layout(progress: 1, width: width)
         }
-        // Spätestens nach 700 ms freigeben, auch wenn die Seite keinen neuen Zustand meldet (z. B. ältere Website).
+        // Spätestens nach 1,5 s freigeben, auch wenn die Seite keinen neuen Zustand meldet. Bei 0,7 s blitzte auf langsamen Netzen die
+        // verlassene Seite noch einmal auf; das sah aus, als hätte „Zurück“ nicht gegriffen.
         finishTimer?.invalidate()
-        finishTimer = Timer.scheduledTimer(withTimeInterval: 0.7, repeats: false) { [weak self] _ in self?.finishCommit() }
+        finishTimer = Timer.scheduledTimer(withTimeInterval: 1.5, repeats: false) { [weak self] _ in self?.finishCommit() }
     }
 
     private func finishCommit() {

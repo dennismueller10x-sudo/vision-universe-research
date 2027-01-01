@@ -8,12 +8,6 @@
   },
   "domains": [
     {
-      "id": "news",
-      "phase": "BRANCH_ONLY",
-      "workflow": "content.yml",
-      "paths": ["dashboard/data/news_feed.json"]
-    },
-    {
       "id": "insiderPurchases",
       "phase": "BRANCH_ONLY",
       "workflow": "sec-fundamentals-daily.yml",
@@ -65,6 +59,14 @@
       "paths": ["vorsorge/data/ucits/liste.json", "vorsorge/data/ucits/start.json", "vorsorge/data/ucits/gruppen.json", "vorsorge/data/ucits/firmen.json"],
       "prefixes": ["vorsorge/data/ucits/d/"],
       "note": "Neu (12/2026), nur im Datenzweig. Bis zum ersten Lauf fehlt die ETF-Welt; die Vorsorge-Seite faellt dann auf die bisherige ETF-Ansicht zurueck."
+    },
+    {
+      "id": "strategyLab",
+      "phase": "BRANCH_ONLY",
+      "pendingFirstRun": true,
+      "workflow": "pipeline-weekly.yml",
+      "paths": ["quant/data/product/strategy-lab-v1.json"],
+      "note": "Neu (01/2027), nur im Datenzweig. Bis zum ersten Lauf (Sa 08:23 UTC oder Dispatch teil=musterdepots) fehlt die Datei; /quant/labor/ sagt das."
     },
     {
       "id": "backtestResearch",
@@ -156,9 +158,12 @@
   "plan": {
     "purpose": "Jede Datenart aus core/registry/domains.json steht entweder unter domains (im Datenzweig) oder hier mit Status und Grund (DB-14). NEXT = als Naechstes, LATER = nach dem Buendel/der Kette, LAST = Quant/Supertrader/Discover zuletzt (Plan §3), EXEMPT = begruendet ausgenommen.",
     "entries": {
+      "berichteScore": {"status": "EXEMPT", "grund": "Rund 1 MB in Scherben, höchstens ein Commit im Monat (research.yml, Job berichte-score); liegt neben den Berichtskarten aktie/berichte, deren Test beide zusammen prüft"},
+      "berichtKurs": {"status": "EXEMPT", "grund": "Rund 20 KB, höchstens ein Commit im Monat (research.yml, Job berichte-score)."},
       "companyNames": {"status": "EXEMPT", "grund": "Markt-Kette bleibt als Konsistenzeinheit auf main (Steuerung 09.11.2026, Plan §3): die Reproduzierbarkeits-Gates (ci.yml/discover baut discover/data aus den Quant-Eingaengen neu), der UF-Vertrag und Company Intelligence lesen von main"},
       "europeDiscoverDisplay": {"status": "EXEMPT", "grund": "Markt-Kette bleibt als Konsistenzeinheit auf main (Steuerung 09.11.2026, Plan §3): die Reproduzierbarkeits-Gates (ci.yml/discover baut discover/data aus den Quant-Eingaengen neu), der UF-Vertrag und Company Intelligence lesen von main"},
       "europeEsefFacts": {"status": "EXEMPT", "grund": "Markt-Kette bleibt als Konsistenzeinheit auf main (Steuerung 09.11.2026, Plan §3): die Reproduzierbarkeits-Gates (ci.yml/discover baut discover/data aus den Quant-Eingaengen neu), der UF-Vertrag und Company Intelligence lesen von main"},
+      "europeOfficialFacts": {"status": "EXEMPT", "grund": "Markt-Kette bleibt als Konsistenzeinheit auf main (Steuerung 09.11.2026, Plan §3): die Reproduzierbarkeits-Gates (ci.yml/discover baut discover/data aus den Quant-Eingaengen neu), der UF-Vertrag und Company Intelligence lesen von main"},
       "europeQuant": {"status": "EXEMPT", "grund": "Abgeleitet aus den Europa-Reihen der Markt-Kette auf main (discover/data/europe); eigener Lauf quant-europe.yml per workflow_run, ein kleines Artefakt"},
       "europeClassification": {"status": "EXEMPT", "grund": "Gepflegte Zuordnung (Quelle discover/config/europe-classification.json), deterministisch ohne Datenlauf; liegt neben dem Europa-Katalog auf main"},
       "europeEarningsCalendar": {"status": "EXEMPT", "grund": "Eine kleine Datei neben dem Europa-Katalog auf main (discover/data/europe), gelesen von der Aktienseite; Lauf von Hand, ohne Zeitplan"},

@@ -73,9 +73,7 @@ Wiederholen: Actions → Workflow → „Run workflow“ auf `main`. Für einen 
 
 ## 5. News sind alt
 
-`update-news.yml` hat keinen Zeitplan. Manuell starten: Actions → „Update VISION UNIVERSE news“.
-Die Seite zeigt seit 03.10. selbst an, wenn der Feed älter ist als sein Maximalalter.
-**Empfehlung:** einen Zeitplan setzen, zum Beispiel alle 6 Stunden. Das ist eine Owner-Entscheidung, weil der Lauf externe RSS-Quellen abfragt.
+Der Newsticker ist abgeschaltet (Owner 25.12.2026); `/news/` zeigt die eigenen Insights-Artikel, die der Insights-Tageslauf schreibt.
 
 ## 6. Ein Wertpapier fehlt oder ist falsch zugeordnet
 

@@ -45,7 +45,7 @@ test("FXR-1 · Erzeuger: die kurze Reihe sind genau die letzten 731 Kalendertage
 
 test("FXR-2 · boot({recent:true}): erst die kurze Reihe, ready; die ganze im Leerlauf nach, dann vu-fx-ready mit history", async () => {
   const ctx = context({ [BASE + "index.json"]: index(true), [BASE + "EURUSD.recent.json"]: kurz, [BASE + "EURUSD.json"]: voll });
-  const layer = await ctx.VUFx.Bootstrap.boot({ license, storage: ctx.localStorage, recent: true });
+  const layer = await ctx.VUFx.Bootstrap.boot({ license, defaultCurrency: "EUR", storage: ctx.localStorage, recent: true });
   assert.deepEqual(ctx.calls.filter((u) => /EURUSD/.test(u)), [BASE + "EURUSD.recent.json"], "beim Start nur die kurze");
   assert.equal(ctx.events.filter((e) => e.type === "vu-fx-ready").length, 1);
   const alt = voll.points.find((p) => p[0] < kurz.window.from)[0];

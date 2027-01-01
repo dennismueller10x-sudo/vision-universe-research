@@ -16,7 +16,7 @@
     return full ? 'full' : 'half';
   }
   function duration(reduced) { return reduced ? 0 : 240; }
-  var active = null, ready = false, parentOrigin = null, baseLength = 1, api;
+  var active = null, ready = false, parentOrigin = null, tracker = null, leaveTimer = null, api;
   var PARENTS = ['capacitor://localhost', 'https://localhost', 'http://localhost'];
   // iOS-App ab K1 fuehrt das Randwischen nativ (VUBridgeViewController); dann kein zweites JS-Randwischen.
   function nativeEdge(ua) { return /VUEdge\/1/.test(ua || ''); }
@@ -40,20 +40,127 @@
   function enabled() {
     return !!(w.Capacitor && w.Capacitor.isNativePlatform && w.Capacitor.isNativePlatform()) || /VUApp\/1/.test(w.navigator.userAgent) || new URLSearchParams(w.location.search).get('vuGestures') === '1';
   }
+  /** Verlauf des Rahmens fuer WebKit ohne Navigation API (iOS vor 26.2). history.length sagt dort nichts ueber die Stelle im
+      Verlauf; „Zurueck“ lud deshalb nur das eigene Produkt neu (Befund 28.12.2026). Jeder Eintrag bekommt eine Kennung in
+      history.state (vuNav), die Reihenfolge steht in sessionStorage. Das Ergebnis hat die Form der Navigation API
+      (currentEntry, entries, canGoBack, canGoForward), damit navState() und back() nur einen Weg kennen. */
+  function historyTracker(win, store) {
+    var KEY = 'vu-nav-v1', h = win.history, own = 0, s = {i: -1, len: 0, list: []};
+    try { var old = JSON.parse(store.getItem(KEY)); if (old && Array.isArray(old.list)) s = old; } catch (_) { /* neu beginnen */ }
+    var push = h.pushState, replace = h.replaceState;
+    function mark(state, key) { var o = {}; if (state && typeof state === 'object') Object.keys(state).forEach(function (k) { o[k] = state[k]; }); o.vuNav = key; return o; }
+    function key() { return h.state && typeof h.state === 'object' ? h.state.vuNav || null : null; }
+    function fresh() { return Date.now().toString(36) + '-' + (++own) + '-' + s.list.length; }
+    function save() { s.len = h.length; try { store.setItem(KEY, JSON.stringify(s)); } catch (_) { /* nur Arbeitsspeicher */ } }
+    function find(k) { for (var i = s.list.length - 1; i >= 0; i--) if (s.list[i].key === k) return i; return -1; }
+    function add(k) { s.list = s.list.slice(0, s.i + 1).concat({key: k, url: win.location.href}); if (s.list.length > 200) s.list = s.list.slice(-200); s.i = s.list.length - 1; }
+    function sync() {
+      var k = key(), at = k ? find(k) : -1;
+      if (at >= 0) { s.i = at; s.list[at].url = win.location.href; }
+      else {
+        // Gleiche Laenge am Ende der Liste: der Eintrag wurde ersetzt (location.replace), nicht angehaengt.
+        var replaced = s.i >= 0 && s.i === s.list.length - 1 && h.length === s.len && h.length < 50;
+        k = k || fresh();
+        if (replaced) s.list[s.i] = {key: k, url: win.location.href}; else add(k);
+        try { replace.call(h, mark(h.state, k), ''); } catch (_) { /* ohne Kennung: naechster Abgleich */ }
+      }
+      save();
+    }
+    h.pushState = function (state, title, url) {
+      sync(); var k = fresh();
+      if (url === undefined || url === null) push.call(h, mark(state, k), title || ''); else push.call(h, mark(state, k), title || '', url);
+      add(k); save();
+    };
+    h.replaceState = function (state, title, url) {
+      var m = mark(state, key() || (s.list[s.i] && s.list[s.i].key) || fresh());
+      if (url === undefined || url === null) replace.call(h, m, title || ''); else replace.call(h, m, title || '', url);
+      sync();
+    };
+    sync();
+    return {
+      sync: sync,
+      entries: function () { return s.list.map(function (e, i) { return {key: e.key, url: e.url, index: i}; }); },
+      get currentEntry() { return {key: s.list[s.i].key, url: s.list[s.i].url, index: s.i}; },
+      get canGoBack() { return s.i > 0; },
+      get canGoForward() { return s.i < s.list.length - 1; }
+    };
+  }
+  function nav() { return w.navigation && typeof w.navigation.canGoBack === 'boolean' ? w.navigation : tracker; }
+  /** Offene Ueberlagerung ohne eigenen Verlaufseintrag (Menue, Dialoge, Vollbild): „Zurueck“ schliesst sie statt der Seite.
+      Fenster mit Verlaufseintrag (history.state der Produkte) schliesst der Verlauf selbst. */
+  var OVERLAYS = 'dialog[open],[role=dialog][aria-modal=true],.hf-overlay,.tc-chart-card.is-full';
+  function overlay() {
+    var menu = w.document.querySelector('vu-navigation[open]');
+    if (menu) return menu;
+    var s = w.history.state || {};
+    if (s.wkFenster || s.sheet || s.akSheet || s.vuSheet || s.vuReel || s.anDetail) return null;
+    var list = Array.from(w.document.querySelectorAll(OVERLAYS)).filter(function (n) {
+      if (n.closest('[hidden],[inert],[aria-hidden=true]')) return false;
+      var r = n.getBoundingClientRect(), c = w.getComputedStyle(n);
+      return r.width > 0 && r.height > 0 && c.visibility !== 'hidden' && r.top < w.innerHeight && r.bottom > 0;
+    });
+    return list[list.length - 1] || null;
+  }
+  function closeOverlay(el) {
+    function esc(target) { target.dispatchEvent(new w.KeyboardEvent('keydown', {key: 'Escape', bubbles: true, cancelable: true, composed: true})); }
+    if (el.tagName === 'VU-NAVIGATION') { esc(w.document); return !el.hasAttribute('open'); }
+    if (el.tagName === 'DIALOG' && el.open) { el.close(); return true; }
+    if (el.classList.contains('is-full')) { var small = el.querySelector('[aria-label="Chart vergrößern"]'); if (small) small.click(); return overlay() !== el; }
+    esc(el);
+    if (overlay() !== el) return true;
+    var x = Array.from(el.querySelectorAll('button')).filter(function (b) { return /schlie(ß|ss)en/i.test((b.getAttribute('aria-label') || '') + ' ' + b.textContent); })[0];
+    if (x) x.click();
+    return overlay() !== el;
+  }
   // Einstieg je Rahmen: /willkommen/ ist der App-Start (Owner 08.11.2026), die Produktstarts bleiben Wurzeln.
   function isHome() { return /^\/(willkommen|discover|quant|technical|supertrader)\/$/.test(w.location.pathname) && (!w.location.hash || /^#\/?$/.test(w.location.hash)); }
-  // Navigation API (WebKit 26+, Chromium): der Iframe kennt seine eigenen Eintraege; zurueck ist dann immer echter Verlauf,
-  // auch ueber Produktgrenzen (Start -> Quant -> Aktie). Der erste Eintrag des Rahmens ist die Grenze (kein about:blank).
-  function canBack() { var nav = w.navigation; return nav && typeof nav.canGoBack === 'boolean' ? nav.canGoBack : null; }
+  // Navigation API (WebKit 26.2+, Chromium) oder historyTracker: der Rahmen kennt seine eigenen Eintraege; zurueck ist dann
+  // immer echter Verlauf, auch ueber Produktgrenzen (Start -> Quant -> Aktie). Der erste Eintrag ist die Grenze (kein about:blank).
+  function canBack() { var n = nav(); return !!(n && n.canGoBack); }
+  function keep(path) { return path + (new URLSearchParams(w.location.search).get('vuGestures') === '1' ? '?vuGestures=1' : ''); }
+  /** Ohne Verlauf eine Ebene hoeher: Unterseite eines Produkts -> dessen Start, sonst Willkommensseite. Immer ersetzend, sonst
+      stuende die verlassene Seite wieder hinter dem Ziel und „Zurueck“ liefe im Kreis. */
+  function parentPath(pathname) { var p = pathname.split('/')[1]; return /^(discover|quant|technical|supertrader)$/.test(p) ? '/' + p + '/' : '/willkommen/'; }
   function back() {
     if (active) { closeSheet(active.el); return true; }
-    var can = canBack();
-    if (can === true) { w.history.back(); return true; }
+    var open = overlay();
+    if (open && closeOverlay(open)) return true;
+    if (canBack()) {
+      w.history.back();
+      // Nur ohne Navigation API: stimmt die Buchfuehrung einmal nicht, bleibt der Nutzer trotzdem nicht haengen.
+      if (tracker) { w.clearTimeout(leaveTimer); leaveTimer = w.setTimeout(function () { w.location.replace(keep('/willkommen/')); }, 3000); }
+      return true;
+    }
     if (isHome()) return false;
-    if (can === null && w.history.length > baseLength) w.history.back();
-    else w.location.href = '/' + w.location.pathname.split('/')[1] + '/' + (new URLSearchParams(w.location.search).get('vuGestures') === '1' ? '?vuGestures=1' : '');
+    w.location.replace(keep(parentPath(w.location.pathname)));
     return true;
   }
+  /** Randwischen als Ersatz fuer die native Geste: Faellt sie aus, kommt die Beruehrung vollstaendig bei der Seite an (touchend). Greift
+      sie, meldet WebKit touchcancel. So loest nie beides zugleich aus. */
+  function edgeSwipe(dx, dy, ms, width) { return dx > 0 && dx > Math.abs(dy) * 1.2 && (dx >= width * 0.35 || dx >= width * 0.1 && dx / Math.max(ms, 1) > 0.6); }
+  /** Sichtbarer Zurueck-Knopf im Kopf (Owner 29.12.2026: Aktie und News boten in der App nur die Geste). Nicht auf Home. */
+  var ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+  function backButton() {
+    var shell = w.document.querySelector('vu-navigation'), row = shell && shell.shadowRoot && shell.shadowRoot.querySelector('.row');
+    var show = !/^\/willkommen\/$/.test(w.location.pathname), kopf = row && w.getComputedStyle(shell.shadowRoot.querySelector('header')).display !== 'none';
+    if (!kopf) {   // Seiten ohne Kopf des Rahmens (Startseite, Preise): derselbe Knopf schwebt unten links
+      if (!show || w.document.querySelector('.vu-back-float')) return;
+      var f = w.document.createElement('button'); f.type = 'button'; f.className = 'vu-back-float' + (w.location.pathname === '/' ? ' is-start' : ''); f.setAttribute('aria-label', 'Zurück');
+      f.innerHTML = ARROW; f.addEventListener('click', function () { back(); changedLater(); }); w.document.body.append(f); return;
+    }
+    var b = row.querySelector('.vu-back');
+    if (!b) {
+      if (!show) return;
+      b = w.document.createElement('button'); b.type = 'button'; b.className = 'hb vu-back'; b.setAttribute('aria-label', 'Zurück');
+      b.innerHTML = ARROW;
+      b.addEventListener('click', function () { back(); changedLater(); });
+      var fit = w.document.createElement('style'); fit.textContent = '@media(max-width:520px){.vu-back~.brand img{width:min(104px,26vw)!important}}@media(max-width:350px){.vu-back~.mod .mi{display:none}.vu-back~.mod{padding-left:12px}}'; shell.shadowRoot.append(fit);
+      row.prepend(b); w.document.documentElement.setAttribute('data-vu-back', '');
+      w.dispatchEvent(new w.Event('resize'));   // Kopf neu einpassen (site-navigation.js fit)
+    }
+    b.hidden = !show; b.style.display = show ? '' : 'none';
+  }
+  function changedLater() { w.setTimeout(function () { api.report(); }, 0); }
   function openSheet(el) {
     if (!ready || !el || active && active.el === el) return;
     if (active) closeSheet(active.el);
@@ -110,27 +217,26 @@
     s.inert.forEach(function (entry) { entry[0].inert = entry[1]; });
     if (s.restore) s.restore();
     if (s.focus && s.focus.isConnected) s.focus.focus();
+    // Wie VUUI.closeSheet: Seiten raeumen darauf ihr Fenster und dessen Verlaufseintrag ab (sonst war das naechste „Zurueck“ leer).
+    if (typeof w.CustomEvent === 'function') el.dispatchEvent(new w.CustomEvent('vu-sheet-close'));
     api.report();
   }
   function init() {
     if (ready || !enabled()) return;
     if (!w.document.body) { w.document.addEventListener('DOMContentLoaded', init, {once: true}); return; }
-    // Per-product floor prevents navigating an iframe back into about:blank. No token is stored.
-    try {
-      var key = 'vu-gesture-floor:' + w.location.pathname.split('/')[1];
-      baseLength = Number(w.sessionStorage.getItem(key)) || w.history.length;
-      w.sessionStorage.setItem(key, String(baseLength));
-    } catch (_) { baseLength = w.history.length; }
     ready = true; w.document.documentElement.setAttribute('data-vu-gestures', '');
     if (new URLSearchParams(w.location.search).get('vuSheet') === '1') {
       w.document.documentElement.setAttribute('data-vu-gesture-document', ''); return;
     }
+    if (!nav()) { var memory = null; try { memory = w.sessionStorage; } catch (_) { memory = {getItem: function () { return null; }, setItem: function () {}}; } tracker = historyTracker(w, memory); }
+    // Vor allen anderen Hoerern, damit Zustand und Ziel schon stimmen, wenn die Seite reagiert.
+    ['hashchange', 'popstate', 'pageshow', 'pagehide'].forEach(function (n) { w.addEventListener(n, function () { w.clearTimeout(leaveTimer); if (tracker && n !== 'pagehide') tracker.sync(); }, true); });
     var native = nativeEdge(w.navigator.userAgent), body = w.document.body;
     var edge = w.document.createElement('div'); edge.className = 'vu-gesture-edge'; edge.setAttribute('aria-hidden', 'true'); if (!native) body.append(edge);
     var drag = null, timer = null;
     function reset() { drag = null; clearTimeout(timer); body.style.transform = ''; body.style.transition = ''; body.classList.remove('vu-gesture-drag'); }
     edge.addEventListener('pointerdown', function (e) {
-      if (!edgeStart(e.clientX, e.isPrimary, e.button) || isHome() || active || w.history.length < 2) return;
+      if (!edgeStart(e.clientX, e.isPrimary, e.button) || active || !(canBack() || overlay() || !isHome())) return;
       reset(); drag = {id: e.pointerId, x: e.clientX, y: e.clientY, dx: 0, mode: 'pending'}; edge.setPointerCapture(e.pointerId);
     });
     edge.addEventListener('pointermove', function (e) {
@@ -187,14 +293,30 @@
       if (w.parent === w) return;
       var origins = w.location.ancestorOrigins, origin = parentOrigin || (origins && origins.length ? origins[0] : null);
       if (PARENTS.indexOf(origin) < 0) return;
-      var msg = navState(w.navigation, w.location, !!active, isHome()); msg.settled = !!settled;
+      var msg = navState(nav(), w.location, !!active || !!overlay(), isHome()); msg.settled = !!settled;
       try { w.parent.postMessage(msg, origin); } catch (_) { /* Shell nicht erreichbar */ }
     }
     function changed() { report(false); clearTimeout(settleTimer); settleTimer = w.setTimeout(function () { report(true); }, 450); }
     ['hashchange', 'popstate', 'pageshow'].forEach(function (n) { w.addEventListener(n, changed); });
     w.addEventListener('scroll', function () { clearTimeout(settleTimer); settleTimer = w.setTimeout(function () { report(true); }, 250); }, {passive: true});
+    // Menue auf und zu: die native Geste muss auch auf der Startseite wissen, dass es etwas zu schliessen gibt.
+    var menu = w.document.querySelector('vu-navigation');
+    if (menu && w.MutationObserver) new w.MutationObserver(changed).observe(menu, {attributes: true, attributeFilter: ['open']});
     if (w.navigation && w.navigation.addEventListener) w.navigation.addEventListener('currententrychange', changed);
     api.report = changed;
+    // Zurueck-Pfeil der Seite = Zurueck der App: kein neuer Eintrag, wenn die Zielseite direkt davor im Verlauf liegt.
+    // Fremde Adressen oeffnen im System-Browser; im Rahmen blockiert sie die CSP der App, und dort gaebe es kein Zurueck.
+    w.document.addEventListener('click', function (e) {
+      if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      var link = (e.composedPath ? e.composedPath() : [e.target]).filter(function (n) { return n && n.tagName === 'A' && n.href; })[0];
+      if (!link) return;
+      if (/^https?:$/.test(link.protocol) && link.origin !== w.location.origin) { if (!link.target) { link.target = '_blank'; link.relList.add('noopener'); } return; }
+      // Dateien (Video, Bild, PDF) haben im Rahmen weder Menue noch Geste.
+      if (/\.(mp4|webm|pdf|png|jpe?g|webp|svg|csv|json|xml|txt)$/i.test(link.pathname)) { if (!link.target) link.target = '_blank'; return; }
+      var name = ((link.getAttribute('aria-label') || '') + ' ' + link.textContent).trim(), n = nav(), at = n && n.currentEntry ? n.currentEntry.index : 0;
+      if (at > 0 && /^[‹←<]?\s*Zurück(\s|$)/i.test(name) && n.entries()[at - 1].url === link.href) { e.preventDefault(); e.stopImmediatePropagation(); w.history.back(); return; }
+      if (link.classList.contains('vu-shead-back')) { e.preventDefault(); e.stopImmediatePropagation(); back(); }
+    }, true);
     // Haptik: Wechsel ueber Leiste oder Untertabs fuehlt sich an wie ein nativer Tab (nur App, Shell entscheidet).
     w.document.addEventListener('click', function (e) {
       // composedPath: die Leiste rendert in einem Shadow Root.
@@ -254,6 +376,18 @@
     }, {passive: true});
     // Rueckwaerts gewischt: keine Vorwaerts-Gleitanimation (K2) zum vorherigen Tab.
     w.addEventListener('pageswap', function (e) { if (swipePrev && e.viewTransition) e.viewTransition.skipTransition(); swipePrev = false; });
+    // Ersatz fuer die native Randgeste (siehe edgeSwipe); window + capture, damit keine Seite das Ereignis vorher anhaelt.
+    if (native) {
+      var rim = null;
+      w.addEventListener('touchstart', function (e) { var t = e.touches[0]; rim = e.touches.length === 1 && edgeStart(t.clientX) ? {x: t.clientX, y: t.clientY, t: Date.now()} : null; }, {passive: true, capture: true});
+      w.addEventListener('touchcancel', function () { rim = null; }, {passive: true, capture: true});
+      w.addEventListener('touchend', function (e) {
+        var r0 = rim, t = e.changedTouches[0]; rim = null;
+        if (!r0 || !t || e.touches.length || !edgeSwipe(t.clientX - r0.x, t.clientY - r0.y, Date.now() - r0.t, w.innerWidth)) return;
+        if (canBack() || overlay() || active || !isHome()) back();
+      }, {passive: true, capture: true});
+    }
+    backButton();
     changed();
     w.addEventListener('message', function (e) {
       if (e.source !== w.parent || PARENTS.indexOf(e.origin) < 0) return;
@@ -265,6 +399,6 @@
     var plugin = w.Capacitor && w.Capacitor.Plugins && w.Capacitor.Plugins.App;
     if (w.parent === w && plugin) plugin.addListener('backButton', function () { if (!back()) plugin.minimizeApp(); });
   }
-  api = {edgeStart: edgeStart, intent: intent, release: release, sheetTarget: sheetTarget, duration: duration, init: init, openSheet: openSheet, closeSheet: closeSheet, back: back, nativeEdge: nativeEdge, navState: navState, swipeTab: swipeTab, neighbour: neighbour, report: function () {}};
+  api = {edgeStart: edgeStart, intent: intent, release: release, sheetTarget: sheetTarget, duration: duration, init: init, openSheet: openSheet, closeSheet: closeSheet, back: back, nativeEdge: nativeEdge, edgeSwipe: edgeSwipe, navState: navState, historyTracker: historyTracker, parentPath: parentPath, swipeTab: swipeTab, neighbour: neighbour, report: function () {}};
   return api;
 });

@@ -28,7 +28,9 @@ const Features = require("../engines/technical/feature-store.js");
 const Canonical = require("../engines/technical/canonical-bars.js");
 const Analysis = require("../engines/technical/technical-analysis.js");
 const RS = require("../engines/return-series.js");
-const GOLDEN = join(ROOT, "quant/data/market/golden-preview/daily");
+/* Eingefrorene Golden-Reihen (quant/tests/fixtures/golden-preview, README nennt den Quell-Commit) statt des Live-Stands:
+   Der Lauf vom 25.12.2026 schrieb eine Feiertags-Bar in golden-preview/daily, der Produzent verwarf die Reihe (EMA-10 rot). */
+const GOLDEN = join(ROOT, "quant/tests/fixtures/golden-preview");
 const METH = { technical: JSON.parse(readFileSync(join(ROOT, "quant/methodology/technical-v1.json"), "utf8")),
   elliott: JSON.parse(readFileSync(join(ROOT, "quant/methodology/elliott-v1.json"), "utf8")) };
 

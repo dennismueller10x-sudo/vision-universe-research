@@ -164,12 +164,14 @@ ${g}
 
 /** Bildtext (max. 2200 Zeichen; Quellen und Hinweise stehen hier, nicht im Bild). */
 export function captionOf(p, r) {
-  const src = p.market && p.market.via ? p.market.via + (p.market.source && p.market.source.attribution ? " · " + p.market.source.attribution : "") : p.symbol;
+  // Der Kursdatenanbieter wird im Bildtext nicht genannt (Owner 29.12.2026, docs/legal/WORTWAHL.md Regel 5a); öffentliche Stellen bleiben.
+  const att = p.market && p.market.source && /^Quelle: /.test(p.market.source.attribution || "") ? p.market.source.attribution.replace(/^Quelle: /, "") : "";
+  const src = p.market && p.market.via ? p.market.via + (att ? " · " + att : "") : p.symbol;
   return [r.hook, "",
     "Hauptlesart: " + r.what + ". " + (r.invTxt ? "Die Lesart ist " + r.invTxt + "." : ""),
     (r.fromTop ? "Zählung von oben auf Wochenschlusskursen (Frost & Prechter). Zonen ohne Zeitangabe" : r.gradeTxt) + "." + (r.zone ? " Die Zone laut Elliott-Projektion hat keine Zeitangabe." : "") + (r.overtaken ? " Der Kurs ist über alle Zonen hinausgelaufen, die diese Zählung zulässt." : ""), "",
     "Alle Märkte und Aktien mit Wellen, Zonen und Ungültig-Marken: Vision-Universe-App (bald verfügbar).", "",
-    "Modell, keine Prognose, keine Anlageberatung. Quelle: " + src.replace(" · Daten: ", " · ") + ", Wochenschluss " + dateDe(r.asOf) + "."].join("\n").slice(0, 2200);
+    "Modell, keine Prognose, keine Anlageberatung. Quelle: " + src + ", Wochenschluss " + dateDe(r.asOf) + "."].join("\n").slice(0, 2200);
 }
 
 async function main() {

@@ -123,7 +123,7 @@ const ROUTES=[
 /* Konzept Quant 2026-11, Entscheidung 3: Quant · Screener · Anlagestile · Aktien. Rahmen nach App-Konzept 2 (11/2026): die Bereiche
    stehen als Reiter unter dem Kopf, danach die uebrigen Eintraege der Menueliste „In Quant“; das Dock ist auf jeder Seite dasselbe. */
 const SOLL_BEREICHE=['Quant','Screener','Anlagestile','Aktien','Meldungen','Rangliste','Forschung','Methodik','Technische Lagen','Fundamentaldaten'];
-const SOLL_DOCK=['Home','Discover','News','Ich'];
+const SOLL_DOCK=['Home','Discover','News'];
 async function bereit(page,view){
  await page.waitForFunction(v=>{const m=document.querySelector('main#qx-main');return !!m&&m.dataset.ready==='true'&&m.getAttribute('aria-busy')==='false'&&(!v||m.dataset.view===v)&&!m.querySelector('.qx-loading');},view||null,{timeout:45000});
  await page.waitForFunction(()=>{const c=document.querySelector('section.qc-chart');return !c||!!c.dataset.range||!/Chart wird geladen/.test(c.textContent);},null,{timeout:10000}).catch(()=>{});
@@ -209,7 +209,7 @@ try{for(const width of [1440,390]){const page=await browser.newPage({viewport:{w
    for(const fremdes of ['Discover','Research','Markets','Portfolio','Screener'])
     if(await page.locator(leiste).getByRole('link',{name:fremdes,exact:true}).count())befund(view,width,fremdes+' steht in der Quant-Navigation');
    const plaetze=(await page.locator(dock+' a').allTextContents()).map(t=>t.trim());
-   if(plaetze.join('|')!==SOLL_DOCK.join('|')||await page.locator(dock+' button.menu[aria-label="Alle Module"]').count()!==1)befund(view,width,'das Dock ist nicht Home · Discover · [Universe] · News · Ich: '+plaetze.join('|'));
+   if(plaetze.join('|')!==SOLL_DOCK.join('|')||await page.locator(dock+' button.menu[aria-label="Alle Module"]').count()!==1)befund(view,width,'das Dock ist nicht Home · Discover · [Universe] · News: '+plaetze.join('|'));
   }
   /* App-Konzept 2 (Prototyp #quant, Owner 14./15.11.2026): der Quant-Start traegt seine Reiter im Inhalt (<html data-vu-tabs="inhalt">,
      nav.qp-tabs: Heute · Landkarte · Anlagestile · Screener · Forschung, dahinter die uebrigen Quant-Bereiche der Rahmen-Reiterzeile);
@@ -490,11 +490,11 @@ try{for(const width of [1440,390]){const page=await browser.newPage({viewport:{w
     for(const w of ['Zone laut Methode','Ungültig-Marke laut Methode'])if(marken.includes(w))befund(view,width,'Setup-Karte im Abwaertsszenario ('+setupDir+') mit "'+w+'"');
     if(await page.locator('#setup .q-check-count').count())befund(view,width,'Setup-Karte im Abwaertsszenario ('+setupDir+') mit Regelcheckliste');
    } else for(const w of ['Zone laut Methode','Ungültig-Marke laut Methode'])if(!setupText.includes(w))befund(view,width,'Setup-Karte ohne "'+w+'"');
-   /* Evidence Experience: Stufe C nennt den Zertifizierungsstand und je geschlossener Art den gemessenen Grund. */
-   /* VU3-Finalisierung: Stufe C steht in "Einzelheiten und Methodik" - zuerst aufklappen, dann lesen (wie die Faktoren). */
+   /* Evidence Experience: zwei Stufen, kein Zertifizierungsstand (Owner 01.01.2027). */
+   /* VU3-Finalisierung: die Stufen stehen in "Einzelheiten und Methodik" - zuerst aufklappen, dann lesen (wie die Faktoren). */
    {await page.locator('#historie details').evaluateAll(ds=>ds.forEach(d=>{d.open=true;}));
     const hist=await page.locator('#historie').innerText();
-    if(!/C · Zertifizierter Backtest/i.test(hist)||!/kein vollständig zertifizierter Backtest vor/.test(hist)||!/noch keine Zahlen\. Es fehlt unter anderem: .+\(nötig .+, heute .+\)/.test(hist))befund(view,width,'Backtest-Stand fehlt im Rueckblick');}
+    if(!/A · Diese Aktie selbst/i.test(hist)||!/B · Marktweit getestetes Regelereignis/i.test(hist)||/zertifizierter Backtest/i.test(hist))befund(view,width,'Rueckblick ohne Stufen A/B oder mit Zertifizierungsstand');}
    /* Bedeutung ist zu, bis jemand fragt - und oeffnet dann bis zu den Rohdaten. */
    const first=page.locator('details.qx-factor').first();
    if(await first.evaluate(d=>d.open))befund(view,width,'factor evidence not progressively disclosed');
@@ -736,7 +736,7 @@ Object.defineProperty(window,'QXPages',{configurable:true,set(pages){
   } else {
   await page.locator('#qx-main h1').filter({hasText:'Jeden Tag sehen, was sich verändert.'}).waitFor();
   await page.locator('#qx-main .q-hero-lead').filter({hasText:'wie oft das früher besser lief als der Markt'}).waitFor();
-  await page.locator('#qx-main .q-intro-note').filter({hasText:'Quant beobachtet über 6.000 US-Aktien nach festen Regeln'}).waitFor();
+  await page.locator('#qx-main .q-intro-note').filter({hasText:'Quant beobachtet über 5.000 US-Aktien nach festen Regeln'}).waitFor();
   }
   checks.push({view:'render-failure-recovery',width,pass:true});
  });
@@ -798,8 +798,9 @@ Object.defineProperty(window,'QXPages',{configurable:true,set(pages){
   if(quantLinks.some(h=>!h||!h.startsWith('/quant/#/')))befund('platform-header',width,'die Quant-Navigation fuehrt aus Quant heraus: '+quantLinks.join(', '));
   const kopf=await page.locator('vu-navigation a').evaluateAll(a=>a.map(x=>x.getAttribute('href')));
   // Owner 29.11.2026: Budget, Guide, Dashboard, Macro und ETF stehen nicht mehr im Menue (Status RETIRED).
+  // Owner 31.12.2026: Kacheln fuehren auf die Titelseite des Bereichs (/willkommen/bereich/#/<id>); beide Wege zaehlen.
   for(const path of ['/discover/','/news/','/hedgefonds/','/analysten/','/insights/','/academy/','/screener/'])
-   if(!kopf.some(h=>h&&h.startsWith(path)))befund('platform-header',width,'der Plattform-Kopf fuehrt nicht mehr zu '+path);
+   if(!kopf.some(h=>h&&(h.startsWith(path)||h==='/willkommen/bereich/#'+path.slice(0,-1))))befund('platform-header',width,'der Plattform-Kopf fuehrt nicht mehr zu '+path);
   checks.push({view:'platform-header',width,pass:true});
  });
  if(errors.length)befund('console',width,errors.slice(0,5).join(' / '));
@@ -854,7 +855,7 @@ Object.defineProperty(window,'QXPages',{configurable:true,set(pages){
   await frisch(tablet,hash);
   if(await tablet.evaluate(()=>document.documentElement.scrollWidth>innerWidth))befund(view,768,'tablet overflow');
   const nav=tablet.locator('#vu-dock nav');
-  if(!await nav.isVisible()||await nav.locator('a').count()!==4||await nav.locator('button').count()!==1)befund(view,768,'tablet navigation incomplete');
+  if(!await nav.isVisible()||await nav.locator('a').count()!==3||await nav.locator('button').count()!==1)befund(view,768,'tablet navigation incomplete');
   if(await tablet.locator('nav.qx-nav, nav.qx-tabbar, nav.v2-dock').count()!==0)befund(view,768,'zwei Navigationen auf 768 px');
   await tablet.screenshot({path:out+'/'+view+'-768.png',fullPage:true});checks.push({view,width:768,pass:true});
  });}

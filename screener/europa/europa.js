@@ -12,7 +12,7 @@
     { id: 'fromHigh52w', label: 'vom 52-W-Hoch', pct: true }, { id: 'vsSma50', label: 'zur 50-Tage-Linie', pct: true }
   ];
   var COUNTRY = { DE: 'Deutschland', FR: 'Frankreich', NL: 'Niederlande', BE: 'Belgien', IT: 'Italien', ES: 'Spanien', CH: 'Schweiz', AT: 'Österreich',
-    SE: 'Schweden', DK: 'Dänemark', FI: 'Finnland', NO: 'Norwegen', LU: 'Luxemburg', IE: 'Irland', GB: 'Großbritannien', PT: 'Portugal' };
+    SE: 'Schweden', DK: 'Dänemark', FI: 'Finnland', NO: 'Norwegen', LU: 'Luxemburg', IE: 'Irland', GB: 'Großbritannien', PT: 'Portugal', JE: 'Jersey' };
   var MAX_LAG = 3; /* wie Discover: mehr als drei abgeschlossene Börsentage alt = nicht angezeigt */
 
   function h(tag, attrs, kids) {

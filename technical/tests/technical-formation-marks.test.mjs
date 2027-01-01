@@ -40,7 +40,7 @@ test("Gegenprobe: Urteil aus formation-evidence.json, unter der Mindestzahl kein
 test("Icon-Kacheln öffnen ein Fenster (Owner 19.12.2026), keine KI-Stempel", () => {
   for (const t of ["Gegenprobe", "Preismarken", "Was es dreht"]) assert.match(simple, new RegExp(`muTile\\("[a-z]+", "[a-z]", "${t}"`));
   assert.match(simple, /"aria-haspopup": "dialog", onclick: open/);
-  assert.match(simple, /muChips, host, guideHost, legend, togs, muTiles,/);
+  assert.match(simple, /muChips, storyBar, host, guideHost, legend, togs, muTiles,/);
   assert.ok(!/KI[ -]?(zweifelt|unsicher|Blick)/.test(simple), "keine KI-Stempel");
   for (const c of [".tc-mu-tiles", ".tc-mu-tile", ".tc-mu-ic", ".tc-mu-chip", ".tc-layers .tc-mu-tag"]) assert.ok(css.includes(c), c);
 });
@@ -62,7 +62,7 @@ test("Volumen und RSI von Anfang an, abschaltbar, mit Einordnung in Worten (Owne
 
 test("Entwurf 19.12.: Zeitleiste und Kacheln direkt unter dem Chart, Schrift wächst mit der Desktop-Form, RSI in Produktfarbe", () => {
   const src = readFileSync(new URL("../app.js", import.meta.url), "utf8"), css = readFileSync(new URL("../technical.css", import.meta.url), "utf8");
-  assert.match(src, /\[navStrip, muTiles, panes\]\.forEach/);
+  assert.match(src, /\[storyCap, navStrip, muTiles, panes\]\.forEach/);
   assert.match(src, /function paintNav\(g, rangeId, K\)/);
   assert.match(src, /var K = layerScale\(svg, g\)/);
   assert.match(src, /paintMuster\(layer, top, g, plotBottom, right, K\)/);

@@ -19,9 +19,16 @@
   "shortData",
   "factorMoves",
   "geldfluss",
+  "berichteScore",
   "europeEarningsCalendar"
  ],
- "producers": ["products/aktie/producer/build-short-data.mjs", "products/aktie/producer/build-factor-moves.mjs", "products/aktie/producer/build-geldfluss.py"],
+ "producers": [
+  "products/aktie/producer/build-short-data.mjs",
+  "products/aktie/producer/build-factor-moves.mjs",
+  "products/aktie/producer/build-geldfluss.py",
+  "products/aktie/producer/build-netz.mjs",
+  "products/aktie/producer/build-berichte-score.mjs"
+ ],
  "tests": [
   "products/aktie/tests/*.test.mjs"
  ]

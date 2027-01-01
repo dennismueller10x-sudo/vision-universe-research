@@ -167,7 +167,7 @@
         '<section class="ez-stage" id="ez-stage"></section>' +
 '<section class="ez-reg"><p class="ez-lab">Wo sollen die Firmen sitzen? <span>Mehrere möglich</span></p><div class="ew-chips ez-chips" id="ez-re">' + REG.map(function (g) { return '<button type="button" class="ew-chip" data-re="' + g[0] + '" aria-pressed="' + (st.re.indexOf(g[0]) >= 0) + '">' + g[1] + '</button>'; }).join("") + '</div></section>' +
         '<section class="ez-prev"><div class="ez-prev__h"><h2>Rangliste</h2><div class="ez-seg" id="ez-sort">' + [["t", "Kosten"], ["5J", "5 Jahre"], ["1J", "1 Jahr"]].map(function (s) { return '<button type="button" data-s="' + s[0] + '" aria-pressed="' + (st.sort === s[0]) + '">' + s[1] + '</button>'; }).join("") + '</div></div><ol class="ez-list" id="ez-list"></ol><a class="ew-btn ez-cta" id="ez-cta" href="#/etfs/screen">Alle ansehen</a></section>' +
-        '<p class="ew-note">Die Stufe ergibt sich aus Eigenschaften der ETFs: Risikoklasse (laut Basisinformationsblatt, wo es fehlt nach EU-Methode berechnet), Anlageklasse, Region und Thema. Keine Anlageberatung und keine Empfehlung; frühere Wertentwicklung sagt nichts über die Zukunft.</p>';
+        '<p class="ew-note">Die Stufe ergibt sich aus Eigenschaften der ETFs: Risikoklasse (laut Basisinformationsblatt, wo es fehlt nach EU-Methode berechnet), Anlageklasse, Region und Thema.</p>';
       root.querySelector(".ew").innerHTML = html;
       var slider = root.querySelector("#ez-z");
       function paint() {
@@ -240,7 +240,7 @@
           html += '<section class="ez-rowsec"><div class="ez-rowh"><h2>' + esc(KORB[kk].t) + '</h2><a href="#/etfs/screen?k=' + kk + (k === "t" ? "" : "&sort=" + k) + '">Alle ›</a></div><p class="ez-rowo">' + esc(C.o.replace("Platz 1 bis 10 nach ", "Nach ")) + '</p><div class="ez-rail" role="list">' + top.map(function (it, i) { return poster2(it, i, k); }).join("") + '</div></section>';
         });
         html += '<a class="ez-more" href="#/etfs/entdecken">Mehr entdecken: Themen, gleicher Index, alle Anbieter ›</a><a class="ez-scr" href="#/etfs/screen"><span><b>ETF-Screener</b>Alle ' + nf(L.rows.length) + ' ETFs durchsuchen, filtern und ordnen</span><i aria-hidden="true">›</i></a>' +
-          '<p class="ew-note">Geordnet nach einer Kennzahl, ohne Wertung. Keine Anlageberatung und keine Empfehlung; frühere Wertentwicklung sagt nichts über die Zukunft.</p>';
+          '<p class="ew-note">Geordnet nach einer Kennzahl, ohne Wertung.</p>';
         root.querySelector(".ew").innerHTML = html;
         root.querySelector(".ez-tabs").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; k = b.getAttribute("data-m"); history.replaceState(null, "", "#/etfs/charts" + (k === "5J" ? "" : "?m=" + k)); paint(); });
       }
@@ -333,12 +333,13 @@
     if (!rulesP) rulesP = (VS.rules ? VS.rules() : Promise.reject()).then(function (r) { var Fd = global.VUVorsorge && global.VUVorsorge.Funding; return Fd ? { Fd: Fd, rule: Fd.selectRule(r, "DE-ALTERSVORSORGEDEPOT", "2027-01-01") } : null; }).catch(function () { return null; });
     return rulesP;
   }
+  /* zul: Zulagen je Jahr (Liste, enden mit dem Kindergeld) */
   function project(p, terW, zul) {
     var out = [3, 5, 7].map(function (g) {
       var r = (g - terW) / 100, v = p.start, ein = p.start, zs = 0, pts = [v];
       for (var y = 1; y <= p.jahre; y++) {
         for (var mo = 0; mo < 12; mo++) { v = v * Math.pow(1 + r, 1 / 12) + p.rate; ein += p.rate; }
-        if (zul) { v += zul; zs += zul; }
+        if (zul && zul[y - 1]) { v += zul[y - 1]; zs += zul[y - 1]; }
         pts.push(v);
       }
       return { g: g, end: v, ein: ein, zul: zs, pts: pts };
@@ -349,7 +350,7 @@
     var q = rt.query || {};
     if (q.add) { W.mixAdd(q.add); history.replaceState(null, "", "#/etfs/mix"); }
     var P = (function () { try { return JSON.parse(localStorage.getItem(MIXKEY + "-p")) || {}; } catch (e) { return {}; } })();
-    var p = { start: isNum(P.start) ? P.start : 0, rate: isNum(P.rate) ? P.rate : 150, jahre: isNum(P.jahre) ? P.jahre : 30, av: !!P.av, kids: isNum(P.kids) ? P.kids : 0 };
+    var p = { start: isNum(P.start) ? P.start : 0, rate: isNum(P.rate) ? P.rate : 150, jahre: isNum(P.jahre) ? P.jahre : 30, av: !!P.av, kids: isNum(P.kids) ? P.kids : 0, kj: isNum(P.kj) ? P.kj : 10 };
     var per = "5J";
     var root = render('<div class="ew-load" role="status">Wird geladen …</div>');
     Promise.all([W.liste(), avRules()]).then(function (res) {
@@ -396,6 +397,7 @@
           '<div class="ez-in"><label><span>Monatlich</span><input type="number" inputmode="decimal" min="0" step="25" id="ez-rate" value="' + p.rate + '"><i>€</i></label><label><span>Einmalig</span><input type="number" inputmode="decimal" min="0" step="500" id="ez-start" value="' + p.start + '"><i>€</i></label><label><span>Jahre</span><input type="number" inputmode="numeric" min="1" max="50" id="ez-jahre" value="' + p.jahre + '"></label></div>' +
           '<button type="button" class="ez-sw" id="ez-av" aria-pressed="' + p.av + '"><i></i><span><b>Im Altersvorsorgedepot</b>mit staatlicher Zulage ab 2027</span></button>' +
           '<div class="ez-kids" id="ez-kids"' + (p.av ? "" : " hidden") + '><span>Kinder mit Kindergeld</span>' + [0, 1, 2, 3].map(function (k) { return '<button type="button" data-k="' + k + '" aria-pressed="' + (p.kids === k) + '">' + (k === 3 ? "3+" : k) + '</button>'; }).join("") + '</div>' +
+          '<div class="ez-in" id="ez-kjx" style="margin-top:8px"' + (p.av && p.kids ? "" : " hidden") + '><label style="grid-column:1/-1"><span>Kindergeld läuft noch, Jahre (Annahme)</span><input type="number" inputmode="numeric" min="1" max="25" id="ez-kj" value="' + p.kj + '"></label></div>' +
           '<div id="ez-proj"></div></section>' +
           '<p class="ew-note">Wertentwicklung der Vergangenheit: gewichtet aus den Kursreihen der Anbieter, Anteile zu Beginn festgelegt, ohne Umschichten. Projektion: Modellrechnung mit angenommenen 3, 5 und 7 % im Jahr vor Kosten, abzüglich der gewichteten Kosten; keine Prognose, keine Garantie, ohne Steuern und Depotgebühren. Keine Anlageberatung.</p>';
         hist(); proj();
@@ -419,10 +421,11 @@
       }
       function proj() {
         var terW = m.reduce(function (a, x) { var r = L.by[x.i]; return a + x.w / 100 * (ok(r.t) ? r.t : 0.2); }, 0);
-        var zul = 0, zt = "";
+        var zul = null, zt = "";
         if (p.av && AV && AV.rule) {
-          var z = AV.Fd.altersvorsorgedepot(AV.rule, { ownContribution: p.rate * 12, children: Array.from({ length: p.kids }, function () { return {}; }) });
-          zul = z.total || 0; zt = z.eligible === false ? z.reason : "Zulage " + eur(zul) + " im Jahr (Grundzulage " + eur(z.basicAllowance) + (p.kids ? ", Kinder " + eur(z.childAllowance) : "") + ")";
+          var sch = AV.Fd.allowanceSchedule(AV.rule, { ownContribution: p.rate * 12, children: Array.from({ length: p.kids }, function () { return { years: p.kj }; }) }, p.jahre), z = sch.first, split = AV.Fd.contractSplit(AV.rule, p.rate);
+          zul = sch.perYear; zt = z.eligible === false ? z.reason : "Zulage " + eur(z.total) + " im Jahr (Grundzulage " + eur(z.basicAllowance) + (p.kids ? ", Kinder " + eur(z.childAllowance) + ", angenommen für " + p.kj + (p.kj === 1 ? " Jahr" : " Jahre") : "") + ")";
+          if (split.outside > 0) zt += ". Je Vertrag passen höchstens " + eur(split.maxMonthly) + " im Monat ins Altersvorsorgedepot; " + eur(split.outside) + " rechnen wir im freien Depot, ohne Zulage";
         } else if (p.av) zt = "Regelwerk wird geladen …";
         var S = project(p, terW, zul), mid = S[1];
         root.querySelector("#ez-proj").innerHTML = '<div class="ez-pr"><span class="ez-pr__l">Nach ' + p.jahre + ' Jahren, bei 5 % im Jahr</span><b class="ez-pr__v">' + eur(mid.end) + '</b>' +
@@ -442,7 +445,8 @@
           clearTimeout(s._t); s._t = setTimeout(body, 350); return;
         }
         var id = e.target.id;
-        if (id === "ez-rate" || id === "ez-start" || id === "ez-jahre") { var v = Math.max(0, +e.target.value || 0); p[id.slice(3)] = id === "ez-jahre" ? Math.min(50, Math.max(1, Math.round(v) || 1)) : v; save(); proj(); }
+        if (id === "ez-kj") { p.kj = Math.min(25, Math.max(1, Math.round(+e.target.value) || 1)); save(); proj(); return; }
+        if (id === "ez-rate" || id === "ez-start" || id === "ez-jahre") { var v = Math.min(id === "ez-rate" ? 1e5 : 1e7, Math.max(0, +e.target.value || 0)); p[id.slice(3)] = id === "ez-jahre" ? Math.min(50, Math.max(1, Math.round(v) || 1)) : v; save(); proj(); }
       });
       root.addEventListener("click", function (e) {
         var b = e.target.closest("button,a"); if (!b) return;
@@ -451,8 +455,8 @@
         if (b.hasAttribute("data-rm")) { m.splice(+b.getAttribute("data-rm"), 1); m = mixNorm(m); body(); return; }
         if (b.id === "ez-rg") { if (W.setDepot) W.setDepot(m.map(function (x) { return [x.i, Math.round(x.w * 100)]; })); return; }
         if (b.closest("#ez-per")) { per = b.getAttribute("data-p"); [].forEach.call(b.parentNode.children, function (x) { x.setAttribute("aria-pressed", x === b); }); hist(); return; }
-        if (b.id === "ez-av") { p.av = !p.av; b.setAttribute("aria-pressed", p.av); root.querySelector("#ez-kids").hidden = !p.av; save(); proj(); return; }
-        if (b.hasAttribute("data-k")) { p.kids = +b.getAttribute("data-k"); [].forEach.call(b.parentNode.querySelectorAll("button"), function (x) { x.setAttribute("aria-pressed", x === b); }); save(); proj(); }
+        if (b.id === "ez-av") { p.av = !p.av; b.setAttribute("aria-pressed", p.av); root.querySelector("#ez-kids").hidden = !p.av; root.querySelector("#ez-kjx").hidden = !(p.av && p.kids); save(); proj(); return; }
+        if (b.hasAttribute("data-k")) { p.kids = +b.getAttribute("data-k"); [].forEach.call(b.parentNode.querySelectorAll("button"), function (x) { x.setAttribute("aria-pressed", x === b); }); root.querySelector("#ez-kjx").hidden = !(p.av && p.kids); save(); proj(); }
       });
       VS.dm([], L.meta.generatedAt);
     });
@@ -467,7 +471,7 @@
       '<div class="ew-chips ez-chips" id="ez-zrow">' + [[0, "Alle"]].concat(STUFEN.map(function (s) { return [s.z, s.t]; })).map(function (s) { return '<button type="button" class="ew-chip ez-zc" data-z="' + s[0] + '" aria-pressed="' + (st.z === s[0]) + '">' + (s[0] ? meter(s[0]) : "") + s[1] + '</button>'; }).join("") + '</div>' +
       '<div class="ew-chips ez-chips" id="ez-re"><button type="button" class="ew-chip ez-fbtn" id="ez-more">' + VS.glyph("bars", 14) + 'Mehr<i id="ez-fn"></i></button>' + REG.map(function (g) { return '<button type="button" class="ew-chip" data-re="' + g[0] + '" aria-pressed="' + (st.re.indexOf(g[0]) >= 0) + '">' + g[1] + '</button>'; }).join("") + '</div></div>' +
       '<p class="ez-count" id="ez-count" aria-live="polite"></p><ol class="ez-list" id="ez-list"><li class="ew-load">Wird geladen …</li></ol><div id="ez-moreb"></div>' +
-      '<p class="ew-note">Ein Fonds je Zeile. Gibt es ihn in mehreren Varianten (Dividenden wieder anlegen oder auszahlen, andere Währung), stehen sie aufklappbar darunter; die Zeile zeigt die Variante mit dem besten Wert. Keine Empfehlung; frühere Wertentwicklung sagt nichts über die Zukunft.</p>');
+      '<p class="ew-note">Ein Fonds je Zeile. Gibt es ihn in mehreren Varianten (Dividenden wieder anlegen oder auszahlen, andere Währung), stehen sie aufklappbar darunter; die Zeile zeigt die Variante mit dem besten Wert.</p>');
     var input = root.querySelector("#ez-q");
     W.liste().then(function (L) {
       function paint() {

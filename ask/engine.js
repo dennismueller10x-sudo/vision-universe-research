@@ -107,6 +107,12 @@
     };
   }
 
+  /** Genannte Aktien, die nicht im Universum stehen: ein Satz, sonst ''. */
+  function notFoundText(st) {
+    var miss = ((st && st.stocks) || []).filter(function (s) { return !s.found; }).map(function (s) { return s.symbol; });
+    return !miss.length ? '' : miss.join(', ') + (miss.length > 1 ? ' gehören' : ' gehört') + ' nicht zum Vision-Universe-Aktienuniversum (US-Börsen).';
+  }
+
   /**
    * Chartbild-Werkzeug (getChartbildLage) je Ticker - lesend, auf dem
    * veroeffentlichten Index (/quant/data/technical-intelligence/v3/).
@@ -333,7 +339,7 @@
       bars: pts.map(function (x) { return [String(x.fy), x.v]; }), asOf: f.asOf || null };
   }
 
-  var API = { dateLong: dateLong, ladder: ladder, setupLine: setupLine, speechText: speechText, pickVoice: pickVoice, rules: rules, chipText: chipText, name: name, money: money, value: value, allOf: allOf, secTrack: secTrack, explain: explain, failure: failure, runScreen: runScreen, runStock: runStock, runChartbild: runChartbild, chartbildSentence: chartbildSentence, strategyIndex: strategyIndex, screenerUrl: screenerUrl,
+  var API = { notFoundText: notFoundText, dateLong: dateLong, ladder: ladder, setupLine: setupLine, speechText: speechText, pickVoice: pickVoice, rules: rules, chipText: chipText, name: name, money: money, value: value, allOf: allOf, secTrack: secTrack, explain: explain, failure: failure, runScreen: runScreen, runStock: runStock, runChartbild: runChartbild, chartbildSentence: chartbildSentence, strategyIndex: strategyIndex, screenerUrl: screenerUrl,
     columnsFor: columnsFor, STRATEGY_LABELS: STRATEGY_LABELS };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   global.VUAskEngine = API;

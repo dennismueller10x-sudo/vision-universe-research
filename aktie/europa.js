@@ -46,7 +46,8 @@
     spark: function (id) { return "/discover/data/europe/series/" + encodeURIComponent(id) + ".json"; },
     series: function (id) { return "/discover/data/europe/series-long/" + encodeURIComponent(id) + ".json"; },
     fundamentals: function (id) { return "/discover/data/europe/fundamentals/" + encodeURIComponent(id) + ".json"; },
-    termine: "/discover/data/europe/termine.json"
+    termine: "/discover/data/europe/termine.json",
+    manifest: "/discover/data/europe/manifest.json"
   });
 
   function isNum(v) { return typeof v === "number" && isFinite(v); }
@@ -112,13 +113,14 @@
   }
 
   /** Elliott-Zeile des Europa-Index in der Form des Wellen-Index (applicable.rows), damit VUStockSheet.model.elliottOf gilt. */
+  /* direction und invalidation des Index stammen aus dem Szenario-Modell, nicht aus der Zählung (Owner 23.11.2026): sie stehen hier nicht. */
   var APPLICABLE = ["HIGH", "MODERATE"];
   function ewDocOf(ti, id) {
     var rows = ti && Array.isArray(ti.rows) ? ti.rows : null;
     if (!rows) return null;
     var pick = rows.filter(function (r) { return r && APPLICABLE.indexOf(r.elliottApplicable) >= 0; });
     var mine = rows.filter(function (r) { return r && r.t === id; })[0] || null;
-    var map = function (r) { return { t: r.t, n: r.n || r.t, cur: "€", tf: r.tf || null, asOf: r.asOf || null, close: isNum(r.close) ? r.close : null, el: r.elliott || null, st: r.structure || null, dir: r.direction || null, inv: isNum(r.invalidation) ? r.invalidation : null, app: r.elliottApplicable, cl: r.elliottClarity || null, rr: r.relabelRisk || null }; };
+    var map = function (r) { return { t: r.t, n: r.n || r.t, cur: "€", tf: r.tf || null, asOf: r.asOf || null, close: isNum(r.close) ? r.close : null, el: r.elliott || null, st: r.structure || null, dir: null, inv: null, app: r.elliottApplicable, cl: r.elliottClarity || null, rr: r.relabelRisk || null }; };
     return { known: !!mine, skipped: !mine && Array.isArray(ti.skipped) ? ti.skipped.filter(function (s) { return s && s.t === id; })[0] || null : null,
       applicable: { n: rows.length, count: pick.length, asOf: ti.reference || null, rows: mine && APPLICABLE.indexOf(mine.elliottApplicable) >= 0 ? [map(mine)] : [] } };
   }
@@ -154,7 +156,7 @@
   /* Nächster Termin für Geschäftszahlen (discover/data/europe/termine.json, Erzeuger scripts/firecrawl/europe-earnings-calendar.mjs):
      {date, text} für die Zeile „Nächste Zahlen“ der Aktienseite, die jede Aktie mit detail.nextReport zeigt. Vergangene Termine
      und fremde Formen: null (keine Zeile). Status: bestätigt bzw. erwartet laut Fiscal.ai, sonst eigene Schätzung. */
-  var REPORT_STATUS = { CONFIRMED: "bestätigt (Fiscal.ai)", PROVIDER_ESTIMATE: "erwartet (Fiscal.ai)", ESTIMATE: "geschätzt" };
+  var REPORT_STATUS = { CONFIRMED: "bestätigt", PROVIDER_ESTIMATE: "erwartet", ESTIMATE: "geschätzt" };
   function nextReportOf(doc, id, today) {
     var e = doc && doc.schema === "vu-europe-earnings-calendar-1" && doc.securities && id ? doc.securities[id] : null;
     if (!e || !/^\d{4}-\d{2}-\d{2}$/.test(String(e.date)) || !REPORT_STATUS[e.status]) return null;
@@ -164,10 +166,19 @@
     return { date: e.date, status: e.status, text: e.date.slice(8, 10) + "." + e.date.slice(5, 7) + "." + e.date.slice(0, 4) + " · " + art + " · " + REPORT_STATUS[e.status] };
   }
 
+  /* Versicherer: Fiscal.ai führt als Umsatz je Titel und Jahr verschiedene Größen (Versicherungsumsatz nach IFRS 17, gebuchte
+     Beiträge, dazu das Kapitalanlageergebnis: Allianz 150,5 → 123,1 Mrd. €, Aviva 2022 negativ). Ein Zwölf-Monats-Wachstum daraus
+     sagt nichts über das Geschäft und entfällt; der Umsatz selbst bleibt. Beteiligungsfirmen: VUStockSheet.model.recentGrowth. */
+  function zahlenOf(x) {
+    var g = x.fd && x.fd.geschaeftszahlen ? x.fd.geschaeftszahlen : null, sec = sectorOf(x.classification, x.id);
+    if (!g || !sec || sec[1] !== "Versicherungen" || !isNum(g.umsatzWachstum)) return g;
+    return Object.assign({}, g, { umsatzWachstum: null });
+  }
+  function model0() { return root.VUStockSheet && root.VUStockSheet.model; }
   function sourcesOf(x, keys) {
     var fd = x.fd || null, row = x.row || null, t = x.tech || null, p = x.price || null;
-    var detail = { symbol: x.ticker, companyName: x.name, was: "", exchange: x.venue || "", asOf: p ? p.date : null,
-      fundamentals: fd && fd.fundamentals ? fd.fundamentals : null, geschaeftszahlen: fd && fd.geschaeftszahlen ? fd.geschaeftszahlen : null,
+    var detail = { symbol: x.ticker, companyName: x.name, shortName: euShort(x.name, model0() && model0().shortName), was: "", exchange: x.venue || "", asOf: p ? p.date : null,
+      fundamentals: fd && fd.fundamentals ? fd.fundamentals : null, geschaeftszahlen: zahlenOf(x),
       metrics: { distanceTo52wHigh: t && isNum(t.distHigh) ? t.distHigh : null }, rawValues: { distanceToSMA200: t && isNum(t.dist200) ? t.dist200 : null },
       price: p ? { value: p.value } : null, nextReport: nextReportOf(x.termine, x.id, x.today) };
     var factors = (keys || []).map(function (k) {
@@ -199,13 +210,31 @@
     if (x.elliott) { x.elliott.href = href("elliott"); mods.elliott = x.elliott; } else delete mods.elliott;
     var g = x.fd && x.fd.geschaeftszahlen;
     if (g && g.status === "CALCULATED" && isNum(g.umsatzTTM) && /^[a-z]{3}_m$/.test(g.einheit || "") && g.einheit !== "usd_m" && x.compact)
-      v.facts.unshift({ label: "Umsatz 12 Monate", value: x.compact(g.umsatzTTM * 1e6, g.einheit.slice(0, 3).toUpperCase()), grade: "", tone: "mid" });
+      v.facts.unshift({ label: M && M.revenueLabel ? M.revenueLabel(g) : "Umsatz 12 Monate", value: x.compact(g.umsatzTTM * 1e6, g.einheit.slice(0, 3).toUpperCase()), grade: "", tone: "mid" });
     v.similar = (x.peers || []).map(function (p) { return { ticker: p.ticker, securityId: p.securityId, name: euShort(p.name, M && M.shortName), path: p.path || [], return12M: isNum(p.return12M) ? p.return12M : null, eu: true }; });
     if (x.row && x.row.asOf) v.asOf.quant = x.row.asOf;
     return v;
   }
 
-  var model = Object.freeze({ resolve: resolve, euShort: euShort, isEuropeRoute: isEuropeRoute, sma: sma, techOf: techOf, quantOf: quantOf, ewDocOf: ewDocOf, peersOf: peersOf,
+  /* Freigabe je Aktie (core/europe-publication-isolation.js): eine nicht freigegebene Aktie (manifest.publication.blocked) wird mit
+     ihrem Grund gekennzeichnet, nie mit Kurs oder Chart, wie in der Europa-Liste von Discover (discover/engines/europe-product.js,
+     gleiche Sätze). Ohne lesbares Verzeichnis gilt keine Aktie als freigegeben (load() lehnt ab). */
+  var WITHHELD = "Für diese Aktie liegen derzeit keine geprüften aktuellen Kurse vor.";
+  var REASONS = Object.freeze({ PROVIDER_DATA_UNAVAILABLE: "Grund: Die Datenquelle liefert für diese Aktie derzeit keine Kurse.",
+    PRICE_DISCONTINUITY_UNRESOLVED: "Grund: Ungeklärter Kurssprung. Kurse erscheinen erst nach geprüfter Klärung.",
+    PRICES_NOT_CURRENT: "Grund: Der letzte geprüfte Schlusskurs ist nicht mehr aktuell.",
+    ADMISSION_CHECK_FAILED: "Grund: Die Kursdaten haben eine Qualitätsprüfung nicht bestanden.",
+    DELISTED: "Grund: Die Aktie wird nach einem Delisting nicht mehr an der Börse gehandelt." });
+  /** Sperrvermerk der Aktie id im Europa-Verzeichnis oder null (freigegeben). Unbekannte Grundklasse: Qualitätsprüfung nicht bestanden. */
+  function blockedOf(manifest, id) {
+    var list = manifest && manifest.publication && Array.isArray(manifest.publication.blocked) ? manifest.publication.blocked : [];
+    var b = list.filter(function (x) { return x && x.securityId === id; })[0];
+    if (!b) return null;
+    var cls = REASONS[b.reasonClass] ? b.reasonClass : "ADMISSION_CHECK_FAILED";
+    return { securityId: id, ticker: typeof b.ticker === "string" ? b.ticker : null, reasonClass: cls, message: WITHHELD, reason: REASONS[cls] };
+  }
+
+  var model = Object.freeze({ resolve: resolve, blockedOf: blockedOf, WITHHELD: WITHHELD, euShort: euShort, isEuropeRoute: isEuropeRoute, sma: sma, techOf: techOf, quantOf: quantOf, ewDocOf: ewDocOf, peersOf: peersOf,
     sourcesOf: sourcesOf, nextReportOf: nextReportOf, patchView: patchView, sectorOf: sectorOf, SUFFIX_MIC: SUFFIX_MIC, VENUE: VENUE, COUNTRY: COUNTRY, PATHS: PATHS });
 
   var doc = root.document, S = root.VUStockSheet;
@@ -272,12 +301,26 @@
 
   /**
    * Eine europäische Aktie laden. raw: Kürzel (SAP.DE) oder securityId aus der Adresse.
-   * @returns {Promise<null|{securityId, ticker, src, view, points}>}  null: keine Europa-Aktie unter dieser Adresse.
+   * @returns {Promise<null|{securityId, ticker, src, view, points}|{securityId, ticker, blocked}>}  null: keine Europa-Aktie unter dieser
+   *   Adresse; blocked (blockedOf): nicht freigegeben, die Seite zeigt nur Name und Grund, keinen Kurs und keinen Chart.
    */
   function load(raw) {
     var r = resolve(raw), M = S.model;
     if (!r) return Promise.resolve(null);
     var id = r.securityId;
+    return getJSON(PATHS.manifest).then(function (mf) {
+      if (!mf || !mf.publication) throw new Error("EUROPE_MANIFEST_REQUIRED");
+      var stop = blockedOf(mf, id);
+      if (!stop) return loadAdmitted(r, id, M);
+      return getJSON(PATHS.quant).then(function (q) {
+        var row = q && Array.isArray(q.rows) ? q.rows.filter(function (y) { return y && y.securityId === id; })[0] || null : null;
+        var ticker = r.ticker || stop.ticker || (row && row.ticker) || null;
+        stop.ticker = ticker; stop.name = euShort((row && row.name) || "", M && M.shortName) || ticker || id;
+        return { securityId: id, ticker: ticker || id, blocked: stop };
+      });
+    });
+  }
+  function loadAdmitted(r, id, M) {
     return Promise.all([getJSON(PATHS.quant), getJSON(PATHS.fundamentals(id)), getJSON(PATHS.series(id)), scripts(ANALYSIS),
       getJSON(PATHS.ti), root.VUElliottHome ? true : S.data.script("/elliott/engine/home-model.js"), getJSON(PATHS.spark(id)),
       root.VUDiscover && root.VUDiscover.EuropeDetail ? true : S.data.script("/discover/engines/europe-detail.js"), getJSON(PATHS.reelIndex), getJSON(PATHS.classification), getJSON(PATHS.termine)]).then(function (a) {

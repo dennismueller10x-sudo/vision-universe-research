@@ -5,7 +5,7 @@
    vollstaendiger Lauf des Erzeugers auf synthetischen Fixtures - ohne Netz. */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, mkdtempSync, rmSync, readdirSync, existsSync } from "node:fs";
+import { writeFileSync, readFileSync, mkdtempSync, rmSync, readdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
@@ -222,6 +222,22 @@ test("OS12 · EDGAR-Master-Index wird gelesen", () => {
   assert.deepEqual(rows[1], { cik: "0000000002", name: "BBB INC", form: "SC 13D", date: "2024-02-12", file: "edgar/data/2/0000000777-24-000001.txt", acc: "0000000777-24-000001" });
 });
 
+test("OS12b · Meldepreis gegen den damals notierten Kurs: Tippfehler faellt auf, Split nicht", () => {
+  const dir = mkdtempSync(join(tmpdir(), "own-px-"));
+  try {
+    const reihe = (t, points, splits) => writeFileSync(join(dir, `ref_${t}.json`), JSON.stringify({ status: "CALCULATED", priceSeriesType: "SPLIT_ADJUSTED", currency: "USD", points, corporateActions: { splits } }));
+    reihe("AAA", [["2026-12-04", 3.07], ["2026-12-11", 2.61]], []);
+    reihe("BBB", [["2025-12-05", 200]], [["2026-04-06", 25]]);
+    const check = B.createPriceCheck(dir), day = (s) => E.dayOf(s);
+    assert.equal(check(["AAA"], day("2026-12-08"), 3149), false, "LeonaBio: 3.149 $ gemeldet bei rund 3 $ Kurs");
+    assert.equal(check(["AAA"], day("2026-12-08"), 2.9), true);
+    assert.equal(check(["BBB"], day("2025-12-04"), 5000), true, "vor dem Split 25:1 waren 5.000 $ richtig");
+    assert.equal(check(["BBB"], day("2025-12-04"), 200), false);
+    assert.equal(check(["AAA"], day("2026-06-01"), 3149), null, "kein Kurs in der Naehe: Wert bleibt");
+    assert.equal(check(["ZZZ"], day("2026-12-08"), 3149), null);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
 async function runFixtureBuild(extra) {
   const tmp = mkdtempSync(join(tmpdir(), "own-"));
   const realFetch = globalThis.fetch;
@@ -230,7 +246,7 @@ async function runFixtureBuild(extra) {
   try {
     const manifest = await B.build(Object.assign({
       sourceDir: join(FIX, "source"), universeFile: join(FIX, "universe.json"), consumerDir: join(FIX, "consumer"),
-      since: "2024-01", asOf: "2024-07-31", out: join(tmp, "out"), cache: join(tmp, "cache"), generatedAt: "2024-07-31T00:00:00Z"
+      since: "2024-01", asOf: "2024-07-31", seriesDir: null, out: join(tmp, "out"), cache: join(tmp, "cache"), generatedAt: "2024-07-31T00:00:00Z"
     }, extra || {}));
     const read = (p) => JSON.parse(gunzipSync(readFileSync(join(tmp, "out", p))));
     return { tmp, manifest, read, calls };
@@ -408,7 +424,7 @@ test("OS18 · Netzpfad gegen eine SEC-Attrappe: Seiten, ZIPs, master.gz, Einzele
       return body ? new Response(body, { status: 200 }) : new Response("nf", { status: 404 });
     };
     const client = B.createSecClient({ userAgent: "Test test@example.org", fetchImpl, unthrottled: true });
-    const opts = (out) => ({ client, universeFile: join(FIX, "universe.json"), consumerDir: join(FIX, "consumer"), since: "2024-01", asOf: "2024-07-31",
+    const opts = (out) => ({ client, universeFile: join(FIX, "universe.json"), consumerDir: join(FIX, "consumer"), since: "2024-01", asOf: "2024-07-31", seriesDir: null,
       out: join(tmp, out), cache: join(tmp, "cache"), work: join(tmp, "work") });
     const m = await B.build(opts("out"));
     assert.ok(seen.every((s) => s.ua === "Test test@example.org"), "jede Anfrage traegt den User-Agent");

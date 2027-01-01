@@ -9,6 +9,10 @@
        holdings : { stand, positionen: [{ name, isin, ticker, gewicht (Prozent), klasse, land, sektor }] }
        nav      : { art: "gesamtrendite" | "bereinigt" | "nav", reihe: [[datum, wert]], waehrung? } oder null
                   ("nav" = reiner Anteilswert: bei ausschuettenden Fonds ohne Ausschuettungen)
+     nav(http, isin, meta) -> nur die NAV-Reihe (eine Anfrage je Fonds; taeglicher Lauf scripts/vorsorge/etf-nav-tag.mjs)
+     index() traegt bei iShares, SPDR, HSBC, Global X und Janus Henderson zusaetzlich stichtag (und navWert, navWaehrung):
+       Stand aller Fonds in einem Sammelabruf
+     navPunkt(http, isin, meta) -> { stichtag, navWert, navWaehrung }: nur der letzte Anteilswert (Goldman Sachs)
    Abruf schonend: ein Client je Lauf mit Abstand zwischen Anfragen. Invesco blockt
    automatische Abrufe (HTTP 406) und ist bewusst nicht angebunden; die Zugangsabfrage
    von Xtrackers fuer KID-Dokumente wird nicht umgangen. */
@@ -48,7 +52,8 @@ const isoDate = (v) => {
 };
 export const helpers = { num, isoDate };
 
-export function makeHttp({ spacingMs = 700, timeoutMs = 60000, log = () => {} } = {}) {
+/** sperreSofort: 429 wird nicht wiederholt (taegliche Laeufe hoeren bei der ersten Sperre auf). */
+export function makeHttp({ spacingMs = 700, timeoutMs = 60000, log = () => {}, sperreSofort = false } = {}) {
   let last = 0, count = 0;
   async function req(url, { method = "GET", headers = {}, body, as = "json", ua = UA, retries = 2 } = {}) {
     for (let attempt = 0; ; attempt++) {
@@ -58,7 +63,7 @@ export function makeHttp({ spacingMs = 700, timeoutMs = 60000, log = () => {} } 
       try {
         const r = await fetch(url, { method, headers: { "user-agent": ua, accept: "*/*", ...headers }, body, redirect: "follow", signal: AbortSignal.timeout(timeoutMs) });
         if (!r.ok) {
-          if (attempt < retries && (r.status === 429 || r.status >= 500)) { await sleep(3000 * (attempt + 1)); continue; }
+          if (attempt < retries && ((r.status === 429 && !sperreSofort) || r.status >= 500)) { await sleep(3000 * (attempt + 1)); continue; }
           throw Error("HTTP_" + r.status);
         }
         if (as === "buffer") return Buffer.from(await r.arrayBuffer());
@@ -89,8 +94,16 @@ const ishares = {
   async index(http) {
     const j = await http.req("https://www.ishares.com/varnish-api/blk-product-screener-server/api/v1/product-screener/product-data?country=de&language=de&siteName=de-ishares-v2&userType=individual");
     const out = new Map();
-    for (const [pid, f] of Object.entries(j || {})) if (f?.isin) out.set(f.isin, { id: f.portfolioId || pid, name: f.fundName, ticker: f.localExchangeTicker });
+    for (const [pid, f] of Object.entries(j || {})) if (f?.isin) out.set(f.isin, { id: f.portfolioId || pid, name: f.fundName, ticker: f.localExchangeTicker, stichtag: isoDate(f.navAmountAsOf?.r), navWert: num(f.navAmount?.r), navWaehrung: f.seriesBaseCurrencyCode || null });
     return out;
+  },
+  async nav(http, isin, meta) {
+    const nav = ishNavSeries(dp(await ishComponent(http, meta.id, "performance"), "performance", "chart"));
+    // Anteilswert zum Ende der Reihe: damit setzt der Tageslauf thesaurierende Klassen aus dem Sammelabruf fort.
+    // Die Reihe steht in der Waehrung der Anteilsklasse ("EUR Hedged" eines Dollarfonds: Euro), nicht in der des Fonds.
+    if (nav && meta.navWaehrung) nav.waehrung = meta.navWaehrung;
+    if (nav && meta.stichtag && meta.navWert > 0 && nav.reihe.at(-1)[0] === meta.stichtag) nav.roh = [meta.stichtag, meta.navWert];
+    return nav;
   },
   async fund(http, isin, meta) {
     const kf = dp(await ishComponent(http, meta.id, "keyFundFacts"), "keyFundFacts", "default");
@@ -113,10 +126,7 @@ const ishares = {
       if (kid?.url) kidUrl = "https://www.ishares.com/gls-download/literature/kiid/" + String(kid.url).split("/").pop();
     } catch { /* KID optional */ }
     let nav = null;
-    try {
-      const p = dp(await ishComponent(http, meta.id, "performance"), "performance", "chart");
-      nav = ishNavSeries(p);
-    } catch { /* NAV optional */ }
+    try { nav = await this.nav(http, isin, meta); } catch { /* NAV optional */ }
     return { fakten, holdings, kidUrl, nav };
   },
 };
@@ -197,6 +207,15 @@ const vanguard = {
 
 /* ---------------------------------------------------------------- Xtrackers */
 const XT = "https://etf.deutsche-am.com/api/pdp/de-de/etf/";
+/** Bestandsliste aus der Antwort /holdings. Dach-ETFs (z. B. IE00B3Y8D011) schicken davor eine Tabelle "Top Bestandteile" mit Links als Namen
+    und der ISIN in Spalte 1: gelesen wird nur die Tabelle mit der ISIN als Zeilenkopf und dem Gewicht in Spalte 1. */
+export function xtrackersBestand(h) {
+  const kopf = (t, key) => String((t.columns || []).find((c) => c.key === key)?.value || "");
+  const tab = h?.tables || [], t = tab.find((x) => /^ISIN$/i.test(kopf(x, "header")) && /gewicht/i.test(kopf(x, "column_1"))) || tab.find((x) => !(x.columns || []).length) || {};
+  const cell = (c) => { const v = c && typeof c === "object" ? c.sortValue ?? c.value : c; return v && typeof v === "object" ? null : v; };
+  const positionen = (t.values || []).map((r) => ({ name: cell(r.column_0), isin: /^[A-Z]{2}[A-Z0-9]{9}\d$/.test(cell(r.header) || "") ? cell(r.header) : null, ticker: null, gewicht: num(cell(r.column_1)), land: cell(r.column_3) || null, sektor: cell(r.column_4) || null, klasse: cell(r.column_5) || null })).map((p) => ({ ...p, name: /\p{L}/u.test(p.name || "") ? p.name : p.isin })).filter((p) => p.name);
+  return { positionen, stand: isoDate((String(t.disclaimers?.[0]?.text || "").match(/(\d{1,2}\.\d{1,2}\.\d{4})/) || [])[1]) };
+}
 const xtrackers = {
   id: "xtrackers",
   /** Gehoert die ISIN zu DWS/Xtrackers? Fremde ISINs liefern eine fast leere Antwort. */
@@ -205,6 +224,12 @@ const xtrackers = {
     return t.length > 5000;
   },
   async index() { return new Map(); }, // Fondsliste liegt hinter der Zugangsabfrage; Zuordnung ueber den Xetra-Namen
+  async nav(http, isin) {
+    const c = await http.req(XT + isin + "/performancechart");
+    const reihe = (c?.values || []).map((v) => [new Date(v[0]).toISOString().slice(0, 10), num(v?.[1]?.[0]?.[0])]);
+    const cur = (String(c?.seriesConfiguration?.[0]?.identifier || "").match(/\(([A-Z]{3})\)/) || [])[1];
+    return reihe.length ? { art: "nav", reihe, waehrung: cur || null } : null;
+  },
   async fund(http, isin) {
     const meta = await http.req(XT + isin + "/pdpMetaTagsTealium").catch(() => null);
     const items = [];
@@ -212,19 +237,9 @@ const xtrackers = {
     const kv = (re) => { const it = items.find((i) => re.test(String(i.key))); return it ? (typeof it.value === "object" ? it.value?.value ?? JSON.stringify(it.value) : it.value) : null; };
     const fakten = { name: kv(/^(Fondsname|Name)$/i), ter: num(kv(/Pauschalgeb/i)), sri: num(kv(/Risiko-Indikator/i)), laufendeKosten: num(kv(/^Gesamte laufende Kosten/i) ?? kv(/laufende Kosten/i)), transaktionskosten: num(kv(/davon Transaktionskosten/i)),
       auflage: isoDate(kv(/Auflegungstermin der Anteilsklasse/i)), replikation: kv(/Produktmethode/i), ertragsverwendung: kv(/Ertragsverwendung/i), fondsvolumen: num(kv(/Gesamtes Fondsverm/i)), waehrung: kv(/Fondsw.hrung|W.hrung/i) };
-    const h = await http.req(XT + isin + "/holdings");
-    const t = h?.tables?.[0] || {};
-    const cell = (c) => (c && typeof c === "object" ? c.sortValue ?? c.value : c);
-    const positionen = (t.values || []).map((r) => ({ name: cell(r.column_0), isin: cell(r.header) || null, ticker: null, gewicht: num(cell(r.column_1)), land: cell(r.column_3) || null, sektor: cell(r.column_4) || null, klasse: cell(r.column_5) || null }));
-    const stand = isoDate((String(t.disclaimers?.[0]?.text || "").match(/(\d{1,2}\.\d{1,2}\.\d{4})/) || [])[1]);
+    const { stand, positionen } = xtrackersBestand(await http.req(XT + isin + "/holdings"));
     let nav = null;
-    try {
-      const c = await http.req(XT + isin + "/performancechart");
-      const reihe = (c?.values || []).map((v) => [new Date(v[0]).toISOString().slice(0, 10), num(v?.[1]?.[0]?.[0])]);
-      const cur = (String(c?.seriesConfiguration?.[0]?.identifier || "").match(/\(([A-Z]{3})\)/) || [])[1];
-      if (cur && !fakten.waehrung) fakten.waehrung = cur;
-      if (reihe.length) nav = { art: "nav", reihe, waehrung: cur || null };
-    } catch { /* NAV optional */ }
+    try { nav = await this.nav(http, isin); if (nav?.waehrung && !fakten.waehrung) fakten.waehrung = nav.waehrung; } catch { /* NAV optional */ }
     return { fakten, holdings: { stand, positionen: pctRows(positionen) }, kidUrl: null, nav };
   },
 };
@@ -234,8 +249,25 @@ const AM_CTX = { countryCode: "DEU", languageCode: "de", userProfileName: "RETAI
 const AM_CHARS = ["ISIN", "SHARE_MARKETING_NAME", "TER", "DISTRIBUTION_POLICY", "FUND_REPLICATION_METHODOLOGY", "LAUNCH_DATE", "FUND_AUM", "SRI", "CURRENCY", "POSITION_AS_OF_DATE", "COMPOSITION_OF_COST"];
 const pct100 = (v) => (v == null ? null : Math.round(v * 1e6) / 1e4); // Amundi liefert Kosten als Anteil
 const amundiPost = (http, body) => http.req("https://www.amundietf.de/mapi/ProductAPI/getProductsData", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+const amundiNav = (adj, off) => {
+  const toSeries = (arr) => arr.map((x) => [new Date(x.date).toISOString().slice(0, 10), num(x.data)]);
+  return adj.length ? { art: "bereinigt", reihe: toSeries(adj) } : off.length ? { art: "nav", reihe: toSeries(off) } : null;
+};
 const amundi = {
   id: "amundi",
+  /** Sammelabruf: NAV-Reihen vieler Fonds in einer Anfrage, ab einem Datum. -> Map ISIN -> nav */
+  async navSammel(http, isins, von) {
+    const range = { startDate: von + "T00:00:00.000Z", endDate: "2050-01-01T00:00:00.000Z" };
+    const j = await amundiPost(http, { context: AM_CTX, productIds: isins, productType: "PRODUCT", characteristics: ["ISIN"],
+      historics: [{ indicator: "countervalorisedAdjustedNAV", ...range }, { indicator: "officialNav", ...range }] });
+    const out = new Map();
+    for (const p of j?.products || []) {
+      const hist = (name) => (p.historics || []).find((h) => h.indicator === name)?.historicalData || [];
+      const nav = amundiNav(hist("countervalorisedAdjustedNAV"), hist("officialNav"));
+      if (nav) out.set(p.characteristics?.ISIN || p.productId, nav);
+    }
+    return out;
+  },
   async index(http) {
     const j = await amundiPost(http, { context: AM_CTX, productType: "PRODUCT", characteristics: ["ISIN", "SHARE_MARKETING_NAME"] });
     const out = new Map();
@@ -253,14 +285,25 @@ const amundi = {
     const rows = (p.composition?.compositionData || []).map((r) => r.compositionCharacteristics || r);
     const positionen = scaleToPercent(rows.map((r) => ({ name: r.name, isin: r.isin || null, ticker: r.bbg || null, gewicht: num(r.weight), klasse: r.type || null, land: r.countryOfRisk || null, sektor: r.sector || null })));
     const hist = (name) => (p.historics || []).find((h) => h.indicator === name || h.name === name)?.historicalData || [];
-    const adj = hist("countervalorisedAdjustedNAV"), off = hist("officialNav");
-    const toSeries = (arr) => arr.map((x) => [new Date(x.date).toISOString().slice(0, 10), num(x.data)]);
-    const nav = adj.length ? { art: "bereinigt", reihe: toSeries(adj) } : off.length ? { art: "nav", reihe: toSeries(off) } : null;
+    const nav = amundiNav(hist("countervalorisedAdjustedNAV"), hist("officialNav"));
     return { fakten, holdings: { stand: isoDate(rows[0]?.date || c.POSITION_AS_OF_DATE), positionen: pctRows(positionen) }, kidUrl: `https://www.amundietf.de/pdfDocuments/kid-priips/${isin}/DEU/DEU`, nav };
   },
 };
 
 /* --------------------------------------------------------------- SPDR/SSGA */
+/** Stand der Bestandsdatei: "Holdings As Of:" steht in einer Zelle, das Datum in der naechsten (bis 30.12.2026 nicht gelesen). */
+export function spdrStand(rows) {
+  const z = rows.find((r) => r.some((c) => /Holdings As Of/i.test(c || ""))) || [], i = z.findIndex((c) => /Holdings As Of/i.test(c || ""));
+  return i < 0 ? null : isoDate(String(z[i]).replace(/.*As Of:?\s*/i, "")) || isoDate(z[i + 1]);
+}
+/** Bestandsdatei in drei Aufbauten: Aktien/Anleihen ("Percent of Fund"), CLO-ETFs (Identifier = ISIN, "Weight") und der
+    Rohstoff-ETF (Identifier = CUSIP, Swap-Zeilen "TRS"). Die beiden letzten wurden bis 31.12.2026 nicht gelesen. */
+export function spdrBestand(rows) {
+  const hi = rows.findIndex((r) => (r.includes("ISIN") && r.some((c) => /Percent of Fund/i.test(c))) || (r.includes("Identifier") && r.includes("Weight")));
+  const H = rows[hi] || [], at = (re) => H.findIndex((c) => re.test(c)), z = (r, i) => (i >= 0 && r[i] && r[i] !== "-" ? r[i] : null);
+  const iI = at(/^(ISIN|Identifier)$/), iN = at(/Security Name|^Name$/i), iW = at(/Percent of Fund|^Weight$/i), iC = at(/Country/i), iS = at(/Sector/i);
+  return hi < 0 ? [] : rows.slice(hi + 1).filter((r) => r[iN] && num(r[iW]) != null).map((r) => ({ name: r[iN], isin: H[iI] === "ISIN" || /^[A-Z]{2}[A-Z0-9]{9}\d$/.test(r[iI] || "") ? r[iI] || null : null, ticker: null, gewicht: num(r[iW]), land: z(r, iC), sektor: z(r, iS), klasse: null }));
+}
 const spdr = {
   id: "spdr",
   async index(http) {
@@ -273,29 +316,26 @@ const spdr = {
       const aum = aumWert(f.aum);
       // Dateikennung aus dem Link der Bestandsdatei (z. B. stz-fp), nicht aus dem Boersenkuerzel (SPYZ GY gibt 404).
       const fileId = (docs.match(/holdings-daily-emea-en-([a-z0-9-]+)\.xlsx/) || docs.match(/navhist-emea-en-([a-z0-9-]+)\.xlsx/) || [])[1];
-      if (isin) out.set(isin, { id: fileId || String(f.fundTicker || "").toLowerCase().replace(/[^a-z0-9 ]/g, "").trim().replace(/\s+/g, "-"), name: f.fundName, ter: f.ter?.[1] ?? null, auflage: f.inceptionDate?.[1] || null, kid, volumen: aum?.wert ?? null, volWaehrung: aum?.waehrung || null });
+      if (isin) out.set(isin, { id: fileId || String(f.fundTicker || "").toLowerCase().replace(/[^a-z0-9 ]/g, "").trim().replace(/\s+/g, "-"), name: f.fundName, ter: f.ter?.[1] ?? null, auflage: f.inceptionDate?.[1] || null, kid, volumen: aum?.wert ?? null, volWaehrung: aum?.waehrung || null, stichtag: isoDate(f.asOfDate?.[1]) });
     }
     return out;
+  },
+  async nav(http, isin, meta) {
+    const nr = xlsxRows(await http.req(`https://www.ssga.com/library-content/products/fund-data/etfs/emea/navhist-emea-en-${meta.id}.xlsx`, { as: "buffer" }));
+    const reihe = nr.map((r) => [isoDate(r[0]), num(r[1])]).filter(([d, v]) => d && v != null && /^\d{4}-/.test(d));
+    return reihe.length ? { art: "nav", reihe, waehrung: (nr.find((r) => /NAV Currency/i.test(r[0] || "")) || [])[1] || null } : null;
   },
   async fund(http, isin, meta) {
     // Manche Fonds (z. B. Swap-ETFs) haben keine taegliche Bestandsliste: dann nur Kennzahlen und NAV.
     let rows = [];
     try { rows = xlsxRows(await http.req(`https://www.ssga.com/library-content/products/fund-data/etfs/emea/holdings-daily-emea-en-${meta.id}.xlsx`, { as: "buffer" })); } catch { /* ohne Bestaende */ }
-    const asOf = rows.flat().find((c) => /Holdings As Of/i.test(c)) || "";
-    const hi = rows.findIndex((r) => r.includes("ISIN") && r.some((c) => /Percent of Fund/i.test(c)));
-    const H = rows[hi] || [], at = (re) => H.findIndex((c) => re.test(c));
-    const iI = at(/^ISIN$/), iN = at(/Security Name/i), iW = at(/Percent of Fund/i), iC = at(/Country/i), iS = at(/Sector/i);
-    const positionen = hi < 0 ? [] : rows.slice(hi + 1).filter((r) => r[iN]).map((r) => ({ name: r[iN], isin: r[iI] || null, ticker: null, gewicht: num(r[iW]), land: r[iC] || null, sektor: r[iS] || null, klasse: null }));
+    const stand = spdrStand(rows);
+    const positionen = spdrBestand(rows);
     const kidUrl = meta.kid ? new URL(meta.kid, "https://www.ssga.com").href : `https://www.ssga.com/library-content/kids?isin=${isin}&documentType=kid&country=de&language=de&ticker=${meta.id}`;
     const kidDe = kidUrl.replace(/language=[a-z]{2}/, "language=de");
-    let nav = null, navCur = null;
-    try {
-      const nr = xlsxRows(await http.req(`https://www.ssga.com/library-content/products/fund-data/etfs/emea/navhist-emea-en-${meta.id}.xlsx`, { as: "buffer" }));
-      navCur = (nr.find((r) => /NAV Currency/i.test(r[0] || "")) || [])[1] || null;
-      const reihe = nr.map((r) => [isoDate(r[0]), num(r[1])]).filter(([d, v]) => d && v != null && /^\d{4}-/.test(d));
-      if (reihe.length) nav = { art: "nav", reihe, waehrung: navCur };
-    } catch { /* NAV optional */ }
-    return { fakten: { name: meta.name, ter: num(meta.ter), auflage: isoDate(meta.auflage), waehrung: meta.volWaehrung || navCur, fondsvolumen: meta.volumen }, holdings: { stand: isoDate(asOf.replace(/.*As Of:\s*/i, "")), positionen: pctRows(positionen) }, kidUrl: kidDe, nav };
+    let nav = null;
+    try { nav = await this.nav(http, isin, meta); } catch { /* NAV optional */ }
+    return { fakten: { name: meta.name, ter: num(meta.ter), auflage: isoDate(meta.auflage), waehrung: meta.volWaehrung || nav?.waehrung || null, fondsvolumen: meta.volumen }, holdings: { stand, positionen: pctRows(positionen) }, kidUrl: kidDe, nav };
   },
 };
 
@@ -327,18 +367,19 @@ const vaneck = {
     }
     return out;
   },
+  async nav(http, isin, meta) {
+    const end = new Date(), mm = String(end.getUTCMonth() + 1).padStart(2, "0"), dd = String(end.getUTCDate()).padStart(2, "0");
+    const c = await http.req(`https://www.vaneck.com/Main/HypotheticalChartBlock/GetChartSeriesData/?ticker=${encodeURIComponent(meta.id)}&blockId=196274&startDate=01%2F01%2F2000&endDate=${mm}%2F${dd}%2F${end.getUTCFullYear()}`);
+    const etf = (Array.isArray(c) ? c : []).find((x) => !/Index/i.test(x.name || "")) || null;
+    const reihe = (etf?.data || []).map((x) => { const [y, m, d, v] = String(x).split(","); return [`${y}-${String(Number(m) + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`, num(v)]; });
+    return reihe.length ? { art: "gesamtrendite", reihe, waehrung: "USD" } : null;
+  },
   async fund(http, isin, meta) {
     const j = await http.req(`https://www.vaneck.com/Main/HoldingsBlock/GetContent/?blockid=194732&pageid=233164&ticker=${encodeURIComponent(meta.id)}`);
     const d = j?.data || j?.Data || {};
     const positionen = (d.Holdings || []).map((h) => ({ name: h.HoldingName, isin: h.ISIN || null, ticker: h.Label || null, gewicht: num(h.Weight), land: h.Country || null, sektor: h.Sector || null, klasse: null }));
     let nav = null;
-    try {
-      const end = new Date(), mm = String(end.getUTCMonth() + 1).padStart(2, "0"), dd = String(end.getUTCDate()).padStart(2, "0");
-      const c = await http.req(`https://www.vaneck.com/Main/HypotheticalChartBlock/GetChartSeriesData/?ticker=${encodeURIComponent(meta.id)}&blockId=196274&startDate=01%2F01%2F2000&endDate=${mm}%2F${dd}%2F${end.getUTCFullYear()}`);
-      const etf = (Array.isArray(c) ? c : []).find((x) => !/Index/i.test(x.name || "")) || null;
-      const reihe = (etf?.data || []).map((x) => { const [y, m, d, v] = String(x).split(","); return [`${y}-${String(Number(m) + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`, num(v)]; });
-      if (reihe.length) nav = { art: "gesamtrendite", reihe, waehrung: "USD" };
-    } catch { /* Reihe optional */ }
+    try { nav = await this.nav(http, isin, meta); } catch { /* Reihe optional */ }
     // Dateiname des KID ist nicht ueberall der Fondsname: Varianten pruefen, sonst kein (toter) Link.
     const dash = (x) => x.replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "");
     const base = String(meta.name || "");
@@ -354,26 +395,46 @@ const vaneck = {
 };
 
 /* ------------------------------------------------------------------- HANetf */
-const HAN_UA = "Mozilla/5.0";
+/** Produktliste: eine Tabellenzeile je Anteilsklasse. Seit dem Umbau stehen zwischen Name und Kuerzel Zusaetze ("New", "Active"). */
+export function hanVerzeichnis(html) {
+  const out = new Map();
+  for (const row of String(html).split(/<tr\b/).slice(1)) {
+    const links = [...row.matchAll(/hanetf\.com\/fund\/([^/"]+)\/?"[^>]*>([^<]+)<\/a>/g)].map((m) => [m[1], m[2].trim()]);
+    const i = links.findIndex((l) => /^[A-Z]{2}[A-Z0-9]{9}\d$/.test(l[1])), kz = i > 0 ? links[i - 1][1] : null;
+    if (i < 2 || !/^[A-Z0-9.]+$/.test(kz) || out.has(links[i][1])) continue;
+    const ter = (row.match(/<td>(\d+(?:\.\d+)?)%<\/td>/) || [])[1];
+    out.set(links[i][1], { id: kz, name: links[0][1].replace(/&#8211;/g, "-").replace(/&amp;|&#038;/g, "&").trim(), slug: links[0][0], ter: ter ? Number(ter) : null });
+  }
+  return out;
+}
 const hanetf = {
   id: "hanetf",
+  sperre: null,
+  /** Eigener User-Agent; nach der ersten Sperre (Captcha, 403, 429) fragt der Lauf HANetf nicht weiter an. */
+  async hol(http, url, as) {
+    if (this.sperre) throw Error(this.sperre);
+    try {
+      const r = await http.req(url, { as });
+      if (/sgcaptcha/.test(as === "text" ? r : r.subarray(0, 400).toString("latin1"))) throw Error("HANETF_CAPTCHA");
+      return r;
+    } catch (e) { if (/CAPTCHA|HTTP_4(03|29)/.test(e.message)) this.sperre = e.message; throw e; }
+  },
   async index(http) {
-    const out = new Map();
-    for (let attempt = 0; attempt < 3 && !out.size; attempt++) {
-      const html = await http.req("https://hanetf.com/product-list/", { as: "text", ua: HAN_UA });
-      for (const row of html.split(/<tr\b/).slice(1)) {
-        const m = row.match(/hanetf\.com\/fund\/([^/"]+)\/">([^<]+)<\/a><\/td><td><a [^>]*>([A-Z0-9.]+)<\/a><\/td><td><a [^>]*>([A-Z]{2}[A-Z0-9]{9}\d)<\/a>/);
-        if (!m || out.has(m[4])) continue;
-        const ter = (row.match(/<td>(\d+(?:\.\d+)?)%<\/td>/) || [])[1];
-        out.set(m[4], { id: m[3], name: m[2].replace(/&#8211;/g, "-").trim(), slug: m[1], ter: ter ? Number(ter) : null });
-      }
-    }
+    const out = hanVerzeichnis(await this.hol(http, "https://hanetf.com/product-list/", "text"));
     return out;
+  },
+  async nav(http, isin, meta) {
+    const nb = await this.hol(http, `https://hanetf.com/wp-content/assets/upload/NAV_history-${meta.id}-${isin}-all-all.xlsx`, "buffer");
+    const nr = xlsxRows(nb);
+    const hi = nr.findIndex((r) => /^Date$/i.test(r[0] || "") && r.some((c) => /^NAV$/i.test(c)));
+    const iN = (nr[hi] || []).findIndex((c) => /^NAV$/i.test(c));
+    const excel = (v) => (/^\d{5}(\.\d+)?$/.test(String(v)) ? new Date(Date.UTC(1899, 11, 30) + Number(v) * 864e5).toISOString().slice(0, 10) : isoDate(v));
+    const reihe = hi < 0 ? [] : nr.slice(hi + 1).map((r) => [excel(r[0]), num(r[iN])]).filter(([d, v]) => d && v != null);
+    return reihe.length ? { art: "nav", reihe } : null;
   },
   async fund(http, isin, meta) {
     if (!meta?.slug) throw Error("HANETF_NICHT_IM_VERZEICHNIS");
-    const buf = await http.req(`https://hanetf.com/wp-content/assets/upload/Holdings-${meta.id}-${isin}-all-all.xlsx`, { as: "buffer", ua: HAN_UA });
-    if (/sgcaptcha/.test(buf.subarray(0, 400).toString("latin1"))) throw Error("HANETF_CAPTCHA"); // Bot-Schutz: nicht umgehen
+    const buf = await this.hol(http, `https://hanetf.com/wp-content/assets/upload/Holdings-${meta.id}-${isin}-all-all.xlsx`, "buffer");
     const rows = xlsxRows(buf);
     const asOf = (rows.flat().find((c) => /As Of/i.test(c)) || "").replace(/.*As Of:\s*/i, "");
     const hi = rows.findIndex((r) => r.some((c) => /^Weight/i.test(c)) && r.some((c) => /Security Description/i.test(c)));
@@ -381,17 +442,7 @@ const hanetf = {
     const iN = at(/Security Description/i), iW = at(/^Weight/i), iI = at(/^ISIN$/i), iC = at(/Exposure Country/i);
     const positionen = hi < 0 ? [] : rows.slice(hi + 1).filter((r) => r[iN]).map((r) => ({ name: r[iN], isin: r[iI] || null, ticker: null, gewicht: num(r[iW]), land: r[iC] || null, sektor: null, klasse: null }));
     let nav = null;
-    try {
-      const nb = await http.req(`https://hanetf.com/wp-content/assets/upload/NAV_history-${meta.id}-${isin}-all-all.xlsx`, { as: "buffer", ua: HAN_UA });
-      if (!/sgcaptcha/.test(nb.subarray(0, 400).toString("latin1"))) {
-        const nr = xlsxRows(nb);
-        const hi = nr.findIndex((r) => /^Date$/i.test(r[0] || "") && r.some((c) => /^NAV$/i.test(c)));
-        const iN = (nr[hi] || []).findIndex((c) => /^NAV$/i.test(c));
-        const excel = (v) => (/^\d{5}(\.\d+)?$/.test(String(v)) ? new Date(Date.UTC(1899, 11, 30) + Number(v) * 864e5).toISOString().slice(0, 10) : isoDate(v));
-        const reihe = hi < 0 ? [] : nr.slice(hi + 1).map((r) => [excel(r[0]), num(r[iN])]).filter(([d, v]) => d && v != null);
-        if (reihe.length) nav = { art: "nav", reihe };
-      }
-    } catch { /* NAV optional */ }
+    try { nav = await this.nav(http, isin, meta); } catch { /* NAV optional */ }
     return { fakten: { name: meta.name || null, ter: meta.ter ?? null }, nav, holdings: { stand: isoDate(asOf), positionen: pctRows(scaleToPercent(positionen)) }, kidUrl: `https://hanetf.com/wp-content/assets/upload/kid-${meta.id}-${isin}-de-DE.pdf` };
   },
 };
@@ -407,6 +458,11 @@ const jpmorgan = {
     for (const f of Array.isArray(list) ? list : []) if (/etf/i.test(f.fundType || "") && f.cusip) out.set(f.cusip, { id: f.cusip, name: f.shareclassName || f.name });
     return out;
   },
+  async nav(http, isin) {
+    const h = await http.req(JPM + `historicalData?cusip=${isin}&${JPM_Q}`);
+    const reihe = (h?.historicalNAVList || []).map((x) => [isoDate(x.date), num(x.navPrice)]);
+    return reihe.length ? { art: "nav", reihe } : null;
+  },
   async fund(http, isin, meta) {
     const pd = await http.req(JPM + `product-data?cusip=${isin}&${JPM_Q}`);
     const fd = pd?.fundData || {}, sc = fd.shareClass || {};
@@ -414,13 +470,9 @@ const jpmorgan = {
       replikation: fd.replicationMethodTypeName || null, ertragsverwendung: sc.distributingCode || null, fondsvolumen: num(fd.aum?.value), waehrung: sc.currencyCode || null };
     const rows = fd.dailyHoldingsAll?.data || [];
     const positionen = rows.map((h) => ({ name: h.securityDescription, isin: h.securityIsin || null, ticker: h.securityTicker || null, gewicht: num(h.marketValuePercent), land: h.country || null, sektor: h.sector || null, klasse: h.assetClass || null }));
-    const stand = isoDate(fd.dailyHoldingsAll?.asOfDate || rows[0]?.asOfDate);
+    const stand = isoDate(fd.dailyHoldingsAll?.effectiveDate || rows[0]?.navDate);
     let nav = null;
-    try {
-      const h = await http.req(JPM + `historicalData?cusip=${isin}&${JPM_Q}`);
-      const reihe = (h?.historicalNAVList || []).map((x) => [isoDate(x.date), num(x.navPrice)]);
-      if (reihe.length) nav = { art: "nav", reihe };
-    } catch { /* NAV optional */ }
+    try { nav = await this.nav(http, isin); } catch { /* NAV optional */ }
     return { fakten, holdings: { stand, positionen: pctRows(positionen) }, kidUrl: `https://wl.fundsquare.net/serv/down-doc/request?cdClient=jpmorgan&isin=${isin}&docTypeCode=KIDD&docLang=DE&docCountry=DE`, nav };
   },
 };
@@ -428,12 +480,29 @@ const jpmorgan = {
 /* ------------------------------------------------------------ BNP Paribas */
 const BNP = "https://api.bnpparibas-am.com";
 const bnpGet = (http, path, as = "json") => http.req(BNP + path, { as, headers: { origin: "https://www.bnpparibas-am.com", referer: "https://www.bnpparibas-am.com/" } });
+/** Bestandsliste der Reihe "BNP Paribas Easy II" (Dokument DOC_FUND_INVENTORY_ETF, englische Spalten, Datum je Zeile). */
+export function bnpInventar(rows) {
+  const hi = rows.findIndex((r) => r.includes("ISIN") && r.some((c) => /^Weight/i.test(c || ""))), H = rows[hi] || [], at = (re) => H.findIndex((c) => re.test(c || ""));
+  const iI = at(/^ISIN$/), iN = at(/Security Name/i), iK = at(/Asset Type/i), iW = at(/^Weight/i), iD = at(/Nav Date/i);
+  const z = hi < 0 ? [] : rows.slice(hi + 1).filter((r) => r[iN] && num(r[iW]) != null);
+  return { stand: isoDate(z[0]?.[iD]), positionen: z.map((r) => ({ name: r[iN], isin: /^[A-Z]{2}[A-Z0-9]{10}$/.test(r[iI] || "") ? r[iI] : null, ticker: null, gewicht: num(r[iW]), land: null, sektor: null, klasse: r[iK] || null })) };
+}
 const bnp = {
   id: "bnp",
   async index(http) {
     const j = await bnpGet(http, "/push/sharesearchv2/PV_DE-FSE/GER");
     const out = new Map();
     for (const s of j?.shares || []) if (s.isin_code && /UCITS ETF/i.test(s.legal_name || "")) out.set(s.isin_code, { id: s.share_id, name: s.legal_name });
+    return out;
+  },
+  /** Sammelabruf: NAV-Reihen mehrerer Klassen derselben Waehrung (Parameter product_gids mehrfach). -> Map ISIN -> nav */
+  async navSammel(http, isins, von, cur) {
+    const n = await bnpGet(http, `/push-raw/navs/fast?currency=${cur}&${isins.map((i) => "product_gids=" + i).join("&")}&granularity=day`);
+    const out = new Map();
+    for (const isin of isins) {
+      const reihe = (n?.[isin] || []).filter((x) => /NAV/.test(x.type || "NAV")).map((x) => [isoDate(x.date), num(x.value)]);
+      if (reihe.length) out.set(isin, { art: "nav", reihe, waehrung: cur });
+    }
     return out;
   },
   async fund(http, isin, meta) {
@@ -458,16 +527,23 @@ const bnp = {
       stand = /^\d{5}$/.test(String(raw)) ? new Date(Date.UTC(1899, 11, 30) + Number(raw) * 864e5).toISOString().slice(0, 10) : isoDate(raw);
       positionen = hi < 0 ? [] : scaleToPercent(rows.slice(hi + 1).filter((r) => r[iN]).map((r) => ({ name: r[iN], isin: r[iI] || null, ticker: null, gewicht: num(r[iW]), land: null, sektor: null, klasse: r[iK] || null })));
     }
+    const easy2 = !positionen.length && (f?.publications?.ENG?.documents || []).find((d) => d.doc_type === "DOC_FUND_INVENTORY_ETF")?.url;
+    if (easy2) { try { ({ stand, positionen } = bnpInventar(xlsxRows(await http.req(easy2, { as: "buffer" })))); } catch { /* Bestand optional */ } }
     let nav = null;
-    try {
-      const cur = fakten.waehrung || "EUR";
-      const n = await bnpGet(http, `/push-raw/navs/fast?currency=${cur}&product_gids=${isin}&granularity=day`);
-      const reihe = (n?.[isin] || []).filter((x) => /NAV/.test(x.type || "NAV")).map((x) => [isoDate(x.date), num(x.value)]);
-      if (reihe.length) nav = { art: "nav", reihe, waehrung: cur };
-    } catch { /* NAV optional */ }
+    // Die Schnittstelle kennt nur die Waehrung der Klasse; die des Teilfonds liefert bei "UCITS ETF EUR" eines Dollarfonds nichts.
+    for (const cur of new Set([bnpWaehrung(fakten.name), fakten.waehrung, "EUR"].filter(Boolean))) {
+      try { nav = (await this.navSammel(http, [isin], null, cur)).get(isin) || null; } catch { /* NAV optional */ }
+      if (nav) break;
+    }
     return { fakten, holdings: { stand, positionen: pctRows(positionen) }, kidUrl: doc("DOC_KID_PRIIPS"), nav };
   },
 };
+
+/** Waehrung der Anteilsklasse laut Name: "... [UCITS ETF H EUR, C]", "... (H) Accumulation EUR". */
+export function bnpWaehrung(name) {
+  const s = String(name || ""), k = (s.match(/\[([^\]]+)\]\s*$/) || [])[1] ?? (s.match(/\bETF\b(.*)$/) || [])[1] ?? "";
+  return (k.match(/\b(EUR|USD|GBP|CHF|JPY|SEK|NOK)\b/g) || []).at(-1) || null;
+}
 
 /* ------------------------------------------------------------------- Deka */
 const DEKA = "https://www.deka-etf.de";
@@ -479,6 +555,8 @@ const deka = {
     for (const m of html.matchAll(/href="\/etfs\/([^"/?#]+)"[\s\S]{0,1500}?\b(DE000[A-Z0-9]{6}\d|LU\d{10}|IE[A-Z0-9]{9}\d)\b/g)) if (!out.has(m[2])) out.set(m[2], { id: m[1] });
     return out;
   },
+  /** Anteilspreis und Stand der Fondsseite (derselbe Abruf wie im Vollauf). Die Reihe liegt hinter dem Dialog "Anlegertyp". */
+  async navPunkt(http, isin, meta) { return dekaPreis(await http.req(DEKA + "/etfs/" + (meta?.id || isin), { as: "text" })); },
   async fund(http, isin, meta) {
     const slug = meta?.id && meta.id !== isin ? meta.id : null;
     const page = await http.req(DEKA + "/etfs/" + (slug || isin), { as: "text" });
@@ -507,6 +585,13 @@ const deka = {
   },
 };
 
+/** Kennzahlen der Deka-Fondsseite: "Anteilspreis (EUR) 229,65", Stand aus der Datumsauswahl. */
+export function dekaPreis(html) {
+  const m = /Anteilspreis \(([A-Z]{3})\)<\/th>\s*<td[^>]*>\s*([\d.]+,\d+)/.exec(html), d = /<input[^>]*id="composite_date"[^>]*>/.exec(html)?.[0];
+  const st = /\bvalue="(\d{4}-\d{2}-\d{2})"/.exec(d || "")?.[1];
+  return m && st ? { stichtag: st, navWert: Number(m[2].replace(/\./g, "").replace(",", ".")), navWaehrung: m[1] } : null;
+}
+
 /* -------------------------------------------------------- Franklin Templeton */
 const FRK = "https://www.franklintempleton.de/api/pds/price-and-performance?op=";
 const FRK_V = { countrycode: "DE", languagecode: "de_DE" };
@@ -519,6 +604,10 @@ const franklin = {
     for (const f of j?.data?.PPSS || []) for (const sc of f.shareclass || []) { const id = sc.identifiers || {}; if (id.isin) out.set(id.isin, { id: id.fundid, sc: id.shclcode, name: f.fundname }); }
     return out;
   },
+  async nav(http, isin, meta) {
+    const pr = (await frkQ(http, "PricesHistory", `query PricesHistory($fundid:String!,$shareclasscode:String!,$countrycode:String!,$languagecode:String!){PricesHistory(fundid:$fundid,shareclasscode:$shareclasscode,countrycode:$countrycode,languagecode:$languagecode){prices{asofdatestd navstd currcode}}}`, { fundid: String(meta.id), shareclasscode: meta.sc || "SINGLCLASS" }))?.data?.PricesHistory?.prices || [];
+    return pr.length ? { art: "nav", reihe: pr.map((x) => [x.asofdatestd, num(x.navstd)]), waehrung: pr[0].currcode || null } : null;
+  },
   async fund(http, isin, meta) {
     const v = { fundid: String(meta.id), shareclasscode: meta.sc || "SINGLCLASS" };
     const sum = (await frkQ(http, "FundOverviewSummary", `query FundOverviewSummary($fundid:String!,$shareclasscode:String!,$countrycode:String!,$languagecode:String!){Summary(fundid:$fundid,shareclasscode:$shareclasscode,countrycode:$countrycode,languagecode:$languagecode){elemnamestd elemvaluestd asofdate}}`, v))?.data?.Summary || [];
@@ -528,10 +617,7 @@ const franklin = {
     const h = (await frkQ(http, "Holdings", `query Holdings($fundid:String!,$countrycode:String!,$languagecode:String!){Portfolio(fundid:$fundid,countrycode:$countrycode,languagecode:$languagecode){portfolio{dailyholdings{asofdate secticker isinsecnbr secname pctofnetassets mktcurr assetclasscatg}}}}`, { fundid: v.fundid }))?.data?.Portfolio?.portfolio?.dailyholdings || [];
     const positionen = h.map((x) => ({ name: x.secname, isin: /^[A-Z]{2}[A-Z0-9]{9}\d$/.test(x.isinsecnbr || "") ? x.isinsecnbr : null, ticker: x.secticker || null, gewicht: num(x.pctofnetassets), land: null, sektor: null, klasse: x.assetclasscatg || null }));
     let nav = null;
-    try {
-      const pr = (await frkQ(http, "PricesHistory", `query PricesHistory($fundid:String!,$shareclasscode:String!,$countrycode:String!,$languagecode:String!){PricesHistory(fundid:$fundid,shareclasscode:$shareclasscode,countrycode:$countrycode,languagecode:$languagecode){prices{asofdatestd navstd currcode}}}`, v))?.data?.PricesHistory?.prices || [];
-      if (pr.length) nav = { art: "nav", reihe: pr.map((x) => [x.asofdatestd, num(x.navstd)]), waehrung: pr[0].currcode || null };
-    } catch { /* NAV optional */ }
+    try { nav = await this.nav(http, isin, meta); } catch { /* NAV optional */ }
     let kidUrl = null;
     try {
       const lit = await http.req(`https://www.franklintempleton.de/api/literature/v1/documents?channel=de-de&cache=true&frkOneTISNumber=${v.fundid}&shareClass=${v.shareclasscode}&fundUmbrella=FTICAV&audience=investor`);
@@ -550,6 +636,10 @@ const ossiam = {
     const out = new Map();
     for (const f of Array.isArray(j) ? j : []) for (const sc of f.shareClassList || []) if (sc.isin) out.set(sc.isin, { id: sc.id, name: f.legalName, fondsWaehrung: f.currency || null });
     return out;
+  },
+  async nav(http, isin, meta) {
+    const h = await http.req(`${OSS}/front.shareClass/performanceHistory/${meta.id}`);
+    return Array.isArray(h) && h.length ? { art: "nav", waehrung: ossWaehrung(meta.name), reihe: h.map((x) => [parisDate(x.date), num(x.value)]) } : null;
   },
   async fund(http, isin, meta) {
     const sc = meta.id;
@@ -571,10 +661,7 @@ const ossiam = {
       }
     } catch { /* Bestand optional */ }
     let nav = null;
-    try {
-      const h = await http.req(`${OSS}/front.shareClass/performanceHistory/${sc}`);
-      if (Array.isArray(h) && h.length) nav = { art: "nav", reihe: h.map((x) => [parisDate(x.date), num(x.value)]) };
-    } catch { /* NAV optional */ }
+    try { nav = await this.nav(http, isin, { ...meta, name: fakten.name }); } catch { /* NAV optional */ }
     let kidUrl = null;
     try {
       const files = await http.req(`${OSS}/front.file/${sc}/germany/Retail%20client/EN`);
@@ -584,6 +671,8 @@ const ossiam = {
     return { fakten, holdings: { stand, positionen: pctRows(positionen) }, kidUrl, nav };
   },
 };
+/** Waehrung der Anteilsklasse am Namensende: "... UCITS ETF - 1A (EUR)", "... 1C USD". Der Fonds selbst kann in Dollar rechnen. */
+export const ossWaehrung = (name) => (/\b(EUR|USD|JPY|GBP|CHF)\)?\s*$/.exec(String(name || "")) || [])[1] || null;
 /** Ossiam liefert Mitternacht Paris als Epoch-ms. */
 function parisDate(ms) { return new Date(Number(ms) + 3 * 3600e3).toISOString().slice(0, 10); }
 
@@ -600,7 +689,8 @@ const globalx = {
   async index(http) {
     const html = await http.req(GX + "/explore", { as: "text" });
     const out = new Map();
-    for (const o of rscObjects(html, "PRIMARY_ISIN")) if (o.PRIMARY_ISIN && !o.isCrypto) out.set(o.PRIMARY_ISIN, { id: String(o.PRIMARY_TICKER || "").toLowerCase(), name: o.ETF_NAME, ter: o.ONGOING_CHARGES, auflage: o.INCEPTION_DATE, volumen: o.NET_ASSETS });
+    for (const o of rscObjects(html, "PRIMARY_ISIN")) if (o.PRIMARY_ISIN && !o.isCrypto) out.set(o.PRIMARY_ISIN, { id: String(o.PRIMARY_TICKER || "").toLowerCase(), name: o.ETF_NAME, ter: o.ONGOING_CHARGES, auflage: o.INCEPTION_DATE, volumen: o.NET_ASSETS,
+      navWert: num(o.NAV), stichtag: isoDate(o.AS_OF_DATE), navWaehrung: (String(o.CLASSNAME || "").match(/^(EUR|USD|GBP|CHF|JPY)\b/) || [])[1] || null });
     return out;
   },
   async fund(http, isin, meta) {
@@ -631,6 +721,15 @@ const invesco = {
   id: "invesco",
   async index() { return new Map(); }, // Zuordnung ueber Name; die API loest jede ISIN direkt auf
   async probe(http, isin) { try { const j = await http.req(`${INV}${isin}?idType=isin`, { headers: { accept: "application/json" }, retries: 0 }); return j?.aliases?.isin === isin ? { id: isin } : null; } catch { return null; } },
+  /** meta: voller Name der Anteilsklasse (Spaltenkopf der Datei) und Waehrung. */
+  async nav(http, isin, meta) {
+    const rows = xlsxRows(await http.req(`${INV}${isin}/performance?idType=isin`, { as: "buffer" }));
+    const s = invSpalte(rows, meta?.name);
+    if (!s) return null;
+    const { kopf, col } = s, adj = rows[kopf][col + 1] === "Adjusted NAV" ? col + 1 : -1; // ausschuettende Klassen: wiederangelegte Ausschuettungen
+    const reihe = rows.slice(kopf + 1).map((r) => [excelDate(r[0]), num(r[adj >= 0 ? adj : col])]).filter(([dt, v]) => dt && v != null);
+    return reihe.length ? { art: adj >= 0 ? "gesamtrendite" : "nav", reihe, waehrung: meta?.waehrung || null } : null;
+  },
   async fund(http, isin) {
     const H = { headers: { accept: "application/json" } };
     const d = await http.req(`${INV}${isin}?idType=isin`, H);
@@ -645,20 +744,22 @@ const invesco = {
       positionen = (h.holdings || []).map((x) => ({ name: x.name, isin: x.isin || null, ticker: null, gewicht: num(x.weight), land: null, sektor: null, klasse: null }));
     } catch { /* ohne Bestaende */ }
     let nav = null;
-    try {
-      const rows = xlsxRows(await http.req(`${INV}${isin}/performance?idType=isin`, { as: "buffer" }));
-      const groups = rows[2] || [], H2 = rows[3] || [];
-      let col = groups.findIndex((c) => c && c.trim() === (d.shareClassFullName || "").trim());
-      if (col >= 0) {
-        const adj = H2[col + 1] === "Adjusted NAV" ? col + 1 : -1; // nur bei der Hauptklasse: wiederangelegte Ausschuettungen
-        const use = adj >= 0 ? adj : col;
-        const reihe = rows.slice(4).map((r) => [excelDate(r[0]), num(r[use])]).filter(([dt, v]) => dt && v != null);
-        if (reihe.length) nav = { art: adj >= 0 ? "gesamtrendite" : "nav", reihe, waehrung: d.shareClassCurrency || null };
-      }
-    } catch { /* ohne NAV */ }
+    try { nav = await this.nav(http, isin, { name: d.shareClassFullName, waehrung: d.shareClassCurrency }); } catch { /* ohne NAV */ }
     return { fakten, holdings: { stand, positionen: pctRows(positionen) }, kidUrl: `https://www.invesco.com/content/dam/invesco/emea/de/product-documents/etf/share-class/kid/${isin}_kid_de.pdf`, nav };
   },
 };
+
+/** NAV-Spalte einer Klasse. Zwei Aufbauten: mehrere Klassen (Klassennamen ueber der Kopfzeile) oder eine Klasse (Name nur als
+    Titel, die Kopfzeile beginnt mit "Date"). Die Schnittstelle schreibt "S&amp;P", die Datei "S&P". */
+export function invSpalte(rows, name) {
+  const norm = (x) => String(x || "").replace(/&amp;/g, "&").replace(/&#0?39;/g, "'").replace(/[®™]/g, "").replace(/\s+/g, " ").trim().toLowerCase();
+  const kopf = rows.slice(0, 8).findIndex((r) => r[0] === "Date"), n = norm(name);
+  if (kopf < 1 || !n) return null;
+  const oben = rows[kopf - 1].findIndex((c, i) => i > 0 && norm(c) === n && rows[kopf][i] === "NAV");
+  if (oben > 0) return { kopf, col: oben };
+  const navs = rows[kopf].flatMap((c, i) => (c === "NAV" ? [i] : []));
+  return navs.length === 1 && rows.slice(0, kopf).some((r) => norm(r[0]) === n) ? { kopf, col: navs[0] } : null;
+}
 
 /* ------------------------------------------------------------ Goldman Sachs */
 const GSAM = "https://am.gs.com/services/funds";
@@ -672,6 +773,13 @@ const goldman = {
     const out = new Map();
     for (const f of j?.data?.fundShareClasses?.funds || []) if (f.shareClassId) out.set(f.shareClassId, { id: f.pvNumber, name: f.fundName, auflage: f.shareClassInceptionDate, waehrung: f.baseCurrency, ertrag: f.distributionFrequency });
     return out;
+  },
+  /** Letzter Anteilswert (taeglich); eine taegliche Reihe veroeffentlicht Goldman Sachs nicht. */
+  async navPunkt(http, isin, meta) {
+    const q = "query getFundsDetail($fundDetailRequest:FundDetailRequest){fundsDetail(fundDetailRequest:$fundDetailRequest){quickStats{label value currency asAtDate}}}";
+    const j = await http.req(GSAM, { method: "POST", headers: { "content-type": "application/json", accept: "application/json" }, body: JSON.stringify({ operationName: "getFundsDetail", variables: { fundDetailRequest: { ...GS_REQ, audience: "individual", pvNumber: meta.id, shareClassId: isin } }, query: q }) });
+    const x = (j?.data?.fundsDetail?.quickStats || []).find((k) => k.label === "netAssetValue");
+    return x ? { stichtag: isoDate(x.asAtDate), navWert: num(x.value), navWaehrung: x.currency || null } : null;
   },
   async fund(http, isin, meta) {
     const q = "query getFundsDetail($fundDetailRequest:FundDetailRequest){fundsDetail(fundDetailRequest:$fundDetailRequest){fundName replicationMethod riskIndicator scBaseCurrency shareClassInceptionDate feesAndExpenses{label value} quickStats{label value currency suffix} allHoldings{asAtDate holdings{holding isin ticker portfolio}} performanceSeries{data{series{dataset{x y}}}}}}";
@@ -729,6 +837,8 @@ export const BRAND_TO_ADAPTER = { ISHARES: "ishares", VANGUARD: "vanguard", XTRA
     Scalable-Fonds von Xtrackers). Reihenfolge: erste passende Regel. */
 export function adapterForName(name) {
   const n = String(name || "").toUpperCase();
+  if (/^FIRST TRUST/.test(n)) return "firsttrust";
+  if (/^(L&(AMP;)?G|LEGAL & GENERAL)\b/.test(n)) return "lg";
   if (/^X[-(]/.test(n) || /^SC[ .].*\bXT\b/.test(n)) return "xtrackers";
   if (/^V(FP|A)[-.]/.test(n)) return "vanguard";
   if (/^(MUL|MUF)[-. ]/.test(n)) return "amundi";
@@ -737,10 +847,11 @@ export function adapterForName(name) {
   if (/^OSS/.test(n)) return "ossiam";
   if (/^(HSBC|HSBCE)/.test(n)) return "hsbc";
   if (/^JH[-. ]/.test(n)) return "janus";
-  if (/^(IM2|IMII|IM3|IM)[-. ]/.test(n)) return "invesco";
+  if (/^(IM2|IMII|IM3|IM)[-. ]|^(IM2|IM3|INVESCO)/.test(n)) return "invesco";
   if (/^(GS|GSAENH)[-. ]/.test(n)) return "goldman";
   if (/^(WT|WTI|WISDOMTR)[-. ]/.test(n)) return "wisdomtree";
   if (/^(FT|FTGF)[-. ]/.test(n) && !/FIRST/.test(n)) return "franklin";
+  if (/^ROBECO\b/.test(n)) return "robeco";
   return null;
 }
 

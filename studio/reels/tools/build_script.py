@@ -1,6 +1,6 @@
 #!/usr/bin/env python3 -I
 """Skript-DSL -> TTS-Text und Zeitplan. Markup im Skript:
-  [[s2]]            Szenenstart (s2..s6) vor dem nächsten Wort
+  [[s2]]            Szenenstart (s2..s6, Erklaervideos auch s7) vor dem nächsten Wort
   [[e:name]]        Ereignis-Marke (Zeit des nächsten Wortes) für Grafiken
   {gesprochen|Anzeige}   gesprochene Form (ausgeschrieben) und Untertitel-Form (Ziffern); **fett** erlaubt
   **Wort**          fett im Untertitel
@@ -37,7 +37,7 @@ def main():
         tt=toks[ti]['s'] if ti<len(toks) else W[-1]['end']
         if name.startswith('e:'): ev[name[2:]]=round(tt,3)
         else: sc[name]=round(max(0,tt-0.08),2)
-    end=W[-1]['end']; names=['s1','s2','s3','s4','s5','s6']
+    end=W[-1]['end']; names=['s%d'%n for n in range(1,max(6,len(sc))+1)]  # sechs Szenen, bei Bedarf mehr
     SC=[sc.get(k) for k in names]; assert all(v is not None for v in SC),SC
     SC=SC[:]+[round(end+0.55,2)]
     # Untertitel-Gruppen

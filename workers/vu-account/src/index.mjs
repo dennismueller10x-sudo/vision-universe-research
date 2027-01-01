@@ -124,6 +124,7 @@ const ROUTES = [
   ['GET', '/v1/admin/backtests', backtests.overview],
   ['GET', '/v1/admin/backtests/lookup', backtests.lookupGet],
   ['GET', '/v1/admin/backtests/portfolios', backtests.portfolios],
+  ['GET', '/v1/admin/backtests/panel', backtests.panel],
   ['POST', '/v1/admin/backtests/lookup', backtests.lookupPost, {csrf: true}],
   ['POST', '/v1/billing/webhook/apple', billing.storeWebhookNotConfigured, {webhook: true, db: false}],
   ['POST', '/v1/billing/webhook/google', billing.storeWebhookNotConfigured, {webhook: true, db: false}],
@@ -194,7 +195,7 @@ export function createApp({env, fetchImpl = globalThis.fetch.bind(globalThis), n
     }
     const [, , handler, opts = {}] = route;
     const ctx = {request, cfg, sb, store, stripe, jwks, now, log, limit, mailer, brevo, fcm, fetchImpl, ip: clientIp(request),
-      cookies: parseCookies(request), outCookies: [], backtestBundle};
+      cookies: parseCookies(request), outCookies: [], backtestBundle, labBucket: env.VU_LAB_BUCKET || null};
     try {
       if (url.pathname.startsWith('/v1/alerts') && !alerts.enabled(cfg)) throw new HttpError(404, 'ALERTS_NOT_ACTIVATED');
       if (opts.db !== false && !supabaseReady(cfg)) throw new HttpError(503, 'ACCOUNTS_NOT_CONFIGURED');

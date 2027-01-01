@@ -13,6 +13,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {createRequire} from 'node:module';
 import {fileURLToPath} from 'node:url';
+import {build as einstiegBauen} from '../../app/scripts/einstieg.mjs';
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; };
@@ -32,6 +33,7 @@ function file(root, pathname) {
   if (!f.startsWith(root) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) return null;
   return {body: fs.readFileSync(f), contentType: MIME[path.extname(f)] || 'application/octet-stream'};
 }
+einstiegBauen();   // Stil, Skript und Bilder des Einstiegs entstehen beim App-Build (www/einstieg/, nicht eingecheckt)
 const results = [];
 const check = (name, ok, detail = '') => { results.push({name, ok: Boolean(ok), detail: String(detail)}); console.log((ok ? 'OK   ' : 'FAIL ') + name + (detail ? ' – ' + detail : '')); };
 
@@ -66,6 +68,14 @@ const ctx = await context(true);
 const page = await ctx.newPage();
 await page.goto(SHELL + '/');
 await page.waitForFunction(() => globalThis.__vuReady === true, null, {timeout: 30000});
+// Erster Start ohne Sitzung: Startbildschirm -> Führung -> letztes Bild -> „Erst umsehen“, wie ein neuer Nutzer.
+const einstieg = await page.locator('#v-einstieg').isVisible();
+check('App: erster Start zeigt den Einstieg', einstieg);
+if (einstieg) {
+  await page.locator('#einstieg [data-es=tour]').tap();
+  await page.locator('#einstieg [data-es=ende]').tap();
+  await page.locator('#einstieg [data-es=umsehen]').tap();
+}
 if (await page.locator('#skip-login').isVisible()) await page.locator('#skip-login').tap();
 await page.waitForFunction((site) => [...document.querySelectorAll('.view:not([hidden]) iframe')].some((i) => i.src.startsWith(site)), SITE, {timeout: 15000});
 const startPath = await page.evaluate(() => new URL(document.querySelector('.view:not([hidden]) iframe').src).pathname);

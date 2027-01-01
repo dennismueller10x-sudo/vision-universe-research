@@ -1178,10 +1178,10 @@
       "cik": "0001851484",
       "name": "CITIUS ONCOLOGY, INC.",
       "sic": "2834",
-      "rawFacts": 2104,
-      "mappedFacts": 966,
-      "unmappedFacts": 1204,
-      "calendarYears": 5,
+      "rawFacts": 2326,
+      "mappedFacts": 1056,
+      "unmappedFacts": 1386,
+      "calendarYears": 6,
       "industry": null,
       "industryMetrics": {},
       "fiscalYearEnd": "0930",
@@ -1189,11 +1189,11 @@
         "CTOR"
       ],
       "status": "INGESTED",
-      "annualPeriods": 6,
-      "quarterlyPeriods": 22,
+      "annualPeriods": 7,
+      "quarterlyPeriods": 23,
       "firstPeriodEnd": "2021-03-31",
-      "lastPeriodEnd": "2026-06-30",
-      "historyYears": 3.75,
+      "lastPeriodEnd": "2026-09-30",
+      "historyYears": 4.75,
       "metrics": {
         "capital_expenditures": {
           "annualPeriods": 0,
@@ -1203,11 +1203,11 @@
           "historyYears": 0.0
         },
         "eps_diluted": {
-          "annualPeriods": 4,
-          "quarterlyPeriods": 17,
+          "annualPeriods": 5,
+          "quarterlyPeriods": 18,
           "firstAvailablePeriod": "2022-12-31",
-          "lastAvailablePeriod": "2025-09-30",
-          "historyYears": 2.75
+          "lastAvailablePeriod": "2026-09-30",
+          "historyYears": 3.75
         },
         "free_cash_flow": {
           "annualPeriods": 0,
@@ -1223,53 +1223,53 @@
           ]
         },
         "long_term_debt": {
-          "annualPeriods": 0,
-          "quarterlyPeriods": 0,
-          "firstAvailablePeriod": null,
-          "lastAvailablePeriod": null,
+          "annualPeriods": 1,
+          "quarterlyPeriods": 2,
+          "firstAvailablePeriod": "2026-09-30",
+          "lastAvailablePeriod": "2026-09-30",
           "historyYears": 0.0
         },
         "net_income": {
-          "annualPeriods": 4,
-          "quarterlyPeriods": 15,
+          "annualPeriods": 5,
+          "quarterlyPeriods": 16,
           "firstAvailablePeriod": "2022-12-31",
-          "lastAvailablePeriod": "2025-09-30",
-          "historyYears": 2.75
+          "lastAvailablePeriod": "2026-09-30",
+          "historyYears": 3.75
         },
         "operating_cash_flow": {
-          "annualPeriods": 4,
-          "quarterlyPeriods": 9,
+          "annualPeriods": 5,
+          "quarterlyPeriods": 10,
           "firstAvailablePeriod": "2022-12-31",
-          "lastAvailablePeriod": "2025-09-30",
-          "historyYears": 2.75
+          "lastAvailablePeriod": "2026-09-30",
+          "historyYears": 3.75
         },
         "revenue": {
-          "annualPeriods": 0,
-          "quarterlyPeriods": 3,
-          "firstAvailablePeriod": null,
-          "lastAvailablePeriod": null,
+          "annualPeriods": 1,
+          "quarterlyPeriods": 4,
+          "firstAvailablePeriod": "2026-09-30",
+          "lastAvailablePeriod": "2026-09-30",
           "historyYears": 0.0
         },
         "short_term_debt": {
-          "annualPeriods": 0,
-          "quarterlyPeriods": 0,
-          "firstAvailablePeriod": null,
-          "lastAvailablePeriod": null,
+          "annualPeriods": 1,
+          "quarterlyPeriods": 3,
+          "firstAvailablePeriod": "2023-12-31",
+          "lastAvailablePeriod": "2023-12-31",
           "historyYears": 0.0
         },
         "stockholders_equity": {
-          "annualPeriods": 5,
-          "quarterlyPeriods": 21,
+          "annualPeriods": 6,
+          "quarterlyPeriods": 22,
           "firstAvailablePeriod": "2021-12-31",
-          "lastAvailablePeriod": "2025-09-30",
-          "historyYears": 3.75
+          "lastAvailablePeriod": "2026-09-30",
+          "historyYears": 4.75
         },
         "total_assets": {
-          "annualPeriods": 5,
-          "quarterlyPeriods": 16,
+          "annualPeriods": 6,
+          "quarterlyPeriods": 17,
           "firstAvailablePeriod": "2021-12-31",
-          "lastAvailablePeriod": "2025-09-30",
-          "historyYears": 3.75
+          "lastAvailablePeriod": "2026-09-30",
+          "historyYears": 4.75
         },
         "total_debt": {
           "annualPeriods": 0,
@@ -1289,49 +1289,51 @@
         }
       },
       "quality": {
-        "HIGH": 103
+        "HIGH": 122
       },
       "pit": {
         "state": "PIT_READY",
-        "datableValues": 103,
-        "resolvedValues": 103
+        "datableValues": 122,
+        "resolvedValues": 122
       },
       "qualitySummary": {
-        "rules_version": "1.0.0",
-        "total": 1294,
+        "rules_version": "1.1.0",
+        "total": 1480,
         "by_severity": {
           "ERROR": 4,
-          "INFO": 1204,
-          "WARNING": 86
+          "INFO": 1386,
+          "WARNING": 90
         },
         "by_code": {
-          "CONCEPT_DISAGREEMENT": 15,
+          "CONCEPT_DISAGREEMENT": 18,
           "FISCAL_PERIOD_CONFLICT": 6,
           "FUTURE_DATA_LEAK": 4,
+          "FUTURE_PERIOD_END": 1,
           "PERIOD_MISMATCH": 3,
           "RESTATEMENT_CONFLICT": 53,
           "UNEXPECTED_DURATION": 9,
-          "UNKNOWN_CONCEPT": 1204
+          "UNKNOWN_CONCEPT": 1386
         }
       },
       "latestFiling": {
-        "accession": "0001213900-26-090184",
-        "filing_date": "2026-08-14",
-        "form": "10-Q",
-        "periodic_filings": 17
+        "accession": "0001213900-26-132572",
+        "filing_date": "2026-12-23",
+        "form": "10-K",
+        "periodic_filings": 18,
+        "acceptance_datetime": "2026-12-23T22:00:57.000Z"
       },
       "versions": {
         "normalization_schema": "1.0.0",
-        "normalization_logic": "1.9.0",
-        "formula": "1.2.0",
+        "normalization_logic": "1.20.0",
+        "formula": "1.6.0",
         "provider_adapter": "sec-edgar-1.0.0",
-        "quality_rules": "1.0.0",
+        "quality_rules": "1.1.0",
         "metric_registry": {
           "schema_version": 1,
-          "mapping_version": "1.5.0"
+          "mapping_version": "1.12.0"
         }
       },
-      "sourceDigest": "3124feb55cdcc57a4c2ab1c660ef4b21a585d2b9a5d76272c84edfce1353a01d",
+      "sourceDigest": "d6fe8527255d996f04a706240a3141003075668139d6375ad38ee7fd67cbd1cc",
       "issuerId": "iss_cik_0001851484"
     },
     {

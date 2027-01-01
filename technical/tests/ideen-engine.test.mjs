@@ -2,6 +2,7 @@
    Zonen ohne Fibonacci. Synthetische Daten, keine Produktionsdateien. */
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
@@ -53,4 +54,20 @@ test("ID-3 · Zonen ohne Fibonacci: Zone unter dem Kurs, Ziele darüber, Absiche
   assert.ok(z.tg.every((t) => t.src.every((s) => !/fibonacci/i.test(s))));
   assert.ok(z.entry.quellen.length >= 1 && z.rsiW.length === Math.min(156, P.length));
   assert.ok(Math.abs(momentum(P.map((x) => x[1])) - (P.at(-5)[1] / P.at(-53)[1] - 1)) < 1e-12);
+});
+
+test("ID · Lage zur Zone beschreibt nur, Einzahl stimmt", () => {
+  const E = require("../engine/ideen.js"), entry = { lo: 90, hi: 95 };
+  assert.equal(E.lage({ inZone: true, close: 94, entry }), "in der Zone");
+  assert.equal(E.lage({ inZone: false, close: 120, entry, tpl: "über der Zone · Rücksetzer abwarten" }), "über der Zone", "alter Text der Daten wird nicht gezeigt");
+  assert.equal(E.lage({ inZone: false, close: 80, entry }), "unter der Zone");
+  assert.equal(E.touchText(0, 1), "1 Berührung: 0 Tiefs, 1 früheres Hoch (Rollentausch)");
+  assert.equal(E.touchText(1, 2), "3 Berührungen: 1 Tief, 2 frühere Hochs (Rollentausch)");
+});
+
+test("ID · Seite: kein Handlungswort, Kursstand je Aktie", () => {
+  const html = readFileSync(new URL("../ideen/index.html", import.meta.url), "utf8");
+  assert.doesNotMatch(html, /Rücksetzer abwarten/);
+  assert.doesNotMatch(html, /de\(Z\.raw\.asOf\);/, "Stand der Daten ist nicht der Kursstand der Aktie");
+  assert.match(html, /kursStand\(Z\.ideas\[cur\]\.asOf/);
 });

@@ -69,7 +69,7 @@ async function premiumMobileAudit(page,key){
   const luminance=value=>{const c=rgb(value);return c.length<3?null:(c[0]+c[1]+c[2])/3;};
   /* UI-Vereinheitlichung 10/2026: Kopf und Dock sind die gemeinsame
      Vision-Universe-Shell (vu-navigation, #vu-dock - beide im Shadow DOM). Rahmen nach App-Konzept 2 (11/2026):
-     das Dock ist Home · Discover · [Universe] · News · Ich; der aktive Platz traegt Lime als Schriftfarbe. */
+     das Dock ist Home · Discover · [Universe] · News; der aktive Platz ist lime gefuellt. */
   const body=css(document.body),main=css(document.querySelector('.v2-main')),bar=css(document.querySelector('vu-navigation').shadowRoot.querySelector('header'));
   const host=document.getElementById('vu-dock'),dock=host.shadowRoot.querySelector('nav'),ds=css(dock),db=dock.getBoundingClientRect();
   const active=dock.querySelector('[aria-current=page]'),as=active&&css(active);
@@ -81,11 +81,12 @@ async function premiumMobileAudit(page,key){
  });
  designEvidence.push({key,type:'premium-material',...material});
  assert(material.pureWhite,'Light neutral canvas/header must be pure white: '+JSON.stringify(material));
- assert.equal(material.dock.position,'fixed');assert(material.dock.left>=6&&material.dock.right>=6,'Dock must float inside viewport');assert(material.dock.bottom>=6&&material.dock.bottom<=16,'Dock must float just above the visible viewport edge: '+material.dock.bottom);assert(material.dock.borderRadius>=20,'Dock lacks capsule geometry');if(material.theme==='dark')assert(material.dock.luminance!==null&&material.dock.luminance<40,'Dock must be the solid near-black Vision Universe surface');
- else{/* Hell (Owner 16.11.2026): helle Leiste, Schrift mit Kontrast ≥ 4,5:1. */const lum=meanLum(material.dock.background,material.bodyBackground),ratio=contrast(material.dock.ink,material.dock.background,material.bodyBackground);
-  assert(lum>=230&&ratio>=4.5,'Light dock must be a light surface with readable labels: '+JSON.stringify({lum,ratio,dock:material.dock}));}/* Prototyp App-Konzept 2: das Dock hebt sich mit einer feinen hellen Kante (1 px) ab, nicht mit einem Schatten. */assert(!/^none$/.test(material.dock.boxShadow)||material.dock.border>=1,'Dock needs depth (shadow or hairline edge)');if(material.theme==='dark')assert(material.active.label==='Discover'&&material.active.luminance!==null&&material.active.luminance>80&&/^rgb\(200, 245, 49\)$/.test(material.active.color),'Active dock place must be Discover in the signal lime: '+JSON.stringify(material.active));
- /* Hell: aktiver Platz in dunklem Gruen #4f6b00 (Lime hat auf Weiss keinen lesbaren Kontrast). */
- else assert(material.active.label==='Discover'&&/^rgb\(0, 0, 0\)$/.test(material.active.color)&&contrast(material.active.color,material.dock.background,material.bodyBackground)>=4.5,'Active dock place must be Discover in black on the light dock (Owner 22.11.2026: kein Dunkelgrün): '+JSON.stringify(material.active));
+ assert.equal(material.dock.position,'fixed');assert(material.dock.left>=6&&material.dock.right>=6,'Dock must float inside viewport');assert(material.dock.bottom>=6&&material.dock.bottom<=16,'Dock must float just above the visible viewport edge: '+material.dock.bottom);assert(material.dock.borderRadius>=20,'Dock lacks capsule geometry');
+ /* Owner 29.12.2026: umgekehrter Kontrast. Helle Seite schwarze Leiste, dunkle Seite weisse; Schrift ≥ 4,5:1, aktiver Platz lime gefuellt mit dunkler Schrift. */
+ {const lum=meanLum(material.dock.background,material.bodyBackground),ratio=contrast(material.dock.ink,material.dock.background,material.bodyBackground);
+  assert(material.theme==='dark'?lum>=230:lum<40,'Dock must contrast with the page: '+JSON.stringify({lum,dock:material.dock}));assert(ratio>=4.5,'Dock labels must be readable: '+JSON.stringify({ratio,dock:material.dock}));}
+ assert(!/^none$/.test(material.dock.boxShadow)||material.dock.border>=1,'Dock needs depth (shadow or hairline edge)');
+ assert(material.active.label==='Discover'&&/^rgb\(200, 245, 49\)$/.test(material.active.background)&&contrast(material.active.color,material.active.background,material.bodyBackground)>=4.5,'Active dock place must be Discover, filled in lime with readable ink: '+JSON.stringify(material.active));
 
  /* App-Konzept 2 (Prototyp „v-discover“, Owner 15.11.2026 „1:1 wie im Prototyp“): oben die Aktie des Tages (Billboard), direkt danach die Reiter
     im Inhalt, dann in der Reihenfolge des Prototyps Top 10 heute, Themen, Neue Jahreshochs, Was sich heute bewegt, Langfristige Compounder
@@ -101,8 +102,10 @@ async function premiumMobileAudit(page,key){
     rechnet dieselbe Regel wie die Seite (Reihen.homePlan, Regel 3 „Reihen mit neuen Treffern ruecken nach oben“) aus der ausgelieferten meta.json. */
  const basis=['Comeback?','Kennt kaum jemand','Bekannte Namen in Bewegung','Strategien','Gerade in Bewegung'];
  const homeMeta=await page.evaluate(async()=>(await fetch('/discover/data/meta.json',{cache:'no-store'})).json());
- const planTitel=fresh=>Reihen.homePlan(Reihen.available(homeMeta),{fresh}).map(s=>NHOME_TITEL[s.row||s.kind]).filter(t=>basis.includes(t));
- assert.deepEqual(planTitel([]),basis,'n-home Grundreihenfolge (Reihen.homePlan ohne neue Treffer)');
+ const planTitel=(fresh,avail=Reihen.available(homeMeta))=>Reihen.homePlan(avail,{fresh}).map(s=>NHOME_TITEL[s.row||s.kind]).filter(t=>basis.includes(t));
+ /* Grundreihenfolge ist ein Vertrag der Regel, nicht des Tagesstands: geprueft mit allen Reihen verfuegbar. Am 25.12.2026 fehlte
+    „Gerade in Bewegung“ im Live-Stand (Feiertags-Bar, keine Volumen-Ausbrueche), die Reihenfolge der Regel war unveraendert. */
+ assert.deepEqual(planTitel([],new Proxy({},{get:()=>1})),basis,'n-home Grundreihenfolge (Reihen.homePlan ohne neue Treffer)');
  const expected=planTitel(Reihen.freshRows(homeMeta)),rest=order.slice(order.indexOf('Langfristige Compounder')+1);
  assert.deepEqual(rest.filter(t=>expected.includes(t)),expected.filter(t=>rest.includes(t)),'n-home section order: '+order.join(' | ')+' (erwartet: '+expected.join(' | ')+')');
  for(const must of ['Top 10 heute','Strategien','Wie steht die Börse?'])assert(order.includes(must),'n-home without '+must+': '+order.join(' | '));
@@ -139,12 +142,12 @@ for(const width of (engine==='webkit'?[390]:[320,390,1440]))for(const colorSchem
  const entryStarted=Date.now();await navigate(page,base+'/discover/',{waitUntil:'domcontentloaded'});await page.locator('.v2-hero-track [data-symbol]').first().waitFor({state:'visible'});
  // Measure the cold Home entry before unrelated settings, theme and reload checks.
  await check(key+' five-second entry heuristic',async()=>{const text=await page.locator('body').innerText();assert(/Aktien/.test(text)&&/Nr\. 1 heute/i.test(text),'Entry does not explain the purpose');const viewport=page.viewportSize();/* App-Konzept 2: der erste Bildschirm ist die Aktie des Tages mit „Ansehen“ und den Reitern im Inhalt (die Suche steht im Kopf des Rahmens). */const targets=[['purpose',page.locator('.v2-hero-track .dp-hero__id h2').first()],['open',page.locator('.v2-hero-track .dp-btn').first()],['areas',page.locator('vu-navigation').locator('button.world')]];const bounds=[];for(const [label,target] of targets){const box=await target.boundingBox();assert(box&&box.width>0&&box.height>0,label+' missing');assert(box.x>=0&&box.y>=(label==='areas'?0:70)&&box.x+box.width<=viewport.width+1&&box.y+box.height<=viewport.height-75,label+' outside unobstructed first viewport');bounds.push({label,...box});}const milliseconds=Date.now()-entryStarted;firstScreenEvidence.push({key,milliseconds,bounds});assert(milliseconds<=5000,'First-screen content took '+milliseconds+' ms locally');});
- /* App-Konzept 2 (Owner 15.11.2026): Standard ist dunkel, unabhaengig vom Geraeteschema; Hell bleibt waehlbar (naechste Pruefung). */
- await check(key+' fresh visit starts dark regardless of device scheme',async()=>{
-  assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
-  assert.equal(await page.locator('html').getAttribute('data-theme-mode'),'dark');
-  assert.equal(await page.locator('vu-navigation').getAttribute('theme'),'dark');
-  assert.equal(await page.locator('meta[name="theme-color"]').getAttribute('content'),'#08080a');
+ /* Owner 25.12.2026: Standard ist hell, unabhaengig vom Geraeteschema; Dunkel bleibt waehlbar und gespeichert (naechste Pruefung). */
+ await check(key+' fresh visit starts light regardless of device scheme',async()=>{
+  assert.equal(await page.locator('html').getAttribute('data-theme'),'light');
+  assert.equal(await page.locator('html').getAttribute('data-theme-mode'),'light');
+  assert.equal(await page.locator('vu-navigation').getAttribute('theme'),'light');
+  assert.equal(await page.locator('meta[name="theme-color"]').getAttribute('content'),'#ffffff');
  });
  if(width===390)await check(key+' dark setting is explicit and persists',async()=>{
   await navigate(page,base+'/discover/#/settings',{waitUntil:'domcontentloaded'});
@@ -176,13 +179,13 @@ for(const width of (engine==='webkit'?[390]:[320,390,1440]))for(const colorSchem
   const nav=page.locator('vu-navigation');
   // Menue (Mockup N3): Raster der Produkte, darunter die Unterseiten der aktuellen Welt.
   const destinations=await nav.locator('.here-links a').evaluateAll(nodes=>nodes.map(n=>({label:n.textContent.trim(),href:n.getAttribute('href')})));
-  assert.deepEqual(destinations.map(x=>x.label),['Übersicht','Themen','Strategien','Swipen','Suchen','Märkte','Watchlist','Alle Reihen']);
-  assert.deepEqual(destinations.map(x=>x.href),['/discover/#/','/discover/#/welten','/discover/#/strategien','/discover/#/einzeln/US_REAL','/discover/#/suche','/discover/#/maerkte','/discover/#/watchlist','/discover/#/reihen']);
-  assert.equal(await nav.locator('.tile[data-group="discover"]').getAttribute('href'),'/discover/#/');
+  assert.deepEqual(destinations.map(x=>x.label),['Start','Übersicht','Themen','Strategien','Swipen','Suchen','Märkte','Watchlist','Alle Reihen']);
+  assert.deepEqual(destinations.map(x=>x.href),['/willkommen/bereich/#/discover','/discover/#/','/discover/#/welten','/discover/#/strategien','/discover/#/einzeln/US_REAL','/discover/#/suche','/discover/#/maerkte','/discover/#/watchlist','/discover/#/reihen']);
+  assert.equal(await nav.locator('.tile[data-group="discover"]').getAttribute('href'),'/willkommen/bereich/#/discover'); // Titelseite (Owner 31.12.2026)
   assert.equal(await nav.locator('a[href="/discover-v2/"]').count(),0);
   /* Gemeinsame Shell (Redesign C01): links die Welt (Discover), rechts „i“, Datenstand, Suche und Mein Bereich (atlas = rechtester Knopf); das
      globale Menue „Dein Universe“ oeffnet der runde Universe-Knopf in der Mitte des Docks (#vu-dock). */
-  const header=await nav.evaluate(n=>{const root=n.shadowRoot,world=root.querySelector('.world'),w=world.getBoundingClientRect(),atlas=root.querySelector('.hb.search').getBoundingClientRect();return {viewport:innerWidth,world:w.toJSON(),worldName:world.querySelector('.world-name').textContent.trim(),worldHidden:world.hidden,atlas:atlas.toJSON(),toggle:getComputedStyle(root.querySelector('.toggle')).display};});
+  const header=await nav.evaluate(n=>{const root=n.shadowRoot,world=root.querySelector('.world'),w=world.getBoundingClientRect(),atlas=root.querySelector('.hb.profile').getBoundingClientRect();return {viewport:innerWidth,world:w.toJSON(),worldName:world.querySelector('.world-name').textContent.trim(),worldHidden:world.hidden,atlas:atlas.toJSON(),toggle:getComputedStyle(root.querySelector('.toggle')).display};});
   assert(!header.worldHidden&&header.worldName==='Discover','Header does not show the Discover world: '+JSON.stringify(header));
   assert(header.world.left>=0&&header.atlas.right<=header.viewport&&header.atlas.left>=header.world.right,'Header overflows: '+JSON.stringify(header));
   assert.equal(header.toggle,'none','Redundant header menu button on a page with product dock');
@@ -234,15 +237,15 @@ for(const width of (engine==='webkit'?[390]:[320,390,1440]))for(const colorSchem
  await page.evaluate(()=>scrollTo(0,innerHeight));await screenshot(page,key+'-discovery');
  await check(key+' responsive navigation remains reachable',async()=>{
   const nav=page.locator('#vu-dock nav');const state=await nav.evaluate(n=>({box:n.getBoundingClientRect().toJSON(),position:getComputedStyle(n.getRootNode().host).position,paddingBottom:parseFloat(getComputedStyle(n).paddingBottom),height:innerHeight,labels:Array.from(n.querySelectorAll('a,button')).map(a=>({label:a.textContent.trim()||a.getAttribute('aria-label'),width:a.getBoundingClientRect().width,height:a.getBoundingClientRect().height,current:a.getAttribute('aria-current')}))}));
-  assert.deepEqual(state.labels.map(i=>i.label),['Home','Discover','Alle Module','News','Ich']);assert.deepEqual(state.labels.filter(i=>i.current==='page').map(i=>i.label),['Discover'],'Dock must mark Discover inside Discover');
+  assert.deepEqual(state.labels.map(i=>i.label),['Home','Discover','Alle Module','News']);assert.deepEqual(state.labels.filter(i=>i.current==='page').map(i=>i.label),['Discover'],'Dock must mark Discover inside Discover');
   /* Owner 22.11.2026 (Menü im Kopf): keine Reiterzeile und keine Reiter im Inhalt. Oben links stehen Modul und Bereich; ein Tipp öffnet
      alle Bereiche von Discover, der aktuelle ist markiert. */
   const head=await page.evaluate(()=>{const r=document.querySelector('vu-navigation').shadowRoot,vis=n=>!!n&&!n.hidden&&n.getClientRects().length>0&&getComputedStyle(n).display!=='none';
-   return {name:r.querySelector('.world-name').textContent.trim(),area:r.querySelector('.world-area').textContent.trim(),strip:vis(r.querySelector('nav.tabs')),inTabs:document.querySelectorAll('.dp-tabs').length,grid:vis(r.querySelector('.hb.grid'))};});
-  assert.equal(head.name,'Discover');assert(head.area,'Bereich unter dem Modulnamen fehlt');assert(!head.strip&&!head.inTabs,'Reiter noch sichtbar: '+JSON.stringify(head));assert(head.grid,'Rasterknopf (Hauptmenü) fehlt');
+   return {name:r.querySelector('.world-name').textContent.trim(),area:r.querySelector('.world-area').textContent.trim(),strip:vis(r.querySelector('nav.tabs')),inTabs:document.querySelectorAll('.dp-tabs').length,grid:vis(r.querySelector('.hb.profile'))};});
+  assert.equal(head.name,'Discover');assert(head.area,'Bereich unter dem Modulnamen fehlt');assert(!head.strip&&!head.inTabs,'Reiter noch sichtbar: '+JSON.stringify(head));assert(head.grid,'„Ich“ oben rechts fehlt');
   await page.locator('vu-navigation').locator('button.world').click();await page.waitForTimeout(500);
   const areas=await page.evaluate(()=>[...document.querySelector('vu-navigation').shadowRoot.querySelectorAll('.areas-list a')].map(a=>({label:a.querySelector('span').textContent.trim(),current:a.getAttribute('aria-current'),w:a.getBoundingClientRect().width,h:a.getBoundingClientRect().height})));
-  assert.deepEqual(areas.map(a=>a.label),['Start','Swipen','Themen','Strategien','Suchen','Märkte','Watchlist','Alle Reihen'],'Bereiche: '+areas.map(a=>a.label).join(' | '));
+  assert.deepEqual(areas.map(a=>a.label),['Start','Übersicht','Swipen','Themen','Strategien','Suchen','Märkte','Watchlist','Alle Reihen'],'Bereiche: '+areas.map(a=>a.label).join(' | '));
   assert.equal(areas.filter(a=>a.current==='page').length,1,'Current route not identified');assert(areas.every(a=>a.w>=44&&a.h>=44),'Bereiche kleiner als 44px');
   await page.keyboard.press('Escape');await page.waitForTimeout(400);
   assert.equal(state.position,'fixed');const gap=state.height-state.box.bottom;assert(gap>=6&&gap<=24,'Product dock must float just above the viewport edge: '+gap);assert(state.labels.every(i=>i.width>=44&&i.height>=44),'Dock targets smaller than 44px');assert(state.paddingBottom>=0);
@@ -471,8 +474,8 @@ for(const width of (engine==='webkit'?[390]:[320,390,1440]))for(const colorSchem
    const bb=await page.evaluate(()=>{const b=document.querySelector('.dr-bb'),r=b.getBoundingClientRect(),s=b.querySelector('.dr-bb__slide'),box=n=>s.querySelector(n).getBoundingClientRect(),dock=document.getElementById('vu-dock').getBoundingClientRect();
     return {left:r.left,right:innerWidth-r.right,height:r.height,chart:box('.dr-bb__chart').toJSON(),id:box('.dr-bb__id').toJSON(),act:box('.dr-bb__act').toJSON(),dockTop:dock.top,bottom:r.bottom,scale:document.querySelectorAll('.dr-ms__scale i').length};});
    if(width<500)assert(bb.left<=0.5&&bb.right<=0.5,'Billboard reaches both screen edges: '+JSON.stringify(bb));
-   assert(bb.height>=500,'Billboard fills the first screen (520 px): '+bb.height);
-   assert(bb.chart.width>=Math.min(width,640)-1&&bb.chart.height>=200&&bb.chart.top<bb.id.top,'Billboard chart is full width, large and runs behind the name: '+JSON.stringify(bb.chart));
+   assert(bb.height>=(width<720?400:500),'Billboard fills the first screen (520 px, am Handy 420 px seit 27.12.2026): '+bb.height);
+   assert(bb.chart.width>=Math.min(width,640)-1&&bb.chart.height>=(width<720?150:200)&&bb.chart.top<bb.id.top,'Billboard chart is full width, large and runs behind the name: '+JSON.stringify(bb.chart));
    assert(bb.act.bottom<=bb.dockTop,'Billboard actions sit above the dock in the first screen: '+bb.act.bottom+' > '+bb.dockTop);
 
    assert(bb.scale>=4,'Market level is drawn as a scale');}

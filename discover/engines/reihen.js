@@ -151,6 +151,26 @@
     return out;
   }
 
+  /** Rangreihen (z. B. „Seit Monaten im Aufwind“) ordnen den ganzen geprüften Umfang, statt ihn nach einer Regel zu filtern: Ihre
+      „Trefferzahl“ ist die Zahl der geprüften Aktien (die größte aller Reihen). Dann steht dort „Rangliste“ und keine Trefferzahl. */
+  function ranksAll(avail, n) {
+    var max = 0; Object.keys(avail || {}).forEach(function (k) { if (isNum(avail[k]) && avail[k] > max) max = avail[k]; });
+    return isNum(n) && max > 0 && n >= max * 0.9;
+  }
+  function de(n) { return Math.round(n).toLocaleString("de-DE"); }
+  function countNoun(n) { return de(n) + (Math.round(n) === 1 ? " Aktie" : " Aktien"); }
+  /** Anzahl einer Reihe in Worten: „259 Aktien“, „1 Aktie“ oder „Rangliste“. */
+  function countText(avail, rowId) {
+    var n = avail && avail[rowId];
+    return !isNum(n) ? "" : ranksAll(avail, n) ? "Rangliste" : countNoun(n);
+  }
+  /** Hinweis zu Titeln ohne nötige Kennzahl. „Heute im Blick“ fragt nach einem Ereignis des Tages: Wer keines hatte, dem fehlt keine Zahl. */
+  function coverageNote(rowId, notEvaluable) {
+    if (rowId === "im-blick" || !isNum(notEvaluable) || notEvaluable <= 0) return null;
+    return notEvaluable === 1 ? "1 Titel ist für diese Reihe nicht entscheidbar (fehlende Kennzahl)."
+      : de(notEvaluable) + " Titel sind für diese Reihe nicht entscheidbar (fehlende Kennzahl).";
+  }
+
   /** Plan der Startseite.
       avail: { rowId: matched } (leere oder fehlende Reihen fallen weg),
       o.fresh: Liste/Set der Reihen mit neuen Treffern seit dem Vortag (Regel 3),
@@ -193,6 +213,13 @@
 
   /* ---------------------------------------------------------- Persoenliche Reihen (PR 3) */
   /** NEU-Etikett: die Karte steht seit dem letzten Handelstag in der Reihe (firstSeen = asOf der Reihe). */
+  /** firstSeen aus der frueheren Fassung uebernehmen. Ein Datum nach dem Stand der neuen Daten gehoert zu einer Sitzung, die es
+      nicht mehr gibt (26.12.2026: Feiertags-Bar vom 25.12. aus der Preiswahrheit entfernt, Stand wieder 24.12.): unbekannt, nicht
+      neu (null). */
+  function carryFirstSeen(previous, asOf) {
+    if (previous === null || previous === undefined) return null;
+    return asOf && String(previous) > String(asOf) ? null : previous;
+  }
   function isNew(card, asOf) { return !!(card && card.firstSeen && asOf && card.firstSeen === asOf); }
   /** Reihen mit neuen Treffern seit dem Vortag (meta.rows[].neu), fuer Regel 3. */
   function freshRows(meta, universeId) {
@@ -252,11 +279,11 @@
 
   return {
     what: what, shortName: shortName, billboardCards: billboardCards, heroPreview: heroPreview, top10Head: top10Head, TOP10: TOP10,
-    isNew: isNew, freshRows: freshRows, moreFrom: moreFrom, moreLine: moreLine,
+    isNew: isNew, carryFirstSeen: carryFirstSeen, freshRows: freshRows, moreFrom: moreFrom, moreLine: moreLine,
     MAX_HOME_ROWS: MAX_HOME_ROWS, SHOWCASE_MIN_RETURN_12M: SHOWCASE_MIN_RETURN_12M,
     TITLES: TITLES, GENRES: GENRES, ALL_GROUPS: ALL_GROUPS, HOME_PLAN: HOME_PLAN, STRATEGY_COPY: STRATEGY_COPY,
     title: title, homeTitle: homeTitle, homeSub: homeSub, shortSub: shortSub, genre: genre, genreOfRow: genreOfRow,
     hasSeries: hasSeries, showcase: showcase, showcaseCards: showcaseCards,
-    available: available, homePlan: homePlan, genrePlan: genrePlan, genreFromHash: genreFromHash
+    available: available, ranksAll: ranksAll, countNoun: countNoun, countText: countText, coverageNote: coverageNote, homePlan: homePlan, genrePlan: genrePlan, genreFromHash: genreFromHash
   };
 });

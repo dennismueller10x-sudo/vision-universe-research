@@ -1,0 +1,74 @@
+{
+ "schema": "vu-reel-content-1",
+ "ticker": "VLA.PA",
+ "securityId": "ref_VLA_PA_XPAR",
+ "stand": "2026-12-25",
+ "datenstand": "2026-09-30",
+ "hook": "Drei Reiseimpfstoffe am Markt, der große Hebel wäre ein Schutz gegen *Borreliose*.",
+ "satz": "Impfstoffhersteller aus Frankreich: vertreibt Impfungen gegen Japanische Enzephalitis, Cholera und Chikungunya und entwickelt mit Pfizer eine gegen Borreliose.",
+ "karte": "Impfstoffe für Reisende",
+ "bausteine": [
+  {"icon": "shield", "name": "Impfstoffe"},
+  {"icon": "globe", "name": "Reisen"},
+  {"icon": "flask", "name": "Borreliose"}
+ ],
+ "segmente": {
+  "gj": 2025,
+  "einheit": "Mio. €",
+  "items": [
+   {"name": "IXIARO", "icon": "shield", "umsatz": 98.4, "text": "Impfstoff gegen Japanische Enzephalitis: 98,4 Mio. € Umsatz 2025, plus 4,6 %."},
+   {"name": "DUKORAL", "icon": "drop", "umsatz": 31.9, "text": "Schluckimpfung gegen Cholera und Durchfall durch ETEC-Bakterien: 31,9 Mio. € Umsatz."},
+   {"name": "Fremdprodukte", "icon": "box", "umsatz": 19.2, "text": "Vertrieb von Produkten anderer Firmen, der planmäßig ausläuft: 19,2 Mio. €."},
+   {"name": "Sonstige Erlöse", "icon": "coin", "umsatz": 16.8, "text": "Erlöse aus Kooperationen, Lizenzen und Diensten: 16,8 Mio. €, vor allem rund um das Borreliose-Programm."},
+   {"name": "IXCHIQ", "icon": "health", "umsatz": 8.4, "text": "Impfstoff gegen das Chikungunya-Fieber: 8,4 Mio. € Umsatz nach 3,7 Mio. € im Vorjahr."}
+  ]
+ },
+ "geschaeft": {
+  "schritte": [
+   {"icon": "users", "titel": "Wer zahlt", "text": "Der private Reisemarkt und das US-Verteidigungsministerium."},
+   {"icon": "shield", "titel": "Wofür", "text": "Zugelassene Impfstoffe gegen Krankheiten, die vor allem auf Reisen in bestimmte Regionen drohen."},
+   {"icon": "coin", "titel": "Wie das Geld fließt", "text": "Verkauf je Impfdosis; bei Borreliose wären später Meilensteine und Lizenzgebühren von Pfizer fällig."}
+  ],
+  "beleg": [0, 1]
+ },
+ "burggraben": {
+  "fall": "nische",
+  "arten": ["lizenz"],
+  "satz": "IXIARO ist der einzige in den USA zugelassene Impfstoff gegen Japanische Enzephalitis; das US-Militär hat keinen anderen. Die Bruttomarge lag 2025 bei 59,6 %.",
+  "beleg": [0, 2]
+ },
+ "zuletzt": [
+  {"datum": "2026-11-30", "art": "sonstiges", "text": "Neuer IXIARO-Vertrag mit dem US-Verteidigungsministerium: mindestens 53, höchstens 75 Mio. Dollar über 18 Monate.", "beleg": [2]},
+  {"datum": "2026-11-24", "art": "ergebnis", "text": "Neun Monate 2026: Produktumsatz 81,4 nach 119,4 Mio. €, Verlust 84,6 Mio. €, Kasse 85,2 Mio. € Ende September.", "beleg": [1]},
+  {"datum": "2026-08-14", "art": "sonstiges", "text": "Die EU-Arzneimittelbehörde EMA hat den Zulassungsantrag für den Borreliose-Impfstoff zur Prüfung angenommen.", "beleg": [3]}
+ ],
+ "schaetzfrage": {
+  "frage": "Wie viel Prozent vom Umsatz 2025 brachte der Impfstoff IXIARO?",
+  "antwort": 56,
+  "einheit": "%",
+  "text": "98,4 von 174,7 Mio. € Umsatz kamen 2025 von IXIARO, also rund 56 %."
+ },
+ "staerken": [
+  {"icon": "shield", "titel": "Allein auf dem US-Markt", "kurz": "Einzige FDA-Zulassung gegen die Krankheit.", "text": "IXIARO ist laut Valneva der einzige von der US-Behörde FDA zugelassene Impfstoff gegen Japanische Enzephalitis."},
+  {"icon": "flask", "titel": "Borreliose mit Pfizer", "kurz": "Über 70 % Wirksamkeit in Phase 3.", "text": "Der Impfstoffkandidat zeigte in der großen Studie mehr als 70 % Wirksamkeit; in der EU wird der Zulassungsantrag geprüft."},
+  {"icon": "down", "titel": "Kosten gesenkt", "kurz": "Weniger für Forschung und Vertrieb.", "text": "Die Forschungskosten sanken in den ersten neun Monaten 2026 von 59,7 auf 37,8 Mio. €, die Vertriebskosten von 28,6 auf 20,0 Mio. €."}
+ ],
+ "risiken": [
+  {"icon": "coin", "titel": "Hohe Verluste", "kurz": "84,6 Mio. € Verlust in neun Monaten.", "text": "Die Kasse fiel bis Ende September 2026 auf 85,2 Mio. €; laut Valneva reicht sie bis zur ersten möglichen Borreliose-Zahlung von Pfizer."},
+  {"icon": "clock", "titel": "Zulassung offen", "kurz": "US-Antrag noch nicht gestellt.", "text": "Entscheidungen werden 2027 erwartet. In der Hauptauswertung lag die Wirksamkeit bei 73,2 %, mit breitem Vertrauensbereich von 15,8 bis 93,5 %."},
+  {"icon": "down", "titel": "IXCHIQ enttäuscht", "kurz": "US-Zulassungsantrag zurückgezogen.", "text": "Anfang 2026 zog Valneva den US-Antrag für den Chikungunya-Impfstoff zurück; 2026 belasteten Einmalkosten und Abschreibungen auf Vorräte."}
+ ],
+ "quiz": {
+  "frage": "Gegen welche Krankheit entwickelt Valneva mit Pfizer einen Impfstoff?",
+  "optionen": ["Borreliose", "Malaria", "Grippe"],
+  "richtig": 0,
+  "text": "Der Kandidat LB6V richtet sich gegen Borreliose, die von Zecken übertragen wird."
+ },
+ "belege": [
+  {"titel": "Valneva: Full Year 2025 Audited Financial Results (18.03.2026)", "url": "https://valneva.com/wp-content/uploads/2026/03/2026_03_18_FY_2025_Results_PR_EN_Final.pdf", "abgerufen": "2026-12-25"},
+  {"titel": "Valneva: Nine-Month 2026 Financial Results (24.11.2026)", "url": "https://www.wboc.com/online_features/press_releases/valneva-reports-nine-month-2026-financial-results-and-provides-corporate-updates/article_5e1465d7-ab54-56ee-adca-0c9c0101b0ef.html", "abgerufen": "2026-12-25"},
+  {"titel": "Valneva: New IXIARO Supply Contract with the U.S. Government (30.11.2026)", "url": "https://www.manilatimes.net/2026/11/30/tmt-newswire/globenewswire/valneva-announces-new-ixiaro-supply-contract-with-the-us-government-worth-a-minimum-of-53-million/2479781", "abgerufen": "2026-12-25"},
+  {"titel": "Valneva/Pfizer: Lyme Disease MAA validated by EMA (14.08.2026)", "url": "https://valneva.com/press-release/pfizer-and-valnevas-lyme-disease-vaccine-candidate-marketing-authorization-application-validated-by-european-medicines-agency/", "abgerufen": "2026-12-25"},
+  {"titel": "Pfizer/Valneva: Phase 3 VALOR Topline Results (23.03.2026)", "url": "https://valneva.com/press-release/pfizer-and-valneva-announce-lyme-disease-vaccine-candidate-demonstrates-strong-efficacy-in-phase-3-valor-trial/", "abgerufen": "2026-12-25"}
+ ]
+}

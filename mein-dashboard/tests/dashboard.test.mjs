@@ -24,7 +24,7 @@ test('Seite: gemeinsame Shell, Theme, noindex, nur eigene Skripte, keine Inline-
 });
 
 test('nur nach Anmeldung, nur bestehende Schnittstellen, keine eigene Datenhaltung', () => {
-  assert.match(code, /A\.get\('\/v1\/session'\)[^]*authenticated[^]*go\('\/konto\/anmelden\/\?next='/, 'ohne Sitzung zur Anmeldung');
+  assert.match(code, /A\.get\('\/v1\/session'\)[^]*authenticated[^]*location\.replace\('\/konto\/anmelden\/\?next='/, 'ohne Sitzung zur Anmeldung');
   const calls = [...code.matchAll(/A\.(get|post|patch)\('([^']+)'/g)].map(m => m[2]).sort();
   // Abmelden liegt seit dem Redesign im Konto (E07, Platz 3 der Leiste), nicht mehr in einer Link-Zeile hier.
   assert.deepEqual([...new Set(calls)], ['/v1/me', '/v1/session', '/v1/watchlist', '/v1/watchlist/import',
@@ -69,9 +69,10 @@ test('Leerstaat, Detailansicht und Erweiterbarkeit', () => {
 });
 
 test('Ich nach Prototyp App-Konzept 2 (#v-ich): Reiter, Ring, Liste, Einstellungen aus Vorhandenem; nichts Erfundenes', () => {
-  // Reiter im Inhalt wie im Prototyp (der Rahmen zeigt dann keine eigene Reiterzeile); dunkler Standard des Rahmens
+  // Reiter im Inhalt wie im Prototyp (der Rahmen zeigt dann keine eigene Reiterzeile); heller Standard des Rahmens (Owner 25.12.2026)
   assert.match(html, /<html lang="de" data-vu-tabs="inhalt">/);
-  assert.match(html, /<meta name="theme-color" content="#08080a">/);
+  assert.match(html, /<meta name="theme-color" content="#ffffff">/);
+  assert.match(html, /var w="light";try\{var v=localStorage\.getItem\("vu-discover-theme-v1"\);if\(v==="dark"\|\|v==="light"\)w=v;\}/, 'gespeicherte Wahl (auch Dunkel) gilt');
   assert.match(html, /<nav class="md-tabs" aria-label="Mein Bereich">\s*<a class="md-tab" href="#\/" data-md-tab="watchlist">Ich<\/a><a class="md-tab" href="#\/gespeichert" data-md-tab="gespeichert">Gespeichert<\/a><a class="md-tab" href="\/konto\/">Konto<\/a>/);
   assert.equal((html.match(/<h1[\s>]/g) || []).length, 1, 'genau eine h1');
   // Reihenfolge des Prototyps: Ring-Kachel, Watchlist, (Zusatz: Was sich getan hat, Weiter lernen, Deine Welten), Konto und Einstellungen, Daten & Hinweise

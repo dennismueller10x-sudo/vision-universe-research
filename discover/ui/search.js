@@ -21,6 +21,18 @@
   var el = S.el;
   var RECENT_KEY = "vu-discover-recent-search-v1";
   var KNOWN = ["NVDA", "AAPL", "TSLA", "MSFT"];
+  /* Andere Wörter für ein Thema (Adresse -> Suchwörter): „Rüstung“ fand die Themenwelt „Defense & Aerospace“ nicht. */
+  var THEME_WORDS = {
+    "defense-aerospace": "rüstung verteidigung militär waffen luftfahrt flugzeugbau wehrtechnik",
+    "kuenstliche-intelligenz": "ki ai artificial intelligence", "kernenergie-uran": "atomkraft atomenergie kernkraft nuklear reaktor",
+    "erneuerbare-energien": "solar windkraft photovoltaik ökostrom", "cybersecurity": "it-sicherheit datensicherheit cybersicherheit",
+    "elektromobilitaet": "e-auto elektroauto e-mobilität", "raumfahrt": "weltraum rakete space", "halbleiter-chips": "chip chips chiphersteller halbleiter",
+    "biotechnologie": "biotech", "oel-gas": "erdöl erdgas ölkonzern", "banken-fintech": "bank finanzwerte", "versicherungen": "versicherer rückversicherer"
+  };
+  function themeHit(t, q) {
+    var words = (THEME_WORDS[t.slug] || "").split(" ");
+    return (t.title + " " + t.short + " " + t.line).toLowerCase().indexOf(q) >= 0 || (q.length >= 2 && words.some(function (w) { return w && (q.length < 4 ? w === q : w.indexOf(q) === 0); }));
+  }
   var THEMES = ["kuenstliche-intelligenz", "kernenergie-uran", "raumfahrt", "cybersecurity"];
   /* Handelsplatz in Worten: unterscheidet zwei Notierungen desselben Unternehmens (SAP an Xetra in Euro, SAP in den USA in Dollar). */
   var VENUES = { XETR: "Xetra", XAMS: "Euronext Amsterdam", XBRU: "Euronext Brüssel", XPAR: "Euronext Paris", XMIL: "Borsa Italiana", XMAD: "Börse Madrid",
@@ -199,10 +211,12 @@
       });
       /* Themen und Strategien: dieselbe Eingabe gegen Titel und Kurzbeschreibung. */
       var lq = q.toLowerCase(), T = V().Themes;
-      var themes = T ? T.all.filter(function (t) { return (t.title + " " + t.short + " " + t.line).toLowerCase().indexOf(lq) >= 0; }).slice(0, 4) : [];
+      var themes = T ? T.all.filter(function (t) { return themeHit(t, lq); }).slice(0, 4) : [];
       var meta = global.VUDiscoverMeta, u = meta && (meta.rows || []).filter(function (r) { return r.universeId === "US_REAL"; })[0];
       var rows = u ? u.rows.filter(function (r) { return r.returned > 0 && !(T && T.byRow(r.rowId)); }) : [];
       var strategies = rows.filter(function (r) { return ((D.V3 ? D.V3.rowTitle(r) : r.title) + " " + (r.subtitle || "")).toLowerCase().indexOf(lq) >= 0; }).slice(0, 3);
+      if (!treffer.length && (themes.length || strategies.length)) hint.textContent = "Keine Aktie mit diesem Namen, aber passende " + (themes.length ? "Themen" : "Strategien") + ":";
+      function num(n) { return Math.round(n).toLocaleString("de-DE"); }
       function links(title, list, href, label, sub) {
         if (!list.length) return;
         extra.append(el("p", { class: "vu-ltag dx-search-group", text: title }), el("div", { class: "dx-links" }, list.map(function (x) {
@@ -213,7 +227,7 @@
       }
       extra.append(begriffBox);
       links("Themen", themes, function (t) { return T.href(t); }, function (t) { return t.title; }, function (t) { return t.short + " · " + t.line; });
-      links("Strategien", strategies, function (r) { return "#/strategien/" + r.rowId; }, function (r) { return D.V3 ? D.V3.rowTitle(r) : r.title; }, function (r) { return (r.matched ? r.matched + " Treffer · " : "") + String(r.subtitle || "").split(" — ")[0]; });
+      links("Strategien", strategies, function (r) { return "#/strategien/" + r.rowId; }, function (r) { return D.V3 ? D.V3.rowTitle(r) : r.title; }, function (r) { return (r.matched ? (D.Reihen.ranksAll(D.Reihen.available(meta, "US_REAL"), r.matched) ? "Rangliste" : num(r.matched) + " Treffer") + " · " : "") + String(r.subtitle || "").split(" — ")[0]; });
       extra.append(el("p", { class: "vu-ltag dx-search-group", text: "Frag die KI" }),
         el("a", { class: "vu-navcard dx-ask-q", href: atlasHref(q) }, [el("span", { class: "dx-ask-ic", "aria-hidden": "true" }, [svgIcon("spark", 16)]), el("span", { class: "vu-navcard__text" }, [el("b", { text: "„" + q + "“ als Frage an die KI senden" })]), svgIcon("next", 16)]));
     }
@@ -298,5 +312,5 @@
   }
 
   global.VUDiscover = global.VUDiscover || {};
-  global.VUDiscover.Search = { create: create };
+  global.VUDiscover.Search = { create: create, themeHit: themeHit };
 })(window);

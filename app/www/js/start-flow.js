@@ -1,5 +1,5 @@
 // Startablauf der Shell (Strang AA): erst die Sitzung klaeren, dann die erste Ansicht waehlen.
-// Ohne gueltige Sitzung in der App kommt zuerst die native Anmeldemaske (das "Tor"); mit Sitzung (Face ID/Keychain) die Willkommensseite.
+// Die App oeffnet immer mit dem Einstieg; von dort geht es mit Sitzung (Face ID/Keychain) auf Home, ohne in die native Anmeldemaske (das "Tor").
 // Die Website im Rahmen wird erst danach geladen, damit nie zuerst eine Web-Anmeldeseite zu sehen ist.
 
 // Capacitor setzt appendUserAgent "VUApp/1" (capacitor.config.json): auch ohne Capacitor-Global gilt das als App.
@@ -16,5 +16,6 @@ export async function startFlow({native, auth, biometricEnabled = false, timeout
   } catch { /* ohne gespeicherte Sitzung weiter */ } finally { clearTimeout(timer); }
   const signedIn = auth.state().signedIn;
   const gate = Boolean(native) && !signedIn;
-  return {signedIn, gate, view: gate ? 'account' : 'start'};
+  // Startbildschirm und Führung stehen in der App bei jedem Start vorn, mit und ohne Sitzung (Owner 29.12.2026).
+  return {signedIn, gate, view: native ? 'einstieg' : 'start'};
 }

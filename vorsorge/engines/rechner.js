@@ -17,7 +17,6 @@
   var Fd = isNode ? require("./funding.js") : global.VUVorsorge.Funding;
   var M = isNode ? require("./vorsorge-math.js") : global.VUVorsorge.Math;
 
-  var KINDERGELD_UNTIL_AGE = 18; // vereinfachend: Kindergeld bis zur Volljaehrigkeit (Ausbildungsverlaengerung nicht modelliert)
 
   function n(x) { var v = Number(x); return Number.isFinite(v) ? v : 0; }
 
@@ -39,16 +38,21 @@
     return { deductible: deductible, rate: n(rate), benefit: Math.max(0, gross - n(allowances)) };
   }
 
-  /** Kinder, die am Stichtag noch Kindergeld erhalten koennen (Geburtsjahr -> Alter). */
+  /**
+   * Kinder, fuer die im Beitragsjahr Kindergeld festgesetzt wird (§ 85 Abs. 1 Satz 1 EStG n. F.). Die Zulage gilt je Beitragsjahr:
+   * Im Jahr des 18. Geburtstags gibt es noch Kindergeld, das Kind zaehlt also mit. age = Alter, das im Beitragsjahr erreicht wird.
+   * childBenefit (true/false) ist die Angabe des Nutzers; true gilt laengstens bis zum Jahr des 25. Geburtstags. years = Jahre mit Kinderzulage.
+   */
   function eligibleChildren(children, referenceYear) {
     return (children || []).map(function (c) {
       var age = n(referenceYear) - n(c.birthYear);
-      return { birthYear: c.birthYear, age: age, hasChildBenefit: age >= 0 && age < KINDERGELD_UNTIL_AGE };
+      var years = Fd.childYearsLeft(age, typeof c.childBenefit === "boolean" ? c.childBenefit : undefined);
+      return { birthYear: c.birthYear, age: age, hasChildBenefit: years > 0, years: years };
     });
   }
 
   /**
-   * input: { birthYear, band, children:[{birthYear}], monthly, firstContract }
+   * input: { birthYear, band, children:[{birthYear, childBenefit?}], monthly, firstContract }
    * ctx:   { rules (Altersvorsorgedepot), assumptions, plan (VS.state.plan), referenceYear, targetAge }
    */
   function calculate(input, ctx) {
@@ -60,29 +64,31 @@
     var monthly = Math.max(0, n(input.monthly));
     var own = monthly * 12;
     var kids = eligibleChildren(input.children, ref);
-    var fund = Fd.altersvorsorgedepot(ctx.rules, {
-      ownContribution: own, age: age, firstContract: input.firstContract !== false,
-      children: kids.map(function (k) { return { hasChildBenefit: k.hasChildBenefit }; })
-    });
+    /* Einsteigerbonus: „zu Beginn des Beitragsjahres … das 25. Lebensjahr noch nicht vollendet“ (§ 84 Satz 2 EStG n. F.). Am 1. Januar
+       hat, wer nicht genau dann Geburtstag hat, erst Beitragsjahr - Geburtsjahr - 1 Lebensjahre vollendet. */
+    var schedule = Fd.allowanceSchedule(ctx.rules, {
+      ownContribution: own, age: Math.max(0, age - 1), firstContract: input.firstContract !== false,
+      children: kids.map(function (k) { return { hasChildBenefit: k.hasChildBenefit, years: k.years }; })
+    }, years), fund = schedule.first;
     var rate = marginalRate(ctx.assumptions, input.band);
     var allowance = n(fund.basicAllowance) + n(fund.childAllowance);
     var tax = rate === null ? null : taxBenefit(ctx.rules, own, allowance, rate);
     var plan = ctx.plan || {};
     var returns = plan.returns || { konservativ: 0.03, basis: 0.05, optimistisch: 0.07 };
     var scenarios = [["konservativ", "Konservativ"], ["basis", "Basis"], ["optimistisch", "Optimistisch"]].map(function (s) {
-      var fv = M.futureValue({ start: n(fund.careerStarterBonus), monthly: (own + allowance) / 12, years: years, annualReturn: n(returns[s[0]]), annualCost: n(plan.cost) });
+      var fv = M.futureValueVarying({ start: schedule.bonus, monthly: monthly, years: years, annualReturn: n(returns[s[0]]), annualCost: n(plan.cost) }, schedule.perYear);
       return { id: s[0], label: s[1], annualReturn: n(returns[s[0]]), nominal: fv.nominal, real: M.inflationAdjustedValue(fv.nominal, years, n(plan.inflation)), invested: fv.invested };
     });
     var base = scenarios[1];
     var curve = [];
     for (var y = 0; y <= years; y++) {
-      curve.push(M.futureValue({ start: n(fund.careerStarterBonus), monthly: (own + allowance) / 12, years: y, annualReturn: n(returns.basis), annualCost: n(plan.cost) }).nominal);
+      curve.push(M.futureValueVarying({ start: schedule.bonus, monthly: monthly, years: y, annualReturn: n(returns.basis), annualCost: n(plan.cost) }, schedule.perYear).nominal);
     }
     return {
       version: VERSION, rule: fund.rule, age: age, targetAge: targetAge, years: years, monthly: monthly, ownContribution: own,
       eligible: fund.eligible, reason: fund.reason || null, children: kids,
       basicAllowance: n(fund.basicAllowance), childAllowance: n(fund.childAllowance), careerStarterBonus: n(fund.careerStarterBonus),
-      allowance: allowance, allowanceMonthly: allowance / 12, fundingRate: n(fund.fundingRate),
+      allowance: allowance, allowanceMonthly: allowance / 12, allowanceTotal: schedule.total, allowancePerYear: schedule.perYear, fundingRate: n(fund.fundingRate),
       tax: tax, taxBenefit: tax ? tax.benefit : null,
       totalPerYear: allowance + (tax ? tax.benefit : 0),
       subsidizedLimitMonthly: n(ctx.rules.contributionRules.maximumSubsidizedOwnContribution) / 12,

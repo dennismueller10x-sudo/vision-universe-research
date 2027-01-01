@@ -74,6 +74,8 @@ test("Elliott: zählbar nur mit Einstufung HIGH/MODERATE des Europa-Index, sonst
   const a = S.model.elliottOf(M.ewDocOf(ti, "ref_A_DE_XETR"), "ref_A_DE_XETR", null);
   assert.equal(a.countable, true);
   assert.equal(a.wave, "3");
+  assert.equal(a.direction, null, "Richtung des Szenario-Modells steht nicht als Zählung da");
+  assert.equal(M.ewDocOf(ti, "ref_A_DE_XETR").applicable.rows[0].inv, null);
   assert.equal(a.share.count, 1);
   assert.equal(S.model.elliottOf(M.ewDocOf(ti, "ref_B_DE_XETR"), "ref_B_DE_XETR", null).countable, false);
   const c = M.ewDocOf(ti, "ref_C_DE_XETR");
@@ -141,4 +143,24 @@ test("Seite: Europa-Adressen gehen vor der US-Normalisierung; aktie/europa.js ze
   assert.match(eu, /vu\.core\.europe\.watchlist\.v1/);
   const ds = read("discover/ui/europe.js");
   assert.match(ds, /location\.replace\('\/aktie\/#\/'/, "alte Discover-Adresse #/s/EUROPE/<id> leitet auf /aktie/ um");
+});
+
+test("Freigabe je Aktie: eine gesperrte Europa-Aktie zeigt Grund statt Kurs und Chart (wie die Europa-Liste)", () => {
+  const manifest = { publication: { blocked: [
+    { securityId: "ref_A1OS_DE_XETR", ticker: "A1OS.DE", reasonClass: "DELISTED" },
+    { securityId: "ref_X_DE_XETR", ticker: "X.DE", reasonClass: "UNBEKANNT" }] } };
+  assert.deepEqual(M.blockedOf(manifest, "ref_A1OS_DE_XETR"), { securityId: "ref_A1OS_DE_XETR", ticker: "A1OS.DE", reasonClass: "DELISTED",
+    message: "Für diese Aktie liegen derzeit keine geprüften aktuellen Kurse vor.", reason: "Grund: Die Aktie wird nach einem Delisting nicht mehr an der Börse gehandelt." });
+  assert.equal(M.blockedOf(manifest, "ref_X_DE_XETR").reasonClass, "ADMISSION_CHECK_FAILED", "unbekannte Grundklasse: nie ohne Grund");
+  assert.equal(M.blockedOf(manifest, "ref_SAP_DE_XETR"), null);
+  assert.equal(M.blockedOf({}, "ref_SAP_DE_XETR"), null);
+  /* Dieselben Sätze wie Discover (discover/engines/europe-product.js). */
+  const product = read("discover/engines/europe-product.js");
+  assert.ok(product.includes("const WITHHELD='" + M.WITHHELD + "'"));
+  for (const cls of ["PROVIDER_DATA_UNAVAILABLE", "PRICE_DISCONTINUITY_UNRESOLVED", "PRICES_NOT_CURRENT", "ADMISSION_CHECK_FAILED", "DELISTED"])
+    assert.ok(product.includes(cls + ":'" + M.blockedOf({ publication: { blocked: [{ securityId: "i", reasonClass: cls }] } }, "i").reason + "'"), cls);
+  const app = read("aktie/app.js"), eu = read("aktie/europa.js");
+  assert.match(eu, /getJSON\(PATHS\.manifest\)/, "das Verzeichnis entscheidet vor jedem Kurs");
+  assert.match(eu, /EUROPE_MANIFEST_REQUIRED/, "ohne Verzeichnis keine Freigabe");
+  assert.match(app, /if \(res\.blocked\) \{ st\.pending = null; blank\(/, "gesperrt: nur Name und Grund, kein Kurs, kein Chart");
 });

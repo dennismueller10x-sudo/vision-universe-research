@@ -70,12 +70,12 @@
   var PHASE = {
     DISCOVERED: ['cand', 'Entdeckt'], WATCH: ['cand', 'Auf Beobachtung'],
     SETUP: ['prep', 'Wartet'], ENTRY_READY: ['prep', 'Plan fertig'],
-    TRIGGERED: ['conf', 'Aufgenommen'], ACTIVE: ['pos', 'Im Musterdepot'], WARNING: ['warn', 'Warnzeichen laut Methode'],
+    TRIGGERED: ['conf', 'Aufgenommen'], ACTIVE: ['pos', 'Regel läuft'], WARNING: ['warn', 'Warnzeichen laut Methode'],
     EXIT: ['exit', 'Abgegeben'], CLOSED: ['closed', 'Abgegeben'], INVALIDATED: ['inv', 'Muster zerfallen'],
     PARTIAL: ['partial', 'Teiltreffer'], RETIRED: ['inv', 'Durch neue Regel ersetzt'], REASSESSED: ['inv', 'Nach Regeländerung neu bewertet'],
   };
   // Wörter der einen Ablauf-Leiste (Folie K1, st-flow.js; gleich STATE in st-redesign.js); der Code-Zustand bleibt.
-  var PHASE_FILTERS = [['', 'Alle aktuellen'], ['prep', 'Wartet'], ['watch', 'Beobachtung'], ['conf', 'Aufgenommen'], ['pos', 'Im Musterdepot'], ['exit', 'Abgegeben'], ['obs', 'Forschung'], ['cand', 'Entdeckt'], ['partial', 'Teiltreffer'], ['closed', 'Abgegeben'], ['inv', 'Muster zerfallen']];
+  var PHASE_FILTERS = [['', 'Alle aktuellen'], ['prep', 'Wartet'], ['watch', 'Beobachtung'], ['conf', 'Aufgenommen'], ['pos', 'Regel läuft'], ['exit', 'Abgegeben'], ['obs', 'Forschung'], ['cand', 'Entdeckt'], ['partial', 'Teiltreffer'], ['closed', 'Abgegeben'], ['inv', 'Muster zerfallen']];
   var PHASE_ORDER = ['conf', 'pos', 'warn', 'exit', 'prep', 'partial', 'watch', 'obs', 'cand', 'closed', 'inv'];
   function phaseOfState(st) { return (PHASE[st] || ['cand'])[0]; }
   function phaseBadge(st) { var p = PHASE[st] || [st, st]; return h('span', { class: 'st-phase', 'data-p': p[0], text: p[1] }); }
@@ -1277,7 +1277,7 @@
     }
     entries.forEach(function (e) { if (e.kind === 'partial') { var pc = sig.partialChecks[e.id]; dmAdd(stName(S[e.id]), 'Teilprüfung auf Basis von ' + pc.fundamentalsBasis + '. Kurse vom ' + dateDe(pc.asOf) + '.'); } });
     dmAdd('Anzeigewährung', fxHost);
-    dmAdd('Kurs im Kopf', 'Während der Handelszeit der letzte Kurs der Börse IEX (über Tiingo, verzögert), sonst der Tagesschluss. Er dient nur der Anzeige; Erkennung, Zonen und Ungültig-Marken rechnen auf Tagesschlusskursen.');
+    dmAdd('Kurs im Kopf', 'Während der Handelszeit der letzte Kurs der Börse IEX (verzögert), sonst der Tagesschluss. Er dient nur der Anzeige; Erkennung, Zonen und Ungültig-Marken rechnen auf Tagesschlusskursen.');
     mountTechnical(main, sym, kit, sig);
     main.appendChild(disclaimer(sig));
   }

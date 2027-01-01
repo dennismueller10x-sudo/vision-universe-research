@@ -12,7 +12,12 @@
  * Ausgabe nur Zuordnungen (Schluessel, Namen, Boerse, Grund), keine Kurse oder Abschluesse; die Rohliste bleibt im Speicher.
  * Uebernommen wird nichts automatisch: der Vorschlag geht von Hand in scripts/firecrawl/fiscal-company-keys.json (Owner-Review).
  *
+ * Abdeckungspruefung (--alle, 23.12.2026, Vorbereitung der Europa-Kurskette ueber Fiscal prices/daily): Zieltitel sind ALLE
+ * Katalogtitel; je Titel steht im Bericht, ob der heutige companyKey (Standard oder Eintrag in fiscal-company-keys.json) im
+ * Verzeichnis steht, mit Handelsstatus und Datensaetzen (abdeckung()). Weiterhin 0 Credits, keine Kurse.
+ *
  *   FIRECRAWL_API_KEY=... node scripts/firecrawl/fiscal-key-search.mjs --report=/abs/summary.md
+ *   FIRECRAWL_API_KEY=... node scripts/firecrawl/fiscal-key-search.mjs --alle --report=/abs/abdeckung.md
  */
 import { readFileSync, existsSync, readdirSync, writeFileSync } from "node:fs";
 import { join, dirname, resolve } from "node:path";
@@ -61,6 +66,37 @@ export function matchTargets(targets, rows) {
   });
 }
 
+/** Alle Katalogtitel als Zieltitel (Abdeckungspruefung, --alle). */
+export function allTargetsOf(root) {
+  const catalog = readJSON(join(root, "discover/data/europe/catalog.json"));
+  const overrides = existsSync(join(root, KEYS_REL)) ? (readJSON(join(root, KEYS_REL)).keys || {}) : {};
+  return (catalog.securities || []).map((sec) => ({ securityId: sec.securityId, ticker: sec.ticker, name: sec.name, isin: sec.isin || null,
+    mic: (sec.listings && sec.listings[0] && sec.listings[0].mic) || String(sec.primaryListingId || "").split(":")[1] || null,
+    companyKey: companyKeyOf(sec, overrides), indexes: (sec.indexes || []).map((i) => (i && i.index) || i).filter(Boolean) }))
+    .sort((a, b) => a.ticker.localeCompare(b.ticker));
+}
+
+/** Abdeckung je Titel: steht der heutige companyKey im Verzeichnis? Ergebnis nur Schluessel, Status und Datensaetze. */
+export function abdeckung(targets, rows) {
+  const byKey = new Map(rows.filter((r) => r.companyKey).map((r) => [r.companyKey, r]));
+  return matchTargets(targets, rows).map((m) => {
+    const hit = m.companyKey ? byKey.get(m.companyKey) : null;
+    const code = !m.companyKey ? "KEY_DISABLED" : !hit ? (m.proposal ? "OTHER_KEY_PROPOSED" : "NOT_IN_DIRECTORY")
+      : String(hit.status || "").toLowerCase() === "active" || !hit.status ? "LISTED" : "LISTED_NOT_ACTIVE";
+    return { ...m, code, status: hit ? hit.status : null, datasets: hit ? hit.datasets : null, mainMic: hit ? hit.mic : null };
+  });
+}
+
+export function abdeckungMarkdown(res) {
+  const c = {}; for (const r of res.rows) c[r.code] = (c[r.code] || 0) + 1;
+  const L = ["# Fiscal-Abdeckung aller Katalogtitel (company/list, 0 Credits)", "",
+    `Seiten ${res.pages}, Verzeichniszeilen ${res.rowsTotal}. Credits laut Katalog 0, gezaehlt ${res.credits}. Titel ${res.rows.length}: ` + Object.entries(c).sort().map(([k, v]) => `${k} ${v}`).join(", "), "",
+    "| Titel | securityId | Indizes | companyKey | Ergebnis | Status | Hauptboerse | Vorschlag |", "|---|---|---|---|---|---|---|---|"];
+  for (const r of res.rows) L.push(`| ${r.ticker} | ${r.securityId} | ${(r.indexes || []).join(", ") || "–"} | ${r.companyKey || "–"} | ${r.code} | ${r.status || "–"} | ${r.mainMic || "–"} | ${r.proposal || "–"} |`);
+  L.push("", "Nur Schluessel und Verzeichnisstatus; keine Kurse oder Abschluesse.");
+  return L.join("\n") + "\n";
+}
+
 /** Zieltitel aus dem Repo-Stand (ohne Anbieter). */
 export function targetsOf(root) {
   const catalog = readJSON(join(root, "discover/data/europe/catalog.json"));
@@ -97,8 +133,9 @@ export function markdown(res) {
 async function main() {
   const arg = (n, d) => { const a = process.argv.find((x) => x.startsWith(`--${n}=`)); return a ? a.slice(n.length + 3) : d; };
   const root = resolve(arg("root", ROOT));
-  const targets = targetsOf(root);
-  if (process.argv.includes("--dry-run")) { console.log(`Schluesselsuche: ${targets.length} Zieltitel, 0 Credits geplant.`); return; }
+  const alle = process.argv.includes("--alle");
+  const targets = alle ? allTargetsOf(root) : targetsOf(root);
+  if (process.argv.includes("--dry-run")) { console.log(`${alle ? "Abdeckung" : "Schluesselsuche"}: ${targets.length} Zieltitel, 0 Credits geplant.`); return; }
   const key = process.env.FIRECRAWL_API_KEY; if (!key) throw Error("FIRECRAWL_API_KEY fehlt");
   const { callFiscal } = await import("./fiscal-sample-test.mjs");
   const ledger = { budget: 0, used: 0, calls: 0, fatal: null, pauseMs: Number(process.env.FISCAL_PAUSE_MS || 1100) };
@@ -113,6 +150,13 @@ async function main() {
     console.log(`Seite ${page}: ${data.length} Zeilen`);
     const pg = b.pagination || {};
     if (!data.length || pg.hasNextPage === false || (pg.totalPages && page >= pg.totalPages)) break;
+  }
+  if (alle) {
+    const md = abdeckungMarkdown({ pages, rowsTotal: rows.length, credits: ledger.used, rows: abdeckung(targets, rows) });
+    if (arg("report")) writeFileSync(resolve(arg("report")), md);
+    console.log(md);
+    if (ledger.fatal) process.exitCode = 2;
+    return;
   }
   const matches = matchTargets(targets, rows);
   const res = { pages, rows: rows.length, withIsin: rows.filter((r) => r.isin).length, credits: ledger.used, matches };

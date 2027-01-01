@@ -24,6 +24,8 @@ const require = createRequire(import.meta.url);
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const MP = require(join(root, "quant/engines/multi-asset/market-pulse.js"));
 const Identity = require(join(root, "core/identity.js")); // eine Identitaetsregel (ADR-001)
+const EodGate = require(join(root, "quant/engines/market-eod-gate.js"));
+const CALENDAR = JSON.parse(readFileSync(join(root, "quant/config/market-calendar.json"), "utf8"));
 const args = new Set(process.argv.slice(2));
 const read = (p) => JSON.parse(readFileSync(join(root, p), "utf8"));
 const CFG = read("quant/config/market-pulse.json");
@@ -210,7 +212,8 @@ export const MOVERS_METHOD_VERSION = "movers-eod-1.0.0";
 function seriesPoints(securityId) {
   const p = join(root, "quant/data/market/discover-series", securityId + ".json");
   if (!existsSync(p)) return null;
-  try { return JSON.parse(readFileSync(p, "utf8")).points || null; } catch { return null; }
+  /* Keine Sitzung an handelsfreien XNYS-Tagen (Regel in quant/engines/market-eod-gate.js; 25.12.2026). */
+  try { const pts = JSON.parse(readFileSync(p, "utf8")).points; return pts ? EodGate.dropClosedDays(pts, CALENDAR, "XNYS").points : null; } catch { return null; }
 }
 
 /** Die beiden letzten Punkte einer Reihe, nur wenn sie genau die Sitzung und die Vorsitzung sind. */

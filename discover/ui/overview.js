@@ -29,12 +29,19 @@
     var F = global.VUFx && global.VUFx.Format;
     return F && F.formatCompact ? F.formatCompact(v, cur || "USD", { numberLocale: "de-DE" }) : num(v, 0);
   }
-  /* Europa (Owner 19.12.2026): Beträge in der Berichtswährung der Fundamentaldaten, sonst in der Börsenwährung; US wie bisher in Dollar. */
-  function cur(d) { return d && d.region === "EUROPE" ? (d.fundamentals && d.fundamentals.currency) || d.currency || "EUR" : "USD"; }
+  /* Europa (Owner 19.12.2026): Beträge in der Berichtswährung der Fundamentaldaten, sonst in der Börsenwährung. Auch US-gelistete
+     Firmen berichten in anderer Währung (TSMC TWD, Novo Nordisk DKK): die Einheit der Umsatzreihe; Kurs und Börsenwert bleiben in Dollar. */
+  function cur(d) {
+    var f = (d && d.fundamentals) || {}, g = (d && d.geschaeftszahlen) || {};
+    return d && d.region === "EUROPE" ? f.currency || d.currency || "EUR" : (f.units && f.units.revenue) || g.berichtswaehrung || "USD";
+  }
+  /* „in 12 Monaten“ nur, wenn es zwölf Monate sind; bei Jahreswerten das Geschäftsjahr. */
+  function zeitraum(g) { return g.basis === "FY" ? " im GJ" + (g.zeitraum && g.zeitraum.fy ? " " + g.zeitraum.fy : "") : " in 12 Monaten"; }
+  function kursCur(d) { return d && d.region === "EUROPE" ? cur(d) : "USD"; }
   /* Börsenwert (Europa 20.12.2026): steht in der Kurswährung (marketCap.currency, z. B. GBP bei AstraZeneca mit Bericht in USD),
      angezeigt in Euro, wenn der Kurs des Stichtags vorliegt; sonst in der Kurswährung. US: wie bisher. */
   function boersenwert(mc, d) {
-    var L = global.VUFx && global.VUFx.layer, from = mc.currency || cur(d), when = (d.fundamentals && d.fundamentals.asOf) || d.asOf || null;
+    var L = global.VUFx && global.VUFx.layer, from = mc.currency || kursCur(d), when = (d.fundamentals && d.fundamentals.asOf) || d.asOf || null;
     if (d && d.region === "EUROPE" && L && L.money && when && from !== "EUR") {
       var m = L.money(mc.value, from, when, "MARKET_PRICE", { displayCurrency: "EUR" });
       if (m && m.conversionAvailable && m.display && isNum(m.display.value)) return usd(m.display.value, "EUR");
@@ -42,8 +49,8 @@
     return usd(mc.value, from);
   }
   /* Zeichen der Währung aus dem zentralen Formatter (kein fest verdrahtetes Symbol); ohne ihn der Code. */
-  function sym(d) {
-    var c = cur(d), F = global.VUFx && global.VUFx.Format;
+  function sym(d, kurs) {
+    var c = kurs ? kursCur(d) : cur(d), F = global.VUFx && global.VUFx.Format;
     var t = F && F.formatPrice ? String(F.formatPrice(1, c, { numberLocale: "de-DE" }) || "").replace(/[\d.,\s\u00a0-]/g, "") : "";
     return t || c;
   }
@@ -133,15 +140,25 @@
     var g = by.growth, p = by.profitability;
     if (!g || !p || !F_GROW[g.grade] || !F_PROF[p.grade]) return null;
     var rank = { strong: 2, mid: 1, weak: 0 }, kg = F_GRADE[g.grade], kp = F_GRADE[p.grade], worse = rank[kg] <= rank[kp] ? g : p;
-    return { text: F_GROW[g.grade] + " und " + F_PROF[p.grade], kind: F_GRADE[worse.grade], label: worse.grade };
+    /* Die Stufe der Marge gilt für das letzte Geschäftsjahr. Haben die jüngsten zwölf Monate das andere Vorzeichen, sagt der Satz beides
+       mit Zeitraum („machte im Geschäftsjahr 2025 Verlust, zuletzt mit Gewinn“); die Stufe bleibt. */
+    var z = d.geschaeftszahlen, prof = F_PROF[p.grade], jahr = (p.evidence && p.evidence.periodEnd && p.evidence.periodEnd.fy) || d.fundamentals.latestFiscalYear;
+    if (z && z.status === "CALCULATED" && z.basis === "TTM" && typeof z.marge === "number" && typeof p.value === "number" && z.marge * p.value < 0)
+      prof = prof.replace(/^(?:verdient|macht) /, function (w) { return w.trim() + "e im " + (jahr ? "Geschäftsjahr " + jahr : "letzten Geschäftsjahr") + " "; }) + ", zuletzt mit " + (z.marge > 0 ? "Gewinn" : "Verlust");
+    return { text: F_GROW[g.grade] + " und " + prof, kind: F_GRADE[worse.grade], label: worse.grade };
+  }
+  /* Das Wort („Wächst“) stammt aus dem Schnitt über mehrere Jahre, die jüngste Veränderung steht getrennt daneben. */
+  function wachstumsSatz(c, h, g) {
+    var y = h && h.years, lang = c && isNum(c.value) && y > 1 ? "Umsatz " + pctFromRatio(c.value, 0) + " pro Jahr über " + y + " Jahre" : "", neu = isNum(g.umsatzWachstum) ? pctFromRatio(g.umsatzWachstum, 0) + zeitraum(g) : "";
+    return lang || neu ? " · " + (lang ? lang + (neu ? ", zuletzt " + neu : "") : "Umsatz " + neu) : "";
   }
   /** Auf einen Blick: drei Urteile Geschäft / Bewertung / Kurs (tippbar → Perspektive Zahlen bzw. Chart). */
   function blick(d) {
     var f = d.fundamentals || {}, g = d.geschaeftszahlen || {}, rows = [], t = encodeURIComponent(d.symbol);
     var growth = f.health && (f.health.categories || []).filter(function (c) { return c.id === "growth"; })[0];
     var bz = businessVerdict(d);
-    if (bz) rows.push(["fundamental", "Geschäft", bz.kind, bz.label, bz.text + (isNum(g.umsatzWachstum) ? " · Umsatz " + pctFromRatio(g.umsatzWachstum, 0) + " in 12 Monaten" : ""), "/fundamental/#/" + t]);
-    else if (growth) rows.push(["fundamental", "Geschäft", gradeKind(growth.grade), growth.grade, isNum(g.umsatzWachstum) ? "Umsatz " + pctFromRatio(g.umsatzWachstum, 0) + " in 12 Monaten" : growth.detail, "/fundamental/#/" + t]);
+    if (bz) rows.push(["fundamental", "Geschäft", bz.kind, bz.label, bz.text + wachstumsSatz(growth, f.health.horizon, g), "/fundamental/#/" + t]);
+    else if (growth) rows.push(["fundamental", "Geschäft", gradeKind(growth.grade), growth.grade, isNum(g.umsatzWachstum) ? "Umsatz " + pctFromRatio(g.umsatzWachstum, 0) + zeitraum(g) : growth.detail, "/fundamental/#/" + t]);
     var b = bewertungsUrteil(f.valuation);
     if (b) rows.push(["fundamental", "Bewertung", b[0], b[1], "KGV " + num(f.valuation.pe && f.valuation.pe.value, 1) + " · Markt " + num(f.valuation.relative.peMedian, 1), "/fundamental/#/" + t]);
     var k = kursUrteil(d.metrics && d.metrics.return1M);
@@ -224,14 +241,14 @@
       U().tile("Börsenwert", v.marketCap && isNum(v.marketCap.value) ? boersenwert(v.marketCap, d) : "–", "Kurs × Aktien"),
       U().tile("Kurs-Umsatz (KUV)", v.ps && isNum(v.ps.value) ? num(v.ps.value, 1) : "–", isNum(ctx.psMedian) ? "Markt: " + num(ctx.psMedian, 1) : ""),
       U().tile("Gewinnrendite", pe > 0 ? num(100 / pe, 1) + " %" : "–", "1 / KGV"),
-      U().tile("Free-Cashflow-Rendite", v.fcfYield && isNum(v.fcfYield.value) ? num(v.fcfYield.value * 100, 1) + " %" : "–", "Cash je 100 " + sym(d) + " Börsenwert")
+      U().tile("Free-Cashflow-Rendite", v.fcfYield && isNum(v.fcfYield.value) ? num(v.fcfYield.value * 100, 1) + " %" : "–", "Cash je 100 " + sym(d, true) + " Börsenwert")
     ];
     var name = d.companyName || d.symbol;
     return '<section class="dv3-sec dv2-stock-valuation" data-sec="teuer">' + U().sect("Ist " + name + " teuer?") +
       '<div class="vu-box dv3-teuer"><div class="dv3-teuer-h"><b>Kurs-Gewinn-Verhältnis</b>' + U().verdict(u[0], u[1]) + "</div>" +
       '<div class="dv3-kgv"><span>' + esc(name) + '</span><div class="vu-meter"><i style="--v:' + (pe / mx * 100).toFixed(0) + '"></i></div><span class="vu-num">' + num(pe, 1) + "</span>" +
       (isNum(med) ? '<span class="vu-mu">Markt</span><div class="vu-meter dv3-markt"><i style="--v:' + (med / mx * 100).toFixed(0) + '"></i></div><span class="vu-num vu-mu">' + num(med, 1) + "</span>" : "") + "</div>" +
-      '<div style="margin-top:12px">' + U().help("KGV " + num(pe, 1) + ": Du zahlst " + num(pe, 2) + " " + sym(d) + " für 1 " + sym(d) + " Jahresgewinn. Höher heißt: Im Kurs steckt mehr Erwartung.") + "</div></div>" +
+      '<div style="margin-top:12px">' + U().help("KGV " + num(pe, 1) + ": Du zahlst " + num(pe, 2) + " " + sym(d, true) + " für 1 " + sym(d, true) + " Jahresgewinn. Höher heißt: Im Kurs steckt mehr Erwartung.") + "</div></div>" +
       '<div class="vu-grid dv2-valuation-components" style="margin-top:10px">' + tiles.join("") + "</div></section>";
   }
   /** Was dafür spricht, was dagegen (Einordnung, 3 + 2) */
@@ -564,6 +581,6 @@
   }
 
   D.Overview = Object.freeze({ render: render, kursUrteil: kursUrteil, bewertungsUrteil: bewertungsUrteil, gradeKind: gradeKind, titleCase: titleCase,
-    hochUrteil: hochUrteil, businessVerdict: businessVerdict, F_GRADE: F_GRADE, F_GROW: F_GROW, F_PROF: F_PROF, story: story, kapitelListe: kapitelListe, etiketten: etiketten, reiheAusAdresse: reiheAusAdresse });
+    hochUrteil: hochUrteil, businessVerdict: businessVerdict, F_GRADE: F_GRADE, F_GROW: F_GROW, F_PROF: F_PROF, story: story, kapitelListe: kapitelListe, etiketten: etiketten, reiheAusAdresse: reiheAusAdresse, cur: cur, kursCur: kursCur, wachstumsSatz: wachstumsSatz });
   if (typeof module === "object" && module.exports) module.exports = D.Overview;
 })(typeof globalThis !== "undefined" ? globalThis : this);

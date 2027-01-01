@@ -3,8 +3,8 @@
  "methodologyVersion": "vu-factor-evidence-2.0.0",
  "derivedFrom": "quant-v2.5.0",
  "changeMethodologyVersion": "vu-change-1.0.0",
- "generatedAt": "2026-12-23T07:08:23.000Z",
- "asOf": "2026-12-22",
+ "generatedAt": "2027-01-01T08:20:52.000Z",
+ "asOf": "2026-12-31",
  "publication": {
   "compositeAllowed": false,
   "rankingAllowed": false,
@@ -33,51 +33,51 @@
   "version": "factor-band-2.0.0",
   "basis": "RELATIVE_POSITION",
   "universe": {
-   "quality": 3956,
-   "growth": 3213,
-   "momentum": 4753,
-   "value": 2727,
-   "profitability": 2403,
+   "quality": 3944,
+   "growth": 3207,
+   "momentum": 4742,
+   "value": 2725,
+   "profitability": 2398,
    "revisions": 0,
-   "risk": 4753
+   "risk": 4742
   },
   "scoreCuts": {
    "quality": {
-    "VERY_STRONG": 66.84,
-    "STRONG": 59.44,
-    "NEUTRAL": 49.34,
-    "WEAK": 41.75
+    "VERY_STRONG": 66.8,
+    "STRONG": 59.47,
+    "NEUTRAL": 49.31,
+    "WEAK": 41.72
    },
    "growth": {
-    "VERY_STRONG": 75.41,
-    "STRONG": 64.12,
-    "NEUTRAL": 46.89,
-    "WEAK": 36.56
+    "VERY_STRONG": 75.32,
+    "STRONG": 64.13,
+    "NEUTRAL": 46.86,
+    "WEAK": 36.6
    },
    "momentum": {
-    "VERY_STRONG": 83.49,
-    "STRONG": 71.3,
-    "NEUTRAL": 48.92,
-    "WEAK": 30.96
+    "VERY_STRONG": 83.07,
+    "STRONG": 71.1,
+    "NEUTRAL": 49.13,
+    "WEAK": 31.37
    },
    "value": {
-    "VERY_STRONG": 77.22,
-    "STRONG": 66.02,
-    "NEUTRAL": 48.85,
-    "WEAK": 37.53
+    "VERY_STRONG": 77.15,
+    "STRONG": 65.98,
+    "NEUTRAL": 48.87,
+    "WEAK": 37.5
    },
    "profitability": {
-    "VERY_STRONG": 81.54,
-    "STRONG": 68.02,
-    "NEUTRAL": 49.33,
-    "WEAK": 36.89
+    "VERY_STRONG": 81.62,
+    "STRONG": 68.22,
+    "NEUTRAL": 49.34,
+    "WEAK": 36.99
    },
    "revisions": null,
    "risk": {
-    "VERY_STRONG": 85.43,
-    "STRONG": 72.16,
-    "NEUTRAL": 48.53,
-    "WEAK": 30.24
+    "VERY_STRONG": 85.44,
+    "STRONG": 72.04,
+    "NEUTRAL": 48.64,
+    "WEAK": 30.13
    }
   },
   "minimumUniverse": 100,
@@ -817,36 +817,35 @@
    "2026-12-17",
    "2026-12-18",
    "2026-12-21",
-   "2026-12-22"
+   "2026-12-22",
+   "2026-12-23",
+   "2026-12-24",
+   "2026-12-28",
+   "2026-12-29",
+   "2026-12-30",
+   "2026-12-31"
   ],
   "velocityWindowDays": 30,
   "velocityToleranceDays": 10,
   "scoreMomentumOpen": true,
-  "recomputationDrift": {
-   "asOf": "2026-12-22",
-   "publishedHash": "4ba195ca41b4103c",
-   "recomputedHash": "1b34b79b7baac100",
-   "rowsDiffering": 4563,
-   "rowsTotal": 5667,
-   "note": "Die veroeffentlichte Beobachtung bleibt unveraendert. Sie wurde an diesem Stichtag veroeffentlicht und wird nicht durch eine heutige Neuberechnung ersetzt."
-  }
+  "recomputationDrift": null
  },
  "scope": "CANONICAL_PRODUCT_UNIVERSE",
  "source": {
   "priceFactors": {
    "engine": "market-factors-1.0.0",
-   "generatedAt": "2026-12-22T23:31:28.314Z",
-   "securities": 5670,
+   "generatedAt": "2026-12-31T23:32:26.872Z",
+   "securities": 5653,
    "benchmark": {
     "id": "SPY",
-    "bars": 8533,
-    "last": "2026-12-22",
+    "bars": 8539,
+    "last": "2026-12-31",
     "returnBasis": "SPLIT_ADJUSTED_PRICE",
     "priceSource": "RECONSTRUCTED_FROM_SPLIT_FACTOR",
     "adjustmentStatus": "adjusted",
     "adjustmentClaim": null,
     "maxLagSessions": 1,
-    "newestSecurityDate": "2026-12-22",
+    "newestSecurityDate": "2026-12-31",
     "lagBehindNewestSessions": 0,
     "securitiesWithoutRelativeStrength": 0,
     "state": "CURRENT"
@@ -854,20 +853,20 @@
   },
   "fundamentals": {
    "schema": "vu-consumer-fundamentals-1.0.0",
-   "issuersRead": 5082
+   "issuersRead": 5066
   },
   "peerTaxonomy": {
    "version": "sic-peer-taxonomy-1.0.0",
-   "rows": 5364,
+   "rows": 5347,
    "snapshotMode": "CURRENT_ONLY"
   },
   "quotes": {
    "source": "technical-product-artifact-1.0.0",
-   "tickers": 5733
+   "tickers": 5707
   },
   "productUniverse": {
    "file": "quant/data/market/security-master/eligibility.json",
-   "sha256": "af286b7463849b04f45ff6efe84bcc33eb1c5d01247b6ccd5e43b76e71f0eabb"
+   "sha256": "3b33e698ea155a829251c90908564ccfb62830aa9cd7cbf9c772f195d69646e7"
   }
  },
  "notAnEquityListing": {
@@ -887,119 +886,119 @@
   ]
  },
  "counts": {
-  "productUniverse": 5738,
-  "priceFactorSecurities": 5670,
-  "priceFactorRowsOutsideProductUniverse": 19,
+  "productUniverse": 5718,
+  "priceFactorSecurities": 5653,
+  "priceFactorRowsOutsideProductUniverse": 17,
   "notAnEquityListing": 3,
   "identityQuarantined": 16,
-  "published": 5667,
-  "withFundamentals": 5222,
-  "withMarketCap": 3863,
-  "quotesFromPublishedSeries": 412,
-  "withMarketCapFromPublishedSeries": 177
+  "published": 5650,
+  "withFundamentals": 5206,
+  "withMarketCap": 3852,
+  "quotesFromPublishedSeries": 407,
+  "withMarketCapFromPublishedSeries": 173
  },
  "factorStates": {
   "quality": {
-   "AVAILABLE": 3956,
+   "AVAILABLE": 3944,
    "UNAVAILABLE": 1040,
-   "NOT_APPLICABLE": 671
+   "NOT_APPLICABLE": 666
   },
   "growth": {
-   "AVAILABLE": 3213,
-   "UNAVAILABLE": 1783,
-   "NOT_APPLICABLE": 671
+   "AVAILABLE": 3207,
+   "UNAVAILABLE": 1777,
+   "NOT_APPLICABLE": 666
   },
   "momentum": {
-   "AVAILABLE": 4753,
-   "UNAVAILABLE": 243,
-   "NOT_APPLICABLE": 671
+   "AVAILABLE": 4742,
+   "UNAVAILABLE": 242,
+   "NOT_APPLICABLE": 666
   },
   "value": {
-   "AVAILABLE": 2727,
-   "UNAVAILABLE": 2269,
-   "NOT_APPLICABLE": 671
+   "AVAILABLE": 2725,
+   "UNAVAILABLE": 2259,
+   "NOT_APPLICABLE": 666
   },
   "profitability": {
-   "AVAILABLE": 2403,
-   "UNAVAILABLE": 2593,
-   "NOT_APPLICABLE": 671
+   "AVAILABLE": 2398,
+   "UNAVAILABLE": 2586,
+   "NOT_APPLICABLE": 666
   },
   "revisions": {
    "AVAILABLE": 0,
-   "UNAVAILABLE": 5667,
+   "UNAVAILABLE": 5650,
    "NOT_APPLICABLE": 0
   },
   "risk": {
-   "AVAILABLE": 4753,
-   "UNAVAILABLE": 243,
-   "NOT_APPLICABLE": 671
+   "AVAILABLE": 4742,
+   "UNAVAILABLE": 242,
+   "NOT_APPLICABLE": 666
   }
  },
  "reasonCounts": {
-  "BLOCKED_EXTERNAL": 5667,
-  "INSUFFICIENT_COMPONENTS": 3141,
-  "INSUFFICIENT_WEIGHTED_COVERAGE": 1670,
-  "REPORTING_CURRENCY_NOT_LISTING_CURRENCY": 354,
+  "BLOCKED_EXTERNAL": 5650,
+  "INSUFFICIENT_COMPONENTS": 3110,
+  "INSUFFICIENT_WEIGHTED_COVERAGE": 1675,
+  "REPORTING_CURRENCY_NOT_LISTING_CURRENCY": 356,
   "INPUT_NOT_MATERIALIZED": 2855,
-  "NOT_IN_COMMON_STOCK_RANKING": 4026,
-  "SHARE_COUNT_NOT_ATTRIBUTABLE_TO_LISTING": 141,
-  "MANDATORY_COMPONENT_MISSING": 8,
+  "NOT_IN_COMMON_STOCK_RANKING": 3996,
+  "SHARE_COUNT_NOT_ATTRIBUTABLE_TO_LISTING": 139,
+  "MANDATORY_COMPONENT_MISSING": 9,
   "SHARE_COUNT_SCALE_SUSPECT": 2
  },
  "componentCoverage": {
-  "quality:accrualRatio": 3082,
-  "quality:netDebtToAssets": 2076,
-  "quality:equityToAssets": 4082,
-  "quality:positiveFcfYears": 3359,
-  "quality:operatingMarginDrawdown": 3302,
-  "growth:revenueCagr3y": 3757,
-  "growth:epsCagr3y": 1918,
-  "growth:fcfCagr3y": 1876,
-  "growth:revenueGrowthTtmYoy": 3095,
-  "growth:operatingMarginExpansion3y": 3321,
-  "growth:revenueGrowthAcceleration": 3980,
-  "momentum:priceReturn12m1m": 4753,
-  "momentum:priceReturn6m": 4926,
-  "momentum:priceReturn3m": 4995,
-  "momentum:distanceTo52wHigh": 4753,
-  "momentum:distanceToSma200": 4814,
-  "value:fcfYield": 2096,
-  "value:earningsYield": 2666,
-  "value:ebitdaYield": 1120,
+  "quality:accrualRatio": 3075,
+  "quality:netDebtToAssets": 2072,
+  "quality:equityToAssets": 4073,
+  "quality:positiveFcfYears": 3353,
+  "quality:operatingMarginDrawdown": 3295,
+  "growth:revenueCagr3y": 3748,
+  "growth:epsCagr3y": 1914,
+  "growth:fcfCagr3y": 1875,
+  "growth:revenueGrowthTtmYoy": 3087,
+  "growth:operatingMarginExpansion3y": 3314,
+  "growth:revenueGrowthAcceleration": 3969,
+  "momentum:priceReturn12m1m": 4742,
+  "momentum:priceReturn6m": 4918,
+  "momentum:priceReturn3m": 4982,
+  "momentum:distanceTo52wHigh": 4743,
+  "momentum:distanceToSma200": 4811,
+  "value:fcfYield": 2094,
+  "value:earningsYield": 2662,
+  "value:ebitdaYield": 1119,
   "value:salesYield": 1163,
-  "value:bookToMarket": 3141,
+  "value:bookToMarket": 3134,
   "profitability:roicTtm": 680,
-  "profitability:roicMedian3y": 822,
+  "profitability:roicMedian3y": 824,
   "profitability:grossProfitabilityTtm": 1903,
-  "profitability:operatingMarginTtm": 2468,
-  "profitability:fcfMarginTtm": 2293,
-  "profitability:roaTtm": 3102,
-  "risk:realizedVolatility252d": 4753,
-  "risk:downsideVolatility252d": 4755,
-  "risk:maxDrawdown252d": 4753,
-  "risk:beta252d": 4763,
-  "INDUSTRY:quality:equityToAssets": 724,
-  "INDUSTRY:quality:roaStability5y": 679,
-  "INDUSTRY:quality:positiveEarningsYears": 685,
-  "INDUSTRY:quality:dividendCoverageByOcf": 390,
-  "INDUSTRY:value:bookToMarket": 564,
-  "INDUSTRY:value:earningsYield": 534,
-  "INDUSTRY:value:pretaxEarningsYield": 406,
-  "INDUSTRY:value:dividendYield": 377,
-  "INDUSTRY:profitability:roaTtm": 614,
-  "INDUSTRY:profitability:roeTtm": 497,
+  "profitability:operatingMarginTtm": 2466,
+  "profitability:fcfMarginTtm": 2289,
+  "profitability:roaTtm": 3094,
+  "risk:realizedVolatility252d": 4742,
+  "risk:downsideVolatility252d": 4742,
+  "risk:maxDrawdown252d": 4743,
+  "risk:beta252d": 4754,
+  "INDUSTRY:quality:equityToAssets": 719,
+  "INDUSTRY:quality:roaStability5y": 674,
+  "INDUSTRY:quality:positiveEarningsYears": 680,
+  "INDUSTRY:quality:dividendCoverageByOcf": 410,
+  "INDUSTRY:value:bookToMarket": 561,
+  "INDUSTRY:value:earningsYield": 531,
+  "INDUSTRY:value:pretaxEarningsYield": 405,
+  "INDUSTRY:value:dividendYield": 393,
+  "INDUSTRY:profitability:roaTtm": 611,
+  "INDUSTRY:profitability:roeTtm": 496,
   "INDUSTRY:profitability:netMarginTtm": 97,
-  "INDUSTRY:profitability:roaMedian3y": 692,
-  "INDUSTRY:profitability:pretaxRoaTtm": 382,
-  "INDUSTRY:value:cashFlowYield": 96,
-  "INDUSTRY:profitability:cashReturnOnAssets": 106,
-  "INDUSTRY:profitability:ocfMarginTtm": 87
+  "INDUSTRY:profitability:roaMedian3y": 687,
+  "INDUSTRY:profitability:pretaxRoaTtm": 381,
+  "INDUSTRY:value:cashFlowYield": 94,
+  "INDUSTRY:profitability:cashReturnOnAssets": 104,
+  "INDUSTRY:profitability:ocfMarginTtm": 86
  },
  "shards": 632,
  "screening": {
   "schemaVersion": "factor-evidence-screening-1.0.0",
   "namespace": "quantV2.factorEvidence",
-  "rows": 5667,
+  "rows": 5650,
   "fields": [
    "quantV2.factorEvidence.quality",
    "quantV2.factorEvidence.growth",
@@ -1015,15 +1014,15 @@
   {
    "id": "COMPONENT_INPUT_NARROW",
    "blocks": [
-    "INDUSTRY:profitability:cashReturnOnAssets (106)",
+    "INDUSTRY:profitability:cashReturnOnAssets (104)",
     "INDUSTRY:profitability:netMarginTtm (97)",
-    "INDUSTRY:profitability:ocfMarginTtm (87)",
-    "INDUSTRY:profitability:pretaxRoaTtm (382)",
-    "INDUSTRY:profitability:roeTtm (497)",
-    "INDUSTRY:quality:dividendCoverageByOcf (390)",
-    "INDUSTRY:value:cashFlowYield (96)",
-    "INDUSTRY:value:dividendYield (377)",
-    "INDUSTRY:value:pretaxEarningsYield (406)"
+    "INDUSTRY:profitability:ocfMarginTtm (86)",
+    "INDUSTRY:profitability:pretaxRoaTtm (381)",
+    "INDUSTRY:profitability:roeTtm (496)",
+    "INDUSTRY:quality:dividendCoverageByOcf (410)",
+    "INDUSTRY:value:cashFlowYield (94)",
+    "INDUSTRY:value:dividendYield (393)",
+    "INDUSTRY:value:pretaxEarningsYield (405)"
    ],
    "owner": "the artifact that feeds the component",
    "detail": "Diese Komponenten sind offen, decken aber weniger als 10 % der bewerteten Titel ab. Sie tragen ihren Faktor nicht allein."
@@ -1053,14 +1052,14 @@
   }
  ],
  "gapCounts": {
-  "SHARE_COUNT_CONCEPT_KNOWN": 4660,
-  "REPORTING_CURRENCY_NOT_LISTING_CURRENCY": 494,
-  "IDENTITY_UNRESOLVED": 308,
-  "SHARE_COUNT_NOT_ATTRIBUTABLE_TO_LISTING": 242,
-  "FUNDAMENTALS_DOCUMENT_MISSING": 137,
+  "SHARE_COUNT_CONCEPT_KNOWN": 4647,
+  "REPORTING_CURRENCY_NOT_LISTING_CURRENCY": 493,
+  "IDENTITY_UNRESOLVED": 306,
+  "SHARE_COUNT_NOT_ATTRIBUTABLE_TO_LISTING": 241,
+  "FUNDAMENTALS_DOCUMENT_MISSING": 138,
   "SHARE_COUNT_SCALE_SUSPECT": 4,
   "NOT_AN_EQUITY_LISTING:PREFERRED": 3
  },
- "runtimeMs": 28284,
- "contentHash": "5499965f854ebd6e"
+ "runtimeMs": 17915,
+ "contentHash": "455cd8019def5752"
 }

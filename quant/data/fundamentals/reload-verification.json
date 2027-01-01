@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-23T06:30:22+00:00",
+  "generated_at_utc": "2027-01-01T06:25:27+00:00",
   "versions": {
     "normalization_schema": "1.0.0",
     "normalization_logic": "1.20.0",
@@ -9,136 +9,83 @@
     "quality_rules": "1.1.0",
     "metric_registry": {
       "schema_version": 1,
-      "mapping_version": "1.12.0"
+      "mapping_version": "1.13.0"
     }
   },
   "note": "Zurueckgeladene Objekte als eigener Faktenspeicher gelesen, kanonisch abgeleitet und mit dem lokalen Stand verglichen. Netzwerkzugriff war waehrend des Vergleichs gesperrt.",
   "RELOAD_WITHOUT_SEC_REFETCH": "PASS",
-  "requested": 7,
-  "passed": 7,
+  "requested": 4,
+  "passed": 4,
   "networkBlocked": true,
   "results": [
     {
-      "cik": "0000357294",
+      "cik": "0000016859",
       "localPresent": true,
       "reloadPresent": true,
       "documentsIdentical": true,
-      "canonicalFacts": 546,
+      "canonicalFacts": 61,
       "canonicalFactsIdentical": true,
       "currencies": [
-        "USD"
+        "CAD"
       ],
-      "annualPeriods": 19,
-      "quarterlyPeriods": 68,
-      "restated": 44,
+      "annualPeriods": 12,
+      "quarterlyPeriods": 12,
+      "restated": 14,
       "everyFactHasFilingAndAccession": true,
       "normalizationLogic": "1.20.0",
       "empty": false,
       "pass": true
     },
     {
-      "cik": "0000723531",
+      "cik": "0000096536",
       "localPresent": true,
       "reloadPresent": true,
       "documentsIdentical": true,
-      "canonicalFacts": 1068,
-      "canonicalFactsIdentical": true,
-      "currencies": [
-        "USD"
-      ],
-      "annualPeriods": 21,
-      "quarterlyPeriods": 76,
-      "restated": 167,
-      "everyFactHasFilingAndAccession": true,
-      "normalizationLogic": "1.20.0",
-      "empty": false,
-      "pass": true
-    },
-    {
-      "cik": "0001023994",
-      "localPresent": true,
-      "reloadPresent": true,
-      "documentsIdentical": true,
-      "canonicalFacts": 891,
+      "canonicalFacts": 711,
       "canonicalFactsIdentical": true,
       "currencies": [
         "USD"
       ],
       "annualPeriods": 17,
-      "quarterlyPeriods": 62,
-      "restated": 182,
+      "quarterlyPeriods": 63,
+      "restated": 31,
       "everyFactHasFilingAndAccession": true,
       "normalizationLogic": "1.20.0",
       "empty": false,
       "pass": true
     },
     {
-      "cik": "0001170010",
+      "cik": "0001758530",
       "localPresent": true,
       "reloadPresent": true,
       "documentsIdentical": true,
-      "canonicalFacts": 1061,
+      "canonicalFacts": 33,
       "canonicalFactsIdentical": true,
       "currencies": [
-        "USD"
+        "CNY"
       ],
-      "annualPeriods": 20,
-      "quarterlyPeriods": 72,
-      "restated": 146,
+      "annualPeriods": 10,
+      "quarterlyPeriods": 10,
+      "restated": 8,
       "everyFactHasFilingAndAccession": true,
       "normalizationLogic": "1.20.0",
       "empty": false,
       "pass": true
     },
     {
-      "cik": "0001358190",
+      "cik": "0001809691",
       "localPresent": true,
       "reloadPresent": true,
       "documentsIdentical": true,
-      "canonicalFacts": 968,
+      "canonicalFacts": 15,
       "canonicalFactsIdentical": true,
       "currencies": [
+        "HKD",
         "USD"
       ],
-      "annualPeriods": 19,
-      "quarterlyPeriods": 67,
-      "restated": 89,
-      "everyFactHasFilingAndAccession": true,
-      "normalizationLogic": "1.20.0",
-      "empty": false,
-      "pass": true
-    },
-    {
-      "cik": "0001842556",
-      "localPresent": true,
-      "reloadPresent": true,
-      "documentsIdentical": true,
-      "canonicalFacts": 348,
-      "canonicalFactsIdentical": true,
-      "currencies": [
-        "USD"
-      ],
-      "annualPeriods": 7,
-      "quarterlyPeriods": 24,
-      "restated": 131,
-      "everyFactHasFilingAndAccession": true,
-      "normalizationLogic": "1.20.0",
-      "empty": false,
-      "pass": true
-    },
-    {
-      "cik": "0001844450",
-      "localPresent": true,
-      "reloadPresent": true,
-      "documentsIdentical": true,
-      "canonicalFacts": 7,
-      "canonicalFactsIdentical": true,
-      "currencies": [
-        "USD"
-      ],
-      "annualPeriods": 4,
-      "quarterlyPeriods": 4,
-      "restated": 0,
+      "annualPeriods": 6,
+      "quarterlyPeriods": 7,
+      "restated": 4,
       "everyFactHasFilingAndAccession": true,
       "normalizationLogic": "1.20.0",
       "empty": false,

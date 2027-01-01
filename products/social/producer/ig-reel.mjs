@@ -10,6 +10,7 @@
    Veroeffentlicht wird ausschliesslich dort, durch den Owner. Dieses Skript hat bewusst keinen publish-Befehl. */
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { supplierHits } from "../../../scripts/quality/supplier-names.mjs";
 
 export function parseArgs(argv) {
   const out = { _: [] };
@@ -28,6 +29,9 @@ export function buildRequest(cmd, args, base = "https://social.visionuniverse.de
     const caption = args["caption-file"] ? readFileSync(args["caption-file"], "utf8").replace(/\s+$/, "")
       : (typeof args.caption === "string" ? args.caption : "");
     if (!args["content-id"] || !args["video-url"]) throw new Error("--content-id und --video-url sind Pflicht");
+    /* Bezahlte Datenlieferanten stehen in keinem Bildtext (Owner 29.12.2026, docs/legal/WORTWAHL.md Regel 5a). */
+    const lieferanten = supplierHits(caption);
+    if (lieferanten.length) throw new Error("Bildtext nennt bezahlte Datenlieferanten beim Namen: " + lieferanten.join(", "));
     return { method: "POST", url: root + "/social/reel/prepare", body: {
       contentId: args["content-id"], videoUrl: args["video-url"], caption, shareToFeed: args.noFeed ? false : true } };
   }

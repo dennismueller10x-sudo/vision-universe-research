@@ -33,7 +33,7 @@ test("preload: kein Abruf von Lizenz, Verzeichnis oder Reihe; USD gilt als gelad
 
 test("preload rechnet wie die geholte Reihe: jeder Tag mit seinem EZB-Kurs", async () => {
   const ctx = context();
-  const layer = await ctx.VUFx.Bootstrap.boot({ license, preload: [ecb], storage: ctx.localStorage });
+  const layer = await ctx.VUFx.Bootstrap.boot({ license, preload: [ecb], defaultCurrency: "EUR", storage: ctx.localStorage });
   const rates = new Map(ecb.points);
   const r = layer.series([["2025-01-02", 100], ["2026-10-22", 100]], "USD");
   assert.equal(r.available, true);

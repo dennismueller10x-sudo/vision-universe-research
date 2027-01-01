@@ -42,6 +42,14 @@ on:
       - 'assets/product-icons.svg'
       - 'assets/theme-icons.svg'
       - 'assets/site-navigation.css'
+      - 'aktie/app.css'
+      - 'aktie/bericht.css'
+      - 'aktie/index.html'
+      - 'aktie/netz.css'
+      - 'aktie/score.css'
+      - 'assets/vu-stock-sheet.css'
+      - 'insights/artikel.json'
+      - 'aktie/reel.js'
       - 'assets/site-navigation.js'
       - 'assets/stories/**'
       - 'authoring/requests/**'
@@ -67,6 +75,10 @@ on:
       - 'scripts/supertrader/build.mjs'
       - 'products/vorsorge/**'
       - 'scripts/vorsorge/**'
+      - '.github/workflows/vorsorge-etf-welt.yml'
+      - 'scripts/ci/overlay-data-branch.mjs'
+      - 'core/health.js'
+      - 'core/registry/schedule.json'
       - 'core/identity.js'
       - 'index.html'
       - 'konto/push-settings.js'
@@ -136,7 +148,6 @@ on:
       - 'willkommen/index.html'
       - 'willkommen/app.js'
       - 'willkommen/start/**'
-      - 'scripts/home/cancel-link.mjs'
       - 'scripts/watchlist/**'
       - 'core/watchlist-view.js'
       - 'assets/watchlist-button.js'
@@ -541,7 +552,7 @@ jobs:
 
       - name: Check required markers are present
         run: |
-          grep -q '<vu-navigation></vu-navigation>' etf/index.html
+          grep -q '<vu-navigation theme-switch></vu-navigation>' etf/index.html
           grep -q '/assets/site-navigation.js' etf/index.html
           grep -q 'alt="Vision Universe"' assets/site-navigation.js
           grep -q "const ETF=" etf/index.html
@@ -636,6 +647,8 @@ jobs:
 
       - name: Run fetch-script logic unit tests (no network)
         run: python3 -m unittest products/hedgefonds/tests/test_fetch_edgar_data.py -v
+      - name: Publikationssperre und CIK-Zuordnung
+        run: python3 -m unittest products/hedgefonds/tests/test_publication_and_meta.py -v
 
   # --- landing: vormals landing-ci.yml
   landing:
@@ -827,6 +840,8 @@ jobs:
       - name: Syntax
         run: |
           node --check willkommen/app.js
+          node --check willkommen/bereich/bereiche.js
+          node --check willkommen/bereich/app.js
           node --check studio/stories/build-story.mjs
       - name: Inhalt und Seite
         run: node --test "willkommen/tests/*.test.mjs"
@@ -985,6 +1000,15 @@ jobs:
           node scripts/discover/browser-qa-direct.mjs --release "$RUNNER_TEMP/discover-release" --engine chromium --out /tmp/discover-evidence/direct || chromium_status=$?
           node scripts/discover/browser-qa-direct.mjs --release "$RUNNER_TEMP/discover-release" --engine webkit --out /tmp/discover-evidence/direct || webkit_status=$?
           test "$chromium_status" -eq 0 && test "$webkit_status" -eq 0
+      - name: Europa-Kontinuitaet auf WebKit/iPhone gegen den Release (kein Abruf endet als Seitenfehler)
+        # Monitor-Lauf 52393707855 (europe-discover, 38 Seitenfehler): Seitenwechsel mitten in site-navigation.js#warmCode.
+        # Dieselbe Pruefung wie der Monitor, lokal gegen den Release dieses PRs; ohne den Fix 11 Seitenfehler (Lauf 52496399479).
+        env:
+          NODE_PATH: /tmp/discover-qa-deps/node_modules
+        run: |
+          node scripts/ci/static-server.mjs --dir="$RUNNER_TEMP/discover-release" --port=8798 > /tmp/discover-evidence/warm-server.log 2>&1 &
+          sleep 2
+          QA_URL=http://127.0.0.1:8798 QA_ENGINE=webkit-iphone13 QA_OUT=/tmp/discover-evidence/europe-continuity node scripts/discover/europe-continuity-live-qa.mjs
       - name: Preserve screenshot and test evidence
         if: always()
         uses: actions/upload-artifact@v4

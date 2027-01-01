@@ -1,6 +1,6 @@
 {
  "version": "vorsorge-monitor-1.0.0",
- "asOf": "2026-12-21",
+ "asOf": "2026-12-31",
  "events": [
   {
    "type": "COST_CHANGE",
@@ -65,6 +65,14 @@
    "category": "PRODUCT_CHANGE"
   },
   {
+   "type": "NEW_LISTING",
+   "symbol": "AUSE",
+   "text": "AUSE ist neu im ETF-Verzeichnis.",
+   "asOf": "2026-12-31",
+   "category": "PRODUCT_CHANGE",
+   "relevance": "HIGH"
+  },
+  {
    "type": "COST_CHANGE",
    "symbol": null,
    "count": 508,
@@ -75,41 +83,57 @@
   },
   {
    "type": "REMOVED",
-   "symbol": "GMMA",
-   "text": "GMMA ist nicht mehr im Verzeichnis des Anbieters.",
-   "asOf": "2026-12-21",
+   "symbol": "CEM",
+   "text": "CEM ist nicht mehr im Verzeichnis des Anbieters.",
+   "asOf": "2026-12-31",
    "category": "PRODUCT_CHANGE",
    "relevance": "LOW"
   },
   {
    "type": "REMOVED",
-   "symbol": "IEXXF",
-   "text": "IEXXF ist nicht mehr im Verzeichnis des Anbieters.",
-   "asOf": "2026-12-21",
+   "symbol": "CTR",
+   "text": "CTR ist nicht mehr im Verzeichnis des Anbieters.",
+   "asOf": "2026-12-31",
    "category": "PRODUCT_CHANGE",
    "relevance": "LOW"
   },
   {
    "type": "REMOVED",
-   "symbol": "RKNG",
-   "text": "RKNG ist nicht mehr im Verzeichnis des Anbieters.",
-   "asOf": "2026-12-21",
+   "symbol": "HFSP",
+   "text": "HFSP ist nicht mehr im Verzeichnis des Anbieters.",
+   "asOf": "2026-12-31",
    "category": "PRODUCT_CHANGE",
    "relevance": "LOW"
   },
   {
    "type": "REMOVED",
-   "symbol": "SROI",
-   "text": "SROI ist nicht mehr im Verzeichnis des Anbieters.",
-   "asOf": "2026-12-21",
+   "symbol": "HZRZD",
+   "text": "HZRZD ist nicht mehr im Verzeichnis des Anbieters.",
+   "asOf": "2026-12-31",
    "category": "PRODUCT_CHANGE",
    "relevance": "LOW"
   },
   {
-   "type": "NEW_LISTING",
-   "symbol": "MUNLF",
-   "text": "MUNLF ist neu im ETF-Verzeichnis.",
-   "asOf": "2026-12-21",
+   "type": "REMOVED",
+   "symbol": "VBND",
+   "text": "VBND ist nicht mehr im Verzeichnis des Anbieters.",
+   "asOf": "2026-12-31",
+   "category": "PRODUCT_CHANGE",
+   "relevance": "LOW"
+  },
+  {
+   "type": "REMOVED",
+   "symbol": "VIDI",
+   "text": "VIDI ist nicht mehr im Verzeichnis des Anbieters.",
+   "asOf": "2026-12-31",
+   "category": "PRODUCT_CHANGE",
+   "relevance": "LOW"
+  },
+  {
+   "type": "REMOVED",
+   "symbol": "VUSE",
+   "text": "VUSE ist nicht mehr im Verzeichnis des Anbieters.",
+   "asOf": "2026-12-31",
    "category": "PRODUCT_CHANGE",
    "relevance": "LOW"
   }
@@ -142,37 +166,58 @@
  "rawEvents": [
   {
    "type": "NEW_LISTING",
-   "symbol": "MUNLF",
-   "text": "MUNLF ist neu im ETF-Verzeichnis.",
-   "asOf": "2026-12-21",
+   "symbol": "AUSE",
+   "text": "AUSE ist neu im ETF-Verzeichnis.",
+   "asOf": "2026-12-31",
    "category": "PRODUCT_CHANGE"
   },
   {
    "type": "REMOVED",
-   "symbol": "RKNG",
-   "text": "RKNG ist nicht mehr im Verzeichnis des Anbieters.",
-   "asOf": "2026-12-21",
+   "symbol": "HFSP",
+   "text": "HFSP ist nicht mehr im Verzeichnis des Anbieters.",
+   "asOf": "2026-12-31",
    "category": "PRODUCT_CHANGE"
   },
   {
    "type": "REMOVED",
-   "symbol": "SROI",
-   "text": "SROI ist nicht mehr im Verzeichnis des Anbieters.",
-   "asOf": "2026-12-21",
+   "symbol": "VBND",
+   "text": "VBND ist nicht mehr im Verzeichnis des Anbieters.",
+   "asOf": "2026-12-31",
    "category": "PRODUCT_CHANGE"
   },
   {
    "type": "REMOVED",
-   "symbol": "GMMA",
-   "text": "GMMA ist nicht mehr im Verzeichnis des Anbieters.",
-   "asOf": "2026-12-21",
+   "symbol": "VIDI",
+   "text": "VIDI ist nicht mehr im Verzeichnis des Anbieters.",
+   "asOf": "2026-12-31",
    "category": "PRODUCT_CHANGE"
   },
   {
    "type": "REMOVED",
-   "symbol": "IEXXF",
-   "text": "IEXXF ist nicht mehr im Verzeichnis des Anbieters.",
-   "asOf": "2026-12-21",
+   "symbol": "VUSE",
+   "text": "VUSE ist nicht mehr im Verzeichnis des Anbieters.",
+   "asOf": "2026-12-31",
+   "category": "PRODUCT_CHANGE"
+  },
+  {
+   "type": "REMOVED",
+   "symbol": "CEM",
+   "text": "CEM ist nicht mehr im Verzeichnis des Anbieters.",
+   "asOf": "2026-12-31",
+   "category": "PRODUCT_CHANGE"
+  },
+  {
+   "type": "REMOVED",
+   "symbol": "CTR",
+   "text": "CTR ist nicht mehr im Verzeichnis des Anbieters.",
+   "asOf": "2026-12-31",
+   "category": "PRODUCT_CHANGE"
+  },
+  {
+   "type": "REMOVED",
+   "symbol": "HZRZD",
+   "text": "HZRZD ist nicht mehr im Verzeichnis des Anbieters.",
+   "asOf": "2026-12-31",
    "category": "PRODUCT_CHANGE"
   }
  ],

@@ -69,7 +69,7 @@ test("UN-4 · die Aktienseite lädt nichts mehr aus Company Intelligence; „Was
   assert.match(docs, /U\.reports\(st\.flow, st\.filings\)/, "Berichte aus latestFilings, Rückfall Geldfluss-Zeilen");
   assert.match(app, /G\.filings\(st\.ticker, I\.shardKey\(st\.ticker\), S\.data\.getJSON\)/);
   assert.match(docs, /Alle Meldungen bei der SEC/);
-  assert.match(docs, /anSec\("ak-an-docs", "04", "Quellen", "Berichte und <mark>Quellen\.<\/mark>"/);
+  assert.match(docs, /anSec\("ak-an-docs", "Quellen", "Berichte und <mark>Quellen\.<\/mark>"/);
 });
 
 test("UN-5 · jeder Link im Kapitel „Berichte und Quellen“ ist ein Tippziel von mindestens 44 px (auch Quellen des Reels)", () => {

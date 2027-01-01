@@ -17,6 +17,7 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { gzipSync, gunzipSync } from "node:zlib";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { LG, LG_LISTE, lgVerzeichnis, FT, FT_LISTE, ftVerzeichnis } from "./lib/issuers-zielgruppe.mjs";
 
 const UA = "VisionUniverseResearch/1.0 (+https://research.visionuniverse.de)";
 const PAUSE = 3000;
@@ -76,7 +77,6 @@ async function ubs(isins, log) {
 }
 
 /* ------------------------------------------------------------------ L&G */
-const LG = "https://fundcentres.landg.com";
 export function lgCsv(text) {
   const zeilen = String(text).split(/\r?\n/);
   const stand = /Basket Trade Date,?\s*(\d{4}-\d{2}-\d{2})/.exec(text)?.[1] || null;
@@ -95,28 +95,31 @@ export function lgCsv(text) {
 async function lg(isins, log) {
   const r = await hol(`${LG}/srp/audience/set?audience=150&remember_me=true&ut=de-private&jr=DE`, { redirect: "manual" });
   const cookie = (r.headers.getSetCookie?.() || []).map((c) => c.split(";")[0]).join("; ");
-  const liste = await (await hol(`${LG}/srp/api/fund-centre/48?audience=150&language=3`)).json();
-  const pfad = new Map();
-  const lauf = (o) => { if (Array.isArray(o)) o.forEach(lauf); else if (o && typeof o === "object") { if (Array.isArray(o.data) && typeof o.data[0] === "string" && /^[A-Z]{2}[A-Z0-9]{10}$/.test(o.data[2] || "")) pfad.set(o.data[2], o.data[0]); Object.values(o).forEach(lauf); } };
-  lauf(liste);
+  const pfad = lgVerzeichnis(await (await hol(LG_LISTE)).json());
   log(`L&G: ${pfad.size} Anteilsklassen`);
   const out = {};
   for (const isin of isins) {
-    let p = pfad.get(isin); if (!p) continue;
+    let p = pfad.get(isin)?.pfad; if (!p) continue;
     try {
       const m = /href="([^"]*)"/.exec(p); if (m) p = m[1];
       const html = await (await hol(p.startsWith("http") ? p : LG + p, { headers: { Cookie: cookie } })).text();
-      const uuid = /documents-id\/([0-9a-f-]{36})\/Fundholdings\.csv/i.exec(html)?.[1];
-      if (!uuid) continue;
-      const b = lgCsv(await (await hol(`https://fundcentres.lgim.com/srp/documents-id/${uuid}/Fundholdings.csv`)).text());
-      if (b.positionen.length) out[isin] = b;
+      // Die Seite verlinkt Fundholdings.csv oder (neuere Fonds, 26.12.2026) Fundholdings.pdf; unter beiden Namen liefert
+      // fundcentres.landg.com dieselbe Korbdatei als CSV. Mehrere Klassen auf einer Seite: die Datei mit dieser ISIN.
+      const ids = [...new Set([...html.matchAll(/documents-id\/([0-9a-f-]{36})\/Fundholdings\.(csv|pdf)/gi)].map((m) => m[1] + "/Fundholdings." + m[2].toLowerCase()))];
+      let fallback = null;
+      for (const id of ids) {
+        const text = await (await hol(`${LG}/srp/documents-id/${id}`)).text();
+        const b = lgCsv(text); if (!b.positionen.length) continue;
+        if (new RegExp("ETF Trading ID,?\\s*" + isin).test(text)) { out[isin] = b; fallback = null; break; }
+        fallback = fallback || b;
+      }
+      if (!out[isin] && fallback) out[isin] = fallback;
     } catch (e) { log(`L&G ${isin}: ${e.message}`); }
   }
   return out;
 }
 
 /* ------------------------------------------------------------------ First Trust */
-const FT = "https://www.ftglobalportfolios.com";
 export function ftJson(d) {
   const out = [];
   for (const h of d?.fund_holdings_info || []) {
@@ -128,14 +131,11 @@ export function ftJson(d) {
   return { stand: d?.as_at_date || null, positionen: aktien >= 50 ? out : [] };
 }
 async function ft(isins, log) {
-  const html = await (await hol(`${FT}/de/retail/Products/`)).text();
-  const raw = /<script id="srpdata-products"[^>]*>([\s\S]*?)<\/script>/.exec(html)?.[1] || "{}";
-  const data = JSON.parse(raw.replace(/,\s*([}\]])/g, "$1"));
-  const id = new Map(); for (const f of data.funds || []) for (const s of f.shareclasses || []) if (s.isin) id.set(s.isin, f.id);
+  const id = ftVerzeichnis(await (await hol(FT_LISTE)).text());
   log(`First Trust: ${id.size} Anteilsklassen`);
   const out = {}, cache = new Map();
   for (const isin of isins) {
-    const fid = id.get(isin); if (!fid) continue;
+    const fid = id.get(isin)?.fundId; if (!fid) continue;
     try {
       if (!cache.has(fid)) cache.set(fid, ftJson(await (await hol(`${FT}/srp/api/fund-holdings/1/?fund_id=${fid}&language=en_GB`)).json()));
       if (cache.get(fid).positionen.length) out[isin] = cache.get(fid);

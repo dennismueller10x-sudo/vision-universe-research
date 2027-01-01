@@ -55,7 +55,7 @@
   "use strict";
 
   var VERSION = "core-listing-staleness-1.1.0";
-  var DEFAULTS = { dailyMinRun: 5, weeklyMinRun: 4, graceDays: 7, maxLag: 2, dormantMinRun: 30, dormantBelowClose: 0.10 };
+  var DEFAULTS = { dailyMinRun: 5, weeklyMinRun: 4, graceDays: 7, maxLag: 2, dormantMinRun: 30, dormantBelowClose: 0.10, europeFlatRun: 15, endedAfterDays: 14 };
   var DORMANT_REASONS = ["FROZEN_CLOSE", "PENNY_PRICE"];
 
   function addDays(date, n) {
@@ -89,6 +89,27 @@
     if (typeof close === "number" && isFinite(close) && close < below) reasons.push("PENNY_PRICE");
     if (!reasons.length) return null;
     return { reason: reasons[0], reasons: reasons, run: t.run, since: t.since, to: t.to, close: close, minRun: minRun, belowClose: below };
+  }
+
+  /** KEIN AKTUELLER HANDEL (Europa, 25.12.2026). Europaeische Titel haben keine Eignungsschicht wie die US-Titel; amtlich
+   *  gemeldete Delistings sperrt core/europe-publication-isolation.js. Diese Kennzeichnung schliesst nichts aus dem Bestand aus:
+   *    SERIES_ENDED  letzter Schluss liegt mehr als endedAfterDays (14 Kalendertage, ueber jede Feiertagsluecke hinaus)
+   *                  vor dem Vergleichstag (All for One, Delisting 01.12.2026)
+   *    FLAT_CLOSE    Endlauf >= europeFlatRun (15 Sitzungen, drei Handelswochen) gleicher Schluesse: der Anbieter schreibt den
+   *                  letzten Kurs fort (HHLA, Handel seit 25.11.2026 eingestellt). Endlaeufe Stand 23.12.2026: 21, 17, 16, dann 9;
+   *                  wenig gehandelte Kleinstwerte (bis 9) bleiben unberuehrt.
+   *  points in Boersenwaehrung (eine Umrechnung in Euro bewegt auch einen eingefrorenen Kurs).
+   *  -> { code, since, to, run, text } | null */
+  function noRecentTrading(points, opts) {
+    var o = opts || {}, t = tailRun(points);
+    if (!t) return null;
+    var de = function (d) { return d.slice(8, 10) + "." + d.slice(5, 7) + "." + d.slice(0, 4); };
+    var today = o.today ? String(o.today).slice(0, 10) : null;
+    if (today && addDays(t.to, o.endedAfterDays || DEFAULTS.endedAfterDays) < today)
+      return { code: "SERIES_ENDED", since: t.to, to: t.to, run: t.run, text: "Kein aktueller Handel: letzter Kurs vom " + de(t.to) };
+    if (t.run >= (o.minRun || DEFAULTS.europeFlatRun))
+      return { code: "FLAT_CLOSE", since: t.since, to: t.to, run: t.run, text: "Kein aktueller Handel: Kurs seit " + de(t.since) + " unverändert" };
+    return null;
   }
 
   /** Index des Wertpapierstamms (us-security-master.json) je baseline_security_id.
@@ -168,5 +189,5 @@
   }
 
   return { VERSION: VERSION, DEFAULTS: DEFAULTS, DORMANT_REASONS: DORMANT_REASONS, CLASS_TEXT: CLASS_TEXT, addDays: addDays,
-           tailRun: tailRun, dormancy: dormancy, masterIndex: masterIndex, staleTail: staleTail, masterConflict: masterConflict, assess: assess };
+           tailRun: tailRun, dormancy: dormancy, noRecentTrading: noRecentTrading, masterIndex: masterIndex, staleTail: staleTail, masterConflict: masterConflict, assess: assess };
 });

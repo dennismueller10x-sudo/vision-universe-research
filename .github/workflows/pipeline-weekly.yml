@@ -599,18 +599,20 @@ jobs:
         run: |
           set -euo pipefail
           node scripts/quant/portfolio/model-depots.cjs --out quant/data/product/model-depots-v1.json
+          # Strategie-Labor: Raenge von heute, ohne Rendite (/quant/labor/)
+          node scripts/quant/portfolio/build-strategy-lab-panel.cjs --current quant/data/product/strategy-lab-v1.json
 
       - name: Vertrag und Tests
         run: |
           set -euo pipefail
-          node --test quant/tests/model-depots.test.mjs
+          node --test quant/tests/model-depots.test.mjs quant/tests/strategy-lab.test.mjs
 
       # Datenzweig (core/registry/data-branch.json, modelDepots, BRANCH_ONLY): nur noch data/live.
       # Die Kopie in main ist eingefroren (Rueckfall); Pages liefert den Datenzweig aus. Der Erzeuger
       # rechnet vom bisherigen Stand weiter, den der Schritt oben aus dem Datenzweig eingespielt hat.
       - name: In den Datenzweig (nur main)
         if: github.ref == 'refs/heads/main'
-        run: scripts/ci/push-data-branch.sh data/live quant/data/product/model-depots-v1.json
+        run: scripts/ci/push-data-branch.sh data/live quant/data/product/model-depots-v1.json quant/data/product/strategy-lab-v1.json
 
   # --- backtest-forschung: neu (11/2026). Rechnet die festen Pruefffaelle (docs/quant/backtest-demos/cases.json)
   # mit dem Research-Runner und schreibt die Zusatzmethoden (Monte Carlo, Walk-Forward, OOS, Regime,

@@ -134,8 +134,13 @@
     var email = form.querySelector("#email"); if (email && !email.disabled) email.focus();
   }
 
+  /* Seiten ohne dieses Skript (Impressum, Datenschutz) verlinken „Cookie-Einstellungen“ als ../#cookie-einstellungen:
+     die Startseite öffnet dann sofort die Auswahl (Datenschutzerklärung Abschnitt 8, LR-4). */
+  var direkt = location.hash === "#cookie-einstellungen";
   var c = read();
-  if (c) { if (c.stats) loadGA(); popupLater(); }
+  if (c && c.stats) loadGA();
+  if (direkt) { if (document.body) show(true); else document.addEventListener("DOMContentLoaded", function () { show(true); }); }
+  else if (c) popupLater();
   else if (document.body) show(false);
   else document.addEventListener("DOMContentLoaded", function () { show(false); });
 })();

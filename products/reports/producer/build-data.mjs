@@ -134,7 +134,7 @@ export function buildEuropeReportData({ root, eu, COLS, minMcap, logos = null })
   const prior = (mult, growth, perf) => (mult > 0 && growth != null && growth > -0.75 && growth < 3 && perf != null && perf > -0.95 ? r4(mult * (1 + growth) / (1 + perf)) : null);
   cols.pe1y = keep.map((r, k) => prior(cols.pe[k], cols.niGrowthTtm[k], cols.perf1y[k]));
   cols.ps1y = keep.map((r, k) => prior(cols.ps[k], cols.revGrowth[k], cols.perf1y[k]));
-  cols.divYield = keep.map((r) => F(r, 'divYld')); // |gezahlte Dividende GJ| / Börsenwert heute, in Euro (core/europe-fundamentals.js)
+  cols.divYield = keep.map((r) => F(r, 'divYld')); // |gezahlte Dividende, zwölf Monate oder GJ| / Börsenwert heute, in Euro; veraltet = null (core/europe-fundamentals.js)
   cols.repAgo = keep.map(() => null);
   if (logos) cols.lg = cols.s.map((t) => (logos[t] ? 1 : 0));
   cols.rg = keep.map(() => 'EUROPE');
@@ -169,7 +169,10 @@ export function buildEuropeReportData({ root, eu, COLS, minMcap, logos = null })
        über build-europe.mjs, benchmark.returns). Anteile statt Prozent wie die übrigen Spalten. Fehlt dax.json, fehlt das Feld:
        reports/core.js nimmt dann den beschrifteten Ersatz (Median der DAX-Mitglieder, kein Indexstand). */
     ...(daxBlock(eu.benchmark) ? { dax: daxBlock(eu.benchmark) } : {}),
-    countries: Object.fromEntries(seen.map((c) => [c, countries[c] || c])), cols, spark
+    countries: Object.fromEntries(seen.map((c) => [c, countries[c] || c])),
+    /* Tag des letzten Schlusses je Zeile: Börsen schließen an Feiertagen verschieden (24.12.: Xetra zu, Paris offen). Eine
+       Angabe für alle wäre für einen Teil falsch; reports/core.js#stand nennt den Zeitraum der gezeigten Zeilen. */
+    closes: keep.map((r) => r.asOf || eu.asOf || null), cols, spark
   };
 }
 

@@ -23,6 +23,10 @@ den Stand nennen („Schlusskurs vom …“) und die nächsten Termine. Grundlag
 `docs/publishing/HANDBUCH.md` Abschnitt 6 und 8, `docs/legal/WORTWAHL.md`. Vorlage für Aufbau und Ton: die Artikel in
 `products/insights/artikel/` (Nvidia, Take-Two).
 
+## Bezahlte Datenlieferanten nie nennen (Owner 29.12.2026)
+
+Bezahlte Datenlieferanten werden nie genannt: weder im Video noch im eingeblendeten Text, im Sprechtext, im Bildtext (Caption), im Artikel, auf der Karte, in der Story oder im Report. Gemeint ist jeder Anbieter, von dem Vision Universe Daten, Nachrichtenfeeds oder Werkzeuge bezieht, bezahlt oder kostenlos (Kurs-, Fundamental-, Analysten- und Nachrichtendaten, Abruf- und Medienwerkzeuge); die Liste der Namen steht in `scripts/quality/supplier-names.mjs`. Stattdessen neutral: „lizenzierter Datenanbieter“, „Geschäftsberichte des Unternehmens“, „Angabe Dritter, Stand …“ oder nur „Stand <Datum>“. Öffentliche Quellen dürfen genannt werden: Behörde (SEC, ESMA, EZB), Unternehmensmeldung oder Geschäftsbericht, Börse als Handelsplatz, Fondsgesellschaft, ein Medium als Urheber einer Meldung, ein öffentlicher Beitrag (z. B. auf X). Pressequellen (Medien, Agenturen, Unternehmensmeldungen, Behörden, öffentliche Beiträge) dürfen in Artikeln als Quelle stehen; ein Unternehmen, das unser Datenlieferant ist, wird auch dann nicht genannt, wenn es zugleich Medium ist (weder als Medium noch als Link in `quellen` oder `belege`; der Erzeuger `products/insights/build.mjs` und `reel-check.mjs` brechen dann ab). Stützt sich eine Aussage nur auf eine solche Quelle: mit Pressequelle, Unternehmensmeldung oder Behörde belegen, sonst streichen. Analystenhäuser bleiben Inhalt („Morgan Stanley hebt das Kursziel“). Regel: `docs/legal/WORTWAHL.md` 5a; Prüfung: `core/tests/supplier-names.test.mjs`, `products/aktie/producer/reel-check.mjs`, `products/social/producer/ig-reel.mjs`.
+
 ## Ablauf
 
 1. **Repo und Zweig.** Auf dem neuesten `main` arbeiten: `git fetch origin main` und den Arbeitszweig der Sitzung neu von
@@ -44,7 +48,7 @@ den Stand nennen („Schlusskurs vom …“) und die nächsten Termine. Grundlag
    Dollarumrechnung im Text. 13F-Fondsdaten gibt es für Europa nicht, also keine Fondsabsätze. `screens.mjs` nimmt
    App-Screens nur auf, wenn die Aktienseite die Europa-Aktie zeigt; sonst bleibt der Artikel ohne App-Screens dieser Aktie
    (Test IN-7 lässt das für `region: EUROPE` zu). `themen`: ein bis zwei passende Themenwelten in normaler Schreibweise
-   (z. B. „Software & Cloud“, „Rüstung & Verteidigung“). Die Datenbox nennt „Geschäftszahlen von Fiscal.ai“; den Bezug
+   (z. B. „Software & Cloud“, „Rüstung & Verteidigung“). Die Datenbox nennt „Geschäftszahlen aus den Unternehmensberichten“ (ohne Namen des Datenanbieters); den Bezug
    auf SEC-Meldungen im Text weglassen. Recherchierter Hintergrund steht oft schon im Reel-Inhalt
    `aktie/reel-content/europa/<Kürzel>.json` (Sparten, Belege).
 2b. **Themen wählen.** Zwei Quellen für Kandidaten, in dieser Reihenfolge:
@@ -64,6 +68,7 @@ den Stand nennen („Schlusskurs vom …“) und die nächsten Termine. Grundlag
 3. **Recherchieren.** Mindestens drei Quellen mit Adresse für den Artikel insgesamt (nicht drei Bestätigungen derselben Ursache) (Unternehmensmitteilung, SEC-Meldung oder
    Investor-Relations-Seite zuerst, dann große Medien). Jede Zahl im Text hat eine Quelle oder stammt aus unseren Daten.
    Widersprüche: Spanne nennen oder weglassen. Was nur eine Quelle meldet, so kennzeichnen („laut …“).
+   Nie in `quellen`: ein Datenlieferant von uns, auch wenn er zugleich Medium ist (weder als Medium noch als Link; der Bau bricht sonst ab). Steht eine Aussage nur dort, mit Pressequelle, Unternehmensmeldung oder Behörde belegen oder weglassen.
 4. **Schreiben.** `products/insights/artikel/<datum>-<slug>.json`, Felder wie in den Vorlagen, dazu
    `"pruefung": "automatisch"` und `"zeit": "<HH:MM>"` (06:00 im Frühlauf, 12:00 im Mittagslauf). 4–6 Abschnitte,
    ca. 3.500–5.000 Zeichen, ein Abschnitt `"h": "Was unsere Daten zeigen"`
@@ -150,6 +155,16 @@ den Stand nennen („Schlusskurs vom …“) und die nächsten Termine. Grundlag
 
 ## Wann nichts veröffentlicht wird
 
-Lieber kein Artikel als ein schlechter. Abbrechen ohne Veröffentlichung, wenn: nach sechs geprüften Kandidaten keiner mit drei Quellen trägt, ein
+**„Kein Thema“ ist kein Abbruchgrund (Owner 23.12.2026):** „Es gibt genug Themen … wenn es mal keine reinen
+Aktien-News gibt, dann kann man auch ein bisschen abseits gehen.“ Jeder Lauf (Früh, Mittag und die Zusatzläufe)
+veröffentlicht einen Artikel. Findet sich keine Firmennachricht, in dieser Reihenfolge weitersuchen: (1) die
+meistbeachtete Wirtschafts- oder Tech-Nachricht des Tages mit börsennotierten Bezugswerten, auch wenn die Firma selbst
+nicht börsennotiert ist (SpaceX-Start oder SpaceX-Chipkauf mit Nvidia/Tesla, Tesla, Politik, Raumfahrt, KI);
+(2) Branchen- oder Markttrend des Tages (Sektorbewegung, Konjunkturdaten, Rohstoffe) mit 1–4 großen Werten. Eine feste
+Rotation Europa/USA gibt es nicht: Europa nur, wenn dort das stärkste Thema liegt. Medienberichte (NYT, Reuters,
+Bloomberg) dürfen das Thema sein, wenn sie klar zugeordnet sind („laut New York Times“) und der Text sagt, ob die Firmen
+sie bestätigt haben. Eine Aktie, die heute schon Thema war, darf Bezugswert sein, wenn das Ereignis ein anderes ist.
+
+Abbrechen ohne Veröffentlichung nur bei Fehlern: wenn nach sechs geprüften Kandidaten aller drei Stufen keiner mit drei Quellen trägt, ein
 Test rot bleibt, die Daten von gestern fehlen (`kursStand` älter als drei Handelstage) oder das Thema heikel ist
 (Strafverfahren gegen Personen, Gesundheitsangaben, Kriegsereignisse). Dann nur melden.

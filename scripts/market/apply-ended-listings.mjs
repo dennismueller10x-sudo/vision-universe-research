@@ -54,6 +54,8 @@ export const RULE_VERSION = "ended-listings-1.0.0";
 export const EVIDENCE_SCHEMA = "listing-ended-evidence-1.0.0";
 export const MAX_LAG = 2;
 export const GRACE_DAYS = 7;
+/** Mindestlaenge des konstanten Endlaufs, ab der Regel B ihn als Anbieter-Fortschreibung liest (28.12.2026). */
+export const FORWARD_FILL_MIN_RUN = 3;
 /* Regel B: ACQUISITION; DELISTED (24.11.2026, Liquidation/Boersenabgang mit Form 25) nur mit sec.gov-Beleg;
    SUCCESSOR_ISSUER (Steuerung 19.12.2026, VBNK -> VRSA): ein Nachfolge-Emittent mit NEUER CIK ersetzt die Klasse per 8-K12B
    (Rule 12g-3). Eng gefasst: nur Formular 8-K12B auf sec.gov, ausdruecklicher Tausch der alten Klasse (replacesClass: true,
@@ -116,15 +118,22 @@ export function judgeEnded(decision, series, state, evidence, ref, lag) {
   if (!decision || decision.product_eligibility === "EXCLUDED") return null;
   const t = series ? Staleness.tailRun(series.points) : null;
   if (!t) return null;
-  const behind = lag(t.to, ref);
-  if (behind === null || behind <= MAX_LAG) return null;
-  const base = { seriesTo: t.to, sessionsBehind: behind, referenceSession: ref, tailRun: t.run, tailSince: t.since };
+  // Anbieter-Fortschreibung (Quant 28.12.2026, MKTX/IRDM): Nach dem Abgang schreibt der Anbieter den letzten Schluss
+  // unveraendert fort, die Reihe "laeuft" also bis heute. Mit Registereintrag (Regel B) gilt als Ende der Beginn dieses
+  // konstanten Endlaufs, wenn er spaetestens effectiveDate + GRACE_DAYS beginnt und mindestens FORWARD_FILL_MIN_RUN
+  // Punkte lang ist (Handover 11.11.2026: ein konstanter fortgeschriebener Kurs nach dem Ende ist kein Handel).
+  const fwd = !!(evidence && !evidence.noSeries && EVENTS.includes(evidence.event) && ISO.test(evidence.effectiveDate || "")
+    && t.run >= FORWARD_FILL_MIN_RUN && t.since <= addDays(evidence.effectiveDate, GRACE_DAYS) && t.to > evidence.effectiveDate);
+  const end = fwd ? t.since : t.to;
+  const behind = lag(end, ref);
+  if (!fwd && (behind === null || behind <= MAX_LAG)) return null;
+  const base = { seriesTo: t.to, sessionsBehind: behind, referenceSession: ref, tailRun: t.run, tailSince: t.since, ...(fwd ? { providerForwardFill: true } : {}) };
   const exclude = (reason, rule, ev) => ({ rule, evidence: { ...base, ...ev }, next: { ...decision, product_eligibility: "EXCLUDED", product_eligibility_reason: reason,
     evidence_source: String(decision.evidence_source || "") + "+ENDED_LISTING", review_flags: (decision.review_flags || []).concat([rule]) } });
   if (decision.active_status === "INACTIVE" && state && !state.active) {
     return exclude("CONFIRMED_LISTING_ENDED:MASTER_INACTIVE", "ENDED_LISTING:MASTER_INACTIVE", { master: state.status, masterEnd: state.maxEnd });
   }
-  if (evidence && !evidence.noSeries && EVENTS.includes(evidence.event) && t.to <= addDays(evidence.effectiveDate, GRACE_DAYS)) {
+  if (evidence && !evidence.noSeries && EVENTS.includes(evidence.event) && end <= addDays(evidence.effectiveDate, GRACE_DAYS)) {
     return exclude("CONFIRMED_LISTING_ENDED:" + evidence.event, "ENDED_LISTING:" + evidence.event,
       { event: evidence.event, effectiveDate: evidence.effectiveDate, counterparty: evidence.counterparty, sources: evidence.sources,
         ...(evidence.successor ? { successor: evidence.successor } : {}) });

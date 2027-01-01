@@ -1,11 +1,11 @@
 /* VISION UNIVERSE ELLIOTT — engine/home-model.js. Reine Darstellungslogik der Startseite (kein DOM, kein Netz), UMD.
-   Vertrag: elliott-home-1.3.0 (scripts/technical/elliott-home/home.mjs). Die Seite erfindet nichts: Zaehlbar-Liste, Reihen, Rollen und
+   Vertrag: elliott-home-1.4.0 (scripts/technical/elliott-home/home.mjs). Die Seite erfindet nichts: Zaehlbar-Liste, Reihen, Rollen und
    Reihenfolge kommen fertig aus dem Index; hier entstehen nur Worte, Zahlenformate, Filter, Adressen und Suche. */
 (function (global) {
   "use strict";
 
   var VERSION = "elliott-home-model-1.4.0";
-  var SCHEMAS = { "vu-elliott-home-1.0.0": "elliott-home-1.0.0", "vu-elliott-home-1.1.0": "elliott-home-1.1.0", "vu-elliott-home-1.2.0": "elliott-home-1.2.0", "vu-elliott-home-1.3.0": "elliott-home-1.3.0" };
+  var SCHEMAS = { "vu-elliott-home-1.0.0": "elliott-home-1.0.0", "vu-elliott-home-1.1.0": "elliott-home-1.1.0", "vu-elliott-home-1.2.0": "elliott-home-1.2.0", "vu-elliott-home-1.3.0": "elliott-home-1.3.0", "vu-elliott-home-1.4.0": "elliott-home-1.4.0" };
   var INDEX_PATH = "/quant/data/technical-intelligence/v3/elliott-home.json";
   var DETAIL_BASE = "/elliott/#/";
   var PAGE = 24;
@@ -36,7 +36,6 @@
     TRIANGLE: "Dreieck", IMPULSE: "Impuls", ENDING_DIAGONAL: "Enddiagonale", LEADING_DIAGONAL: "Anfangsdiagonale" };
   var STRUCTURE_DE = { CORRECTION_IN_UPTREND: "Rücksetzer im Aufwärtstrend", UPTREND_ADVANCING: "Aufwärtstrend läuft", RALLY_IN_DOWNTREND: "Erholung im Abwärtstrend", DOWNTREND_ADVANCING: "Abwärtstrend läuft",
     NO_CLEAR_TREND: "Kein klarer Trend", SIDEWAYS_RANGE: "Seitwärtsspanne" };
-  var APPLICABLE_DE = { HIGH: "gut", MODERATE: "mittel", LOW: "gering" };
   function patternDe(code) {
     var c = String(code || ""), base = c.split(":")[0];
     return PATTERN_DE[base] || (base ? base.charAt(0) + base.slice(1).toLowerCase().replace(/_/g, " ") : "Muster");
@@ -49,10 +48,12 @@
   function structureDe(code) { return STRUCTURE_DE[code] || (code ? String(code).toLowerCase().replace(/_/g, " ") : ""); }
   function countLine(r) { return [patternDe(r.el) + (phaseDe(r.el) ? " " + phaseDe(r.el) : ""), structureDe(r.st)].filter(Boolean).join(" · "); }
   function dirOf(r) { return r.dir === "BULLISH" ? "up" : r.dir === "BEARISH" ? "down" : null; }
+  /** Seite der Ungueltig-Marke: aus der Zaehlung (side), sonst aus der Richtung. */
+  function sideOf(r) { var d = dirOf(r); return r.side === "above" || r.side === "below" ? r.side : d === "up" ? "below" : d === "down" ? "above" : null; }
   function invalidLine(r) {
     if (typeof r.inv !== "number" || !(r.inv > 0)) return null;
     var s = r.inv.toFixed(2).replace(".", ","); s = s.replace(/^(\d+)/, function (m) { return group(m); });
-    return "ungültig " + (dirOf(r) === "down" ? "über " : "unter ") + s + (r.cur === "USD" || !r.cur ? " $" : " " + r.cur);
+    return "ungültig " + (sideOf(r) === "above" ? "über " : "unter ") + s + (r.cur === "USD" || !r.cur ? " $" : " " + r.cur);
   }
   /** Kurzname fuer ruhige Listen: Rechtsform und Zusaetze am Ende weg (wie Discover-Reihen). Rohname bleibt im Datensatz. */
   function shortName(name, ticker) {
@@ -67,11 +68,17 @@
     var why = f.status === 404 ? "die Datei mit dem Wellen-Index auf dem Server fehlt" : f.status ? "der Server mit Fehler " + f.status + " antwortet" : /INDEX_/.test(String(f.msg || "")) ? "die Datei ein unbekanntes Format hat" : "die Verbindung unterbrochen ist";
     return "Die Übersicht der zählbaren Aktien lädt gerade nicht, weil " + why + " (Stand der Abfrage " + at + "). Die Suche oben öffnet jede Aktie direkt.";
   }
-  function applicableOf(home) { var a = home && home.applicable; return a && Array.isArray(a.rows) ? a : null; }
+  /* Richtung und Ungueltig-Marke der Zeilen kommen ab 1.4.0 aus der Zaehlung selbst (plan.js, Owner 23.11.2026). Aeltere Staende fuehren hier
+     die Werte des Szenario-Modells; die Seite nennt sie nicht als Zaehlung, sondern zeigt die Richtung offen und keine Marke. */
+  function countRows(home, rows) {
+    if (home.schemaVersion && home.schemaVersion < "vu-elliott-home-1.4.0") return rows.map(function (r) { return Object.assign({}, r, { dir: null, inv: null, side: null }); });
+    return rows;
+  }
+  function applicableOf(home) { var a = home && home.applicable; return a && Array.isArray(a.rows) ? Object.assign({}, a, { rows: countRows(home, a.rows) }) : null; }
   /* Leitmaerkte (Elliott-Neustart Schritt 2): Indizes ueber ETFs, Krypto, Edelmetalle, Energie; fehlt der Block, keine Schiene. */
   /* Prognose-Tagebuch (Elliott-Neustart Schritt 4): Stand der Registry ohne Ergebniszahlen, solange keine Owner-Freigabe vorliegt. */
   function bilanzOf(home) { var b = home && home.bilanz; return b && typeof b.events === "number" ? b : null; }
-  function marketsOf(home) { var m = home && home.markets; return m && Array.isArray(m.rows) && m.rows.length ? m.rows : null; }
+  function marketsOf(home) { var m = home && home.markets; return m && Array.isArray(m.rows) && m.rows.length ? countRows(home, m.rows) : null; }
 
   var MINUS = "−";
   function group(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
@@ -221,24 +228,6 @@
     }
     return out;
   }
-  function chipGroups(home, s) {
-    var cards = home.cards, count = function (patch) { return cards.filter(function (c) { return matches(c, Object.assign({}, s, patch)); }).length; };
-    var groups = [
-      { id: "welle", label: "Welle", options: [["3", "Welle 3"], ["5", "Welle 5"], ["C", "Welle C"]] },
-      { id: "richtung", label: "Richtung", options: [["auf", "Aufwärts"], ["ab", "Abwärts"]] },
-      { id: "status", label: "Status", options: [["bestaetigt", "Bestätigt"], ["aufbau", "Im Aufbau"]] },
-      { id: "rolle", label: "Rolle", options: [["primaer", "Primär"], ["alternative", "Alternative"], ["highlight", "Highlight"]] }
-    ];
-    return groups.map(function (g) {
-      return {
-        id: g.id, label: g.label,
-        options: g.options.map(function (o) {
-          var patch = {}; patch[g.id] = o[0];
-          return { value: o[0], label: o[1], count: count(patch), active: s[g.id] === o[0] };
-        }).filter(function (o) { return o.count > 0 || o.active; })
-      };
-    }).filter(function (g) { return g.options.length > 0; });
-  }
   function withChip(s, groupId, value) {
     var n = Object.assign({}, s); n.suche = false; n.q = ""; n.reihe = null;
     n[groupId] = s[groupId] === value ? null : value;     // erneut antippen hebt den Filter auf
@@ -317,27 +306,28 @@
     if (typeof c !== "number" || !isFinite(c) || !(c > 0) || typeof m !== "number" || !isFinite(m) || !(m > 0)) return null;
     var d = side === "below" ? (c - m) / c : (m - c) / c, beyond = d < 0, f = beyond ? 0 : d;
     var markText = money(m, o.cur), closeText = money(c, o.cur), pctText = gapPct(f);
+    /* Montag bis Mittwoch läuft die Woche noch (Europa, Märkte): der Kurs ist dann der letzte Schluss, kein Wochenschluss. */
+    var wd = new Date(o.asOf.slice(0, 10) + "T00:00:00Z").getUTCDay(), word = wd >= 1 && wd <= 3 ? "Letzter Schluss" : "Wochenschluss", cl = word + " " + at, rel = side === "below" ? "unter" : "über";
     return {
       side: side, beyond: beyond, pct: f, pos: Math.min(f / GAP_SCALE, 1), asOf: o.asOf,
       pctText: pctText, closeText: closeText, markText: markText, dateText: at,
-      markLabel: side === "below" ? "Ungültig unter" : "Ungültig über",
-      closeLabel: "Wochenschluss " + at,
-      short: beyond ? "Wochenschluss " + at + " " + (side === "below" ? "unter" : "über") + " der Marke" : "Abstand " + pctText + " · Wochenschluss " + at,
-      line: beyond ? "Der Wochenschluss vom " + at + " liegt " + (side === "below" ? "unter" : "über") + " der Ungültig-Marke." : "Abstand zur Ungültig-Marke: " + pctText + " (Wochenschluss " + at + ")",
-      aria: (beyond ? "Wochenschluss " + at + " " + closeText + " liegt " + (side === "below" ? "unter" : "über") + " der Ungültig-Marke " + markText : "Abstand zur Ungültig-Marke " + pctText + ": Wochenschluss " + at + " " + closeText + ", ungültig " + (side === "below" ? "unter " : "über ") + markText) + "."
+      markLabel: "Ungültig " + rel,
+      closeLabel: cl,
+      short: beyond ? cl + " " + rel + " der Marke" : "Abstand " + pctText + " · " + cl,
+      line: beyond ? (word === "Wochenschluss" ? "Der Wochenschluss" : "Der letzte Schluss") + " vom " + at + " liegt " + rel + " der Ungültig-Marke." : "Abstand zur Ungültig-Marke: " + pctText + " (" + cl + ")",
+      aria: (beyond ? cl + " " + closeText + " liegt " + rel + " der Ungültig-Marke " + markText : "Abstand zur Ungültig-Marke " + pctText + ": " + cl + " " + closeText + ", ungültig " + rel + " " + markText) + "."
     };
   }
-  /** Zeile „Zählbar heute“ (Wellen-Index, applicable.rows): close/asOf/tf der Wochenreihe, inv der Hauptlesart, Richtung der Lesart. */
+  /** Zeile „Zählbar heute“ (Wellen-Index, applicable.rows): close/asOf/tf der Wochenreihe, inv, side und Richtung der Zaehlung (plan.js). */
   function gapOfRow(r) {
     if (!r) return null;
-    var d = dirOf(r);
-    return invalidGap({ close: r.close, mark: r.inv, side: d === "up" ? "below" : d === "down" ? "above" : null, asOf: r.asOf, tf: r.tf, cur: r.cur || "USD" });
+    return invalidGap({ close: r.close, mark: r.inv, side: dirOf(r) ? sideOf(r) : null, asOf: r.asOf, tf: r.tf, cur: r.cur || "USD" });
   }
-  /** Analyse des Aktienbilds (Technical-Intelligence-Shard): dieselbe Marke wie die Zeile „Grenze“ (Szenario PRIMARY, invalidation),
+  /** Analyse des Aktienbilds (Technical-Intelligence-Shard): dieselbe Marke wie die Zeile „Grenze“ (Zaehlung, plan.js),
       derselbe Wochenschluss wie der Kopf ohne Tageskurs (price.close der letzten Bar, asOf). */
   function gapOfAnalysis(a) {
     if (!a || !a.price) return null;
-    var prim = (a.scenarios || []).filter(function (x) { return x && x.kind === "PRIMARY"; })[0], inv = prim && prim.invalidation;
+    var P = global.VUElliottPlan || (typeof require === "function" ? require("./plan.js") : null), plan = P ? P.planOf(a) : null, inv = plan && plan.dir ? plan.invalidation : null;
     if (!inv) return null;
     return invalidGap({ close: a.price.close, mark: inv.price, side: inv.direction, asOf: a.asOf, tf: a.timeframe, cur: a.europe ? "€" : "USD" });   // Europa-Aktien in Euro (Owner 20.12.2026)
   }
@@ -347,12 +337,12 @@
     ROLE_LABEL: ROLE_LABEL, ROLE_NOTE: ROLE_NOTE, STATUS_LABEL: STATUS_LABEL, DIR_LABEL: DIR_LABEL, TIER_LABEL: TIER_LABEL, CHANGE_LABEL: CHANGE_LABEL,
     pct: pct, range: range, headlineTier: headlineTier, otherTiers: otherTiers, price: price, dateDe: dateDe,
     waveLabel: waveLabel, roleLabel: roleLabel, ariaLabel: ariaLabel, detailHref: detailHref, isEuropeId: isEuropeId,
-    parseHash: parseHash, buildHash: buildHash, isFiltered: isFiltered, matches: matches, filterCards: filterCards, chipGroups: chipGroups, withChip: withChip, filterTitle: filterTitle,
+    parseHash: parseHash, buildHash: buildHash, isFiltered: isFiltered, matches: matches, filterCards: filterCards, withChip: withChip, filterTitle: filterTitle,
     REGIONS: REGIONS, inRegion: inRegion, forRegion: forRegion, withRegion: withRegion,
     rowHref: rowHref, validate: validate, emptyState: emptyState,
     norm: norm, searchEntries: searchEntries, cardsByTicker: cardsByTicker, searchHint: searchHint,
-    PATTERN_DE: PATTERN_DE, STRUCTURE_DE: STRUCTURE_DE, APPLICABLE_DE: APPLICABLE_DE, ZAEHLBAR_HASH: ZAEHLBAR_HASH,
-    patternDe: patternDe, phaseDe: phaseDe, structureDe: structureDe, countLine: countLine, dirOf: dirOf, invalidLine: invalidLine, GAP_SCALE: GAP_SCALE, invalidGap: invalidGap, gapOfRow: gapOfRow, gapOfAnalysis: gapOfAnalysis, applicableOf: applicableOf, marketsOf: marketsOf, bilanzOf: bilanzOf, redirectOf: redirectOf, shortName: shortName, loadFailText: loadFailText
+    PATTERN_DE: PATTERN_DE, STRUCTURE_DE: STRUCTURE_DE, ZAEHLBAR_HASH: ZAEHLBAR_HASH,
+    patternDe: patternDe, phaseDe: phaseDe, structureDe: structureDe, countLine: countLine, dirOf: dirOf, sideOf: sideOf, invalidLine: invalidLine, GAP_SCALE: GAP_SCALE, invalidGap: invalidGap, gapOfRow: gapOfRow, gapOfAnalysis: gapOfAnalysis, applicableOf: applicableOf, marketsOf: marketsOf, bilanzOf: bilanzOf, redirectOf: redirectOf, shortName: shortName, loadFailText: loadFailText
   };
   global.VUElliottHome = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;

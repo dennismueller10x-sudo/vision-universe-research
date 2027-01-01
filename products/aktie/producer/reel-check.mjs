@@ -9,6 +9,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 import { pruefe, bundle } from "./reel-fakten.mjs";
+import { supplierHitsInDoc } from "../../../scripts/quality/supplier-names.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 const R = createRequire(import.meta.url)(join(ROOT, "aktie", "reel.js"));
@@ -35,7 +36,7 @@ export function grabenFehler(g, umsatz, gewinn) {
 
 /* „Warum?“ (Owner 23.12.2026): Wer eine Datei ab diesem Stand anfasst, trägt die Gründe hinter den Zahlen des Datenstands ein.
    Nennt die Firma keine Gründe, steht das in `warumOffen` (ein Satz). Ältere Dateien füllt der Wochenlauf mit dem nächsten Bericht. */
-export const WARUM_AB = "2026-12-26";
+export const WARUM_AB = "2027-01-03";
 /* Jeder Grund trägt den Wortlaut der Firma (`original`); darin muss ein Wort stehen, das einen Grund nennt. So fällt auf, wenn nur eine
    Zahl umformuliert oder ein Grund gefolgert wurde. Beträge der Antwort prüft reel-fakten (Liste „offen“). */
 export const GRUNDWORT = /\b(due|driv\w+|drove|primar\w+|reflect\w*|result(ed|ing)|as a result|because|attribut\w+|offset\w*|benefit\w*|impact\w*|thanks|led by|caused?|owing|contribut\w+|relat(ed|es) to|associated with|fuel\w*|stem\w*|help\w*|support(ed|ing))\b|aufgrund|wegen|durch|getrieben|infolge|dank|gestützt|belastet|geprägt|zurückzuführen|beigetragen|trug|resultier/i;
@@ -63,6 +64,9 @@ export function check(t) {
   if (!existsSync(p)) return ["Datei fehlt"];
   let c; try { c = JSON.parse(readFileSync(p, "utf8")); } catch (x) { return ["kein gültiges JSON: " + x.message]; }
   e.push(...R.validateContent(c));
+  /* Bezahlte Datenlieferanten werden nie genannt (Owner 29.12.2026, docs/legal/WORTWAHL.md Regel 5a); Behörde, Firmenmeldung, Börse bleiben. */
+  const lieferanten = supplierHitsInDoc(c);
+  if (lieferanten.length) e.push("nennt bezahlte Datenlieferanten beim Namen: " + lieferanten.join(", ") + " (Beleg neutral benennen oder die Firmenmeldung selbst verlinken)");
   if (c.ticker !== t) e.push("ticker passt nicht zum Dateinamen");
   /* Aktualität (Owner 09.12.2026): wer eine Datei schreibt, trägt den Datenstand ein (jüngster gelesener 10-Q/10-K). */
   if (!c.datenstand) e.push("datenstand fehlt: Periodenende des jüngsten gelesenen 10-Q/10-K (JJJJ-MM-TT)");

@@ -10,7 +10,10 @@ Ausgabe nur nach --out (außerhalb des Repositorys vorgesehen), nie nach quant/d
 
   python3 scripts/quant/portfolio/build_pit_fundamentals.py --out DIR [--universe product,delisted] [--bulk | --archive ZIP]
                                                             [--delisted-register docs/quant-recovery/v13/delisted/register-1.0.0.json]
-                                                            [--limit N] [--ciks c1,c2]
+                                                            [--limit N] [--ciks c1,c2] [--nachfolger sec-successor-issuers.json]
+
+--nachfolger: Zahlen der alten Nummer einer Firma mit neuer SEC-Nummer dazu (Sysco, Exxon). Nur auf Wunsch, damit laufende
+Studien mit festem Verfahren ihre Eingabe behalten.
 """
 import argparse
 import json
@@ -20,7 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from quant.sec.consumer import build_consumer_bundle, load_product_universe_ciks  # noqa: E402
+from quant.sec.consumer import build_consumer_bundle, load_product_universe_ciks, load_successor_issuers, merge_company_facts  # noqa: E402
 from quant.sec.provider import SECProvider, normalize_cik  # noqa: E402
 from quant.sec.registry import MetricRegistry  # noqa: E402
 from quant.sec.restatements import POLICY_ORIGINAL  # noqa: E402
@@ -46,6 +49,20 @@ def delisted_ciks(register_file):
             continue
         out.setdefault(normalize_cik(r[ix["cik"]]), []).append("dl_" + r[ix["chainId"]])
     return out
+
+
+def mit_vorgaengern(quelle, nachfolger):
+    """(cik, payload) mit den Meldungen der alten Nummer unter der neuen. Traegt die neue noch keine, zaehlt die alte allein; die alte kommt unveraendert mit."""
+    beteiligt, da = set(nachfolger) | {p for v in nachfolger.values() for p in v}, {}
+    for cik, payload in quelle:
+        if cik in beteiligt and not isinstance(payload, Exception):
+            da[cik] = payload
+        if cik not in nachfolger:
+            yield cik, payload
+    for cik, alte in sorted(nachfolger.items()):
+        teile = [da[p] for p in alte if p in da]
+        if cik in da or teile:
+            yield cik, merge_company_facts(da.get(cik) or {"cik": int(cik), "entityName": teile[0].get("entityName"), "facts": {}}, teile)
 
 
 _REGISTRY = None
@@ -78,6 +95,7 @@ def main(argv=None):
     ap.add_argument("--ciks", default="")
     ap.add_argument("--annual-years", type=int, default=25)
     ap.add_argument("--workers", type=int, default=1)
+    ap.add_argument("--nachfolger", default="")
     args = ap.parse_args(argv)
     out = Path(args.out).resolve()
     if ROOT in out.parents or out == ROOT:
@@ -100,18 +118,24 @@ def main(argv=None):
     ciks = sorted(wanted)
     if args.limit:
         ciks = ciks[: args.limit]
+    nachfolger = {c: v for c, v in load_successor_issuers(args.nachfolger).items() if c in ciks} if args.nachfolger else {}
+    if args.nachfolger and not Path(args.nachfolger).is_file():
+        raise SystemExit("--nachfolger fehlt: " + args.nachfolger)
+    lesen = sorted(set(ciks) | {p for v in nachfolger.values() for p in v})
     provider = SECProvider()
     sics = issuer_sic(ROOT)
     if args.bulk or args.archive:
-        source = provider.iter_bulk_company_facts(ciks=ciks, archive_path=args.archive)
+        source = provider.iter_bulk_company_facts(ciks=lesen, archive_path=args.archive)
     else:
         def one_by_one():
-            for c in ciks:
+            for c in lesen:
                 try:
                     yield c, provider.get_company_facts(c)
                 except Exception as exc:  # noqa: BLE001 - z. B. 404 ohne XBRL-Fakten
                     yield c, exc
         source = one_by_one()
+    if nachfolger:
+        source = mit_vorgaengern(source, nachfolger)
     index, failures = {}, []
 
     def done(cik, result):

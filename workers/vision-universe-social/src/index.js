@@ -1515,8 +1515,26 @@ async function storyVeroeffentlichen(env, ctx, record, auftrag) {
         status: zustand.statusCode, published: false, partial: fertig.length, storyFrames: fertig, contentId,
         message: "Der Container fuer Story-Bild " + (i + 1) + " ist nicht freigabefaehig." }, 502);
     }
-    const freigabe = await publishMediaContainer(ctx, { instagramAccountId: record.instagramAccountId,
+    let freigabe = await publishMediaContainer(ctx, { instagramAccountId: record.instagramAccountId,
       accessToken: record.pageAccessToken, containerId: container.data.containerId });
+    if (!freigabe.ok) {
+      /* Meta meldet bei media_publish manchmal einen Fehler, obwohl das Bild schon online ist
+         (23.12.2026: alle 6 Folien standen, der Lauf meldete PUBLISH_UNCERTAIN). Erst den
+         Container fragen: PUBLISHED heisst, das Bild steht - weiter ohne zweiten Versand.
+         FINISHED heisst, es ist sicher noch nicht veroeffentlicht - genau ein zweiter Versuch. */
+      const nach = await mediaContainerStatus(ctx, { containerId: container.data.containerId,
+        accessToken: record.pageAccessToken });
+      const code = nach.ok ? nach.data.statusCode : null;
+      if (code === "PUBLISHED") {
+        fertig.push({ slide: i + 1, mediaId: null, containerId: container.data.containerId, recovered: true });
+        await settleClaim(env, contentId, { state: "IN_FLIGHT", stage: "story", storyFrames: fertig, now: beginn });
+        continue;
+      }
+      if (code === "FINISHED") {
+        freigabe = await publishMediaContainer(ctx, { instagramAccountId: record.instagramAccountId,
+          accessToken: record.pageAccessToken, containerId: container.data.containerId });
+      }
+    }
     if (!freigabe.ok) {
       const fehler = metaFehlerdaten(freigabe, env);
       await settleClaim(env, contentId, { state: "IN_FLIGHT", stage: "publish", storyFrames: fertig,
@@ -1530,15 +1548,18 @@ async function storyVeroeffentlichen(env, ctx, record, auftrag) {
     await settleClaim(env, contentId, { state: "IN_FLIGHT", stage: "story", storyFrames: fertig, now: beginn });
   }
 
-  const geprueft = await verifyMedia(ctx, { mediaId: fertig[0].mediaId, accessToken: record.pageAccessToken });
+  const ersteId = (fertig.find((f) => f.mediaId) || {}).mediaId || null;
+  const geprueft = ersteId
+    ? await verifyMedia(ctx, { mediaId: ersteId, accessToken: record.pageAccessToken })
+    : { ok: false, reason: "noMediaId" };
   const claim = await settleClaim(env, contentId, { state: "PUBLISHED", stage: "verify", storyFrames: fertig,
-    mediaId: fertig[0].mediaId, permalink: geprueft.ok ? geprueft.data.permalink : null,
+    mediaId: ersteId, permalink: geprueft.ok ? geprueft.data.permalink : null,
     verified: geprueft.ok, now: beginn });
 
   return json({
     published: true, idempotent: false, contentId, mediaType: "STORY",
     via: genehmigung ? "APPROVAL" : "AUTOPUBLISH", approval: genehmigung,
-    mediaId: fertig[0].mediaId, mediaIds: fertig.map((f) => f.mediaId),
+    mediaId: ersteId, mediaIds: fertig.map((f) => f.mediaId),
     permalink: claim.permalink, slides: fertig.length,
     timestamp: geprueft.ok ? geprueft.data.timestamp : null,
     account: record.instagramUsername, verified: geprueft.ok

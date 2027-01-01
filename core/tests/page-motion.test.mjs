@@ -39,3 +39,30 @@ test('K2 · Vorladen begrenzt: hoechstens 4 Ziele, nie Konto, nie bei Datenspare
   assert.match(js, /not: \{href_matches: '\/konto\/\*'\}/);
   assert.match(js, /setTimeout\(\(\) => idle\(warm, \{timeout: 4000\}\), 3000\)/);
 });
+
+// Ladezeit-Monitor 25.12.2026 (Owner 27.12.2026): Das Vorwaermen der Produkt-Programme lief nach load + 6 s auf jeder Seite
+// und brachte +26 bis +40 Requests ins erste Laden. Jetzt erst nach der ersten Nutzeraktion und nur fuer den Direktzugriff im Menue.
+test('Vorwaermen des Programmcodes erst nach der ersten Nutzeraktion, nur Menue-Produkte', () => {
+  assert.doesNotMatch(js, /setTimeout\(\(\) => idle\(warmCode[^)]*\), 6000\)/, 'kein Vorwaermen mehr per Zeitgeber nach load');
+  assert.match(js, /const ACTIONS = \['pointerdown', 'touchstart', 'keydown', 'scroll', 'wheel'\];/);
+  assert.match(js, /const laterCode = \(\) => ACTIONS\.forEach\(t => addEventListener\(t, firstAction, \{passive: true, capture: true\}\)\);/);
+  const warm = js.match(/const WARM_PAGES = (\[[^\]]*\]);/);
+  assert.ok(warm, 'WARM_PAGES fehlt');
+  const pages = JSON.parse(warm[1].replaceAll("'", '"'));
+  const quick = [...js.match(/<nav class="quick"[^>]*>(.*?)<\/nav>/)[1].matchAll(/href="([^"]+)"/g)].map(m => m[1]);
+  assert.deepEqual(pages, quick, 'vorgewaermt wird genau der Direktzugriff im Menue');
+});
+
+// Europa-QA WebKit/iPhone (Monitor-Lauf 52393707855): Ein Seitenwechsel mitten im Vorwaermen liess jeden restlichen Abruf als Fehler der
+// Seite enden. Owner-Freigabe 29.12.2026 (docs/quality/ui-protection-revisions/vorwaermen-seitenwechsel-assets-site-navigation-js.json).
+test('Vorwaermen haelt beim Start eines Seitenwechsels an und haengt seine Zuhoerer nur waehrend des Laufs an', () => {
+  assert.match(js, /const quiet = u => fetch\(u, \{credentials: 'same-origin', priority: 'low', signal: stop \? stop\.signal : undefined\}\);/, 'Vorwaerm-Abrufe sind abbrechbar');
+  const body = js.slice(js.indexOf('const warmCode = async () => {'), js.indexOf('/* Antippen laedt vor'));
+  assert.match(body, /if \(e && e\.destination && e\.destination\.sameDocument\) return;/, 'Wechsel innerhalb der Seite halten nicht an');
+  assert.match(body, /addEventListener\('beforeunload', halt\); if \(nav\) nav\.addEventListener\('navigate', halt\);/, 'Halt beim Start eines Seitenwechsels');
+  assert.match(body, /\} finally \{\n\s*removeEventListener\('beforeunload', halt\); if \(nav\) nav\.removeEventListener\('navigate', halt\);/, 'Zuhoerer nur waehrend des Vorwaermens (bfcache)');
+  assert.match(body, /for \(const page of WARM_PAGES\) \{\n\s*if \(halted\(\)\) return;/, 'nach dem Halt keine weitere Seite');
+  assert.match(body, /i < refs\.length && !halted\(\); i \+= 3/, 'nach dem Halt keine weiteren Dateien');
+  const ci = readFileSync('.github/workflows/ci.yml', 'utf8');
+  assert.match(ci, /QA_URL=http:\/\/127\.0\.0\.1:8798 QA_ENGINE=webkit-iphone13 QA_OUT=\S+ node scripts\/discover\/europe-continuity-live-qa\.mjs/, 'WebKit-Pruefung gegen den Release im Discover-Browserjob');
+});

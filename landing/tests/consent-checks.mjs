@@ -21,7 +21,7 @@ export async function checkConsent(newContext, base) {
   for (const label of ['Ablehnen', 'Akzeptieren']) assert.equal(await page.locator('.cc button', { hasText: label }).count(), 1, label + ' gleichrangig');
   const axe = await new AxeBuilder({ page }).include('section.cc').withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
   assert.deepEqual(axe.violations.map((v) => v.id), [], 'Banner barrierefrei');
-  assert.match(await page.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute('content'), /script-src 'self' https:\/\/www\.googletagmanager\.com/);
+  assert.match(await page.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute('content'), /script-src 'self' 'sha256-[A-Za-z0-9+\/=]+' https:\/\/www\.googletagmanager\.com/);
 
   // 2) Ablehnen: Auswahl gespeichert, kein Google, Banner weg, auch nach dem Neuladen.
   await page.locator('.cc button', { hasText: 'Ablehnen' }).click();

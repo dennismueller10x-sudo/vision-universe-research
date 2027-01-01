@@ -263,6 +263,38 @@
       "consumers": ["Frontend D3 (KI-Depots)"]
     },
     {
+      "id": "berichteScore",
+      "label": "Berichts-Score der Aktienseite",
+      "layer": "PRODUCT",
+      "group": "Aktie",
+      "critical": false,
+      "artifact": "/aktie/berichte-score/index.json",
+      "timestamp": ["asOf"],
+      "records": "count",
+      "role": "Platz 0 bis 100 je Aktie mit Berichtskarte: Schätzung des Wachstums im nächsten Jahr nur aus SEC-Berichten und gemeldeten Zahlen, ohne Kurs, unter den 1.000 meistgehandelten US-Aktien; Verlauf je Monat seit 2013, Wenden, größte Veränderungen zum Vorjahr; dazu je Bericht die Themen, die den Score bewegt haben (aktie/berichte-verlauf). Keine Kursprognose, keine Empfehlung. Prüfung: scripts/research/gross/PROTOKOLL.md, Folgetest Q. Scherben je core/identity.js#shardKey.",
+      "producer": "products/aktie/producer/build-berichte-score.mjs",
+      "workflow": "research.yml (Teil berichte, phase these-mitlauf, Job berichte-score)",
+      "schedule": "monatlich am 6., 05:23 UTC, nach Berichten (5.) und Tafel (6.)",
+      "freshness": { "kind": "hours", "warnAfter": 1080, "staleAfter": 1680 },
+      "consumers": ["Aktienseite /aktie/ (Fenster Geschäftsbericht, aktie/bericht.js)"]
+    },
+    {
+      "id": "berichtKurs",
+      "label": "Bilanz-Depot",
+      "layer": "PRODUCT",
+      "group": "Portfolios",
+      "critical": false,
+      "artifact": "/portfolios/data/bericht-kurs-v1.json",
+      "timestamp": ["asOf"],
+      "records": "bestand",
+      "role": "Musterdepot nach Regel L1 (Berichts-Score und Kurs): Rückrechnung in Euro seit 2013 gegen den S&P 500, ab 31.12.2026 getrennt der Live-Teil, Bestand, Aufnahmen und Abgaben je Stichtag, zuletzt gedrehte Berichte. Rechenmodell, Forschung, nicht zertifiziert, keine Empfehlung. Prüfungen: scripts/research/gross/PROTOKOLL.md.",
+      "producer": "products/portfolios/producer/build-bericht-kurs.mjs",
+      "workflow": "research.yml (Teil berichte, phase these-mitlauf, Job berichte-score)",
+      "schedule": "monatlich am 6., 05:23 UTC, nach Berichten (5.) und Tafel (6.)",
+      "freshness": { "kind": "hours", "warnAfter": 1080, "staleAfter": 1680 },
+      "consumers": ["Portfolios (/portfolios/#/bericht)"]
+    },
+    {
       "id": "modelDepots",
       "label": "Quant-Musterdepots",
       "layer": "PRODUCT",
@@ -277,6 +309,23 @@
       "schedule": "samstags 08:23 UTC, nach dem Vollauf der langen Kursreihen (long-series, samstags 07:40); Umschichtung im ersten Lauf eines Monats",
       "freshness": { "kind": "hours", "warnAfter": 240, "staleAfter": 504 },
       "consumers": ["Quant (/quant/musterdepots/)"]
+    },
+    {
+      "id": "strategyLab",
+      "label": "Strategie-Labor (Faktor-Ränge)",
+      "layer": "PRODUCT",
+      "group": "Quant",
+      "critical": false,
+      "artifact": "/quant/data/product/strategy-lab-v1.json",
+      "timestamp": ["asOf"],
+      "records": "rows",
+      "role": "Ränge der 1.500 größten US-Firmen in acht Faktoren (Point-in-Time-Faktoren wie in den Musterportfolios, dazu Dividende und Börsenwert) für den Faktor-Mischer. Ohne Kurse und ohne Renditen, Rechenmodell, keine Empfehlung.",
+      "producer": "scripts/quant/portfolio/build-strategy-lab-panel.cjs",
+      "workflow": "pipeline-weekly.yml (Teil musterdepots)",
+      "schedule": "samstags 08:23 UTC, zusammen mit den Musterdepots",
+      "freshness": { "kind": "hours", "warnAfter": 264, "staleAfter": 504 },
+      "consumers": ["Quant (/quant/labor/)"],
+      "activation": {"state": "ACTIVATING", "decision": "Owner 01.01.2027 (Freigabe Strategie-Labor): erster Lauf pipeline-weekly Teil musterdepots nach dem Merge, danach Feld entfernen."}
     },
     {
       "id": "backtestResearch",
@@ -450,23 +499,6 @@
       "consumers": ["Discover (Maerkte)", "Startseite"]
     },
     {
-      "id": "news",
-      "label": "News",
-      "layer": "CONTENT",
-      "group": "Content",
-      "critical": false,
-      "artifact": "/dashboard/data/news_feed.json",
-      "timestamp": ["updated_at"],
-      "records": "items",
-      "minRecords": 3,
-      "role": "Primaerquellen-Meldungen, redaktionell neu formuliert.",
-      "producer": "products/news/producer/update_news.mjs",
-      "workflow": "content.yml",
-      "schedule": "taeglich 05:17, 11:17, 17:17 UTC",
-      "freshness": { "kind": "hours", "warnAfter": 72, "staleAfter": 168 },
-      "consumers": ["/news/"]
-    },
-    {
       "id": "marktbriefing",
       "label": "Marktbriefing",
       "layer": "CONTENT",
@@ -510,11 +542,12 @@
       "timestamp": ["generatedAt"],
       "records": "rows",
       "minRecords": 3000,
+      "share": { "part": "frische.frisch", "of": "frische.mitKurs", "min": 0.95, "label": "sichtbare ETFs mit Kurs hoechstens drei Handelstage alt" },
       "role": "ETF-Universum aus ESMA FIRDS (Trade Republic, Scalable, Xetra, Tradegate), Emittentendaten, LS-X-Kursreihen, Index-Gruppen, Quant-Durchschnitt ab 50 % Abdeckung. Shards d/NNN.json.",
       "producer": "products/vorsorge/producer/build-ucits.mjs",
       "workflow": "vorsorge-etf-welt.yml",
-      "schedule": "Sa 01:17 UTC",
-      "freshness": { "kind": "hours", "warnAfter": 192, "staleAfter": 384 },
+      "schedule": "Kurse Mo-Fr 22:17 UTC, Vollauf Sa 01:17 UTC",
+      "freshness": { "kind": "hours", "warnAfter": 96, "staleAfter": 144 },
       "consumers": ["/vorsorge/"],
       "activation": {"state": "ACTIVATING", "decision": "Owner-Freigabe 19.12.2026 (oeffentliche Wertentwicklung, docs/ETF_DATA_RIGHTS.md Punkt 8); erster Lauf vorsorge-etf-welt.yml nach dem Merge, danach Feld entfernen."}
     },
@@ -597,6 +630,31 @@
       ]
     },
     {
+      "id": "europeOfficialFacts",
+      "activation": {"state": "ACTIVATING", "decision": "Owner 25.12.2026: alle Europa-Geschaeftszahlen gegen amtliche Jahresberichte pruefen und korrigieren."},
+      "label": "Europe official annual facts (ESEF/iXBRL)",
+      "layer": "CORE",
+      "group": "Securities",
+      "critical": false,
+      "artifact": "/discover/data/europe-esef/official-facts.json",
+      "timestamp": [],
+      "records": "counts.withFacts",
+      "role": "Je europaeischem Titel die Konzern-Kennzahlen des juengsten amtlichen Jahresberichts (iXBRL, zwei Geschaeftsjahre) mit Quelle, Meldedatum und Hash; Grundlage fuer Abgleich und Korrektur der Fiscal.ai-Geschaeftszahlen und fuer Quant-Eingaben. Pakete bleiben im Lauf.",
+      "producer": "scripts/official-filings/europe-official-facts.mjs",
+      "workflow": "europe-fundamentals.yml",
+      "schedule": "woechentlich mit europe-fundamentals (Job esef, ohne Credits; core/registry/schedule.json); sonst manuell mode esef",
+      "freshness": {"kind": "none"},
+      "consumers": [
+        "Europe fundamentals (Abgleich und Korrektur im Reindex, scripts/firecrawl/europe-official.mjs)",
+        "Quant Europa (Jahreswerte ueber scripts/official-filings/esef-quant-inputs.mjs)"
+      ],
+      "knownGaps": [
+        "Deutschland: Unternehmensregister und Bundesanzeiger erlauben keinen automatisierten Abruf; nur Pakete von der Website des Emittenten und filings.xbrl.org.",
+        "Schweiz und Freiverkehrswerte haben keine ESEF-Pflicht: kein amtlicher maschinenlesbarer Bericht. Belegte grobe Abweichungen stehen in scripts/official-filings/europe-official-overrides.json und werden zurueckgehalten.",
+        "Oesterreich, Italien, Portugal, Belgien: kein offener Abrufweg des Speichersystems; nur ueber filings.xbrl.org."
+      ]
+    },
+    {
       "id": "europeFundamentals",
       "activation": {"state": "ACTIVATING", "decision": "Owner 19.12.2026: Fiscal.ai ueber Firecrawl Alexandria als Quelle fuer europaeische Geschaeftszahlen; erster Lauf DAX, danach Xetra-Katalog (bis ~1.500 Credits)."},
       "label": "Europe fundamentals (Fiscal.ai)",
@@ -618,7 +676,8 @@
         "Quant Europa (Fundamentalfaktoren, scripts/quant/build-europe-quant.mjs)"
       ],
       "knownGaps": [
-        "Bewertung (KGV, KUV, FCF-Rendite, Boersenwert) zum Kurs des Abruftags; zwischen zwei Abrufen nicht nachgefuehrt.",
+        "Bewertung (KGV, KUV, FCF-Rendite, Boersenwert) zum Kurs des Abruftags; der Reindex zieht sie nach, wenn der juengste Schluss mehr als 21 Tage neuer ist.",
+        "Abgleich mit dem amtlichen Jahresbericht (europeOfficialFacts) nur fuer das juengste Geschaeftsjahr und sein Vorjahr; Titel ohne lesbaren Bericht bleiben beim Anbieterwert (index.json officialCheck nennt die Zahlen).",
         "Nur Titel des Europa-Katalogs; companyKey = MIC_Ticker, abweichende Schluessel in scripts/firecrawl/fiscal-company-keys.json (nicht gefundene Titel: index.json notFound, neuer Versuch nach 90 Tagen).",
         "Halbjahresberichter ohne TTM (Basis Geschaeftsjahr); Werte sind der juengste Stand (restated), nicht point-in-time.",
         "Quant-Eingabe fuer Quant Europa (Fundamentalfaktoren) mit angenommenem Veroeffentlichungsdatum (Quartal/TTM +60 Tage, Geschaeftsjahr +120 Tage); die Projektion fuehrt kein operatives Ergebnis TTM und keine Quartalsreihen: fehlende TTM-Werte rechnet Quant aus dem letzten veroeffentlichten Geschaeftsjahr (Datum filed ab 14 Tagen nach Jahresende, sonst +120 Tage), Boersenwert = letzter Schluss x verwaesserte Durchschnittsaktienzahl des Geschaeftsjahres; revenueGrowthTtmYoy bleibt leer."

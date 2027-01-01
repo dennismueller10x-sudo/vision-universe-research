@@ -2,6 +2,8 @@
 @font-face{font-family:Inter;src:url(/assets/fonts/inter-latin-ext.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 :root{--vu-navigation-height:64px}
 html{scroll-padding-top:calc(var(--vu-navigation-height) + 16px)}
+/* Geräteprüfung 28.12.2026: iPhone im Querformat – Inhalt nicht unter Kamera-Aussparung und runden Ecken (sonst überall 0). */
+html{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
 body{padding-top:var(--vu-navigation-height)!important}
 vu-navigation{display:block!important}
 body .vu-section-nav{position:static;min-height:0;height:auto;padding:16px 0;display:flex;justify-content:flex-end;flex-wrap:wrap;gap:16px}
@@ -23,7 +25,11 @@ html[data-vu-tabs]{--vu-navigation-height:64px}
 /* Die Bereichs-Reiter im Inhalt der Modul-Startseiten entfallen ebenso: die Bereiche stehen im Knopf oben links. */
 html[data-vu-dock] :is(.dp-tabs,.qp-tabs,.tk-tabs,.ek-tabs,.fp-tabs,.pfp-tabs,.vsp-tabs,.stp-tabs,.hp-tabw,.hp-tabs,.sc-ak-tabs){display:none!important}
 /* Owner 22.11.2026: jede Seite endet mit ihrem letzten Knopf (meist der „Weiter“-Karte). Kleine Hinweistexte, „Daten & Hinweise“,
-   Quellen, Haftungssätze und RSS stehen nicht mehr am Seitenende, sondern nur im Menü (Rechtliches & Infos, Quellen). */
+   Quellen, Haftungssätze und RSS stehen nicht mehr am Seitenende, sondern nur im Menü (Rechtliches & Infos, Quellen).
+   Owner 30.12.2026: gilt ausnahmslos für jede Seite; hier die Hinweise, die der ersten Runde entgangen waren. */
+html[data-vu-dock] :is(.fu-foot,.pfp-mt16.pfp-legal,.in-wrap>.in-klein,#infoNote,.mfooter,.vu-a-foot-note,.rl-note,.app>.legal,.sources>small,p.wl-fine:not([class*=" "]),#md-watch-fine){display:none!important}
+/* Web-App vom Home-Bildschirm: am Anfang und Ende einer Seite federt nichts nach */
+@media(display-mode:standalone){html{overscroll-behavior:none}}
 html[data-vu-dock] :is(.q-foot,.tk-end,.ek-end,.ew-end-l,.fp-lk,.fp-foot,.stp-end,.hp-endl,.sc-ak-end,.pfp-end,.wk-end,.in-end,.in-fuss,.in-ueber,.vs-dm,.vs-disclaimer,.dp-end,.vu-dm,.st-foot,.tc-foot,.sc-foot,.ew-dm,.k-end,.fu-k2-foot,main .hf-dm,main .hf-legal){display:none!important}
 /* Schalter des Rahmens (site-navigation.js, VUNavigation.rahmen):
    <html data-vu-tabs="inhalt">  Die Seite zeigt ihre Reiter selbst im Inhalt; die Zeile des Rahmens und ihr Platz entfallen.
@@ -36,13 +42,13 @@ body .q-tabs-wrap{top:var(--vu-navigation-height)}
 /* Dock der gemeinsamen Shell (Home, Discover, Universe, News, Ich): Abstand fuer den Inhalt als
    ein Token statt verstreuter Magic Numbers. Hoehe der Leiste + Safe Area +
    sichtbarer Abstand. Gesetzt nur, wenn die Seite eine Leiste traegt.
-   --vu-dock-gap: Abstand der Leiste zum unteren Rand plus der Teil des runden Universe-Knopfs, der ueber die Leiste
-   ragt (samt Ring), damit Klebendes der Produkte (z. B. die Aktionsleiste im Screener) frei darueber steht. */
-:root{--vu-dock-height:68px;--vu-dock-gap:24px;--vu-dock-space:calc(var(--vu-dock-height) + var(--vu-dock-gap) + 24px + env(safe-area-inset-bottom));--vu-accent:#c8f531;--vu-on-accent:#101318}
+   --vu-dock-gap: Abstand der Leiste zum unteren Rand, damit Klebendes der Produkte (z. B. die Aktionsleiste im Screener) frei darueber
+   steht. In der App haelt die Huelle die Safe Area frei: vu-gestures.css setzt --vu-dock-space dort ohne sie. */
+:root{--vu-dock-height:58px;--vu-dock-gap:10px;--vu-dock-space:calc(var(--vu-dock-height) + var(--vu-dock-gap) + 24px + env(safe-area-inset-bottom));--vu-accent:#c8f531;--vu-on-accent:#101318}
 html[data-vu-dock]{scroll-padding-bottom:var(--vu-dock-space)}
 html[data-vu-dock] body{padding-bottom:var(--vu-dock-space)!important}
 html.vu-menu-open,html.vu-menu-open body{overflow:hidden}
-@media(min-width:761px){:root{--vu-dock-height:56px;--vu-dock-gap:32px}}
+@media(min-width:761px){:root{--vu-dock-height:54px;--vu-dock-gap:12px}}
 
 /* Premium design 2.0. Namespaced tokens and opt-in components; existing
    product calculations, data colours and shell geometry keep their owners. */

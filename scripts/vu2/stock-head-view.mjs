@@ -18,7 +18,13 @@ export function projectStockHead(stock,entry,viewModel){
  // ratio. Never substitute a second price source or an unavailable value.
  const price={value:stock.price.value,currency:'USD',changePct:last&&prev&&prev.close>0?(last.close/prev.close-1)*100:null,changeLabel:'zum Vortag',kind:'close',at:dateDe(asOf)};
  const question=viewModel?.factorState==='AVAILABLE'?'Was sagt Quant insgesamt?':'Quant-Ergebnis';
- return {ticker:stock.ticker,instrumentId:stock.instrumentId,masterMemberId:stock.masterMemberId,name:stock.name,industry:stock.industry||null,securityType:stock.securityType||entry?.t||null,listingCount:entry?.il||null,asOf,price,question,questionClass:viewModel?.factorState==='AVAILABLE'&&viewModel.overall?.rated>=3?'qv3-step-q':'qv2-result-k'};
+ // Ladezeit-Monitor 28.12.2026 (nach #3292): zeigt die Seite das Profil (page-stock.js#verdictCard: AVAILABLE und mindestens drei
+ // bewertete Eigenschaften), zeichnet der Fruehstart dessen Kopf schon vorab; die Zahl dazu wie page-stock.js#profileCard (groesste
+ // Rang-Basis der verfuegbaren Eigenschaften). Kein neuer Wert: dieselbe Projektion aus denselben Faktordaten.
+ const profiled=viewModel?.factorState==='AVAILABLE'&&viewModel.overall?.rated>=3;
+ const totals=profiled?(viewModel.factors||[]).filter(f=>f.state==='AVAILABLE').map(f=>f.rank&&f.rank.total).filter(n=>typeof n==='number'&&Number.isFinite(n)):[];
+ const profile=profiled?{total:totals.length?Math.max(...totals)||null:null}:null;
+ return {ticker:stock.ticker,instrumentId:stock.instrumentId,masterMemberId:stock.masterMemberId,name:stock.name,industry:stock.industry||null,securityType:stock.securityType||entry?.t||null,listingCount:entry?.il||null,asOf,price,question,questionClass:profiled?'qv3-step-q':'qv2-result-k',...(profile?{profile}:{})};
 }
 export async function writeStockHeadViews({source,site,tickers,log=()=>{}}){
  source=resolve(source);site=resolve(site);

@@ -62,6 +62,26 @@ test("RE-3 Prüfung: securityId, Euro-Einheit, Sparten-Summe gegen Fiscal.ai, Da
   } finally { rmSync(f.tmp, { recursive: true, force: true }); }
 });
 
+test("RE-3b Berichtswährung Pfund, begründet fehlende Felder, Auslassliste", () => {
+  const f = fixture(), kat = katalog(f.europe), w = (c) => writeFileSync(join(f.dir, c.ticker + ".json"), JSON.stringify(c));
+  try {
+    const p = join(f.europe, "fundamentals", "ref_AAA_DE_XETR.json");
+    writeFileSync(p, JSON.stringify({ ...JSON.parse(readFileSync(p, "utf8")), fetch: { currency: "GBP" } }));
+    const seg = inhalt("X", "y").segmente;
+    w(inhalt("AAA.DE", "ref_AAA_DE_XETR", { segmente: { ...seg, einheit: "Mrd. £" } }));
+    assert.deepEqual(check("AAA.DE", { ...f, kat }), []);
+    w(inhalt("AAA.DE", "ref_AAA_DE_XETR"));
+    assert.ok(check("AAA.DE", { ...f, kat }).some((e) => /Berichtswährung GBP/.test(e)));
+    w(inhalt("AAA.DE", "ref_AAA_DE_XETR", { segmente: undefined, ohneFelder: { segmente: "Die Firma berichtet nur ein Segment ohne Aufteilung." } }));
+    assert.deepEqual(check("AAA.DE", { ...f, kat }), []);
+    w(inhalt("AAA.DE", "ref_AAA_DE_XETR", { burggraben: undefined, ohneFelder: { burggraben: "Der Burggraben ist nie entbehrlich, auch mit Grund." } }));
+    assert.ok(check("AAA.DE", { ...f, kat }).some((e) => /burggraben fehlt/.test(e)));
+    const ausgelassen = join(f.tmp, "ausgelassen.json");
+    writeFileSync(ausgelassen, JSON.stringify({ aktien: { "BBB.DE": "Mantel" } }));
+    assert.deepEqual(plan({ ...f, ausgelassen }).map((r) => r.ticker), ["DDD.DE", "CCC.PA"]);
+  } finally { rmSync(f.tmp, { recursive: true, force: true }); }
+});
+
 test("RE-4 Veraltet: ohne Aktie vorn, neues Geschäftsjahr, neues Quartal nach 60 Tagen, Alter", () => {
   const f = fixture(), w = (c) => writeFileSync(join(f.dir, c.ticker + ".json"), JSON.stringify(c));
   try {

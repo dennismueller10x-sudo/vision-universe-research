@@ -5,7 +5,7 @@
 // and are requested again only on an explicit re-probe.
 // Synthetic transport only; every output goes to temp dirs, never discover/data.
 import "../../scripts/quant/lib/frozen-data.mjs"; /* eingefrorener Datenstand (scripts/quant/lib/frozen-data.mjs, 22.11.2026) */
-import test from 'node:test';
+import test,{after} from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdtemp,rm,readFile,cp} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
@@ -26,8 +26,14 @@ const K=R.KNOWN_INVALID_POLICY,sha=x=>createHash('sha256').update(x).digest('hex
 const unsafeDisplay=b=>new Set(b.catalog.securities.filter(s=>s.listings[0].discoverDisplay?.ranges?.['1Y']?.chartStatus==='CHART_BLOCKED').map(s=>s.securityId));
 const stillUnsafe=(blocked,exempt)=>blocked.filter(x=>exempt.has(x.securityId)&&x.reasonCode==='UNSAFE_DISPLAY_CONTINUITY');
 const without=(blocked,extra)=>blocked.filter(x=>!extra.includes(x));
+// Ausgangsstand ist der eingefrorene Stand (scripts/marketstack/tests/fixtures/europe-before-paris-migration/README.md), nicht die
+// Live-Veroeffentlichung (25.12.2026, wie core/tests/europe-discover-refresh.test.mjs nach Lauf 51445783669): Die Testdaten leiten
+// sich aus dem juengsten Schluss ab. Auf dem Live-Stand sind die vom Refresh nicht angefragten Fiscal-Titel zum ersten Kettenlauf
+// (juengster Schluss + 10 Tage) ausserhalb von Feiertagswochen aelter als 7 Sitzungen und damit gesperrt; die Kette schlug dann fehl.
+const {mountEuropeBeforeParisMigration}=await import(join(root,'scripts/marketstack/tests/fixtures/europe-before-paris-migration/mount.mjs'));
+const fx=mountEuropeBeforeParisMigration(),FX=fx.dir;after(()=>fx.cleanup());
 let baseline;
-async function base(){return baseline??=await R.loadBaseline(root);}
+async function base(){return baseline??=await R.loadBaseline(root,FX);}
 
 // Next date after `iso` with an XETR and an XPAR session, 19:00 UTC (after every Europe close).
 function nextSession(iso,minDays=1){for(let t=Date.parse(iso.slice(0,10))+minDays*86400000;;t+=86400000){const d=new Date(t).toISOString().slice(0,10);if(Calendar.sessions('XETR',d,d).length&&Calendar.sessions('XPAR',d,d).length)return d+'T19:00:00.000Z';}}
@@ -35,6 +41,8 @@ const newest=b=>b.catalog.securities.map(x=>x.listings[0].discoverChart.lastDate
 // Juengster Schluss der Reihen, die der Lauf bei Marketstack abfragt (Auswahl der Testaktien): Fiscal-Preisweg-Reihen haelt er
 // (FISCAL_SOURCE_HOLD), und ihr Schluss kann eine Sitzung weiter sein (Abruf nach Handelsschluss vor dem Abend-Refresh, Daten-Commit 61de0c176f).
 const newestRequested=b=>b.catalog.securities.filter(x=>!R.isFiscalCloseSource(x)).map(x=>x.listings[0].discoverChart.lastDate).sort().at(-1);
+// Titel am neuesten angefragten Kurstag: bevorzugt Xetra; ist Xetra an dem Tag geschlossen (z. B. Heiligabend), Paris.
+const atNewest=(b,exempt)=>{const d=newestRequested(b),ok=m=>b.catalog.securities.filter(s=>s.listings[0].mic===m&&s.listings[0].discoverChart.lastDate===d&&!exempt.has(s.securityId));const x=ok('XETR');return x.length>=2?x:ok('XPAR');};
 
 /** Synthetic /eod transport over the publication in dataDir. Symbols in
  * `invalid` get Marketstack's real 422 answer; calls are counted per symbol. */
@@ -79,9 +87,9 @@ test('known-invalid symbols come only from recorded 422 evidence of the last ref
 test('chain: a real 422 is not retried, the next run does not request it, keeps it BLOCKED with provenance and no longer counts it against the 5 % limit; only a re-probe requests it again',async()=>{
  const b=await base(),N=b.catalog.securities.length,M=N-b.catalog.securities.filter(R.isFiscalCloseSource).length,L=Isolation.maxBlockedFor(N),LIMIT=new RegExp('BLOCKED_SHARE_LIMIT_EXCEEDED:\\d+>'+L),tmp=await mkdtemp(join(tmpdir(),'eu-known-invalid-')),dir=join(tmp,'discover/data/europe'),outs=[];
  const exempt=unsafeDisplay(b),xetr=b.catalog.securities.filter(s=>s.listings[0].mic==='XETR'&&s.securityId!=='ref_AMI_DE_XETR'&&!exempt.has(s.securityId)).slice(0,2),invalid=new Set(xetr.map(s=>s.listings[0].providerSymbol)),ids=xetr.map(s=>s.securityId).sort();
- const run=async(opts,label)=>{const out=await mkdtemp(join(tmpdir(),'eu-known-invalid-'+label+'-'));outs.push(out);return {out,r:await R.refreshPublication({delistingNoticesPath:null,root,privateDir:join(out+'-private','run'),apiKey:'test-key',sleep:async()=>{},...opts,out:opts.out||out})};};
+ const run=async(opts,label)=>{const out=await mkdtemp(join(tmpdir(),'eu-known-invalid-'+label+'-'));outs.push(out);return {out,r:await R.refreshPublication({delistingNoticesPath:null,root,baselineDir:FX,privateDir:join(out+'-private','run'),apiKey:'test-key',sleep:async()=>{},...opts,out:opts.out||out})};};
  try{
-  await cp(join(root,'discover/data/europe'),dir,{recursive:true});
+  await cp(FX,dir,{recursive:true});
   // Run 1 (re-probe of everything): the provider rejects two symbols with 422.
   const now1=nextSession(newest(b)+'T00:00:00.000Z',10),calls1=new Map();
   const r1=(await run({out:dir,now:now1,reprobeKnownInvalid:true,fetchImpl:transport(b.catalog,dir,{now:now1,invalid,calls:calls1})},'r1')).r;
@@ -138,10 +146,10 @@ test('re-acceptance: only an identical provider conflict seen on two run days is
 
 test('chain: an overlap conflict and a jump at the join are held once with evidence, then re-accepted as a new segment without changing published prices',async()=>{
  const b=await base(),tmp=await mkdtemp(join(tmpdir(),'eu-reaccept-')),dir=join(tmp,'discover/data/europe'),outs=[];
- const exempt=unsafeDisplay(b),pick=b.catalog.securities.filter(s=>s.listings[0].mic==='XETR'&&s.listings[0].discoverChart.lastDate===newestRequested(b)&&!exempt.has(s.securityId)).slice(0,2),[cs,js]=pick,conflict=new Set([cs.securityId]),jump=new Set([js.securityId]);
- const run=async(opts,label)=>{const out=await mkdtemp(join(tmpdir(),'eu-reaccept-'+label+'-'));outs.push(out);return {out,r:await R.refreshPublication({delistingNoticesPath:null,root,privateDir:join(out+'-private','run'),apiKey:'test-key',sleep:async()=>{},reprobeKnownInvalid:true,...opts,out:opts.out||out})};};
+ const exempt=unsafeDisplay(b),pick=atNewest(b,exempt).slice(0,2),[cs,js]=pick,conflict=new Set([cs.securityId]),jump=new Set([js.securityId]);
+ const run=async(opts,label)=>{const out=await mkdtemp(join(tmpdir(),'eu-reaccept-'+label+'-'));outs.push(out);return {out,r:await R.refreshPublication({delistingNoticesPath:null,root,baselineDir:FX,privateDir:join(out+'-private','run'),apiKey:'test-key',sleep:async()=>{},reprobeKnownInvalid:true,...opts,out:opts.out||out})};};
  try{
-  await cp(join(root,'discover/data/europe'),dir,{recursive:true});
+  await cp(FX,dir,{recursive:true});
   const before=new Map(pick.map(s=>[s.securityId,b.long.get(s.securityId).points]));
   // Run 1: both conflicts are held and their evidence is recorded.
   const now1=nextSession(newest(b)+'T00:00:00.000Z');
@@ -171,7 +179,7 @@ test('chain: an overlap conflict and a jump at the join are held once with evide
 
 test('delisting register: official notice plus no close for five sessions; not requested, BLOCKED/DELISTED, not counted against the limit',async()=>{
  const b=await base(),tmp=await mkdtemp(join(tmpdir(),'eu-delisted-')),outs=[];
- const exempt=unsafeDisplay(b),s=b.catalog.securities.find(x=>x.listings[0].mic==='XETR'&&x.listings[0].discoverChart.lastDate===newestRequested(b)&&!exempt.has(x.securityId)),l=s.listings[0];
+ const exempt=unsafeDisplay(b),s=atNewest(b,exempt)[0],l=s.listings[0];
  const notices={schema:'vu-europe-delisting-notices-1',policy:{minSessionsWithoutClose:5},notices:[{securityId:s.securityId,isin:s.isin,providerSymbol:l.providerSymbol,mic:l.mic,kind:'DELISTING_OFFER',announcedAt:'x',effectiveDate:null,sources:[{publisher:'issuer',url:'https://example.org/notice'}]}]};
  const last=l.discoverChart.lastDate,horizon=new Date(Date.parse(last)+60*86400000).toISOString().slice(0,10),after=n=>Calendar.sessions(l.mic,last,horizon).filter(x=>x.date>last)[n-1].date+'T19:00:00.000Z';
  assert.equal(R.europeDelistings(notices,b.catalog,after(4))[0].status,'ANNOUNCED');
@@ -184,7 +192,7 @@ test('delisting register: official notice plus no close for five sessions; not r
  const path=join(tmp,'notices.json');await (await import('node:fs/promises')).writeFile(path,JSON.stringify({...notices,notices:[{...notices.notices[0],effectiveDate:last}]}));
  const now=nextSession(last+'T00:00:00.000Z'),calls=new Map(),out=await mkdtemp(join(tmpdir(),'eu-delisted-out-'));outs.push(out);
  try{
-  const r=await R.refreshPublication({delistingNoticesPath:path,root,out,privateDir:join(out+'-private','run'),apiKey:'test-key',sleep:async()=>{},reprobeKnownInvalid:true,now,fetchImpl:transport(b.catalog,join(root,'discover/data/europe'),{now,calls})});
+  const r=await R.refreshPublication({delistingNoticesPath:path,root,baselineDir:FX,out,privateDir:join(out+'-private','run'),apiKey:'test-key',sleep:async()=>{},reprobeKnownInvalid:true,now,fetchImpl:transport(b.catalog,FX,{now,calls})});
   assert.equal(calls.get(l.providerSymbol),undefined,'not requested');assert.equal(r.run.requests,b.catalog.securities.filter(x=>!R.isFiscalCloseSource(x)).length-1);
   const D=Isolation.DELISTED;assert.deepEqual(r.blocked.filter(x=>x.securityId===s.securityId).map(x=>[x.reasonClass,x.reasonCode]),[[D.reasonClass,D.reasonCode]]);
   assert.equal(r.countedBlocked,r.blocked.length-1);
@@ -196,7 +204,7 @@ test('delisting register: official notice plus no close for five sessions; not r
 });
 
 test('the committed delisting notices are bound to the published catalog',async()=>{
- const b=await base(),n=JSON.parse(await readFile(join(root,R.DELISTING_NOTICES),'utf8'));
+ const b=await R.loadBaseline(root),n=JSON.parse(await readFile(join(root,R.DELISTING_NOTICES),'utf8')); // Live-Stand, bewusst: Register gegen den veroeffentlichten Katalog
  const d=R.europeDelistings(n,b.catalog,b.manifest.generatedAt);
  assert.deepEqual(d.map(x=>x.securityId),n.notices.map(x=>x.securityId).sort());
 });

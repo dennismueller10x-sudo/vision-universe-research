@@ -164,3 +164,59 @@ Neu mit der Freischaltung (zur Mitprüfung):
 | N6 | Quellenangaben zentral (Owner-Entscheidung 07.11.2026) | Anbieternamen (Tiingo/IEX, SEC, Marketstack, FRED, EZB, ESMA) und Fachquellen (z. B. TraderFox bei Supertrader-Regeln) stehen nicht mehr auf den Produktseiten, sondern auf `/infos/#quellen` („Datenquellen & Methodik“); Supertrader-Methodenseiten sagen neutral „Drittanbieter/Drittvariante“, die Seite „Quellen der Regeln“ nennt die Namen. Behalten am Ort: ESMA-Quellenangabe (Vorsorge Europa, Lizenz verlangt Nennung), FRED (Makro, „Citation required“), Logo-Urheber (CC-Lizenzen, Aktienseite unter „Daten & Methodik“), Anbieter von Angaben Dritter (Analysten-Konsens). Fragen: (a) Reicht die zentrale Nennung für Tiingo/IEX vertraglich? (b) Verlangt Art. 3 DelVO 2016/958 (Quellen nennen) bei Ergebnissen, die als Empfehlung gelten könnten, die Nennung am Ergebnis? |
 | N7 | Fundamentaldaten Europa aus ESEF-Jahresfinanzberichten (Strang M5, 08.11.2026) | Für deutsche Emittenten (zuerst DAX) laden wir das ESEF-Paket des Jahresfinanzberichts von der Website des Emittenten (gesetzliche Pflichtveröffentlichung nach § 114 WpHG/§ 328 HGB) und übernehmen nur drei Konzern-Kennzahlen (Umsatz, Konzernergebnis, operativer Cashflow) mit Vorjahr. Keine Dokumente, keine Texte, keine Grafiken; das Paket bleibt im Abruflauf und wird verworfen; die Aktienseite verlinkt das Original. Fragen: (a) Ist die Übernahme einzelner Zahlen aus Pflichtveröffentlichungen urheber- und datenbankrechtlich (§§ 87a ff. UrhG) unbedenklich, auch bei 40 bis 130 Emittenten jährlich? (b) Stehen Nutzungsbedingungen einzelner IR-Websites dem automatisierten Abruf genau einer Datei je Jahr entgegen? |
 | N8 | Supertrader „Folgen“ und „Melden“ (eingebaut, **ausgeschaltet bis zu dieser Prüfung**, Owner 16.11.2026) | Konten können einer Methode folgen (Fenster „Methode“) oder eine Aktie melden lassen (Fenster „Ablauf“); dann kommt per App-Push höchstens eine Nachricht am Tag, z. B. „NVIDIA: Regel erfüllt laut Methode Minervini · VCP (Stand 14.11.) · Forschung, nicht zertifiziert“. Inhalt für alle gleich, nur nach Regel, nie als Entscheidung oder Empfehlung (WORTWAHL.md). Fragen: (a) Wird eine solche Push-Meldung zu einer bestimmten Aktie zur Anlageempfehlung (Art. 3 Abs. 1 Nr. 34, 35 MAR, Art. 20 MAR) oder zu einer Information mit Empfehlungscharakter, weil sie aktiv und zeitnah an einen Nutzer geht, der sich die Methode oder Aktie ausgewählt hat? (b) Rückt die Auswahl durch den Nutzer die Meldung in Richtung persönliche Empfehlung oder Anlageberatung (§ 2 Abs. 2 Nr. 4 WpIG; vgl. Frage 7)? (c) Reicht der Wortlaut samt „Forschung, nicht zertifiziert“, oder braucht jede Meldung zusätzliche Angaben (Art. 3–6 DelVO 2016/958)? Einschalten erst nach der Antwort ([FREIGABEN.md](../accounts/FREIGABEN.md), Abschnitt „Supertrader Folgen/Melden“). |
+
+## 8. Neu aus der Gesamtprüfung der Rechtstexte (25.12.2026)
+
+Alle Rechtstexte wurden gegen den Stand des Produkts geprüft und nach der Owner-Vorgabe „so knapp wie möglich“ angepasst
+(www: LR-4; Konto: `vu-recht-2026-12-25-1`, Einzelheiten in [../accounts/RECHTLICHE_ABNAHME.md](../accounts/RECHTLICHE_ABNAHME.md)).
+Zur Mitprüfung:
+
+| # | Stelle | Sachverhalt | Frage |
+|---|---|---|---|
+| N9 | Konto-Datenschutz 3 und 10, Vision Universe KI | Der Fragetext geht über einen Dienst bei Cloudflare an Anthropic (USA) und wird ohne Konto und IP-Adresse gespeichert. Der Text nennt „einen KI-Dienstleister in den USA“ ohne Namen (Empfängerkategorie), die Rechtsgrundlage ist wie beim Kontaktformular formuliert, die Drittlandklausel ist die bestehende (Data Privacy Framework bzw. Standardvertragsklauseln) | Trägt die Rechtsgrundlage? Genügt die Kategorie ohne Namen (Art. 13 Abs. 1 lit. e DSGVO)? Ist die Drittlandgrundlage für Anthropic belegt (Vertrag/AVV im Anthropic-Konto)? Speicherdauer der Fragetexte |
+| N11 | App-Mitteilungen | Geräte-Token im Konto, Versand über Firebase Cloud Messaging (Google) und Apple; nur in der noch nicht veröffentlichten App | Vor dem App-Start: Wortlaut und Store-Angaben (Apple „App Privacy“, Google „Datensicherheit“) |
+| N12 | Brevo | Beide Texte nennen jetzt die Brevo GmbH (nach den Standardbedingungen für Kunden in Deutschland) | Erledigt 27.12.2026: Brevos Nutzungsbedingungen (brevo.com/de/legal/termsofuse/, ergänzende Bedingungen für Nutzer mit Sitz in Deutschland, Schweiz, Österreich, Ziffer 1) nennen als Vertragspartner die Brevo GmbH, Köpenicker Str. 126, 10179 Berlin, HRB 133191; für diese Nutzer gilt sie auch nicht als Subunternehmer. Die Nennung „Brevo GmbH, Deutschland“ stimmt |
+| N15 | KI-Kennzeichnung (KI-VO Art. 50, zu Frage 14) | Tagesartikel schreibt und veröffentlicht ein automatischer Lauf; der Owner liest danach und verantwortet sie. Reels entstehen mit einer KI-Stimme. Nach Owner-Vorgabe gibt es keinen Hinweis am Artikel oder im Reel, sondern je einen Satz im www-Impressum und in den Risikohinweisen | Genügt der Hinweis in den Rechtstexten, und greift die Ausnahme für redaktionell verantwortete Texte bei Durchsicht nach der Veröffentlichung? |
+| N17 | Datenlizenzen (zu N6, A16) | Eine ausdrückliche Pflicht zur Namensnennung ist im Repository nur für FRED („Citation required“), EZB, ESMA und CC-lizenzierte Logos belegt; sie wird am Ort erfüllt. Für die bezahlten Lieferanten ist keine belegt; `/infos/` wird nicht erweitert | Verlangen die Verträge mit Tiingo, Marketstack, Twelve Data, Finnhub oder FMP eine Nennung, und deckt die Nutzung der Benzinga-Einstufungen über Firecrawl deren Bedingungen? (nur aus den Verträgen zu beantworten) |
+| N18 | www vor dem öffentlichen Start | www-Datenschutz 2, 4, 6, 16 und das Impressum beschreiben Konten, Tarife und Zahlungen als künftig; heute richtig, weil der Konto-Dienst nur hinter der Passwortmaske erreichbar ist | Mit dem öffentlichen Start neu schreiben (eigene LR-Revision) |
+
+Erledigt ohne Anwaltsfrage: gespeicherte Suchen und Kursschwellen genannt; Newsletter-Messung und Verbraucherschlichtung in
+beiden Texten gleich; Wortwahl der Partner-Präsentation („Signale“, „Timing“) ersetzt; ManyChat ist nicht im Einsatz
+(Owner 25.12.2026). Die Teilnahmebedingungen des Gewinnspiels vom November sind seit 27.12.2026 von der Website genommen
+(Owner-Auftrag, LR-5; die alte Adresse leitet auf `/instagram/`). Offen beim Owner dazu: bestätigen, dass der Gewinn übergeben ist
+und die Daten der Teilnehmenden und der Gewinnerin bzw. des Gewinners wie in Ziffer 7 der Bedingungen zugesagt gelöscht sind
+(soweit keine Aufbewahrungspflicht besteht); der www-Datenschutz hatte dazu keinen eigenen Abschnitt.
+
+## 9. Kategorien statt Namen (Owner-Entscheidung 29.12.2026) und interne Liste der Dienstleister
+
+Owner 29.12.2026: Dienstleister und Datenlieferanten werden öffentlich nicht mit Namen genannt. Umgesetzt in www-Datenschutz
+(LR-6) und Konto-Texten (`vu-recht-2026-12-29-1`): Kategorie mit Sitzland, Zwecke, Rechtsgrundlagen, Speicherdauern und
+Drittlandhinweis unverändert. Namentlich bleiben Google Analytics (Einwilligung) sowie Stripe, PayPal und Klarna (sichtbare
+Zahlungsseite, auch eigene Verantwortliche). Beide Texte sagen neu: „Auf Anfrage nennen wir dir die konkreten Empfänger
+deiner Daten.“
+
+| # | Stelle | Sachverhalt | Frage |
+|---|---|---|---|
+| N19 | Art. 13 Abs. 1 lit. e, Art. 15 DSGVO | Kategorien genügen nach Art. 13 Abs. 1 lit. e; auf Auskunftsverlangen nach Art. 15 sind die konkreten Empfänger zu nennen (EuGH C-154/21); interne Liste der Dienstleister führen (unten) | Genügen die gewählten Kategorien samt Sitzland, auch für die Drittlandangabe nach lit. f (USA; Data Privacy Framework bzw. Standardvertragsklauseln ohne Namen des Empfängers)? Ist der Satz zur Auskunft so richtig? |
+| N20 | Quellen der Analystenangaben | **Entschieden (Owner 29.12.2026): Namen entfernt.** Die Datenlieferanten der Analystenangaben (Konsens auf `/infos/`, `/analysten/`, Fundamental; Einzelmeldungen, nur angemeldet) stehen nicht mehr mit Namen an der Angabe. Angezeigt wird „Angabe Dritter“, das Analystenhaus und das Datum (Wortwahl-Regel 5 und 5a, Prüfung `core/tests/supplier-names.test.mjs`). Die Lieferanten stehen intern weiter in `core/registry/domains.json` (`producer`) | Offen nur noch: Verlangt ein Liefervertrag (insb. Benzinga, Schedule C-1.1.0) eine Namensnennung? Die Verträge liegen nicht im Repository |
+| N21 | Fiscal.ai | **Entschieden (Owner 29.12.2026): Namen entfernt.** Der Lieferant der Geschäftszahlen europäischer Aktien wird nicht mehr genannt (Fundamental, Aktienseite, Vision Universe KI, Reports, Screener, Insights-Artikel, Reel-Bildtexte); angezeigt wird „Geschäftsberichte des Unternehmens“ bzw. „Unternehmensberichte über einen lizenzierten Datenanbieter“ mit Stand | Offen nur noch wie N20: Verlangt der Liefervertrag eine Namensnennung? Der Vertrag liegt nicht im Repository |
+
+**Interne Liste der Dienstleister (für Auskünfte nach Art. 15 DSGVO).** Stand 29.12.2026, aus dem Repository und den
+bisherigen Fassungen der Rechtstexte; Verträge selbst liegen nicht im Repository. `docs/` wird nicht auf
+research.visionuniverse.de ausgeliefert (`scripts/vu2/delivery-allowlist.json`), das Repository ist aber öffentlich.
+
+| Dienstleister | Zweck | Sitz | Grundlage der Übermittlung |
+|---|---|---|---|
+| Cloudflare, Inc. | Hosting www.visionuniverse.de (Pages), DNS, Schutz, Konto-Dienst und Datendienste (Workers), Formular-Cache | USA | Auftragsverarbeitung nach dem Data Processing Addendum; Standardvertragsklauseln bzw. EU-US Data Privacy Framework |
+| GitHub, Inc. | Hosting research.visionuniverse.de (GitHub Pages) | USA | EU-US Data Privacy Framework bzw. Standardvertragsklauseln |
+| Supabase, Inc. | Anmeldung und Datenbank der Konten, Datenspeicherung in Frankfurt am Main | USA | Auftragsverarbeitung; EU-US Data Privacy Framework bzw. Standardvertragsklauseln |
+| Brevo GmbH, Köpenicker Str. 126, 10179 Berlin | Newsletter, Bestätigungs- und Vertragsmails, Kontaktliste der Nutzer, Weiterleitung des Kontaktformulars | Deutschland | Auftragsverarbeitung (Anhang der Standardbedingungen); kein Drittland (N12) |
+| Anthropic (KI-Dienstleister der Vision Universe KI) | Beantwortung der Frage; Fragetext ohne Konto und IP-Adresse | USA | wie Konto-Datenschutz 10; Vertrag und Auftragsverarbeitung nicht im Repository belegt (N9) |
+| Google Ireland Limited / Google LLC | Google Analytics 4 auf www, nur mit Einwilligung (öffentlich genannt) | Irland / USA | Auftragsverarbeitung; EU-US Data Privacy Framework (Art. 45 DSGVO) |
+| Stripe Payments Europe, Ltd. | Zahlung, Rechnung, Umsatzsteuer (Stripe Tax); auch eigener Verantwortlicher (öffentlich genannt) | Irland, US-Konzern | EU-US Data Privacy Framework bzw. Standardvertragsklauseln |
+| PayPal (Europe) S.à r.l. et Cie, S.C.A.; Klarna Bank AB | nur bei gewählter Zahlungsart; eigene Verantwortliche (öffentlich genannt) | Luxemburg; Schweden | kein Drittland nach dem Text |
+| Firebase Cloud Messaging (Google), Apple | App-Mitteilungen, nur in der noch nicht veröffentlichten App (N11) | USA | vor dem App-Start festlegen |
+
+Datenlieferanten für Kurse und Geschäftszahlen (Tiingo, Marketstack, Finnhub, Financial Modeling Prep, Fiscal.ai über
+Firecrawl, Benzinga) erhalten nach dem Stand des Repositorys keine personenbezogenen Daten der Nutzer und sind deshalb keine
+Empfänger im Sinne der DSGVO; ob ihre Verträge eine Nennung verlangen, bleibt N17.

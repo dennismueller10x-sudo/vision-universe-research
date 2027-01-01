@@ -1,0 +1,20 @@
+{
+ "schemaVersion": "security-master-provider-anomaly-1.0.0",
+ "purpose": "Belegte Anbieterfehler im Startdatum: Anbieterzeilen mit diesem Startdatum gelten fuer Bestandstitel nicht als neues Listing, die Vorzeilen des committeten Stamms bleiben (scripts/market/lib/security-master-provider-anomaly.mjs). Quant 28.12.2026, Rahmen Steuerung 23.12.2026.",
+ "records": [
+  {
+   "startDate": "2025-11-05",
+   "provider": "tiingo",
+   "firstSeen": "2026-12-23",
+   "validUntil": "2027-02-28",
+   "observation": "supported_tickers.csv: 23.12.2026 109 gelieferte Stammzeilen mit Startdatum 2025-11-05 (Stamm 16.12.2026: 2), 28.12.2026 746 USD-Zeilen insgesamt; darunter Listings erst ab 2026 (TGHL, ABL, SAVA) und alte Listings mit Start = Ende = 2025-11-05. Wochenlaeufe 51300473444 (23.12.) und 52254415192 (28.12., Probe) in G7 blockiert.",
+   "evidence": [
+    { "ticker": "FULC", "ref": "Tiingo FULC NASDAQ 2025-11-05..2025-11-05 (Stamm 16.12.: NASDAQ ab 2019-07-18, aktiv); SEC company_tickers_exchange 28.12.2026: CIK 0001680581 Fulcrum Therapeutics, Inc., Nasdaq" },
+    { "ticker": "NXTC", "ref": "Tiingo NXTC NASDAQ 2025-11-05..2025-11-05 (Stamm 16.12.: NASDAQ ab 2019-05-09, aktiv); SEC company_tickers_exchange 28.12.2026: CIK 0001661059 Avere Therapeutics, Inc., Nasdaq" },
+    { "ticker": "DRMA", "ref": "Tiingo DRMA NASDAQ 2025-11-05..2025-11-05 (Stamm 16.12.: NASDAQ ab 2021-08-13); SEC company_tickers_exchange 28.12.2026: CIK 0001853816 Dermata Therapeutics, Inc., Nasdaq" },
+    { "ticker": "TGHL", "ref": "Tiingo TGHL NASDAQ ab 2025-11-05, Stamm 16.12.: Listing ab 2026-12-09 - ein Beginn vor dem eigenen Listing ist kein Korrekturwert" }
+   ],
+   "note": "Befristet: nach validUntil wirkt der Eintrag nicht mehr und das Gate entscheidet wieder ueber die gelieferten Zeilen. Korrigiert der Anbieter vorher, greift die Regel von selbst nicht mehr (keine Zeile mit diesem Startdatum)."
+  }
+ ]
+}

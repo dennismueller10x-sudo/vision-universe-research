@@ -81,8 +81,30 @@
     { id: "kontraktion", label: "Volatilitätskontraktion", types: ["VOLATILITY_CONTRACTION"] },
     { id: "range", label: "Range", types: ["RECTANGLE"] },
     { id: "tasse", label: "Tasse mit Henkel", types: ["CUP_WITH_HANDLE"] },
-    { id: "luecke", label: "Kurslücke", types: ["GAP_UP", "GAP_DOWN"] }
+    { id: "luecke", label: "Kurslücke", types: ["GAP_UP", "GAP_DOWN"] },
+    /* Kacheln „Muster im Markt“: genau die Formationen der Kachel, damit Zahl und Trefferliste dasselbe zählen. Im Filterfenster nur,
+       wenn gewählt (die Auswahl oben enthält sie schon). */
+    { id: "rangeausbruch", label: "Ausbruch aus Range", types: ["RANGE_BREAKOUT"], tile: true },
+    { id: "kopfschulter", label: "Kopf-Schulter (oben)", types: ["HEAD_AND_SHOULDERS"], tile: true },
+    { id: "lueckeauf", label: "Kurslücke nach oben", types: ["GAP_UP"], tile: true },
+    { id: "lueckeab", label: "Kurslücke nach unten", types: ["GAP_DOWN"], tile: true },
+    { id: "flaggeauf", label: "Flagge steigend", types: ["BULL_FLAG", "BULL_PENNANT"], tile: true }
   ];
+  /** Aktien je Musterauswahl (Spalte formationActive der Screener-Zeilen): eine Aktie zählt je Auswahl einmal. Quelle von meta.json `patterns`. */
+  function patternStocks(rows) {
+    var out = {};
+    PATTERN_PILLS.forEach(function (p) { out[p.id] = rows.filter(function (r) { return (r.formationActive || []).some(function (t) { return p.types.indexOf(t) >= 0; }); }).length; });
+    return out;
+  }
+  /**
+   * Zahl einer Kachel. unit "Aktien": aus meta.patterns, gleich der Trefferliste. Ältere meta.json kennt nur Formationen (eine Aktie kann
+   * mehrere zeigen): dann deren Summe mit unit "Formationen".
+   */
+  function patternCount(meta, id) {
+    if (meta && meta.patterns && isNum(meta.patterns[id])) return { n: meta.patterns[id], unit: "Aktien" };
+    var c = meta && meta.formations || {}, p = PATTERN_PILLS.filter(function (x) { return x.id === id; })[0];
+    return { n: p ? p.types.reduce(function (a, t) { return a + (c[t + ":DETECTED"] || 0) + (c[t + ":CONFIRMED"] || 0); }, 0) : 0, unit: "Formationen" };
+  }
   var TREND_PILLS = [
     { id: "sma200", field: "aboveSma200" }, { id: "hoch52", field: "newHigh52w" }, { id: "sma50", field: "aboveSma50" },
     { id: "kreuz", field: "sma50AboveSma200" }, { id: "hoch200w", field: "newHigh200w" }, { id: "rs", field: "rsPositive", daily: true },
@@ -629,7 +651,7 @@
   var api = {
     SCREENER_PATH: SCREENER_PATH, META_PATH: META_PATH, SPARK_PATH: SPARK_PATH, EVIDENCE_PATH: EVIDENCE_PATH, evidenceText: evidenceText,
     SIGNAL_EVIDENCE_PATH: SIGNAL_EVIDENCE_PATH, READING_TEXT: READING_TEXT, READING_SHORT: READING_SHORT, signalEvidenceText: signalEvidenceText, signalEvidenceSummary: signalEvidenceSummary, INDEX_PATH: INDEX_PATH, INDEX_SCHEMA: INDEX_SCHEMA, FOCUS: FOCUS, RANKS: RANKS, homeIndex: homeIndex, freshList: freshList, LONG_DIR: LONG_DIR, STORE_KEY: STORE_KEY, LAST_KEY: LAST_KEY,
-    PATTERN_PILLS: PATTERN_PILLS, STATE_BADGE: STATE_BADGE, TREND_PILLS: TREND_PILLS, trendLabel: trendLabel,
+    PATTERN_PILLS: PATTERN_PILLS, patternStocks: patternStocks, patternCount: patternCount, STATE_BADGE: STATE_BADGE, TREND_PILLS: TREND_PILLS, trendLabel: trendLabel,
     parseRoute: parseRoute, chartHref: chartHref, useCurrency: useCurrency, unit: unit, EU_ID: EU_ID, technicalShard: technicalShard, technicalPaths: technicalPaths,
     defaultState: defaultState, stateFromParams: stateFromParams, paramsFromState: paramsFromState, queryFromState: queryFromState,
     loadScreens: loadScreens, saveScreen: saveScreen, migrateParams: migrateParams, QUERY_TEXT_SEMANTICS: QUERY_TEXT_SEMANTICS, deleteScreen: deleteScreen, updateScreen: updateScreen, linkScreen: linkScreen, addRemoteScreen: addRemoteScreen, exportScreens: exportScreens, importScreens: importScreens,

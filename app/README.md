@@ -32,6 +32,7 @@ TestFlight-Lauf 6 vom 07.11.2026 auf Commit `d871426`. Alles bleibt auf `main` g
 | #1602 (K4, Teil) | kurzer Haptik-Impuls bei langem Drücken | Empfang in `www/js/main.js` aus K1; die Website sendet schon |
 | Strang AA | Eine Anmeldung in der App (Start: erst Sitzung klären, ohne Sitzung native Maske vor dem Laden der Seite, `www/js/start-flow.js`; Abmelden → Maske): die Seite im Rahmen nutzt die native Sitzung (Token-Brücke `vu:token-request`, Bearer statt Cookie, Anmelde-Links → `vu:open`); Build mit `VU_AUTH_TRANSPORT=worker` (E4). Nur mit neuem App-Build wirksam (`www/js/main.js`) | `www/js/main.js`, `konto/account-api.js`, `docs/mobile/SECURITY_LOGIN.md` §3a |
 | Responsiv 22.11.2026 | iPad: native Panels (Konto, Watchlist, Anmeldung) als lesbare Spalte von höchstens 720 px statt über die volle Breite; die Website im Rahmen passt sich ohne Build an (iPad Hochformat bis 900 px, Querformat/Desktop bis 1240 px) | `www/app.css` |
+| Zurück/Vor 28.12.2026 | Randgeste gewinnt am Bildschirmrand auch vor Karussells und Fenstern der Seite; Vorschau bleibt bis 1,5 s stehen (kein Aufblitzen der alten Seite); antwortet eine Seite nicht auf „Zurück“ (Fehlerseite, lädt noch), holt die Hülle den Nutzer selbst zurück | `ios/App/App/VUBridgeViewController.swift`, `www/js/main.js` (`askBack`) |
 | #1630 | App startet mit der Willkommensseite `/willkommen/` statt mit Discover; Zurück endet dort | `www/index.html`, `www/js/main.js` |
 
 **Wirkt schon ohne Build** (Website, live nach dem Pages-Deploy; die App lädt sie im Rahmen):
@@ -43,6 +44,8 @@ TestFlight-Lauf 6 vom 07.11.2026 auf Commit `d871426`. Alles bleibt auf `main` g
 | #1604 (K5) | zwischen Untertabs wischen (`assets/vu-gestures.js`) |
 | #1605 | Menü „Rechtliches & Infos“ statt Seitenfuß in der App |
 | #1629 | Rechtstexte aus dem Menü öffnen im System-Browser (vorher still verworfen) |
+| Zurück/Vor 28.12.2026 | Eigener Verlauf für iOS ohne Navigation API (vor 26.2; vorher lud „Zurück“ nur dasselbe Produkt neu), Fenster/Menü/Reel schließen zuerst, Weiterleitungen (Konto, Mein Dashboard, Marktbriefing) ersetzen den Eintrag, Dateien und fremde Adressen öffnen außerhalb des Rahmens (`assets/vu-gestures.js`, `konto/konto.js`, `aktie/app.js`). Prüfung: `node app/scripts/back-navigation-browser.mjs` |
+| Zurück-Knopf 29.12.2026 | Sichtbarer Zurück-Knopf im Kopf jeder Seite außer Home; Leiste unten auf jeder Seite mit Kopf (Ausnahmen: `scripts/NAVIGATION.md`); Randwischen der Website springt ein, wenn die native Geste nicht greift (`assets/vu-gestures.js`, `assets/site-navigation.js`). Wirkt ohne neuen Build |
 | #1630 (Website-Teil) | `/willkommen/` zählt als Einstieg für Zurück (`assets/vu-gestures.js`); im alten Build ohne Wirkung |
 
 **Website, ohne Build – aus der mobilen Bedienprüfung** (#1719, `docs/reports/app-bedienung-20261109.md`):

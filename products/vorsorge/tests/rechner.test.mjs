@@ -47,13 +47,13 @@ test("Oberhalb der Foerdergrenze waechst die Zulage nicht mehr", () => {
   assert.ok(b.wealth > a.wealth);
 });
 
-test("Unter Mindestbeitrag keine Zulage; Kinder zaehlen nur mit Kindergeldanspruch (unter 18)", () => {
+test("Unter Mindestbeitrag keine Zulage; Kinder zaehlen nur mit Kindergeld im Beitragsjahr", () => {
   const low = R.calculate({ birthYear: 1985, band: "25-50", children: [], monthly: 5 }, ctx);
   assert.equal(low.eligible, false);
   assert.equal(low.allowance, 0);
   assert.ok(low.reason);
   const k = R.calculate({ birthYear: 1985, band: "25-50", children: [{ birthYear: 2008 }, { birthYear: 2015 }], monthly: 150 }, ctx);
-  assert.equal(k.children[0].hasChildBenefit, false, "2008 geboren: 2027 volljaehrig");
+  assert.equal(k.children[0].hasChildBenefit, false, "2008 geboren: das ganze Jahr 2027 volljaehrig");
   assert.equal(k.children[1].hasChildBenefit, true);
   assert.equal(k.childAllowance, 300);
 });
@@ -79,4 +79,25 @@ test("Unbekannte Einkommensspanne: kein erfundener Steuervorteil", () => {
   const r = R.calculate({ birthYear: 1985, band: "gibt-es-nicht", children: [], monthly: 150 }, ctx);
   assert.equal(r.taxBenefit, null);
   assert.equal(r.totalPerYear, r.allowance);
+});
+
+/* Pruefung 25.12.2026, Fund 4: gerechnet wurde mit Beitragsjahr - Geburtsjahr statt mit dem Alter zu Jahresbeginn. */
+test("Einsteigerbonus: Alter zu Beginn des Beitragsjahres (Jahrgang 2002 bekommt ihn 2027, 2001 nicht)", () => {
+  const b = (y) => R.calculate({ birthYear: y, band: "25-50", children: [], monthly: 150 }, ctx).careerStarterBonus;
+  assert.deepEqual([2001, 2002, 2003].map(b), [0, 200, 200]);
+});
+test("Kinderzulage: im Jahr des 18. Geburtstags noch ja, danach nur mit der Angabe, dass Kindergeld gezahlt wird", () => {
+  const k = (c) => R.calculate({ birthYear: 1985, band: "25-50", children: [c], monthly: 150 }, ctx).childAllowance;
+  assert.equal(k({ birthYear: 2009 }), 300);
+  assert.equal(k({ birthYear: 2008 }), 0);
+  assert.equal(k({ birthYear: 2005, childBenefit: true }), 300);
+  assert.equal(k({ birthYear: 2015, childBenefit: false }), 0);
+});
+/* Fund 8: Neuausrichtung = neuer Vertrag ab 2027, also neues Recht fuer alle Vertraege (§ 52 Abs. 50a Satz 6 EStG). */
+test("Riester-Vergleich: Neuausrichtung mit der Zulage nach neuem Recht", () => {
+  const ri = read("../../../vorsorge/data/funding-rules/2026-DE-riester.json");
+  const s = F.riesterSwitch(ri, avd, { ownContribution: 1200, previousYearIncome: 40000, childCount: 0 });
+  assert.equal(Math.round(s.keepYearly), 147); assert.equal(s.realignYearly, 390);
+  assert.equal(F.riesterSwitch(ri, avd, { ownContribution: 60, previousYearIncome: 1000, childCount: 2 }).realignYearly, 0, "unter 120 Euro keine Zulage");
+  assert.match(readFileSync(new URL("../../../vorsorge/ui/foerderung.js", import.meta.url), "utf8"), /newAllowanceYearly: sw\.realignPerYear/);
 });

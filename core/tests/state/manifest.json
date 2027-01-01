@@ -23,6 +23,26 @@
         "scripts/ci/state-gate.mjs",
         ".github/workflows/core-ci.yml"
       ]
+    },
+    {
+      "file": "reel-fakten.test.mjs",
+      "title": "Reel-Inhalte gegen die SEC-Zahlen (Faktenprüfung des Bestands)",
+      "producers": [
+        "aktie/reel-content -> Skill reel-inhalte (.claude/skills/reel-inhalte)",
+        "quant/data/sec/consumer -> sec-consumer-fundamentals.yml",
+        "discover/data/stocks/US_REAL (CIK) -> scripts/discover/build-discover-data.mjs"
+      ],
+      "remedy": "Die genannten Reel-Dateien mit dem Skill reel-inhalte auf den jüngsten Bericht ziehen (Datenstand, Zahlen, Belege) und mit node products/aktie/producer/reel-check.mjs <T> prüfen; nie nur das Datum ändern (reel-fakten.mjs --basis).",
+      "blockingWhenPrTouches": [
+        "aktie/reel-content/**",
+        "aktie/reel.js",
+        "products/aktie/producer/reel-fakten.mjs",
+        "quant/data/sec/consumer/**",
+        "discover/data/stocks/US_REAL/**",
+        "core/tests/state/**",
+        "scripts/ci/state-gate.mjs",
+        ".github/workflows/core-ci.yml"
+      ]
     }
   ]
 }

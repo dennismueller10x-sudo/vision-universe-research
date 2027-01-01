@@ -92,5 +92,5 @@ export async function attachFundamentals(rows, { root, fx }) {
   }
   const coverage = Object.fromEntries(FUND_COLUMNS.map((c) => [c, rows.filter((r) => r.fund && r.fund[c] !== null).length]));
   return { withData, convertedFromOther, reportingCurrencies: byCurrency, coverage, columns: FUND_COLUMNS,
-    source: 'Fiscal.ai über discover/data/europe/fundamentals (Anzeige-Projektion, fiscal-fundamentals-1.1.0); Beträge in Euro (core/europe-fundamentals.js, EZB-Referenzkurse)' };
+    source: 'Unternehmensberichte über discover/data/europe/fundamentals (Anzeige-Projektion, fiscal-fundamentals-1.1.0); Beträge in Euro (core/europe-fundamentals.js, EZB-Referenzkurse)' };
 }

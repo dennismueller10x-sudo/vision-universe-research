@@ -9,10 +9,11 @@
      KID: /api/v1/download/document/<isin>/de/de/priips (deutsches Basisinformationsblatt).
    Janus Henderson (janushenderson.com/de-de/investor):
      ETF-Liste ueber den oeffentlichen WP-REST-Endpunkt get_tab_data (filterEMEAetfs),
-     Fakten, vollstaendige Bestaende und KID-Link aus der HTML-Fondsseite. Keine NAV-Reihe
+     Fakten, vollstaendige Bestaende und KID-Link aus der HTML-Fondsseite. Letzter Anteilswert je Klasse aus der Liste, keine NAV-Reihe
      (die Seite zeigt nur Balken der Wertentwicklung). Die Produktsuche (403) wird nicht genutzt. */
 import { inflateRawSync } from "node:zlib";
 import { helpers } from "./issuers.mjs";
+import { xlsxRows } from "./xlsx.mjs";
 
 const { num, isoDate } = helpers;
 const pctRows = (rows) => rows.filter((p) => p.gewicht != null && Number.isFinite(p.gewicht));
@@ -169,6 +170,44 @@ async function hsPost(http, url, component, body, as = "json") {
   const jwt = await hsToken(http, component);
   return http.req(url.startsWith("http") ? url : HS + url, { method: "POST", as, body: JSON.stringify(body), headers: { "content-type": "application/json", authorization: "Bearer " + jwt } });
 }
+const MONATE = ["jan", "feb", "mär", "apr", "mai", "jun", "jul", "aug", "sep", "okt", "nov", "dez"];
+/** "23.Dez 2026" -> 2026-12-23 */
+export function deTag(s) {
+  const m = String(s).match(/^(\d{1,2})\.\s*([A-Za-zä]{3})[a-zä]*\.?\s*(\d{4})/), i = m ? MONATE.indexOf(m[2].toLowerCase().replace("mrz", "mär")) : -1;
+  return i < 0 ? null : `${m[3]}-${String(i + 1).padStart(2, "0")}-${m[1].padStart(2, "0")}`;
+}
+/** Waehrung, in der die HSBC-Liste den Anteilswert gerade zeigt (ausgewaehlte Option der Waehrungsspalte). */
+export function hsWaehrung(data) {
+  const d = (data || []).find((x) => x.columnId === "DropDown_PriceCurrency");
+  return (d?.groups || []).flatMap((g) => g.options || []).find((o) => o.id === d.selected)?.value || null;
+}
+/** HSBC-Bestandsdatei in drei Aufbauten: Index-ETFs (.xls, Spalte Weighting), Anleihen-ETFs (.xlsx, nur Marktwerte, keine ISIN)
+    und Geldmarktfonds (.xlsx, "Portfolio holdings listing"). Die beiden .xlsx-Aufbauten wurden bis 30.12.2026 nicht gelesen. */
+export function hsbcBestand(rows) {
+  let positionen = [], stand = null;
+  const mw = rows.findIndex((r) => r.includes("SecurityNameTPAProvided"));
+  if (mw >= 0) {
+    const k = Object.fromEntries(rows[mw].map((c, i) => [c, i])), z = rows.slice(mw + 1).filter((r) => r[k.SecurityNameTPAProvided] && Number.isFinite(Number(r[k.MarketValue])));
+    const summe = z.reduce((s, r) => s + Number(r[k.MarketValue]), 0);
+    if (!(summe > 0)) return { stand, positionen };
+    // Buchungszeilen haben weder Kupon noch Faelligkeit; das Papier selbst schon.
+    return { stand: ddmmyyyy(z[0][k.PortfolioDate]), positionen: z.map((r) => ({ name: r[k.SecurityNameTPAProvided], isin: null, ticker: null, gewicht: (Number(r[k.MarketValue]) / summe) * 100, land: null, sektor: null,
+      klasse: r[k.MaturityDate] ? "Bond" : r[k.Coupon] ? "Fonds" : "Cash" })) };
+  }
+  const gm = rows.findIndex((r) => r.includes("Issuer Name") && r.includes("%"));
+  if (gm >= 0) {
+    const H = rows[gm], at = (n) => H.indexOf(n), z = rows.slice(gm + 1).filter((r) => r[at("Issuer Name")] && Number.isFinite(Number(r[at("%")] || NaN)));
+    stand = rows.slice(0, gm).map((r) => excelDate(r[0])).find(Boolean) || null;
+    return { stand, positionen: z.map((r) => ({ name: r[at("Issuer Name")], isin: ISIN_RE.test(r[at("ISIN")] || "") ? r[at("ISIN")] : null, ticker: null, gewicht: Number(r[at("%")]) * 100, land: r[at("Country Risk")] || null, sektor: null, klasse: "Geldmarkt" })) };
+  }
+  const hi = rows.findIndex((r) => r.some((c) => /^ISIN$/i.test(String(c))) && r.some((c) => /Weight/i.test(String(c))));
+  const H = (rows[hi] || []).map(String), at = (re) => H.findIndex((c) => re.test(c));
+  const iI = at(/^ISIN$/i), iN = at(/SecurityName|^Name$/i), iW = at(/Weight/i), iC = at(/^Country/i), iS = at(/Sector/i), iK = at(/Asset/i), iT = at(/Ticker/i);
+  const dRow = rows.find((r) => /^Date$/i.test(String(r[0])));
+  stand = dRow ? excelDate(dRow[1]) || isoDate(dRow[1]) : null;
+  if (hi >= 0) positionen = rows.slice(hi + 1).filter((r) => r[iN]).map((r) => ({ name: String(r[iN]).trim(), isin: ISIN_RE.test(String(r[iI] || "")) ? r[iI] : null, ticker: iT >= 0 ? r[iT] || null : null, gewicht: typeof r[iW] === "number" ? r[iW] : num(r[iW]), land: iC >= 0 ? r[iC] || null : null, sektor: iS >= 0 ? r[iS] || null : null, klasse: iK >= 0 ? r[iK] || null : null }));
+  return { stand, positionen };
+}
 const hsbc = {
   id: "hsbc",
   async index(http) {
@@ -178,7 +217,11 @@ const hsbc = {
       pages = j?.paging?.totalPages || 1;
       for (const f of j?.funds || []) {
         if (!/\bETF\b/i.test(f.name || "")) continue;
-        for (const sc of f.shareClasses || []) if (ISIN_RE.test(sc.isin || "")) out.set(sc.isin, { id: sc.isin, name: f.name, klasse: sc.name, fundId: f.id });
+        for (const sc of f.shareClasses || []) if (ISIN_RE.test(sc.isin || "")) {
+          // Die Liste nennt Anteilswert und Stand jeder Klasse: ein Sammelabruf fuer den taeglichen Lauf.
+          const z = (k) => String((sc.data || []).find((x) => x.columnId === k)?.value ?? "").trim();
+          out.set(sc.isin, { id: sc.isin, name: f.name, klasse: sc.name, fundId: f.id, navWert: deNum(z("Nav")), navWaehrung: hsWaehrung(sc.data), stichtag: deTag(z("PriceDate")) });
+        }
       }
     }
     return out;
@@ -217,13 +260,8 @@ const hsbc = {
     // Bestaende (.xls BIFF8)
     let positionen = [], stand = null;
     try {
-      const rows = xlsRows(await http.req(`${HS}/api/v1/download/document/${isin.toLowerCase()}/de/de/holdings`, { as: "buffer" }));
-      const hi = rows.findIndex((r) => r.some((c) => /^ISIN$/i.test(String(c))) && r.some((c) => /Weight/i.test(String(c))));
-      const H = (rows[hi] || []).map(String), at = (re) => H.findIndex((c) => re.test(c));
-      const iI = at(/^ISIN$/i), iN = at(/SecurityName|^Name$/i), iW = at(/Weight/i), iC = at(/^Country/i), iS = at(/Sector/i), iK = at(/Asset/i), iT = at(/Ticker/i);
-      const dRow = rows.find((r) => /^Date$/i.test(String(r[0])));
-      stand = dRow ? excelDate(dRow[1]) || isoDate(dRow[1]) : null;
-      if (hi >= 0) positionen = rows.slice(hi + 1).filter((r) => r[iN]).map((r) => ({ name: String(r[iN]).trim(), isin: ISIN_RE.test(String(r[iI] || "")) ? r[iI] : null, ticker: iT >= 0 ? r[iT] || null : null, gewicht: typeof r[iW] === "number" ? r[iW] : num(r[iW]), land: iC >= 0 ? r[iC] || null : null, sektor: iS >= 0 ? r[iS] || null : null, klasse: iK >= 0 ? r[iK] || null : null }));
+      const buf = await http.req(`${HS}/api/v1/download/document/${isin.toLowerCase()}/de/de/holdings`, { as: "buffer" });
+      ({ stand, positionen } = hsbcBestand(buf.subarray(0, 2).toString("latin1") === "PK" ? xlsxRows(buf) : xlsRows(buf)));
     } catch { /* ohne Bestaende */ }
     // NAV-Historie (.xlsx ueber fund-history)
     let nav = null;
@@ -245,6 +283,11 @@ const hsbc = {
 /* ========================================================== Janus Henderson */
 const JH = "https://www.janushenderson.com/de-de/investor";
 const htmlText = (s) => String(s).replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&#0?39;|&#8217;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, " ").trim();
+/** Janus rechnet die Gewichte abgesicherter Klassen in deren Waehrung um (Summe 8 % bei SEK, 130 % bei GBP): auf 100 % zurueck. */
+export const aufHundert = (rows) => {
+  const sum = rows.reduce((s, p) => s + p.gewicht, 0);
+  return sum > 1 && Math.abs(sum - 100) > 3 ? rows.map((p) => ({ ...p, gewicht: (p.gewicht / sum) * 100 })) : scaleToPercent(rows);
+};
 const janus = {
   id: "janus",
   async index(http) {
@@ -252,7 +295,8 @@ const janus = {
     const out = new Map();
     for (const p of j?.products || []) for (const sc of p.shareClasses || []) {
       if (!ISIN_RE.test(sc.isin || "") || /Non-ETF/i.test(sc.name || "")) continue;
-      out.set(sc.isin, { id: sc.isin, name: `Janus Henderson ${p.productName} ${sc.name}`.trim(), url: sc.permalink || null, ticker: sc.ticker, klasse: sc.name, fondsvolumen: p.fundAumValue ?? null, aumWaehrung: p.fundAumCurrency || p.baseCurrency || null, waehrung: p.baseCurrency || p.currency || null, assetClass: (p.assetClasses || [])[0] || null });
+      out.set(sc.isin, { id: sc.isin, name: `Janus Henderson ${p.productName} ${sc.name}`.trim(), url: sc.permalink || null, ticker: sc.ticker, klasse: sc.name, fondsvolumen: p.fundAumValue ?? null, aumWaehrung: p.fundAumCurrency || p.baseCurrency || null, waehrung: p.baseCurrency || p.currency || null, assetClass: (p.assetClasses || [])[0] || null,
+        navWert: num(sc.nav), stichtag: ddmmyyyy(sc.navDate), navWaehrung: sc.currencyCode || sc.currency || null });
     }
     return out;
   },
@@ -290,9 +334,11 @@ const janus = {
       }
     }
     const kid = html.match(/data-name="KID"[^>]*href="([^"]+)"/) || html.match(/href="([^"]+)"[^>]*data-name="KID"/);
-    return { fakten, holdings: { stand, positionen: scaleToPercent(pctRows(positionen)) }, kidUrl: kid ? kid[1] : null, nav: null };
+    return { fakten, holdings: { stand, positionen: aufHundert(pctRows(positionen)) }, kidUrl: kid ? kid[1] : null, nav: null };
   },
 };
 
-export const EXTRA_ADAPTERS = { hsbc, janus };
+import { lg, firsttrust } from "./issuers-zielgruppe.mjs";
+import { KLEIN_ADAPTERS } from "./issuers-klein.mjs";
+export const EXTRA_ADAPTERS = { hsbc, janus, lg, firsttrust, ...KLEIN_ADAPTERS };
 export { hsbc, janus };

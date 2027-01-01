@@ -1,5 +1,6 @@
-import { chromium } from "playwright-core";
-import fs from "fs"; import path from "path"; import { pathToFileURL } from "url";
+import fs from "fs"; import path from "path"; import { createRequire } from "module"; import { pathToFileURL } from "url";
+/* In der Cloud-Sitzung liegt Playwright global, lokal reicht playwright-core. */
+const { chromium } = await import("playwright-core").catch(() => createRequire("/")("playwright"));
 const a = Object.fromEntries(process.argv.slice(2).map(x => x.split("=")));
 const out = a.out || "frames"; const fps = 30; const T = JSON.parse(fs.readFileSync(a.timing || "timing.json", "utf8"));
 const times = a.times ? a.times.split(",").map(Number) : null;

@@ -1,7 +1,7 @@
 /* Fiscal-Schluesselsuche: Zuordnung aus company/list ohne Netz, nur mit eingebauten Zeilen (keine Live-Daten). */
 import test from "node:test";
 import assert from "node:assert/strict";
-import { normName, rowOf, matchTargets, markdown } from "../fiscal-key-search.mjs";
+import { normName, rowOf, matchTargets, markdown, abdeckung, abdeckungMarkdown } from "../fiscal-key-search.mjs";
 import { CREDITS } from "../fiscal-sample-test.mjs";
 
 const list = [
@@ -45,4 +45,18 @@ test("company/list kostet im Ledger 0 Credits; Bericht ohne Kurse", () => {
   const md = markdown({ pages: 1, rows: list.length, withIsin: 1, credits: 0, matches: matchTargets(targets, list) });
   assert.match(md, /XLUX_APAM/);
   assert.match(md, /kein Treffer/);
+});
+
+test("Abdeckung (--alle): heutiger Schluessel im Verzeichnis, Vorschlag oder nicht vorhanden; Bericht ohne Kurse", () => {
+  const rows = abdeckung([...targets, { securityId: "f", ticker: "OFF.DE", name: "Aus AG", mic: "XETR", companyKey: null },
+    { securityId: "g", ticker: "TEF.MC", name: "TELEFONICA SA", isin: "ES0178430E18", mic: "XMAD", companyKey: "XMAD_TEF" }], list);
+  const by = Object.fromEntries(rows.map((r) => [r.securityId, r.code]));
+  assert.equal(by.b, "LISTED");
+  assert.equal(by.g, "OTHER_KEY_PROPOSED");
+  assert.equal(by.a, "NOT_IN_DIRECTORY");
+  assert.equal(by.e, "NOT_IN_DIRECTORY");
+  assert.equal(by.f, "KEY_DISABLED");
+  const md = abdeckungMarkdown({ pages: 1, rowsTotal: list.length, credits: 0, rows });
+  assert.match(md, /LISTED 1/);
+  assert.doesNotMatch(md, /close|price/i);
 });

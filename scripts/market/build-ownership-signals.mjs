@@ -646,6 +646,43 @@ function loadSharesBase(consumerDir, ciks) {
   return out;
 }
 
+/* ------------------------------------------------ Preis gegen Boersenkurs */
+/** Liegt der gemeldete Preis je Aktie um mehr als den Faktor MAX_PRICE_RATIO neben dem Kurs seiner Woche, ist er ein
+ *  Meldefehler (LeonaBio 3.149 $ bei 2 $ Kurs, Loop Industries 195 $, 25.12.2026). Verglichen wird mit dem damals notierten
+ *  Kurs: bereinigter Wochenschluss mal spaetere Split-Faktoren (ADR-002, corporateActions.splits der langen Reihe).
+ *  Rueckgabe (tickers, day, price) -> true | false | null (null: kein Kurs zum Vergleichen, der Wert bleibt). */
+export const MAX_PRICE_RATIO = 5, MAX_PRICE_GAP_DAYS = 14;
+export function createPriceCheck(seriesDir) {
+  const cache = new Map();
+  const load = (ticker) => {
+    if (cache.has(ticker)) return cache.get(ticker);
+    let out = null;
+    const p = seriesDir && join(seriesDir, Identity.securityIdForTicker(ticker) + ".json");
+    if (p && existsSync(p)) {
+      try {
+        const d = JSON.parse(readFileSync(p, "utf8"));
+        if (d.status === "CALCULATED" && d.priceSeriesType === "SPLIT_ADJUSTED" && d.currency === "USD") {
+          out = { pts: d.points.filter((x) => x[1] > 0).map((x) => [E.dayOf(x[0]), x[1]]),
+            splits: ((d.corporateActions || {}).splits || []).filter((s) => s[1] > 0).map((s) => [E.dayOf(s[0]), s[1]]) };
+        }
+      } catch { /* unlesbar = kein Vergleich */ }
+    }
+    cache.set(ticker, out);
+    return out;
+  };
+  const quoted = (s, day) => {
+    let best = null;
+    for (const [d, c] of s.pts) if (best === null || Math.abs(d - day) < Math.abs(best[0] - day)) best = [d, c];
+    if (!best || Math.abs(best[0] - day) > MAX_PRICE_GAP_DAYS) return null;
+    return s.splits.reduce((v, [d, f]) => (d > day ? v * f : v), best[1]);
+  };
+  return (tickers, day, price) => {
+    const refs = tickers.map(load).filter(Boolean).map((s) => quoted(s, day)).filter((v) => v !== null);
+    if (!refs.length || !(price > 0)) return null;
+    return refs.some((q) => price / q <= MAX_PRICE_RATIO && price / q >= 1 / MAX_PRICE_RATIO);
+  };
+}
+
 /* ================================================================ BUILD */
 export async function build(opts = {}) {
   const t0 = Date.now();
@@ -674,7 +711,7 @@ export async function build(opts = {}) {
 
   const stats = {
     ftdFiles: 0, ftdMissing: 0,
-    insiderDatasets: [], insiderMissing: [], insiderTransactions: 0, implausibleValues: 0, insiderPurchases: 0, insiderSales: 0, insiderAccessions: 0, insiderAmendmentsSkipped: 0, planColumnSeen: false,
+    insiderDatasets: [], insiderMissing: [], insiderTransactions: 0, implausibleValues: 0, offMarketPrices: 0, insiderPurchases: 0, insiderSales: 0, insiderAccessions: 0, insiderAmendmentsSkipped: 0, planColumnSeen: false,
     form4: { needed: 0, cached: 0, fetched: 0, failed: 0, cap: form4Max, from: null, to: null },
     indexQuarters: [], indexMissing: [], schedule: { filings: 0, resolved: 0, ambiguous: 0, filerOnly: 0, notInUniverse: 0 },
     thirteenF: { datasets: [], missing: [], filings: 0, newHoldingsAmendments: 0, restatementsSkipped: 0, restatementsReplacing: 0, incompleteFilings: 0, duplicateOriginals: 0, duplicateAccessions: 0, infoRows: 0, positions: 0, unitThousands: 0, unitDollars: 0, unitOverrides: 0 }
@@ -798,6 +835,7 @@ export async function build(opts = {}) {
 
   /* Transaktionen je Emittent im Universum */
   const txByCik = new Map();
+  const priceCheck = createPriceCheck(opts.seriesDir === undefined ? join(opts.root || ROOT, "quant/data/market/discover-series-long") : opts.seriesDir);
   for (const [, r] of insiderAcc) {
     if (!universeCiks.has(r.i)) continue;
     const os = r.o.map((o) => o[0]), rs = r.o.map((o) => o[1]);
@@ -808,6 +846,7 @@ export async function build(opts = {}) {
          Kaufwert) duerfen kein Signal tragen: Wert unplausibel -> null. */
       let v = x[3];
       if (v !== null && (v > MAX_TX_USD || (x[2] > 0 && v / x[2] > MAX_PRICE_USD))) { v = null; stats.implausibleValues++; }
+      else if (v !== null && x[2] > 0 && priceCheck(tickersByCik.get(r.i), x[1] === null ? r.f : x[1], v / x[2]) === false) { v = null; stats.offMarketPrices++; }
       arr.push({ f: r.f, t: x[1], c: x[0], sh: x[2], v, p: x[4] === 1, os, rs, a: false });
       stats.insiderTransactions++;
       if (insiderOwner && x[0] === "P") stats.insiderPurchases++; else if (insiderOwner && x[0] === "S") stats.insiderSales++;
@@ -995,7 +1034,7 @@ export async function build(opts = {}) {
     coverage: Object.assign({
       universeTickers: universe.length, universeIssuersWithCik: universeCiks.size,
       cusipMap: { cusips: cmap.map.size, tickers: cmap.tickersMapped, ambiguousSymbols: cmap.ambiguousSymbols, rejectedReusedSymbols: cmap.rejectedReuse, latestObservation: cmap.latestObservation, ftdFiles: stats.ftdFiles, ftdMissing: stats.ftdMissing },
-      insider: { datasets: stats.insiderDatasets.length, missing: stats.insiderMissing, coverageEnd: insiderCoverageEnd, accessionsInUniverse: stats.insiderAccessions, transactionsInUniverse: stats.insiderTransactions, purchasesByInsiders: stats.insiderPurchases, implausibleValuesNulled: stats.implausibleValues, salesByInsiders: stats.insiderSales, issuersWithTransactions: txByCik.size, amendmentsSkipped: stats.insiderAmendmentsSkipped, planColumnSeen: stats.planColumnSeen, form4GapFill: stats.form4 },
+      insider: { datasets: stats.insiderDatasets.length, missing: stats.insiderMissing, coverageEnd: insiderCoverageEnd, accessionsInUniverse: stats.insiderAccessions, transactionsInUniverse: stats.insiderTransactions, purchasesByInsiders: stats.insiderPurchases, implausibleValuesNulled: stats.implausibleValues, offMarketPricesNulled: stats.offMarketPrices,salesByInsiders: stats.insiderSales, issuersWithTransactions: txByCik.size, amendmentsSkipped: stats.insiderAmendmentsSkipped, planColumnSeen: stats.planColumnSeen, form4GapFill: stats.form4 },
       schedules: Object.assign({ indexQuarters: stats.indexQuarters.length, indexMissing: stats.indexMissing, issuersWithFilings: scheduleByCik.size }, stats.schedule),
       thirteenF: Object.assign({}, stats.thirteenF, { datasets: stats.thirteenF.datasets.length, managers: managerIndex.size, periods: [...filedDay.keys()].sort(),
         /* Quartal des aktuellen Stands; weicht es vom Fristquartal ab, ist dessen SEC-Datensatz noch nicht erschienen. */
@@ -1043,7 +1082,7 @@ export const LIMITATIONS = [
   "Insider-Aenderungsmeldungen (4/A) werden ignoriert; korrigierte Werte gehen damit verloren, Doppelzaehlungen werden vermieden.",
   "Form 3 enthaelt keine Transaktionen; Form 5 (nachtraegliche Jahresmeldung) zaehlt ab ihrem Einreichungsdatum.",
   "10b5-1: das Kontrollkaestchen gibt es erst seit 2023 und gilt fuer die ganze Einreichung; vorher nur Fussnoten. Fruehe Jahre unterschaetzen Planverkaeufe.",
-  "Kaufwerte ohne gemeldeten Preis zaehlen mit 0 USD (ntx180/noPrice180 im aktuellen Stand).",
+  "Kaufwerte ohne gemeldeten Preis zaehlen mit 0 USD (ntx180/noPrice180 im aktuellen Stand); ebenso Werte, deren Preis um mehr als das Fuenffache neben dem damaligen Kurs liegt (coverage.insider.offMarketPricesNulled).",
   "13F: Vertrauliche Meldungen (ISCONFIDENTIALOMITTED) und Meldungen, deren Tabelle im Datensatz unter 90 % der angegebenen Zeilen traegt, zaehlen nicht als \"hat gemeldet\" (keine Neu- oder Ausstiege daraus). Eine RESTATEMENT-Aenderung ersetzt ein solches Original nur im selben Datensatz; sonst werden RESTATEMENT-Aenderungen nicht uebernommen; Verwalter, die dieselben Positionen ueber Sub-Advisor/Other Manager mehrfach melden, koennen doppelt zaehlen (fio > 100 % moeglich).",
   "13F-Positionen ohne CUSIP-Zuordnung (kein Fails-to-Deliver-Eintrag unter dem heutigen Ticker) fehlen.",
   "Schedule 13D/13G: Rolle (Gegenstand/Meldender) kommt nicht aus dem Index; Meldungen mit zwei Universums-Parteien ohne klare Regel werden verworfen (coverage.schedules.ambiguous).",

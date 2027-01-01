@@ -16,8 +16,8 @@ const require = createRequire(import.meta.url);
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const source = readFileSync(join(root, 'assets/site-navigation.js'), 'utf8');
 const sandbox = { HTMLElement: class {}, URL, URLSearchParams, customElements: { define() {} } };
-vm.runInNewContext(source.replace(/\}\)\(\);\s*$/, 'globalThis.__nav = { styles, THEMES, PRODUCTS, dockStyles, groups, routeScore, menuState, productIcon, DOCK_PRODUCT_ICONS, dockProductIcon, DOCK, dockActive, dockPage, tabEntries, tabActive, dockIcons, worldOf, menuGroups, themeWanted, stockSheet, isoDate };})();'), sandbox);
-const { styles, THEMES, PRODUCTS, dockStyles, groups, routeScore, menuState, productIcon, DOCK_PRODUCT_ICONS, dockProductIcon, DOCK, dockActive, dockPage, tabEntries, tabActive, dockIcons, worldOf, menuGroups, themeWanted, stockSheet, isoDate } = sandbox.__nav;
+vm.runInNewContext(source.replace(/\}\)\(\);\s*$/, 'globalThis.__nav = { styles, THEMES, PRODUCTS, dockStyles, groups, routeScore, menuState, productIcon, DOCK_PRODUCT_ICONS, dockProductIcon, DOCK_ICONS, dockIcon, DOCK, dockActive, dockPage, tabEntries, tabActive, dockIcons, worldOf, menuGroups, themeWanted, stockSheet, isoDate };})();'), sandbox);
+const { styles, THEMES, PRODUCTS, dockStyles, groups, routeScore, menuState, productIcon, DOCK_PRODUCT_ICONS, dockProductIcon, DOCK_ICONS, dockIcon, DOCK, dockActive, dockPage, tabEntries, tabActive, dockIcons, worldOf, menuGroups, themeWanted, stockSheet, isoDate } = sandbox.__nav;
 
 const loc = (url) => { const u = new URL(url, 'https://research.visionuniverse.de'); return { pathname: u.pathname, hash: u.hash, search: u.search }; };
 
@@ -33,8 +33,8 @@ test('the former dock places of every product start with the product name, never
     ['screener', ['Screener','Filter','Treffer','Gespeichert']],
     ['supertrader', ['Supertrader','Methoden','Treffer','Forschung']],
     ['hedgefonds', ['Hedgefonds','Investoren','Aktien','Gruppen-Käufe']],
-    ['portfolios', ['Portfolios','Supertrader','Quant','KI']],
-    ['mein', ['Mein Bereich','Ich','Gespeichert','Konto']] /* Reiter „Ich“ = Platz „Ich“ im Dock (vorher „Watchlist“) */
+    ['portfolios', ['Portfolios','Bilanz','Supertrader','Quant','KI']], /* Owner 28.12.2026: Musterdepot „Bilanz-Depot“ als eigener Reiter vorn */
+    ['mein', ['Mein Bereich','Ich','Gespeichert','Konto']] /* Reiter „Ich“ = „Ich“ oben rechts (vorher „Watchlist“) */
   ]);
   for (const p of PRODUCTS) {
     assert.equal(p.items[0][1], p.label);
@@ -47,30 +47,35 @@ test('the former dock places of every product start with the product name, never
   assert.match(source, /menu\.onclick=\(\)=>this\.openMenu\(menu\)/);
 });
 
-test('one global dock on every page with a dock: Home, Discover, Universe button, News, Ich', () => {
-  assert.deepEqual(JSON.parse(JSON.stringify(DOCK)), [['home','Home','/willkommen/','home'],['discover','Discover','/discover/#/','discover'],['news','News','/insights/','insights'],['ich','Ich','/mein-dashboard/','person']]);
-  const files = { '/willkommen/': 'willkommen/index.html', '/discover/': 'discover/index.html', '/insights/': 'insights/index.html', '/mein-dashboard/': 'mein-dashboard/index.html' };
+test('one global dock on every page with a dock: Home, Discover, Universe button, News; Ich im Kopf', () => {
+  assert.deepEqual(JSON.parse(JSON.stringify(DOCK)), [['home','Home','/willkommen/','home'],['discover','Discover','/discover/#/','discover'],['news','News','/insights/','insights']]);
+  const files = { '/willkommen/': 'willkommen/index.html', '/discover/': 'discover/index.html', '/insights/': 'insights/index.html' };
   for (const [, , href, icon] of DOCK) {
     assert.match(readFileSync(join(root, files[new URL(href, 'https://x').pathname]), 'utf8'), /\/assets\/site-navigation\.js/, href + ' laedt die Shell');
     assert.ok(DOCK_PRODUCT_ICONS[icon] || dockIcons[icon], icon + ': Symbol ohne Sprite-Abruf');
     assert.doesNotMatch(dockProductIcon(icon), /use|href/);
   }
-  // Zwei Plaetze links, der runde Knopf in der Mitte, zwei rechts; der Knopf traegt das Ebenen-Symbol und heisst „Alle Module“
+  // Zwei Plaetze links, der runde Knopf in der Mitte, einer rechts; der Knopf traegt das Ebenen-Symbol und heisst „Alle Module“
   assert.match(source, /const links=DOCK\.slice\(0,2\)\.map\(place\);/);
   assert.match(source, /links\.push\(\.\.\.DOCK\.slice\(2\)\.map\(place\)\);/);
+  assert.deepEqual(Object.keys(DOCK_ICONS), ['home','discover','news','universe','suche']);
+  for (const [id] of DOCK) assert.match(dockIcon(id), /<g class="linie">.*<g class="voll">/, id + ': Linie und ausgefuelltes Symbol');
+  // Suche: eigener Knopf neben der Leiste, im Kopf dafuer nicht (Owner 29.12.2026)
+  assert.match(source, /find\.href='\/discover\/#\/suche';find\.setAttribute\('aria-label','Aktie suchen'\)/);
+  assert.match(styles(THEMES.light), /:host\(\[dock\]\) \.search\{display:none\}/);
   assert.match(source, /menu\.className='menu uni'/);
   assert.match(source, /menu\.setAttribute\('aria-label','Alle Module'\)/);
-  assert.match(source, /menu\.innerHTML=dockProductIcon\('layers'\)/);
-  assert.match(source, /if\(b!==this\.dockMenuButton&&b!==world&&!b\.classList\.contains\('grid'\)\)b\.setAttribute\('aria-label'/, 'der Name des Universe-Knopfs bleibt „Alle Module“, der des Welten-Wechslers auch');
+  assert.match(source, /menu\.innerHTML=dockIcon\('universe'\)/);
+  assert.match(source, /if\(b!==this\.dockMenuButton&&b!==world\)b\.setAttribute\('aria-label'/, 'der Name des Universe-Knopfs bleibt „Alle Module“, der des Welten-Wechslers auch');
   // Aktiv nach Ort; in den uebrigen Produkten ist kein Platz aktiv
   const on = url => dockActive(loc(url));
   assert.equal(on('/willkommen/'), 'home');
   assert.equal(on('/discover/#/welten'), 'discover');
   assert.equal(on('/insights/'), 'news');
   assert.equal(on('/insights/reports/'), 'news');
-  assert.equal(on('/mein-dashboard/#/gespeichert'), 'ich');
-  assert.equal(on('/konto/'), 'ich');
-  assert.equal(on('/konto/watchlist/'), 'ich');
+  assert.equal(on('/mein-dashboard/#/gespeichert'), null);
+  assert.equal(on('/konto/'), null);
+  assert.equal(on('/konto/watchlist/'), null);
   for (const url of ['/quant/', '/quant/#/screener', '/technical/#/', '/fundamental/#/', '/supertrader/treffer/', '/hedgefonds/', '/elliott/', '/screener/', '/vorsorge/#/', '/portfolios/']) assert.equal(on(url), null, url);
   // Das Dock haengt wie bisher an der Anforderung der Seite und an no-dock; ausserhalb der Produkte traegt es nur Insights (dockPage)
   assert.match(source, /const product=PRODUCTS\.find\(p=>p\.match\(location\.pathname,location\)\),id=product\?product\.id:dockPage\(location\)\?'page':null;\n      if\(!id\|\|this\.hasAttribute\('no-dock'\)\|\|document\.getElementById\('vu-dock'\)\)return;/);
@@ -87,7 +92,10 @@ test('Insights and Portfolios carry the dock: News leads to a page with the glob
     assert.equal(dockActive(loc(url)), 'news', url);
     assert.equal(PRODUCTS.filter(p => p.match(loc(url).pathname, loc(url))).length, 0, url + ': kein Produkt, keine Reiterzeile der Shell');
   }
-  for (const url of ['/news/', '/', '/konto/anmelden/', '/konto/abo/', '/preise/', '/infos/', '/dashboard/']) assert.equal(dockPage(loc(url)), false, url);
+  for (const url of ['/', '/konto/anmelden/', '/konto/tarife/', '/konto/abo/', '/konto/admin/tarife/', '/preise/', '/etf/', '/status/']) assert.equal(dockPage(loc(url)), false, url);
+  // Grundregel (Owner 29.12.2026): jede Seite mit dem Kopf des Rahmens traegt das Dock; wo keine Seite es anfordert, tut es der Rahmen (dockSelf)
+  for (const url of ['/aktie/#/NVDA', '/aktie/#/NVDA/analyse', '/analysten/', '/reels/', '/news/', '/ask/', '/academy/', '/infos/', '/dashboard/', '/screener/europa/']) { assert.equal(dockPage(loc(url)), true, url); assert.equal(dockActive(loc(url)), null, url); }
+  assert.match(source, /if\(dockSelf\(location\)\)dockBus\.requested=true;/);
   // Jede erzeugte Insights-Seite laedt die Shell und fordert danach das Dock an; der Erzeuger schreibt die Zeile
   const request = '<script src="/assets/site-navigation.js"></script><script>if(window.VUNavigation)window.VUNavigation.dock({});</script>';
   assert.ok(readFileSync(join(root, 'products/insights/build.mjs'), 'utf8').includes(request), 'products/insights/build.mjs');
@@ -116,7 +124,7 @@ test('product tabs: former dock places first, then the remaining entries of the 
   assert.deepEqual(labels('elliott'), ['Elliott','Zählbar','Neu','Suche','Aufwärts','Abwärts']);
   assert.deepEqual(labels('screener'), ['Screener','Filter','Treffer','Gespeichert','Watchlist']);
   assert.deepEqual(labels('vorsorge'), ['Vorsorge','Planer','ETFs','Portfolio','ETF-Screener','Mein Mix','Vergleichen','Förderung','Veränderungen','Wissen']);
-  assert.deepEqual(labels('portfolios'), ['Portfolios','Supertrader','Quant','KI']);
+  assert.deepEqual(labels('portfolios'), ['Portfolios','Bilanz','Supertrader','Quant','KI']);
   assert.deepEqual(labels('mein'), ['Mein Bereich','Ich','Gespeichert','Konto']);
   const key = href => { const u = new URL(href, 'https://x'); return u.pathname + u.search + (/^#\/?$/.test(u.hash) ? '' : u.hash); };
   for (const p of PRODUCTS) {
@@ -276,22 +284,20 @@ test('active dock state follows deep links after reload', () => {
 });
 
 test('the dock respects safe areas, keeps touch targets and sits below overlays and the menu', () => {
-  // Dunkel = Prototyp (unveraendert); Hell vollstaendig hell (Owner 16.11.2026): helle Leiste, aktiver Platz dunkles Gruen, Ring in Seitenweiss
+  // Umgekehrter Kontrast (Owner 29.12.2026): helle Seite = schwarze Leiste, dunkle Seite = weisse Leiste; aktiver Platz und Suche immer Lime
   const dockDark = dockStyles(THEMES.dark), dockLight = dockStyles(THEMES.light);
-  assert.match(dockDark, /env\(safe-area-inset-bottom\)/);
-  assert.match(dockDark, /nav\{[^}]*display:flex;align-items:center;[^}]*height:68px/, 'vier gleich breite Plaetze um den Knopf in der Mitte');
-  assert.match(dockDark, /a\{flex:1 1 0;/);
-  assert.match(dockDark, /nav\{[^}]*border-radius:28px;background:#0c0c0d;[^}]*border:1px solid rgba\(255,255,255,\.14\)/, 'Leiste deckend (Owner 12.12.2026: Inhalt darunter schien durch)');
-  assert.match(dockDark, /a\[aria-current=page\],a\[aria-current=page\]:hover\{color:#c8f531\}/, 'aktiver Platz in Lime (App-Konzept 2)');
-  // Universe-Knopf: rund, 62px, lime, ueber der Leiste
-  assert.match(dockDark, /\.uni\{flex:none;width:62px;height:62px;margin:-22px 6px 0;[^}]*border-radius:99px;background:#c8f531;color:#101318;box-shadow:0 0 0 6px #000,0 8px 30px rgba\(200,245,49,\.35\)\}/);
-  assert.match(dockDark, /a\{flex:1 1 0;gap:3px;min-width:0;height:56px;[^}]*color:#a1a7af;font-size:10\.5px;font-weight:700/);
-  assert.match(dockDark, /z-index:900/);
-  assert.match(dockLight, /nav\{[^}]*border-radius:28px;background:#fff;[^}]*border:1px solid rgba\(0,0,0,\.1\);color:#000\}/, 'Hell: helle, deckende Leiste');
-  assert.match(dockLight, /a\[aria-current=page\],a\[aria-current=page\]:hover\{color:#000\}/, 'Hell: aktiver Platz schwarz (Owner 22.11.2026: kein Dunkelgrün, nur Schwarz oder Neongrün)');
-  assert.match(dockLight, /box-shadow:0 0 0 6px #fff,0 8px 30px/, 'Hell: Ring um den Universe-Knopf in Seitenweiss');
-  assert.match(dockLight, /color:#5d636b;font-size:10\.5px/);
-  assert.doesNotMatch(dockLight, /rgba\(12,12,13|#a1a7af/, 'Hell: keine dunklen Werte in der Leiste');
+  for (const d of [dockDark, dockLight]) {
+    assert.match(d, /env\(safe-area-inset-bottom\)/);
+    assert.match(d, /nav\{[^}]*display:flex;align-items:center;[^}]*height:var\(--h\)/, 'vier gleich breite Plaetze um den Knopf in der Mitte');
+    assert.match(d, /nav a\{flex:1 1 0;[^}]*height:calc\(var\(--h\) - 8px\)/);
+    assert.match(d, /nav a\[aria-current=page\],nav a\[aria-current=page\]:hover\{background:#c8f531;color:#101318\}/, 'aktiver Platz gefuellt in Lime');
+    assert.match(d, /\.uni\{flex:none;width:var\(--u\);height:var\(--u\);[^}]*color:#c8f531\}/, 'Universe-Knopf in der Leiste');
+    assert.match(d, /\.suche\{[^}]*width:var\(--h\);height:var\(--h\);[^}]*background:#c8f531;color:#101318/, 'Suche immer Lime');
+    assert.match(d, /:host\{--h:58px;--i:23px;--f:10\.5px;--u:48px;/, 'Groesse „Mittel“ (Owner 29.12.2026)');
+    assert.match(d, /z-index:900/);
+  }
+  assert.match(dockLight, /nav\{[^}]*background:#0c0d10;[^}]*color:#fff\}/, 'Helle Seite: schwarze, deckende Leiste');
+  assert.match(dockDark, /nav\{[^}]*background:#fff;[^}]*color:#000\}/, 'Dunkle Seite: weisse, deckende Leiste');
   assert.match(dockDark, /:focus-visible/);
   assert.match(dockDark, /prefers-reduced-motion/);
   assert.match(styles(THEMES.light), /z-index:1000000/);
@@ -616,7 +622,7 @@ test('a product without its own menu group still gets its icon in the header', (
     assert.equal(mein.self(url), true, url + ': Rahmen traegt Dock und Reiter selbst');
     assert.equal(mein.late(url), false, url + ': Reiterzeile vom ersten Zeichnen an');
     assert.equal(mein.active(loc(url)), 'konto', url);
-    assert.equal(dockActive(loc(url)), 'ich', url);
+    assert.equal(dockActive(loc(url)), null, url);
   }
   for (const url of ohneLeiste) { assert.equal(PRODUCTS.filter(p => p.match(url, loc(url))).length, 0, url + ': keine Leiste (Fokus)'); assert.equal(mein.self(url), false, url); }
   for (const url of ['/willkommen/', '/mein-dashboard/', '/konto/', '/konto/watchlist/']) assert.equal(mein.self(url), false, url + ': fordert die Leiste selbst an');
@@ -631,13 +637,14 @@ test('a product without its own menu group still gets its icon in the header', (
 test('Portfolios: eigener Menueeintrag, Direktzugriff, Leiste mit Gruppen und Depot-Detail', () => {
   const g = groups.find(x => x.id === 'portfolios');
   assert.equal(g.href, '/portfolios/');
-  assert.deepEqual(JSON.parse(JSON.stringify(g.entries.map(e => e[1]))), ['/portfolios/', '/portfolios/#/supertrader', '/portfolios/#/quant', '/portfolios/#/ki']);
+  assert.deepEqual(JSON.parse(JSON.stringify(g.entries.map(e => e[1]))), ['/portfolios/', '/portfolios/#/bericht', '/portfolios/#/supertrader', '/portfolios/#/quant', '/portfolios/#/ki']);
   assert.match(source, /<a class="q-extra" href="\/portfolios\/">Portfolios<\/a>/);
   assert.ok(menuGroups().find(g => g.title === 'Nach Regeln').tiles.some(t => t.id === 'portfolios'), 'Kachel in der Gruppe „Nach Regeln“ (Prototyp)');
   const sprite = readFileSync(join(root, 'assets/product-icons.svg'), 'utf8');
   assert.equal(DOCK_PRODUCT_ICONS.portfolios, sprite.match(/<symbol id="portfolios"[^>]*>([\s\S]*?)<\/symbol>/)[1]);
   const p = PRODUCTS.find(x => x.id === 'portfolios');
   assert.equal(p.active(loc('/portfolios/')), 'portfolios');
+  assert.equal(p.active(loc('/portfolios/#/bericht')), 'bericht');
   assert.equal(p.active(loc('/portfolios/#/quant')), 'quant');
   assert.equal(p.active(loc('/portfolios/#/supertrader/minervini-vcp')), 'supertrader');
   assert.equal(p.active(loc('/portfolios/#/ki/a')), 'ki');
@@ -651,18 +658,17 @@ test('Kopf nach Prototyp: Welten-Wechsler als Pille, KI (neongrüner Funke), Suc
   // Owner 16.11.2026: „das i würde ich rausmachen …“, „das Datum … auch ausblenden“; neuer Knopf KI vor Suche und Profil
   const order = ['<button class="world mod" type="button" hidden aria-haspopup="true" aria-expanded="false" aria-controls="site-panel"><span class="hud mi"></span><span class="world-t"><span class="world-name"></span> <small class="world-area"></small></span><svg class="chev"',
     '<a class="hb ki" href="/ask/?fokus=1" aria-label="Vision Universe KI fragen">${SPARK}<span class="ki-t" aria-hidden="true"><small>Vision Universe</small><b>KI</b></span></a>',
-    '<button class="hb grid" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="site-panel" aria-label="Hauptmenü: alle Module">',
     '<a class="hb search" href="/discover/#/suche" aria-label="Aktie suchen">', '<a class="hb profile" href="/mein-dashboard/" aria-label="Mein Bereich">'];
   let at = 0;
   for (const part of order) { const next = head.indexOf(part, at); assert.ok(next >= at && next >= 0, part); at = next + 1; }
   assert.doesNotMatch(head, /class="hb info"|class="live"|aria-label="Daten und Hinweise"/, '„i“ und Datums-Pille sind entfallen');
   assert.doesNotMatch(head, /Atlas/, 'sichtbarer Name ist Vision Universe KI');
   assert.doesNotMatch(source, /live\.onclick|root\.querySelector\('\.info'\)/);
-  // Menü im Kopf (Owner 22.11.2026): der Wechsler öffnet die Bereiche des Moduls, der Rasterknopf das Menü „Dein Universe“;
-  // mit Dock entfällt das Profil im Kopf („Ich“ steht im Dock) und die Dachzeile der KI-Pille.
+  // Menü im Kopf (Owner 22.11.2026): der Wechsler öffnet die Bereiche des Moduls, der Universe-Knopf im Dock das Menü „Dein Universe“;
+  // „Ich“ steht oben rechts (Owner 29.12.2026), der Rasterknopf und die Dachzeile der KI-Pille entfallen.
   assert.match(source, /world\.onclick=\(\)=>\{hideHint\(\);this\.openAreas\(world\);\};/);
-  assert.match(source, /root\.querySelector\('\.grid'\)\.onclick=event=>this\.openMenu\(event\.currentTarget\);/);
-  for (const t of [THEMES.light, THEMES.dark]) { const st = styles(t); assert.ok(st.includes(':host([dock]) .profile{display:none}')); assert.ok(st.includes(':host([dock]) .ki .ki-t small{display:none}')); assert.ok(st.includes(':host([areas]) .panel>*:not(.grab):not(.panel-head):not(.areas){display:none!important}')); }
+  assert.doesNotMatch(source, /class="hb grid"/);
+  for (const t of [THEMES.light, THEMES.dark]) { const st = styles(t); assert.ok(st.includes(':host([dock]) .search{display:none}') && !st.includes('.grid{') && st.includes('.profile[aria-current=page]{background:#c8f531')); assert.ok(st.includes(':host([dock]) .ki .ki-t small{display:none}')); assert.ok(st.includes(':host([areas]) .panel>*:not(.grab):not(.panel-head):not(.areas){display:none!important}')); }
   // Masse des Prototyps (shell.js .hdr/.mod/.mi/.hb/.live), in beiden Schemata dieselben
   for (const t of [THEMES.light, THEMES.dark]) {
     const st = styles(t), phone = st.slice(st.indexOf('@media(max-width:760px)'));
@@ -740,21 +746,25 @@ test('Menue „Dein Universe“ nach Prototyp: vier Gruppen, zwei Kacheln nebene
   assert.match(st, /\.panel h2\{margin:16px 0 0;font-size:10\.5px;[^}]*font-weight:800;letter-spacing:\.12em;text-transform:uppercase;color:#a1a7af\}/);
 });
 
-test('Dunkel ist der Standard: eine Regel (themeWanted), einmalige Umstellung, Hell bleibt, „Wie Gerät“ folgt dem Geraet', () => {
+test('Hell ist der Standard (Owner 25.12.2026): eine Regel (themeWanted), einmalige Umstellung, Dunkel bleibt, „Wie Gerät“ folgt dem Geraet', () => {
   const store = init => { const m = new Map(Object.entries(init || {})); return { m, get: k => m.has(k) ? m.get(k) : null, set: (k, v) => { if (v === null) m.delete(k); else m.set(k, v); } }; };
-  const KEY = 'vu-discover-theme-v1', SYS = 'vu-theme-system-v1', DEF = 'vu-theme-default-v2';
-  // Erster Besuch: dunkel, auch auf einem hellen Geraet; gespeichert fuer die Inline-Skripte der naechsten Seiten
+  const KEY = 'vu-discover-theme-v1', SYS = 'vu-theme-system-v1', DEF = 'vu-theme-default-v3';
+  // Erster Besuch: hell, auch auf einem dunklen Geraet; gespeichert wird nichts (ein Eintrag belegt kuenftig eine Wahl)
   let s = store();
-  assert.equal(themeWanted(s, 'light', false), 'dark');
-  assert.equal(s.get(KEY), 'dark'); assert.equal(s.get(DEF), '1');
-  // Vor der Umstellung automatisch gespeichertes „light“ ist keine Wahl: einmal dunkel
-  s = store({ [KEY]: 'light' });
-  assert.equal(themeWanted(s, 'light', false), 'dark');
-  // Wer danach Hell waehlt, behaelt Hell
-  s.set(KEY, 'light');
   assert.equal(themeWanted(s, 'dark', false), 'light');
+  assert.equal(s.get(KEY), null); assert.equal(s.get(DEF), '1');
+  // Vor der Umstellung automatisch gespeichertes „dark“ (15.11. bis 25.12.2026) ist keine Wahl: einmal entfernt, hell
+  s = store({ [KEY]: 'dark', 'vu-theme-default-v2': '1' });
   assert.equal(themeWanted(s, 'dark', false), 'light');
-  // Dunkel gewaehlt bleibt dunkel
+  assert.equal(s.get(KEY), null);
+  // Wer danach Dunkel waehlt, behaelt Dunkel
+  s.set(KEY, 'dark');
+  assert.equal(themeWanted(s, 'light', false), 'dark');
+  assert.equal(themeWanted(s, 'light', false), 'dark');
+  // Hell gewaehlt bleibt hell
+  s = store({ [KEY]: 'light', [DEF]: '1' });
+  assert.equal(themeWanted(s, 'dark', false), 'light');
+  // Dunkel gewaehlt (nach der Umstellung) bleibt dunkel
   s = store({ [KEY]: 'dark', [DEF]: '1' });
   assert.equal(themeWanted(s, 'light', false), 'dark');
   // „Wie Gerät“: folgt dem Geraet und haelt den Schluessel fuer die Inline-Skripte aktuell; die Umstellung laesst es stehen
@@ -762,25 +772,36 @@ test('Dunkel ist der Standard: eine Regel (themeWanted), einmalige Umstellung, H
   assert.equal(themeWanted(s, 'light', false), 'light'); assert.equal(s.get(KEY), 'light');
   assert.equal(themeWanted(s, 'dark', false), 'dark'); assert.equal(s.get(KEY), 'dark');
   // Automatisierte Pruefungen setzen das Schema vor dem Laden selbst
-  s = store({ [KEY]: 'light' });
-  assert.equal(themeWanted(s, 'dark', true), 'light');
-  // Ohne Speicher: dunkel
-  assert.equal(themeWanted({ get: () => null, set() {} }, 'light', false), 'dark');
+  s = store({ [KEY]: 'dark' });
+  assert.equal(themeWanted(s, 'light', true), 'dark');
+  assert.equal(themeWanted(store({ [KEY]: 'light' }), 'dark', true), 'light');
+  // Ohne Speicher: hell
+  assert.equal(themeWanted({ get: () => null, set() {} }, 'dark', false), 'light');
   // Zentral, vor dem ersten Zeichnen: synchron am Anfang von <body>; die oeffentliche Startseite bleibt aussen vor
   assert.match(source, /if \(typeof window !== 'undefined' && themed\(\) && !publicPage\(\)\) \{\n    const want = themeWanted\(themeStore, deviceTheme\(\), !!navigator\.webdriver\);/);
   assert.match(source, /const publicPage = \(\) => \{ const p = location\.pathname; return p === '\/' \|\| p === '\/index\.html' \|\| p\.startsWith\('\/website2\/'\); \};/);
-  const inline = /<script>\(function\(\)\{var w="dark";try\{var v=localStorage\.getItem\("vu-discover-theme-v1"\);if\(v==="dark"\|\|v==="light"\)w=v;\}catch\(e\)\{\}/;
-  const other = /var w="dark";try\{if\(localStorage\.getItem\("vu-discover-theme-v1"\)==="light"\)w="light";\}/;
-  for (const page of ['willkommen', 'discover', 'quant', 'fundamental', 'technical', 'elliott', 'hedgefonds', 'supertrader', 'screener', 'insights', 'mein-dashboard', 'konto', 'konto/einstellungen', 'konto/watchlist', 'ask', 'portfolios', 'vorsorge']) {
+  const inline = /<script>\(function\(\)\{var w="light";try\{var v=localStorage\.getItem\("vu-discover-theme-v1"\);if\(v==="dark"\|\|v==="light"\)w=v;\}catch\(e\)\{\}/;
+  const other = /var w="light";try\{if\(localStorage\.getItem\("vu-discover-theme-v1"\)==="dark"\)w="dark";\}/;
+  for (const page of ['discover', 'quant', 'fundamental', 'technical', 'elliott', 'hedgefonds', 'supertrader', 'screener', 'insights', 'mein-dashboard', 'konto', 'konto/einstellungen', 'konto/watchlist', 'ask', 'portfolios', 'vorsorge', 'willkommen']) {
     const html = readFileSync(join(root, page, 'index.html'), 'utf8');
-    assert.ok(inline.test(html) || other.test(html), page + ': Inline-Skript startet dunkel (kein heller Blitz)');
+    assert.ok(inline.test(html) || other.test(html), page + ': Inline-Skript startet hell und liest eine gespeicherte Wahl (kein dunkler Blitz)');
+    assert.doesNotMatch(html, /var w="dark"/, page + ': kein dunkler Standard mehr');
     /* /ask/ (Atlas) traegt seit App-Konzept 2 (16.11.2026) den Rahmen wie jede Seite, ohne eigenen Kopf. */
     assert.match(html, /<body[^>]*>\s*(?:<a class="[^"]*skip[^"]*"[^>]*>[^<]*<\/a>\s*)?<vu-navigation[^>]*\btheme-switch\b[^>]*><\/vu-navigation>\s*(?:<script>[^<]*<\/script>)?\s*<script src="\/assets\/site-navigation\.js"><\/script>/, page + ': Rahmen synchron am Anfang von <body>');
   }
-  // Die oeffentliche Startseite ist nicht angefasst: sie startet hell
-  assert.match(readFileSync(join(root, 'index.html'), 'utf8'), /var w="light"/);
-  for (const gen of ['scripts/supertrader/build.mjs', 'products/insights/build.mjs', 'scripts/quant/build-methodology-index.mjs']) assert.match(readFileSync(join(root, gen), 'utf8'), /var w="dark";try\{var v=localStorage\.getItem\("vu-discover-theme-v1"\)/, gen);
-  assert.match(readFileSync(join(root, 'discover/engines/theme.js'), 'utf8'), /return v === "light" \? "light" : "dark";/);
+  // Startseite: hell ohne Wahl, dunkel nur mit einer Wahl nach der Umstellung (Merker v3; Owner 29.12.2026)
+  {
+    const html = readFileSync(join(root, 'index.html'), 'utf8'), js = html.match(/<script>(\(function\(\)\{var w="light";[^<]+)<\/script>/);
+    assert.match(html, /<html[^>]* data-theme="light" data-theme-mode="light"/);
+    assert.match(html, /<vu-navigation[^>]* theme="light" theme-switch>/);
+    const run = store => { const at = {}; new Function('localStorage', 'document', js[1])({getItem: k => store[k] ?? null}, {documentElement: {setAttribute: (k, v) => { at[k] = v; }}, querySelector: () => ({setAttribute() {}})}); return at['data-theme']; };
+    assert.equal(run({}), 'light');
+    assert.equal(run({'vu-discover-theme-v1': 'dark'}), 'light', 'alter Eintrag ohne Wahl');
+    assert.equal(run({'vu-discover-theme-v1': 'dark', 'vu-theme-default-v3': '1'}), 'dark');
+  }
+  assert.doesNotMatch(readFileSync(join(root, 'index.html'), 'utf8'), /prefers-color-scheme/);
+  for (const gen of ['scripts/supertrader/build.mjs', 'products/insights/build.mjs', 'scripts/quant/build-methodology-index.mjs']) assert.match(readFileSync(join(root, gen), 'utf8'), /var w="light";try\{var v=localStorage\.getItem\("vu-discover-theme-v1"\);if\(v==="dark"\|\|v==="light"\)w=v;\}/, gen);
+  assert.match(readFileSync(join(root, 'discover/engines/theme.js'), 'utf8'), /return v === "dark" \? "dark" : "light";/);
   assert.match(readFileSync(join(root, 'konto/konto.js'), 'utf8'), /window\.VUTheme\.set\(t\)/, '„Wie Gerät“ merkt sich der Rahmen');
 });
 

@@ -7,7 +7,7 @@
     "quality_rules": "1.1.0",
     "metric_registry": {
       "schema_version": 1,
-      "mapping_version": "1.12.0"
+      "mapping_version": "1.13.0"
     }
   },
   "note": "Abgleich der Fundamentalschicht mit dem Marktdaten-/Technical-Universum. Marktdaten werden READ-ONLY konsumiert (\u00a71).",
@@ -15,62 +15,65 @@
   "overlap": {
     "note": "Gezaehlt auf Papierebene gegen PRODUCT_TITLES. Der Join laeuft ueber securityId == masterMemberId -> issuerId -> CIK, nie ueber das Kuerzel allein (\u00a73).",
     "denominator": {
-      "PRODUCT_TITLES": 5754
+      "PRODUCT_TITLES": 5734
     },
-    "PRODUCT_TITLES": 5754,
-    "R2_HISTORY_AVAILABLE": 5753,
+    "PRODUCT_TITLES": 5734,
+    "R2_HISTORY_AVAILABLE": 5733,
     "R2_HISTORY_UNAVAILABLE": 1,
-    "TECHNICAL_HISTORY_ELIGIBLE": 5335,
-    "TECHNICAL_INSUFFICIENT_HISTORY": 419,
-    "R2_AND_FUNDAMENTAL": 5422,
-    "R2_WITHOUT_FUNDAMENTAL": 331,
-    "TECHNICAL_WITHOUT_FUNDAMENTAL": 316,
-    "PIT_AND_R2": 5287,
-    "PIT_R2_AND_TECHNICAL": 4931,
-    "PIT_R2_TECHNICAL_AND_CORE_FUNDAMENTALS": 4310,
-    "MARKET_HISTORY_AVAILABLE": 5753,
-    "TECHNICAL_COVERED": 5335,
-    "FUNDAMENTAL_COMPANY_FACTS_AVAILABLE": 5422,
-    "PIT_READY": 5287,
-    "TECHNICAL_AND_FUNDAMENTAL": 5019,
-    "TECHNICAL_WITHOUT_FUNDAMENTALS": 316,
-    "FUNDAMENTALS_WITHOUT_TECHNICAL": 403,
-    "HISTORICAL_PRICE_AND_FUNDAMENTAL": 5422,
-    "PIT_AND_TECHNICAL": 4931,
-    "PIT_AND_HISTORICAL_PRICE": 5287,
-    "PIT_TECHNICAL_AND_HISTORICAL_PRICE": 4931,
+    "TECHNICAL_HISTORY_ELIGIBLE": 5318,
+    "TECHNICAL_INSUFFICIENT_HISTORY": 416,
+    "R2_AND_FUNDAMENTAL": 5399,
+    "R2_WITHOUT_FUNDAMENTAL": 334,
+    "TECHNICAL_WITHOUT_FUNDAMENTAL": 319,
+    "PIT_AND_R2": 5263,
+    "PIT_R2_AND_TECHNICAL": 4910,
+    "PIT_R2_TECHNICAL_AND_CORE_FUNDAMENTALS": 4291,
+    "MARKET_HISTORY_AVAILABLE": 5733,
+    "TECHNICAL_COVERED": 5318,
+    "FUNDAMENTAL_COMPANY_FACTS_AVAILABLE": 5399,
+    "PIT_READY": 5263,
+    "TECHNICAL_AND_FUNDAMENTAL": 4999,
+    "TECHNICAL_WITHOUT_FUNDAMENTALS": 319,
+    "FUNDAMENTALS_WITHOUT_TECHNICAL": 400,
+    "HISTORICAL_PRICE_AND_FUNDAMENTAL": 5399,
+    "PIT_AND_TECHNICAL": 4910,
+    "PIT_AND_HISTORICAL_PRICE": 5263,
+    "PIT_TECHNICAL_AND_HISTORICAL_PRICE": 4910,
     "percentOfProductUniverse": {
       "MARKET_HISTORY_AVAILABLE": 99.9826,
-      "TECHNICAL_COVERED": 92.7181,
-      "FUNDAMENTAL_COMPANY_FACTS_AVAILABLE": 94.2301,
-      "PIT_READY": 91.8839,
-      "TECHNICAL_AND_FUNDAMENTAL": 87.2263
+      "TECHNICAL_COVERED": 92.745,
+      "FUNDAMENTAL_COMPANY_FACTS_AVAILABLE": 94.1577,
+      "PIT_READY": 91.7858,
+      "TECHNICAL_AND_FUNDAMENTAL": 87.1817
     },
     "acceptedMarketDataState": {
       "status": "CANONICAL_PER_INSTRUMENT",
       "owner": "R2-/Marktdaten-Workstream",
-      "sourceRunId": "51265837766",
+      "sourceRunId": "52464400686",
       "provenance": "quant/data/market/history/CANONICAL_SOURCE.json",
       "accepted": {
-        "PRODUCT_TITLES": 5754,
-        "R2_SERIES_AVAILABLE": 7833,
-        "HISTORICAL_CHART_AVAILABLE": 5753,
+        "PRODUCT_TITLES": 5743,
+        "R2_SERIES_AVAILABLE": 7834,
+        "HISTORICAL_CHART_AVAILABLE": 5742,
         "HISTORICAL_CHART_AVAILABLE_PERCENT": 99.96,
-        "TECHNICAL_HISTORY_ELIGIBLE": 5335,
+        "TECHNICAL_HISTORY_ELIGIBLE": 5326,
         "TECHNICAL_HISTORY_ELIGIBLE_PERCENT": 84.42
       },
       "computed": {
-        "HISTORICAL_CHART_AVAILABLE": 5753,
-        "TECHNICAL_HISTORY_ELIGIBLE": 5335,
-        "PRODUCT_TITLES": 5754
+        "HISTORICAL_CHART_AVAILABLE": 5733,
+        "TECHNICAL_HISTORY_ELIGIBLE": 5318,
+        "PRODUCT_TITLES": 5734
       },
       "delta": {
-        "HISTORICAL_CHART_AVAILABLE": 0,
-        "TECHNICAL_HISTORY_ELIGIBLE": 0
+        "HISTORICAL_CHART_AVAILABLE": -9,
+        "TECHNICAL_HISTORY_ELIGIBLE": -8
       },
-      "reconciled": true,
-      "explanation": null,
-      "explainedDelta": null,
+      "reconciled": false,
+      "explanation": "Die eigene Rechnung weicht vom abgenommenen Stand ab. Moegliche Ursachen, in dieser Reihenfolge zu pruefen: (1) das Produktuniversum hier ist nicht dasselbe wie das, gegen das die Kennzahlen gerechnet wurden, (2) eine Ausnahmeliste wurde unvollstaendig gelesen, (3) der Identitaetsjoin trifft nicht jeden Titel. KEIN neuer Nenner ohne geklaerte Ursache (\u00a74).",
+      "explainedDelta": {
+        "class": "NOT_AUTO_ACCEPTED",
+        "reason": "Zugaenge ohne Freigabe neben den Abgaengen: ref_AXMVV, ref_EIGQ, ref_FLEXV"
+      },
       "note": "R2_SERIES_AVAILABLE (7.802) zaehlt gegen den WERTPAPIERSTAMM (7.803), nicht gegen das Produktuniversum (7.004) - es ist die Ablagedeckung und keine Produktkennzahl. Sie wird hier gefuehrt und NICHT in die Schnittmengen gerechnet.",
       "evidenceSources": [
         {
@@ -86,7 +89,7 @@
           "kind": "providerPriceHistory",
           "symbolsWithReportRow": 3446,
           "symbolsImpliedPass": 2235,
-          "symbolsNotInThisRun": 2151,
+          "symbolsNotInThisRun": 2155,
           "runSize": 5684
         },
         {
@@ -142,85 +145,85 @@
   },
   "coreMetrics": {
     "denominator": {
-      "TECHNICAL_UNIVERSE": 5335
+      "TECHNICAL_UNIVERSE": 5318
     },
     "metrics": {
       "TECHNICAL_WITH_REVENUE": {
-        "COUNT": 4314,
-        "PERCENT_OF_TECHNICAL_UNIVERSE": 80.8622
+        "COUNT": 4295,
+        "PERCENT_OF_TECHNICAL_UNIVERSE": 80.7634
       },
       "TECHNICAL_WITH_NET_INCOME": {
-        "COUNT": 4909,
-        "PERCENT_OF_TECHNICAL_UNIVERSE": 92.015
+        "COUNT": 4887,
+        "PERCENT_OF_TECHNICAL_UNIVERSE": 91.8954
       },
       "TECHNICAL_WITH_EPS": {
-        "COUNT": 4668,
-        "PERCENT_OF_TECHNICAL_UNIVERSE": 87.4977
+        "COUNT": 4648,
+        "PERCENT_OF_TECHNICAL_UNIVERSE": 87.4013
       },
       "TECHNICAL_WITH_OPERATING_CASH_FLOW": {
-        "COUNT": 4898,
-        "PERCENT_OF_TECHNICAL_UNIVERSE": 91.8088
+        "COUNT": 4876,
+        "PERCENT_OF_TECHNICAL_UNIVERSE": 91.6886
       },
       "TECHNICAL_WITH_FCF": {
-        "COUNT": 4433,
-        "PERCENT_OF_TECHNICAL_UNIVERSE": 83.0928
+        "COUNT": 4414,
+        "PERCENT_OF_TECHNICAL_UNIVERSE": 83.0011
       },
       "TECHNICAL_WITH_ASSETS": {
-        "COUNT": 4925,
-        "PERCENT_OF_TECHNICAL_UNIVERSE": 92.3149
+        "COUNT": 4904,
+        "PERCENT_OF_TECHNICAL_UNIVERSE": 92.2151
       },
       "TECHNICAL_WITH_DEBT": {
-        "COUNT": 2805,
-        "PERCENT_OF_TECHNICAL_UNIVERSE": 52.5773
+        "COUNT": 2795,
+        "PERCENT_OF_TECHNICAL_UNIVERSE": 52.5574
       },
       "TECHNICAL_WITH_EQUITY": {
-        "COUNT": 4900,
-        "PERCENT_OF_TECHNICAL_UNIVERSE": 91.8463
+        "COUNT": 4879,
+        "PERCENT_OF_TECHNICAL_UNIVERSE": 91.745
       }
     }
   },
   "history": {
     "denominator": {
-      "TECHNICAL_UNIVERSE": 5335
+      "TECHNICAL_UNIVERSE": 5318
     },
     "annual": {
       "TECHNICAL_WITH_ANNUAL_1Y": {
-        "COUNT": 4900,
-        "PERCENT_OF_TECHNICAL_UNIVERSE": 91.8463
+        "COUNT": 4878,
+        "PERCENT_OF_TECHNICAL_UNIVERSE": 91.7262
       },
       "TECHNICAL_WITH_ANNUAL_3Y": {
-        "COUNT": 4768,
-        "PERCENT_OF_TECHNICAL_UNIVERSE": 89.3721
+        "COUNT": 4747,
+        "PERCENT_OF_TECHNICAL_UNIVERSE": 89.2629
       },
       "TECHNICAL_WITH_ANNUAL_5Y": {
-        "COUNT": 4371,
-        "PERCENT_OF_TECHNICAL_UNIVERSE": 81.9306
+        "COUNT": 4355,
+        "PERCENT_OF_TECHNICAL_UNIVERSE": 81.8917
       },
       "TECHNICAL_WITH_ANNUAL_10Y": {
-        "COUNT": 3116,
-        "PERCENT_OF_TECHNICAL_UNIVERSE": 58.4067
+        "COUNT": 3106,
+        "PERCENT_OF_TECHNICAL_UNIVERSE": 58.4054
       },
       "TECHNICAL_WITH_ANNUAL_15Y": {
-        "COUNT": 2262,
-        "PERCENT_OF_TECHNICAL_UNIVERSE": 42.3993
+        "COUNT": 2254,
+        "PERCENT_OF_TECHNICAL_UNIVERSE": 42.3844
       }
     },
     "quarterly": {
       "TECHNICAL_WITH_QUARTERLY_1Y": {
-        "COUNT": 4913,
-        "PERCENT_OF_TECHNICAL_UNIVERSE": 92.09
+        "COUNT": 4892,
+        "PERCENT_OF_TECHNICAL_UNIVERSE": 91.9895
       },
       "TECHNICAL_WITH_QUARTERLY_3Y": {
-        "COUNT": 4146,
-        "PERCENT_OF_TECHNICAL_UNIVERSE": 77.7132
+        "COUNT": 4130,
+        "PERCENT_OF_TECHNICAL_UNIVERSE": 77.6608
       },
       "TECHNICAL_WITH_QUARTERLY_5Y": {
-        "COUNT": 3649,
-        "PERCENT_OF_TECHNICAL_UNIVERSE": 68.3974
+        "COUNT": 3634,
+        "PERCENT_OF_TECHNICAL_UNIVERSE": 68.334
       },
       "TECHNICAL_WITH_QUARTERLY_10Y": {
-        "COUNT": 2711,
-        "PERCENT_OF_TECHNICAL_UNIVERSE": 50.8154
+        "COUNT": 2702,
+        "PERCENT_OF_TECHNICAL_UNIVERSE": 50.8086
       }
     }
   },
@@ -228,57 +231,57 @@
     "note": "Branchenkennzahlen stehen neben dem Kernvertrag (industrySpecificMetrics), nie darin. Gezaehlt je Emittent des Produktuniversums.",
     "industries": {
       "INSURER": {
-        "ISSUERS": 128,
-        "ISSUERS_WITH_ANY_INDUSTRY_METRIC": 112,
-        "ISSUERS_WITHOUT_ANY_INDUSTRY_METRIC": 16,
+        "ISSUERS": 126,
+        "ISSUERS_WITH_ANY_INDUSTRY_METRIC": 111,
+        "ISSUERS_WITHOUT_ANY_INDUSTRY_METRIC": 15,
         "metrics": {
           "available_for_sale_debt_securities": {
             "ISSUERS": 95,
             "ISSUERS_5Y": 75,
-            "PERCENT_OF_INDUSTRY": 74.2188
+            "PERCENT_OF_INDUSTRY": 75.3968
           },
           "benefits_and_claims_incurred": {
-            "ISSUERS": 90,
+            "ISSUERS": 89,
             "ISSUERS_5Y": 70,
-            "PERCENT_OF_INDUSTRY": 70.3125
+            "PERCENT_OF_INDUSTRY": 70.6349
           },
           "benefits_losses_and_expenses": {
-            "ISSUERS": 79,
+            "ISSUERS": 78,
             "ISSUERS_5Y": 70,
-            "PERCENT_OF_INDUSTRY": 61.7188
+            "PERCENT_OF_INDUSTRY": 61.9048
           },
           "claims_liability": {
-            "ISSUERS": 96,
+            "ISSUERS": 95,
             "ISSUERS_5Y": 80,
-            "PERCENT_OF_INDUSTRY": 75.0
+            "PERCENT_OF_INDUSTRY": 75.3968
           },
           "deferred_policy_acquisition_costs": {
-            "ISSUERS": 91,
+            "ISSUERS": 90,
             "ISSUERS_5Y": 75,
-            "PERCENT_OF_INDUSTRY": 71.0938
+            "PERCENT_OF_INDUSTRY": 71.4286
           },
           "net_investment_income": {
-            "ISSUERS": 89,
+            "ISSUERS": 88,
             "ISSUERS_5Y": 79,
-            "PERCENT_OF_INDUSTRY": 69.5312
+            "PERCENT_OF_INDUSTRY": 69.8413
           },
           "premiums_earned": {
-            "ISSUERS": 99,
+            "ISSUERS": 98,
             "ISSUERS_5Y": 84,
-            "PERCENT_OF_INDUSTRY": 77.3438
+            "PERCENT_OF_INDUSTRY": 77.7778
           },
           "total_investments": {
-            "ISSUERS": 93,
+            "ISSUERS": 92,
             "ISSUERS_5Y": 74,
-            "PERCENT_OF_INDUSTRY": 72.6562
+            "PERCENT_OF_INDUSTRY": 73.0159
           },
           "unearned_premiums": {
-            "ISSUERS": 83,
+            "ISSUERS": 82,
             "ISSUERS_5Y": 70,
-            "PERCENT_OF_INDUSTRY": 64.8438
+            "PERCENT_OF_INDUSTRY": 65.0794
           }
         },
-        "PERCENT_WITH_ANY_INDUSTRY_METRIC": 87.5
+        "PERCENT_WITH_ANY_INDUSTRY_METRIC": 88.0952
       },
       "REIT": {
         "ISSUERS": 169,
@@ -319,89 +322,89 @@
         "PERCENT_WITH_ANY_INDUSTRY_METRIC": 99.4083
       },
       "BANK": {
-        "ISSUERS": 358,
+        "ISSUERS": 359,
         "ISSUERS_WITH_ANY_INDUSTRY_METRIC": 326,
-        "ISSUERS_WITHOUT_ANY_INDUSTRY_METRIC": 32,
+        "ISSUERS_WITHOUT_ANY_INDUSTRY_METRIC": 33,
         "metrics": {
           "allowance_for_loan_losses": {
             "ISSUERS": 285,
             "ISSUERS_5Y": 248,
-            "PERCENT_OF_INDUSTRY": 79.6089
+            "PERCENT_OF_INDUSTRY": 79.3872
           },
           "available_for_sale_debt_securities": {
             "ISSUERS": 291,
             "ISSUERS_5Y": 203,
-            "PERCENT_OF_INDUSTRY": 81.2849
+            "PERCENT_OF_INDUSTRY": 81.0585
           },
           "cash_and_due_from_banks": {
             "ISSUERS": 272,
             "ISSUERS_5Y": 238,
-            "PERCENT_OF_INDUSTRY": 75.9777
+            "PERCENT_OF_INDUSTRY": 75.766
           },
           "deposits": {
             "ISSUERS": 302,
             "ISSUERS_5Y": 266,
-            "PERCENT_OF_INDUSTRY": 84.3575
+            "PERCENT_OF_INDUSTRY": 84.1226
           },
           "interest_and_dividend_income": {
             "ISSUERS": 295,
             "ISSUERS_5Y": 268,
-            "PERCENT_OF_INDUSTRY": 82.4022
+            "PERCENT_OF_INDUSTRY": 82.1727
           },
           "interest_and_fee_income_loans": {
             "ISSUERS": 276,
             "ISSUERS_5Y": 245,
-            "PERCENT_OF_INDUSTRY": 77.095
+            "PERCENT_OF_INDUSTRY": 76.8802
           },
           "interest_expense_deposits": {
             "ISSUERS": 259,
             "ISSUERS_5Y": 231,
-            "PERCENT_OF_INDUSTRY": 72.3464
+            "PERCENT_OF_INDUSTRY": 72.1448
           },
           "loans_and_leases_net": {
             "ISSUERS": 282,
             "ISSUERS_5Y": 226,
-            "PERCENT_OF_INDUSTRY": 78.7709
+            "PERCENT_OF_INDUSTRY": 78.5515
           },
           "net_interest_income": {
             "ISSUERS": 313,
             "ISSUERS_5Y": 282,
-            "PERCENT_OF_INDUSTRY": 87.4302
+            "PERCENT_OF_INDUSTRY": 87.1866
           },
           "net_interest_income_after_provision": {
             "ISSUERS": 300,
             "ISSUERS_5Y": 270,
-            "PERCENT_OF_INDUSTRY": 83.7989
+            "PERCENT_OF_INDUSTRY": 83.5655
           },
           "noninterest_expense": {
             "ISSUERS": 299,
             "ISSUERS_5Y": 272,
-            "PERCENT_OF_INDUSTRY": 83.5196
+            "PERCENT_OF_INDUSTRY": 83.2869
           },
           "noninterest_income": {
             "ISSUERS": 300,
             "ISSUERS_5Y": 272,
-            "PERCENT_OF_INDUSTRY": 83.7989
+            "PERCENT_OF_INDUSTRY": 83.5655
           },
           "provision_for_credit_losses": {
             "ISSUERS": 265,
             "ISSUERS_5Y": 224,
-            "PERCENT_OF_INDUSTRY": 74.0223
+            "PERCENT_OF_INDUSTRY": 73.8162
           },
           "time_deposits": {
             "ISSUERS": 288,
             "ISSUERS_5Y": 246,
-            "PERCENT_OF_INDUSTRY": 80.4469
+            "PERCENT_OF_INDUSTRY": 80.2228
           },
           "loans_and_leases_gross": {
             "ISSUERS": 1,
             "ISSUERS_5Y": 1,
-            "PERCENT_OF_INDUSTRY": 0.2793
+            "PERCENT_OF_INDUSTRY": 0.2786
           }
         },
-        "PERCENT_WITH_ANY_INDUSTRY_METRIC": 91.0615
+        "PERCENT_WITH_ANY_INDUSTRY_METRIC": 90.8078
       }
     }
   },
-  "generatedAtUtc": "2026-12-23T11:29:02+00:00"
+  "generatedAtUtc": "2027-01-01T06:26:11+00:00"
 }

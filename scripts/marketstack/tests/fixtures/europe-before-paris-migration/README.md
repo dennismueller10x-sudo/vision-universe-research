@@ -17,6 +17,21 @@ Warum: Lauf 50713021473 (a991bfed181, 21.12.2026) hat die 13 Titel auf `X.XPAR` 
 genommen; seit Lauf 50546455032 sind die E9-Luecken von SAP.DE, SIE.DE, OR.PA, BNP.PA und TTE.PA gefuellt. Danach
 stimmte der Live-Stand fuer keinen der vier Tests mehr.
 
+Mitgenutzt seit 24.12.2026 von `core/tests/europe-discover-refresh.test.mjs`, Test „more than 5 % blocked securities …“
+(Abbruchregel `Isolation.maxBlockedFor`): Er braucht einen Stand, bei dem zum Testdatum `runDate` (letzter Schluss plus
+10 Tage) jeder der L+1 Konflikt-Titel mehr als 3 Sitzungen alt ist; nur dann sperrt das unveraenderte Frischetor die
+gehaltenen Titel. Auf dem Live-Stand vom 23.12.2026 waren es an XETR, XCSE, XSTO und XSWX wegen der Feiertage nur
+3 Sitzungen (Lauf 51445783669, „Missing expected rejection“). Der Test prueft diese Vorbedingung selbst.
+
+Seit 25.12.2026 ist dieser Stand der Ausgangsstand aller Szenario-Tests der drei Refresh-Testdateien
+`core/tests/europe-discover-refresh.test.mjs`, `europe-discover-schedule.test.mjs` und `europe-discover-known-invalid.test.mjs`.
+Sie laufen im Abend-Refresh und im Close-Fill als Tor vor dem Commit und leiten ihr Laufdatum aus dem juengsten Schluss ab
+(+10 Tage). Auf dem Live-Stand hing ihr Ergebnis deshalb am Kalendertag und an dem, was der Lauf gerade geschrieben hatte
+(Laeufe 50737568037, 50906906246, 51010363857, 51445783669); ausserhalb von Feiertagswochen waeren zudem die vom Refresh
+nicht angefragten Fiscal-Titel zum Laufdatum aelter als 7 Sitzungen und gesperrt gewesen. Mit diesem Stand ist das Laufdatum
+fest (2026-12-28T18:00Z); `core/tests/europe-refresh-frozen-baseline.test.mjs` haelt Quell-Commit, Laufdatum und die
+Vorbedingungen fest. Wird das Buendel aus einem anderen Commit neu gebaut, ist dieser Test anzupassen.
+
 ## Inhalt
 
 `publication.json.br` (Brotli-JSON `{ meta, files }`; entpackt rund 87 MB): Manifest, Katalog, Kalender sowie

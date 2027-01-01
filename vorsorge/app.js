@@ -46,8 +46,10 @@
     watchlist: [],
     snapshot: null
   };
+  /* Bereinigt gespeicherte Angaben (Grenzen in engines/vorsorge-math.js); fehlt die Engine-Fassung im Browser-Cache noch, bleiben sie unveraendert. */
+  function cleanPlan(pl) { var E = global.VUVorsorge && global.VUVorsorge.Math; return E && E.cleanPlan ? E.cleanPlan(pl, defaults.plan) : Object.assign({}, defaults.plan, pl || {}); }
   function load() {
-    try { var raw = localStorage.getItem(KEY); if (raw) { var s = JSON.parse(raw); return Object.assign({}, defaults, s, { plan: Object.assign({}, defaults.plan, s.plan || {}) }); } }
+    try { var raw = localStorage.getItem(KEY); if (raw) { var s = JSON.parse(raw); return Object.assign({}, defaults, s, { plan: cleanPlan(s.plan) }); } }
     catch (e) { /* privater Modus */ }
     return JSON.parse(JSON.stringify(defaults));
   }
@@ -463,6 +465,16 @@
   /* ------------------------------------------------------------ Charts
      Linien-/Flaechendiagramm in SVG mit Fadenkreuz und Tooltip. Eine
      Achse, duenne Linien, Legende ab zwei Reihen. */
+  /* Nach Drehen oder Ziehen am Fenster neu zeichnen, sonst wächst die Achsenschrift mit der Breite mit. */
+  function redrawOnResize(el, series, opts) {
+    if (typeof ResizeObserver !== "function") return;
+    if (el._vsResize) el._vsResize.disconnect();
+    var drawn = el.clientWidth, own = el.firstChild, ro = el._vsResize = new ResizeObserver(function () {
+      if (el.firstChild !== own || !el.isConnected) { ro.disconnect(); return; }
+      if (el.clientWidth && Math.abs(el.clientWidth - drawn) > 8) VS.lineChart(el, series, opts);
+    });
+    ro.observe(el);
+  }
   VS.lineChart = function (el, series, opts) {
     opts = opts || {};
     var W = Math.max(300, Math.min(1100, Math.round(el.clientWidth || 720)));
@@ -514,6 +526,7 @@
     var legend = series.length > 1 ? '<div class="vs-legend">' + series.map(function (s, k) { var dashed = s.dash !== undefined ? s.dash : k > 0; return '<span><i class="' + (dashed ? "is-dash" : "") + '" style="background:' + (s.color || colors[k % colors.length]) + '"></i>' + VS.esc(s.label) + '</span>'; }).join("") + '</div>' : "";
     el.innerHTML = '<div class="vs-chart"><svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + VS.esc(opts.label || "Diagramm") + '"><g class="axis">' + grid + axis + '</g>' + paths +
       '<line class="xh" y1="' + P.t + '" y2="' + (H - P.b) + '" stroke="var(--dim)" stroke-width="1" visibility="hidden"/></svg><div class="tip" hidden></div></div>' + legend;
+    redrawOnResize(el, series, opts);
     var svg = el.querySelector("svg"), tip = el.querySelector(".tip"), xh = el.querySelector(".xh");
     var main = series[0].points;
     function move(ev) {
@@ -605,9 +618,14 @@
   };
   VS.readNum = function (form, id, fallback, scale) {
     var el = form.querySelector("#" + id); if (!el) return fallback;
-    var v = parseFloat(String(el.value).replace(",", "."));
-    return isFinite(v) ? v * (scale || 1) : fallback;
+    return global.VUVorsorge.Math.inputNumber(el.value, { fallback: fallback, scale: scale, min: el.min, max: el.max });
   };
+  /* Zahlenfelder zeigen nach dem Verlassen den Wert, mit dem gerechnet wird (Grenzen stehen am Feld). */
+  if (typeof document !== "undefined" && document.addEventListener) document.addEventListener("change", function (ev) {
+    var el = ev.target; if (!el || !el.matches || !el.matches(".vs-field input[type=number]") || el.value === "") return;
+    var v = global.VUVorsorge.Math.inputNumber(el.value, { min: el.min, max: el.max });
+    if (Number.isFinite(v) && v !== Number(el.value)) { el.value = String(v); el.dispatchEvent(new Event("input", { bubbles: true })); }
+  }, true);
 
   /* Theme: Hell/Dunkel schaltet der Knopf im gemeinsamen Kopf (theme-switch,
      dieselbe gemerkte Wahl vu-discover-theme-v1 wie alle Produkte). */

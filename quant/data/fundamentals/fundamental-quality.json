@@ -2,67 +2,67 @@
   "note": "Drei Ebenen, drei Nenner. Sie duerfen NICHT addiert werden - die erste zaehlt aufgeloeste Werte, die zweite rohe XBRL-Fakten, die dritte Titel.",
   "values": {
     "denominator": {
-      "RESOLVED_VALUES": 1904235,
+      "RESOLVED_VALUES": 1904631,
       "ISSUERS_WITH_VALUES": 5351
     },
     "byState": {
-      "VALID": 1733070,
-      "WARNING": 171165
+      "VALID": 1733357,
+      "WARNING": 171274
     },
     "note": "Zustand je aufgeloestem Wert. VALID entspricht der internen Stufe HIGH, WARNING der Stufe MEDIUM."
   },
   "findings": {
     "denominator": {
-      "RAW_XBRL_FACTS_WITH_FINDING": 50460069
+      "RAW_XBRL_FACTS_WITH_FINDING": 50465788
     },
     "byState": {
-      "AMBIGUOUS": 1262585,
-      "RESTATED": 304149,
-      "NON_COMPARABLE": 71185,
-      "MISSING": 48804189,
-      "WARNING": 17961
+      "AMBIGUOUS": 1262991,
+      "RESTATED": 304270,
+      "NON_COMPARABLE": 71246,
+      "MISSING": 48809336,
+      "WARNING": 17945
     },
     "byCode": {
-      "UNKNOWN_CONCEPT": 48804189,
-      "CONCEPT_DISAGREEMENT": 1251773,
-      "RESTATEMENT_CONFLICT": 304149,
-      "UNEXPECTED_DURATION": 54993,
+      "UNKNOWN_CONCEPT": 48809336,
+      "CONCEPT_DISAGREEMENT": 1252170,
+      "RESTATEMENT_CONFLICT": 304270,
+      "UNEXPECTED_DURATION": 55054,
       "PERIOD_MISMATCH": 14931,
-      "FISCAL_PERIOD_CONFLICT": 12497,
+      "FISCAL_PERIOD_CONFLICT": 12466,
       "FUTURE_DATA_LEAK": 7513,
-      "UNPLACEABLE_PERIOD": 3299,
+      "UNPLACEABLE_PERIOD": 3308,
       "NEGATIVE_WHERE_IMPOSSIBLE": 2577,
       "EXTREME_VALUE": 2215,
       "UNIT_MISMATCH": 1261,
-      "FUTURE_PERIOD_END": 657,
+      "FUTURE_PERIOD_END": 672,
       "IMPLAUSIBLE_FILING_FY": 15
     },
     "note": "Befunde je ROHEM Fakt. UNKNOWN_CONCEPT heisst 'von der Registry nicht gemappt' und nicht 'fehlerhaft' - ein Emittent meldet Tausende Konzepte, von denen die wenigsten gebraucht werden."
   },
   "titles": {
     "denominator": {
-      "PRODUCT_TITLES": 5754
+      "PRODUCT_TITLES": 5734
     },
     "byState": {
-      "AVAILABLE": 4834,
-      "PARTIAL": 453,
-      "MISSING": 82,
+      "AVAILABLE": 4813,
+      "PARTIAL": 450,
+      "MISSING": 83,
       "NOT_APPLICABLE": 53,
       "REQUIRES_REVIEW": 0,
-      "UNAVAILABLE": 332
+      "UNAVAILABLE": 335
     },
     "note": "AVAILABLE = mindestens drei Jahre aufloesbare Historie. PARTIAL = Werte, aber kuerzer. MISSING = Einreichungen vorhanden, kein aufloesbarer Wert, und die Struktur muesste welche haben. NOT_APPLICABLE = die Kennzahlen existieren fuer diese Struktur nicht (SPAC, geschlossener Fonds). REQUIRES_REVIEW = nicht belastbar einzuordnen. UNAVAILABLE = kein Factbook."
   },
   "metricsByMissingRate": [
     {
       "metric": "total_debt",
-      "MISSING_COUNT": 2478,
-      "MISSING_RATE": 46.3091
+      "MISSING_COUNT": 2476,
+      "MISSING_RATE": 46.2717
     },
     {
       "metric": "revenue",
-      "MISSING_COUNT": 932,
-      "MISSING_RATE": 17.4173
+      "MISSING_COUNT": 931,
+      "MISSING_RATE": 17.3986
     },
     {
       "metric": "free_cash_flow",
@@ -102,8 +102,8 @@
   ],
   "highestMissingRate": {
     "metric": "total_debt",
-    "MISSING_COUNT": 2478,
-    "MISSING_RATE": 46.3091
+    "MISSING_COUNT": 2476,
+    "MISSING_RATE": 46.2717
   },
   "versions": {
     "normalization_schema": "1.0.0",
@@ -113,8 +113,8 @@
     "quality_rules": "1.1.0",
     "metric_registry": {
       "schema_version": 1,
-      "mapping_version": "1.12.0"
+      "mapping_version": "1.13.0"
     }
   },
-  "generatedAtUtc": "2026-12-23T11:29:02+00:00"
+  "generatedAtUtc": "2027-01-01T06:26:11+00:00"
 }

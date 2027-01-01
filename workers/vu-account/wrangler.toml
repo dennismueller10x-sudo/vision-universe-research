@@ -140,6 +140,12 @@ name = "VU_ACCOUNT_LIMITER"
 namespace_id = "1101"
 simple = { limit = 20, period = 60 }
 
+# Strategie-Labor (/v1/admin/backtests/panel): private Ablage, der Dienst liest genau eine Datei
+# (strategy-lab/panel-v1.json, src/backtests.mjs#PANEL_KEY) und schreibt nie. Zugang nur mit Rolle backtest_reviewer.
+[[env.production.r2_buckets]]
+binding = "VU_LAB_BUCKET"
+bucket_name = "vision-universe-history"
+
 [env.production.triggers]
 crons = ["*/10 * * * *"]
 
@@ -171,7 +177,7 @@ VU_CHECKOUT_ACCESS = "testers"
 # Siehe [vars]. Oeffentlicher Checkout zusaetzlich nur mit freigegebenen Rechtstexten (VU_LEGAL_APPROVED).
 # Stripe Tax aktiv seit 30.10.2026 (Registrierung DE; Probe: DE 1,00 EUR brutto = 0,16 EUR USt). docs/accounts/STEUER.md
 STRIPE_TAX_MODE = "automatic"
-VU_LEGAL_APPROVED = "vu-recht-2026-11-16-1"
+VU_LEGAL_APPROVED = "vu-recht-2026-12-29-1"
 # Brevo aus bis zur Abnahme. Listen angelegt 29.10.2026 (Lauf "Produktivstart einspielen" #1): 11 Nutzer, 12 Free,
 # 13 Pro; 4 = bestehende Newsletter-Liste der Landingpage (DOI).
 VU_BREVO_SYNC = "false"

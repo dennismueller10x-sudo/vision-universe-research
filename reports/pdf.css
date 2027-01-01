@@ -33,6 +33,7 @@
 #pdf .tk{color:#5c5c5c;font-size:7.4pt;font-weight:600}
 #pdf td.nm b{display:block;line-height:1.15;max-width:52mm;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#pdf td.nm .tk{display:block}
 #pdf table.main td{padding-top:1.25mm;padding-bottom:1.25mm}
+#pdf table.main.eng{font-size:7.8pt}#pdf table.main.eng td,#pdf table.main.eng th{padding-left:.7mm;padding-right:.7mm}#pdf table.main.eng th{letter-spacing:.02em}#pdf table.main.eng td.nm b,#pdf table.main.eng td.nm .tk{max-width:36mm;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#pdf table.main.eng .pl{font-size:7.2pt;padding:1.5px 5px}
 #pdf table.top8 td{padding-top:2.1mm;padding-bottom:2.1mm;font-size:9.4pt}
 #pdf .pl{display:inline-flex;align-items:center;border-radius:999px;padding:1.5px 7px;font-weight:800;font-size:7.8pt;white-space:nowrap}
 #pdf .pl.up{background:#c8f531}#pdf .pl.dn{background:#000;color:#fff}#pdf .pl.nt{background:#f4f4f4;border:1px solid #e0e0e0}
@@ -72,7 +73,7 @@
 #pdf .plg img{width:100%;height:100%;object-fit:contain;padding:.6mm;display:block;box-sizing:border-box}
 #pdf .plg.b{width:10mm;height:10mm;border-radius:2.6mm;margin-right:0}#pdf .plg.b img{padding:1.2mm}
 #pdf td.nm a{display:flex;align-items:center}#pdf td.nm a>span:last-child{min-width:0}
-#pdf .pod3{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin-top:4mm}
+#pdf .pod3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4mm;margin-top:4mm}
 #pdf .pc{background:#f4f4f4;border-radius:10px;padding:4mm}
 #pdf .pc .pr{display:flex;align-items:center;justify-content:space-between;margin-bottom:2.5mm}
 #pdf .pc .pn2{font-size:26pt;font-weight:900;letter-spacing:-.05em;line-height:.9}

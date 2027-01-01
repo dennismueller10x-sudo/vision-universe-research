@@ -57,8 +57,22 @@ test("ohne aktuellen Kurs: Strich ohne Farbe, und die Karte sagt warum", async (
 
 test("mit Kursen: Durchschnitt und Ton wie bisher", async () => {
   const hoch = await seite({ symbols: { NVDA: [{ close: 200 }], AMD: [{ close: 150 }] } });
-  assert.match(hoch, /class="sum-card-value pos">\+22\.5%</);
+  assert.match(hoch, /class="sum-card-value pos">\+22,5 %</);
   assert.match(hoch, /Kursziel vs\. aktueller Kurs/);
   const tief = await seite({ symbols: { NVDA: [{ close: 300 }], AMD: [{ close: 200 }] } });
-  assert.match(tief, /class="sum-card-value neg">-13\.3%</);
+  assert.match(tief, /class="sum-card-value neg">−13,3 %</);
+});
+
+test("Namenssuche: „Apple“ und Wortanfänge finden, Teilstücke im Wort nicht", () => {
+  const cut = (a, b) => html.slice(html.indexOf(a), html.indexOf(b));
+  const { treffer } = vm.runInNewContext("(function(){" + cut("  function norm(s){", "  function byName(q){") + "; return { treffer: treffer }; })()", { String });
+  const list = [{ s: "APLE", n: "Apple Hospitality REIT" }, { s: "AAPL", n: "Apple" }, { s: "PNPL", n: "Pineapple Energy" }, { s: "BAC", n: "Bank of America" }];
+  assert.deepEqual([...treffer(list, "Apple")].map((x) => x.s), ["AAPL", "APLE"]);
+  assert.deepEqual([...treffer(list, "america")].map((x) => x.s), ["BAC"]);
+  assert.equal(treffer(list, "zzz").length, 0);
+});
+
+test("fehlt der Kurs in der Marktdatei, kommt der Schluss aus der Kursreihe; Zurück schließt das Detail", () => {
+  assert.match(script, /\/quant\/data\/market\/discover-series\//);
+  assert.match(script, /pushState\(\{ anDetail: 1 \}/); assert.match(script, /addEventListener\("popstate"/);
 });

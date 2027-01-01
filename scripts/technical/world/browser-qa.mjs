@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import {navigate} from '../../quality/browser-navigation.mjs';
+import { mountAaplFormation } from "./fixtures/aapl-formation/mount.mjs";
 /* =========================================================================
    VISION UNIVERSE TECHNICAL — browser-qa.mjs
    BROWSER-PRUEFUNG DER PRODUKTWELT /technical/ (Chromium, 360, 390 und 1280 px,
@@ -117,7 +118,7 @@ async function main() {
       assert(/Was zeigt\s*der Chart/i.test(await page.locator("h1").innerText()), "Titel als Frage fehlt");
       assert(await page.evaluate(() => document.documentElement.getAttribute("data-vu-tabs")) === "inhalt", "Start zeigt seine Reiter nicht im Inhalt");
       /* Menü im Kopf (Owner 22.11.2026): die Reiter im Inhalt sind ausgeblendet; oben links steht „Technical · Start“. */
-      assert(await page.evaluate(() => { const t = document.querySelector("main .tk-tabs"), r = document.querySelector("vu-navigation").shadowRoot; return (!t || getComputedStyle(t).display === "none") && r.querySelector(".world-name").textContent.trim() === "Technical" && r.querySelector(".world-area").textContent.trim() === "Start"; }), "Kopf zeigt nicht Technical · Start oder Reiter im Inhalt noch sichtbar");
+      assert(await page.evaluate(() => { const t = document.querySelector("main .tk-tabs"), r = document.querySelector("vu-navigation").shadowRoot; return (!t || getComputedStyle(t).display === "none") && r.querySelector(".world-name").textContent.trim() === "Technical" && r.querySelector(".world-area").textContent.trim() === "Übersicht"; }), "Kopf zeigt nicht Technical · Übersicht oder Reiter im Inhalt noch sichtbar");
       assert(await page.locator(".tk-scr").count() === 5, "fünf fertige Suchen fehlen");
       await page.waitForSelector(".tk-markt .tk-seg2", { timeout: 30000 });
       assert(/über 200-Tage-Linie/.test(await page.locator(".tc-ms").innerText()), "Markt heute in der Kopfkachel fehlt");
@@ -421,22 +422,30 @@ async function main() {
     });
 
     await check(key + " Formationsfokus", async () => {
-      await navigate(page,base + "#/chart/AAPL/signale");
-      await page.waitForSelector(".tc-history", { timeout: 45000 });
-      assert(await page.locator(".tc-detail dt", { hasText: "Historisch" }).count() >= 1, "Evidenzzeile in der Befundkarte fehlt");
-      const href = await page.locator(".tc-detail a[href*='/studio?f=']").first().getAttribute("href");
-      assert(href, "kein Fokus-Link in den Befundkarten");
-      await navigate(page,base + href);
-      await page.waitForSelector(".tc-focus b", { timeout: 45000 });
-      await page.waitForSelector(".tc-chart svg");
-      /* Das Fenster beginnt am ersten Formationspunkt, also liegt der Erkennungstag darin. */
-      assert(await page.locator(".tc-chart text.tc-badge-text", { hasText: "Erkannt" }).count() === 1, "Erkennungsmarke im Fokus fehlt");
-      const overlap = await page.evaluate(() => {
-        const r = [...document.querySelectorAll(".tc-chart rect.tc-badge")].map((e) => e.getBBox());
-        return r.some((a, i) => r.some((b, j) => j > i && a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height));
-      });
-      assert(!overlap, "Beschriftungen im Chart ueberdecken sich");
-      await clean("Formationsfokus");
+      /* Eingefrorene Vorlage statt Live-Stand (fixtures/aapl-formation/README.md): Ob AAPL heute eine Formation hat, entscheidet der
+         Markt; die Pruefung braucht eine. Die Vorlage gilt nur in dieser Pruefung. Frisches Dokument, damit der Instrument-Cache
+         der App (fetchGz) keinen Live-Stand aus einer frueheren Ansicht liefert. */
+      const fixture = await mountAaplFormation(page);
+      try {
+        await page.goto("about:blank");
+        await navigate(page,base + "#/chart/" + fixture.ticker + "/signale");
+        await page.waitForSelector(".tc-history", { timeout: 45000 });
+        assert(await page.locator("details.tc-signal").count() >= 1, "Vorlage zeigt keine Formation (Befundkarte mit Regeln fehlt)");
+        assert(await page.locator(".tc-detail dt", { hasText: "Historisch" }).count() >= 1, "Evidenzzeile in der Befundkarte fehlt");
+        const href = await page.locator(".tc-detail a[href*='/studio?f=']").first().getAttribute("href");
+        assert(href, "kein Fokus-Link in den Befundkarten");
+        await navigate(page,base + href);
+        await page.waitForSelector(".tc-focus b", { timeout: 45000 });
+        await page.waitForSelector(".tc-chart svg");
+        /* Das Fenster beginnt am ersten Formationspunkt, also liegt der Erkennungstag darin. */
+        assert(await page.locator(".tc-chart text.tc-badge-text", { hasText: "Erkannt" }).count() === 1, "Erkennungsmarke im Fokus fehlt");
+        const overlap = await page.evaluate(() => {
+          const r = [...document.querySelectorAll(".tc-chart rect.tc-badge")].map((e) => e.getBBox());
+          return r.some((a, i) => r.some((b, j) => j > i && a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height));
+        });
+        assert(!overlap, "Beschriftungen im Chart ueberdecken sich");
+        await clean("Formationsfokus");
+      } finally { await fixture.unmount(); await page.goto("about:blank"); /* folgende Pruefungen wieder mit Live-Stand */ }
     });
 
     await check(key + " Signale", async () => {
@@ -475,7 +484,7 @@ async function main() {
         assert(m.heads.includes("Technical") && m.heads.includes("Fundamental") && m.tile === "technical", "Technical-Kachel fehlt oder nicht aktiv: " + JSON.stringify(m));
       }
       /* App-Konzept 2: „Vorlagen“ und „Lernen“ stehen als Unterpunkte (und damit als Reiter des Rahmens) neben den früheren fünf. */
-      assert(m.links.join(",") === "/technical/#/,/technical/#/screener,/technical/ideen/,/technical/#/chart,/technical/#/screener?reiter=vorlagen,/technical/#/screener/gespeichert,/technical/#/muster,/technical/#/lernen", "Unterpunkte: " + m.links.join(","));
+      assert(m.links.join(",") === "/willkommen/bereich/#/technical,/technical/#/,/technical/#/screener,/technical/ideen/,/technical/#/chart,/technical/#/screener?reiter=vorlagen,/technical/#/screener/gespeichert,/technical/#/muster,/technical/#/lernen", "Unterpunkte: " + m.links.join(","));
       assert(m.open === "true" && m.current === "Chart Studio", "Chart Studio nicht aktiv: " + JSON.stringify(m));
       await page.keyboard.press("Escape");
       await clean("Menue");

@@ -28,6 +28,7 @@
 
 const fs = require("fs");
 const path = require("path");
+const EodGate = require("./market-eod-gate.js");
 
 /* Wie viele Bars je Titel in die veroeffentlichte Ablage duerfen. Der Wert
    ist eine Groessenentscheidung, keine fachliche: 400 Handelstage decken
@@ -49,6 +50,15 @@ function createMarketStore(options) {
   const publishedDir = options.publishedDir || path.join(root, "quant", "data", "market");
   const workingDir = options.workingDir || path.join(root, ".market-cache");
   const providerId = options.providerId || "unknown";
+  /* Eine Preiswahrheit (ADR-002): Bars an handelsfreien Tagen der Boerse (Wochenende, Feiertag laut
+     quant/config/market-calendar.json) gehen nicht in den Bestand. Tiingo lieferte am 25.12.2026 fuer 5.632 Titel
+     eine Bar mit dem Vortagsschluss. Jeder Schreibweg laeuft ueber mergeBars, deshalb steht die Regel nur hier.
+     calendar: false schaltet sie ab (nur Tests mit synthetischen Kalendertagen). */
+  const calendarFile = path.join(root, "quant", "config", "market-calendar.json");
+  const calendar = options.calendar === false ? null
+    : options.calendar || (fs.existsSync(calendarFile) ? JSON.parse(fs.readFileSync(calendarFile, "utf8")) : null);
+  const exchange = options.exchange || "XNYS";
+  function closedDay(date) { return !!calendar && EodGate.isClosedDay(date, calendar, exchange); }
 
   function ensure(dir) { fs.mkdirSync(dir, { recursive: true }); }
 
@@ -160,11 +170,13 @@ function createMarketStore(options) {
       const existing = api.readBars(securityId, "working");
       const byDate = Object.create(null);
 
+      const droppedClosed = [];
       if (existing && Array.isArray(existing.bars)) {
-        for (const bar of existing.bars) byDate[bar.date] = bar;
+        for (const bar of existing.bars) { if (closedDay(bar.date)) droppedClosed.push(bar.date); else byDate[bar.date] = bar; }
       }
       let added = 0, replaced = 0;
       for (const bar of incoming || []) {
+        if (closedDay(bar.date)) { droppedClosed.push(bar.date); continue; }
         if (byDate[bar.date]) replaced++; else added++;
         byDate[bar.date] = bar;
       }
@@ -182,7 +194,14 @@ function createMarketStore(options) {
 
       const bytes = writeJson(barsFile(securityId, "working"), payload);
       return { securityId, added, replaced, total: bars.length, bytes,
-               first: payload.first, last: payload.last };
+               first: payload.first, last: payload.last, droppedClosed: Array.from(new Set(droppedClosed)).sort() };
+    },
+
+    /** Entfernt gespeicherte Bars an handelsfreien Tagen (Regel wie mergeBars). Schreibt nur, wenn es welche gab. */
+    pruneClosedDays: function (securityId) {
+      const existing = api.readBars(securityId, "working");
+      if (!existing || !Array.isArray(existing.bars) || !existing.bars.some((b) => closedDay(b.date))) return { securityId, droppedClosed: [] };
+      return api.mergeBars(securityId, [], {});
     },
 
     /**

@@ -13,6 +13,9 @@
 //        Ordner der Ausgabe, dazu echte Handy-Bildschirme der Ausgabe (bildschirm-NN.jpg, screens.mjs; Playwright nötig).
 //
 // Ist das Briefing nicht frisch (engine: fresh.ok = false), wird nichts geschrieben; Exit-Code 3 mit Begründung.
+// Handelsfreier Tag der US-Börse (Wochenende, Feiertag laut quant/config/market-calendar.json, XNYS): meldet der Market
+// Pulse eine solche Sitzung, entsteht keine Ausgabe. Ausgaben handelsfreier Tage im Zielordner werden entfernt und
+// latest.json steht wieder auf der letzten echten Sitzung aus dem Archiv (Exit 0).
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -24,6 +27,8 @@ const require = createRequire(import.meta.url);
 const Engine = require('./engine.js');
 const Render = require('./render.js');
 const Www = require('./www.js');
+const DayView = require('../../../core/day-view.js');
+export const CALENDAR = JSON.parse(fs.readFileSync(path.join(root, 'quant/config/market-calendar.json'), 'utf8'));
 
 export const MEGACAPS = ['NVDA', 'MSFT', 'AAPL', 'AMZN', 'META', 'AVGO', 'GOOGL', 'ORCL'];
 export const SERIES = ['SPY', 'QQQ', 'DIA', 'IWM', 'FEZ', 'EEM', 'N225', 'US2Y', 'US5Y', 'US10Y', 'US30Y', 'DE10Y', 'XAUUSD', 'XAGUSD', 'BTCUSD'];
@@ -75,6 +80,28 @@ export function writeBriefing(briefing, outRoot) {
   put('index.html', Render.page(briefing, { canonical: '/news/marktbriefing/', archive }));
   put(briefing.session + '/index.html', Render.page(briefing, { canonical: '/news/marktbriefing/' + briefing.session + '/', archive }));
   return files;
+}
+
+/* Handelsfreie Tage (XNYS, core/day-view.js mit dem Börsenkalender des Repos). */
+export function isTradingSession(day, calendar = CALENDAR) { return DayView.isTradingDay(day, calendar); }
+
+/* Entfernt Ausgaben handelsfreier Tage aus outRoot und stellt latest.json auf die letzte echte Sitzung des Archivs.
+   Gibt die Sitzung zurück, auf der latest.json danach steht (oder null ohne Archiv). */
+export function repairClosedSessions(outRoot, calendar = CALENDAR) {
+  const base = path.join(outRoot, 'news/marktbriefing'), arch = path.join(base, 'data/archive');
+  const removed = [];
+  if (fs.existsSync(arch)) for (const f of fs.readdirSync(arch)) {
+    const d = f.slice(0, 10);
+    if (!/^\d{4}-\d{2}-\d{2}\.json$/.test(f) || isTradingSession(d, calendar)) continue;
+    fs.rmSync(path.join(arch, f)); fs.rmSync(path.join(base, d), { recursive: true, force: true }); removed.push(d);
+  }
+  const latest = readJson(path.join(base, 'data/latest.json'));
+  const days = fs.existsSync(arch) ? fs.readdirSync(arch).filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).map((f) => f.slice(0, 10)).sort() : [];
+  const last = days[days.length - 1] || null;
+  if (last && (removed.length || !latest || latest.session !== last)) {
+    writeBriefing(readJson(path.join(arch, last + '.json')), outRoot);
+  }
+  return { session: last, removed };
 }
 
 /* Website: /marktbriefing/ ist die Produktseite (wie Magazin und Aktienreport), jede Ausgabe steht unter
@@ -154,6 +181,13 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const outRoot = path.resolve(arg('--out') || root);
   const now = arg('--now') || new Date().toISOString();
   const inputs = loadInputs(dataRoot, { radarFile: arg('--radar'), now });
+  const pulseSession = inputs.pulse && inputs.pulse.movers && inputs.pulse.movers.session;
+  if (/^\d{4}-\d{2}-\d{2}$/.test(String(pulseSession)) && !isTradingSession(pulseSession)) {
+    const r = repairClosedSessions(outRoot);
+    console.log('Marktbriefing: ' + pulseSession + ' ist an der US-Börse handelsfrei, keine neue Ausgabe; latest.json steht auf ' + r.session +
+      (r.removed.length ? '; entfernt: ' + r.removed.join(', ') : '') + '.');
+    process.exit(0);
+  }
   const briefing = Engine.buildBriefing(inputs);
   if (!briefing.fresh.ok) {
     console.error('Marktbriefing nicht frisch, nichts geschrieben: ' + briefing.fresh.problems.join('; '));

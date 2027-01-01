@@ -1,0 +1,287 @@
+{
+ "schema": "bericht-kurs-tests-1",
+ "quelle": "scripts/research/gross/PROTOKOLL.md, Folgetests L, P, R, S, U",
+ "von": "2013-01-31",
+ "bis": "2026-11-30",
+ "startwert": 10000,
+ "grundregel": {
+  "endwert": 102299,
+  "jahr": 18.3,
+  "rueck": -23.5
+ },
+ "sp500": {
+  "endwert": 76174,
+  "jahr": 15.8,
+  "rueck": -20.1
+ },
+ "bestanden": 0,
+ "gruppen": [
+  {
+   "titel": "Weniger Aktien",
+   "zeilen": [
+    [
+     "Die 5 besten, jeden Monat neu",
+     376477,
+     30,
+     -49.5,
+     0
+    ],
+    [
+     "Die 8 besten, jeden Monat neu",
+     279404,
+     27.2,
+     -44.9,
+     0
+    ],
+    [
+     "Die 10 besten, jeden Monat neu",
+     404283,
+     30.7,
+     -37,
+     0
+    ],
+    [
+     "Die 12 besten, jeden Monat neu",
+     282153,
+     27.3,
+     -35.3,
+     0
+    ],
+    [
+     "Die 15 besten, jeden Monat neu",
+     163312,
+     22.4,
+     -35.6,
+     0
+    ],
+    [
+     "Die 20 besten, jeden Monat neu",
+     166910,
+     22.6,
+     -35.4,
+     0
+    ],
+    [
+     "Die 30 besten, jeden Monat neu",
+     145082,
+     21.3,
+     -32.9,
+     0
+    ],
+    [
+     "Die 50 besten, jeden Monat neu",
+     143343,
+     21.2,
+     -23.1,
+     0
+    ],
+    [
+     "Höchstens 10, jede bleibt bis Raus",
+     113448,
+     19.2,
+     -31.6,
+     0
+    ],
+    [
+     "Höchstens 20, jede bleibt bis Raus",
+     149840,
+     21.6,
+     -25.6,
+     0
+    ],
+    [
+     "Höchstens 30, jede bleibt bis Raus",
+     156396,
+     22,
+     -25.4,
+     0
+    ],
+    [
+     "Höchstens 50, jede bleibt bis Raus",
+     123281,
+     19.9,
+     -22.5,
+     0
+    ],
+    [
+     "Die 10 besten, dreifache Kosten",
+     326841,
+     28.7,
+     -38.6,
+     0
+    ],
+    [
+     "Die 10 besten, einen Monat später",
+     183404,
+     23.6,
+     -40.3,
+     0
+    ]
+   ]
+  },
+  {
+   "titel": "Vorsichtiger bei Zinsen, Inflation und Öl",
+   "zeilen": [
+    [
+     "Leitzins steigt: halb Tagesgeld",
+     84203,
+     16.7,
+     -23.5,
+     0
+    ],
+    [
+     "Zinskurve steht verkehrt: halb Tagesgeld",
+     79948,
+     16.2,
+     -23.5,
+     0
+    ],
+    [
+     "Aufschlag für Firmenkredite steigt: halb Tagesgeld",
+     90843,
+     17.3,
+     -23.5,
+     0
+    ],
+    [
+     "Arbeitslosigkeit steigt: halb Tagesgeld",
+     75142,
+     15.7,
+     -23.5,
+     0
+    ],
+    [
+     "Inflation steigt stark: halb Tagesgeld",
+     108261,
+     18.8,
+     -21.7,
+     0
+    ],
+    [
+     "Zehnjahreszins steigt: halb Tagesgeld",
+     76286,
+     15.8,
+     -23.5,
+     0
+    ],
+    [
+     "Gesamtmarkt unter seinem 10-Monats-Schnitt: halb Tagesgeld",
+     69241,
+     15,
+     -22.8,
+     0
+    ],
+    [
+     "Je mehr Warnzeichen, desto weniger Aktien",
+     83543,
+     16.6,
+     -23.5,
+     0
+    ],
+    [
+     "Markt schwach und ein Warnzeichen: ganz raus",
+     55158,
+     13.1,
+     -22.4,
+     0
+    ],
+    [
+     "Zinsen steigen: halb Tagesgeld",
+     107851,
+     18.8,
+     -24.2,
+     1
+    ],
+    [
+     "Zinsen steigen: S&P 500 statt Depot",
+     103879,
+     18.4,
+     -31.3,
+     1
+    ],
+    [
+     "Ölpreis steigt: halb Tagesgeld",
+     76309,
+     15.8,
+     -24.2,
+     1
+    ],
+    [
+     "Ölpreis steigt: S&P 500 statt Depot",
+     98603,
+     18,
+     -24.2,
+     1
+    ],
+    [
+     "Zinsen oder Öl steigen: S&P 500",
+     101571,
+     18.2,
+     -28.9,
+     1
+    ],
+    [
+     "Zinsen steigen: ohne zinsempfindliche Aktien",
+     95287,
+     17.7,
+     -24.7,
+     1
+    ],
+    [
+     "Ölpreis steigt: ohne ölempfindliche Aktien",
+     101693,
+     18.3,
+     -27.4,
+     1
+    ],
+    [
+     "Zinsen steigen: nur mit starkem Cashflow",
+     110586,
+     19,
+     -27.8,
+     1
+    ]
+   ]
+  },
+  {
+   "titel": "Andere Regeln für Rein und Raus",
+   "zeilen": [
+    [
+     "Rein, wenn der Kurs stark auf den Bericht reagiert",
+     73820,
+     15.5,
+     -45.1,
+     1
+    ],
+    [
+     "Rein, wenn das Geschäft schneller wuchs als der Kurs",
+     88642,
+     17.1,
+     -32.4,
+     1
+    ],
+    [
+     "Dieselbe Regel bei kleineren Aktien (Platz 1.001 bis 2.000)",
+     89460,
+     17.2,
+     -29,
+     1
+    ],
+    [
+     "Starker Bericht: bleibt trotz schwachem Kurs",
+     85847,
+     16.8,
+     -32.8,
+     1
+    ],
+    [
+     "Raus nur nach schwachem Bericht",
+     78933,
+     16.1,
+     -35.9,
+     1
+    ]
+   ]
+  }
+ ]
+}

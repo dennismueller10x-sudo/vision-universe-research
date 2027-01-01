@@ -16,6 +16,11 @@ Reports unter `/reports/` (Abschnitt 8).
 Heft: Stand 09.11.2026, nach dem Umbau gemäß Codex-Prüfung ([Prüfbericht](ausgaben/2026-11-09-nr01/PRUEFBERICHT_CODEX.md)).
 Ziel: jede Woche eine neue Ausgabe, ohne Vorlagen, CSS oder Werkzeuge anzufassen. Je Ausgabe neu sind nur Daten,
 Texte, Quellen und Bilder.
+**Rhythmus (Owner 25.12.2026):** Das Heft erscheint derzeit nicht jede Woche (bisher Nr. 01, KW 46); das kann sich ändern. Öffentliche Texte (www, `/insights/`) nennen deshalb keinen Rhythmus, nur die Ausgabe.
+
+## Bezahlte Datenlieferanten nie nennen (Owner 29.12.2026)
+
+Bezahlte Datenlieferanten werden nie genannt: weder im Video noch im eingeblendeten Text, im Sprechtext, im Bildtext (Caption), im Artikel, auf der Karte, in der Story oder im Report. Gemeint ist jeder Anbieter, von dem Vision Universe Daten, Nachrichtenfeeds oder Werkzeuge bezieht, bezahlt oder kostenlos (Kurs-, Fundamental-, Analysten- und Nachrichtendaten, Abruf- und Medienwerkzeuge); die Liste der Namen steht in `scripts/quality/supplier-names.mjs`. Stattdessen neutral: „lizenzierter Datenanbieter“, „Geschäftsberichte des Unternehmens“, „Angabe Dritter, Stand …“ oder nur „Stand <Datum>“. Öffentliche Quellen dürfen genannt werden: Behörde (SEC, ESMA, EZB), Unternehmensmeldung oder Geschäftsbericht, Börse als Handelsplatz, Fondsgesellschaft, ein Medium als Urheber einer Meldung, ein öffentlicher Beitrag (z. B. auf X). Pressequellen (Medien, Agenturen, Unternehmensmeldungen, Behörden, öffentliche Beiträge) dürfen in Artikeln als Quelle stehen; ein Unternehmen, das unser Datenlieferant ist, wird auch dann nicht genannt, wenn es zugleich Medium ist (weder als Medium noch als Link in `quellen` oder `belege`; der Erzeuger `products/insights/build.mjs` und `reel-check.mjs` brechen dann ab). Stützt sich eine Aussage nur auf eine solche Quelle: mit Pressequelle, Unternehmensmeldung oder Behörde belegen, sonst streichen. Analystenhäuser bleiben Inhalt („Morgan Stanley hebt das Kursziel“). Regel: `docs/legal/WORTWAHL.md` 5a; Prüfung: `core/tests/supplier-names.test.mjs`, `products/aktie/producer/reel-check.mjs`, `products/social/producer/ig-reel.mjs`.
 
 ## 1. Aufbau
 
@@ -253,7 +258,8 @@ Aktienreports, danach alle weiteren Artikel. Artikel, Heft und Report tragen die
 Titelbild. Alles schreibt `products/insights/build.mjs` als fertiges HTML (ohne JavaScript lesbar); `insights/news.js` ergänzt nur
 Tagesbewegung (`quant/engines/published-close.js#dayChange`), „heute“, Watchlist-Artikel, Lesefortschritt und das Video-Fenster.
 Adressen, Kopfangaben, Feed, Sitemap und `artikel.json` bleiben unverändert, der Tageslauf baut mit demselben Befehl
-(neue Erklärvideos in `stories.json` brauchen einen Neubau). `/news/` (Nachrichten-Feed unter „Weitere Produkte“) ist eine andere Seite.
+(neue Erklärvideos in `stories.json` brauchen einen Neubau). `/news/` (unter „Weitere Produkte“) zeigt seit 25.12.2026
+(Owner) nur eigene Texte, die neuesten Insights-Artikel und das Marktbriefing; der Newsticker mit Meldungen fremder Anbieter ist abgeschaltet.
 
 ## 9. Suche: Plan für die Freischaltung der ganzen Website
 
@@ -418,6 +424,9 @@ Ziel: mindestens die Hälfte der Karten sind Markt oder eigene Auswertung. Jede 
 **Frischeregeln (Owner 21.11.2026: tagesaktuell; 2–3 Tage nur für das erste Muster)**
 - Markt und eigene Auswertung: nur aus der jüngsten Handelssitzung. Hängt eine Datenart hinter ihrer Frische in
   `core/registry/domains.json`, entsteht kein Briefing, sondern ein Alarm.
+- Handelsfreie Tage (26.12.2026): Meldet der Market Pulse eine Sitzung an einem Wochenende oder US-Feiertag
+  (`quant/config/market-calendar.json`, XNYS, über `core/day-view.js`), entsteht keine Ausgabe; der Erzeuger entfernt
+  Ausgaben handelsfreier Tage und stellt `latest.json` auf die letzte echte Sitzung (Test MB-25).
 - Angabe Dritter: veröffentlicht am Handelstag selbst (bis zum Erzeugen des Briefings); der Zeitraum der Daten steht in
   der Quellenzeile. Monatliche Berichte (Umfragen, Cyberlage) und Konjunkturdaten laufen genau an ihrem Erscheinungstag.
 - SEC-Fundamentaldaten: jüngste Meldung; ist ein Quartal gemeldet, aber noch nicht bei der SEC, sagt die Karte das.
@@ -650,7 +659,7 @@ Kürzel mit Börsensuffix wie in Insights und der Watchlist (`SAP.DE`, `AIR.PA`)
 SEC-Werkzeuge (`reel-queue --veraltet`, `reel-check`, `reel-fakten`, `reel-klassen`) die Dateien nicht als „ohne Aktie“ aufräumen.
 Europa-Dateien sind so vollständig wie US-Dateien (Owner 21.12.2026: Europa wie eine neu aufgenommene US-Aktie, ohne Sonderregeln):
 `geschaeft`, `segmente`, `burggraben`, `zuletzt` und `warum` sind Pflicht; liegen nur Neunmonatszahlen vor, kommen die Sparten aus dem letzten
-vollen Geschäftsjahr. Beträge in der Berichtswährung (`segmente.einheit` „Mrd. €“/„Mio. €“, bei Dollar-Berichtern wie QIAGEN „Mrd. $“),
+vollen Geschäftsjahr. Beträge in der Berichtswährung (`segmente.einheit` „Mrd. €“/„Mio. €“, bei Dollar-Berichtern wie QIAGEN „Mrd. $“, sonst £, CHF, SEK, DKK, NOK; fehlende Sparten oder Ereignisse nur mit Grund in `ohneFelder`, bewusst ausgelassene Aktien in `reel-ausgelassen-europa.json`),
 Prüfung gegen die Fiscal.ai-Zahlen der Europa-Aktiendatei (`node products/aktie/producer/reel-europa.mjs --check`, Sparten-Summe ±2 %
 wie US; Banken, Versicherer und Sparten vor Konsolidierung nennen den Grund in `segmente.ohneSummenabgleich`), Warteschlange `--plan` (DAX, dann MDAX, TecDAX, SDAX, EURO STOXX 50, je Gruppe
 nach Börsenwert), Aktualität `--veraltet` (neues Geschäftsjahr, Quartal seit 60 Tagen, älter als 4 Monate; läuft in
@@ -660,7 +669,10 @@ Regeln für recherchierte Inhalte: Zahlen nur aus Bericht oder Mitteilung des Un
 und Abrufdatum, Wortwahl nach `docs/legal/WORTWAHL.md` (die Prüfung in `VUReel.validateContent` lehnt Empfehlungsworte ab).
 Eine ungültige Datei wird nicht gezeigt; die Seite fällt auf das automatische Reel zurück. Nach jeder Änderung:
 `node products/aktie/producer/build-reel-index.mjs` (Verzeichnis `aktie/reel-content/index.json`) und
-`node --test products/aktie/tests/reel.test.mjs`. Ablauf für neue Inhalte: Skill `reel-inhalte`.
+`node --test products/aktie/tests/reel.test.mjs core/tests/state/reel-fakten.test.mjs`. Ablauf für neue Inhalte: Skill `reel-inhalte`.
+Die Faktenprüfung des ganzen Bestands gegen die SEC-Zahlen ist ein Zustandstest (24.12.2026, nach AIAI): Kommt ein Bericht mit dem
+SEC-Lauf nach, blockiert er nur PRs, die Reel-Inhalte oder ihre Eingänge berühren; im Zeitplan (Core-CI, Job `live`) öffnet er ein
+Issue `pipeline-alarm`, bis die Datei mit dem Skill nachgezogen ist.
 
 Produktbereich `/reels/` (Owner 07.12.2026, Modul `reels`, Menü „Entdecken“): Musterbeispiele Amazon, Tesla, NVIDIA, Apple,
 Kürzelsuche und Zähler aus `index.json`; abgespielt wird immer auf der Aktienseite. Die Startseite zeigt Amazon und Tesla

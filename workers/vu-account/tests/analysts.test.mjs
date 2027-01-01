@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import {webcrypto} from 'node:crypto';
 import {base64UrlEncode} from '../src/crypto.mjs';
 import {createApp} from '../src/index.mjs';
-import {summarize, bucket, actionDe} from '../src/analysts.mjs';
+import {summarize, bucket, actionDe, history} from '../src/analysts.mjs';
 
 const SUPA = 'https://proj.supabase.co', API = 'https://konto.example.test', USER = '0d3a3c3e-4444-4222-8333-444455556666';
 const ENV = {SUPABASE_URL: SUPA, SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_test', SUPABASE_SECRET_KEY: 'sb_secret_test',
@@ -64,6 +64,21 @@ test('AN-2 Sicht: je Bank die juengste Meldung, eingestellte Banken zaehlen nich
   assert.equal(s.firms, 3); assert.equal(s.ratings, 5); assert.equal(s.asOf, '2026-12-18');
   assert.deepEqual(s.changes[1], {date: '2026-12-11', firm: 'Musterhaus', action: 'Hochgestuft', ratingPrior: 'hold', rating: 'buy', ptPrior: 145, pt: 185});
   assert.deepEqual(summarize([]).target, null);
+});
+
+test('AN-6 Verlauf: Kursziel-Punkte, Wochenband ab 3 Banken, Konsens je Monatsende', () => {
+  const h = history(ROWS, '2026-12-22');
+  assert.equal(h.points.length, 5); assert.deepEqual(h.points[0], {date: '2026-05-01', pt: 999});
+  assert.equal(h.weeks.length, 53);
+  const last = h.weeks.at(-1);
+  assert.deepEqual([last.low, last.mean, last.high], [110, 161.67, 190], 'eingestellte Bank zaehlt nicht');
+  assert.ok(h.weeks.filter(w => w.date < '2026-11-20').every(w => w.mean === null), 'unter 3 Banken kein Band');
+  assert.equal(h.consensus.length, 12);
+  assert.deepEqual(h.consensus.at(-1), {month: '2026-12', buy: 2, hold: 0, sell: 1});
+  assert.deepEqual(h.consensus.find(m => m.month === '2026-11'), {month: '2026-11', buy: 1, hold: 0, sell: 1}, 'Musterhaus erst im Dezember');
+  assert.deepEqual(h.consensus.find(m => m.month === '2026-05'), {month: '2026-05', buy: 0, hold: 0, sell: 0}, 'eingestellt');
+  assert.deepEqual(h.consensus.find(m => m.month === '2026-06'), {month: '2026-06', buy: 1, hold: 0, sell: 0});
+  const s = summarize(ROWS, '2026-12-22'); assert.ok(s.points && s.weeks && s.consensus);
 });
 
 test('AN-3 Lesen nur angemeldet, privat, mit Nutzer-JWT', async () => {

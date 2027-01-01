@@ -1,5 +1,5 @@
 // Browser-QA der gemeinsamen Vision-Universe-Shell (assets/site-navigation.js), Rahmen nach App-Konzept 2:
-// Kopf, Reiterzeile des Produkts, das eine Dock (Home · Discover · [Universe] · News · Ich) und das Menue
+// Kopf, Reiterzeile des Produkts, das eine Dock (Home · Discover · [Universe] · News), „Ich“ oben und das Menue
 // „Dein Universe“ auf allen Produkten.
 //
 // Prueft je Produkt und Breite: Deep Link -> richtiger aktiver Reiter (auch
@@ -47,8 +47,8 @@ const ROUTES = [
   // dort gelten Dock, Universe-Knopf, Reiter im Inhalt und Ueberlauf. Die uebrigen Bereiche zeigen die Reiterzeile des Rahmens.
   ['Technical', '/technical/#/', 'Technical'], ['Technical', '/technical/#/chart', 'Chart'], ['Technical', '/technical/#/screener', 'Screener'], ['Technical', '/technical/#/muster', 'Muster'],
   ['Technical', '/technical/#/screener?reiter=vorlagen', 'Vorlagen'], ['Technical', '/technical/#/lernen', 'Lernen'], ['Technical', '/technical/#/assistent/trendfolge', 'Lernen'],
-  // Vorsorge (App-Konzept 2, Owner 16.11.2026): Reiter im Inhalt; erwartet ist der aktive Reiter dort (Start statt Produktname).
-  ['Vorsorge', '/vorsorge/#/', 'Start'], ['Vorsorge', '/vorsorge/#/plan', 'Planer'], ['Vorsorge', '/vorsorge/#/etfs', 'ETFs'],
+  // Vorsorge (App-Konzept 2, Owner 16.11.2026): Reiter im Inhalt; erwartet ist der aktive Reiter dort (Produktname = Übersicht).
+  ['Vorsorge', '/vorsorge/#/', 'Vorsorge'], ['Vorsorge', '/vorsorge/#/plan', 'Planer'], ['Vorsorge', '/vorsorge/#/etfs', 'ETFs'],
   ['Vorsorge', '/vorsorge/#/portfolio', 'Portfolio'], ['Vorsorge', '/vorsorge/#/foerderung', 'Förderung'], ['Vorsorge', '/vorsorge/#/monitor', 'Veränderungen'],
   // Screener: „Suchen“ (/screener/, Prototyp #screener) traegt seine Reiter im Inhalt; Filter, Treffer und Gespeichert zeigen die Reiter des Rahmens.
   ['Screener', '/screener/', 'Screener'], ['Screener','/screener/?f=roic:gt:0.1','Filter'], ['Screener','/screener/?mode=pro','Filter'], ['Screener', '/screener/?view=build', 'Filter'], ['Screener', '/screener/?view=saved', 'Gespeichert'], ['Screener', '/screener/?view=watchlist', 'Watchlist'],
@@ -72,8 +72,8 @@ const findings = [], checks = [];
 const fail = (where, msg) => { findings.push({ where, msg }); console.log('FAIL ' + where + ': ' + msg); };
 
 const browser = await pw[engine].launch(engine === 'chromium' ? { ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}), args: ['--disable-dev-shm-usage'] } : {});
-const DOCK = ['Home', 'Discover', 'News', 'Ich'];
-const DOCK_ACTIVE = (path) => path.startsWith('/discover/') ? 'Discover' : path.startsWith('/willkommen/') ? 'Home' : path.startsWith('/insights/') ? 'News' : /^\/(mein-dashboard|konto)\//.test(path) ? 'Ich' : null;
+const DOCK = ['Home', 'Discover', 'News'];
+const DOCK_ACTIVE = (path) => path.startsWith('/discover/') ? 'Discover' : path.startsWith('/willkommen/') ? 'Home' : path.startsWith('/insights/') ? 'News' : null;
 /* Menü im Kopf (Owner 22.11.2026): keine Reiterzeile. Der Knopf oben links trägt Modul und Bereich, der Rasterknopf öffnet
    das Menü, die Reiterzeile des Rahmens und die Bereichs-Reiter im Inhalt der Startseiten sind nie sichtbar. */
 async function state(page) {
@@ -89,7 +89,7 @@ async function state(page) {
       grid: vis(grid) ? { w: gb.width, h: gb.height, label: grid.getAttribute('aria-label') } : null,
       strip: vis(head.querySelector('nav.tabs')),
       inTabs: [...document.querySelectorAll('.dp-tabs,.qp-tabs,.tk-tabs,.ek-tabs,.fp-tabs,.pfp-tabs,.vsp-tabs,.stp-tabs,.hp-tabs,.sc-ak-tabs')].filter(vis).length,
-      profile: vis(head.querySelector('.profile')),
+      profile: vis(head.querySelector('.profile')), ichAktiv: head.querySelector('.profile')?.getAttribute('aria-current') === 'page',
       places: places.map((a) => a.textContent.trim()),
       place: places.filter((a) => a.getAttribute('aria-current') === 'page').map((a) => a.textContent.trim()),
       order: [...nav.children].map((n) => n.tagName).join(''),
@@ -97,6 +97,7 @@ async function state(page) {
       menuIconsDeferred: [...head.querySelectorAll('.menu-product-icon use')].every(n=>!n.hasAttribute('href')&&n.hasAttribute('data-href')),
       dockOriginalInline: !!nav.querySelector('a[data-id=discover] svg g')&&!nav.querySelector('svg use'),
       spriteRequested: performance.getEntriesByType('resource').some(r=>new URL(r.name).pathname==='/assets/product-icons.svg'),
+      suche: (() => { const f = nav.parentNode.querySelector('a.suche[href="/discover/#/suche"]'); if (!f) return null; const b = f.getBoundingClientRect(); return { left: b.left, right: b.right, w: b.width, h: b.height, bg: getComputedStyle(f).backgroundColor, kopf: vis(head.querySelector('.hb.search')) }; })(),
       dock: { top: r.top, bottom: r.bottom, left: r.left, right: r.right, width: r.width },
       head: { barBottom: bar.bottom, reserved: parseFloat(getComputedStyle(document.body).paddingTop), token: getComputedStyle(document.documentElement).getPropertyValue('--vu-navigation-height').trim(), bleed: document.documentElement.hasAttribute('data-vu-bleed') },
       toggle: getComputedStyle(head.querySelector('.toggle')).display,
@@ -147,24 +148,25 @@ for (const [vpName, width, height] of VIEWPORTS) {
         const s = await state(page);
         if (!s) { fail(where, 'kein Dock oder kein Kopf'); break; }
         if (!s.world || s.world.name !== product) fail(where, 'Knopf oben links trägt nicht das Modul: ' + JSON.stringify(s.world));
-        // Der Bereich unter dem Modulnamen: der erste Bereich heißt „Start“, Aktienseiten (null) zeigen keinen oder ihren Bereich.
-        const wanted = expected === null ? null : (expected === product ? 'Start' : expected);
+        // Der Bereich unter dem Modulnamen: die Startseite des Produkts heißt „Übersicht“ („Start“ ist die Titelseite, willkommen/bereich/), Aktienseiten (null) zeigen keinen oder ihren Bereich.
+        const wanted = expected === null ? null : (expected === product ? 'Übersicht' : expected);
         if (s.world && wanted !== null && s.world.area !== wanted) fail(where, `${pass}: Bereich oben links ${s.world.area || '-'} statt ${wanted}`);
         if (s.world && (s.world.h < 44 || s.world.clipped)) fail(where, 'Knopf oben links zu klein oder Name abgeschnitten: ' + JSON.stringify(s.world));
-        if (!s.grid || s.grid.w < 44 || s.grid.h < 44) fail(where, 'Rasterknopf (Hauptmenü) fehlt oder ist zu klein: ' + JSON.stringify(s.grid));
+        if (s.grid) fail(where, 'Rasterknopf im Kopf doppelt zum Universe-Knopf');
         if (s.strip) fail(where, 'Reiterzeile des Rahmens sichtbar');
         if (s.inTabs) fail(where, s.inTabs + ' Bereichs-Reiter im Inhalt sichtbar');
-        if (s.profile) fail(where, 'Profil im Kopf doppelt zu „Ich“ im Dock');
-        if (s.places.join('|') !== DOCK.join('|') || s.order !== 'AABUTTONAA' || !s.menu) fail(where, 'Dock ist nicht Home · Discover · [Universe] · News · Ich: ' + s.places.join('|') + ' ' + s.order);
+        if (!s.profile) fail(where, '„Ich“ oben rechts fehlt');
+        if (s.places.join('|') !== DOCK.join('|') || s.order !== 'AABUTTONA' || !s.menu) fail(where, 'Dock ist nicht Home · Discover · [Universe] · News: ' + s.places.join('|') + ' ' + s.order);
         const place = DOCK_ACTIVE(new URL(page.url()).pathname);
         if ((s.place[0] || null) !== place || s.place.length > 1) fail(where, `Dock: aktiv ${s.place.join('|') || '-'} statt ${place || '-'}`);
-        if (!s.uni || s.uni.label !== 'Alle Module' || !s.uni.icon || s.uni.w < 56 || s.uni.h < 56 || s.uni.top >= s.dock.top) fail(where, 'Universe-Knopf falsch (Name, Symbol, Größe oder nicht über der Leiste): ' + JSON.stringify(s.uni));
+        if (!s.uni || s.uni.label !== 'Alle Module' || !s.uni.icon || s.uni.w < 44 || s.uni.h < 44 || s.uni.top < s.dock.top) fail(where, 'Universe-Knopf falsch (Name, Symbol, Größe oder nicht in der Leiste): ' + JSON.stringify(s.uni));
+        if (!s.suche || s.suche.w < 50 || s.suche.h < 50 || s.suche.left < s.dock.right || s.suche.right > s.vw || s.suche.bg !== 'rgb(200, 245, 49)' || s.suche.kopf) fail(where, 'Suchknopf neben der Leiste falsch oder doppelt im Kopf: ' + JSON.stringify(s.suche));
         if (s.head.token !== Math.round(s.head.barBottom) + 'px' || (!s.head.bleed && s.head.reserved < s.head.barBottom - 1)) fail(where, 'Inhalt beginnt nicht unter dem Kopf: ' + JSON.stringify(s.head));
         if(!s.menuIconsDeferred||!s.dockOriginalInline) fail(where,'Icon-Laden ist nicht menu-lazy bzw Dock inline');
         if(path==='/quant/#/screener'&&s.spriteRequested) fail(where,'Quant Screener lädt ungeöffneten Menü-Sprite');
         if (s.toggle !== 'none') fail(where, 'Menue-Knopf im Kopf doppelt');
         if (s.overflow > 1) fail(where, 'horizontaler Ueberlauf ' + s.overflow + ' px');
-        if (s.dock.left < 0 || s.dock.right > s.vw || s.dock.bottom > s.vh || s.dock.bottom < s.vh - 40) fail(where, 'Leiste ausserhalb ihres Platzes ' + JSON.stringify(s.dock));
+        if (s.dock.left < 0 || s.dock.right > s.vw || s.dock.bottom > s.vh || s.dock.bottom < s.vh - 24) fail(where, 'Leiste ausserhalb ihres Platzes ' + JSON.stringify(s.dock));
         if (s.small) fail(where, s.small + ' Ziele kleiner als 44 px');
         if (s.clipped.length) fail(where, 'abgeschnittene Beschriftung: ' + s.clipped.join(', '));
       }
@@ -258,16 +260,16 @@ for (const [vpName, width, height] of VIEWPORTS) {
       if (k.theme !== scheme) fail(where, 'Schema ' + k.theme + ' statt ' + scheme);
       if (k.info) fail(where, '„i“ oder Datums-Pille noch im Kopf');
       // Menü im Kopf (Owner 22.11.2026): auf Seiten mit Dock ist die KI-Pille 44 px hoch und trägt nur „KI“ (ohne Dachzeile);
-      // rechts folgen Rasterknopf (Hauptmenü) und Suche, das Profil steht als „Ich“ im Dock.
+      // rechts folgt „Ich“ (Owner 29.12.2026); Hauptmenü und Suche stehen unten.
       if (!k.ki || k.ki.h !== 44 || k.ki.w < 56 || k.ki.bg !== 'rgb(200, 245, 49)' || k.ki.ink !== 'rgb(16, 19, 24)' || k.ki.label !== 'Vision Universe KI fragen' || k.ki.href !== '/ask/?fokus=1') fail(where, 'KI-Pille falsch: ' + JSON.stringify(k.ki));
       if (!k.big || k.big.t !== 'KI' || k.big.fs < 15 || k.big.fs > 16 || k.big.fw < 800 || k.big.cut) fail(where, '„KI“ in der Pille fehlt, zu klein oder abgeschnitten: ' + JSON.stringify(k.big));
       if (k.small) fail(where, 'Dachzeile „VISION UNIVERSE“ steht mit Dock noch in der Pille');
-      if (k.profile) fail(where, 'Profil im Kopf doppelt zu „Ich“ im Dock');
-      if (!k.grid || !k.search || !(k.ki && k.ki.x < k.grid.x && k.grid.x < k.search.x) || k.grid.w < 44 || k.grid.h < 44) fail(where, 'Reihenfolge KI · Menü · Suche falsch oder Rasterknopf zu klein');
+      if (!k.profile || k.profile.w < 44 || k.profile.h < 44) fail(where, '„Ich“ oben rechts fehlt oder zu klein');
+      if (k.grid || k.search || !(k.ki && k.profile && k.ki.x < k.profile.x)) fail(where, 'Reihenfolge KI · Ich falsch, Rasterknopf oder Suche doppelt (stehen unten)');
       if (k.cut || k.toolsOver > 1 || (k.profile && k.profile.r > k.vw) || (k.world && k.world.x < 0)) fail(where, 'Kopf läuft über oder Name abgeschnitten: ' + JSON.stringify(k));
       checks.push({ where, kopf: k, pass: !findings.some((f) => f.where === where) });
     } catch (e) { fail(where, 'Abbruch: ' + e.message.split('\n')[0]); }
-    // Die Wahl des Schemas gilt im ganzen Kontext: danach wieder ohne gespeicherte Wahl (Standard dunkel) fuer die folgenden Pruefungen.
+    // Die Wahl des Schemas gilt im ganzen Kontext: danach wieder ohne gespeicherte Wahl (Standard hell) fuer die folgenden Pruefungen.
     await page.evaluate(() => { try { localStorage.removeItem('vu-discover-theme-v1'); } catch {} }).catch(() => {});
   }
   // KI-Knopf: /ask/?fokus=1 setzt den Fokus auf die Eingabe.
@@ -282,7 +284,7 @@ for (const [vpName, width, height] of VIEWPORTS) {
     } catch (e) { fail(where, 'Abbruch: ' + e.message.split('\n')[0]); }
   }
   // Seiten ohne Dock: der Kopf traegt den Menue-Knopf selbst und passt in jede Breite.
-  for (const path of ['/news/', '/willkommen/', '/konto/', '/ask/']) {
+  for (const path of ['/konto/anmelden/', '/willkommen/', '/konto/']) {
     const where = `kopf ohne Leiste ${path} @${vpName}`;
     await fresh();
     try {
@@ -313,7 +315,7 @@ for (const [vpName, width, height] of VIEWPORTS) {
     } catch (e) { fail(where, 'Abbruch: ' + e.message.split('\n')[0]); }
   }
   // Vision Universe KI (/ask/, frueher Atlas) nach App-Konzept 2 (Owner 16.11.2026; Vorlage Fenster „suche“ des Prototyps): Rahmen wie jede Seite (Kopf des
-  // Rahmens, kein eigener Kopf), dunkel als Standard (theme-color #08080a), genau eine h1, Eingabe mit mindestens 16 px Schrift
+  // Rahmens, kein eigener Kopf), hell als Standard (Owner 25.12.2026; theme-color #ffffff), genau eine h1, Eingabe mit mindestens 16 px Schrift
   // (kein Zoom beim Antippen), jede Tippfläche im Inhalt mindestens 44 px, „Daten & Hinweise“ öffnet das Fenster des Rahmens.
   {
     const where = `atlas /ask/ @${vpName}`;
@@ -331,7 +333,7 @@ for (const [vpName, width, height] of VIEWPORTS) {
           overflow: document.documentElement.scrollWidth - innerWidth };
       });
       if (a.h1 !== 1) fail(where, 'genau eine h1 erwartet, gefunden ' + a.h1);
-      if (a.theme !== '#08080a') fail(where, 'theme-color nicht dunkel: ' + a.theme);
+      if (a.theme !== '#ffffff') fail(where, 'theme-color nicht hell: ' + a.theme);
       if (a.own || !a.head) fail(where, 'Die KI-Seite trägt nicht den Kopf des Rahmens');
       if (!a.bar || a.font < 16) fail(where, 'Eingabe fehlt oder Schrift unter 16 px: ' + a.font);
       if (a.can !== 3 || a.often !== 3) fail(where, 'Start unvollständig („Was die KI kann“ ' + a.can + ', „Oft gefragt“ ' + a.often + ')');
@@ -343,7 +345,7 @@ for (const [vpName, width, height] of VIEWPORTS) {
     } catch (e) { fail(where, 'Abbruch: ' + e.message.split('\n')[0]); }
   }
   // Konto (App-Konzept 2, Vorlage Prototyp #v-ich, Owner 16.11.2026): Konto, Einstellungen, Abonnement und Watchlist-Detail tragen
-  // Dock („Ich“ aktiv) und dieselben Reiter im Inhalt wie /mein-dashboard/ (Ich · Gespeichert · Konto, <html data-vu-tabs="inhalt">;
+  // Dock, „Ich“ oben aktiv und dieselben Reiter im Inhalt wie /mein-dashboard/ (Ich · Gespeichert · Konto, <html data-vu-tabs="inhalt">;
   // „Konto“ aktiv, im Watchlist-Detail „Ich“); die Reiterzeile des Rahmens bleibt verborgen. Bestellweg (Tarife, Kündigen),
   // Anmeldung, Registrierung und Passwort bleiben ohne Leiste. Die Konto-API gibt es im statischen Bau nicht: die Prüfung stellt sie
   // unter derselben Herkunft nach (angemeldet auf den Seiten mit Leiste, abgemeldet auf den übrigen), damit die Seite nicht
@@ -389,7 +391,7 @@ for (const [vpName, width, height] of VIEWPORTS) {
             .map((x) => (x.n.className || x.n.tagName) + ' „' + (x.n.textContent || x.n.id).trim().slice(0, 20) + '“ ' + Math.round(x.s.w) + '×' + Math.round(x.s.h));
           const fields = [...document.querySelectorAll('main input:not([type=checkbox]):not([hidden]), main select')].filter((n) => n.getClientRects().length && parseFloat(getComputedStyle(n).fontSize) < 16).map((n) => n.id);
           return { own: document.documentElement.getAttribute('data-vu-tabs'), strip: !!strip && !strip.hidden, labels: tabs.map((a) => a.textContent.trim()), current: tabs.filter((a) => a.getAttribute('aria-current') === 'page').map((a) => a.textContent.trim()),
-            places: nav ? [...nav.querySelectorAll('a')].map((a) => a.textContent.trim()) : [], place: nav ? [...nav.querySelectorAll('a[aria-current=page]')].map((a) => a.textContent.trim()) : [],
+            places: nav ? [...nav.querySelectorAll('a')].map((a) => a.textContent.trim()) : [], place: [...(document.querySelector('vu-navigation')?.shadowRoot?.querySelectorAll('.profile[aria-current=page]') || [])].map(() => 'Ich'),
             menu: !!(nav && nav.querySelector('button.menu')), h1: document.querySelectorAll('h1').length, small, fields };
         });
         if (s.own !== 'inhalt' || s.strip) fail(where, 'Reiterzeile des Rahmens statt Reiter im Inhalt: ' + JSON.stringify({ own: s.own, strip: s.strip }));
@@ -412,7 +414,7 @@ for (const [vpName, width, height] of VIEWPORTS) {
     } catch (e) { fail(where, 'Abbruch: ' + e.message.split('\n')[0]); }
   }
   // Ich (/mein-dashboard/, Prototyp „App-Konzept 2“ #v-ich): die Seite traegt die Reiter von „Mein Bereich“ selbst im Inhalt
-  // (Ich · Gespeichert · Konto, <html data-vu-tabs="inhalt">), die Reiterzeile des Rahmens bleibt verborgen; Dock mit „Ich“ aktiv.
+  // (Ich · Gespeichert · Konto, <html data-vu-tabs="inhalt">), die Reiterzeile des Rahmens bleibt verborgen; „Ich“ oben rechts aktiv.
   // Angemeldet ueber dieselbe nachgestellte Konto-API wie oben, mit einer Watchlist aus zwei echten Kuerzeln (Kennung aus names.json).
   // Danach Zurueck/Vor ueber die Reiter im Inhalt (Hash #/gespeichert).
   for (const [path, expected] of [['/mein-dashboard/', 'Ich'], ['/mein-dashboard/#/gespeichert', 'Gespeichert']]) {
@@ -446,7 +448,7 @@ for (const [vpName, width, height] of VIEWPORTS) {
         const small = [...document.querySelectorAll('main a, main button')].filter((n) => n.getClientRects().length).map((n) => ({ n, s: reach(n) })).filter((x) => x.s.w < 44 || x.s.h < 44)
           .map((x) => (x.n.className || x.n.tagName) + ' „' + x.n.textContent.trim().slice(0, 20) + '“ ' + Math.round(x.s.w) + '×' + Math.round(x.s.h));
         return { own: document.documentElement.getAttribute('data-vu-tabs'), labels: tabs.map((a) => a.textContent.trim()), current: tabs.filter((a) => a.getAttribute('aria-current') === 'page').map((a) => a.textContent.trim()),
-          places: nav ? [...nav.querySelectorAll('a')].map((a) => a.textContent.trim()) : [], place: nav ? [...nav.querySelectorAll('a[aria-current=page]')].map((a) => a.textContent.trim()) : [],
+          places: nav ? [...nav.querySelectorAll('a')].map((a) => a.textContent.trim()) : [], place: [...(document.querySelector('vu-navigation')?.shadowRoot?.querySelectorAll('.profile[aria-current=page]') || [])].map(() => 'Ich'),
           strip: !!strip && !strip.hidden, h1: document.querySelectorAll('h1').length, app: !document.getElementById('md-app').hidden, overflow: document.documentElement.scrollWidth - innerWidth, small };
       });
       const s = await ich();
@@ -477,7 +479,7 @@ for (const [vpName, width, height] of VIEWPORTS) {
     } catch (e) { fail(where, 'Abbruch: ' + e.message.split('\n')[0]); }
   }
   // Ich (/mein-dashboard/, Prototyp „App-Konzept 2“ #v-ich): die Seite traegt die Reiter von „Mein Bereich“ selbst im Inhalt
-  // (Ich · Gespeichert · Konto, <html data-vu-tabs="inhalt">), die Reiterzeile des Rahmens bleibt verborgen; Dock mit „Ich“ aktiv.
+  // (Ich · Gespeichert · Konto, <html data-vu-tabs="inhalt">), die Reiterzeile des Rahmens bleibt verborgen; „Ich“ oben rechts aktiv.
   // Angemeldet ueber dieselbe nachgestellte Konto-API wie oben, mit einer Watchlist aus zwei echten Kuerzeln (Kennung aus names.json).
   // Danach Zurueck/Vor ueber die Reiter im Inhalt (Hash #/gespeichert).
   for (const [path, expected] of [['/mein-dashboard/', 'Ich'], ['/mein-dashboard/#/gespeichert', 'Gespeichert']]) {
@@ -511,7 +513,7 @@ for (const [vpName, width, height] of VIEWPORTS) {
         const small = [...document.querySelectorAll('main a, main button')].filter((n) => n.getClientRects().length).map((n) => ({ n, s: reach(n) })).filter((x) => x.s.w < 44 || x.s.h < 44)
           .map((x) => (x.n.className || x.n.tagName) + ' „' + x.n.textContent.trim().slice(0, 20) + '“ ' + Math.round(x.s.w) + '×' + Math.round(x.s.h));
         return { own: document.documentElement.getAttribute('data-vu-tabs'), labels: tabs.map((a) => a.textContent.trim()), current: tabs.filter((a) => a.getAttribute('aria-current') === 'page').map((a) => a.textContent.trim()),
-          places: nav ? [...nav.querySelectorAll('a')].map((a) => a.textContent.trim()) : [], place: nav ? [...nav.querySelectorAll('a[aria-current=page]')].map((a) => a.textContent.trim()) : [],
+          places: nav ? [...nav.querySelectorAll('a')].map((a) => a.textContent.trim()) : [], place: [...(document.querySelector('vu-navigation')?.shadowRoot?.querySelectorAll('.profile[aria-current=page]') || [])].map(() => 'Ich'),
           strip: !!strip && !strip.hidden, h1: document.querySelectorAll('h1').length, app: !document.getElementById('md-app').hidden, overflow: document.documentElement.scrollWidth - innerWidth, small };
       });
       const s = await ich();
@@ -596,8 +598,8 @@ for (const [vpName, width, height] of VIEWPORTS) {
         dock: getComputedStyle(document.getElementById('vu-dock').shadowRoot.querySelector('nav')).backgroundColor, stored: localStorage.getItem('vu-discover-theme-v1'),
         head: document.querySelector('vu-navigation').getAttribute('theme') }));
       if (after.t === before || after.stored !== after.t || after.head !== after.t) fail(where, 'Theme-Wechsel greift nicht: ' + JSON.stringify({ before, after }));
-      // Dunkel: Flaeche des Prototyps (.dock); hell: helle Leiste (Owner 16.11.2026: im Hellen ist alles hell). Deckend seit Owner 12.12.2026. theme-color folgt.
-      const dockWant = after.t === 'dark' ? 'rgb(12, 12, 13)' : 'rgb(255, 255, 255)', barWant = after.t === 'dark' ? '#08080a' : '#ffffff';
+      // Umgekehrter Kontrast (Owner 29.12.2026): dunkle Seite = weisse Leiste, helle Seite = schwarze Leiste. Deckend seit Owner 12.12.2026. theme-color folgt.
+      const dockWant = after.t === 'dark' ? 'rgb(255, 255, 255)' : 'rgb(12, 13, 16)', barWant = after.t === 'dark' ? '#08080a' : '#ffffff';
       if (after.dock !== dockWant) fail(where, 'Leiste nicht in der Flaeche des Schemas (' + after.t + '): ' + after.dock);
       if (after.bar && after.bar.toLowerCase() !== barWant) fail(where, 'theme-color nicht ' + barWant + ': ' + after.bar);
       await pick(before === 'dark' ? 'Dunkel' : 'Hell');
@@ -623,7 +625,7 @@ for (const [vpName, width, height] of VIEWPORTS) {
         const dock = document.getElementById('vu-dock'), d = dock.shadowRoot.querySelector('nav').getBoundingClientRect();
         const top = document.elementFromPoint(innerWidth - 20, d.top + d.height / 2);
         const kiTile = root.querySelector('.tile[data-group=atlas]'), kiRow = kiTile && [...kiTile.parentElement.children], kiH = kiTile && kiTile.getBoundingClientRect().height;
-        return { groups: [...root.querySelectorAll('.tile b')].map((h) => h.textContent),
+        return { theme: document.documentElement.getAttribute('data-theme'), groups: [...root.querySelectorAll('.tile b')].map((h) => h.textContent),
           kiTile: kiTile && { kicker: kiTile.querySelector('.kicker')?.textContent, h: Math.round(kiH), others: kiRow.filter((n) => n !== kiTile).map((n) => Math.round(n.getBoundingClientRect().height)), cut: [...kiTile.querySelectorAll('b, small, .kicker')].some((n) => n.scrollWidth > n.clientWidth + 1 || n.getBoundingClientRect().right > kiTile.getBoundingClientRect().right + 1) }, links: root.querySelectorAll('.more-links a').length + root.querySelectorAll('.mine a').length,
           locked: document.documentElement.classList.contains('vu-menu-open') && getComputedStyle(document.documentElement).overflow === 'hidden',
           dockInert: dock.inert, dockCovered: top !== dock, scrollable: panel.scrollHeight <= panel.clientHeight || getComputedStyle(panel).overflowY === 'auto',
@@ -646,7 +648,17 @@ for (const [vpName, width, height] of VIEWPORTS) {
       if(m.legal<5||!m.note||m.settings!==4) fail(where,'Rechtliches oder Einstellungen fehlen im Menü: '+JSON.stringify({legal:m.legal,note:m.note,settings:m.settings}));
       // Bis 760 px ein Sheet von unten (Griff, runde Ecken, hoechstens 90 % hoch, volle Breite), darueber die Seitenleiste rechts.
       if(m.vw<=760?(m.panelTop<m.vh*0.1-1||m.radius!=='30px'||!m.grab||m.panelLeft>1||m.panelRight<m.vw-1):(m.panelTop>1||m.radius!=='0px'||m.grab||m.panelRight<m.vw-1||m.panelLeft<m.vw-441)) fail(where,'Menü hat nicht die Form für diese Breite: '+JSON.stringify({top:m.panelTop,left:m.panelLeft,right:m.panelRight,radius:m.radius,grab:m.grab,vw:m.vw,vh:m.vh}));
-      if(m.panelBg!=='rgb(21, 21, 22)') fail(where,'Menü trägt nicht den Bogen des Prototyps (#151516): '+m.panelBg);
+      /* Fläche des Menüs je Design (assets/site-navigation.js THEMES.*.panel): hell #fff (Standard seit Owner 25.12.2026; „im Hellen ist alles hell“,
+         Owner 16.11.2026), dunkel der Bogen des Prototyps #151516. Beide werden geprüft: der Standard wie geladen, Dunkel über die gespeicherte Wahl. */
+      const panelBg = () => page.evaluate(() => getComputedStyle(document.querySelector('vu-navigation').shadowRoot.querySelector('.panel')).backgroundColor);
+      if (m.theme !== 'light') fail(where, 'ohne gespeicherte Wahl nicht hell: ' + m.theme);
+      if (m.panelBg !== 'rgb(255, 255, 255)') fail(where, 'Menü ist im Hellen nicht weiß (THEMES.light.panel #fff): ' + m.panelBg);
+      await page.evaluate(() => window.VUTheme.set('dark'));
+      await page.waitForFunction(() => document.documentElement.getAttribute('data-theme') === 'dark' && document.querySelector('vu-navigation').getAttribute('theme') === 'dark', null, { timeout: 3000 }).catch(() => fail(where, 'gespeicherte Wahl Dunkel stellt nicht um'));
+      const darkBg = await panelBg(), darkStored = await page.evaluate(() => localStorage.getItem('vu-discover-theme-v1'));
+      if (darkBg !== 'rgb(21, 21, 22)' || darkStored !== 'dark') fail(where, 'Menü trägt im Dunklen nicht den Bogen des Prototyps (#151516): ' + darkBg + ', gespeichert ' + darkStored);
+      await page.evaluate(() => { window.VUTheme.set('light'); try { localStorage.removeItem('vu-discover-theme-v1'); } catch {} });
+      await page.waitForFunction(() => document.documentElement.getAttribute('data-theme') === 'light', null, { timeout: 3000 }).catch(() => fail(where, 'zurück auf Hell stellt nicht um'));
       if(m.icons.length!==14||m.icons.some(href=>!href.startsWith('/assets/product-icons.svg#'))) fail(where,'Original Produkticons fehlen');
       await menuOpen(page, where);
       const menuSmall = await smallTargets(page);
@@ -689,7 +701,7 @@ for (const [vpName, width, height] of VIEWPORTS) {
     } catch (e) { fail(where, 'Abbruch: ' + e.message.split('\n')[0]); }
   }
   /* Zurueck/Vor ueber das Menü im Kopf (Owner 22.11.2026): Knopf oben links → Bereich wählen; der Bereich unter dem Modulnamen folgt
-     der Adresse, auch nach Zurück und Vor. Gilt für Hash-Produkte und Seiten-Produkte; die Startseiten zeigen „Start“. */
+     der Adresse, auch nach Zurück und Vor. Gilt für Hash-Produkte und Seiten-Produkte; die Startseiten zeigen „Übersicht“. */
   const area = (pg) => pg.evaluate(() => document.querySelector('vu-navigation').shadowRoot.querySelector('.world-area').textContent.trim() || null);
   const pick = async (pg, label) => {
     await pg.locator('vu-navigation').locator('button.world').click();

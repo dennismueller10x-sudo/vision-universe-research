@@ -2,6 +2,7 @@
    VISION UNIVERSE — willkommen/start/start.js   Erster Start (Mockup E11)
    Drei Fragen: Ziel, Erfahrung, erste Aktien. Jede lässt sich überspringen.
    Gespeichert wird auf dem Gerät (willkommen/start/prefs.js, Schlüssel vu-start-v1).
+   Ohne Konto kommen gewählte Aktien auf die Watchlist dieses Geräts (S.watchLocal).
    Mit Konto kommen gewählte Aktien zusätzlich über POST /v1/watchlist/items auf die
    Watchlist (gleicher Weg wie die Suche in /mein-dashboard/). Ziel, Erfahrung und „erledigt“
    gehen mit Anmeldung an PATCH /v1/me (Z1); ohne Anmeldung übernimmt Mein Bereich sie nach der Anmeldung einmal.
@@ -112,7 +113,7 @@
     state.tickers = picked.slice(); state.done = true; S.write(state);
     var btn = $('fs-next'); btn.disabled = true;
     var go = function () { root.location.assign(HOME); };
-    if (!signedIn) return go();
+    if (!signedIn) { S.watchLocal(picked); return go(); }
     /* Z1: Ziel, Erfahrung und „erster Start erledigt“ ins Konto; scheitert das, bleibt die Wahl auf dem Gerät. */
     var saved = A.patch('/v1/me', { settings: S.toAccount(state, true) }).then(markAcct, function () { return null; });
     if (!picked.length) return saved.then(go, go);
@@ -121,7 +122,7 @@
       if (!items.length) return go();
       return Promise.all(items.map(function (it) { return A.post('/v1/watchlist/items', it); })).then(function (rs) {
         var bad = rs.filter(function (r) { return !r.ok; })[0];
-        if (bad) { $('fs-status').textContent = A.message(bad.state) + ' Deine Wahl ist auf diesem Gerät gemerkt.'; btn.disabled = false; btn.onclick = go; btn.textContent = 'Weiter zu Mein Bereich'; return; }
+        if (bad) { $('fs-status').textContent = A.message(bad.state) + ' Deine Wahl ist auf diesem Gerät gemerkt.'; btn.disabled = false; btn.onclick = go; btn.textContent = 'Weiter zur Startseite'; return; }
         go();
       });
     });

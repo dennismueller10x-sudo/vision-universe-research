@@ -37,7 +37,7 @@
 
   var NO_ESTIMATES = 'Für Analystenschätzungen ist noch keine lizenzierte Datenquelle angebunden.';
   var NO_SOURCE = 'Für diese Kennzahl liegt in Vision Universe noch keine belastbare Datenquelle vor.';
-  var WITHHELD = 'Der Quant-Gesamtscore ist noch nicht freigegeben (Quant V2 nicht aktiv). Einzelne Faktoren sind filterbar.';
+  var WITHHELD = 'Den Quant Score zeigen die Aktienseite in Quant und die Quant-Rangliste. Im Screener ist er noch kein Filter; einzelne Faktoren sind filterbar.';
   var NO_METHOD = 'Für diesen Score gibt es noch keine veröffentlichte Methodik. Er wird nicht simuliert.';
 
   function n(id, o) { o.id = id; o.kind = o.kind || 'number'; return o; }
@@ -66,7 +66,7 @@
       desc: 'Themenwelt aus Discover, Kern und erweiterter Kreis: zusätzlich Firmen, deren Geschäftsbeschreibung im SEC-Jahresbericht das Thema deutlich nennt, ohne dass es das Geschäft trägt. Eine Einordnung, keine Bewertung der Aktie.', keywords: ['thema', 'themenwelt', 'erweitert', 'theme'] }),
 
     // ---------------- GRÖSSE & MARKT ----------------
-    n('marketCap', { col: 'mcap', group: 'size', unit: 'usd', label: 'Marktkapitalisierung', short: 'Market Cap', en: 'Market Cap', source: 'fundamentals', scale: 'log',
+    n('marketCap', { col: 'mcap', group: 'size', unit: 'usd', label: 'Marktkapitalisierung', short: 'Börsenwert', en: 'Market Cap', source: 'fundamentals', scale: 'log',
       desc: 'Kurs × ausstehende Aktien laut letztem Unternehmensbericht.', keywords: ['market cap', 'größe', 'small cap', 'large cap', 'mcap'],
       presets: [['Mega > 200 Mrd.', 'gt', 2e11], ['Large > 10 Mrd.', 'gt', 1e10], ['Mid 2–10 Mrd.', 'between', 2e9, 1e10], ['Small < 2 Mrd.', 'lt', 2e9], ['Micro < 300 Mio.', 'lt', 3e8]] }),
     n('enterpriseValue', { col: 'ev', group: 'size', unit: 'usd', label: 'Unternehmenswert (EV)', short: 'EV', en: 'Enterprise Value', source: 'fundamentals', scale: 'log', pro: true, formula: 'ev',
@@ -135,7 +135,7 @@
     n('dividendGrowth', { since: '2026-12-07', col: 'divGr', group: 'dividend', unit: 'pct', label: 'Dividendenwachstum', en: 'Dividend Growth', source: 'fundamentals', timeframe: 'FY', domain: [-0.5, 0.5, 0.01], formula: 'divGr',
       desc: 'Veränderung der Dividende je Aktie zum Vorjahr, letztes Geschäftsjahr.', keywords: ['dividend growth', 'dividendenwachstum', 'dividende'], presets: [['> 0 %', 'gt', 0], ['> 10 %', 'gt', 0.1]] }),
     n('dividendYield', { since: '2026-12-20', europeOnly: true, col: 'divYld', group: 'dividend', unit: 'pct', label: 'Dividendenrendite', en: 'Dividend Yield', source: 'fundamentals', timeframe: 'FY', domain: [0, 0.12, 0.0025], better: 1, formula: 'divYld',
-      desc: 'Gezahlte Dividenden des letzten Geschäftsjahrs im Verhältnis zum Börsenwert (Kurs × Aktien), wie auf der Aktienseite. Heute für europäische Aktien (Geschäftszahlen aus Fiscal.ai, in Euro); für US-Aktien ist die Spalte noch nicht im Screener-Universum.', keywords: ['dividendenrendite', 'dividend yield', 'rendite', 'dividende', 'ausschüttung'], presets: [['> 2 %', 'gt', 0.02], ['> 3 %', 'gt', 0.03], ['> 5 %', 'gt', 0.05]] }),
+      desc: 'Gezahlte Dividenden des letzten Geschäftsjahrs im Verhältnis zum Börsenwert (Kurs × Aktien), wie auf der Aktienseite. Heute für europäische Aktien (Geschäftszahlen aus den Geschäftsberichten, in Euro); für US-Aktien ist die Spalte noch nicht im Screener-Universum.', keywords: ['dividendenrendite', 'dividend yield', 'rendite', 'dividende', 'ausschüttung'], presets: [['> 2 %', 'gt', 0.02], ['> 3 %', 'gt', 0.03], ['> 5 %', 'gt', 0.05]] }),
     n('dividendStreak', { since: '2026-12-07', col: 'divYrs', group: 'dividend', unit: 'num', label: 'Jahre mit steigender Dividende', short: 'Dividendenjahre', en: 'Dividend Growth Streak', source: 'fundamentals', timeframe: 'FY', domain: [0, 20, 1], formula: 'divYrs',
       desc: 'Geschäftsjahre in Folge, in denen die Dividende je Aktie gestiegen ist (split-bereinigt). Gezählt ab Beginn der SEC-Daten (meist 2009); längere Reihen erscheinen gekappt.', keywords: ['dividend streak', 'dividendenaristokrat', 'dividende', 'jahre'], presets: [['≥ 5', 'gte', 5], ['≥ 10', 'gte', 10]] }),
     n('shareholderPayout', { since: '2026-12-07', col: 'payout', group: 'dividend', unit: 'pct', label: 'Ausschüttung an Aktionäre zum Free Cashflow', short: 'Ausschüttung/FCF', en: 'Shareholder Payout / FCF', source: 'fundamentals', timeframe: 'FY', domain: [0, 2, 0.01], formula: 'payout',
@@ -143,7 +143,7 @@
     n('cash', { col: 'cash', group: 'balance', unit: 'usd', label: 'Kasse', en: 'Cash', source: 'fundamentals', scale: 'log',
       desc: 'Zahlungsmittel laut letzter Bilanz.', keywords: ['cash', 'kasse', 'liquide mittel'] }),
     n('netCash', { col: 'netCash', group: 'balance', unit: 'usd', label: 'Netto-Cash', en: 'Net Cash', source: 'fundamentals', scale: 'signedlog', better: 1,
-      desc: 'Kasse minus Finanzschulden. Positiv heißt: mehr Geld als Schulden.', keywords: ['net cash', 'netto'], presets: [['Netto-Cash > 0', 'gt', 0]] }),
+      desc: 'Kasse ohne kurzfristige Anlagen minus Finanzschulden. Positiv heißt: mehr Geld als Schulden.', keywords: ['net cash', 'netto'], presets: [['Netto-Cash > 0', 'gt', 0]] }),
     n('revenue', { col: 'revenue', group: 'size', unit: 'usd', label: 'Umsatz (TTM)', short: 'Umsatz', en: 'Revenue', source: 'fundamentals', timeframe: 'TTM', scale: 'log', pro: true,
       desc: 'Umsatz der letzten zwölf Monate laut Unternehmensberichten.', keywords: ['revenue', 'umsatz', 'sales'] }),
     n('freeCashFlow', { col: 'fcf', group: 'quality', unit: 'usd', label: 'Free Cashflow (TTM)', short: 'Free Cashflow', en: 'Free Cash Flow', source: 'fundamentals', timeframe: 'TTM', scale: 'signedlog', pro: true, better: 1,
@@ -392,7 +392,7 @@
     currentRatio: ['Wie stehen Umlaufvermögen und kurzfristige Schulden zueinander?', 'Umlaufvermögen je kurzfristige Verbindlichkeiten'], altmanZ: ['Wie lautet der Altman-Z-Wert aus der Bilanz?', 'Rechengröße aus Buchwerten, keine Einstufung'],
     dividendGrowth: ['Wie hat sich die Dividende je Aktie verändert?', 'Letztes Geschäftsjahr ggü. Vorjahr'], dividendYield: ['Wie viel Dividende gibt es im Verhältnis zum Kurs?', 'Gezahlte Dividende ÷ Börsenwert'], dividendStreak: ['Wie viele Jahre in Folge stieg die Dividende?', 'Split-bereinigt, ab Beginn der SEC-Daten'],
     shareholderPayout: ['Wie viel vom freien Cashflow geht an die Aktionäre?', 'Dividenden und Rückkäufe je Free Cashflow'],
-    cash: ['Wie viel Geld liegt in der Kasse?', 'Zahlungsmittel'], netCash: ['Mehr Geld als Schulden?', 'Kasse minus Finanzschulden'], totalDebt: ['Wie viele Schulden hat das Unternehmen?', 'Kurz- und langfristig'],
+    cash: ['Wie viel Geld liegt in der Kasse?', 'Zahlungsmittel'], netCash: ['Mehr Geld als Schulden?', 'Kasse ohne kurzfristige Anlagen minus Finanzschulden'], totalDebt: ['Wie viele Schulden hat das Unternehmen?', 'Kurz- und langfristig'],
     pe: ['Wie teuer ist der Gewinn?', 'Kurs-Gewinn-Verhältnis'], peg: ['Ist das KGV durch Wachstum gedeckt?', 'KGV je Prozent EPS-Wachstum'], ps: ['Wie teuer ist der Umsatz?', 'Kurs-Umsatz-Verhältnis'],
     pb: ['Wie teuer ist das Eigenkapital?', 'Kurs-Buchwert-Verhältnis'], evSales: ['Wie teuer ist der Umsatz inklusive Schulden?', 'EV / Umsatz'],
     evEbitda: ['Wie teuer ist das operative Ergebnis?', 'EV / EBITDA'], pFcf: ['Wie teuer ist der freie Cashflow?', 'Kurs / Free Cashflow'], fcfYield: ['Welche Cashflow-Rendite bietet der Kurs?', 'Free Cashflow / Marktwert'],
@@ -553,7 +553,7 @@
     return v;
   }
 
-  /** Kurze, lesbare Beschreibung eines Filters: "Market Cap < 1 Mrd. $" */
+  /** Kurze, lesbare Beschreibung eines Filters: "Börsenwert < 1 Mrd. $" */
   function describeFilter(filter, dict) {
     var f = BY_ID[filter.field];
     if (!f) return filter.field;

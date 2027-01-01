@@ -45,6 +45,9 @@
     button.setAttribute('aria-busy', on ? 'true' : 'false');
   }
   function go(path) { window.location.assign(path); }
+  // Automatische Weiterleitung (Anmeldung noetig, angemeldet, bestaetigt): ersetzt den Eintrag. Sonst fuehrt „Zurueck“ auf die
+  // weiterleitende Seite und sofort wieder hierher (Befund 28.12.2026).
+  function forward(path) { window.location.replace(path); }
   // Lesezeichen-Status der Aktienseiten (assets/watchlist-button.js) gehoert zur Sitzung.
   function forgetWatchlist() { try { sessionStorage.removeItem('vu-watchlist-ids-v1'); } catch (e) { /* leer */ } }
   function param(name) { return new URLSearchParams(window.location.search).get(name); }
@@ -52,7 +55,7 @@
   // (A.nextAfterSignIn, nur eigene Pfade). /v1/me liefert die im Konto gemerkte Tarifwahl (planIntent).
   function continueSignedIn(opts) {
     return A.get('/v1/me').then(function (r) {
-      go(A.nextAfterSignIn({next: opts.next, me: r.ok ? r.data : null, localChoice: pendingChoice(), verified: opts.verified}));
+      forward(A.nextAfterSignIn({next: opts.next, me: r.ok ? r.data : null, localChoice: pendingChoice(), verified: opts.verified}));
     });
   }
   // Tarifwahl im Konto merken bzw. verwerfen (geraeteuebergreifend). Faellt die Anfrage aus, bleibt nur die lokale Wahl.
@@ -98,7 +101,7 @@
     return A.get('/v1/session').then(function (r) {
       if (r.ok && r.data && r.data.authenticated) return r.data.user;
       if (r.state === 'ACCOUNTS_NOT_CONFIGURED') { unavailable(); return null; }
-      go('/konto/anmelden/?next=' + encodeURIComponent(window.location.pathname));
+      forward('/konto/anmelden/?next=' + encodeURIComponent(window.location.pathname));
       return null;
     });
   }
@@ -154,7 +157,14 @@
     if (A.inApp()) {
       $('ka-login').hidden = true; if ($('ka-after')) $('ka-after').hidden = true;
       notice('In der App meldest du dich im Bereich „Konto“ der App an.', 'info');
-      A.appToken().then(function (token) { if (token) return continueSignedIn({next: param('next')}); A.openNativeAccount(); });
+      var opened = false;
+      A.appToken().then(function (token) { if (token) return continueSignedIn({next: param('next')}); opened = A.openNativeAccount(); });
+      // Die Shell zeigt den Rahmen wieder (vu:nav-query): ohne Anmeldung gibt es hier nichts zu tun, also gleich eine Seite weiter zurueck.
+      window.addEventListener('message', function (e) {
+        if (!opened || e.source !== window.parent || !e.data || e.data.type !== 'vu:nav-query') return;
+        opened = false;
+        A.appToken().then(function (token) { if (token) continueSignedIn({next: param('next')}); else if (window.VUGestures) window.VUGestures.back(); });
+      });
       return;
     }
     $('ka-login').addEventListener('submit', function (e) {
@@ -269,7 +279,7 @@
       busy(btn, true);
       A.post('/v1/auth/password', {password: pw}).then(function (r) {
         busy(btn, false);
-        if (r.ok) return go('/konto/?status=password_changed');
+        if (r.ok) return forward('/konto/?status=password_changed');
         fail(r);
       });
     });
@@ -304,8 +314,8 @@
       });
       if (eff.goal) $('ka-goal').textContent = S.GOALS[eff.goal].title;
     } else $('ka-mode').hidden = true;
-    /* Ohne gespeicherte Angabe zeigt die Auswahl, was auf diesem Gerät gilt (Standard dunkel). */
-    var theme = (me.settings && me.settings.appearance) || (window.VUTheme && window.VUTheme.choice ? window.VUTheme.choice() : 'dark');
+    /* Ohne gespeicherte Angabe zeigt die Auswahl, was auf diesem Gerät gilt (Standard hell). */
+    var theme = (me.settings && me.settings.appearance) || (window.VUTheme && window.VUTheme.choice ? window.VUTheme.choice() : 'light');
     var paintTheme = function (t) { Array.prototype.forEach.call($('ka-theme').children, function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-theme') === t)); }); };
     paintTheme(theme);
     $('ka-theme').addEventListener('click', function (e) {
@@ -329,7 +339,7 @@
         if (!r.ok) return fail(r);
         var d = r.data;
         // Direkt nach der E-Mail-Bestaetigung: Pro-Bestaetigung bzw. Willkommensseite statt Kontoverwaltung.
-        if (param('status') === 'verified') return go(A.nextAfterSignIn({me: d, localChoice: pendingChoice(), verified: true}));
+        if (param('status') === 'verified') return forward(A.nextAfterSignIn({me: d, localChoice: pendingChoice(), verified: true}));
         var name = d.profile && d.profile.displayName;
         $('ka-hello').textContent = name || 'Mein Konto';
         // Profil (E07): Initialen, Anzeigename, E-Mail, Mitglied seit.
@@ -375,7 +385,7 @@
       forgetChoice();
       // App-Rahmen: abgemeldet wird nativ (Shell), nicht ueber ein Cookie.
       if (A.inApp()) { busy(this, false); return A.openNativeAccount(); }
-      A.post('/v1/auth/logout').then(function () { go('/konto/anmelden/'); });
+      A.post('/v1/auth/logout').then(function () { forward('/konto/anmelden/'); });
     });
   };
 
@@ -397,7 +407,7 @@
           if (d.entitlements.plan_id !== 'free') {
             forgetChoice();
             notice('Dein Abonnement ist aktiv. Willkommen bei Vision Universe Pro – es geht weiter zur Startseite …', 'ok');
-            return setTimeout(function () { go(A.HOME + '?konto=pro'); }, 1600);
+            return setTimeout(function () { forward(A.HOME + '?konto=pro'); }, 1600);
           }
           var waiting = (d.subscriptions || []).some(function (s) { return s.status === 'incomplete'; });
           notice(waiting ? 'Deine Zahlung wird noch bestätigt. Bei SEPA-Lastschrift kann das einige Werktage dauern. Bis dahin nutzt du Vision Universe mit Free; Pro gilt automatisch, sobald Stripe die Zahlung bestätigt.'
@@ -579,7 +589,7 @@
         $('ka-blocked-text').textContent = (state === 'unavailable' ? A.message('BILLING_NOT_CONFIGURED') : A.message('PRICE_NOT_AVAILABLE'))
           + ' Dein kostenloses Konto mit Free ist aktiv. Es wurde nichts berechnet.';
       }
-      if (state === 'signed-out' && open) { rememberChoice('pro'); go('/konto/registrieren/?plan=pro'); }
+      if (state === 'signed-out' && open) { rememberChoice('pro'); forward('/konto/registrieren/?plan=pro'); }
       if (state === 'subscribed') { confirmBox.hidden = true; if (order) { $('ka-subscribed').hidden = false; document.documentElement.setAttribute('data-ka-subscribed', ''); } }
       return state;
     }
@@ -700,7 +710,7 @@
       forgetWatchlist();
       A.post('/v1/me/delete', {confirm: 'LOESCHEN', currentPassword: $('delete-password').value}).then(function (r) {
         busy(btn, false);
-        if (r.ok) return go('/konto/anmelden/?status=deleted');
+        if (r.ok) return forward('/konto/anmelden/?status=deleted');
         fail(r);
       });
     });

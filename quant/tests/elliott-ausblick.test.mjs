@@ -36,7 +36,8 @@ test("EA-2 · Karte und Bildtext: keine Kursziele, Zone laut Elliott-Projektion,
   assert.match(svg, /Modell, keine Prognose/);
   assert.doesNotMatch(svg + cap, /Kursziel|Zielzone|Ziel 1|Kaufzone|Empfehlung für|Rendite/i, "Wortwahl (docs/legal/WORTWAHL.md)");
   assert.doesNotMatch(svg, /760|770|675|670/, "Szenario-Zonen erscheinen nicht");
-  assert.match(cap, /Modell, keine Prognose, keine Anlageberatung\. Quelle: SPDR S&P 500 ETF \(SPY\) · Tiingo, Wochenschluss 20\.11\.2026\./);
+  assert.match(cap, /Modell, keine Prognose, keine Anlageberatung\. Quelle: SPDR S&P 500 ETF \(SPY\), Wochenschluss 20\.11\.2026\./);
+  assert.doesNotMatch(svg + cap, /Tiingo/, "kein Datenlieferant auf Karte oder im Bildtext (Owner 29.12.2026, WORTWAHL Regel 5a)");
   assert.ok(cap.length <= 2200);
   const js = readFileSync(join(ROOT, "scripts/technical/elliott-outlook/build-cards.mjs"), "utf8");
   assert.doesNotMatch(js, /fetch\(|api\.heygen|graph\.facebook|instagram/i, "kein Anbieteraufruf, keine Veröffentlichung");

@@ -2,7 +2,12 @@
 
    Der Sinn dieser Datei ist nicht, dass die Formeln laufen, sondern dass
    sie dieselben Werte liefern wie die bereits ausgelieferten Serien. Zwei
-   Definitionen desselben RSI im selben Produkt waeren ein stiller Fehler. */
+   Definitionen desselben RSI im selben Produkt waeren ein stiller Fehler.
+
+   Eingefroren (26.12.2026, fixtures/frozen/indicators.json.gz, Stand Marktdaten-Lauf 24.12.2026 bed8e93): Der Live-Stand
+   trug am 25.12. eine Feiertags-Bar mit Volumen 0; die Rechenpruefung braucht einen festen Handelsstand, die Frische melden
+   die Datenqualitaets-Regeln. */
+import "../../scripts/quant/lib/frozen-data.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";

@@ -215,10 +215,10 @@
       ], { kicker: 'Quellentreue Methoden · Research', id: 'sf-home' }));
     }).catch(function () { host.appendChild(sec('Erkannte Aktien', [unavailable(), stagesLegend()], { kicker: 'Quellentreue Methoden · Research', id: 'sf-home' })); });
   }
-  function chipRow(items, onPick) {
+  function chipRow(items, onPick, on) {
     var wrap = h('div', { class: 'st-chips sf-chips', role: 'group' });
     items.forEach(function (it, i) {
-      var b = h('button', { type: 'button', 'aria-pressed': i === 0 ? 'true' : 'false', onclick: function () { Array.prototype.forEach.call(wrap.children, function (x) { x.setAttribute('aria-pressed', 'false'); }); b.setAttribute('aria-pressed', 'true'); onPick(it[0]); } }, [it[1], fin(it[2]) ? h('span', { class: 'n', text: num(it[2], 0) }) : null, it[3] ? stageBadge(it[3]) : null]);
+      var b = h('button', { type: 'button', 'aria-pressed': (on ? it[0] === on : i === 0) ? 'true' : 'false', onclick: function () { Array.prototype.forEach.call(wrap.children, function (x) { x.setAttribute('aria-pressed', 'false'); }); b.setAttribute('aria-pressed', 'true'); onPick(it[0]); } }, [it[1], fin(it[2]) ? h('span', { class: 'n', text: num(it[2], 0) }) : null, it[3] ? stageBadge(it[3]) : null]);
       wrap.appendChild(b);
     });
     return wrap;
@@ -269,7 +269,7 @@
       if (!s) throw new Error('unbekannt');
       adoptStageLabels(sum);
       document.title = mName(s) + ' – Supertrader';
-      var L = sum.ruleLabels, views = data.views, state = { stage: null, q: '', sort: 'default', limit: 30 };
+      var L = sum.ruleLabels, views = data.views, state = { stage: new URLSearchParams(location.search).get('stufe') === 'plan' && data.views.some(function (v) { return v.stage === 'MODELED_TRADE_PLAN'; }) ? 'MODELED_TRADE_PLAN' : null, q: '', sort: 'default', limit: 30 };
       var byS = s.counts.byStage, kit = KIT = kitOk(), into = host, banner = previewBanner(sum);
       if (kit) {
         /* App-Konzept 2 (14.11.2026): Kopfzeile, dunkle Kopfkachel (Urheber, ein Satz, höchste Stufe, Grenzen, Research-Zeile), Stufen als Zahlenkacheln. */
@@ -309,8 +309,8 @@
       var search = h('input', { class: 'sf-search', type: 'search', placeholder: 'Ticker oder Name', 'aria-label': 'Kandidaten durchsuchen', oninput: function () { state.q = search.value.trim().toLowerCase(); state.limit = 30; draw(); } });
       var counts = {}; views.forEach(function (v) { counts[v.stage] = (counts[v.stage] || 0) + 1; });
       function pickStage(v) { state.stage = v; state.limit = 30; draw(); }
-      var chips = kit ? stageTiles([[null, 'Treffer', views.length]].concat(STAGES.slice().reverse().map(function (x) { return [x, VERDICT_OF[x][1], counts[x] || 0]; })), pickStage)
-        : chipRow([[null, 'Alle', views.length]].concat(STAGES.slice().reverse().filter(function (x) { return counts[x]; }).map(function (x) { return [x, window.VUUI && VERDICT_OF[x] ? VERDICT_OF[x][1] : STAGE_TXT[x][0], counts[x]]; })), pickStage);
+      var chips = kit ? stageTiles([[null, 'Treffer', views.length]].concat(STAGES.slice().reverse().map(function (x) { return [x, VERDICT_OF[x][1], counts[x] || 0]; })), pickStage, state.stage)
+        : chipRow([[null, 'Alle', views.length]].concat(STAGES.slice().reverse().filter(function (x) { return counts[x]; }).map(function (x) { return [x, window.VUUI && VERDICT_OF[x] ? VERDICT_OF[x][1] : STAGE_TXT[x][0], counts[x]]; })), pickStage, state.stage);
       function keyOf(v, k) { var x = v.sortKeys ? v.sortKeys[k] : null; return x === undefined ? null : x; }
       function draw() {
         var vs = views.filter(function (v) { return (!state.stage || v.stage === state.stage) && (!state.q || v.ticker.toLowerCase().indexOf(state.q) >= 0 || String(v.companyName || '').toLowerCase().indexOf(state.q) >= 0); });
@@ -383,10 +383,10 @@
     return tmp.content.firstChild;
   }
   /* Stufen als Zahlenkacheln: filtern die Liste wie zuvor die Chips. items [[Stufe | null, Wort, Anzahl]] */
-  function stageTiles(items, onPick) {
+  function stageTiles(items, onPick, on) {
     var wrap = h('div', { class: 'st-k-steps sf-k-steps', role: 'group', 'aria-label': 'Stufe' });
     items.forEach(function (it, i) {
-      var b = h('button', { type: 'button', class: 'st-k-step', 'aria-pressed': i === 0 ? 'true' : 'false', onclick: function () { Array.prototype.forEach.call(wrap.children, function (x) { x.setAttribute('aria-pressed', 'false'); }); b.setAttribute('aria-pressed', 'true'); onPick(it[0]); } }, [h('b', { class: 'vu-num st-x-cn', text: num(it[2], 0) }), h('span', { text: it[1] })]);
+      var b = h('button', { type: 'button', class: 'st-k-step', 'aria-pressed': it[0] === (on || null) ? 'true' : 'false', onclick: function () { Array.prototype.forEach.call(wrap.children, function (x) { x.setAttribute('aria-pressed', 'false'); }); b.setAttribute('aria-pressed', 'true'); onPick(it[0]); } }, [h('b', { class: 'vu-num st-x-cn', text: num(it[2], 0) }), h('span', { text: it[1] })]);
       wrap.appendChild(b);
     });
     return wrap;
@@ -402,7 +402,7 @@
     x.body.slice(1).forEach(function (n) { if (n) box.appendChild(n); });
     box.insertAdjacentHTML('beforeend', '<div class="st-k-btns"><a class="vu-btn vu-btn--block" href="' + e(stockUrl(v.ticker)) + '">Aktie öffnen</a>' +
       (s && own && own !== stratUrl(s.candidateId) ? '<a class="vu-btn vu-btn--line vu-btn--block" href="' + e(own) + '">Methode öffnen</a>' : '') + '</div><p class="st-k-fine">' + e(DISCLAIMER) + '</p>');
-    var el = U.popup({ id: 'sf-k-cand', title: v.companyName || v.ticker, body: box, cls: 'st-k-sheet' });
+    var el = U.popup({ id: 'sf-k-cand', title: v.companyName || v.ticker, body: box, cls: 'st-k-sheet', back: true });
     if (el) el.classList.add('sf-sheet');
   }
 

@@ -24,6 +24,7 @@ const axeSource = await readFile(axePath, 'utf8');
 export const PAGES = [
   ['start', '/'],
   ['willkommen', '/willkommen/'],
+  ['bereich', '/willkommen/bereich/#/technical'],
   ['discover-start', '/discover/#/'],
   ['discover-aktie', '/discover/#/s/US_REAL/NVDA'],
   ['discover-suche', '/discover/#/suche'],
@@ -54,7 +55,7 @@ for (const [name, path] of PAGES) {
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, hasTouch: w < 700, deviceScaleFactor: 1, colorScheme: theme });
     await ctx.addInitScript((t) => {
       try {
-        localStorage.setItem('vu-discover-theme-v1', t); localStorage.setItem('vu-theme-default-v2', '1');
+        localStorage.setItem('vu-discover-theme-v1', t); localStorage.setItem('vu-theme-default-v3', '1');
         localStorage.setItem('vu.theme', t);
       } catch (_) { /* ohne Speicher */ }
     }, theme);

@@ -26,7 +26,6 @@ let gate = false;   // Anmelde-Bildschirm beim Start (nur nativ, nur ohne Sitzun
 const push = createPush({plugin: n?.PushNotifications, api, platform: cap?.getPlatform?.(), preferences: n ? nativePreferences(n, 'vu.push.v1') : {get: async () => null, set: async () => {}}});
 await push.init();
 let current = null;
-let pendingBack = null;
 let lastFrame = 'start';
 let returnTo = null;   // Frame-Ansicht, die die native Anmeldung geoeffnet hat (nach der Anmeldung dorthin zurueck)
 
@@ -48,9 +47,33 @@ globalThis.VUAppNav = {
     if (!isFrameView(current)) { if (direction === 'back') show(lastFrame); return; }
     const frame = currentFrame();
     if (!frame?.contentWindow) return;
-    frame.contentWindow.postMessage(direction === 'forward' ? {type: 'vu:forward'} : {type: 'vu:back', request: 0}, config.contentOrigin);
+    if (direction === 'forward') { frame.contentWindow.postMessage({type: 'vu:forward'}, config.contentOrigin); return; }
+    askBack(frame, () => {});
   },
 };
+// „Zurueck“ an die Seite. Antwortet sie nicht (laedt noch, Fehlerseite, fremder Inhalt), geht die Shell im gemeinsamen Verlauf zurueck;
+// meldet sich auch dann keine Seite, laedt sie den Einstieg neu. So bleibt niemand auf einer Seite haengen.
+let backSeq = 0;
+function askBack(frame, unhandled, offline = () => {}) {
+  const request = ++backSeq, view = $('v-' + current);
+  let answered = false, alive = false;
+  const listen = event => {
+    if (event.origin !== config.contentOrigin || event.source !== frame.contentWindow) return;
+    if (event.data?.type === 'vu:nav-state') alive = true;
+    if (event.data?.type !== 'vu:back-result' || event.data.request !== request || answered) return;
+    answered = true; removeEventListener('message', listen);
+    if (!event.data.handled) unhandled();
+  };
+  addEventListener('message', listen);
+  frame.contentWindow.postMessage({type: 'vu:back', request}, config.contentOrigin);
+  setTimeout(() => {
+    if (answered) return;
+    answered = true; alive = false;
+    if (globalThis.navigator && !navigator.onLine) { removeEventListener('message', listen); offline(); return; }   // offline: Seite nicht wegwerfen
+    history.back();
+    setTimeout(() => { removeEventListener('message', listen); if (!alive) frame.src = config.contentOrigin + view.dataset.path; }, 4000);
+  }, 1000);
+}
 // Zustand des sichtbaren Iframes (Herkunft und Fenster geprueft) an die native Geste; ab Start, nicht erst nach der Anmeldung.
 addEventListener('message', event => {
   const frame = currentFrame();
@@ -87,9 +110,17 @@ auth.onChange(s => {
 });
 
 // ---- Navigation ----------------------------------------------------------
+// Der Einstieg ist dunkel: Rand und Statusleiste ziehen mit (DARK = helle Schrift), danach gilt wieder die Vorgabe der App.
+let dunkel = false;
+function einstiegRahmen(an) {
+  document.documentElement.classList.toggle('einstieg-offen', an);
+  if (an === dunkel) return;
+  dunkel = an;
+  try { Promise.resolve(n?.StatusBar?.setStyle?.({style: an ? 'DARK' : 'DEFAULT'})).catch(() => {}); } catch { /* ohne Plugin weiter */ }
+}
 function show(name) {
-  pendingBack = null;
   current = name;
+  einstiegRahmen(name === 'einstieg');
   document.querySelectorAll('.view').forEach(v => { v.hidden = v.id !== 'v-' + name; });
   document.querySelectorAll('#tabs button').forEach(b => { if (b.dataset.view === name) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   const view = $('v-' + name);
@@ -102,6 +133,18 @@ function show(name) {
 }
 document.querySelectorAll('#tabs button, .back').forEach(b => b.addEventListener('click', () => show(b.dataset.view)));
 $('skip-login').addEventListener('click', () => { gate = false; $('skip-login').hidden = true; show('start'); });
+
+// ---- Einstieg (Startbildschirm und Führung, vor der Anmeldung) -----------
+// Liegt im Bundle (ohne Netz) und steht bei jedem Start der App vorn (Owner 29.12.2026), auch mit Sitzung; Webadressen folgt die App hier nie.
+$('einstieg')?.addEventListener('es:ziel', event => {
+  event.preventDefault();
+  const {signedIn} = auth.state();   // wer angemeldet ist, kommt mit jeder Wahl direkt auf Home
+  if (!signedIn && (event.detail === 'anmelden' || event.detail === 'dabei')) { show('account'); return; }
+  gate = false; $('skip-login').hidden = true;
+  const frame = $('v-start').querySelector('iframe');
+  if (event.detail === 'neu' && !signedIn && !frame.src) frame.src = config.contentOrigin + '/konto/registrieren/?plan=free';   // kostenloses Konto, Seite der Website im Rahmen
+  show('start');
+});
 
 // ---- Verbindung ----------------------------------------------------------
 function setOffline(off) { $('offline').hidden = !off; }
@@ -182,7 +225,7 @@ async function loadWatchlist() {
 // ---- Start ---------------------------------------------------------------
 $('config-missing').hidden = config.configured;
 (async () => {
-  // Erst die Sitzung klaeren (Face ID/Keychain), dann die erste Ansicht: ohne Sitzung die native Maske, sonst /willkommen/.
+  // Erst die Sitzung klaeren (Face ID/Keychain), dann der Einstieg; von dort Home oder die native Maske.
   const start = await startFlow({native, auth, biometricEnabled: Boolean(biometric?.enabled())});
   gate = start.gate;
   if (gate) $('skip-login').hidden = false;   // "Spaeter anmelden" fuehrt auf die Willkommensseite ohne Konto
@@ -193,27 +236,17 @@ $('config-missing').hidden = config.configured;
   if (native) {
     const n = globalThis.VUNative || {};
     hideSplash();
-    let backRequest = 0;
     // Die Webseite darf Konto oder Watchlist der App oeffnen (z. B. aus ihrem Menue): {type:'vu:open', view:'account'|'watchlist'}
     addEventListener('message', event => {
       const frame = $('v-' + current)?.querySelector('iframe');
       if (event.origin !== config.contentOrigin || event.source !== frame?.contentWindow || event.data?.type !== 'vu:open') return;
       if (event.data.view === 'account' || event.data.view === 'watchlist') { if (event.data.view === 'account' && current !== 'account' && isFrameView(current)) returnTo = current; show(event.data.view); }
     });
-    addEventListener('message', event => {
-      const frame = $('v-' + current)?.querySelector('iframe');
-      if (event.origin !== config.contentOrigin || event.source !== frame?.contentWindow || event.data?.type !== 'vu:back-result' || event.data.request !== pendingBack) return;
-      pendingBack = null;
-      if (!event.data.handled) n.App?.minimizeApp();
-    });
     n.App?.addListener('backButton', () => {
-      if (pendingBack !== null) return;
-      const frame = $('v-' + current)?.querySelector('iframe');
-      if (!frame?.contentWindow) { show('start'); return; }
-      const request = ++backRequest; pendingBack = request;
-      frame.contentWindow.postMessage({type: 'vu:back', request}, config.contentOrigin);
-      // Offline/old content cannot answer; keep a usable root fallback.
-      setTimeout(() => { if (pendingBack === request) { pendingBack = null; n.App?.minimizeApp(); } }, 1000);
+      if (current === 'einstieg') { if ($('tour').hidden) n.App?.minimizeApp(); else globalThis.VUEinstieg?.start(); return; }
+      const frame = currentFrame();
+      if (!frame?.contentWindow) { show(lastFrame); return; }
+      askBack(frame, () => n.App?.minimizeApp(), () => n.App?.minimizeApp());
     });
     try { n.App?.addListener('resume', () => { auth.accessToken().catch(() => {}); }); } catch { /* optional */ }
     try { n.Network?.addListener('networkStatusChange', st => setOffline(!st.connected)); } catch { /* optional */ }

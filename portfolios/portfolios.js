@@ -8,7 +8,8 @@
    und keine Depot-Wertentwicklung nach. Eine Depot-Wertentwicklung erscheint nur, wenn der
    Export sie selbst führt (Quant: nav mit performance.state = PUBLISHED; KI: nav). Je Position
    steht die Veränderung seit Aufnahme (Schluss laut Export gegen Aufnahmekurs), wie auf
-   /quant/musterdepots/ und im Supertrader-Reiter. Keine Backtest-Renditen.
+   /quant/musterdepots/ und im Supertrader-Reiter. Rückgerechnete Werte zeigt nur „Bilanz-Depot“ (portfolios/bericht-kurs.js,
+   Owner-Freigabe 28.12.2026), mit allen Pflichtangaben.
 
      /portfolios/                     alle Depots als Kacheln
      /portfolios/#/<gruppe>           nur Supertrader, Quant oder KI
@@ -40,9 +41,12 @@
     stRegistry: "/supertrader/data/registry-core.json",
     quant: "/quant/data/product/model-depots-v1.json",
     ki: "/quant/data/product/ki-depots-v1.json",
+    bericht: "/portfolios/data/bericht-kurs-v1.json",
     names: "/quant/data/product/universe-list-v1.json.gz"
   };
+  var BK = root.VUBerichtKurs || (typeof require === "function" ? require("./bericht-kurs.js") : null);
   var GROUPS = [
+    { id: "bericht", label: "Bilanz", title: "Bilanz-Depot", lead: "Starke Geschäftsberichte, die der Kurs bestätigt. Einmal im Monat nach fester Regel." },
     { id: "supertrader", label: "Supertrader", title: "Supertrader-Musterdepots", lead: "Methoden bekannter Trader, streng nach Regel gerechnet, mit Aufnahme und Ungültig-Marke je Position." },
     { id: "quant", label: "Quant", title: "Quant-Musterdepots", lead: "Fünf Faktor-Profile, einmal im Monat nach Regel umgeschichtet." },
     { id: "ki", label: "KI", title: "KI-Depots", lead: "Zwei Depots, die eine KI nach fester Regel zusammenstellt, mit Begründung je Titel." }
@@ -141,7 +145,7 @@
       (d.sells || []).forEach(function (t) { protocol.push({ date: on, action: "RAUS", ticker: t }); });
     });
     return { group: "supertrader", id: "hausstrategie", key: h.strategyId, name: "VU Hausstrategie", method: "20 große US-Firmen im Aufwärtstrend, mit Kaufdruck im Volumen und starken Quartalszahlen; die Regeln sind eingefroren.", by: "Vision Universe",
-      liveSince: h.liveSince, asOf: h.current.date, positions: positions, protocol: protocol, perf: null, stops: false, nextDecision: h.nextDecision, short: "Hausstrategie", seats: null,
+      liveSince: h.liveSince, asOf: h.current.date, positions: positions, protocol: protocol, perf: null, stops: false, nextDecision: h.nextDecision, short: "Hausstrategie", seats: null, noPrices: true,
       source: { href: "/supertrader/hausstrategie/", label: "Hausstrategie in Supertrader" } };
   }
   function fromQuant(doc) {
@@ -158,6 +162,18 @@
         nextDecision: d.nextRebalance,
         source: { href: "/quant/musterdepots/#/" + encodeURIComponent(d.profileId), label: "Depot in Quant" } };
     });
+  }
+  var MONTHS = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
+  var DECISION_WINDOW_DAY = 15; /* die Entscheidung fällt in der ersten Handelswoche; ab dem 15. zählt der Monat als ausgefallen */
+  /** KI-Depots entscheiden einmal je Kalendermonat. Ausgefallene Monate seit der letzten Entscheidung, aus lastDecision und Datenstand.
+      lastDecision ist der Datentag vor der Aufnahme; die letzten Tage eines Monats gehören deshalb zum nächsten Monat. */
+  function missedMonths(lastDecision, asOf) {
+    var l = /^\d{4}-\d{2}-\d{2}/.test(lastDecision || "") ? new Date(String(lastDecision).slice(0, 10) + "T12:00:00Z") : null, m = /^(\d{4})-(\d{2})-(\d{2})/.exec(asOf || "");
+    if (!l || isNaN(l) || !m) return [];
+    l.setUTCDate(l.getUTCDate() + 4);
+    var from = l.getUTCFullYear() * 12 + l.getUTCMonth() + 1, to = Number(m[1]) * 12 + Number(m[2]) - 1 - (Number(m[3]) >= DECISION_WINDOW_DAY ? 0 : 1), out = [];
+    for (var k = from; k <= to; k++) out.push(MONTHS[k % 12] + " " + Math.floor(k / 12));
+    return out;
   }
   function validKi(doc) { return !!(doc && /^ki-depots-1\./.test(doc.schemaVersion || "") && doc.label === LABEL && doc.recommendation === false && Array.isArray(doc.depots)); }
   /* Schema ki-depots-1.0.0 (Edge 2): slug für die Adresse, performance.index (Start 100) mit changeSinceStart (Anteil),
@@ -176,7 +192,7 @@
       return { group: "ki", id: slug, key: d.id, name: d.name, short: d.name, seats: null, method: d.method || "", rule: d.rule, by: "KI",
         liveSince: doc.liveStart || KI_START, asOf: doc.asOf, stops: false, reasons: true, cashPct: d.cashWeight,
         perf: perfPct !== null && positions.length ? { pct: perfPct, since: pf.start || doc.liveStart || KI_START, asOf: last ? last[0] : doc.asOf } : null,
-        positions: positions, decision: pend,
+        positions: positions, decision: pend, lastDecision: d.lastDecision || null, missed: positions.length ? missedMonths(d.lastDecision, doc.asOf) : [],
         protocol: (d.protocol || []).map(function (e) { return { date: e.date, action: e.action, ticker: e.ticker, weight: e.weight, price: e.price }; }),
         pending: !positions.length };
     });
@@ -185,7 +201,7 @@
   function collect(src) {
     var s = src || {};
     var st = fromSupertrader(s.stPortfolio, s.stRegistry).sort(function (a, b) { return b.positions.length - a.positions.length || a.name.localeCompare(b.name, "de"); });
-    return [].concat(st, [fromTrend52(s.stTrend, s.stRegistry), fromHouse(s.stHouse)].filter(Boolean), fromQuant(s.quant), fromKi(s.ki));
+    return [].concat(BK && BK.valid(s.bericht) ? [BK.depot(s.bericht)] : [], st, [fromTrend52(s.stTrend, s.stRegistry), fromHouse(s.stHouse)].filter(Boolean), fromQuant(s.quant), fromKi(s.ki));
   }
   function groupedLog(depot) {
     var by = {}, order = [];
@@ -212,7 +228,7 @@
      „Daten & Hinweise“. CSS-Werte aus kit.js/shell.js in portfolios.css (Block .pfp). */
   var U = null, NAMES = {};
   function esc(s) { return U.esc(s); }
-  function cleanName(n) { return String(n || "").replace(/,? (Inc|Corp|Corporation|Ltd|Limited|plc|N\.V\.|S\.A\.|AG|SE|Holdings?|Co|Group Inc)\.?$/i, "").replace(/ Class [A-Z]$/, "").trim(); }
+  function cleanName(n) { return String(n || "").replace(/\s*\/[A-Z][A-Za-z]\/?$/, "").replace(/,? (Inc|Corp|Corporation|Ltd|Limited|plc|N\.V\.|S\.A\.|AG|SE|Holdings?|Co|Group Inc)\.?$/i, "").replace(/ Class [A-Z]$/, "").trim(); }
   function nameOf(p) { return cleanName(p.name || NAMES[p.ticker]) || p.ticker; }
   function pctW(w) { return isNum(w) ? U.num(w * 100, 1) + " %" : "–"; }
   /* Aktien-Ziel: Vorschau-Fenster des Rahmens (data-vu-stock), „Ganz öffnen“ führt auf die Aktienseite. */
@@ -353,16 +369,17 @@
   }
 
   /* ---------------------------------------------------------------- Musterdepot-Seite */
-  var KICKER = { supertrader: "Supertrader-Musterdepot", quant: "Quant-Musterdepot", ki: "KI-Depot" };
+  var KICKER = { bericht: "Musterdepot", supertrader: "Supertrader-Musterdepot", quant: "Quant-Musterdepot", ki: "KI-Depot" };
   var ROWS_SHOWN = 6, LOG_SHOWN = 4;
   function dmy(d) { var s = dDe(d); return s.length > 6 ? s.slice(0, 6) : s; }
   function methodHtml(text) { return esc(text).replace(/Phase 2/, '<b class="pf-hl">Phase 2</b>'); }
   /* Zeile mit Logo (Prototyp .row: Logo 44 px, Name, Zeile darunter, Linie 64 × 30, Pille). */
   function posRow(d, p) {
     var sub = "seit " + (p.since ? dmy(p.since) : "–") + " · " + pctW(p.weight) + (p.region === "EUROPE" && isNum(p.lastPrice) ? " · " + U.money(p.lastPrice, p.currency || "EUR") + (p.originalCurrency ? " (umgerechnet aus " + (p.originalCurrency === "GBX" ? "GBP" : p.originalCurrency) + ")" : "") : "");
+    /* Hausstrategie: das Protokoll führt keine Kurse; dann keine leere Pille „–“ (Hinweis steht unter der Liste). */
     return '<li class="pfp-li"><a class="pfp-row"' + stockAttrs(p) + ">" + U.logo(p.ticker) +
       '<span class="pfp-f1 pfp-col"><b class="pfp-b8 pfp-ell">' + esc(nameOf(p)) + '</b><span class="pfp-xs pfp-mut">' + esc(sub) + "</span></span>" +
-      '<span class="pfp-spark" data-pf-chart="' + esc(p.ticker) + '"></span>' + U.chg(p.changePct, { digits: 1 }) + "</a>" + reasonHtml(d, p) + "</li>";
+      '<span class="pfp-spark" data-pf-chart="' + esc(p.ticker) + '"></span>' + (d.noPrices ? "" : U.chg(p.changePct, { digits: 1 })) + "</a>" + reasonHtml(d, p) + "</li>";
   }
   function reasonHtml(d, p) {
     if (!d.reasons) return "";
@@ -415,27 +432,29 @@
   function detail(d, all) {
     var g = GROUPS.filter(function (x) { return x.id === d.group; })[0];
     var kind = artKind(d), art = kind === "plain" ? "" : methodArt(kind, { dark: false, profile: d.id });
-    var kv = [[d.pending ? "–" : String(d.positions.length), d.positions.length === 1 ? "Aktie" : "Aktien"], [dmy(d.liveSince), "live seit"], [dmy(d.asOf), "Stand"]];
+    var kv = [[d.pending ? "–" : String(d.positions.length), d.positions.length === 1 ? "Aktie" : "Aktien"], [dmy(d.liveSince), "live seit"], [dmy(d.asOf), d.noPrices ? "Entscheidung" : "Stand"]].concat(d.noPrices && d.nextDecision ? [[dmy(d.nextDecision), "nächste"]] : []);
     var rows = d.positions.slice().sort(function (a, b) { return (b.weight || 0) - (a.weight || 0) || a.ticker.localeCompare(b.ticker); });
     var tl = timeline(d);
-    var cap = '<p class="pfp-xs pfp-mut pf-cap">Neongrüne Fläche: seit Aufnahme.' + (d.stops ? " Gestrichelt: Ungültig-Marke laut Methode." : "") + " Unter dem Namen: aufgenommen am, Gewicht im Modell. Rechts die Veränderung seit Aufnahme.</p>";
+    var cap = '<p class="pfp-xs pfp-mut pf-cap">Neongrüne Fläche: seit Aufnahme.' + (d.stops ? " Gestrichelt: Ungültig-Marke laut Methode." : "") + " Unter dem Namen: aufgenommen am, Gewicht im Modell. " + (d.noPrices ? "Das Protokoll dieser Methode führt keine Kurse, darum steht hier keine Veränderung." : "Rechts die Veränderung seit Aufnahme.") + "</p>";
+    var missed = d.missed && d.missed.length ? '<div class="pfp-px pfp-mt16"><div class="pfp-tile" data-pf-missed><p class="pfp-sm pfp-sec"><b>Keine Entscheidung im ' + esc(d.missed.join(", ")) + ".</b> Der monatliche Lauf ist ausgefallen und wird nicht nachgeholt. Der Bestand ist seit der Entscheidung vom " + dDe(d.lastDecision) + " unverändert.</p></div></div>" : "";
+    var posTitle = d.noPrices ? "Im Modell seit" : "Seit Aufnahme";
     /* Kopfkachel: Zurück, Dachzeile, Name (h1), Methode in einem Satz, Methodenbild, drei Eckdaten in großer Zahl. */
     var hero = '<section class="pfp-px"><div class="pfp-tile pfp-hero"><div class="pfp-fl pfp-g10"><a class="pfp-rnd" href="#/' + esc(d.group) + '" aria-label="Zurück zu ' + esc(g.title) + '">' + U.glyph("back", 16) + "</a>" +
       '<span class="pfp-eb pfp-f1">' + esc(KICKER[d.group]) + "</span>" + pill("Rechenmodell", "pfp-pill--sm pfp-pill--ol") + "</div>" +
       '<h1 class="pfp-h1 pfp-mt12">' + esc(d.name) + '</h1><p class="pfp-md pfp-sec">' + methodHtml(neutralText(d.method)) + "</p>" +
       (art ? '<div class="pfp-art pfp-mt12">' + art + "</div>" : "") +
-      '<div class="pfp-kv pfp-mt12">' + kv.map(function (k) { return '<span class="pfp-col"><b class="pfp-num pfp-kvn">' + esc(k[0]) + '</b><span class="pfp-xs pfp-mut pfp-b7">' + esc(k[1]) + "</span></span>"; }).join("") + "</div>" +
+      '<div class="pfp-kv' + (kv.length === 4 ? " pfp-kv--4" : "") + ' pfp-mt12">' + kv.map(function (k) { return '<span class="pfp-col"><b class="pfp-num pfp-kvn">' + esc(k[0]) + '</b><span class="pfp-xs pfp-mut pfp-b7">' + esc(k[1]) + "</span></span>"; }).join("") + "</div>" +
       (d.perf ? '<p class="pf-hero__perf">Seit Start ' + U.chg(d.perf.pct, { digits: 1 }) + ' <span>nach Kosten, Stand ' + esc(dmy(d.perf.asOf)) + "</span></p>" : "") + "</div></section>";
     var body;
     if (d.pending) body = '<div class="pfp-px pfp-mt16">' + U.blank("Das Depot startet am " + dDe(d.liveSince) + ". Die ersten Positionen und Werte folgen mit dem ersten Aufnahmekurs.", { verdict: false }) + "</div>" + (d.decision && d.decision.positions.length ? decisionHtml(d) : "");
     else if (!rows.length) body = '<div class="pfp-px pfp-mt16">' + U.blank("Das Depot hält heute keine Aktie" + (isNum(d.cashPct) ? " (" + U.num(d.cashPct * 100, 0) + " % Bargeld im Modell)" : "") + ". Die Methode wartet auf ihr nächstes Muster.", { verdict: false }) + "</div>";
     else body = sh("So ist das Depot heute verteilt", { right: "Gewicht im Modell" }) +
       '<div class="pfp-px"><div class="pfp-tile">' + allocHtml(d) + '<div class="pfp-dep pfp-mt8">' + depRow(d, false) + "</div></div></div>" +
-      sh("Seit Aufnahme", rows.length > ROWS_SHOWN ? { pop: "pf-t-pos", link: "Alle " + rows.length, popTitle: "Seit Aufnahme · alle " + rows.length } : null) +
+      sh(posTitle, rows.length > ROWS_SHOWN ? { pop: "pf-t-pos", link: "Alle " + rows.length, popTitle: posTitle + " · alle " + rows.length } : null) +
       '<div class="pfp-px"><div class="pfp-tile pfp-list"><ul class="pfp-rows">' + rows.slice(0, ROWS_SHOWN).map(function (p) { return posRow(d, p); }).join("") + "</ul></div>" + cap + "</div>" +
       (rows.length > ROWS_SHOWN ? '<template id="pf-t-pos"><div class="pfp-sheet"><div class="pfp-card pfp-list"><ul class="pfp-rows">' + rows.map(function (p) { return posRow(d, p); }).join("") + "</ul></div>" + cap + "</div></template>" : "");
     var list = (all || []).filter(function (x) { return x.group === d.group; }), at = list.indexOf(d), nx = list.length > 1 && at >= 0 ? list[(at + 1) % list.length] : null;
-    return tabsHtml(d.group) + hero + body +
+    return tabsHtml(d.group) + hero + missed + body +
       (d.rule && d.rule !== d.method ? sh("Regel") + '<div class="pfp-px"><div class="pfp-tile"><p class="pfp-sm pfp-sec">' + esc(neutralText(d.rule)) + "</p></div></div>" : "") +
       sh("Zuletzt im Protokoll", tl.length > LOG_SHOWN ? { pop: "pf-t-log", link: "Alles", popTitle: "Protokoll · " + d.name } : null) +
       '<div class="pfp-px">' + (tl.length ? '<div class="pfp-tile"><ol class="pfp-tls">' + tl.slice(0, LOG_SHOWN).join("") + "</ol></div>" + (tl.length > LOG_SHOWN ? '<template id="pf-t-log"><div class="pfp-sheet"><ol class="pfp-tls">' + tl.join("") + "</ol></div></template>" : "") : U.blank(d.pending ? "Noch kein Eintrag." : "Noch keine Bewegung.", { verdict: false })) + "</div>" +
@@ -485,6 +504,7 @@
   /* Wohin es nach der Übersicht weitergeht: zum Ort, an dem die Regeln der Gruppe stehen. */
   var NEXT_OF = {
     "": { title: "Methoden", sub: "Was sucht welche Methode?", href: "/supertrader/strategies/" },
+    bericht: { title: "Alle Musterdepots", sub: "Supertrader, Quant und KI", href: "#/" },
     supertrader: { title: "Methoden", sub: "Was sucht welche Methode?", href: "/supertrader/strategies/" },
     quant: { title: "Quant-Musterdepots", sub: "Regel, Bestand und Protokoll je Profil", href: "/quant/musterdepots/" },
     ki: { title: "Alle Musterdepots", sub: "Supertrader, Quant und KI", href: "#/" }
@@ -495,7 +515,7 @@
       '<a class="pfp-btn pfp-mt16" href="#/' + g.id + '">Alle ' + list.length + " zeigen</a></div></template>";
   }
   function heroCounts(all) {
-    var n = GROUPS.map(function (g) { return all.filter(function (d) { return d.group === g.id; }).length; }), tot = n.reduce(function (a, b) { return a + b; }, 0) || 1, cls = ["pfp-l", "pfp-w", "pfp-g"];
+    var n = GROUPS.map(function (g) { return all.filter(function (d) { return d.group === g.id; }).length; }), tot = n.reduce(function (a, b) { return a + b; }, 0) || 1, cls = ["pfp-l", "pfp-w", "pfp-g", "pfp-x"];
     return '<span class="pfp-seg pfp-mt12" role="img" aria-label="' + esc(GROUPS.map(function (g, i) { return n[i] + " " + g.label; }).join(", ")) + '">' + n.map(function (x, i) { return x ? '<i class="' + cls[i] + '" style="width:' + (x / tot * 100).toFixed(1) + '%"></i>' : ""; }).join("") + "</span>" +
       '<span class="pfp-fl pfp-sb pfp-xs pfp-b7 pfp-mt8">' + GROUPS.map(function (g, i) { return '<span class="pfp-fl pfp-g6"><i class="pfp-key ' + cls[i] + '" aria-hidden="true"></i>' + n[i] + " " + esc(g.label) + "</span>"; }).join("") + "</span>";
   }
@@ -523,14 +543,17 @@
     var asOf = maxDate(mine.map(function (d) { return d.asOf; }));
     /* Kopfkachel (Prototyp: Dachzeile mit Pille, große Zahl, h1 34 px, Zeile darunter, Balken mit Legende). */
     var hero = '<section class="pfp-px" aria-label="Überblick"><div class="pfp-tile pfp-hero"><div class="pfp-fl pfp-sb pfp-g8"><span class="pfp-eb">' + esc((g ? g.title : "Musterdepots") + (asOf ? " · Stand " + dmy(asOf) : "")) + "</span>" + pill("Rechenmodell", "pfp-pill--sm pfp-pill--ol") + "</div>" +
-      '<div class="pfp-fl pfp-g12 pfp-mt12 pfp-big"><b class="pfp-num">' + mine.length + '</b><span class="pfp-sm pfp-mut pfp-b7">' + (mine.length === 1 ? "Musterdepot" : "Musterdepots") + ",<br>ohne echtes Geld</span></div>" +
+      (g && !mine.length ? "" : '<div class="pfp-fl pfp-g12 pfp-mt12 pfp-big"><b class="pfp-num">' + mine.length + '</b><span class="pfp-sm pfp-mut pfp-b7">' + (mine.length === 1 ? "Musterdepot" : "Musterdepots") + ",<br>ohne echtes Geld</span></div>") +
       '<h1 class="pfp-h1">' + (g ? esc(g.title) : "Was die Regeln gerade halten") + '</h1><p class="pfp-sm pfp-sec">' + (g ? esc(g.lead) : "Jedes Musterdepot nimmt Aktien streng nach seiner Methode auf und gibt sie ab, ohne echtes Geld.") + "</p>" +
       (g ? "" : heroCounts(all)) +
       heroPerf(mine, g) + "</div></section>";
+    if (g && g.id === "bericht" && mine.length) return tabsHtml(groupId) + BK.seite(mine[0].doc, { U: U, esc: esc, sh: sh, dDe: dDe, nameOf: nameOf, stockAttrs: stockAttrs }) + foot(mine[0]) + end(NEXT_OF.bericht);
     var groups = g ? [g] : GROUPS;
     var body = groups.map(function (x) {
       var list = all.filter(function (d) { return d.group === x.id; });
-      if (!list.length) return sh(x.label, { hid: "pf-g-" + x.id }) + '<div class="pfp-px">' + U.blank("Diese Depots sind gerade nicht verfügbar.", { verdict: false }) + "</div>";
+      if (!list.length && !g && x.id === "bericht") return "";
+      if (!list.length) return sh(x.label, { hid: "pf-g-" + x.id }) + '<div class="pfp-px">' + U.blank("Das Laden hat gerade nicht geklappt. Die Seite versucht es von selbst noch einmal.", { verdict: false }) + "</div>";
+      if (x.id === "bericht") return sh("Neu: Bilanz-Depot", { hid: "pf-g-bericht", href: "#/bericht", link: "Öffnen" }) + BK.teaser(list[0].doc, { esc: esc });
       /* Block „Musterdepots“ aus #supertrader: eine Kachel mit den Plätzen je Depot; Tipp öffnet das Fenster der Gruppe. */
       var seats = '<div class="pfp-px"><button type="button" class="pfp-tile pfp-tap pfp-dep" aria-haspopup="dialog" data-pf-pop="pf-t-g-' + x.id + '" data-pf-pop-title="' + esc(x.title) + '" aria-label="' + esc(x.title + ": belegte Plätze je Depot öffnen") + '">' + list.map(function (d) { return depRow(d, false); }).join("") + "</button></div>" + groupSheet(x, list);
       if (g) return sh("Plätze je Depot", { hid: "pf-g-" + x.id, right: "Rechenmodell" }) + seats + sh(list.length === 1 ? "Das Depot" : "Alle " + list.length + " Depots") + '<div class="pfp-px pfp-stack">' + list.map(card).join("") + "</div>";
@@ -541,13 +564,14 @@
   }
   function foot(d) {
     return '<div class="pfp-px pfp-mt16 pfp-legal">' + (U.legal("modelPortfolio") || "") +
-      '<p class="pf-foot">' + LABEL + ". " + (d ? "Datenstand " + dDe(d.asOf) + ". " : "") + "Kurse: veröffentlichte Schlusskurse, split-bereinigt. Musterdepots sind Rechenmodelle ohne echtes Geld. Keine Anlageberatung, keine Empfehlung.</p></div>";
+      '<p class="pf-foot">' + LABEL + ". " + (d ? (d.noPrices ? "Entscheidung vom " : "Datenstand ") + dDe(d.asOf) + ". " : "") + "Kurse: veröffentlichte Schlusskurse, split-bereinigt. Musterdepots sind Rechenmodelle ohne echtes Geld. Keine Anlageberatung, keine Empfehlung.</p></div>";
   }
   /* Weiter-Karte und „Daten & Hinweise“ (Prototyp end()). */
   function end(o) { return '<div class="pfp-px pfp-next">' + U.next(o) + '</div><div class="pfp-end"><button type="button" class="pfp-lk" data-pf-hinweise>Daten &amp; Hinweise</button></div>'; }
   function render(all, hash) {
     var r = parseRoute(hash);
     if (r.unknown) return overview(all, null);
+    if (r.group === "bericht") return overview(all, "bericht");
     if (r.id) {
       var d = all.filter(function (x) { return x.group === r.group && x.id === r.id; })[0];
       if (!d) return tabsHtml(r.group) + '<section class="pfp-px"><div class="pfp-tile pfp-hero"><div class="pfp-fl pfp-g10"><a class="pfp-rnd" href="#/" aria-label="Alle Musterdepots">' + U.glyph("back", 16) + '</a><span class="pfp-eb">Musterdepot</span></div><h1 class="pfp-h1 pfp-mt12">Nicht gefunden</h1></div></section><div class="pfp-px pfp-mt16">' + U.blank("Dieses Musterdepot gibt es nicht.") + "</div>" + end({ eyebrow: "Weiter", title: "Alle Musterdepots", sub: "Supertrader, Quant und KI", href: "#/" });
@@ -557,6 +581,14 @@
   }
   /* ---------------------------------------------------------------- Laden */
   function getJSON(path) { return root.fetch(path, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); }); }
+  function warten(ms) { return new Promise(function (ok) { root.setTimeout(ok, ms); }); }
+  /* Während einer Auslieferung fehlt eine Datei manchmal für einen Moment (Befund 29.12.2026): sofort noch einmal, danach im Hintergrund weiter. */
+  function holen(path) { return getJSON(path).catch(function () { return warten(800).then(function () { return getJSON(path); }); }); }
+  /* Dasselbe für die Darstellung des Bilanz-Depots: fehlt das Skript, wird es nachgeladen. */
+  function darstellung() {
+    if (BK) return Promise.resolve();
+    return new Promise(function (ok) { var s = root.document.createElement("script"); s.src = "/portfolios/bericht-kurs.js"; s.onload = s.onerror = function () { BK = root.VUBerichtKurs || null; ok(); }; root.document.head.appendChild(s); });
+  }
   function getGz(path) {
     return root.fetch(path, { cache: "no-cache" }).then(function (r) { if (!r.ok || typeof root.DecompressionStream !== "function") throw new Error("GZ"); return new root.Response(r.body.pipeThrough(new root.DecompressionStream("gzip"))).json(); });
   }
@@ -626,9 +658,19 @@
       var h = main.querySelector("h1"); doc.title = (h && parseRoute(root.location.hash).id ? h.textContent + " – " : "") + "Portfolios · Vision Universe®";
       if (focus) { main.focus({ preventScroll: true }); root.scrollTo(0, 0); }
     }
-    var keys = ["stPortfolio", "stTrend", "stHouse", "stRegistry", "quant", "ki"];
-    Promise.all(keys.map(function (k) { return getJSON(SRC[k]).catch(function () { return null; }); })).then(function (r) {
+    /* Was beim Öffnen fehlte, wird still nachgeholt; die Seite füllt sich dann von selbst. */
+    function nachladen(src, pausen) {
+      var fehlt = keys.filter(function (k) { return !src[k]; });
+      if ((!fehlt.length && BK) || !pausen.length) return;
+      warten(pausen[0]).then(function () { return Promise.all(fehlt.map(function (k) { return getJSON(SRC[k]).then(function (d) { src[k] = d; }, function () {}); }).concat(darstellung())); }).then(function () {
+        if (keys.some(function (k) { return src[k] && fehlt.indexOf(k) >= 0; }) || (BK && src.bericht && !all.some(function (d) { return d.group === "bericht"; }))) { all = collect(src); CURRENT = all; show(false); datenstand(all); }
+        nachladen(src, pausen.slice(1));
+      });
+    }
+    var keys = ["stPortfolio", "stTrend", "stHouse", "stRegistry", "quant", "ki", "bericht"];
+    Promise.all(keys.map(function (k) { return holen(SRC[k]).catch(function () { return null; }); }).concat(darstellung())).then(function (r) {
       var src = {}; keys.forEach(function (k, i) { src[k] = r[i]; });
+      nachladen(src, [2500, 6000, 15000, 30000]);
       all = collect(src); CURRENT = all;
       if (!all.some(function (d) { return !d.pending; })) throw new Error("EMPTY");
       show(false);
@@ -646,6 +688,6 @@
   }
 
   return { LABEL: LABEL, SRC: SRC, GROUPS: GROUPS, KI_START: KI_START, collect: collect, fromSupertrader: fromSupertrader, fromTrend52: fromTrend52, fromHouse: fromHouse,
-    fromQuant: fromQuant, fromKi: fromKi, validKi: validKi, groupedLog: groupedLog, parseRoute: parseRoute, newCount: newCount, methodArt: function (k, o) { U = U || root.VUUI; return methodArt(k, o); }, artKind: artKind,
+    fromQuant: fromQuant, fromKi: fromKi, validKi: validKi, missedMonths: missedMonths, groupedLog: groupedLog, parseRoute: parseRoute, newCount: newCount, methodArt: function (k, o) { U = U || root.VUUI; return methodArt(k, o); }, artKind: artKind,
     allocation: allocation, posChart: posChart, render: function (all, hash) { U = U || root.VUUI; return render(all, hash); }, start: start, NAMES: NAMES };
 });

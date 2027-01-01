@@ -150,6 +150,19 @@ export function projectHistory(source, ticker, history = null) {
   };
 }
 
+/** Gewinn je Aktie der letzten zwoelf Monate: nur der gepruefte Wert aus Discover (25.12.2026). Die SEC-Schicht summiert vier
+ * Quartale auch ueber einen Aktiensplit hinweg (Booking 168,21 statt 9,42 $); geprueft und umgerechnet wird das einmal, in
+ * discover/engines/fundamental-projection.js#epsTtm mit den Split-Faktoren der Preisreihe (ADR-002). Fehlt der Wert dort
+ * (Aktienbasis unklar) oder gilt er fuer einen anderen Stichtag, bleibt er auch hier leer; die Seite zeigt das Geschaeftsjahr. */
+export function checkedEpsTtm(projected, fundamentals) {
+  const t = projected?.ttm?.eps_diluted;
+  if (!t) return projected;
+  const c = fundamentals?.latest?.ttm?.eps_diluted;
+  if (c && Number.isFinite(c.v) && c.end === t[1]) t[0] = c.v;
+  else delete projected.ttm.eps_diluted;
+  return projected;
+}
+
 /** Alle Scherben aus dem Repository: { shards: {key: payload}, stats }. */
 export async function buildHistory({ root }) {
   root = resolve(root);
@@ -172,6 +185,7 @@ export async function buildHistory({ root }) {
     if (older) stats[merged ? 'history' : 'historyRejected']++;
     const projected = projectHistory(merged || source, ticker);
     if (!projected || projected.cik !== f.cik) { stats.invalid++; continue; }
+    checkedEpsTtm(projected, f);
     const key = Identity.shardKey(ticker);
     if (!/^[A-Z0-9_]{1,2}$/.test(key)) { stats.invalid++; continue; }
     const sic4 = sic.get(ticker) || null;

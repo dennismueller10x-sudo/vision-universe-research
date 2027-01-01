@@ -271,6 +271,15 @@
     };
   }
 
+  /* KGV, das nachweislich nicht stimmen kann (25.12.2026): positiver Gewinn je Aktie bei Verlust, ein Gewinn je Aktie unter
+     einem halben Cent (Rundungsrest), oder ohne Quartalspruefung mehr als das Dreifache neben Boersenwert / Gewinn. */
+  var KGV_ABWEICHUNG = 3, MIN_EPS = 0.005, MAX_DIVIDENDENRENDITE = 0.5;
+  function kgvUnmoeglich(gewinn, eps, aktien, epsStatus) {
+    if ((isNum(gewinn) && gewinn <= 0) || eps < MIN_EPS) return true;
+    if (!isNum(gewinn) || epsStatus === "OK" || epsStatus === "ADJUSTED" || !isNum(aktien)) return false;
+    var x = eps / (gewinn / aktien);
+    return x > KGV_ABWEICHUNG || x < 1 / KGV_ABWEICHUNG;
+  }
   function ausConsumerBundle(model, opt) {
     opt = opt || {};
     if (!model) {
@@ -325,8 +334,18 @@
     var aktienReihe = a.shares_outstanding && a.shares_outstanding.length ? a.shares_outstanding
                     : (a.diluted_weighted_average_shares || []);
     var aktien = aktienReihe.length ? aktienReihe[aktienReihe.length - 1].v : null;
-    var gewinnJeAktie = (ttm.eps_diluted && isNum(ttm.eps_diluted.v)) ? ttm.eps_diluted.v
-                      : (basis === "FY" && jahr("eps_diluted", latestFy)) ? jahr("eps_diluted", latestFy).v
+    /* Gepruefte Aktienbasis des Aufrufers (fundamental-projection.js#aktienBasis, 25.12.2026): opt.aktienBasis = { v } oder
+       { reason }. Vorher rechnete diese Stelle mit der juengsten gemeldeten Zahl, auch wenn sie von 2019 stammte (Warner
+       Music: 1 060 Aktien, Gewinn je Aktie 699 056 $), in Tausend gemeldet war (Dillard's, Hub Group) oder von vor einem
+       Split (Booking). Ohne Angabe bleibt alles beim Alten. */
+    var geprueft = opt.aktienBasis || null;
+    if (geprueft) aktien = isNum(geprueft.v) && geprueft.v > 0 ? geprueft.v : null;
+    var ttmEps = ttm.eps_diluted && isNum(ttm.eps_diluted.v) ? ttm.eps_diluted.v : null, fyEps = jahr("eps_diluted", latestFy);
+    /* Rechnet der Block mit dem Geschaeftsjahr (kein TTM-Umsatz: JPM, NEE), das EPS aber mit zwoelf Monaten, steht das in
+       epsBasis; vorher trug das KGV die falsche Zeitangabe. */
+    var epsBasis = ttmEps !== null ? "TTM" : basis;
+    var gewinnJeAktie = ttmEps !== null ? ttmEps
+                      : (basis === "FY" && fyEps) ? fyEps.v * (geprueft && isNum(geprueft.fyEpsFaktor) ? geprueft.fyEpsFaktor : 1)
                       : (isNum(aktien) && aktien > 0 ? gewinn / aktien : null);
     /* Der Kurs ist ein US-Dollar-Kurs. Meldet das Unternehmen in einer
        anderen Waehrung (20-F-Filer: ASML in EUR, ABEV in BRL), teilte das
@@ -347,8 +366,12 @@
       kgvStatus = opt.preisStatus === STATUS.WITHHELD_REDISTRIBUTION ? STATUS.WITHHELD_REDISTRIBUTION : STATUS.SOURCE_MISSING;
     } else if (fremd) {
       kgvStatus = fremdGrund;
+    } else if (geprueft && geprueft.epsStatus === "UNCLEAR" && ttmEps === null && basis === "TTM") {
+      kgvStatus = "EPS_BASIS_UNCLEAR"; gewinnJeAktie = null;
     } else if (!isNum(gewinnJeAktie) || gewinnJeAktie <= 0) {
       kgvStatus = STATUS.SOURCE_MISSING;
+    } else if (geprueft && kgvUnmoeglich(epsBasis === basis ? gewinn : ttm.net_income && isNum(ttm.net_income.v) ? ttm.net_income.v : null, gewinnJeAktie, aktien, epsBasis === "TTM" ? geprueft.epsStatus : null)) {
+      kgvStatus = "EPS_BASIS_UNCLEAR"; gewinnJeAktie = null;
     } else { kgv = opt.preis / gewinnJeAktie; kgvStatus = STATUS.CALCULATED; }
     /* Dividendenrendite: gezahlte Dividende (FY) zu Marktwert (Kurs x Aktien).
        Dieselbe Waehrungsregel wie beim KGV. */
@@ -361,8 +384,11 @@
     }
     if (divRow && fremd) {
       divStatus = fremdGrund;
+    } else if (divRow && geprueft && aktien === null) {
+      divStatus = geprueft.reason || "NO_CURRENT_SHARE_COUNT";
     } else if (divRow && isNum(opt.preis) && isNum(aktien) && aktien > 0 && opt.preis > 0) {
       divRendite = Math.abs(divRow.v) / (opt.preis * aktien); divStatus = STATUS.CALCULATED;
+      if (geprueft && divRendite > MAX_DIVIDENDENRENDITE) { divRendite = null; divStatus = "IMPLAUSIBLE_YIELD"; }
     }
     var ergebnis = {
       engineVersion: ENGINE_VERSION,
@@ -389,6 +415,7 @@
        Marge 1 107 %): Umsatz, Umsatzwachstum und Marge tragen keine Auskunft. Sonst ist meist ein Einmalertrag der
        Grund (BYND Umschuldung, AD Verkauf an T-Mobile): der Umsatz stimmt, nur eine Marge ueber 100 % sagt nichts
        ueber das Geschaeft. Ein negativer Umsatz ist immer unplausibel. Gewinn und KGV bleiben. */
+    if (geprueft && epsBasis !== basis && kgv !== null) ergebnis.epsBasis = epsBasis;
     if (umsatz < 0 || (umsatz > 0 && gewinn > umsatz && opt.finanz)) {
       ergebnis.umsatzTTM = null; ergebnis.umsatzWachstum = null; ergebnis.marge = null;
       ergebnis.umsatzStatus = "IMPLAUSIBLE_REVENUE";

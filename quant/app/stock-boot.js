@@ -13,6 +13,16 @@
       var main=root.querySelector('main')||el('main','qx-main'),page=el('div','q-home vu-ui qv3 qk qk2 qp');
       main.id='qx-main';main.tabIndex=-1;page.innerHTML=w.VUQuantHomeIntro;var intro=page.firstElementChild;
       var regime=null;if(w.VUQuantHomeRegime){regime=el('div','qp-px');regime.id='qp-heute';regime.innerHTML=w.VUQuantHomeRegime;page.appendChild(regime);}
+      /* Ladezeit-Monitor 28.12.2026 (nach #3292): bei leerer Merkliste stehen „Heute im Markt“ (Titel, Platz der Kacheln) und die
+         leere Landkarte schon im ersten Bild, an der Stelle und in der Groesse, die pages.js#home danach zeichnet (Bausteine aus
+         pages.js, scripts/vu2/build-release.mjs#quantHomeRest). Sonst - Merkliste unbekannt oder belegt - der bisherige Platzhalter. */
+      var rest=w.VUQuantHomeRest,emptyWatch=false;
+      if(regime&&rest&&rest.keys)try{emptyWatch=rest.keys.every(function(k){var v=w.localStorage.getItem(k);if(v==null)return true;v=JSON.parse(v);return Array.isArray(v)&&!v.length;});}catch(e){emptyWatch=false;}
+      if(emptyWatch){
+        var today=el('div','qk-today-host');today.setAttribute('aria-busy','true');today.innerHTML=rest.today;
+        var map=el('div');map.id='qp-karte';map.innerHTML=rest.map;
+        page.append(el('div'),today,el('div'),map);
+      }
       var pending=el('div','vu-skeleton');pending.setAttribute('aria-hidden','true');pending.style.height='180px';pending.append(el('i'),el('i'),el('i'));page.appendChild(pending);
       main.replaceChildren(page);if(!main.parentNode)root.appendChild(main);home={main:main,page:page,intro:intro,regime:regime};return true;
     }
@@ -52,10 +62,12 @@
      P+'product/universe-list-shards/'+key+'.json',P+'product/setup-observations-v1/'+tech+'.json.gz',P+'product/radar-ticker-v1/'+tech+'.json.gz'].forEach(go);
     /* Ladezeit 11.12.2026: Die vier grossen Abrufe (Signale ~114 KB, Muster, Faktor-Belege, Discover-Seite; zusammen ~170 KB) liest erst
        das Aktienpaket (~4,4 s). Sie teilten sich die Leitung mit stock.css, auf das der Kurs im Kopf (LCP) wartet (Monitor 4x 2580-2600 ms,
-       stock.css 7,6 KB brauchte 530 ms). Sie starten jetzt, sobald Kopfdaten und Stile da sind (unten nach data). */
+       stock.css 7,6 KB brauchte 530 ms). Sie starten jetzt, sobald Kopfdaten und Stile da sind (unten nach data).
+       Ladezeit 29.12.2026 (Profil früh, page-stock.js#earlyProfile): die Signaldatei (~115 KB) holt die Seite selbst nach dem Bündel.
+       Vorab geladen teilte sie sich die Leitung mit Bündel und Aktienpaket, auf die das Profil wartet (lokal Profil 6,5 -> 5,95 s,
+       vollständige Seite +0,1 s). */
     warmLater=function(){
-      ['/discover/data/stocks/US_REAL/'+ticker+'.json',P+'product/technical-signals-v1/by-ticker/'+ticker+'.json.gz',
-       P+'product/pattern-match-v1/'+tech+'.json.gz',P+'product/factor-evidence-v1/'+tech+'.json.gz'].forEach(go);
+      ['/discover/data/stocks/US_REAL/'+ticker+'.json',P+'product/pattern-match-v1/'+tech+'.json.gz',P+'product/factor-evidence-v1/'+tech+'.json.gz'].forEach(go);
     };
   })();
   var data=fetch('/quant/data/product/stock-head-v1/'+key+'.json',{cache:'no-cache',credentials:'omit',priority:'high'}).then(function(r){if(!r.ok)throw Error('HEAD_UNAVAILABLE');return r.json();}).then(function(d){
@@ -87,10 +99,13 @@ function mount(){
     var article=el('article','qx-stock q-stock qv-stock'),heroHost=el('div','qx-hero-host'),hero=el('div','qx-stock-hero qv-head'),body=el('div','qx-body-host');
     heroHost.setAttribute('aria-busy','true');heroHost.appendChild(hero);
     var layout=el('div','qx-stock-layout qv2-overview'),chart=el('section','qc-chart'),line=el('p','qc-head'),box=el('div','vu-chart vu-chart--bleed qc-box'),plot=el('div','qc-plot qx-boot-plot'),ranges=el('div','vu-ranges qc-ranges qx-boot-ranges'),about=el('div','qc-about qx-boot-about'),card=el('section','qx-glance qv-glance qv2-glance');
-    chart.setAttribute('aria-hidden','true');plot.style.height=w.matchMedia('(max-width:760px)').matches?'180px':'300px';box.appendChild(plot);ranges.style.height='44px';about.style.height='44px';chart.append(line,box,ranges,about);layout.append(chart,card);body.appendChild(layout);article.append(heroHost,body);main.replaceChildren(article);
+    /* Ladezeit-Monitor 28.12.2026 (nach #3292): am Handy steht der Kurs-Chart nicht mehr oben im Ueberblick (page-stock.js: Profil zuerst,
+       der Chart folgt weiter unten); der fruehe Platzhalter dafuer schob das Profil 270 px nach unten und verschwand dann. Am Handy nur noch die Karte. */
+    var narrow=w.matchMedia('(max-width:760px)').matches;
+    chart.setAttribute('aria-hidden','true');plot.style.height=narrow?'180px':'300px';box.appendChild(plot);ranges.style.height='44px';about.style.height='44px';chart.append(line,box,ranges,about);if(narrow)layout.append(card);else layout.append(chart,card);body.appendChild(layout);article.append(heroHost,body);main.replaceChildren(article);
     view={ticker:ticker,main:main,article:article,heroHost:heroHost,hero:hero,bodyHost:body,headApi:null,question:null,authoritative:false};
     Promise.all([data,api.styleReady]).then(function(values){
-      var record=values[0];if(!values[1]||!live||!article.isConnected||view.authoritative)return;
+      var record=values[0];if(!values[1]||!live||!article.isConnected||view.authoritative)return;view.record=record;/* page-stock.js#earlyProfile: Name, Branche, profile */
       var action=el('span','qx-boot-action');action.setAttribute('aria-hidden','true');action.style.cssText='display:block;width:46px;height:46px;border-radius:50%;background:var(--vu-hair)';
       var head=w.VUStockNavigator.head(hero,{ctx:parsed.ctx,current:'quant',name:record.name,price:record.price,back:{href:'#/aktien',label:'Aktien'},actions:action});view.headApi=head;
       /* Vorläufiger Sitzungskurs, solange der amtliche Schluss der Sitzung fehlt (Owner-Lesart 11.12.2026, core/session-quote.js); gilt auch für den Kopf, den page-stock.js übernimmt. */
@@ -99,9 +114,18 @@ function mount(){
       var kinds={ETF:'ETF',PREFERRED:'Vorzugsaktie',ADR:'ADR (Hinterlegungsschein)'};
       if(record.securityType&&record.securityType!=='COMMON_STOCK'){dot();meta.appendChild(el('span','dx-index-badge qx-tag',kinds[record.securityType]||'keine Stammaktie'));}
       if(record.listingCount>1){dot();meta.appendChild(el('span','dx-index-badge qx-tag','eine von '+record.listingCount+' Aktiengattungen'));}
+      /* Mit Profil (stock-head-view.mjs#projectStockHead: profile) zeichnet page-stock.js#profileCard als Erstes „Das Profil“ mit der
+         Rang-Basis; der Fruehstart setzt genau diesen Kopf und haelt den Platz der Profil-Kachel frei (Ladezeit-Monitor 28.12.2026). */
+      var profile=record.profile&&typeof record.profile==='object'?record.profile:null,total=profile&&Number.isFinite(profile.total)&&profile.total>0?profile.total:null;
+      if(profile&&narrow){
+        card.classList.add('qx-verdict-card');var prof=el('div','qv3-profile qk-profile'),sh=el('div','qk-sh qv3-profile-h');
+        sh.append(el('h2','','Das Profil'),el('span','','0–100'+(total?' · Stufe nach Rang unter bis zu '+total.toLocaleString('de-DE'):'')));
+        var tile=el('div','vu-skeleton qx-boot-profile');tile.setAttribute('aria-hidden','true');tile.append(el('i'),el('i'),el('i'));prof.append(sh,tile);card.appendChild(prof);
+      }else{
       var question=el('h2',record.questionClass,record.question);view.question=question;
       if(record.questionClass==='qv3-step-q'){var kicker=el('p','qv3-step-k');kicker.appendChild(el('span','','Überblick'));card.appendChild(kicker);}card.appendChild(question);
       var skeleton=el('div','vu-skeleton');skeleton.setAttribute('aria-hidden','true');skeleton.append(el('i'),el('i'),el('i'));card.appendChild(skeleton);
+      }
       heroHost.setAttribute('aria-busy','false');main.setAttribute('aria-busy','false');doc.title=record.name+' ('+ticker+') – Quant-Analyse · Vision Universe®';
     }).catch(function(){/* Full router retains the existing error/retry path. */});
     return true;

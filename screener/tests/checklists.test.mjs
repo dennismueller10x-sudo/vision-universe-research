@@ -69,3 +69,10 @@ test('dieselbe Zählung im Screener und in der Checkliste (echtes Universum, sof
     assert.ok(own.size > 0, l.id + ' hat Treffer');
   }
 });
+
+test('Checkliste aus Fundamental zählt US-Aktien: der Link in den Screener bleibt auf die USA begrenzt', () => {
+  const list = CK.byId('qualitaet');
+  const q = Query.fromParams(new URLSearchParams(CK.screenerHref(list, 'USA').split('?')[1]));
+  assert.ok(JSON.stringify(q).includes('"country"') && JSON.stringify(q).includes('US'));
+  assert.doesNotMatch(CK.screenerHref(list), /country/);
+});

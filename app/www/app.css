@@ -1,17 +1,15 @@
 :root{--bg:#fff;--fg:#111827;--muted:#6b7280;--line:#e5e7eb;--accent:#0b5fff;--bad:#b42318;--bar:#fff}
-@media (prefers-color-scheme:dark){:root{--bg:#0b0f14;--fg:#f3f4f6;--muted:#9ca3af;--line:#1f2937;--accent:#6ea0ff;--bad:#ff8a80;--bar:#0b0f14}}
 *{box-sizing:border-box}
-html,body{height:100%;margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+html,body{height:100%;margin:0;overscroll-behavior:none;background:var(--bg);color:var(--fg);font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;-webkit-text-size-adjust:100%}
 body{display:flex;flex-direction:column;overflow:hidden;padding-top:env(safe-area-inset-top)}
 #views{flex:1;min-height:0;position:relative}
 .view{position:absolute;inset:0}
 .view[hidden]{display:none}
 .frame-view iframe{width:100%;height:100%;border:0;display:block;background:var(--bg)}
-.panel{overflow:auto;padding:16px max(16px,env(safe-area-inset-left)) 24px max(16px,env(safe-area-inset-right));-webkit-overflow-scrolling:touch}
+.panel{overflow:auto;overscroll-behavior:none;padding:16px max(16px,env(safe-area-inset-left)) 24px max(16px,env(safe-area-inset-right));-webkit-overflow-scrolling:touch}
 h1{font-size:1.4rem;margin:.2em 0 .6em}
 .muted{color:var(--muted)}.small{font-size:.85rem}
 .banner{background:#fef3c7;color:#78350f;padding:8px 16px;font-size:.9rem;text-align:center}
-@media (prefers-color-scheme:dark){.banner{background:#422006;color:#fde68a}}
 .error{color:var(--bad)}
 label{display:block;margin:0 0 12px;font-size:.9rem;color:var(--muted)}
 input{display:block;width:100%;margin-top:4px;padding:12px;font-size:16px;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px}
@@ -29,6 +27,15 @@ button.secondary{background:transparent;color:var(--accent);border:1px solid var
 .native #tabs{display:none}
 .native .view{bottom:max(0px,calc(env(safe-area-inset-bottom) - 14px))}
 .native .view.panel{bottom:0;padding-bottom:max(24px,env(safe-area-inset-bottom))}
+/* Einstieg (Owner 30.12.2026): genau so hoch wie der Platz unter der Statusleiste. Der body hält sie schon frei; 100svh und ein zweiter
+   Rand oben machten den Startbildschirm höher als das Display, der untere Knopf war abgeschnitten. */
+/* Der Einstieg ist dunkel (Owner 31.12.2026), auch der Rand unter der Statusleiste; ihre Schrift stellt main.js auf hell. */
+html.einstieg-offen,html.einstieg-offen body{background:#02040a}
+#v-einstieg{overflow:hidden auto;overscroll-behavior:none;background:#02040a}.native #v-einstieg{bottom:0}
+#v-einstieg .es{min-height:100%}
+#v-einstieg .es,#v-einstieg .es-start,#v-einstieg.view .es-tour{height:100%}
+#v-einstieg .es-start{min-height:480px}#v-einstieg .es-tour{min-height:460px}
+#v-einstieg .es-start .es-hd{padding-top:0}#v-einstieg .es-top{padding-top:10px}
 .panel .back{margin:0 0 12px}
 
 /* Native Anmeldemaske: Gestaltung der Web-Anmeldung (Limettengruen #c8f531, schwarze Schrift, grosse Knoepfe), aber nativ (Strang AA) */

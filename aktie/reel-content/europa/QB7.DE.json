@@ -1,0 +1,71 @@
+{
+ "schema": "vu-reel-content-1",
+ "ticker": "QB7.DE",
+ "securityId": "ref_QB7_DE_XETR",
+ "stand": "2026-12-25",
+ "datenstand": "2026-06-30",
+ "hook": "Diese Bank berät gegen *Honorar* statt gegen Provisionen.",
+ "satz": "Die Berliner Quirin Privatbank berät Privatkunden gegen Honorar, führt die digitale Geldanlage quirion und betreut Firmen am Kapitalmarkt.",
+ "karte": "Honorarberatung und Kapitalmarkt",
+ "bausteine": [
+  { "icon": "users", "name": "Beratung" },
+  { "icon": "phone", "name": "quirion" },
+  { "icon": "building", "name": "Kapitalmarkt" }
+ ],
+ "segmente": {
+  "gj": 2025,
+  "einheit": "Mio. €",
+  "ohneSummenabgleich": "Bank: Ertragsarten laut Lagebericht (Einzelabschluss) statt Umsatz je Sparte.",
+  "items": [
+   { "name": "Provisionsüberschuss", "icon": "coin", "umsatz": 62.0, "text": "Gebühren vor allem aus der Vermögensverwaltung, dazu Kapitalmarktgeschäft: 62,0 Mio. € (plus 10 %)." },
+   { "name": "Zinsüberschuss", "icon": "bank", "umsatz": 14.4, "text": "Zinsen und laufende Erträge: 14,4 Mio. €, nach 21,1 Mio. € im Vorjahr." },
+   { "name": "Sonstiges Ergebnis", "icon": "box", "umsatz": 6.4, "text": "Etwa Dienste für Dritte und aufgelöste Rückstellungen: 6,4 Mio. €." },
+   { "name": "Handelsergebnis", "icon": "chart", "umsatz": 1.3, "text": "Ergebnis aus dem Handelsbestand der Bank: 1,3 Mio. € im Jahr 2025." }
+  ]
+ },
+ "geschaeft": {
+  "schritte": [
+   { "icon": "users", "titel": "Wer zahlt", "text": "Privatkunden, die Geld anlegen, sowie Unternehmen, die sich am Kapitalmarkt finanzieren." },
+   { "icon": "coin", "titel": "Wofür", "text": "Privatkunden zahlen Pauschalen nach Höhe des betreuten Vermögens, ohne Vertriebsprovisionen." },
+   { "icon": "building", "titel": "Weitere Erträge", "text": "Gebühren für Kapitalmaßnahmen und Wertpapierdienste sowie Zinsen aus Einlagen." }
+  ],
+  "beleg": [0]
+ },
+ "burggraben": {
+  "fall": "nische",
+  "arten": [],
+  "satz": "Laut eigener Angabe die einzige Bank in Deutschland, die ausschließlich unabhängig gegen Honorar berät; mit quirion betreute sie Mitte 2026 11,1 Mrd. €.",
+  "beleg": [2, 3]
+ },
+ "zuletzt": [
+  { "datum": "2026-08-27", "art": "ergebnis", "text": "1. Halbjahr 2026: Ergebnis vor Steuern plus 4 % auf 8,0 Mio. €, nach Steuern wegen höherer Abgaben 4,6 Mio. €.", "beleg": [1, 2] }
+ ],
+ "schaetzfrage": {
+  "frage": "Um wie viel Prozent stieg die Zahl der Neukunden der Privatbank im 1. Halbjahr 2026?",
+  "antwort": 21,
+  "einheit": "%",
+  "text": "Knapp 1.000 neue Kundinnen und Kunden, 21 % mehr als im 1. Halbjahr 2025 (ohne die Tochter quirion)."
+ },
+ "staerken": [
+  { "icon": "up", "titel": "Mehr betreutes Vermögen", "kurz": "7,9 Mrd. € im Privatkundengeschäft.", "text": "Das im Privatkundengeschäft betreute Vermögen wuchs im 1. Halbjahr 2026 um 0,7 Mrd. € (10 %) auf 7,9 Mrd. €, ohne quirion." },
+  { "icon": "coin", "titel": "Mehr Provisionsüberschuss", "kurz": "Plus 22 % im 1. Halbjahr 2026.", "text": "Der Provisionsüberschuss stieg im 1. Halbjahr 2026 von 28,6 auf 34,8 Mio. €, getragen von mehr Kunden und mehr betreutem Vermögen." },
+  { "icon": "shield", "titel": "Viel Kapitalpuffer", "kurz": "27,7 % Gesamtkapitalquote.", "text": "Die aufsichtliche Gesamtkapitalquote lag am 30.06.2026 bei 27,7 % (Ende 2025: 33,1 %)." }
+ ],
+ "risiken": [
+  { "icon": "down", "titel": "Weniger Zinsertrag", "kurz": "Minus 28 % im 1. Halbjahr 2026.", "text": "Der Zinsüberschuss sank im 1. Halbjahr 2026 von 7,8 auf 5,7 Mio. €, weil weniger verzinste Kundeneinlagen bei der Bank lagen." },
+  { "icon": "building", "titel": "Flaues Kapitalmarktgeschäft", "kurz": "Wenige Transaktionen bei Mittelständlern.", "text": "Bei kleinen und mittleren Firmen blieb die Zahl der Transaktionen sehr niedrig; höhere Risikovorsorge (rund 1,0 Mio. €) drückte das Ergebnis." },
+  { "icon": "scale", "titel": "Harter Wettbewerb", "kurz": "Viel Konkurrenz bei der Geldanlage.", "text": "Laut Geschäftsbericht herrscht in der Geldanlage und im Kapitalmarktgeschäft hoher Wettbewerb, der auch die Margen drückt." }
+ ],
+ "quiz": {
+  "frage": "Wie heißt die digitale Geldanlage der Quirin Privatbank?",
+  "optionen": ["quirion", "quirinGo", "Q-Depot"],
+  "richtig": 0,
+  "text": "Die 2013 gegründete quirion AG ist rechtlich selbstständig; die Bank hielt Ende Juni 2026 77,0 % daran."
+ },
+ "belege": [
+  { "titel": "Quirin Privatbank AG: Geschäftsbericht 2025", "url": "https://assets.quirinprivatbank.de/files/QPB_Gesch%C3%A4ftsbericht%202025_0415.pdf", "abgerufen": "2026-12-25" },
+  { "titel": "Quirin Privatbank AG: Half-Year Financial Report 2026", "url": "https://assets.quirinprivatbank.de/files/2026_09_07_QPB_HJFB_Eng.pdf", "abgerufen": "2026-12-25" },
+  { "titel": "Quirin Privatbank: Pressemitteilung zum 1. Halbjahr 2026 (27.08.2026)", "url": "https://www.quirinprivatbank.de/pm/hje-2026", "abgerufen": "2026-12-25" },
+  { "titel": "Quirin Privatbank: Neue Leitung der Niederlassung Hamburg (20.10.2026)", "url": "https://www.quirinprivatbank.de/pm/koch-leiter-hh", "abgerufen": "2026-12-25" }
+ ]
+}

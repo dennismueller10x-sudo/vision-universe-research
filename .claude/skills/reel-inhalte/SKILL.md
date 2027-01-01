@@ -9,6 +9,10 @@ Jede Aktie mit Geschäftszahlen hat schon ein automatisches Reel (`aktie/reel.js
 Lauf vertieft es: je Aktie eine recherchierte Datei `aktie/reel-content/<T>.json` (Schema `vu-reel-content-1`). Vorlage für
 Aufbau, Ton und Länge: `aktie/reel-content/AMZN.json`. Regeln: `docs/publishing/HANDBUCH.md` Abschnitt 12, `docs/legal/WORTWAHL.md`.
 
+## Bezahlte Datenlieferanten nie nennen (Owner 29.12.2026)
+
+Bezahlte Datenlieferanten werden nie genannt: weder im Video noch im eingeblendeten Text, im Sprechtext, im Bildtext (Caption), im Artikel, auf der Karte, in der Story oder im Report. Gemeint ist jeder Anbieter, von dem Vision Universe Daten, Nachrichtenfeeds oder Werkzeuge bezieht, bezahlt oder kostenlos (Kurs-, Fundamental-, Analysten- und Nachrichtendaten, Abruf- und Medienwerkzeuge); die Liste der Namen steht in `scripts/quality/supplier-names.mjs`. Stattdessen neutral: „lizenzierter Datenanbieter“, „Geschäftsberichte des Unternehmens“, „Angabe Dritter, Stand …“ oder nur „Stand <Datum>“. Öffentliche Quellen dürfen genannt werden: Behörde (SEC, ESMA, EZB), Unternehmensmeldung oder Geschäftsbericht, Börse als Handelsplatz, Fondsgesellschaft, ein Medium als Urheber einer Meldung, ein öffentlicher Beitrag (z. B. auf X). Pressequellen (Medien, Agenturen, Unternehmensmeldungen, Behörden, öffentliche Beiträge) dürfen in Artikeln als Quelle stehen; ein Unternehmen, das unser Datenlieferant ist, wird auch dann nicht genannt, wenn es zugleich Medium ist (weder als Medium noch als Link in `quellen` oder `belege`; der Erzeuger `products/insights/build.mjs` und `reel-check.mjs` brechen dann ab). Stützt sich eine Aussage nur auf eine solche Quelle: mit Pressequelle, Unternehmensmeldung oder Behörde belegen, sonst streichen. Analystenhäuser bleiben Inhalt („Morgan Stanley hebt das Kursziel“). Regel: `docs/legal/WORTWAHL.md` 5a; Prüfung: `core/tests/supplier-names.test.mjs`, `products/aktie/producer/reel-check.mjs`, `products/social/producer/ig-reel.mjs`.
+
 ## Ablauf
 
 1. **Zweig.** Auf dem neuesten `main` arbeiten (`git fetch origin main`, Arbeitszweig neu von `origin/main`).
@@ -103,7 +107,7 @@ Aufbau, Ton und Länge: `aktie/reel-content/AMZN.json`. Regeln: `docs/publishing
    - **Gegenprüfung:** Jede Datei mit `fall: "klar"` liest ein zweiter Unteragent gegen ihre Belege (Fall, Arten, Wettbewerber,
      Zahl im Satz). Hält etwas nicht, wird der Fall herabgestuft oder die Aussage gestrichen.
 4c. **Warum? (Owner 23.12.2026: für alle Aktien, immer zum jüngsten Bericht).** Pflicht bei jeder Datei, die angefasst wird
-   (`reel-check` und `reel-europa --check` melden es ab Stand 26.12.2026). Erklärt, *warum* sich die jüngsten Zahlen verändert haben.
+   (`reel-check` und `reel-europa --check` melden es ab Stand 03.01.2027). Erklärt, *warum* sich die jüngsten Zahlen verändert haben.
    - **`warum.periode`** = `datenstand`. Neuer Bericht heißt neue Gründe; die Prüfung lehnt alte ab. Das Reel blendet die Szene
      200 Tage nach dem Periodenende selbst aus.
    - **`warum.punkte`** (1–3, `{icon, frage, antwort, original, beleg}`): Frage mit „Warum …?“ (höchstens 48 Zeichen) zu dem, was sich am
@@ -133,7 +137,9 @@ Aufbau, Ton und Länge: `aktie/reel-content/AMZN.json`. Regeln: `docs/publishing
 6. **Prüfen.** `node products/aktie/producer/reel-check.mjs <T …>` (Schema, Sparten, Faktenprüfung gegen die SEC-Zahlen: Datenstand,
    Geldquellen, Margen-Schätzfrage), `node products/aktie/producer/reel-klassen.mjs` (eine Firma, ein Inhalt), dann
    `node products/aktie/producer/build-reel-index.mjs` (prüft jede Datei, schreibt das Verzeichnis), dann
-   `node --test products/aktie/tests/reel.test.mjs`. Jede Zahl der Datei noch einmal gegen ihren Beleg lesen.
+   `node --test products/aktie/tests/reel.test.mjs core/tests/state/reel-fakten.test.mjs` (der zweite prüft den ganzen Bestand
+   gegen die SEC-Zahlen; im PR blockiert er, sobald Reel-Inhalte berührt sind, im Zeitplan meldet er per Issue `pipeline-alarm`).
+   Jede Zahl der Datei noch einmal gegen ihren Beleg lesen.
    Wer AMZN oder TSLA ändert (oder `aktie/reel.js`/`reel.css`): `node landing/scripts/reels.mjs`, denn die Website
    www.visionuniverse.de zeigt diese beiden Reels mit demselben Player (`landing/web/reel/`, Test `core/tests/www-reels.test.mjs`).
 7. **Veröffentlichen.** Ein Commit, ein PR „Reel-Inhalte: <Ticker …>“, Label `merge-bereit`.
@@ -151,7 +157,12 @@ Aufbau, Ton und Länge: `aktie/reel-content/AMZN.json`. Regeln: `docs/publishing
 - **Vollständig wie US (Owner 21.12.2026):** Europa wird behandelt wie eine neu aufgenommene US-Aktie, ohne Sonderregeln.
   `geschaeft`, `segmente`, `burggraben`, `zuletzt` und `warum` (Schritt 4c) sind Pflicht (`--check` meldet fehlende Felder). Liegen nur
   Neunmonatszahlen vor, nimm für die Sparten das letzte volle Geschäftsjahr.
-- **Währung:** `segmente.einheit` in der Berichtswährung: „Mrd. €“ oder „Mio. €“, bei Dollar-Berichtern (z. B. QIAGEN) „Mrd. $“.
+- **Nur ein Segment:** Dann die berichtete Aufteilung nach Produkten, Erlösarten oder Regionen nehmen; gibt es auch die nicht,
+  `"ohneFelder": {"segmente": "<Grund in einem Satz>"}` (ebenso `zuletzt`, wenn in sechs Monaten nichts gemeldet wurde).
+- **Auslassen:** Mantel, Fonds, insolvent ohne Geschäft, nicht mehr gehandelt → Eintrag mit Grund in
+  `products/aktie/producer/reel-ausgelassen-europa.json` statt Datei; `--plan` überspringt ihn.
+- **Zwei Gattungen** (Stamm/Vorzug, A/B): eine Recherche, gleicher Inhalt in beiden Dateien, nur `ticker` und `securityId` je Gattung.
+- **Währung:** `segmente.einheit` in der Berichtswährung: „Mrd. €“ oder „Mio. €“, bei Dollar-Berichtern (z. B. QIAGEN) „Mrd. $“, sonst „Mrd. £“, „Mrd. CHF“, „Mrd. SEK“, „Mrd. DKK“, „Mrd. NOK“ (Zahl wie im Bericht, nicht umrechnen).
   Die Sparten-Summe muss zum Konzernumsatz der Europa-Aktiendatei passen (Fiscal.ai, ±2 % wie US); bei Banken und Versicherern
   (Erträge, Beiträge statt Umsatz) und bei Sparten vor Konsolidierung stattdessen `segmente.ohneSummenabgleich` mit einem Satz Grund. Sparten-Gewinn nur, wenn die Firma ihn je Sparte nennt (z. B. bereinigtes EBIT/EBITDA; im Text so benennen).
 - **Prüfen:** `node products/aktie/producer/reel-europa.mjs --check <Kürzel …>`, dann `--index`, dann

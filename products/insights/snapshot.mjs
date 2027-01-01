@@ -25,7 +25,7 @@ function fonds(t) {
     if (!x) continue;
     const named = (list, art) => (list || []).map((h) => ({ name: fundName(h.s), art: art(h), wert: h.v, d: h.d ?? null })).filter((h) => h.name).slice(0, 4);
     return {
-      stichtag: H.latestPeriod, quartal: H.latestPeriodLabel, anzahl: x.fundCount, kaeufer: x.buyers, verkaeufer: x.sellersCount, wertUSD: x.valueUSD,
+      stichtag: H.latestPeriod, quartal: H.latestPeriodLabel, anzahl: x.fundCount, ausgewertet: (H.funds || []).length || null, kaeufer: x.buyers, verkaeufer: x.sellersCount, wertUSD: x.valueUSD,
       genannt: [...named(x.holders, (h) => h.st || 'gehalten'), ...named(x.sellers, () => 'verkauft')],
     };
   }

@@ -73,6 +73,9 @@ nicht nur, ob ein Abruf technisch möglich ist, sondern ob **Anzeige (Redisplay)
    je ISIN aus dem Basisinformationsblatt/Factsheet des Anbieters, ersatzweise einzeln aus öffentlichen
    Fondsportalen nachgeschlagen; Quelle je Wert in `products/vorsorge/producer/recherche/etf-recherche.json`.
    Keine Serienabrufe gegen Fondsportale (Datenbankrecht), keine Umgehung von Sperren, nicht finanzfluss.
+   Ergänzung 31.12.2026 (Owner-Auftrag „alle Lücken schließen“): Unter dieselbe Freigabe fallen die offen verlinkten
+   Positionslisten von Robeco, ARK Invest Europe/Rize, KraneShares und Avantis. PIMCO, Pictet, BNY, Morgan Stanley und
+   onemarkets antworten mit 403 und werden nicht weiter abgefragt.
    Ergänzung 22.12.2026 (Owner-Auftrag „keine Lücken“): Anbieter, die GitHub-Runner sperren, holt
    `scripts/vorsorge/etf-ergaenzung.sh` schonend aus einer Claude-Sitzung nach; das Ergebnis (nur Kennzahlen und
    Bestände, keine NAV-Reihen) liegt auf dem Datenzweig `data/etf-ergaenzung` und wird vom Bau feldweise
@@ -80,6 +83,16 @@ nicht nur, ob ein Abruf technisch möglich ist, sondern ob **Anzeige (Redisplay)
    First Trust) werden nicht umgangen. Ohne eigene Positionsliste zeigt ein ETF die Bestände des größten
    physischen ETF auf denselben breiten Index („indexnah“, mit Hinweis), auch über die Schwesterklasse
    derselben Teilfonds-LEI.
+   Ergänzung 27.12.2026 (Owner-Freigabe): Bei UBS, L&G, First Trust und Deka dürfen mit der Angabe „Deutschland,
+   Privatanleger“ (Positionslisten seit 23.12.2026) auch die ETF-Kurse, also Anteilswerte, abgerufen werden. Der Satz oben zu den
+   Zielgruppen-Sperren gilt für diese vier insoweit nicht mehr. Umfang genau diese Anbieter und diese Angabe: nie „professionell“, kein
+   Login, kein Captcha, kein vorgetäuschter Browser, nach der ersten Sperre (403/429) Schluss für den Anbieter. Vanguard,
+   WisdomTree und Fidelity bleiben ausgenommen. Genutzt: L&G und First Trust (öffentliche Preisdateien), Deka nur der
+   Anteilspreis der Fondsseite (der Dialog verlangt die Zustimmung zu Nutzungsbedingungen und wird nicht bestätigt).
+   UBS derzeit nicht (HTTP 403 beim Probeabruf).
+   Ergänzung 01.01.2027 (Owner-Auftrag „andere Lösung ohne Anfrage“): Für gesperrte Anbieter zeigt die ETF-Welt Ersatzlisten aus bereits
+   erlaubten Quellen (SEC N-PORT, gemeinfrei; Listen anderer ETFs auf denselben Index), immer mit Hinweis. Das FCA-Meldearchiv
+   (data.fca.org.uk) wurde geprüft und wird nicht genutzt: Seine robots.txt schließt Claude-Abrufe aus.
 6. **ESMA FIRDS** (Finanzinstrumente-Referenzdaten, `registers.esma.europa.eu`, Datei FULINS_C): öffentlich
    und frei. Quelle des ETF-Universums der ETF-Welt (`scripts/vorsorge/ucits-universe.mjs`): ISIN, Name,
    CFI, Emittenten-LEI und die Handelsplätze (HAMN = LS Exchange/Trade Republic, MUND = gettex/Scalable,
@@ -87,8 +100,10 @@ nicht nur, ob ein Abruf technisch möglich ist, sondern ob **Anzeige (Redisplay)
    Xetra-Referenzfelder (Kürzel, Erstnotiz) bleiben ausgeschlossen (Test UC-6).
 7. **LS Exchange Kursreihen** (`ls-tc.de`, öffentliche Chartdaten): Eigentümerentscheidung 18.12.2026 –
    Nutzung ohne Anfrage, Risiko als gering eingestuft. Verwendet nur für ETFs ohne Emittenten-NAV,
-   gekennzeichnet als „Kurs, ohne Ausschüttungen“. Abruf schonend (400 ms Abstand, höchstens zwei
-   parallele Anfragen, einmal je Woche).
+   gekennzeichnet als „Kurs, ohne Ausschüttungen“. Abruf schonend. Ergänzung 25.12.2026 (Owner-Auftrag „die
+   ETF-Kurse müssen immer aktuell gehalten werden“): werktags nach Handelsschluss statt einmal je Woche,
+   nacheinander mit 1,2 s Abstand, höchstens 600 Anfragen je Tag (am 25.12. sperrte die LS nach 849), Abbruch
+   bei der ersten Sperre (HTTP 403/429) und danach 20 Stunden Pause, keine Umgehung.
 8. **Öffentliche Wertentwicklung** (ETF-Welt, Website und App): Eigentümerfreigabe 19.12.2026 („Ja,
    freigegeben – PR erstellen und mergen“) – die ETF-Welt mit Wertentwicklung geht öffentlich auf Website
    und App. Anzeige immer mit Quelle (Emittent: NAV mit Ausschüttungen; LS Exchange: Kurs ohne

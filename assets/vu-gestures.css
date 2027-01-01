@@ -21,10 +21,19 @@
 
 /* K4 (Owner 07.11.2026, App-Gefühl): sofortiges Tipp-Feedback, kein Doppeltipp-Zoom-Warten, kein Markieren beim Wischen.
    Nur in der App (data-vu-gestures); Texte bleiben markier- und kopierbar, nur Bedienelemente nicht. */
-[data-vu-gestures]{-webkit-tap-highlight-color:transparent;overscroll-behavior-x:none}
+[data-vu-gestures]{-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
 [data-vu-gestures] :is(a,button,summary,label,[role=tab],[role=button],input[type=checkbox],input[type=radio],select){touch-action:manipulation}
 [data-vu-gestures] :is(button,summary,[role=tab],[role=button],nav a,#vu-dock,vu-navigation){-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 [data-vu-gestures] :is(a,button,summary,[role=tab],[role=button]):active{opacity:.62;transition:opacity 0s}
 [data-vu-gestures] :is(a,button,summary,[role=tab],[role=button]){transition:opacity .18s ease-out}
 [data-vu-gestures] :is(input,textarea,[contenteditable=true]){-webkit-user-select:text;user-select:text}
 @media(prefers-reduced-motion:reduce){[data-vu-gestures] :is(a,button,summary,[role=tab],[role=button]){transition:none}}
+
+/* Der Kopf traegt in der App den Zurueck-Knopf (vu-gestures.js backButton); der Pfeil im Aktienkopf waere derselbe Knopf ein zweites Mal. */
+[data-vu-gestures][data-vu-back] .vu-shead-back{display:none!important}
+[data-vu-gestures] .vu-back-float{position:fixed;left:16px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:999998;width:48px;height:48px;padding:0;border:1px solid #0002;border-radius:50%;display:grid;place-items:center;background:#fff;color:#000;box-shadow:0 6px 20px #0004}
+[data-vu-gestures] .vu-back-float svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+/* Startseite: unten stehen ihre beiden Knoepfe, deshalb oben neben dem Menue. */
+[data-vu-gestures] .vu-back-float.is-start{left:auto;bottom:auto;right:72px;top:calc(16px + env(safe-area-inset-top));width:44px;height:44px}
+/* Leiste in der App so tief wie moeglich (Owner 29.12.2026): die Huelle haelt den iPhone-Strich schon frei, nicht noch einmal abziehen. */
+html[data-vu-gestures]{--vu-dock-space:calc(var(--vu-dock-height) + 24px)}

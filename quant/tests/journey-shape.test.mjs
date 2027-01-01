@@ -379,3 +379,14 @@ test("zurueckgehalten liest sich anders als nicht vorhanden - und nie als Code",
   const g2 = ohne.groups.find((g) => g.causeId === "SHARE_COUNT_NOT_PER_LISTING");
   assert.match(g2.explanation, /mehrere börsennotierte Wertpapiere/);
 });
+
+test("Europa: Geschaeftszahlen stehen in Fundamental, nicht „noch nicht veroeffentlicht“", () => {
+  const st = Shape.stationsFrom({ stock: { region: "EUROPE", price: { value: 10 }, quant: null }, factors: { state: "AVAILABLE", factors: [] } });
+  assert.equal(st.business.reason, "FIGURES_IN_FUNDAMENTAL");
+  assert.equal("change" in st, false, "fuer Europa gibt es keinen Faktorvergleich, also auch keine Leerstelle dafuer");
+  const g = Shape.assess(st).groups.find((x) => x.causeId === "FIGURES_IN_FUNDAMENTAL");
+  assert.match(g.headline, /Fundamental/);
+  const us = Shape.stationsFrom({ stock: { price: { value: 10 }, quant: null }, factors: { state: "AVAILABLE", factors: [] } });
+  assert.equal(us.business.reason, "INPUT_NOT_MATERIALIZED");
+  assert.equal("change" in us, true);
+});
