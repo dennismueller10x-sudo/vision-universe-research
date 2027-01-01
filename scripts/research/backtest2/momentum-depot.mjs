@@ -44,7 +44,7 @@ export function forward(m, tab, { spyAt, start = START } = {}) {
 async function main() {
   const a = parseArgs(process.argv), { m, bench, cikOf, bundleOf } = loadInputs({ ...a, latest: true });
   const sic = JSON.parse(fs.readFileSync(path.join(a.fundamentals, 'index.json'), 'utf8')).issuers || {}, ev = (f) => (f && fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')).events || {} : {});
-  const start = a.start || START, tab = table(m, bundleOf, { from: start.slice(0, 7), openLast: true, sicOf: (s) => sic[String(cikOf(s) || '').padStart(10, '0')]?.sic, member: loadMembership(m, cikOf), insider: ev(a.insider), sue: ev(a.sue) });
+  const start = a.start || START, tab = table(m, bundleOf, { from: start.slice(0, 7), openLast: true, cikOf, sicOf: (s) => sic[String(cikOf(s) || '').padStart(10, '0')]?.sic, member: loadMembership(m, cikOf), insider: ev(a.insider), sue: ev(a.sue) });
   const tr = bench.SPY.at(-1)[0] >= m.dates.at(-1), r = forward(m, tab, { start, spyAt: (d) => (tr ? valueAt(bench.SPY, d) : m.spyClose[m.dates.indexOf(d)]) });
   r.sp500Art = tr ? 'mit Dividenden' : 'ohne Dividenden';
   fs.mkdirSync(a.out, { recursive: true });

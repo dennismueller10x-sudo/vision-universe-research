@@ -990,6 +990,17 @@ Anlass (Owner 01.01.2027): mehr Strategien, auch innerhalb von S&P 500 und Nasda
 - **Nicht rechenbar mangels Historie:** Analystenschätzungen, Nachrichten, Leerverkäufe, Geldfluss. Elliott, Chartmuster und die
   Supertrader-Methoden sind in Stufe 1 bis 17 und in den eigenen Produktprotokollen geprüft und hier nicht wiederholt.
 
+**Berichtigung Börsenwert (01.01.2027, nach dem ersten vollen Katalog-Lauf 53158292193).** Die eingebaute Kontrolle fiel durch: alle
+1.000 größten Titel nach Börsenwert gewichtet ergaben 0,8 % p. a. statt rund 14 % (S&P-500-Mitglieder 8,7 %; Nasdaq-100 19,4 gegen QQQ
+19,0 %, bestanden). Ursachen: tausendfach falsch gemeldete Aktienzahlen (PKG scheinbar 20 Billionen $) und Auslandsfirmen, deren
+Meldung Stammaktien zählt, während der Kurs für Hinterlegungsscheine gilt (LTM, BSAC, BCH, TSM). Der Lauf wird verworfen, seine Zahlen werden nicht verwendet.
+Neue Regel in `boersenwert.mjs`, festgelegt vor dem neuen Lauf und ohne Blick auf Depotrenditen: (1) Firmen, die nur jährlich melden
+(20-F/40-F), zählen nicht zu den US-Firmen; Indexmitglieder bleiben. (2) Aktienzahl gegen Gewinn ÷ Gewinn je Aktie, sonst gegen das
+Vorjahr: nahe 10^±3, ±6, ±9 berichtigt, sonst über Faktor 30 kein Wert. (3) Tagesumsatz unter 0,02 % des Börsenwerts ab 2 Mrd. $: kein
+Wert. (4) Indexmitglieder mit mehr als vierfacher Abweichung vom Indexgewicht: Größe aus dem Gewicht. **Abnahme:** nach Börsenwert
+gewichtet höchstens 2 Pp Abstand zu SPY und QQQ in den drei großen Welten, sonst gilt der Lauf nicht. Die Stufen 18 und 19 rechnen noch
+mit dem ungeprüften Börsenwert; ihre Zahlen gelten bis zum Vergleich mit dem neuen Lauf unter diesem Vorbehalt.
+
 **Ergebnis Teil C, ETFs (01.01.2027, bis 02.10.2026, 439 Varianten): keine belastbare Regel.**
 
 - **Rotation:** Branchen 10 von 61 Varianten vor SPY, feine Branchen 10 von 61, Länder 14 von 61, Stile 9 von 61, Anlageklassen 2 von 61,
@@ -1023,6 +1034,8 @@ Am ersten Stichtag sind die 16 Insider-Listen (vier Strategien in vier Welten) l
 bekannten Adresse nicht abrufbar (HTTP 404), der Sechs-Monats-Zeitraum ist dadurch nicht gedeckt. 300 Listen sind gefüllt.
 Ursache: Die SEC legt die Dateien ab 2026q2 in einem anderen Ordner ab. Adresse am 01.01.2027 berichtigt, der Stichtag wird vor der
 ersten Eröffnung (04.01.2027) neu gerechnet; beide Prüfsummen bleiben stehen.
+Derselbe Neulauf nutzt den geprüften Börsenwert (§4af, Berichtigung). Die Liste der US-Firmen ändert sich dadurch, die Momentum-Liste kann
+sich ändern; maßgeblich ist die Liste des Neulaufs, sofern sie vor der ersten Eröffnung steht.
 
 ## 5. Ausführung und Veröffentlichung
 

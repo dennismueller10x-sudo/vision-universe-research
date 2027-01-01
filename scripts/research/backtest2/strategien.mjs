@@ -17,13 +17,14 @@ import crypto from 'node:crypto';
 import { createRequire } from 'node:module';
 import { sideBps } from './engine.mjs';
 import { valueAt, bootstrapP } from './search.mjs';
-import { marketCap, cagr, maxDd } from './zwanzig.mjs';
+import { cagr, maxDd } from './zwanzig.mjs';
+import { checkedCap } from './boersenwert.mjs';
 import { FEATURES, monthEnds, priceFeatures, fundamentalFeatures, forwardReturn, pctRank, loadInputs, parseArgs } from './merkmale.mjs';
 import { EXTRA, extraFeatures, combos, search, realityCheck, blockDraws } from './breitsuche.mjs';
 
 const require = createRequire(import.meta.url), PIT = require('../../../quant/engines/pit-fundamental-history.js');
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../../..');
-export const VERSION = 'backtest2-strategien-1.0.0', FROM = '2010-12', CAP = 0.3, POOL = 2500, SHIFTS = [0, 5, 10, 15], FRESH_SUE = 100;
+export const VERSION = 'backtest2-strategien-1.1.0', FROM = '2010-12', CAP = 0.3, POOL = 2500, SHIFTS = [0, 5, 10, 15], FRESH_SUE = 100;
 export const NEW = Object.freeze([
   ['mom12_7', 'Momentum vor 7 bis 12 Monaten'], ['restMom', 'Momentum ohne Marktanteil'], ['trendGuete', 'Gleichmäßiger Trend (90 Tage)'], ['langUmkehr', 'Verlierer der letzten 3 Jahre'],
   ['betaNiedrig', 'Geringe Marktabhängigkeit'], ['verlustKlein', 'Kleiner Rückschlag im letzten Jahr'], ['umsatzPlus', 'Steigender Handelsumsatz'], ['saison', 'Saisonmuster (gleicher Monat früher)'],
@@ -120,18 +121,19 @@ export function loadMembership(m, cikOf, file = path.join(ROOT, 'docs/quant-reco
 export const membersAt = (list, date, maxAge = 430) => { const x = list.findLast((r) => r.date <= date); return x && day(date) - day(x.date) <= maxAge ? x : null; };
 
 /** Rohmerkmale je Monat: größte 2.500 nach Börsenwert und alle Indexmitglieder. shift: Umschichtung so viele Sitzungen nach Ultimo. */
-export function table(m, bundleOf, { from = FROM, pool = POOL, shift = 0, sicOf = () => null, member = {}, insider = {}, sue = {}, openLast = false } = {}) {
+export function table(m, bundleOf, { from = FROM, pool = POOL, shift = 0, sicOf = () => null, cikOf = () => null, member = {}, insider = {}, sue = {}, openLast = false } = {}) {
   const all = monthEnds(m.dates, 2007).map((t) => t + shift).filter((t) => t < m.T), a0 = all.findIndex((t) => m.dates[t] >= from), ends = all.slice(a0), months = [], K = KEYS.length, E = ends.length - (openLast ? 0 : 1);
   const at = (d) => { let lo = 0, hi = m.T; while (lo < hi) { const x = (lo + hi) >> 1; if (m.dates[x] <= d) lo = x + 1; else hi = x; } return lo - 1; }, close = (s, t) => { for (let k = t; k > t - 6 && k >= 0; k--) if (m.c[s * m.T + k] > 0) return m.c[s * m.T + k]; return NaN; };
   for (let e = 0; e < E; e++) {
-    const t = ends[e], tn = ends[e + 1], date = m.dates[t], caps = [], inIdx = {};
+    const t = ends[e], tn = ends[e + 1], date = m.dates[t], caps = [], inIdx = {}, pruef = {};
     for (const [f, l] of Object.entries(member)) inIdx[f] = membersAt(l, date);
-    for (let s = 0; s < m.S; s++) { const i = s * m.T + t; if (!(m.c[i] > 0)) continue; const isIn = Object.values(inIdx).some((x) => x && x.members.has(s)); if (m.rank[i] > 3000 && !isIn) continue; const cap = marketCap(m, s, t, bundleOf(s)); if (cap > 0 || isIn) caps.push([s, cap > 0 ? cap : 0]); }
+    for (let s = 0; s < m.S; s++) { const i = s * m.T + t; if (!(m.c[i] > 0)) continue; const isIn = Object.values(inIdx).some((x) => x && x.members.has(s)); if (m.rank[i] > 3000 && !isIn) continue; const { cap, grund } = checkedCap(m, s, t, bundleOf(s)); if (grund) pruef[grund] = (pruef[grund] || 0) + 1; if (cap > 0 || isIn) caps.push([s, cap > 0 ? cap : 0, 0, grund === 'AUSLAND']); }
     caps.sort((a, b) => b[1] - a[1] || a[0] - b[0]);
-    for (const x of Object.values(inIdx)) if (x) { const q = caps.filter(([s, c]) => c > 0 && x.members.get(s) > 0).map(([s, c]) => c / x.members.get(s)).sort((a, b) => a - b), f = q[q.length >> 1]; if (f) for (const r of caps) if (!r[1] && x.members.has(r[0])) r[2] = x.members.get(r[0]) * f; } // ohne Meldung: Größe aus dem Indexgewicht
-    const rows = []; let pos = 0;
-    for (const [s, cap0, est] of caps) {
-      const isIn = Object.values(inIdx).some((x) => x && x.members.has(s)), place = cap0 > 0 ? pos++ : 99999; if (place >= pool && !isIn) continue;
+    for (const x of Object.values(inIdx)) if (x) { const q = caps.filter(([s, c]) => c > 0 && x.members.get(s) > 0).map(([s, c]) => c / x.members.get(s)).sort((a, b) => a - b), f = q[q.length >> 1]; if (f) for (const r of caps) { const g = x.members.get(r[0]) * f; if (g > 0 && !(r[1] / g > 1 / 4 && r[1] / g < 4)) { if (r[1]) pruef.GEWICHT = (pruef.GEWICHT || 0) + 1; r[2] = g; r[1] = 0; } } } // ohne glaubwürdige Meldung: Größe aus dem Indexgewicht
+    caps.sort((a, b) => (b[1] || b[2] || 0) - (a[1] || a[2] || 0) || a[0] - b[0]);
+    const rows = [], lines = new Map(); let pos = 0; for (const [s] of caps) { const c = cikOf(s); if (c) lines.set(c, (lines.get(c) || 0) + 1); }
+    for (const [s, cap0, est, fremd] of caps) {
+      const isIn = Object.values(inIdx).some((x) => x && x.members.has(s)), place = !fremd && (cap0 > 0 || est > 0) ? pos++ : 99999; if (place >= pool && !isIn) continue;
       const r = tn === undefined ? 0 : forwardReturn(m, s, t, tn); if (!isNum(r)) continue;
       const cap = cap0 || est || 0, b = bundleOf(s), raw = m.rc[s * m.T + t], ff = fundamentalFeatures(b, date, raw), x = { ...(priceFeatures(m, s, t) || {}), ...(extraFeatures(m, s, t) || {}), ...(priceMore(m, s, t) || {}) };
       if (ff) { const k = ff.size > 0 && cap > 0 ? ff.size / cap : 1; for (const y of V) if (isNum(ff[y])) ff[y] *= k; Object.assign(x, ff, fundamentalMore(b, date, cap)); }
@@ -140,11 +142,11 @@ export function table(m, bundleOf, { from = FROM, pool = POOL, shift = 0, sicOf 
       const id = m.ids[s], last = (sue[id] || []).findLast((v) => v[0] < date);
       if (last && day(date) - day(last[0]) <= FRESH_SUE) { x.ueberraschung = Math.max(-10, Math.min(10, last[1])); const k = at(last[0]), c0 = close(s, k - 1), c1 = close(s, k + 1); if (k + 1 <= t && c0 > 0 && c1 > 0) x.reaktion = c1 / c0 - m.spyClose[k + 1] / m.spyClose[k - 1]; }
       const buys = (insider[id] || []).filter((v) => v[0] < date && day(date) - day(v[0]) <= 182 && Math.abs(v[2]) >= 0), who = new Set(buys.filter((v) => v[1]).map((v) => v[1])).size, val = buys.reduce((p, v) => p + v[2], 0); x.insider = who ? who + Math.min(0.99, cap > 0 ? (val / cap) * 100 : 0) : 0;
-      rows.push({ s, place, cap, r, bps: sideBps(m.adv[s * m.T + t]) / 1e4, vol: x.vol, sic: String(sicOf(s) || '').slice(0, 2), x });
+      rows.push({ s, place, cap, teil: cap / (lines.get(cikOf(s)) || 1), r, bps: sideBps(m.adv[s * m.T + t]) / 1e4, vol: x.vol, sic: String(sicOf(s) || '').slice(0, 2), x });
     }
     const g = new Map(); for (const r of rows) { if (!r.sic) continue; const q = g.get(r.sic) || { n: 0, m: 0, k: 0, v: 0 }; if (isNum(r.x.momentum12_1)) { q.n++; q.m += Math.min(2, r.x.momentum12_1); } if (isNum(r.x.ebitEv)) { q.k++; q.v += Math.max(-0.5, Math.min(0.5, r.x.ebitEv)); } g.set(r.sic, q); }
     for (const r of rows) { const q = g.get(r.sic); if (!q) continue; if (q.n >= 5) { r.x.branchenMom = q.m / q.n; if (isNum(r.x.momentum12_1)) r.x.momInBranche = r.x.momentum12_1 - q.m / q.n; } if (q.k >= 5 && isNum(r.x.ebitEv)) r.x.ebitEvBranche = r.x.ebitEv - q.v / q.k; }
-    months.push({ t, tn, date, on: m.spyOn200[t], year: +m.dates[Math.min(t + 8, tn ?? t)].slice(0, 4), inIdx, rows: rows.map(({ x, ...r }) => ({ ...r, f: Float32Array.from(KEYS, (k) => (isNum(x[k]) ? x[k] : NaN)) })) });
+    months.push({ t, tn, date, on: m.spyOn200[t], year: +m.dates[Math.min(t + 8, tn ?? t)].slice(0, 4), inIdx, pruef, rows: rows.map(({ x, ...r }) => ({ ...r, f: Float32Array.from(KEYS, (k) => (isNum(x[k]) ? x[k] : NaN)) })) });
   }
   return { ends, months, K };
 }
@@ -156,7 +158,7 @@ export function world(m, tab, w) {
   tab.months.forEach((mo, e) => {
     const list = mo.rows.filter((r) => (fund ? mo.inIdx[fund]?.members.has(r.s) : w.id === 'neben' ? r.place >= 1000 && r.place < 2500 : r.place < 1000)).slice().sort((a, b) => b.cap - a.cap).slice(0, w.top);
     d.len[e] = list.length; d.on[e] = mo.on; d.year[e] = mo.year;
-    list.forEach((r, j) => { const i = e * w.top + j; d.sid[i] = r.s; d.ret[i] = r.r; d.bps[i] = r.bps; d.inv[i] = 1 / Math.max(0.1, r.vol || 0.5); d.cap[i] = r.cap || 1; d.raw.set(r.f, i * K); });
+    list.forEach((r, j) => { const i = e * w.top + j; d.sid[i] = r.s; d.ret[i] = r.r; d.bps[i] = r.bps; d.inv[i] = 1 / Math.max(0.1, r.vol || 0.5); d.cap[i] = r.teil || 1; d.raw.set(r.f, i * K); });
     for (let k = 0; k < K; k++) pctRank(list.map((r) => (r.f[k] === r.f[k] ? r.f[k] : null))).forEach((p, j) => { if (p !== null) d.pct[(e * w.top + j) * K + k] = p; });
   });
   return d;
@@ -224,11 +226,12 @@ async function main() {
   const sic = JSON.parse(fs.readFileSync(path.join(a.fundamentals, 'index.json'), 'utf8')).issuers || {}, sicOf = (s) => sic[String(cikOf(s) || '').padStart(10, '0')]?.sic, insider = loadEvents(a.insider), sue = loadEvents(a.sue), member = loadMembership(m, cikOf);
   log(`Ereignisse: Insider ${Object.keys(insider).length} Titel, Gewinnüberraschung ${Object.keys(sue).length} Titel`); fs.mkdirSync(a.out, { recursive: true });
   for (const f of ['SPY', 'QQQ']) console.log('STRAT MITGLIEDER ' + f + ' ' + JSON.stringify(member[f].filter((x) => x.date >= '2010-06').map((x) => [x.date, x.members.size, x.total])));
-  const opt = { sicOf, member, insider, sue }, kopf = { label: 'Forschung, nicht zertifiziert', version: VERSION, smoke: !!a.smoke, data: counts, dataFingerprint: diagnostics.dataFingerprint };
+  const opt = { sicOf, cikOf, member, insider, sue }, kopf = { label: 'Forschung, nicht zertifiziert', version: VERSION, smoke: !!a.smoke, data: counts, dataFingerprint: diagnostics.dataFingerprint };
   const benchPts = { ...bench, IWM: (await import('./data.mjs')).loadBenchmarks(ROOT, ['IWM']).IWM }, br = (k, ends, E) => Array.from({ length: E }, (_, e) => valueAt(benchPts[k], m.dates[ends[e + 1]]) / valueAt(benchPts[k], m.dates[ends[e]]) - 1);
-  const rows = [], ds = {}, kurven = [], teil = a.teil || 'alles'; let year, spy, qqq;
+  const rows = [], ds = {}, kurven = [], pruefung = [], teil = a.teil || 'alles'; let year, spy, qqq;
   for (const shift of a.smoke || teil === 'suche' ? [0] : SHIFTS) {
     const tab = table(m, bundleOf, { ...opt, shift }); log(`Merkmale Tag +${shift}: ${tab.months.length} Monate`);
+    if (!shift) tab.months.forEach((mo, e) => { if (e % 24 && e !== tab.months.length - 1) return; console.log('STRAT PRUEFUNG ' + JSON.stringify({ date: mo.date, ...mo.pruef })); pruefung.push({ date: mo.date, pruef: mo.pruef, groesste: mo.rows.filter((r) => r.place < 30).map((r) => [m.ids[r.s], Math.round(r.cap / 1e9)]) }); });
     for (const w of WORLDS) {
       const d = world(m, tab, w), B = br(w.bench, d.ends, d.E), S = br('SPY', d.ends, d.E), yr = Array.from(d.year);
       if (!shift) {
@@ -253,10 +256,11 @@ async function main() {
     const r = walkCatalog(pool, year, o), sp = r.idx.map((e) => spy[e]), qq = r.idx.map((e) => qqq[e]); wf[k] = { cagr: ann(r.monthly), maxDd: maxDd(r.monthly), spy: ann(sp), qqq: ann(qq), pSpy: bootstrapP(r.monthly.map((x, i) => lg(x) - lg(sp[i])), 4999), pQqq: bootstrapP(r.monthly.map((x, i) => lg(x) - lg(qq[i])), 4999), wahl: r.wahl };
   }
   const part = (k) => (k === 'SPY' ? spy : k === 'QQQ' ? qqq : B20.find((r) => r.welt + ':' + r.id === k).monthly), blends = BLENDS.map(([id, name, p]) => { const q = p.map(([k, w]) => [part(k), w]), monthly = spy.map((_, e) => q.reduce((s, [r, w]) => s + w * r[e], 0)); return { id, name, cagr: ann(monthly), maxDd: maxDd(monthly), spy: ann(spy), p: bootstrapP(monthly.map((x, i) => lg(x) - lg(spy[i])), 4999), monthly }; });
-  const D = ds.usa1000.ends.map((t) => m.dates[t]), out = { schema: 'backtest2-strategien-1.0.0', ...kopf, window: [D[0], D.at(-1)], monate: D, jahr: year, massstab: { SPY: { cagr: ann(spy), maxDd: maxDd(spy), monthly: spy }, QQQ: { cagr: ann(qqq), maxDd: maxDd(qqq), monthly: qqq }, IWM: { monthly: iwm }, RSP: { monthly: br('RSP', ds.sp500.ends, E) } }, strategien: rows, auswahl: wf, mischungen: blends };
+  const D = ds.usa1000.ends.map((t) => m.dates[t]), out = { schema: 'backtest2-strategien-1.0.0', ...kopf, window: [D[0], D.at(-1)], monate: D, jahr: year, massstab: { SPY: { cagr: ann(spy), maxDd: maxDd(spy), monthly: spy }, QQQ: { cagr: ann(qqq), maxDd: maxDd(qqq), monthly: qqq }, IWM: { monthly: iwm }, RSP: { monthly: br('RSP', ds.sp500.ends, E) } }, pruefung, strategien: rows, auswahl: wf, mischungen: blends };
   out.massstab.RSP.cagr = ann(out.massstab.RSP.monthly); out.massstab.IWM.cagr = ann(out.massstab.IWM.monthly);
   fs.writeFileSync(path.join(a.out, 'strategien.json'), JSON.stringify(out, round)); fs.writeFileSync(path.join(a.out, 'strategie-kurven.json'), JSON.stringify({ ...kopf, kurven }, round));
   console.log('STRAT MASSSTAB ' + JSON.stringify(Object.fromEntries(Object.entries(out.massstab).map(([k, v]) => [k, v.cagr])), round));
+  for (const [w, k] of [['usa1000', 'SPY'], ['sp500', 'SPY'], ['ndx', 'QQQ']]) { const c = rows.find((r) => r.welt === w && r.id === 'alle-cap').cagr, x = c - out.massstab[k].cagr; console.log(`STRAT KONTROLLE ${w} ${Math.abs(x) < 0.02 ? 'BESTANDEN' : 'NICHT_BESTANDEN'} ` + JSON.stringify({ nachBoersenwert: c, [k]: out.massstab[k].cagr, abstand: x }, round)); }
   for (const r of rows) console.log('STRAT ERG ' + JSON.stringify({ ...r, monthly: undefined, name: undefined, familie: undefined }, round)); for (const [k, v] of Object.entries(wf)) console.log(`STRAT WAHL ${k} ` + JSON.stringify(v, round)); for (const b of blends) console.log('STRAT MISCHUNG ' + JSON.stringify({ ...b, monthly: undefined }, round));
   log('Katalog fertig');
   }
