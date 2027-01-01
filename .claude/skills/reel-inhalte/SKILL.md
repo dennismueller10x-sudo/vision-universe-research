@@ -59,6 +59,9 @@ Bezahlte Datenlieferanten werden nie genannt: weder im Video noch im eingeblende
      jüngsten Geschäftsjahr; laufende Zahlen aus dem 10-Q dürfen in Stärken/Risiken stehen, mit Zeitraum.
    - **`datenstand`** (Pflicht): Periodenende des jüngsten berücksichtigten 10-Q oder 10-K (JJJJ-MM-TT), z. B. `2026-09-30`.
      Die Warteschlange vergleicht ihn mit den SEC-Meldungen; nur eintragen, was wirklich gelesen wurde.
+   **Abrufe nach außen:** nie Projektname, Nutzername oder E-Mail in Kennung, Adresse oder Inhalt (auch nicht als User-Agent bei der SEC;
+   deren Texte kommen aus dem Workflow unter 4c). Antwortet eine Seite mit 403 oder Bezahlschranke: andere Quelle nehmen, nicht mit
+   anderer Kennung noch einmal versuchen. `original` nur wörtlich aus einer Stelle, nie aus mehreren Abrufen zusammengesetzt.
 4b. **Geschäftsmodell, Burggraben, Zuletzt passiert (Owner 12.12.2026: je Aktie einzeln recherchiert, keine Vorlage je Branche).**
    Gilt für neue Dateien und für den Auftrag „erweitern“ (bestehende Datei: nur diese drei Felder ergänzen, dazu die Stärken
    prüfen, ob sie zum Fall passen; sonst nichts ändern, `stand` auf heute, `datenstand` bleibt).
