@@ -33,7 +33,12 @@ export async function lade(url) {
   const r = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0 (compatible; research-reader/1.0)", Accept: "text/html,application/pdf,*/*" }, signal: AbortSignal.timeout(40000), redirect: "follow" });
   if (!r.ok) throw new Error("HTTP " + r.status);
   const buf = Buffer.from(await r.arrayBuffer()); if (buf.length > 4e7) throw new Error("zu gross");
-  return buf.subarray(0, 5).toString("latin1") === "%PDF-" ? ausPdf(await pdf(buf)) : paragraphs(buf.toString("utf8"));
+  return buf.subarray(0, 5).toString("latin1") === "%PDF-" ? ausPdf(await pdf(buf)) : ohneKi(paragraphs(buf.toString("utf8")));
+}
+/* Investegate stellt der Mitteilung eine KI-Zusammenfassung voran; die ist kein Wortlaut der Firma und damit kein Beleg. */
+export function ohneKi(p) {
+  const a = p.findIndex((x) => /^AI Summary\s*Close/i.test(x)), b = p.findIndex((x, i) => i > a && /^Disclaimer\*/.test(x));
+  return a < 0 ? p : b > a ? [...p.slice(0, a), ...p.slice(b + 1)] : [...p.slice(0, a), ...p.slice(a + 3)];
 }
 export async function firma(c) {
   const docs = [], g = [], fehler = [];

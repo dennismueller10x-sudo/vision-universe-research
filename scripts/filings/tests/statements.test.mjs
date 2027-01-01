@@ -93,3 +93,9 @@ test("gruende: deutsche Mitteilung mit Rückverweis bekommt den Satz davor", asy
   const g = gruende(["Ertragslage", "Der Personalaufwand lag bei 15,1 Mio. €. Der Anstieg ist vor allem auf höhere Löhne und mehr Mitarbeiter zurückzuführen."]);
   assert.equal(g.length, 1); assert.equal(g[0].topic, "costs"); assert.match(g[0].davor, /15,1 Mio/);
 });
+
+test("europa: KI-Zusammenfassung vor der Mitteilung ist kein Beleg", async () => {
+  const { ohneKi } = await import("../europa.mjs");
+  assert.deepEqual(ohneKi(["Titel", "AI SummaryClose", "X", "Erfundener Satz.", "Disclaimer*", "Echte Mitteilung."]), ["Titel", "Echte Mitteilung."]);
+  assert.deepEqual(ohneKi(["Titel", "Text"]), ["Titel", "Text"]);
+});
