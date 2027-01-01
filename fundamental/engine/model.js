@@ -353,6 +353,8 @@
       if (parts[1] === 'auswahlen') { rl.tab = 'auswahlen'; if (/^[a-z0-9-]{3,40}$/.test(parts[2] || '')) rl.row = parts[2]; }
       return rl;
     }
+    /* Zweiteilig wie die Ranglisten: #/baukasten/chart?f=NVDA~AMD&k=revenue.b.k~pe.l (engine/bench.js#parse). */
+    if (t === 'BAUKASTEN') return { view: 'bench', query: h.indexOf('?') >= 0 ? h.slice(h.indexOf('?') + 1) : '' };
     if (t === 'BRANCHEN') return { view: 'home', focus: 'branchen' };
     if (t === 'RANGLISTE') return /^[a-z]{3,20}$/.test(parts[1] || '') ? { view: 'ranking', id: parts[1] } : { view: 'home', focus: 'entdecken' };
     if (t === 'BRANCHE') return /^\d{2}$/.test(parts[1] || '') ? { view: 'industry', id: parts[1] } : { view: 'home', focus: 'entdecken' };
