@@ -243,6 +243,16 @@ jobs:
           PUSH_OWNED_PATHS: quant/data/market/security-master/eligibility.json quant/data/market/security-master/eligibility-reconciliation.json quant/data/market/security-master/eligibility-admissions.json quant/data/market/scale/universe-ELIGIBLE_US_EQUITY.json
         run: |
           set -euo pipefail
+          # Freigabe der Dauerregel (Steuerung 01.01.2027): die Zugaenge des Laufs, die nach der Eignung im Produkt stehen, als
+          # docs/data/security-master/eligibility-expansion-auto-*.json. Der Abgleich der Fundamentalschicht (reconciliation.py)
+          # erkennt einen Zugang nur an einer Freigabe; ohne sie war jeder echte Zugang rot (EIGQ, 30.12.2026). Vor dem Kopieren:
+          # Vorstand = committete Eignung und Produktuniversum.
+          if [ -n "${ELIG_AUTO_ADDED:-}" ]; then
+            node scripts/market/record-auto-expansion.mjs --expansion "$ELIG_AUTO_ADDED" \
+              --prev-eligibility quant/data/market/security-master/eligibility.json \
+              --prev-universe quant/data/market/scale/universe-ELIGIBLE_US_EQUITY.json \
+              --next-universe "$RUNNER_TEMP/elig/scale/universe-ELIGIBLE_US_EQUITY.json" --run "${GITHUB_RUN_ID}" --today "$(date -u +%F)"
+          fi
           cp "$RUNNER_TEMP/elig/out/eligibility.json" "$RUNNER_TEMP/elig/out/eligibility-reconciliation.json" quant/data/market/security-master/
           # Aufnahmen des Laufs (Nacharbeit A, 05./06.12.2026): die Reconciliation haelt nur das letzte Delta; die Aufnahmen
           # erklaeren einen Zuwachs gegen alle Laeufe seit der Vergleichsgeneration. Eine Datei, Laeufe ausserhalb des Fensters
@@ -264,9 +274,9 @@ jobs:
           git config user.name "vision-universe-bot"
           git config user.email "actions@users.noreply.github.com"
           git add $PUSH_OWNED_PATHS
-          # eingefrorene Forschungsreihen und ihre Einfrierliste (Schritt davor) im selben Commit wie die Eignung: die Umfangsfolge
-          # loescht die Reihen erst danach. Nur neue Dateien; Kopien und Listen sind unveraenderlich (kein Neubau nach einem Rebase).
-          for kopie in $(git ls-files --others --exclude-standard -- quant/tests/fixtures/research-series 'docs/data/security-master/eligibility-auto-*.json'); do git add -- "$kopie"; done
+          # eingefrorene Forschungsreihen und ihre Einfrierliste (Schritt davor) sowie die Freigabe der Dauerregel im selben Commit
+          # wie die Eignung: die Umfangsfolge loescht die Reihen erst danach. Nur neue Dateien; Kopien und Listen sind unveraenderlich (kein Neubau nach einem Rebase).
+          for kopie in $(git ls-files --others --exclude-standard -- quant/tests/fixtures/research-series 'docs/data/security-master/eligibility-auto-*.json' 'docs/data/security-master/eligibility-expansion-auto-*.json'); do git add -- "$kopie"; done
           if git diff --cached --quiet; then echo "unveraendert"; exit 0; fi
           git commit -q -m "Produktuniversum: Eignung neu aus dem Security Master (Gate COMMIT)"
           scripts/ci/push-with-retry.sh "${GITHUB_REF_NAME}"
