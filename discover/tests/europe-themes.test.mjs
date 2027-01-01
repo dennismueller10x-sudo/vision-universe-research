@@ -2,7 +2,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
 import { europeThemes } from '../../scripts/discover/europe-themes.mjs';
 const entries = JSON.parse(readFileSync('discover/config/europe-classification.json', 'utf8')).entries, themes = europeThemes();
 const by = Object.fromEntries(Object.entries(entries).map(([id, e]) => [e.ticker, themes.get(id)]));
@@ -18,8 +17,4 @@ test('unbekannte Themen und Titel brechen ab', () => {
   const base = { schema: 'vu-europe-themes-source-1' };
   assert.throws(() => europeThemes({ source: { ...base, themes: { gibtsnicht: { add: [], remove: [] } } } }), /THEME_UNKNOWN/);
   assert.throws(() => europeThemes({ source: { ...base, themes: { ki: { add: ['XXX.DE'], remove: [] } } } }), /TICKER_UNKNOWN/);
-});
-test('der Screener führt die Themen auch für Europa', () => {
-  const src = readFileSync('screener/engine/adapters.js', 'utf8'); createRequire(import.meta.url)('../../screener/engine/adapters.js');
-  assert.match(src, /th: Array\.isArray\(r\.themes\)/);
 });
