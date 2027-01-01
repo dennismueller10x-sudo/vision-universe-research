@@ -28,7 +28,7 @@ const pdf = (buf) => new Promise((ok, no) => { const d = mkdtempSync(join(tmpdir
 /* pdftotext: Leerzeile trennt Absaetze, Zeilen darin gehoeren zusammen. */
 const ausPdf = (t) => t.split(/\n\s*\n|\f/).map((a) => a.replace(/-\n(?=[a-zäöü])/g, "").replace(/\s+/g, " ").trim()).filter(Boolean);
 const naechster = new Map();
-async function lade(url) {
+export async function lade(url) {
   const h = new URL(url).host, t = Math.max(Date.now(), naechster.get(h) || 0); naechster.set(h, t + 1500); if (t > Date.now()) await new Promise((r) => setTimeout(r, t - Date.now()));
   const r = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0 (compatible; research-reader/1.0)", Accept: "text/html,application/pdf,*/*" }, signal: AbortSignal.timeout(40000), redirect: "follow" });
   if (!r.ok) throw new Error("HTTP " + r.status);
@@ -39,7 +39,7 @@ export async function firma(c) {
   const docs = [], g = [], fehler = [];
   for (const q of quellen(c)) { if (g.length >= 12) break;
     try { const p = await lade(q.url), x = gruende(p, { max: 12 }).filter((s) => !g.some((o) => o.s === s.text)); docs.push({ art: "mitteilung", form: q.titel, filed: null, period: c.datenstand, url: q.url, absaetze: p.length });
-      for (const s of x) g.push({ d: docs.length - 1, t: s.topic, k: s.kopf, v: s.davor || undefined, s: s.text }); } catch (e) { fehler.push(String(e.message).slice(0, 60) + " " + q.url); } }
+      for (const s of x) g.push({ d: docs.length - 1, t: s.topic, k: s.kopf, p: s.pfad || undefined, u: s.umfeld || undefined, v: s.davor || undefined, s: s.text }); } catch (e) { fehler.push(String(e.message).slice(0, 60) + " " + q.url); } }
   return { t: c.ticker, ds: c.datenstand, stichtag: c.datenstand, docs, gruende: g, ausfall: fehler.length ? fehler : undefined };
 }
 async function main() {

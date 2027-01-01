@@ -48,7 +48,7 @@ export async function firma(x, get) {
   const sub = JSON.parse(await get(`https://data.sec.gov/submissions/CIK${String(x.cik).padStart(10, "0")}.json`)), w = waehle(sub, x.ds), docs = [], gr = [];
   const nimm = (art, form, filed, period, url, html) => { const paras = paragraphs(html), lage = art === "bericht" ? mdna(paras) : paras, body = lage.length > 15 ? lage : paras;
     const g = gruende(body, art === "bericht" ? { max: 16 } : { max: 8, perTopic: 3 }).filter((s) => !gr.some((o) => o.text === s.text));
-    docs.push({ art, form, filed, period, url, absaetze: body.length }); for (const s of g) gr.push({ d: docs.length - 1, t: s.topic, k: s.kopf, v: s.davor || undefined, s: s.text }); return g.length; };
+    docs.push({ art, form, filed, period, url, absaetze: body.length }); for (const s of g) gr.push({ d: docs.length - 1, t: s.topic, k: s.kopf, p: s.pfad || undefined, u: s.umfeld || undefined, v: s.davor || undefined, s: s.text }); return g.length; };
   const anlagen = async (f, n = 2) => { const base = folder(x.cik, f.accession); return exhibits(await get(`${base}${f.accession}-index.htm`)).slice(0, n).map((a) => ({ type: a.type, url: base + a.file })); };
   if (w.meldung) for (const a of await anlagen(w.meldung)) nimm("mitteilung", "8-K " + a.type, w.meldung.filed, w.stichtag, a.url, await get(a.url));
   if (w.bericht) { const url = folder(x.cik, w.bericht.accession) + w.bericht.doc; nimm("bericht", w.bericht.form, w.bericht.filed, w.bericht.period, url, await get(url)); }

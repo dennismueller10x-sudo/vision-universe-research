@@ -51,7 +51,7 @@ export function mdna(paras) {
   return best;
 }
 
-const ABBR = /(?:\b(?:Inc|Corp|Co|Ltd|vs|No|approx|U\.S|U\.K|e\.g|i\.e|Dr|Mr|Ms|St|Jan|Feb|Aug|Sept|Oct|Nov|Dec)|(?<!&)\b[A-Z])\.$/;
+const ABBR = /(?:\b(?:Inc|Corp|Co|Ltd|vs|No|approx|U\.S|U\.K|e\.g|i\.e|Dr|Mr|Ms|St|Jan|Feb|Aug|Sept|Oct|Nov|Dec|Mio|Mrd|Tsd|rd|ca|bzw|Nr|inkl|exkl)|(?<!&)\b[A-Z])\.$/;
 export function sentences(paragraph) {
   const out = []; let cur = "";
   for (const part of squash(paragraph).split(/(?<=[.!?][”"’)]?)\s+(?=[A-Z“"$•])/)) {
@@ -135,6 +135,7 @@ const MOVE_DE = /(?:stieg\w*|gestiegen\w*|sank\w*|gesunken\w*|erhöh\w*|verringe
 const TOPICS_DE = [["margin", /marge|rohertrag|bruttoergebnis|materialaufwand/i], ["costs", /kosten|aufwand|aufwendungen|personal/i], ["profit", /ergebnis|gewinn|verlust|EBIT|überschuss|fehlbetrag/i], ["cash", /cash ?flow|mittelzufluss|mittelabfluss|verschuld|investition|liquid|vorräte/i], ["revenue", /umsatz|umsätze|erlöse|auftragseingang|absatz|gesamtleistung|prämien|mieterträge|zinsüberschuss|provision/i]];
 const topicDe = (x) => { let hit = null, at = Infinity; for (const [t, re] of TOPICS_DE) { const i = x.search(re); if (i >= 0 && i < at) { at = i; hit = t; } } return hit; };
 const RUECKVERWEIS = /^(?:The|This|These|Such|Both)\b.{0,60}\b(?:increases?|decreases?|declines?|changes?|improvements?|growth|reductions?|variance)\b|^(?:It|They|This|These)\b/;
+const RUECKVERWEIS_DE = /^(?:Der|Die|Das|Dies\w*|Hier\w*|Grund|Ursächlich|Ausschlaggebend|Damit|Dabei|Sie|Er|Es)\b.{0,50}(?:Anstieg|Rückgang|Zuwachs|Verbesserung|Verschlechterung|Veränderung|Erhöhung|Verringerung|Reduzierung|Steigerung|Entwicklung|Abweichung|resultier|ist|sind|war|waren|beruh)/;
 const istKopf = (p) => !/table of contents/i.test(p) && p.length >= 4 && p.length <= 90 && !/[.;,]$/.test(p) && /[A-Za-z]{4}/.test(p) && !/\$|\d{3}|%/.test(p);
 const NUR_LANG = /\b(?:six|nine)[- ]months?\b/i, QUARTAL = /\b(?:three[- ]months?|quarter|thirteen weeks|twelve weeks|twelve months|fiscal (?:year )?20\d\d|year ended)\b/i;
 /* Zahlen der ganzen Firma vor Zahlen einer Sparte. */
@@ -148,9 +149,9 @@ export function verbinde(paras) {
 }
 export function gruende(roh, { max = 14, perTopic = 4 } = {}) {
   const paras = verbinde(roh);
-  const found = []; let kopf = "";
+  const found = []; let kopf = "", pfad = [];
   paras.forEach((p, at) => {
-    if (istKopf(p)) { kopf = p; return; }
+    if (istKopf(p)) { kopf = p; if (/[a-z]{3}/.test(p)) pfad = [...pfad.filter((x) => x !== p.slice(0, 70)), p.slice(0, 70)].slice(-4); return; }
     const ss = sentences(p);
     /* "... was driven by:" - die Gruende stehen als Aufzaehlung darunter; die ersten drei gehoeren dazu. */
     if (/:$/.test(p) && CAUSE.test(ss[ss.length - 1])) {
@@ -159,7 +160,7 @@ export function gruende(roh, { max = 14, perTopic = 4 } = {}) {
     }
     ss.forEach((text, k) => {
       if (text.length < 40 || text.length > 600 || BOILERPLATE.test(text) || !(CAUSE.test(text) && MOVE.test(text)) && !(CAUSE_DE.test(text) && MOVE_DE.test(text))) return;
-      const rueck = RUECKVERWEIS.test(text), davor = rueck && k > 0 ? ss[k - 1].slice(-300) : "";
+      const rueck = RUECKVERWEIS.test(text) || RUECKVERWEIS_DE.test(text), davor = rueck && k > 0 ? ss[k - 1].slice(-300) : "";
       const topic = topicOf(text) || topicOf((kopf + ". " + davor).trim()) || (CAUSE_DE.test(text) ? topicDe(text) || topicDe(kopf + " " + davor) : null); if (!topic || topic === "outlook") return;
       let n = 3 + (NUMBER.test(text + " " + davor) ? 2 : 0) + (/\b(?:primarily|mainly|largely|principally|driven)\b/i.test(text) ? 1 : 0) + (QUARTAL.test(text + davor) ? 1 : 0);
       if (GESAMT.test(text.slice(0, 90)) || (rueck && GESAMT.test(kopf + " " + davor.slice(0, 90)))) n += 1;
@@ -167,7 +168,11 @@ export function gruende(roh, { max = 14, perTopic = 4 } = {}) {
       if (HYPOTHETICAL.test(text)) n -= 3;
       if (NUR_LANG.test(text) && !QUARTAL.test(text)) n -= 2;
       if (text.length > 420) n -= 1;
-      if (n >= 3) found.push({ topic, text, kopf: kopf.slice(0, 90), davor, n, at });
+      if (n >= 3) {
+        /* `pfad`: die letzten Ueberschriften davor, `umfeld`: der Text davor - damit auffaellt, ob eine Sparte gemeint ist. */
+        const i = p.indexOf(text.slice(0, 50)), umfeld = (paras.slice(Math.max(0, at - 3), at).join(" / ").slice(-200) + " / " + (i > 0 ? p.slice(Math.max(0, i - 200), i) : "")).trim();
+        found.push({ topic, text, kopf: kopf.slice(0, 90), pfad: pfad.slice(0, -1).join(" › "), umfeld, davor, n, at });
+      }
     });
   });
   found.sort((a, b) => b.n - a.n || a.at - b.at);

@@ -87,3 +87,9 @@ test("gruende: umgebrochene Druckzeilen werden ein Satz, Ueberschriften bleiben 
   assert.deepEqual(verbinde(z).length, 3);
   assert.equal(gruende(z)[0].text, "Operating income was USD 1.9 billion, down 59%, mainly due to a partial impairment charge of USD 1.9 billion on one asset and higher investments in research.");
 });
+
+test("gruende: deutsche Mitteilung mit Rückverweis bekommt den Satz davor", async () => {
+  const { gruende } = await import("../statements.mjs");
+  const g = gruende(["Ertragslage", "Der Personalaufwand lag bei 15,1 Mio. €. Der Anstieg ist vor allem auf höhere Löhne und mehr Mitarbeiter zurückzuführen."]);
+  assert.equal(g.length, 1); assert.equal(g[0].topic, "costs"); assert.match(g[0].davor, /15,1 Mio/);
+});
