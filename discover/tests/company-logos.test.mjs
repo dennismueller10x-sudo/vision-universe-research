@@ -13,7 +13,8 @@ import {
 import {
   normalizeCik, commonsTitle, namesAgree, namesEqual, collectItems, pickLogo, matchUniverse, checkLicense, safeSymbol,
   entityToItem, matchByName, searchName, namesStrong, licenseCode, cleanAuthor,
-  neueTitel, neueZuerst, watchFortschreiben, europeLogoMembers, sparqlEuropeIds, eigeneDatei, kuratierteCommons
+  neueTitel, neueZuerst, watchFortschreiben, europeLogoMembers, sparqlEuropeIds, eigeneDatei, kuratierteCommons,
+  bildGesperrt, sperreEintragen
 } from "../../scripts/discover/company-logos-lib.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -198,7 +199,7 @@ test("Ausgelieferte Logos: jede Datei belegt, Commons nur mit freier Lizenz", ()
   for (const [sym, c] of Object.entries(credits).filter(([, c]) => c.pending)) {
     assert.ok(!index.files[sym], sym);
     assert.ok(existsSync(join(dir, c.path)), c.path);
-    assert.ok(!(rejects.urls || {})[c.iconUrl] && !(rejects.titles || {})[c.title], "Gesperrtes Bild wartet: " + sym);
+    assert.equal(bildGesperrt(rejects, { url: c.iconUrl, title: c.title, sha1: c.sha1 }), null, "Gesperrtes Bild wartet: " + sym);
   }
   assert.equal(index.count, Object.keys(index.files).length);
   for (const [sym, path] of Object.entries(index.files)) {
@@ -223,7 +224,7 @@ test("Ausgelieferte Logos: jede Datei belegt, Commons nur mit freier Lizenz", ()
       if (c.attributionRequired) assert.ok(c.author, "Urheber fehlt: " + sym);
     }
     assert.ok(!exclusions[sym], "Ausgeschlossener Titel mit Logo: " + sym);
-    assert.ok(!(rejects.urls || {})[c.iconUrl] && !(rejects.titles || {})[c.title], "Gesperrtes Bild ausgeliefert: " + sym);
+    assert.equal(bildGesperrt(rejects, { url: c.iconUrl, title: c.title, sha1: c.sha1 }), null, "Gesperrtes Bild ausgeliefert: " + sym);
   }
   /* Breite Fassung: nur zu einem ausgelieferten Logo, immer PNG, wirklich breit. */
   for (const [sym, r] of Object.entries(index.wide || {})) {
@@ -563,4 +564,46 @@ test("Kuratierte Commons-Dateien: gehen dem Wikidata-Treffer vor, nur Titel des 
   assert.equal(matches.get("AD.AS").via, "KURATIERT");
   assert.equal(reasons.has("AD.AS"), false);
   assert.equal(matches.has("XYZ.DE"), false);
+});
+
+/* Sperre per Bildinhalt (01.01.2027): GSK, JD und GME kamen nach der Sperre
+   mit demselben Bild unter neuer Adresse zurueck. Nachgestellt: das Bild ist
+   unter Adresse A gesperrt, die Website liefert es jetzt unter Adresse B. */
+test("Logo-Sperre: dasselbe Bild unter neuer Adresse bleibt gesperrt (sha1)", async () => {
+  const sharp = await import("sharp").then((m) => m.default).catch(() => null);
+  const { createHash } = await import("node:crypto");
+  let png = Buffer.from("GSK-App-Icon"), png2 = Buffer.from("anderes Bild");
+  if (sharp) {
+    png = (await toPng(await sharp({ create: { width: 180, height: 180, channels: 4, background: "#f36633" } }).png().toBuffer(), sharp, {})).png || png;
+    png2 = (await toPng(await sharp({ create: { width: 180, height: 180, channels: 4, background: "#123456" } }).png().toBuffer(), sharp, {})).png || png2;
+  }
+  const sha1 = (b) => createHash("sha1").update(b).digest("hex");
+  const alt = { source: "WEBSITE", iconUrl: "https://www.gsk.com/apple-touch-icon.png", sha1: sha1(png) };
+  const rejects = sperreEintragen({ urls: {}, titles: {} }, "GSK", alt, "App-Icon");
+  assert.equal(rejects.urls[alt.iconUrl], "GSK: App-Icon");
+  assert.equal(rejects.hashes[alt.sha1], "GSK: App-Icon");
+  /* Neue Adresse, gleicher Inhalt: gesperrt. */
+  assert.equal(bildGesperrt(rejects, { url: "https://www.gsk.com/media/icon-180.png?v=2", sha1: sha1(png) }), "HASH");
+  /* Alte Adresse: weiter gesperrt. Anderes Bild unter neuer Adresse: frei. */
+  assert.equal(bildGesperrt(rejects, { url: alt.iconUrl, sha1: sha1(png2) }), "URL");
+  assert.equal(bildGesperrt(rejects, { url: "https://www.gsk.com/logo.svg", sha1: sha1(png2) }), null);
+  /* Commons: Titel und Datei-sha1 werden gesperrt, eine umbenannte Kopie auch. */
+  const com = sperreEintragen({ urls: {}, titles: {} }, "JD", { source: "WIKIMEDIA_COMMONS", title: "File:JD Logo.svg", sha1: "ab".repeat(20) }, "Produktmarke");
+  assert.equal(bildGesperrt(com, { title: "File:JD.com Logo 2024.svg", sha1: "ab".repeat(20) }), "HASH");
+  /* Alte Sperrdatei ohne hashes-Feld: kein Fehler. */
+  assert.equal(bildGesperrt({ urls: {} }, { url: "x", sha1: "y" }), null);
+});
+
+test("Logo-Sperre: jede Quelle der Pipeline prueft den Bildinhalt, review-logos traegt ihn ein", () => {
+  const src = readFileSync(join(root, "scripts", "discover", "build-company-logos.mjs"), "utf8");
+  /* Website-Kandidaten, Inline-SVG, Commons, kuratierte Adressen, SEC und das letzte Netz vor der Freigabe. */
+  assert.ok((src.match(/hashGesperrt\(/g) || []).length >= 6, "Inhaltspruefung fehlt in einer Quelle");
+  assert.match(src, /Letztes Netz: ein weiterverwendetes oder neu geholtes Bild mit gesperrtem/);
+  const review = readFileSync(join(root, "scripts", "discover", "review-logos.mjs"), "utf8");
+  assert.match(review, /sperreEintragen\(rejects, s, c, grund\)/);
+  const rejects = JSON.parse(readFileSync(join(root, "discover", "config", "logo-rejects.json"), "utf8"));
+  for (const [h, why] of Object.entries(rejects.hashes || {})) {
+    assert.match(h, /^[0-9a-f]{40}$/, "kein sha1: " + h);
+    assert.match(why, /^[A-Z0-9.\-]+: /, h);
+  }
 });

@@ -571,3 +571,27 @@ export function watchFortschreiben({ neu, watch = {}, hatLogo, grund, universe, 
    Praefixvergleich ("MRK.") wuerde bei Europa-Tickern mit Punkt die Datei
    eines anderen Titels loeschen (MRK -> MRK.DE.png, G -> G.MI.png). */
 export const eigeneDatei = (f, sym) => f.slice(0, f.lastIndexOf(".")) === sym;
+
+/* Sperre per Bildinhalt (01.01.2027): Eine Sperre gilt dem BILD, nicht nur
+   seiner Adresse. Sonst kam dasselbe Bild unter neuer URL zurueck (GSK, JD,
+   GME). rejects.hashes haelt den sha1 des aufbereiteten PNG (Website, SEC,
+   kuratiert) bzw. den Commons-sha1 der Originaldatei - jeweils genau den
+   Wert, den credits.json als sha1 fuehrt. */
+export function bildGesperrt(rejects, { url, title, sha1 } = {}) {
+  const r = rejects || {};
+  if (url && (r.urls || {})[url]) return "URL";
+  if (title && (r.titles || {})[title]) return "TITEL";
+  if (sha1 && (r.hashes || {})[sha1]) return "HASH";
+  return null;
+}
+
+/* Sperrvermerk fuer ein Logo aus credits.json: Adresse bzw. Commons-Titel
+   und zusaetzlich der Inhalts-Hash. */
+export function sperreEintragen(rejects, sym, credit, grund) {
+  const text = sym + ": " + grund;
+  rejects.urls ||= {}; rejects.titles ||= {}; rejects.hashes ||= {};
+  if (credit.source === "WIKIMEDIA_COMMONS") rejects.titles[credit.title] = text;
+  else rejects.urls[credit.iconUrl] = text;
+  if (credit.sha1) rejects.hashes[credit.sha1] = text;
+  return rejects;
+}
