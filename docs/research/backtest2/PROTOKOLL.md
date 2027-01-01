@@ -1021,6 +1021,8 @@ Anlass (Owner 01.01.2027: „Ja“ zum Bau des Momentum-Depots, intern). `moment
 
 Am ersten Stichtag sind die 16 Insider-Listen (vier Strategien in vier Welten) leer: Die SEC-Datensätze 2026q2 bis 2026q4 waren unter der
 bekannten Adresse nicht abrufbar (HTTP 404), der Sechs-Monats-Zeitraum ist dadurch nicht gedeckt. 300 Listen sind gefüllt.
+Ursache: Die SEC legt die Dateien ab 2026q2 in einem anderen Ordner ab. Adresse am 01.01.2027 berichtigt, der Stichtag wird vor der
+ersten Eröffnung (04.01.2027) neu gerechnet; beide Prüfsummen bleiben stehen.
 
 ## 5. Ausführung und Veröffentlichung
 

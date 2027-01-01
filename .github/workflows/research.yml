@@ -605,8 +605,9 @@ jobs:
             bis="$(date -u -d '-3 months' +%Y)q$(( ($(date -u -d '-3 months' +%-m) - 1) / 3 + 1 ))"
             for y in $(seq 2010 "${bis%q*}"); do for q in 1 2 3 4; do
               n="${y}q${q}"; if [ "$n" \> "$bis" ]; then continue; fi
+              ordner=structureddata; if [ "$n" \> "2026q1" ]; then ordner=datastandardsinnovation; fi  # SEC hat ab 2026q2 umgelegt
               code=$(curl -sSL --retry 3 --retry-delay 5 -A "$SEC_USER_AGENT" -o "$ev/teil.zip" -w '%{http_code}' \
-                "https://www.sec.gov/files/structureddata/data/insider-transactions-data-sets/${n}_form345.zip" || true)
+                "https://www.sec.gov/files/${ordner}/data/insider-transactions-data-sets/${n}_form345.zip" || true)
               if [ "$code" = "200" ]; then mv "$ev/teil.zip" "$fd/${n}_form345.zip"; else echo "::warning::Insider-Datensatz $n: HTTP $code"; fi
               sleep 0.3
             done; done
@@ -986,8 +987,9 @@ jobs:
           d="$RUNNER_TEMP/form345"; mkdir -p "$d"
           for y in $(seq 2007 2026); do for q in 1 2 3 4; do
             n="${y}q${q}"; if [ "$n" \> "2026q3" ]; then continue; fi
+            ordner=structureddata; if [ "$n" \> "2026q1" ]; then ordner=datastandardsinnovation; fi  # SEC hat ab 2026q2 umgelegt
             code=$(curl -sSL --retry 3 --retry-delay 5 -A "$SEC_USER_AGENT" -o "$d/${n}_form345.zip" -w '%{http_code}' \
-              "https://www.sec.gov/files/structureddata/data/insider-transactions-data-sets/${n}_form345.zip" || true)
+              "https://www.sec.gov/files/${ordner}/data/insider-transactions-data-sets/${n}_form345.zip" || true)
             if [ "$code" != "200" ]; then echo "::warning::Insider-Datensatz $n: HTTP $code"; rm -f "$d/${n}_form345.zip"; fi
             sleep 0.3
           done; done
