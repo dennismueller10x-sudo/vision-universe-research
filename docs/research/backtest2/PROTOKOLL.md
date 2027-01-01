@@ -1017,6 +1017,10 @@ Anlass (Owner 01.01.2027: „Ja“ zum Bau des Momentum-Depots, intern). `moment
 
 | Stichtag | Lauf | Titel | Prüfsumme Momentum | Gesamtprüfsumme (316 Listen) |
 |---|---|---|---|---|
+| 2026-12-31 | 53149095861 | 20 | `c77567c3cbcbb2a9c54792a65a24abe288955c2d1559b1403dcb6bbbb9e93c6f` | `1177462da679f53af4e6f6fdfee9343799c7d7a79e0a8898e2b5fbbd6201de70` |
+
+Am ersten Stichtag sind die 16 Insider-Listen (vier Strategien in vier Welten) leer: Die SEC-Datensätze 2026q2 bis 2026q4 waren unter der
+bekannten Adresse nicht abrufbar (HTTP 404), der Sechs-Monats-Zeitraum ist dadurch nicht gedeckt. 300 Listen sind gefüllt.
 
 ## 5. Ausführung und Veröffentlichung
 
