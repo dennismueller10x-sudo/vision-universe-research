@@ -184,3 +184,12 @@ test("SL24 · Seite: Regler für Branche und Gewicht nur mit passenden Daten; Li
   assert.doesNotMatch(P.mixer(c), /Womit sich/); assert.match(P.mixer(c, true), /Womit sich/); assert.doesNotMatch(P.listing(doc, c), /Gewicht ·/);
   const neu = { ...doc, sectors: L.SECTORS, rows: doc.rows.map((r, i) => [...r, [6, 11, 11][i], 20 + i]) }, html = P.listing(neu, c); assert.match(html, /Finanzen und Immobilien/); assert.match(html, /Gewicht ·/); assert.doesNotMatch(html, /undefined|NaN/); assert.doesNotMatch(P.listing(neu, P.clean({ weights: { momentum: 5 } })), /Gewicht ·/);
 });
+
+test("SL25 · Depot-Röntgen: Eingabe, Anteile, Abdeckung und Klumpen von Hand", () => {
+  const sum = l => l.reduce((a, x) => a + x.w, 0), a = P.parse("aapl 30, msft 10\nbrk.b"); assert.deepEqual(a.map(x => x.ticker), ["AAPL", "MSFT", "BRK.B"]); near(sum(a), 1); near(a[0].w, 30 / 70); near(a[2].w, 30 / 70);
+  near(P.parse("A 12,5% B 37.5")[1].w, 0.75); assert.deepEqual(P.parse("A, B, a").map(x => x.w), [0.5, 0.5]); assert.deepEqual(P.parse(" ,; "), []); assert.deepEqual(P.parse("A 0, B").map(x => x.ticker), ["B"]);
+  const neu = { ...doc, sectors: L.SECTORS, rows: doc.rows.map((r, i) => [...r, [6, 11, 11][i], 20]) }, x = P.xray(neu, P.parse("A 50, B 30, ZZZ 20"));
+  near(x.covered, 0.8); assert.deepEqual(x.missing, ["ZZZ"]); near(x.factors.find(f => f.id === "momentum").value, (50 * 90 + 30 * 10) / 80); near(x.effective, 1 / (0.25 + 0.09 + 0.04)); assert.deepEqual(x.sectors[0][0], "Technik"); near(x.sectors[0][1], 50 / 80);
+  assert.equal(x.factors.find(f => f.id === "dividend").value, null, "unter der Hälfte belegt");
+  const html = P.xrayView(neu, P.parse("A 50, C 30, <IMG 20")); assert.doesNotMatch(html, /<IMG|undefined|NaN|[Kk]aufen|[Ee]mpfehlung/); assert.match(html, /bewertet sie nicht/); assert.match(P.xrayView(neu, P.parse("ZZZ")), /Keine dieser Aktien/); assert.match(P.xrayView(neu, []), /Keine Aktie erkannt/);
+});
