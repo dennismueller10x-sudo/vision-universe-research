@@ -193,3 +193,8 @@ test("SL25 · Depot-Röntgen: Eingabe, Anteile, Abdeckung und Klumpen von Hand",
   assert.equal(x.factors.find(f => f.id === "dividend").value, null, "unter der Hälfte belegt");
   const html = P.xrayView(neu, P.parse("A 50, C 30, <IMG 20")); assert.doesNotMatch(html, /<IMG|undefined|NaN|[Kk]aufen|[Ee]mpfehlung/); assert.match(html, /bewertet sie nicht/); assert.match(P.xrayView(neu, P.parse("ZZZ")), /Keine dieser Aktien/); assert.match(P.xrayView(neu, []), /Keine Aktie erkannt/);
 });
+test("SL26 · Branchenvergleich: dieselben vier Regeln wie die Vorlagen der Seite, vorab festgelegt", () => {
+  assert.deepEqual(Object.values(B.SECTOR_RULES), P.PRESETS.map(p => p[1]));
+  const out = B.sectorCheck(done(B.build(raw(), opt)));
+  assert.equal(out.length, 4); assert.deepEqual(Object.keys(out[0]), ["regel", "ohne", "neutral", "grenze25", "neutralUndGrenze"]); assert.ok(Number.isFinite(out[0].neutral.cagr));
+});
