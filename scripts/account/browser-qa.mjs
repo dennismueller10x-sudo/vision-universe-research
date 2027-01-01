@@ -273,7 +273,7 @@ if (brLocked.includes('nicht eingeschaltet')) check(!brOpen, 'Backtest-Vorschau:
 else {
   check(brOpen, 'Backtest-Vorschau mit Rolle sichtbar');
   const frame = await page.textContent('#br-wrap');
-  check(/keine Prognose/i.test(frame), 'Backtest-Vorschau: Zertifizierungsgrenze sichtbar');
+  check(/keine Prognose/i.test(frame), 'Backtest-Vorschau: Hinweis „keine Prognose“ sichtbar');
   check(!frame.includes('CERTIFIED_STRATEGY') && !/(^|[^n][^i][^c][^h][^t] )zertifizierte? (Strategie|Ergebnis)/i.test(frame), 'Backtest-Vorschau: nichts als zertifiziert bezeichnet');
   await page.selectOption('#br-precomputed', {index: 1}).catch(() => {});
   await page.click('#br-form button[type=submit]').catch(() => {});
