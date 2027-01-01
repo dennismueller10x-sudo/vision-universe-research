@@ -238,7 +238,7 @@ export function loadInputs(a) {
   const bench = loadBenchmarks(), benchEnd = Object.values(bench).map((p) => p.at(-1)[0]).sort()[0];
   const cal = JSON.parse(fs.readFileSync(path.join(ROOT, 'quant/data/market/multi-asset/series/SPY.json'), 'utf8')).points.map((p) => p[0]).filter((d) => d >= '2007-01-01');
   /* latest (Monatslauf): bis zum letzten Monatsschluss des Kalenders, unabhängig vom Stand der Gesamtrendite-Reihen */
-  const end = a.latest ? latestFormation(cal) : [lastCompleteMonthEnd(cal), cal.findLast((d) => d <= benchEnd)].sort()[0];
+  const end = a.latest ? latestFormation(a.bis ? cal.filter((d) => d <= a.bis) : cal) : [lastCompleteMonthEnd(cal), cal.findLast((d) => d <= benchEnd)].sort()[0];
   const { market: m, counts, diagnostics, delistedCik } = loadMarket({ workDir: a.workDir, delistedDir: a.delistedDir, delistedRawDir: a.delistedRawDir, to: end, limit: a.smoke ? 400 : 0, abSprung: !!a.abSprung });
   const secCik = loadBundleIndex(a.fundamentals, a.fundIndex), cache = new Map();
   const bundleOf = (s) => {

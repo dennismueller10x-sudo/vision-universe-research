@@ -68,7 +68,7 @@ on:
         options: [portfolios, strategie-labor, holdout-quant, ema-cluster-dev, ema-cluster-archive, ema-cluster-complete, backtest2-smoke, backtest2, backtest2-survivors, merkmale-smoke, merkmale, merkmale-berichte, merkmale-domino, merkmale-tafel, merkmale-wf-smoke, merkmale-wf, quant-varianten, quant-monitor, merkmale-trader-smoke, merkmale-trader, merkmale-familie-smoke, merkmale-familie, merkmale-ereignis-smoke, merkmale-ereignis, merkmale-traderwf-smoke, merkmale-traderwf, merkmale-rueckkauf-smoke, merkmale-rueckkauf, merkmale-laufen-smoke, merkmale-laufen, merkmale-laufenwf-smoke, merkmale-laufenwf, merkmale-nachlauf-smoke, merkmale-nachlauf, merkmale-ziel20-smoke, merkmale-ziel20, merkmale-grosssuche-smoke, merkmale-grosssuche, merkmale-konzentriert-smoke, merkmale-konzentriert, merkmale-monatslauf-smoke, merkmale-monatslauf, merkmale-quantstufen-smoke, merkmale-quantstufen, merkmale-mom2-smoke, merkmale-mom2-final, merkmale-ki-smoke, merkmale-ki, merkmale-bausteine, merkmale-universen, merkmale-treffer, merkmale-elliott, elliott-depot, elliott-lernrunde, elliott-ki, elliott-ki2, elliott-ki3]
       ema_archive_metadata: {description: 'EMA-Archiv/Vervollstaendigung: Pruefsummen und verschluesselte Dateischluessel, keine Klartextschluessel', required: false, default: '', type: string}
       reviewer_public_key_b64: {description: 'portfolio: Nur holdout-quant: oeffentlicher RSA-Schluessel (PEM, base64 in einer Zeile) der Steuerung', required: false, default: '', type: string}
-      phase: {description: 'labor: dev, test, holdout, qi-smoke oder qi (Studie Qualitaet + Insider); berichte: leer = Pilot, breit, rest, welt, welt-nach:KUERZEL,KUERZEL, neu, luecke, anlagen, ablage, historie, kunden, suche, suche-klein, suche-branche, these, these-folge, these-pool, these-profil, these-voraus, these-kombi, these-kombi-haerte, these-kombi-faelle, these-kombi-laufen, these-kombi-produkt, these-makro, these-breit, these-wenige oder these-mitlauf', required: false, default: dev}
+      phase: {description: 'labor: dev, test, holdout, qi-smoke oder qi (Studie Qualitaet + Insider); berichte: leer = Pilot, breit, rest, welt, welt-nach:KUERZEL,KUERZEL, neu, luecke, anlagen, ablage, historie, kunden, suche, suche-klein, suche-branche, these, these-folge, these-pool, these-profil, these-voraus, these-kombi, these-kombi-haerte, these-kombi-faelle, these-kombi-laufen, these-kombi-produkt, these-makro, these-breit, these-wenige oder these-mitlauf; merkmale-tafel: JJJJ-MM-TT = Vergleichslauf bis zu diesem Monatsschluss', required: false, default: dev}
       max_weeks: {description: 'elliott-register: Hoechstens so viele fehlende Wochen nachholen (1-4)', default: '2'}
       job: {description: 'vorsorge-etf: probe | euprobe | nport | fundamentals', default: probe}
       limit: {description: 'etf-universum: Hoechstzahl neu abgefragter Ticker (0 = alle)', default: '0'}
@@ -587,6 +587,7 @@ jobs:
       - name: Merkmals-Studie rechnen (Ergebnis nur als Artefakt)
         if: startsWith(steps.m.outputs.mode, 'merkmale')
         env:
+          PHASE: ${{ inputs.phase }}
           MODE: ${{ steps.m.outputs.mode }}
         run: |
           set -euo pipefail
@@ -611,13 +612,14 @@ jobs:
           fi
           # Grosse Suche (Owner 27.12.2026, Forschung): Tafel aller Merkmale; Protokoll scripts/research/gross/PROTOKOLL.md. Enthaelt Kursableitungen, nur private Ablage.
           if [ "$MODE" = merkmale-tafel ]; then
+            BIS=""; if [[ "${PHASE:-}" =~ ^20[0-9]{2}-[0-9]{2}-[0-9]{2}$ ]]; then BIS="--bis $PHASE"; fi
             node --max-old-space-size=14336 scripts/research/gross/tafel.mjs --work-dir "$RUNNER_TEMP/canonical-history" \
               --delisted-dir "$DELISTED_DIR" --delisted-raw-dir "$DELISTED_RAW_DIR" --fundamentals "$RUNNER_TEMP/pit-fundamentals" --texte "$RUNNER_TEMP/historie" \
-              --quartale "$RUNNER_TEMP/quartale.json" $([ -d "$RUNNER_TEMP/kunden" ] && echo "--kunden $RUNNER_TEMP/kunden") --out "$RUNNER_TEMP/tafel" | grep '^TAFEL ' | tee "$RUNNER_TEMP/tafel.txt"
+              --quartale "$RUNNER_TEMP/quartale.json" $([ -d "$RUNNER_TEMP/kunden" ] && echo "--kunden $RUNNER_TEMP/kunden") $BIS --out "$RUNNER_TEMP/tafel" | grep '^TAFEL ' | tee "$RUNNER_TEMP/tafel.txt"
             # Zweite Tafel mit allen Titeln, nur fuer die Anzeige des Berichts-Scores (Folgetest T). Scheitert sie, bleibt die erste gueltig.
             node --max-old-space-size=14336 scripts/research/gross/tafel.mjs --breit 1 --fund-index index-breit.json --work-dir "$RUNNER_TEMP/canonical-history" \
               --delisted-dir "$DELISTED_DIR" --delisted-raw-dir "$DELISTED_RAW_DIR" --fundamentals "$RUNNER_TEMP/pit-fundamentals" --texte "$RUNNER_TEMP/historie" \
-              --quartale "$RUNNER_TEMP/quartale-breit.json" $([ -d "$RUNNER_TEMP/kunden" ] && echo "--kunden $RUNNER_TEMP/kunden") --out "$RUNNER_TEMP/tafel-breit" | grep '^TAFEL ' | tee -a "$RUNNER_TEMP/tafel.txt" \
+              --quartale "$RUNNER_TEMP/quartale-breit.json" $([ -d "$RUNNER_TEMP/kunden" ] && echo "--kunden $RUNNER_TEMP/kunden") $BIS --out "$RUNNER_TEMP/tafel-breit" | grep '^TAFEL ' | tee -a "$RUNNER_TEMP/tafel.txt" \
               || { echo "::warning::Breite Tafel fehlt"; rm -rf "$RUNNER_TEMP/tafel-breit"; }
             mkdir -p "$RUNNER_TEMP/backtest2/upload"; cp "$RUNNER_TEMP/tafel.txt" "$RUNNER_TEMP/backtest2/upload/"
             rm -rf "$RUNNER_TEMP/priv" "$RUNNER_TEMP/canonical-history"
