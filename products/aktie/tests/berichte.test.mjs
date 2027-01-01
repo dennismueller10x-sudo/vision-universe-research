@@ -104,6 +104,14 @@ test("Breite Tafel ergaenzt nur Firmen ohne Score und nur nach bestandener Pruef
   assert.deepEqual(ergaenzt(d, b).firmen, { x: 1, y: 2 }); assert.equal(ergaenzt(d, null), d); assert.equal(ergaenzt(d, { ...b, test: { bestanden: false } }), d);
   assert.throws(() => ergaenzt(d, { ...b, stand: "2026-10-30" }), /Stand/);
 });
+test("Nachtrag Y: neuerer Bericht der breiten Tafel zaehlt fuer die Anzeige, Depot bleibt; Massenverlust bricht ab", async () => {
+  const { ergaenzt, genug } = await import("../producer/build-berichte-score.mjs"), k = { schema: "vu-berichts-score-1", stand: "2026-11-30", treiber: ["a"], fakten: ["umsatz"], test: { bestanden: true } };
+  const f = (datum, punkte, mehr = {}) => ({ score: [punkte], berichte: [[datum, datum.slice(0, 7), {}, [0.1]]], depot: [], ...mehr });
+  const d = { ...k, firmen: { alt: f("2013-12-10", 37, { depot: [["2014-01", "2014-05"]], kurs: 0 }), neu: f("2026-10-30", 80), ohne: f("2013-12-10", 50), duke: f("2026-05-05", 51) } };
+  const b = { ...k, breit: true, firmen: { alt: f("2026-09-29", 47, { kurs: 1 }), neu: f("2026-10-30", 20), ohne: f("2026-09-29", null), duke: f("2026-08-04", 99, { berichte: [["2026-08-04", "2026-08", {}, [null]]] }) } }, r = ergaenzt(d, b).firmen;
+  assert.deepEqual([r.alt.score, r.alt.depot, r.alt.kurs], [[47], [["2014-01", "2014-05"]], 0]); assert.deepEqual(r.neu.score, [80]); assert.deepEqual(r.ohne.score, [50]); assert.deepEqual(r.duke.score, [51]);
+  assert.equal(genug(3600, 3669), 3600); assert.equal(genug(10, null), 10); assert.throws(() => genug(1600, 3669), /alter Stand bleibt/);
+});
 
 test("Score-Seite: Firmen mit Jahresberichten zeigen den Umsatz im Jahr, andere im Quartal", () => {
   const x = { ab: "2024-01", score: Array(30).fill(60), wenden: [], neu: [] }, b = (d) => [d, d.slice(0, 7), { umsatz: 5 }, [0.1]];
