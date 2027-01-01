@@ -25,6 +25,7 @@
   }
   function define(def) {
     DEF = def;
+    if (def.look) document.documentElement.classList.add(def.look);   // 'neu' = App-Design seit 16.11.2026 (kit.css)
     $('kick').textContent = def.kicker || '';
     $('finKick').textContent = def.finKick || 'App';
     $('finSub').textContent = def.finSub || '';
