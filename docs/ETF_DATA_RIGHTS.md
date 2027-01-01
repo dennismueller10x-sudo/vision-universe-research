@@ -90,6 +90,9 @@ nicht nur, ob ein Abruf technisch möglich ist, sondern ob **Anzeige (Redisplay)
    WisdomTree und Fidelity bleiben ausgenommen. Genutzt: L&G und First Trust (öffentliche Preisdateien), Deka nur der
    Anteilspreis der Fondsseite (der Dialog verlangt die Zustimmung zu Nutzungsbedingungen und wird nicht bestätigt).
    UBS derzeit nicht (HTTP 403 beim Probeabruf).
+   Ergänzung 01.01.2027 (Owner-Auftrag „andere Lösung ohne Anfrage“): Für gesperrte Anbieter zeigt die ETF-Welt Ersatzlisten aus bereits
+   erlaubten Quellen (SEC N-PORT, gemeinfrei; Listen anderer ETFs auf denselben Index), immer mit Hinweis. Das FCA-Meldearchiv
+   (data.fca.org.uk) wurde geprüft und wird nicht genutzt: Seine robots.txt schließt Claude-Abrufe aus.
 6. **ESMA FIRDS** (Finanzinstrumente-Referenzdaten, `registers.esma.europa.eu`, Datei FULINS_C): öffentlich
    und frei. Quelle des ETF-Universums der ETF-Welt (`scripts/vorsorge/ucits-universe.mjs`): ISIN, Name,
    CFI, Emittenten-LEI und die Handelsplätze (HAMN = LS Exchange/Trade Republic, MUND = gettex/Scalable,
