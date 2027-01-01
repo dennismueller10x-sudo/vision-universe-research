@@ -49,11 +49,11 @@ export async function firma(x, get) {
   const nimm = (art, form, filed, period, url, html) => { const paras = paragraphs(html), lage = art === "bericht" ? mdna(paras) : paras, body = lage.length > 15 ? lage : paras;
     const g = gruende(body, art === "bericht" ? { max: 16 } : { max: 8, perTopic: 3 }).filter((s) => !gr.some((o) => o.text === s.text));
     docs.push({ art, form, filed, period, url, absaetze: body.length }); for (const s of g) gr.push({ d: docs.length - 1, t: s.topic, k: s.kopf, v: s.davor || undefined, s: s.text }); return g.length; };
-  const anlagen = async (f) => { const base = folder(x.cik, f.accession); return exhibits(await get(`${base}${f.accession}-index.htm`)).slice(0, 2).map((a) => ({ type: a.type, url: base + a.file })); };
+  const anlagen = async (f, n = 2) => { const base = folder(x.cik, f.accession); return exhibits(await get(`${base}${f.accession}-index.htm`)).slice(0, n).map((a) => ({ type: a.type, url: base + a.file })); };
   if (w.meldung) for (const a of await anlagen(w.meldung)) nimm("mitteilung", "8-K " + a.type, w.meldung.filed, w.stichtag, a.url, await get(a.url));
   if (w.bericht) { const url = folder(x.cik, w.bericht.accession) + w.bericht.doc; nimm("bericht", w.bericht.form, w.bericht.filed, w.bericht.period, url, await get(url)); }
   for (const f of w.sechs) { if (gr.length >= 12) break;
-    let l = await anlagen(f); if (!l.length) l = [{ type: "", url: folder(x.cik, f.accession) + f.doc }];
+    let l = await anlagen(f, 4); if (!l.length) l = [{ type: "", url: folder(x.cik, f.accession) + f.doc }];
     for (const a of l) { const html = await get(a.url); if (html.length < 8000 || !ERGEBNIS.test(html)) continue; nimm("mitteilung", ("6-K " + a.type).trim(), f.filed, f.period, a.url, html); } }
   return { t: x.t, ds: x.ds, stichtag: w.stichtag, neuer: w.neuer || undefined, docs, gruende: gr };
 }

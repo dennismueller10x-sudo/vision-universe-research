@@ -80,3 +80,10 @@ test("stories: Bericht zum Datenstand, neuere Zahlen werden gemeldet", async () 
   assert.equal(waehle(sub([["10-Q", "2026-12-20", "2026-11-30"], ["10-Q", "2026-09-20", "2026-08-31"]]), "2026-08-31").neuer, "10-Q 2026-11-30");
   assert.equal(waehle(sub([["8-K", "2026-12-18", "2026-12-18", "2.02"], ["10-Q", "2026-09-28", "2026-08-31"]]), "2026-08-31").neuer, "8-K 2026-12-18");
 });
+
+test("gruende: umgebrochene Druckzeilen werden ein Satz, Ueberschriften bleiben getrennt", async () => {
+  const { gruende, verbinde } = await import("../statements.mjs");
+  const z = ["Operating income", "Operating income was USD 1.9 billion, down 59%, mainly due to a partial", "impairment charge of USD 1.9 billion on one asset and higher", "investments in research.", "Net income"];
+  assert.deepEqual(verbinde(z).length, 3);
+  assert.equal(gruende(z)[0].text, "Operating income was USD 1.9 billion, down 59%, mainly due to a partial impairment charge of USD 1.9 billion on one asset and higher investments in research.");
+});

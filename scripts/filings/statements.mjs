@@ -134,7 +134,15 @@ const istKopf = (p) => !/table of contents/i.test(p) && p.length >= 4 && p.lengt
 const NUR_LANG = /\b(?:six|nine)[- ]months?\b/i, QUARTAL = /\b(?:three[- ]months?|quarter|thirteen weeks|twelve weeks|twelve months|fiscal (?:year )?20\d\d|year ended)\b/i;
 /* Zahlen der ganzen Firma vor Zahlen einer Sparte. */
 const GESAMT = /\b(?:total (?:net )?(?:revenues?|sales)|net (?:sales|revenues?|income|loss|interest income)|revenues? (?:increased|decreased|was|were)|gross (?:profit|margin)|operating (?:income|loss|profit)|research and development|provision for credit losses|cash (?:used in|provided by) operating)\b/i;
-export function gruende(paras, { max = 14, perTopic = 4 } = {}) {
+/* Mitteilungen aus PDF (vor allem 6-K) brechen jeden Satz nach der Druckzeile um: Zeile ohne Satzende + Zeile, die klein oder mit einer
+   Zahl weitergeht = ein Absatz. */
+export function verbinde(paras) {
+  const out = []; for (const p of paras) { const v = out[out.length - 1];
+    if (v && v.length > 30 && v.length < 1500 && !/[.:;!?][”"’)]?$/.test(v) && /^(?:[a-z(]|\$?\d|[A-Z][\w’'.,-]* [a-z])/.test(p) && /[a-z]{3}/.test(p) && p.length > 12 && / [a-z]{2,} /.test(v)) out[out.length - 1] = v + " " + p; else out.push(p); }
+  return out;
+}
+export function gruende(roh, { max = 14, perTopic = 4 } = {}) {
+  const paras = verbinde(roh);
   const found = []; let kopf = "";
   paras.forEach((p, at) => {
     if (istKopf(p)) { kopf = p; return; }
