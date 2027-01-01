@@ -127,6 +127,19 @@ In jeder Kennzahl-Detailansicht mit Verlauf (alle außer PEG) blendet „+ Kennz
 
 Farben je Platz der Auswahl (`--fu-m0` … `--fu-m3`, hell und dunkel getrennt gestuft und auf Farbsehschwächen geprüft); eine entfernte Kennzahl färbt die übrigen nicht um. „Alle Werte im Vergleich“ zeigt die Tabelle mit Grund je Lücke; „Vergrößern“ öffnet das Diagramm im Dialog.
 
+## Chart-Baukasten (Konzept, Stand 01.01.2027, noch nicht gebaut)
+
+Auftrag des Owners: mehrere Aktien, mehrere Kennzahlen und den Aktienkurs in einem großen Schaubild selbst zusammenstellen (Vorbild Fiscal.ai, aktien.guide). Heute geht entweder eine Firma mit bis zu vier Kennzahlen oder eine Kennzahl mit bis zu vier Firmen; der Kurs lässt sich nicht einblenden. Ein klickbarer Entwurf mit echten Zahlen liegt dem Owner vor.
+
+- **Ort:** eigene Ansicht `#/baukasten`, Eintrag im Menü Fundamental, Knopf „Im Baukasten öffnen“ an jeder Kennzahl. Die Auswahl steht vollständig in der Adresse.
+- **Umfang:** bis vier Firmen mal bis vier Kennzahlen. Je Kennzahl ein Feld, alle Felder auf einer Zeitachse mit gemeinsamem Ablesen. Der Kurs liegt zuschaltbar hinter jedem Feld oder ist ein eigenes Feld.
+- **Ein Schaubild:** alle Reihen als Index ab dem ersten Zeitraum, in dem alle Berichtszahlen positiv sind. Wachstumsraten nehmen nicht teil (wie `compare.js#indexed`).
+- **Zeitachse nach Kalender:** Ein Geschäftsjahr steht in dem Kalenderjahr, in dem seine Mitte liegt (NVIDIA GJ 2026 bis 25.01.2026 und Broadcom GJ 2025 bis 02.11.2025 gehören zu 2025). Der heutige Firmenvergleich paart nach GJ-Nummer und stellt damit Zeiträume nebeneinander, die bis zu elf Monate auseinanderliegen. Bewertung steht am Kursdatum nach dem Jahresbericht.
+- **Kurs:** Wochenreihe `discover-series-long`. Eine Firma in Dollar, mehrere als Index ab dem ersten gemeinsamen Datum; eigene Skala rechts mit Hinweis.
+- **Farbe = Firma** (bleibt beim Entfernen anderer), Form = Art der Zahl. Keine neue Kennzahlenrechnung: alle Werte unverändert aus `catalog.js#seriesOf`.
+- **Stufen:** 1. Ansicht mit Vorlagen und Link (vorhandene Daten genügen). 2. „Meine Charts“ im Konto, Bild-Download, Reports. 3. mehr als 8 Quartale, fortlaufendes KGV, Europa, Index als Vergleichslinie (braucht erweiterte Datenläufe).
+- **Offen (Owner):** frei oder Pro. Vorschlag: frei, Speichern mit kostenlosem Konto.
+
 ## Vergleich ohne Wertung
 
 Lage = „höher als x % der Gruppe“ (Anteil mit niedrigerem Wert). Ein höheres KGV oder ein höherer Verschuldungsgrad ist nicht „besser“; deshalb gibt es im Unternehmensvergleich keinen Platz und keine Farbe für gut oder schlecht. Ranglisten der Startseite sortieren eine Kennzahl mit sichtbarer Regel – sie sind getrennt von jeder Einordnung und keine Empfehlung.
