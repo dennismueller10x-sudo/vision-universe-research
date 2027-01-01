@@ -91,12 +91,12 @@ async function main() {
     zulieferer = new Map([...firmen].map(([cik, v]) => [cik, v.zeilen.map((z) => ({ e: z.e, k: kunden(z.k, V, cik) }))]));
   }
   /* Der letzte Monatsschluss kommt mit, auch wenn seine Renditen noch offen sind (Mitlauf, kombi.mjs --mitlauf). */
-  a.latest = true; const { m, bench, diagnostics, bundleOf, cikOf } = loadInputs(a), titel = new Map();
+  a.latest = true; a.fundIndex = arg("fund-index") || "index.json"; a.abSprung = process.argv.includes("--breit"); a.bis = arg("bis"); /* Vergleichslauf zu einem frueheren Monatsschluss */ const { m, bench, diagnostics, bundleOf, cikOf } = loadInputs(a), titel = new Map();
   for (let s = 0; s < m.S; s++) { const c = cikOf(s); if (c) (titel.get(c) || titel.set(c, []).get(c)).push(s); }
   /* --breit: alle Titel ab 1 Dollar, nur fuer die Anzeige des Berichts-Scores (PROTOKOLL.md, Folgetest T). Die Tafel der Studien bleibt bei Rang 1 bis 2.000. */
   const breit = process.argv.includes("--breit"), t = tafel(m, bundleOf, cikOf, { texte, quartale, zulieferer, titelOf: (c) => titel.get(c), bench, ...(breit ? { universe: BREIT } : {}) }); t.meta.breit = breit; if (breit && quartale.gruppe) t.meta.gruppe = m.ids.map((_, i) => quartale.gruppe[cikOf(i)] || null); t.meta.datenstand = diagnostics.dataFingerprint;
   /* Branche (SIC der SEC, heutiger bzw. letzter Stand) je Titel in der Reihenfolge von meta.ids. */
-  const F = JSON.parse(fs.readFileSync(path.join(a.fundamentals, "index.json"), "utf8")).issuers; t.meta.sic = m.ids.map((_, i) => F[cikOf(i)]?.sic || null);
+  const F = JSON.parse(fs.readFileSync(path.join(a.fundamentals, a.fundIndex), "utf8")).issuers; t.meta.sic = m.ids.map((_, i) => F[cikOf(i)]?.sic || null);
   if (t.meta.sic.filter(Boolean).length < 0.7 * m.S) throw new Error("Zu wenige Titel mit Branche: " + t.meta.sic.filter(Boolean).length + " von " + m.S);
   schreiben(a.out, t);
   const deckung = Object.fromEntries(t.meta.spalten.map((k, j) => { let n = 0; for (let r = 0; r < t.meta.N; r++) if (t.P[r * t.meta.K + j] === t.P[r * t.meta.K + j]) n++; return [k, +(n / t.meta.N).toFixed(2)]; }));
