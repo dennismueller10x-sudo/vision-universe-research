@@ -224,10 +224,10 @@ function withName(sec, j) {
      "Verdacht" war, ist mit dem Namen "... Warrants (2027)" belegt. */
   const bestaetigt = c.classificationStatus === "CLASSIFIED" && j.classificationStatus !== "CLASSIFIED";
   if (c.instrumentType === j.instrumentType && !bestaetigt) return j;
-  /* Die Form aus dem Tickerkennzeichen (-P-, W, U, R) steht ueber der Art
+  /* Die Form aus dem Tickerkennzeichen (-P-, W, U, R, V) steht ueber der Art
      des Emittenten im Namen: "CDR-P-B Cedar Realty Trust" bleibt ein
      Vorzugspapier, kein Trust. */
-  const FORM = ["PREFERRED", "WARRANT", "UNIT", "RIGHT"];
+  const FORM = ["PREFERRED", "WARRANT", "UNIT", "RIGHT", "WHEN_ISSUED"];
   if (FORM.includes(j.instrumentType) && !FORM.includes(c.instrumentType) && c.instrumentType !== "TEST_SECURITY") return j;
   const k = j.instrumentType + "->" + c.instrumentType + (bestaetigt ? " (bestaetigt)" : "");
   nameReclassified[k] = (nameReclassified[k] || 0) + 1;
