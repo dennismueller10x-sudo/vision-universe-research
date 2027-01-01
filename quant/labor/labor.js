@@ -35,26 +35,27 @@
     ["Günstig und solide", { value: 8, quality: 5, risk: 3 }],
     ["Dividende", { dividend: 8, quality: 4, risk: 4 }]
   ];
-  /* Unsere fünf Quant-Profile als feste Vorlagen: dieselben Faktorfamilien, gleich gewichtet, 25 Aktien, monatlich
-     (scripts/quant/portfolio/model-depots.cjs#PROFILES; Test SL14 vergleicht). Ohne die Branchengrenze der Musterdepots. */
+  /* Unsere fünf Quant-Profile als feste Vorlagen: dieselben Faktorfamilien, gleich gewichtet, 25 Aktien, monatlich,
+     höchstens 25 % je Branche, ruhigere Aktien höher gewichtet (scripts/quant/portfolio/model-depots.cjs#PROFILES; Test SL14 vergleicht). */
   var HOUSE = [
     ["quality-compounder", "Quality Compounder", ["quality", "profitability", "risk", "growth"]],
     ["momentum-leader", "Momentum Leader", ["momentum", "growth", "risk"]],
     ["garp", "GARP", ["growth", "value", "quality"]],
     ["defensive-quality", "Defensive Quality", ["risk", "quality", "profitability", "momentum"]],
     ["value-momentum", "Value Momentum", ["value", "momentum", "quality"]]
-  ].map(function (h) { var w = {}; h[2].forEach(function (f) { w[f] = 5; }); return { id: h[0], name: h[1], config: { weights: w, n: 25, every: 1, universe: 1500 } }; });
+  ].map(function (h) { var w = {}; h[2].forEach(function (f) { w[f] = 5; }); return { id: h[0], name: h[1], config: { weights: w, n: 25, every: 1, universe: 1500, maxSector: 25, weighting: "risk" } }; });
   var EVERY = { 1: "monatlich", 3: "alle 3 Monate", 6: "alle 6 Monate", 12: "jährlich" };
   function esc(s) { return U ? U.esc(s) : String(s == null ? "" : s); }
   function dDe(d) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(d || "")); return m ? m[3] + "." + m[2] + "." + m[1] : "–"; }
   function pct(v, sign) { if (typeof v !== "number" || !isFinite(v)) return "–"; var x = v * 100; return (x < -0.049 ? "−" : sign && x > 0.049 ? "+" : "") + Math.abs(x).toLocaleString("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " %"; }
 
   /* ---------------------------------------------------------------- Modell (rein, testbar) */
-  function fresh() { return { weights: Object.assign({}, PRESETS[0][1]), n: 20, every: 3, universe: 1000 }; }
+  function fresh() { return { weights: Object.assign({}, PRESETS[0][1]), n: 20, every: 3, universe: 1000, neutral: 0, maxSector: 0, weighting: "equal" }; }
   function clean(c) {
     var d = fresh(), w = {}; c = c || {};
     FACTORS.forEach(function (f) { var v = Math.round(Number(c.weights && c.weights[f[0]])); if (v > 0) w[f[0]] = Math.min(STEP, v); });
-    return { weights: w, n: L.SIZES.indexOf(c.n) >= 0 ? c.n : d.n, every: L.EVERY.indexOf(c.every) >= 0 ? c.every : d.every, universe: L.UNIVERSES.indexOf(c.universe) >= 0 ? c.universe : d.universe, from: /^(19|20)\d\d-01-01$/.test(c.from || "") ? c.from : null };
+    return { weights: w, n: L.SIZES.indexOf(c.n) >= 0 ? c.n : d.n, every: L.EVERY.indexOf(c.every) >= 0 ? c.every : d.every, universe: L.UNIVERSES.indexOf(c.universe) >= 0 ? c.universe : d.universe,
+      neutral: c.neutral ? 1 : 0, maxSector: L.CAPS.indexOf(c.maxSector) >= 0 ? c.maxSector : 0, weighting: L.WEIGHTINGS.indexOf(c.weighting) >= 0 ? c.weighting : "equal", from: /^(19|20)\d\d-01-01$/.test(c.from || "") ? c.from : null };
   }
   /* Übergabe aus dem Screener: #f=momentum.value&von=screener. Nur bekannte Faktoren, gleich gewichtet. */
   function fromHash(hash) {
@@ -67,13 +68,21 @@
     var w = L.normalize(c.weights, doc.factors), out = [];
     if (!w) return out;
     var at = {}; doc.factors.forEach(function (f, i) { at[f] = i; });
-    doc.rows.slice(0, c.universe).forEach(function (r, i) { var s = L.score(w, function (f) { return r[3][at[f]]; }); if (s !== null) out.push({ ticker: r[0], name: r[1], score: s, order: i, ranks: r[3] }); });
-    return out.sort(function (a, b) { return b.score - a.score || a.order - b.order; });
+    doc.rows.slice(0, c.universe).forEach(function (r, i) { var s = L.score(w, function (f) { return r[3][at[f]]; }); if (s !== null) out.push({ ticker: r[0], name: r[1], score: s, order: i, ranks: r[3], cap: r[2], sector: r[4] || 0, vol: r[5] || null }); });
+    return out;
   }
+  /* Branche und Schwankung stehen erst ab dem Datenlauf mit Strategie-Labor 1.2 in der Datei. */
+  function extras(doc) { return Array.isArray(doc.sectors); }
+  /* Die n Aktien der Regel mit Gewicht, in der Reihenfolge der Regel. */
+  function choose(doc, c) {
+    var x = extras(doc) ? c : Object.assign({}, c, { neutral: 0, maxSector: 0, weighting: "equal" }), list = L.choose(rank(doc, x), x), w = L.weigh(list, x.weighting);
+    return list.map(function (r, i) { r.weight = w[i]; return r; });
+  }
+  function bySector(list) { var o = {}; list.forEach(function (r) { o[r.sector] = (o[r.sector] || 0) + r.weight; }); return Object.keys(o).map(function (k) { return [L.SECTORS[k][1], o[k]]; }).sort(function (a, b) { return b[1] - a[1]; }); }
   function addMonths(d, n) { var y = Number(d.slice(0, 4)), m = Number(d.slice(5, 7)) - 1 + n, last; y += Math.floor(m / 12); m = ((m % 12) + 12) % 12; last = new Date(Date.UTC(y, m + 1, 0)).getUTCDate(); return y + "-" + String(m + 1).padStart(2, "0") + "-" + String(Math.min(last, Number(d.slice(8, 10)))).padStart(2, "0"); }
   /* Was die Regel seit dem gespeicherten Stand ändert. due = der gewählte Abstand ist um. */
   function follow(s, doc) {
-    var now = rank(doc, s.config).slice(0, s.config.n).map(function (r) { return r.ticker; }), next = addMonths(s.stand.asOf, s.config.every);
+    var now = choose(doc, clean(s.config)).map(function (r) { return r.ticker; }), next = addMonths(s.stand.asOf, s.config.every);
     return { next: next, due: doc.asOf >= next, inn: now.filter(function (t) { return s.stand.tickers.indexOf(t) < 0; }), out: s.stand.tickers.filter(function (t) { return now.indexOf(t) < 0; }), now: now };
   }
   function validate(doc) { return doc && doc.schemaVersion === "strategy-lab-current-1.0.0" && doc.recommendation === false && Array.isArray(doc.rows) && doc.rows.length ? null : "SCHEMA"; }
@@ -85,7 +94,7 @@
       add: function (name, config, doc) {
         var v = read(); if (v.length >= MAX) return null;
         var s = { id: "s" + Date.now().toString(36) + v.length, name: String(name).trim().slice(0, 60) || "Meine Strategie", config: clean(config), since: doc.asOf, log: [] };
-        s.stand = { asOf: doc.asOf, tickers: rank(doc, s.config).slice(0, s.config.n).map(function (r) { return r.ticker; }) };
+        s.stand = { asOf: doc.asOf, tickers: choose(doc, s.config).map(function (r) { return r.ticker; }) };
         v.unshift(s); return write(v) ? s : null;
       },
       advance: function (id, doc) {
@@ -99,6 +108,8 @@
     var list = [["Ohne Kosten", "Gebühren, Spread und Slippage weggelassen", { costs: false }]];
     if (p.head.includesDelisted) list.push(["Nur Aktien, die es heute noch gibt", "So rechnen viele Werkzeuge: Pleiten und Übernahmen fehlen", { survivorsOnly: true }]);
     [5, 50].forEach(function (n) { if (n !== c.n) list.push(["Mit " + n + " Aktien", n < c.n ? "Weniger Aktien: einzelne Treffer und Ausfälle zählen mehr" : "Mehr Aktien: einzelne Treffer zählen weniger", { n: n }]); });
+    if (p.extras) list.push(c.neutral ? ["Ohne Branchen-Ausgleich", "Rang im ganzen Markt statt in der eigenen Branche", { neutral: 0 }] : ["Mit Branchen-Ausgleich", "Jede Aktie misst sich zuerst mit ihrer eigenen Branche", { neutral: 1 }]);
+    if (c.weighting && c.weighting !== "equal") list.push(["Alle Aktien gleich gewichtet", "Zeigt, was die Gewichtung beiträgt", { weighting: "equal" }]);
     list.push([c.every === 1 ? "Jährlich statt monatlich umschichten" : "Monatlich umschichten", "Zeigt, ob das Ergebnis am Rhythmus hängt", { every: c.every === 1 ? 12 : 1 }]);
     return list.map(function (x) { var s = r(x[2]); return { title: x[0], why: x[1], cagr: s && s.cagr, maxDrawdown: s && s.maxDrawdown }; });
   }
@@ -110,21 +121,32 @@
 
   /* ---------------------------------------------------------------- Ansicht */
   function seg(name, items, active, label) { return '<div class="sl-f"><span class="vu-sm">' + esc(label) + "</span>" + '<div class="vu-seg" role="group" aria-label="' + esc(label) + '">' + items.map(function (x) { return '<button type="button" data-set="' + name + '" data-v="' + x[0] + '" aria-pressed="' + (x[0] === active) + '">' + esc(x[1]) + "</button>"; }).join("") + "</div></div>"; }
-  function mixer(c) {
+  function mixer(c, more) {
     var sh = shares(c.weights);
     return '<section class="sl-sec vu-box"><div class="sl-pre" role="group" aria-label="Vorlagen">' + PRESETS.map(function (p, i) { return '<button type="button" class="vu-chip" data-preset="' + i + '">' + esc(p[0]) + "</button>"; }).join("") + '</div><p class="vu-sm sl-ph"><b>Unsere Quant-Profile</b></p><div class="sl-pre" role="group" aria-label="Unsere Quant-Profile">' + HOUSE.map(function (h) { return '<button type="button" class="vu-chip" data-house="' + h.id + '">' + esc(h.name) + "</button>"; }).join("") + "</div>" +
       FACTORS.map(function (f) { var v = c.weights[f[0]] || 0; return '<div class="sl-s"><label for="sl-' + f[0] + '"><b>' + esc(f[1]) + '</b><output id="sl-o-' + f[0] + '" for="sl-' + f[0] + '">' + Math.round((sh[f[0]] || 0) * 100) + ' %</output><span class="vu-xs vu-mu">' + esc(f[2]) + '</span></label><input type="range" id="sl-' + f[0] + '" data-f="' + f[0] + '" min="0" max="' + STEP + '" step="1" value="' + v + '" aria-valuetext="' + v + ' von 10"></div>'; }).join("") +
       seg("universe", L.UNIVERSES.map(function (n) { return [n, n.toLocaleString("de-DE")]; }), c.universe, "Auswahl aus den größten US-Firmen") +
       seg("n", L.SIZES.map(function (n) { return [n, String(n)]; }), c.n, "Anzahl Aktien") +
-      seg("every", L.EVERY.map(function (n) { return [n, { 1: "Monat", 3: "3 Monate", 6: "6 Monate", 12: "Jahr" }[n]]; }), c.every, "Neu sortieren nach") + "</section>";
+      seg("every", L.EVERY.map(function (n) { return [n, { 1: "Monat", 3: "3 Monate", 6: "6 Monate", 12: "Jahr" }[n]]; }), c.every, "Neu sortieren nach") +
+      (more ? '<div class="sl-more"><h3>Branchen und Gewichtung</h3>' +
+        seg("neutral", [[0, "Ganzer Markt"], [1, "Eigene Branche"]], c.neutral, "Womit sich eine Aktie misst") +
+        '<p class="vu-xs vu-mu">„Eigene Branche“ verhindert, dass eine einzelne Branche die Liste füllt, nur weil sie insgesamt günstiger oder ruhiger ist.</p>' +
+        seg("maxSector", [[0, "Ohne Grenze"], [40, "40 %"], [25, "25 %"]], c.maxSector, "Höchstanteil der Aktien je Branche") +
+        seg("weighting", [["equal", "Gleich"], ["size", "Firmengröße"], ["risk", "Ruhige höher"]], c.weighting, "Gewicht im Rechenmodell") +
+        '<p class="vu-xs vu-mu">Bei „Firmengröße“ und „Ruhige höher“ bekommt eine Aktie höchstens 10 %, bei weniger als 20 Aktien höchstens das Doppelte des gleichen Anteils.</p></div>' : "") + "</section>";
+  }
+  /* Aufteilung der Auswahl nach Branchen (Gewicht). */
+  function split(top) {
+    var b = bySector(top), max = b.length ? b[0][1] : 1;
+    return '<div class="sl-q" role="group" aria-label="Aufteilung nach Branchen">' + b.map(function (x) { return '<div class="sl-q__r"><span>' + esc(x[0]) + '</span><i style="width:' + Math.max(1, Math.round(x[1] / max * 100)) + '%"></i><b class="vu-num">' + Math.round(x[1] * 100) + " %</b></div>"; }).join("") + "</div>";
   }
   function listing(doc, c) {
-    var all = rank(doc, c), top = all.slice(0, c.n), sh = shares(c.weights), names = FACTORS.filter(function (f) { return sh[f[0]]; });
+    var all = rank(doc, c), top = choose(doc, c), more = extras(doc), neutral = more && c.neutral, sh = shares(c.weights), names = FACTORS.filter(function (f) { return sh[f[0]]; });
     if (!names.length) return U.blank("Stelle mindestens einen Regler über null.", { verdict: false });
-    return '<div class="vu-sect"><h2>Rang nach deiner Regel</h2><span class="vu-xs vu-mu">' + top.length + " von " + all.length.toLocaleString("de-DE") + '</span></div><ol class="sl-list">' + top.map(function (r, i) {
+    return '<div class="vu-sect"><h2>Rang nach deiner Regel</h2><span class="vu-xs vu-mu">' + top.length + " von " + all.length.toLocaleString("de-DE") + '</span></div>' + (more ? split(top) : "") + '<ol class="sl-list">' + top.map(function (r, i) {
       var parts = names.map(function (f) { var v = r.ranks[doc.factors.indexOf(f[0])]; return f[1] + " " + (v === null ? "–" : Math.round(v)); }).join(" · ");
-      return '<li><a class="sl-r" href="/aktie/#/' + encodeURIComponent(r.ticker) + '" data-vu-stock="' + esc(r.ticker) + '" data-vu-stock-name="' + esc(r.name) + '"><span class="sl-r__n">' + (i + 1) + "</span>" + U.logo(r.ticker) + '<span class="sl-r__t"><b>' + esc(r.name) + '</b><span class="vu-xs vu-mu">' + esc(parts) + '</span></span><b class="sl-r__s vu-num">' + Math.round(r.score) + "</b></a></li>";
-    }).join("") + "</ol>" + '<p class="vu-xs vu-mu">Rang 0 bis 100 im Vergleich aller ausgewählten Firmen; 100 heißt: am meisten von dem, was du gewichtet hast. Fehlt ein Wert, zählen die übrigen Faktoren, solange sie mindestens 60 % des Gewichts tragen.</p>' + (U.legal("ranking") || "");
+      return '<li><a class="sl-r" href="/aktie/#/' + encodeURIComponent(r.ticker) + '" data-vu-stock="' + esc(r.ticker) + '" data-vu-stock-name="' + esc(r.name) + '"><span class="sl-r__n">' + (i + 1) + "</span>" + U.logo(r.ticker) + '<span class="sl-r__t"><b>' + esc(r.name) + '</b><span class="vu-xs vu-mu">' + esc((more ? L.SECTORS[r.sector][1] + " · " + (c.weighting !== "equal" ? pct(r.weight) + " Gewicht · " : "") : "") + parts) + '</span></span><b class="sl-r__s vu-num">' + Math.round(r.eff) + "</b></a></li>";
+    }).join("") + "</ol>" + '<p class="vu-xs vu-mu">Rang 0 bis 100 im Vergleich ' + (neutral ? "mit der eigenen Branche (Branchen mit unter " + L.MIN_SECTOR + " Firmen: mit allen ausgewählten Firmen)" : "aller ausgewählten Firmen") + '; 100 heißt: am meisten von dem, was du gewichtet hast. Fehlt ein Wert, zählen die übrigen Faktoren, solange sie mindestens 60 % des Gewichts tragen.</p>' + (U.legal("ranking") || "");
   }
   function saveBox(msg) { return '<section class="sl-sec vu-box"><h2 class="sl-h">Strategie speichern</h2><p class="vu-sm vu-mu">Wir merken uns deine Regel und die heutige Liste. Später siehst du hier, was die Regel ändert.</p><form class="sl-save" data-save><label class="sl-vh" for="sl-name">Name der Strategie</label><input id="sl-name" maxlength="60" placeholder="Name, z. B. Ruhige Dividende" autocomplete="off"><button class="vu-btn vu-btn--sm" type="submit">Speichern</button></form><p class="vu-xs vu-mu" role="status">' + esc(msg || "Gespeichert wird auf diesem Gerät.") + "</p></section>"; }
   function ticks(list, sign, names) { return list.map(function (t) { return '<a class="vu-chip" href="/aktie/#/' + encodeURIComponent(t) + '">' + sign + " " + esc(names[t] || t) + "</a>"; }).join(""); }
@@ -179,6 +201,7 @@
   }
   function backtest(p, c, variants) {
     if (!L.normalize(c.weights, p.head.factors)) return "";
+    if (L.needsExtras(c) && !p.extras) return '<section class="sl-sec" id="sl-bt">' + U.blank("Für Branchen und Gewichtung fehlen die historischen Daten noch. Sie kommen mit dem nächsten Datenlauf.", { verdict: false }) + "</section>";
     var r = L.run(p, c); if (r.state !== "RUN") return "";
     var s = L.summarize(r), P = s.portfolio, B = s.benchmark, h = honesty(p, c), nn = ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"];
     var facts = {}; (U.legalNotice && U.legalNotice("backtest") ? U.legalNotice("backtest").required : []).forEach(function (q) {
@@ -190,7 +213,7 @@
       '<div class="vu-sect"><h3>Ehrlichkeits-Check</h3></div><p class="vu-sm vu-mu">Dieselbe Regel, je eine Annahme geändert. Große Abstände heißen: Das Ergebnis hängt an dieser Annahme.</p>' + table(["Annahme", "pro Jahr", "Unterschied", "Größter Rückgang"], [["<b>Deine Regel</b>", pct(P.cagr), "", pct(P.maxDrawdown)]].concat(h.map(function (x) { return [esc(x.title) + '<small class="vu-mu">' + esc(x.why) + "</small>", pct(x.cagr), pct(x.cagr - P.cagr, true).replace(" %", " Pkt."), pct(x.maxDrawdown)]; })), "Ehrlichkeits-Check") +
       '<div class="vu-sect"><h3>Kalenderjahre</h3></div>' + table(["Jahr", "Regel", "S&P 500", "Abstand"], s.years.slice().reverse().map(function (y) { return [y.year + (y.partial ? "*" : ""), pct(y.portfolio, true), pct(y.benchmark, true), pct(y.portfolio - y.benchmark, true).replace(" %", " Pkt.")]; }), "Kalenderjahre") +
       '<details class="sl-d"><summary>Monat für Monat</summary>' + table(["Jahr"].concat(nn), s.years.slice().reverse().map(function (y) { return [y.year].concat(nn.map(function (_, i) { var v = y.months[i + 1]; return v === undefined ? "" : '<span class="' + (v < 0 ? "sl-dn" : "sl-up") + '">' + pct(v).replace(" %", "") + "</span>"; })); }), "Monatsergebnisse in Prozent") + "</details>" +
-      '<p class="vu-xs vu-mu">* unvollständiges Jahr. Auswahl am vorletzten Wochenschluss des Monats, Ausführung am letzten; ein Monat läuft deshalb von Wochenschluss zu Wochenschluss. Der Rückgang ist nur an diesen Terminen gemessen; dazwischen kann er tiefer gewesen sein. Auch der Termin zählt: An anderen Tagen umgeschichtet, kann dieselbe Regel mehrere Punkte pro Jahr besser oder schlechter abschneiden. Gleiche Gewichte, keine Steuern.' + (p.head.basis === "TOTAL_RETURN" ? " Mit Dividenden." : " Ohne Dividenden.") + "</p>" + (U.legal("backtest", { facts: facts }) || "") + "</section>";
+      '<p class="vu-xs vu-mu">* unvollständiges Jahr. Auswahl am vorletzten Wochenschluss des Monats, Ausführung am letzten; ein Monat läuft deshalb von Wochenschluss zu Wochenschluss. Der Rückgang ist nur an diesen Terminen gemessen; dazwischen kann er tiefer gewesen sein. Auch der Termin zählt: An anderen Tagen umgeschichtet, kann dieselbe Regel mehrere Punkte pro Jahr besser oder schlechter abschneiden. ' + ({ size: "Gewichtet nach Firmengröße", risk: "Ruhigere Aktien höher gewichtet" }[c.weighting] || "Gleiche Gewichte") + ", keine Steuern." + (p.head.basis === "TOTAL_RETURN" ? " Mit Dividenden." : " Ohne Dividenden.") + "</p>" + (U.legal("backtest", { facts: facts }) || "") + "</section>";
   }
 
   function start(d) {
@@ -207,7 +230,7 @@
     function draw() {
       main.innerHTML = '<header class="sl-head vu-night"><p class="vu-ltag">Quant · Strategie-Labor</p><h1>Was ist dir wichtig?</h1><p>Gewichte acht Faktoren selbst. Die Rangliste rechnet sofort mit, ganz ohne fertigen Score.</p><p class="sl-label">' + U.glyph("check", 14) + "<span>Rechenmodell, keine Empfehlung</span></p></header>" +
         (given ? '<p class="vu-box vu-sm sl-von" role="status">Aus deiner Suche übernommen: ' + esc(FACTORS.filter(function (f) { return given.weights[f[0]]; }).map(function (f) { return f[1]; }).join(", ")) + '. Das Labor gewichtet diese Themen. Die genauen Grenzen deiner Filter rechnet es nicht mit.</p>' : "") +
-        '<div id="sl-mine"></div><div class="sl-two"><div id="sl-mix">' + mixer(c) + "</div>" + '<section class="sl-sec" id="sl-list"></section></div><div id="sl-save">' + saveBox(msg) + '</div><div id="sl-back"></div>' +
+        '<div id="sl-mine"></div><div class="sl-two"><div id="sl-mix">' + mixer(c, extras(doc)) + "</div>" + '<section class="sl-sec" id="sl-list"></section></div><div id="sl-save">' + saveBox(msg) + '</div><div id="sl-back"></div>' +
         '<p class="sl-foot">Datenstand ' + dDe(doc.asOf) + ". Die " + doc.rows.length.toLocaleString("de-DE") + " größten US-Firmen, die in US-Dollar berichten; ausländische Firmen mit Hinterlegungsscheinen fehlen. Kurse: letzte Wochenschlüsse, Zahlen aus den Geschäftsberichten (SEC).</p>";
       drawMine(); results();
     }
@@ -219,11 +242,11 @@
     main.addEventListener("submit", function (e) { if (!e.target.hasAttribute("data-save")) return; e.preventDefault(); var ok = Object.keys(shares(c.weights)).length && st.add(d.getElementById("sl-name").value, c, doc); msg = ok ? "„" + ok.name + "“ gespeichert, auf diesem Gerät." : "Nicht gespeichert: höchstens " + MAX + " Strategien, und der Browser muss Speichern erlauben."; d.getElementById("sl-save").innerHTML = saveBox(msg); drawMine(); });
     main.addEventListener("click", function (e) {
       var b = e.target.closest("button"); if (!b) return;
-      if (b.hasAttribute("data-preset")) { c.weights = Object.assign({}, PRESETS[Number(b.getAttribute("data-preset"))][1]); d.getElementById("sl-mix").innerHTML = mixer(c); change(); return; }
-      if (b.hasAttribute("data-house")) { var h = HOUSE.filter(function (x) { return x.id === b.getAttribute("data-house"); })[0]; c = clean(Object.assign({}, h.config, { from: c.from })); d.getElementById("sl-mix").innerHTML = mixer(c); change(); return; }
-      if (b.hasAttribute("data-set")) { c[b.getAttribute("data-set")] = Number(b.getAttribute("data-v")); Array.prototype.forEach.call(b.parentNode.children, function (x) { x.setAttribute("aria-pressed", String(x === b)); }); change(); return; }
+      if (b.hasAttribute("data-preset")) { c.weights = Object.assign({}, PRESETS[Number(b.getAttribute("data-preset"))][1]); d.getElementById("sl-mix").innerHTML = mixer(c, extras(doc)); change(); return; }
+      if (b.hasAttribute("data-house")) { var h = HOUSE.filter(function (x) { return x.id === b.getAttribute("data-house"); })[0]; c = clean(Object.assign({}, h.config, { from: c.from })); d.getElementById("sl-mix").innerHTML = mixer(c, extras(doc)); change(); return; }
+      if (b.hasAttribute("data-set")) { var v = b.getAttribute("data-v"); c[b.getAttribute("data-set")] = /^\d+$/.test(v) ? Number(v) : v; Array.prototype.forEach.call(b.parentNode.children, function (x) { x.setAttribute("aria-pressed", String(x === b)); }); change(); return; }
       var card = b.closest("[data-id]"); if (!card) return; var id = card.getAttribute("data-id");
-      if (b.hasAttribute("data-load")) { c = clean(st.list().filter(function (s) { return s.id === id; })[0].config); d.getElementById("sl-mix").innerHTML = mixer(c); change(); d.getElementById("sl-mix").scrollIntoView({ block: "start" }); }
+      if (b.hasAttribute("data-load")) { c = clean(st.list().filter(function (s) { return s.id === id; })[0].config); d.getElementById("sl-mix").innerHTML = mixer(c, extras(doc)); change(); d.getElementById("sl-mix").scrollIntoView({ block: "start" }); }
       if (b.hasAttribute("data-advance")) { st.advance(id, doc); drawMine(); }
       if (b.hasAttribute("data-remove") && root.confirm("Strategie löschen?")) { st.remove(id); drawMine(); }
     });
@@ -234,5 +257,5 @@
       return S.account().then(function (A) { return A ? A.get(PANEL, { timeoutMs: 60000 }) : null; }).then(function (r) { return r && r.ok ? unpack(r.data) : null; }).then(function (p) { if (p) { panel = p; results(); } }).catch(function () { /* still */ });
     }).catch(function () { main.innerHTML = U.blank("Das Strategie-Labor ist gerade nicht erreichbar. Bitte später noch einmal laden."); });
   }
-  return { DATA: DATA, PANEL: PANEL, FACTORS: FACTORS, PRESETS: PRESETS, HOUSE: HOUSE, fromHash: fromHash, period: period, clean: clean, rank: rank, follow: follow, addMonths: addMonths, validate: validate, store: store, honesty: honesty, unpack: unpack, listing: listing, mixer: mixer, mine: mine, backtest: backtest, start: start };
+  return { DATA: DATA, PANEL: PANEL, FACTORS: FACTORS, PRESETS: PRESETS, HOUSE: HOUSE, fromHash: fromHash, period: period, clean: clean, rank: rank, choose: choose, bySector: bySector, follow: follow, addMonths: addMonths, validate: validate, store: store, honesty: honesty, unpack: unpack, listing: listing, mixer: mixer, mine: mine, backtest: backtest, start: start };
 });
