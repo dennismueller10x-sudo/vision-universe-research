@@ -1,40 +1,40 @@
 {
  "schemaVersion": "geldfluss-1.1.0",
  "method": "geldfluss-m1",
- "generatedAt": "2026-12-31T05:01:53Z",
+ "generatedAt": "2027-01-01T05:03:03Z",
  "source": "SEC EDGAR XBRL (10-K, 20-F, 40-F, 10-Q): Rechenstruktur, Werte und Bezeichnungen der Berichte",
  "shardBy": "core/identity.js#shardKey",
  "rows": "rows/<shardKey>.json",
  "counts": {
-  "universe": 5259,
-  "withCik": 5245,
-  "withFlow": 3648,
+  "universe": 5257,
+  "withCik": 5241,
+  "withFlow": 3644,
   "skipped": 1597,
   "unchanged": 5012,
-  "rebuilt": 233,
+  "rebuilt": 229,
   "errors": 0,
   "deferred": 0,
-  "requests": 5353,
-  "labelsWithoutGerman": 629,
-  "latestFilings": 5178,
-  "latestFilingsAnnual": 5018,
-  "latestFilingsQuarter": 4183
+  "requests": 5336,
+  "labelsWithoutGerman": 627,
+  "latestFilings": 5174,
+  "latestFilingsAnnual": 5014,
+  "latestFilingsQuarter": 4181
  },
  "validation": {
   "mode": "SEC-Frames",
-  "referenceValues": 83772,
+  "referenceValues": 65812,
   "tolerance": 0.02,
   "removed": 0,
   "mismatches": {}
  },
  "skippedReasons": {
-  "keine Jahreswerte nach US-GAAP (z. B. IFRS-Bericht)": 547,
+  "keine Jahreswerte nach US-GAAP (z. B. IFRS-Bericht)": 546,
   "Abgleich mit der SEC: Ergebnis weicht ab": 310,
   "Abgleich mit der SEC: Umsatz weicht ab": 253,
   "kein Jahresbericht (10-K, 20-F, 40-F)": 227,
   "keine Jahreswerte (kein 10-K nach US-GAAP)": 114,
   "keine Berechnungsstruktur im Bericht": 79,
-  "Einnahmenseite nur als Zwischensumme berichtet": 51,
+  "Einnahmenseite nur als Zwischensumme berichtet": 52,
   "Abgleich mit der SEC: kein Jahr pruefbar": 16
  },
  "skipped": {
@@ -1193,13 +1193,6 @@
     "K0": "0001379785-26-000009",
     "K2": "0001379785-24-000015",
     "Q": "0001379785-26-000040"
-   }
-  },
-  "BBDO": {
-   "grund": "keine Jahreswerte nach US-GAAP (z. B. IFRS-Bericht)",
-   "basis": {
-    "K0": "0001292814-26-001753",
-    "K2": "0001292814-24-001682"
    }
   },
   "BBT": {
@@ -4706,6 +4699,13 @@
    "basis": {
     "K0": "0001628280-26-004157",
     "K2": "0001558370-24-000624"
+   }
+  },
+  "HKD": {
+   "grund": "Einnahmenseite nur als Zwischensumme berichtet",
+   "basis": {
+    "K0": "0001213900-26-134275",
+    "K2": "0001213900-25-018782"
    }
   },
   "HKPD": {
@@ -9577,7 +9577,7 @@
    "basis": {
     "K0": "0001376474-26-000567",
     "K2": "0001376474-24-000456",
-    "Q": "0001376474-26-000624"
+    "Q": "0001376474-26-000772"
    }
   },
   "TBBB": {
@@ -11175,7 +11175,6 @@
   "Development Expenses",
   "Deviation and Other Commission",
   "Diagnostic Solutions",
-  "Digital Solution Services Member",
   "Direct Cost",
   "Directlossadjustmentexpense",
   "Directly Operated Physical Stores Member",
@@ -11379,7 +11378,6 @@
   "Marketing Activities",
   "Marketing Fee",
   "Material Cost",
-  "Media And Entertainment Services Member",
   "Media Technology Content And Services",
   "Miscellaneous",
   "Miscellaneous Construction Works",
