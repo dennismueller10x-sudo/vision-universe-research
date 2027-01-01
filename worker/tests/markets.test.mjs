@@ -1,9 +1,9 @@
 /* GET /markets und /markets/bars (Seite „Markt auf einen Blick“, worker/src/markets.mjs). */
 import { test, beforeEach, afterEach } from "node:test";
 import assert from "node:assert/strict";
-import { installiereLaufzeit } from "../tests/harness.mjs";
+import { installiereLaufzeit } from "./harness.mjs";
 installiereLaufzeit();
-const M = await import("./markets.mjs");
+const M = await import("../src/markets.mjs");
 const DI = Date.UTC(2026, 11, 29, 14, 0), KEY = "geheim123";
 const UST = 'Date,"2 Yr","10 Yr","30 Yr"\n12/28/2026,4.85,5.04,5.44\n12/24/2026,4.85,5.04,5.43\n';
 const BUBA = "A;TIME_PERIOD;OBS_VALUE\nx;2026-12-28;3.36\nx;2026-12-29;3.40\nx;2026-12-30;\n";
@@ -11,9 +11,12 @@ const IDX = { de40: { benchmark: "de40", price: "26,571.10", percentage_day: "0.
 
 /* Die Laufzeit aus Pappe ersetzt Response; Response.json gibt es dort nicht. */
 const J = (o) => new Response(JSON.stringify(o));
-let alt, aufrufe, aus, jetzt;
+let alt, aufrufe, aus, jetzt, speicher;
+const ablage = () => { const m = new Map(); return { get: async (k) => m.get(k), put: async (k, w) => { m.set(k, w); } }; };
+/* Das eine Durable Object: derselbe Speicher, egal welches Rechenzentrum fragt. */
+const objekt = (env) => ({ idFromName: (n) => { assert.equal(n, M.MARKT_OBJEKT); return n; }, get: () => ({ fetch: async (r) => { assert.equal(new URL(r.url).pathname, M.TAKT_PFAD); return J(await M.indexTakt(speicher, env)); } }) });
 beforeEach(() => {
-  alt = globalThis.caches; const m = new Map(); aufrufe = []; aus = null; jetzt = DI;
+  alt = globalThis.caches; const m = new Map(); aufrufe = []; aus = null; jetzt = DI; speicher = ablage();
   globalThis.caches = { default: { match: async (k) => (m.has(k.url) ? new Response(m.get(k.url)) : undefined), put: async (k, r) => { m.set(k.url, await r.text()); } } };
 });
 afterEach(() => { globalThis.caches = alt; });
@@ -30,7 +33,8 @@ async function quelle(url, init) {
 }
 const frage = async (pfad, env) => {
   const url = "https://live.visionuniverse.de" + pfad, h = pfad.startsWith("/markets/bars") ? M.handleMarketBars : M.handleMarkets;
-  const r = await h(new Request(url), Object.assign({ MARKETSTACK_API_KEY: KEY, __fetch: quelle, __now: () => jetzt }, env), {}, (d, status) => new Response(JSON.stringify(d), { status }));
+  const e = Object.assign({ MARKETSTACK_API_KEY: KEY, __fetch: quelle, __now: () => jetzt }, env); e.VU_LIVE = objekt(e);
+  const r = await h(new Request(url), e, {}, (d, status) => new Response(JSON.stringify(d), { status }));
   const text = await r.text(); assert.ok(!text.includes(KEY), "Schlüssel in der Antwort"); return { status: r.status, d: JSON.parse(text) };
 };
 
@@ -44,14 +48,24 @@ test("MK-1 ein Abruf liefert Märkte, DAX, Dow und Renditen; nur Märkte der Lis
   assert.deepEqual(d.sourceErrors, []);
 });
 
-test("MK-2 Zwischenspeicher: Marketstack während der Börse alle 15 Minuten, nachts und am Wochenende alle 3 Stunden", async () => {
-  const n = () => aufrufe.filter((u) => u.includes("marketstack")).length;
+test("MK-2 Marketstack: weltweit ein Takt, 2 Minuten nur zur eigenen Börsenzeit, sonst 3 Stunden", async () => {
+  const n = (x = "marketstack") => aufrufe.filter((u) => u.includes(x)).length;
   await frage("/markets"); await frage("/markets"); assert.equal(n(), 2);
-  jetzt += 14 * 60000; await frage("/markets"); assert.equal(n(), 2);
-  jetzt += 2 * 60000; await frage("/markets"); assert.equal(n(), 4);
-  assert.equal(M.indexTtl(DI), 15 * 60000);
-  assert.equal(M.indexTtl(Date.UTC(2026, 11, 29, 23, 0)), 3 * 3600000);
-  assert.equal(M.indexTtl(Date.UTC(2026, 11, 27, 14, 0)), 3 * 3600000);
+  /* zweites Rechenzentrum: leerer Zwischenspeicher, kein weiterer Abruf */
+  const store = globalThis.caches; globalThis.caches = { default: { match: async () => undefined, put: async () => {} } };
+  await Promise.all([frage("/markets"), frage("/markets")]); assert.equal(n(), 2); globalThis.caches = store;
+  jetzt += 130000; const { d } = await frage("/markets"); assert.equal(n("index=de40"), 2); assert.equal(n("index=us30"), 1, "Dow: 9:02 Uhr New York, noch zu");
+  assert.equal(d.indices.de40.fetchedAt, new Date(jetzt).toISOString());
+  const M2 = 120000, H3 = 3 * 3600000, t = (h, m = 0, tag = 29) => Date.UTC(2026, 11, tag, h, m);
+  for (const [name, ms, soll] of [["de40", t(8), M2], ["de40", t(7, 59), H3], ["de40", t(17, 14), M2], ["de40", t(17, 15), H3], ["us30", t(14, 30), M2], ["us30", t(14, 29), H3], ["us30", t(21, 44), M2], ["us30", t(21, 45), H3], ["de40", t(10, 0, 27), H3], ["us30", t(16, 0, 27), H3]]) assert.equal(M.indexTtl(ms, name), soll, name + new Date(ms).toISOString());
+});
+
+test("MK-9 Marketstack fällt aus: letzter Stand mit alter Zeit, neuer Versuch erst nach 5 Minuten, nach 4 Tagen leer", async () => {
+  jetzt = Date.UTC(2026, 11, 29, 16, 0); const erst = (await frage("/markets")).d, n = () => aufrufe.filter((u) => u.includes("marketstack")).length;
+  aus = "marketstack"; jetzt += 180000; let { d } = await frage("/markets");
+  assert.equal(d.indices.us30.fetchedAt, erst.indices.us30.fetchedAt); assert.match(d.sourceErrors.join(), /MARKETSTACK_US30:HTTP 429/);
+  const v = n(); jetzt += 200000; await frage("/markets"); assert.equal(n(), v); jetzt += 120000; await frage("/markets"); assert.equal(n(), v + 2);
+  jetzt += 4 * 864e5; assert.deepEqual((await frage("/markets")).d.indices, {});
 });
 
 test("MK-3 Ausfall: letzter Stand mit alter Zeit, höchstens ein neuer Versuch je Minute, danach fehlt der Wert", async () => {

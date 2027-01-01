@@ -3,22 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#ffffff">
 <script>(function(){var w="light";try{var v=localStorage.getItem("vu-discover-theme-v1");if(v==="dark"||v==="light")w=v;}catch(e){}var h=document.documentElement;h.setAttribute("data-theme",w);h.setAttribute("data-theme-mode",w);var t=document.querySelector('meta[name="theme-color"]');if(t)t.setAttribute("content",w==="dark"?"#08080a":"#ffffff");})();</script>
-<title>Markt auf einen Blick (interne Vorschau) · Vision Universe</title>
+<meta name="description" content="Indizes, Rohstoffe, Währungen, Anleiherenditen, Krypto und wichtige Aktien auf einer Seite, jeweils mit Stand und Verlauf von einem Tag bis zehn Jahre.">
+<title>Markt auf einen Blick · Vision Universe</title>
 <link rel="stylesheet" href="/assets/site-navigation.css">
 <link rel="stylesheet" href="/assets/vu-ui.css">
-<link rel="stylesheet" href="maerkte-live.css">
+<link rel="stylesheet" href="/markt/markt.css?v=1">
 </head>
 <body class="vu-ui"><vu-navigation theme-switch></vu-navigation><script>document.querySelector("vu-navigation").setAttribute("theme",document.documentElement.getAttribute("data-theme")||"light");</script><script src="/assets/site-navigation.js"></script>
 <main class="ml" id="main">
-<p class="vu-ltag">Interne Vorschau</p>
 <h1 class="vu-lt">Markt auf einen Blick</h1>
 <p class="vu-lead" id="ml-stand" role="status">Kurse werden geladen …</p>
 <p class="ml-note" id="ml-phase" hidden></p>
 <div class="ml-list" id="ml-list"></div>
-<p class="ml-foot">Veränderung seit dem letzten Handelsschluss. Indizes, Rohstoffe, Währungen und Krypto: Hyperliquid, keine offiziellen Börsenkurse. US-Tech 100 ist nicht der offizielle Nasdaq-100. DAX und Dow Jones: Marketstack, verzögert. Renditen USA: US-Finanzministerium, Deutschland: Deutsche Bundesbank, jeweils Tageswert, Veränderung in Prozentpunkten zum Vortag. US-Aktien: Tiingo. Deutsche Aktien: letzter Xetra-Schlusskurs, nicht live. Keine Anlageberatung.</p>
 <dialog class="ml-detail" id="ml-detail" aria-labelledby="ml-d-name"><div class="ml-detail__in">
 <div class="ml-detail__top"><h2 id="ml-d-name"></h2><button type="button" class="ml-close" aria-label="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <p class="ml-detail__price"><b id="ml-d-price"></b></p>
@@ -32,6 +30,6 @@
 <script src="/assets/vu-ui.js"></script>
 <script src="/assets/vu-chart.js"></script>
 <script src="/core/identity.js"></script>
-<script src="maerkte-live.js"></script>
+<script src="/markt/markt.js?v=1"></script>
 </body>
 </html>

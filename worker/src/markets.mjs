@@ -17,11 +17,9 @@
    letzte Stand mit seiner Zeit weiter, höchstens `keep` lang; danach fehlt
    der Wert. Es wird nichts geschätzt.
 
-   ENTWURF: liegt absichtlich außerhalb von worker/src. deploy.yml rollt
-   jeden Push von worker/src/** auch von claude/**-Zweigen sofort aus. Einschalten
-   (erst nach Owner-Freigabe): Datei nach worker/src/ und Test nach worker/tests/
-   verschieben, dann `git apply worker/entwurf/einschalten.patch` (Route in
-   index.mjs, Secret MARKETSTACK_API_KEY in deploy.yml).
+   DAX und Dow laufen über EIN Durable Object (Name MARKT_OBJEKT, indexTakt
+   unten): Der Zwischenspeicher caches.default gilt nur je Rechenzentrum,
+   jeder weitere Standort würde die Marketstack-Abrufe sonst vervielfachen.
 
    Der Marketstack-Schlüssel kommt nur aus dem Secret MARKETSTACK_API_KEY
    und steht in keiner Antwort und keiner Fehlermeldung.
@@ -74,11 +72,14 @@ export function bund(csv) {
   const w = z.filter((x) => /^\d{4}-\d\d-\d\d$/.test(x[d]) && zahl(x[v]) != null).sort((a, b) => (a[d] < b[d] ? 1 : -1));
   return w.length ? { value: zahl(w[0][v]), prev: w[1] ? zahl(w[1][v]) : null, date: w[0][d], line: w.slice(0, 60).map((x) => zahl(x[v])).reverse() } : null;
 }
-/** Marketstack: werktags 8 bis 22:30 Uhr deutscher Zeit alle 15 Minuten, sonst alle 3 Stunden. */
-export function indexTtl(ms) {
-  const o = {}; for (const p of new Intl.DateTimeFormat("en-US", { timeZone: "Europe/Berlin", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date(ms))) o[p.type] = p.value;
+/** Marketstack: während der eigenen Börsenzeit (DAX 9 bis 18:15 Uhr Berlin, Dow 9:30 bis 16:45 Uhr New York) alle 2 Minuten,
+    sonst alle 3 Stunden. Rund 500 Abrufe je Werktag, 11.000 im Monat (Tarif 100.000, Owner-Freigabe 01.01.2027). */
+const BOERSE = { de40: ["Europe/Berlin", 540, 1095], us30: ["America/New_York", 570, 1005] };
+export function indexTtl(ms, name) {
+  const [timeZone, von, bis] = BOERSE[name], o = {};
+  for (const p of new Intl.DateTimeFormat("en-US", { timeZone, weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date(ms))) o[p.type] = p.value;
   const m = Number(o.hour) * 60 + Number(o.minute);
-  return o.weekday !== "Sat" && o.weekday !== "Sun" && m >= 480 && m < 1350 ? 15 * MIN : 3 * STD;
+  return o.weekday !== "Sat" && o.weekday !== "Sun" && m >= von && m < bis ? 2 * MIN : 3 * STD;
 }
 
 const cacheStore = () => (typeof caches !== "undefined" && caches.default ? caches.default : null);
@@ -117,11 +118,42 @@ async function hl(hole, body) {
   await new Promise((ok) => setTimeout(ok, 1200)); return frage();
 }
 
+/* Läuft im Durable Object: der einzige Ort, der Marketstack fragt. Stand in dessen Speicher, damit ein Neustart keinen Abruf kostet.
+   Nach einem Fehler gilt der letzte Stand weiter (höchstens 4 Tage), der nächste Versuch folgt nach 5 Minuten. */
+const unterwegs = new WeakMap();
+export function indexTakt(storage, env) {
+  if (!unterwegs.has(storage)) unterwegs.set(storage, (async () => {
+    const now = typeof env.__now === "function" ? env.__now() : Date.now(), hole = abruf(env), key = env.MARKETSTACK_API_KEY, out = { indices: {}, errors: {} };
+    await Promise.all(INDICES.map(async (n) => {
+      let e = (await storage.get("idx-" + n)) || { at: 0, tried: 0, data: null, error: "" };
+      if (now - e.tried >= (e.error ? 5 * MIN : indexTtl(now, n))) {
+        let neu = null, error = "LEER";
+        try {
+          if (!key) throw new Error("KEIN SCHLUESSEL");
+          neu = indexInfo(await hole("https://api.marketstack.com/v2/indexinfo?index=" + n + "&access_key=" + encodeURIComponent(key)), n);
+        } catch (x) { error = String(x?.message || "").replace(/[^A-Za-z0-9_ ]/g, "").slice(0, 30) || "FEHLER"; }
+        e = neu ? { at: now, tried: now, data: neu, error: "" } : { at: e.at, tried: now, data: e.data, error };
+        await storage.put("idx-" + n, e);
+      }
+      if (e.data && now - e.at < 4 * TAG) out.indices[n] = Object.assign({ fetchedAt: new Date(e.at).toISOString(), delayed: true }, e.data);
+      if (e.error) out.errors[n] = e.error;
+    }));
+    return out;
+  })().finally(() => unterwegs.delete(storage)));
+  return unterwegs.get(storage);
+}
+export const MARKT_OBJEKT = "vu-markt-1", TAKT_PFAD = "/markt/indizes";
+async function zentraleIndizes(env) {
+  const r = await env.VU_LIVE.get(env.VU_LIVE.idFromName(MARKT_OBJEKT)).fetch(new Request("https://vu-live.intern" + TAKT_PFAD));
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  return r.json();
+}
+
 export async function handleMarkets(request, env, ctx, antworte) {
-  const now = typeof env.__now === "function" ? env.__now() : Date.now(), hole = abruf(env), key = env.MARKETSTACK_API_KEY;
+  const now = typeof env.__now === "function" ? env.__now() : Date.now(), hole = abruf(env);
   const jahr = new Date(now).getUTCFullYear();
   const ust = (j) => hole("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/" + j + "/all?type=daily_treasury_yield_curve&field_tdr_date_value=" + j + "&page&_format=csv", undefined, true);
-  const [xyz, main, us, de, ...idx] = await Promise.all([
+  const [xyz, main, us, de, idx] = await Promise.all([
     gepuffert("xyz", 10000, 15 * MIN, now, ctx, async () => coinPrices(await hl(hole, { type: "metaAndAssetCtxs", dex: "xyz" }))),
     gepuffert("haupt", 30000, 15 * MIN, now, ctx, async () => coinPrices(await hl(hole, { type: "metaAndAssetCtxs" }))),
     gepuffert("ust", 3 * STD, 7 * TAG, now, ctx, async () => {
@@ -132,15 +164,11 @@ export async function handleMarkets(request, env, ctx, antworte) {
       return a;
     }),
     gepuffert("bund", 3 * STD, 7 * TAG, now, ctx, async () => bund(await hole("https://api.statistiken.bundesbank.de/rest/data/BBSIS/D.I.ZST.ZI.EUR.S1311.B.A604.R10XX.R.A.A._Z._Z.A?lastNObservations=90&format=sdmx_csv", undefined, true))),
-    ...INDICES.map((n) => gepuffert("idx-" + n, indexTtl(now), 4 * TAG, now, ctx, async () => {
-      if (!key) throw new Error("KEIN SCHLUESSEL");
-      return indexInfo(await hole("https://api.marketstack.com/v2/indexinfo?index=" + n + "&access_key=" + encodeURIComponent(key)), n);
-    }))
+    gepuffert("indizes", MIN, STD, now, ctx, () => zentraleIndizes(env))
   ]);
-  const zeit = (e) => (e.data && e.at ? new Date(e.at).toISOString() : null), indices = {};
-  INDICES.forEach((n, i) => { if (idx[i].data) indices[n] = Object.assign({ fetchedAt: zeit(idx[i]), delayed: true }, idx[i].data); });
+  const zeit = (e) => (e.data && e.at ? new Date(e.at).toISOString() : null), indices = idx.data?.indices || {};
   const alle = { HYPERLIQUID_XYZ: xyz, HYPERLIQUID: main, US_TREASURY: us, BUNDESBANK: de };
-  INDICES.forEach((n, i) => { alle["MARKETSTACK_" + n.toUpperCase()] = idx[i]; });
+  for (const n of INDICES) { const error = idx.error || idx.data?.errors?.[n]; if (error) alle["MARKETSTACK_" + n.toUpperCase()] = { error }; }
   return antworte({
     schemaVersion: SCHEMA, generatedAt: new Date(now).toISOString(), usage: "DISPLAY_ONLY",
     coins: Object.assign({}, main.data, xyz.data), coinsAt: zeit(xyz),

@@ -1,0 +1,17 @@
+{
+ "schema": "vu-module-2",
+ "id": "markt",
+ "label": "Markt auf einen Blick",
+ "status": "LIVE",
+ "route": "/markt/",
+ "access": "free",
+ "navigation": null,
+ "data": [],
+ "reads": [
+  "eodPrices",
+  "longSeries"
+ ],
+ "tests": [
+  "products/markt/tests/*.test.mjs"
+ ]
+}

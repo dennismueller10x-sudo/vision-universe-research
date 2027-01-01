@@ -1,5 +1,5 @@
-/* Interne Vorschau „Markt auf einen Blick“ (docs/VU_FREE_DATA_SOURCE_MAP.md §23).
-   Alle Märkte kommen über den eigenen Kursdienst (live.visionuniverse.de/markets, Entwurf in worker/entwurf/markets.mjs):
+/* Markt auf einen Blick (/markt/, docs/VU_FREE_DATA_SOURCE_MAP.md §23).
+   Alle Märkte kommen über den eigenen Kursdienst (live.visionuniverse.de/markets, worker/src/markets.mjs):
    kein Schlüssel im Browser, und kein fremder Anbieter erfährt die Adresse des Besuchers. */
 (function (global) {
   'use strict';
@@ -125,7 +125,7 @@
   }
   var SOURCES = { QQQ: 'einem Fonds auf den Nasdaq-100 (QQQ)', SPY: 'einem Fonds auf den S&P 500 (SPY)', DIA: 'einem Fonds auf den Dow Jones (DIA)', DE0005933931: 'einem Fonds auf den DAX',
     GLD: 'einem Goldfonds (GLD)', SLV: 'einem Silberfonds (SLV)', BRENT: 'dem Tagespreis für Brent (US-Energiebehörde EIA)',
-    N225: 'Nikkei Inc. über FRED', XAUUSD: 'Tiingo', XAGUSD: 'Tiingo', BTCUSD: 'Tiingo', ETHUSD: 'Tiingo', EURUSD: 'Europäische Zentralbank', DE10Y: 'Deutsche Bundesbank' };
+    N225: 'Nikkei Inc. über FRED', EURUSD: 'Europäische Zentralbank', DE10Y: 'Deutsche Bundesbank' };
   /* Mittelwert nur, wenn jede Aktie der Liste einen Wert hat. */
   function average(values) {
     return values.length && values.every(function (v) { return v != null; }) ? values.reduce(function (a, b) { return a + b; }, 0) / values.length : null;
@@ -302,7 +302,7 @@
         if (id === '1T') [].forEach.call(svg.querySelectorAll('.vu-chart-axis[text-anchor]'), function (t, i) { t.textContent = g.xTicks[i].t.slice(11, 16); });
         svg.setAttribute('aria-label', m.name + ', Verlauf seit ' + fullDay(g.pts[0].t) + (r.pct ? ', nur Veränderung in Prozent' : '') + ': zuletzt ' + open.text(g.last));
         $('ml-d-src').textContent = r.pct ? 'Verlauf nur in Prozent, gemessen an ' + SOURCES[name] + ', Stand ' + dayMonth(g.pts[g.pts.length - 1].t) :
-          'Verlauf: ' + (r.src === 'hl' ? 'Hyperliquid, kein offizieller Börsenkurs' : m.stock ? 'Tiingo' : m.de ? 'Marketstack, Xetra-Schlusskurse' : SOURCES[name] || 'US-Finanzministerium');
+          'Verlauf: ' + (r.src === 'hl' ? 'Hyperliquid, kein offizieller Börsenkurs' : m.stock ? 'lizenzierter Kursdatenanbieter' : m.de ? 'lizenzierter Kursdatenanbieter, Xetra-Schlusskurse' : SOURCES[name] || (m.rate ? 'US-Finanzministerium' : 'lizenzierter Kursdatenanbieter'));
       }
       head();
     };

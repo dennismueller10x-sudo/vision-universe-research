@@ -1,9 +1,9 @@
-/* Interne Vorschau „Markt auf einen Blick“ (status/maerkte-live/): Bezugszeitpunkt, Phasen, fehlende Werte. */
+/* Markt auf einen Blick (/markt/): Bezugszeitpunkt, Phasen, fehlende Werte. */
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
-const L = createRequire(import.meta.url)("../../status/maerkte-live/maerkte-live.js");
+const L = createRequire(import.meta.url)("../../../markt/markt.js");
 const at = (s) => Date.parse(s);
 const iso = (ms) => new Date(ms).toISOString().slice(0, 16);
 
@@ -108,18 +108,18 @@ test("Aktualität: live nur bis 5 Minuten, sonst steht Tag oder Zeit dabei", () 
 });
 
 test("DAX-Fonds liegt in derselben Ablage, die die ETF-Welt benutzt", () => {
-  assert.match(readFileSync(new URL("../../vorsorge/ui/etfwelt.js", import.meta.url), "utf8"), /SHARDS = 128;/);
+  assert.match(readFileSync(new URL("../../../vorsorge/ui/etfwelt.js", import.meta.url), "utf8"), /SHARDS = 128;/);
   assert.equal(L.seriesUrl("DE0005933931"), "/vorsorge/data/ucits/d/100.json");
   assert.equal(L.seriesUrl("QQQ"), "/quant/data/market/multi-asset/series/QQQ.json");
 });
 
 test("Der Browser fragt nur eigene Adressen, keinen fremden Anbieter", () => {
-  const src = readFileSync(new URL("../../status/maerkte-live/maerkte-live.js", import.meta.url), "utf8");
+  const src = readFileSync(new URL("../../../markt/markt.js", import.meta.url), "utf8");
   assert.deepEqual([...new Set(src.match(/https?:\/\/[^'"\s/)]+/g))], ["https://live.visionuniverse.de"]);
 });
 
-test("Vorschau bleibt intern: noindex und nirgends verlinkt", () => {
-  const read = (p) => readFileSync(new URL("../../" + p, import.meta.url), "utf8");
-  assert.match(read("status/maerkte-live/index.html"), /name="robots" content="noindex/);
-  for (const p of ["assets/site-navigation.js", "discover/index.html", "willkommen/index.html"]) assert.ok(!read(p).includes("maerkte-live"), p);
+test("Seite: öffentlich, ohne Quellentext am Ende (Owner 01.01.2027); die Quelle steht je Markt in der Ansicht und gesammelt unter /infos/", () => {
+  const html = readFileSync(new URL("../../../markt/index.html", import.meta.url), "utf8");
+  assert.ok(!/noindex|Interne Vorschau|Veränderung seit dem letzten Handelsschluss\./.test(html)); assert.match(html, /id="ml-d-src"/);
+  assert.match(readFileSync(new URL("../../../infos/index.html", import.meta.url), "utf8"), /Markt auf einen Blick.*Hyperliquid, keine offiziellen Börsenkurse/s);
 });
