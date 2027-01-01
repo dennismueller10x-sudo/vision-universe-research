@@ -516,6 +516,20 @@
       h('b', { text: it.title }), h('small', { text: (WORLD_LABEL[it.world] ? WORLD_LABEL[it.world] + ' · ' : '') + it.sub })]);
   }
   var asTable = needsData(function () { var nq = Q.clone(state.query); nq.view = 'table'; go({ query: nq, view: 'results' }); window.scrollTo(0, 0); });
+  /** Verbindung zum Strategie-Labor: Themen der aktiven Filter als Faktoren, nur wenn der Filter in die Richtung des Faktors
+      zeigt (KGV höchstens, ROE mindestens). Grenzwerte gehen nicht mit; das sagt die Zielseite. */
+  var LAB = { growth: 'growth', quality: 'quality', valuation: 'value', momentum: 'momentum', dividend: 'dividend' };
+  var LAB_SHORT = { perf1d: 1, perf1w: 1, perf1m: 1 };
+  var LAB_PROFIT = { netMargin: 1, fcfMargin: 1, operatingMargin: 1 };
+  function labHref(q) {
+    var on = [];
+    Q.filters(q).forEach(function (f) {
+      var d = F.field(f.field), to = d && (LAB_PROFIT[d.id] ? 'profitability' : LAB[d.group]), up = f.op === 'gt' || f.op === 'gte', down = f.op === 'lt' || f.op === 'lte';
+      if (!to || LAB_SHORT[d.id] || d.kind !== 'number' || !d.better || (d.better > 0 ? !up : !down)) return;
+      if (on.indexOf(to) < 0) on.push(to);
+    });
+    return on.length ? '/quant/labor/#f=' + on.join('.') + '&von=screener' : null;
+  }
   function viewStart(main) {
     var i = info(), q = state.query, fs = Q.filters(q), saved = state.screenId && store.get(state.screenId);
     main.classList.add('sc-ak');
@@ -546,9 +560,12 @@
       else list.append(h('div', { class: 'sc-ak-tile sc-ak-none' }, [h('b', { text: 'Keine Treffer' }), h('span', { text: 'Diese Mischung hat heute keine Aktie. Tippe eine Lücke an, um sie zu ändern.' })]));
     }
     main.append(list);
+    var lab = fs.length ? labHref(q) : null;
     main.append(h('div', { class: 'sc-ak-px sc-ak-acts' }, [
       h('button', { class: 'sc-ak-btn', type: 'button', onclick: needsData(function () { var r = result(); if (r.total) openPeek(ds().symbol(r.order[0]), { swipe: true }); else toast('Keine Treffer'); }) }, 'Treffer swipen'),
       h('a', { class: 'sc-ak-btn is-ol', href: buildURL({ view: 'results', query: Object.assign(Q.clone(q), { view: 'table' }) }), onclick: function (e) { e.preventDefault(); asTable(); } }, 'Als Tabelle')]));
+    if (lab) main.append(h('div', { class: 'sc-ak-px' }, h('div', { class: 'sc-ak-tile sc-ak-list sc-ak-more' }, h('a', { class: 'sc-ak-row', href: lab, 'data-lab-link': '' }, [h('span', { class: 'sc-ak-hud', 'aria-hidden': 'true' }, icon('filter')),
+      h('span', { class: 'sc-ak-rowt' }, [h('b', { text: 'Im Labor testen' }), h('span', { text: 'Themen deiner Suche gewichten und als Rangliste sehen' })]), icon('next')]))));
     main.append(h('div', { class: 'sc-ak-sh', id: 'sc-f' }, [h('h2', { text: 'Fertige Suchen' }), h('span', { text: 'aus allen Modulen ›' })]),
       h('div', { class: 'sc-ak-rail', role: 'list', 'aria-label': 'Fertige Suchen' }, IDEAS.map(function (it) { var b = fsTile(it); b.setAttribute('role', 'listitem'); return b; })));
     /* Was die frühere Startseite zusätzlich zeigte: eigener Screen (Gruppen, Gewichte, Ranking) und Europa – als Zeilen im Design des Prototyps. */
@@ -858,6 +875,7 @@
       !desk && state.view === 'results' ? h('div', { class: 'sc-heroact' }, [
         h('button', { class: 'sc-heropill sc-save', type: 'button', onclick: openSave }, [icon(saved ? 'bookmarked' : 'bookmark'), 'Speichern']),
         h('button', { class: 'sc-heropill', type: 'button', 'aria-label': 'Link zu diesem Screen teilen', onclick: share_ }, [icon('share'), 'Teilen']),
+        labHref(q) ? h('a', { class: 'sc-heropill', href: labHref(q), 'data-lab-link': '' }, [icon('filter'), 'Im Labor testen']) : null,
         saved ? h('button', { class: 'sc-heropill', type: 'button', 'aria-haspopup': 'dialog', onclick: function () { var sh = openSheet({ title: saved.name }); sh.body.append(notifyCard(store.get(saved.id) || saved)); } }, [icon('bell'), 'Benachrichtigen']) : null]) : null]));
     if (fs.length) main.append(ruleChips(fs, { add: true }));
     var euOnly = europeOnlyNote(fs.map(function (f) { return f.field; })); if (euOnly) main.append(euOnly);

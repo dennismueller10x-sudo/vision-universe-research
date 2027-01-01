@@ -490,11 +490,11 @@ try{for(const width of [1440,390]){const page=await browser.newPage({viewport:{w
     for(const w of ['Zone laut Methode','Ungültig-Marke laut Methode'])if(marken.includes(w))befund(view,width,'Setup-Karte im Abwaertsszenario ('+setupDir+') mit "'+w+'"');
     if(await page.locator('#setup .q-check-count').count())befund(view,width,'Setup-Karte im Abwaertsszenario ('+setupDir+') mit Regelcheckliste');
    } else for(const w of ['Zone laut Methode','Ungültig-Marke laut Methode'])if(!setupText.includes(w))befund(view,width,'Setup-Karte ohne "'+w+'"');
-   /* Evidence Experience: Stufe C nennt den Zertifizierungsstand und je geschlossener Art den gemessenen Grund. */
-   /* VU3-Finalisierung: Stufe C steht in "Einzelheiten und Methodik" - zuerst aufklappen, dann lesen (wie die Faktoren). */
+   /* Evidence Experience: zwei Stufen, kein Zertifizierungsstand (Owner 01.01.2027). */
+   /* VU3-Finalisierung: die Stufen stehen in "Einzelheiten und Methodik" - zuerst aufklappen, dann lesen (wie die Faktoren). */
    {await page.locator('#historie details').evaluateAll(ds=>ds.forEach(d=>{d.open=true;}));
     const hist=await page.locator('#historie').innerText();
-    if(!/C · Zertifizierter Backtest/i.test(hist)||!/kein vollständig zertifizierter Backtest vor/.test(hist)||!/noch keine Zahlen\. Es fehlt unter anderem: .+\(nötig .+, heute .+\)/.test(hist))befund(view,width,'Backtest-Stand fehlt im Rueckblick');}
+    if(!/A · Diese Aktie selbst/i.test(hist)||!/B · Marktweit getestetes Regelereignis/i.test(hist)||/zertifizierter Backtest/i.test(hist))befund(view,width,'Rueckblick ohne Stufen A/B oder mit Zertifizierungsstand');}
    /* Bedeutung ist zu, bis jemand fragt - und oeffnet dann bis zu den Rohdaten. */
    const first=page.locator('details.qx-factor').first();
    if(await first.evaluate(d=>d.open))befund(view,width,'factor evidence not progressively disclosed');

@@ -65,7 +65,7 @@ on:
         required: false
         default: portfolios
         type: choice
-        options: [portfolios, holdout-quant, ema-cluster-dev, ema-cluster-archive, ema-cluster-complete, backtest2-smoke, backtest2, backtest2-survivors, merkmale-smoke, merkmale, merkmale-berichte, merkmale-domino, merkmale-tafel, merkmale-wf-smoke, merkmale-wf, quant-varianten, quant-monitor, merkmale-trader-smoke, merkmale-trader, merkmale-familie-smoke, merkmale-familie, merkmale-ereignis-smoke, merkmale-ereignis, merkmale-traderwf-smoke, merkmale-traderwf, merkmale-rueckkauf-smoke, merkmale-rueckkauf, merkmale-laufen-smoke, merkmale-laufen, merkmale-laufenwf-smoke, merkmale-laufenwf, merkmale-nachlauf-smoke, merkmale-nachlauf, merkmale-ziel20-smoke, merkmale-ziel20, merkmale-grosssuche-smoke, merkmale-grosssuche, merkmale-konzentriert-smoke, merkmale-konzentriert, merkmale-monatslauf-smoke, merkmale-monatslauf, merkmale-quantstufen-smoke, merkmale-quantstufen, merkmale-mom2-smoke, merkmale-mom2-final, merkmale-ki-smoke, merkmale-ki, merkmale-bausteine, merkmale-universen, merkmale-treffer, merkmale-elliott, elliott-depot, elliott-lernrunde, elliott-ki, elliott-ki2, elliott-ki3]
+        options: [portfolios, strategie-labor, holdout-quant, ema-cluster-dev, ema-cluster-archive, ema-cluster-complete, backtest2-smoke, backtest2, backtest2-survivors, merkmale-smoke, merkmale, merkmale-berichte, merkmale-domino, merkmale-tafel, merkmale-wf-smoke, merkmale-wf, quant-varianten, quant-monitor, merkmale-trader-smoke, merkmale-trader, merkmale-familie-smoke, merkmale-familie, merkmale-ereignis-smoke, merkmale-ereignis, merkmale-traderwf-smoke, merkmale-traderwf, merkmale-rueckkauf-smoke, merkmale-rueckkauf, merkmale-laufen-smoke, merkmale-laufen, merkmale-laufenwf-smoke, merkmale-laufenwf, merkmale-nachlauf-smoke, merkmale-nachlauf, merkmale-ziel20-smoke, merkmale-ziel20, merkmale-grosssuche-smoke, merkmale-grosssuche, merkmale-konzentriert-smoke, merkmale-konzentriert, merkmale-monatslauf-smoke, merkmale-monatslauf, merkmale-quantstufen-smoke, merkmale-quantstufen, merkmale-mom2-smoke, merkmale-mom2-final, merkmale-ki-smoke, merkmale-ki, merkmale-bausteine, merkmale-universen, merkmale-treffer, merkmale-elliott, elliott-depot, elliott-lernrunde, elliott-ki, elliott-ki2, elliott-ki3]
       ema_archive_metadata: {description: 'EMA-Archiv/Vervollstaendigung: Pruefsummen und verschluesselte Dateischluessel, keine Klartextschluessel', required: false, default: '', type: string}
       reviewer_public_key_b64: {description: 'portfolio: Nur holdout-quant: oeffentlicher RSA-Schluessel (PEM, base64 in einer Zeile) der Steuerung', required: false, default: '', type: string}
       phase: {description: 'labor: dev, test, holdout, qi-smoke oder qi (Studie Qualitaet + Insider); berichte: leer = Pilot, breit, rest, welt, welt-nach:KUERZEL,KUERZEL, neu, anlagen, ablage, historie, kunden, suche, suche-klein, suche-branche, these, these-folge, these-pool, these-profil, these-voraus, these-kombi, these-kombi-haerte, these-kombi-faelle, these-kombi-laufen, these-kombi-produkt, these-makro, these-breit, these-wenige oder these-mitlauf', required: false, default: dev}
@@ -156,7 +156,7 @@ jobs:
           export PUSH_FILES PUSH_FILES_UNKNOWN
           python3 - <<'PY'
           import fnmatch, json, os, re
-          SPEC = json.loads(r"""{"anpassung-diagnose": {"crons": [], "dispatch": true, "required": []}, "berichte": {"crons": ["13 4 * * 6", "11 21 5 * *", "23 5 6 * *"], "dispatch": true, "required": []}, "delisting-probe": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"]}, "required": []}, "edge2-paper": {"crons": ["47 8 * * 6"], "dispatch": true, "required": []}, "elliott-register": {"crons": ["23 9 * * 6", "47 7 * * 0", "17 6 * * 1", "41 5 * * 3"], "dispatch": true, "required": []}, "emerging-leaders": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"]}, "required": []}, "etf-universum": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"], "paths": ["products/vorsorge/producer/**", "vorsorge/engines/**", ".github/workflows/research.yml"]}, "required": []}, "europa-esef": {"crons": [], "dispatch": true, "required": []}, "hausstrategie-forschung": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"]}, "required": []}, "labor": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"]}, "required": ["phase"]}, "muster-gesamtrendite": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"]}, "required": []}, "mustervolumen": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"]}, "required": []}, "portfolio": {"crons": ["23 2 6 * *"], "dispatch": true, "push": {"branches": ["claude/**"]}, "required": []}, "faktor-gewichte": {"crons": [], "dispatch": true, "required": []}, "faktor-prognose": {"crons": [], "dispatch": true, "required": []}, "quality-marge-pit": {"crons": [], "dispatch": true, "required": []}, "v13-archiv": {"crons": [], "dispatch": false, "push": {"branches": ["claude/**"]}, "required": []}, "vorsorge-etf": {"crons": ["37 3 20 1,4,7,10 *"], "dispatch": true, "push": {"branches": ["claude/**"], "paths": ["products/vorsorge/producer/**", "vorsorge/engines/**", ".github/workflows/research.yml"]}, "required": []}, "vorsorge-recht": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"], "paths": [".github/workflows/research.yml", "products/vorsorge/producer/fetch-legal-sources.sh"]}, "required": []}}""")
+          SPEC = json.loads(r"""{"anpassung-diagnose": {"crons": [], "dispatch": true, "required": []}, "berichte": {"crons": ["13 4 * * 6", "11 21 5 * *", "23 5 6 * *"], "dispatch": true, "required": []}, "delisting-probe": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"]}, "required": []}, "edge2-paper": {"crons": ["47 8 * * 6"], "dispatch": true, "required": []}, "elliott-register": {"crons": ["23 9 * * 6", "47 7 * * 0", "17 6 * * 1", "41 5 * * 3"], "dispatch": true, "required": []}, "emerging-leaders": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"]}, "required": []}, "etf-universum": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"], "paths": ["products/vorsorge/producer/**", "vorsorge/engines/**", ".github/workflows/research.yml"]}, "required": []}, "europa-esef": {"crons": [], "dispatch": true, "required": []}, "hausstrategie-forschung": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"]}, "required": []}, "labor": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"]}, "required": ["phase"]}, "muster-gesamtrendite": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"]}, "required": []}, "mustervolumen": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"]}, "required": []}, "portfolio": {"crons": ["23 2 6 * *", "41 14 7 * *"], "dispatch": true, "push": {"branches": ["claude/**"]}, "required": []}, "faktor-gewichte": {"crons": [], "dispatch": true, "required": []}, "faktor-prognose": {"crons": [], "dispatch": true, "required": []}, "quality-marge-pit": {"crons": [], "dispatch": true, "required": []}, "v13-archiv": {"crons": [], "dispatch": false, "push": {"branches": ["claude/**"]}, "required": []}, "vorsorge-etf": {"crons": ["37 3 20 1,4,7,10 *"], "dispatch": true, "push": {"branches": ["claude/**"], "paths": ["products/vorsorge/producer/**", "vorsorge/engines/**", ".github/workflows/research.yml"]}, "required": []}, "vorsorge-recht": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"], "paths": [".github/workflows/research.yml", "products/vorsorge/producer/fetch-legal-sources.sh"]}, "required": []}}""")
           ev, ref = os.environ.get("EVENT", ""), os.environ.get("REF", "")
           def glob_re(p):
               # GitHub-Filtermuster: ** beliebig, * ohne '/', ? ein Zeichen, [..] Klasse; Praefix '!' = Ausschluss
@@ -228,7 +228,7 @@ jobs:
   portfolio:
     needs: [auswahl]
     if: >-
-      needs.auswahl.outputs.portfolio == 'true' && (((inputs.zeitplan != '') && inputs.zeitplan == '23 2 6 * *') || (github.event_name == 'workflow_dispatch' && !inputs.zeitplan) || contains(github.event.head_commit.message, '[quant-portfolio-research]') || contains(github.event.head_commit.message, '[edge-e3:') || contains(github.event.head_commit.message, '[edge2:') || contains(github.event.head_commit.message, '[elliott-depot]') || contains(github.event.head_commit.message, '[elliott-lernrunde]'))
+      needs.auswahl.outputs.portfolio == 'true' && (((inputs.zeitplan != '') && (inputs.zeitplan == '23 2 6 * *' || inputs.zeitplan == '41 14 7 * *')) || (github.event_name == 'workflow_dispatch' && !inputs.zeitplan) || contains(github.event.head_commit.message, '[quant-portfolio-research]') || contains(github.event.head_commit.message, '[edge-e3:') || contains(github.event.head_commit.message, '[edge2:') || contains(github.event.head_commit.message, '[elliott-depot]') || contains(github.event.head_commit.message, '[elliott-lernrunde]'))
     permissions: {contents: write}
     concurrency:
       group: quant-portfolio-research-${{ github.ref_name }}-${{ (github.event_name == 'push' && !contains(github.event.head_commit.message, '[quant-portfolio-research]') && !contains(github.event.head_commit.message, '[edge-e3:') && !contains(github.event.head_commit.message, '[edge2:') && !contains(github.event.head_commit.message, '[elliott-depot]') && !contains(github.event.head_commit.message, '[elliott-lernrunde]')) && github.run_id || 'run' }}
@@ -265,6 +265,7 @@ jobs:
           if printf '%s' "$MSG" | grep -qF '[edge2:blind2-resolve]'; then m=edge2-blind2-resolve; fi
           if printf '%s' "$MSG" | grep -qF '[edge2:dna-learn]'; then m=edge2-dna-learn; fi
           if printf '%s' "$MSG" | grep -qF '[edge2:dna-test]'; then m=edge2-dna-test; fi
+          if printf '%s' "$MSG" | grep -qF '[strategie-labor]'; then m=strategie-labor; fi
           if printf '%s' "$MSG" | grep -qF '[elliott-depot]'; then m=elliott-depot; fi
           if printf '%s' "$MSG" | grep -qF '[elliott-lernrunde]'; then m=elliott-lernrunde; fi
           if [ "${IN_MODE:-}" = "holdout-quant" ]; then
@@ -274,7 +275,7 @@ jobs:
             printf '%s' "$REVIEWER_B64" | base64 -d > "$RUNNER_TEMP/holdout/reviewer.pem"
             openssl pkey -pubin -in "$RUNNER_TEMP/holdout/reviewer.pem" -noout || { echo "REVIEWER_KEY_NOT_A_PUBLIC_KEY"; exit 2; }
           fi
-          case "${IN_MODE:-}" in ema-cluster-dev|ema-cluster-archive|ema-cluster-complete|backtest2-smoke|backtest2|backtest2-survivors|merkmale-smoke|merkmale|merkmale-berichte|merkmale-domino|merkmale-tafel|merkmale-wf-smoke|merkmale-wf|merkmale-trader-smoke|merkmale-trader|merkmale-familie-smoke|merkmale-familie|merkmale-ereignis-smoke|merkmale-ereignis|merkmale-traderwf-smoke|merkmale-traderwf|merkmale-rueckkauf-smoke|merkmale-rueckkauf|merkmale-laufen-smoke|merkmale-laufen|merkmale-laufenwf-smoke|merkmale-laufenwf|merkmale-nachlauf-smoke|merkmale-nachlauf|merkmale-ziel20-smoke|merkmale-ziel20|merkmale-grosssuche-smoke|merkmale-grosssuche|merkmale-konzentriert-smoke|merkmale-konzentriert|merkmale-monatslauf-smoke|merkmale-monatslauf|merkmale-quantstufen-smoke|merkmale-quantstufen|merkmale-mom2-smoke|merkmale-mom2-final|merkmale-ki-smoke|merkmale-ki|merkmale-bausteine|merkmale-universen|merkmale-treffer|merkmale-elliott|elliott-depot|elliott-lernrunde|elliott-ki|elliott-ki2|elliott-ki3) m="$IN_MODE";; esac
+          case "${IN_MODE:-}" in strategie-labor|ema-cluster-dev|ema-cluster-archive|ema-cluster-complete|backtest2-smoke|backtest2|backtest2-survivors|merkmale-smoke|merkmale|merkmale-berichte|merkmale-domino|merkmale-tafel|merkmale-wf-smoke|merkmale-wf|merkmale-trader-smoke|merkmale-trader|merkmale-familie-smoke|merkmale-familie|merkmale-ereignis-smoke|merkmale-ereignis|merkmale-traderwf-smoke|merkmale-traderwf|merkmale-rueckkauf-smoke|merkmale-rueckkauf|merkmale-laufen-smoke|merkmale-laufen|merkmale-laufenwf-smoke|merkmale-laufenwf|merkmale-nachlauf-smoke|merkmale-nachlauf|merkmale-ziel20-smoke|merkmale-ziel20|merkmale-grosssuche-smoke|merkmale-grosssuche|merkmale-konzentriert-smoke|merkmale-konzentriert|merkmale-monatslauf-smoke|merkmale-monatslauf|merkmale-quantstufen-smoke|merkmale-quantstufen|merkmale-mom2-smoke|merkmale-mom2-final|merkmale-ki-smoke|merkmale-ki|merkmale-bausteine|merkmale-universen|merkmale-treffer|merkmale-elliott|elliott-depot|elliott-lernrunde|elliott-ki|elliott-ki2|elliott-ki3) m="$IN_MODE";; esac
           echo "mode=${m:-portfolios}" >> "$GITHUB_OUTPUT"
           echo "Modus: ${m:-portfolios}"
 
@@ -377,6 +378,25 @@ jobs:
             --out docs/quant/research/portfolio-v1/MODEL_PORTFOLIOS.md
           node scripts/quant/portfolio/export-model-portfolios-bundle.cjs
           rm -rf "$RUNNER_TEMP/priv" "$RUNNER_TEMP/canonical-history"
+
+      # Strategie-Labor: verdichtetes Panel fuer Backtests auf Abruf. Enthaelt Monatsertraege je Titel (auch delisteter), deshalb
+      # nur in die private Ablage, nie als Artefakt oder Commit. Lesen darf es nur der Konto-Dienst (src/backtests.mjs#panel).
+      - name: Strategie-Labor Panel rechnen und privat ablegen
+        if: steps.m.outputs.mode == 'strategie-labor'
+        env:
+          VU_HISTORY_S3_ENDPOINT: ${{ secrets.VU_HISTORY_S3_ENDPOINT }}
+          VU_HISTORY_S3_BUCKET: ${{ secrets.VU_HISTORY_S3_BUCKET }}
+          VU_HISTORY_S3_REGION: ${{ secrets.VU_HISTORY_S3_REGION }}
+          VU_HISTORY_S3_ACCESS_KEY_ID: ${{ secrets.VU_HISTORY_S3_ACCESS_KEY_ID }}
+          VU_HISTORY_S3_SECRET_ACCESS_KEY: ${{ secrets.VU_HISTORY_S3_SECRET_ACCESS_KEY }}
+        run: |
+          set -euo pipefail
+          node --test quant/tests/strategy-lab.test.mjs
+          node --max-old-space-size=12288 scripts/quant/portfolio/build-strategy-lab-panel.cjs \
+            --work-dir "$RUNNER_TEMP/canonical-history" --delisted-dir "$DELISTED_DIR" --delisted-raw-dir "$DELISTED_RAW_DIR" \
+            --fundamentals "$RUNNER_TEMP/pit-fundamentals" --check momentum,quality --out "$RUNNER_TEMP/strategy-lab.json"
+          node scripts/quant/portfolio/store-strategy-lab-panel.mjs "$RUNNER_TEMP/strategy-lab.json"
+          rm -rf "$RUNNER_TEMP/priv" "$RUNNER_TEMP/canonical-history" "$RUNNER_TEMP/strategy-lab.json"
 
       - name: Holdout 2008-2015 Quant (einmalig, Protokoll gepinnt, nur versiegelt)
         if: steps.m.outputs.mode == 'holdout-quant'
@@ -768,7 +788,7 @@ jobs:
           rm -rf "$RUNNER_TEMP/priv" "$RUNNER_TEMP/canonical-history"
 
       - name: E3-Phase rechnen (Protokoll eingefroren, Hash geprueft)
-        if: steps.m.outputs.mode != 'portfolios' && steps.m.outputs.mode != 'holdout-quant' && !startsWith(steps.m.outputs.mode, 'ema-cluster-') && !startsWith(steps.m.outputs.mode, 'edge2') && !startsWith(steps.m.outputs.mode, 'backtest2') && !startsWith(steps.m.outputs.mode, 'merkmale') && !startsWith(steps.m.outputs.mode, 'elliott-')
+        if: steps.m.outputs.mode != 'portfolios' && steps.m.outputs.mode != 'holdout-quant' && steps.m.outputs.mode != 'strategie-labor' && !startsWith(steps.m.outputs.mode, 'ema-cluster-') && !startsWith(steps.m.outputs.mode, 'edge2') && !startsWith(steps.m.outputs.mode, 'backtest2') && !startsWith(steps.m.outputs.mode, 'merkmale') && !startsWith(steps.m.outputs.mode, 'elliott-')
         env:
           PHASE: ${{ steps.m.outputs.mode }}
         run: |
@@ -794,7 +814,7 @@ jobs:
           fi
 
       - name: Ergebnis auf den aktuellen Zweig committen
-        if: steps.m.outputs.mode != 'holdout-quant' && !startsWith(steps.m.outputs.mode, 'ema-cluster-') && !startsWith(steps.m.outputs.mode, 'backtest2') && !startsWith(steps.m.outputs.mode, 'merkmale') && !startsWith(steps.m.outputs.mode, 'elliott-')
+        if: steps.m.outputs.mode != 'holdout-quant' && steps.m.outputs.mode != 'strategie-labor' && !startsWith(steps.m.outputs.mode, 'ema-cluster-') && !startsWith(steps.m.outputs.mode, 'backtest2') && !startsWith(steps.m.outputs.mode, 'merkmale') && !startsWith(steps.m.outputs.mode, 'elliott-')
         env:
           MODE: ${{ steps.m.outputs.mode }}
         run: |
