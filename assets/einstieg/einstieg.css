@@ -69,16 +69,8 @@
 .es:not(.es-js) :is(.es-foot--w,.es-top){display:none}.es:not(.es-js) .es-slides{flex-wrap:wrap}.es:not(.es-js) .es-ph{flex:none;height:420px}
 .es-has{display:grid;place-items:center;min-height:44px;font-weight:650}
 .es-two{display:grid;grid-template-columns:1fr 1.35fr;gap:10px}.es .es-two .es-btn{min-height:50px;font-size:15px;padding:0 12px}
-html.es-tour-offen .es-ft{display:none}
-
-/* Fuß der öffentlichen Startseite (nur im Web): alle Bereiche, Preise, Vertragslink */
-.es-ft{background:#02040a;color:#c9ced6;padding:28px 20px 40px;font:14px/1.4 Inter,"Inter Fallback",ui-sans-serif,system-ui,sans-serif}
-.es-ft>div{max-width:1160px;margin:0 auto}.es-ft h2{margin:0 0 6px;font-size:15px;color:#fff}
-.es-ft ul{display:flex;flex-wrap:wrap;gap:0 18px;margin:0 0 14px;padding:0;list-style:none}
-.es-ft a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:none;font-weight:600}.es-ft a:hover{color:#fff}
-.es-ft p{margin:0;font-size:13px;max-width:80ch}
-/* Web-App vom Home-Bildschirm: Startbildschirm fest wie in der App; Bereiche, Preise und Verträge stehen im Menü */
-@media(display-mode:standalone){html{overscroll-behavior:none}.es-ft{display:none}}
+/* Web: Startbildschirm fest wie in der App, kein Nachfedern */
+html{overscroll-behavior:none}
 
 @media(max-height:720px){
   .es-trio small{display:none}.es-trio ul{--w:min(29cqw,calc((100cqh - 32px)*600/1298))}
