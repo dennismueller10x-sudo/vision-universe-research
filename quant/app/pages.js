@@ -39,7 +39,7 @@
     { id: "neu", title: "Sehen, was heute neu ist", text: "Neue Setups, neue Jahreshochs, Strategie-Wechsel und steigende Risiken – täglich, mit Datum.", route: function () { return X.routes.radar(); } },
     { id: "warum", title: "Verstehen, warum es zählt", text: "Auslöser, Ungültig-Marke und die nächste Bedingung – erst die Bedeutung, dann die Zahlen.", route: function () { return X.routes.stocks(); } },
     { id: "frueher", title: "Prüfen, ob es früher ein Vorteil war", text: "Wie oft ähnliche Fälle höher lagen – immer neben der Quote des ganzen Markts.", route: function () { return X.routes.backtest(); } },
-    { id: "belastbar", title: "Wissen, wie belastbar das ist", text: "Beobachtet, getestet oder zertifiziert – und was geprüft ist und was noch fehlt.", route: function () { return X.routes.method(); } }
+    { id: "belastbar", title: "Wissen, wie belastbar das ist", text: "Beobachtet oder getestet – und was geprüft ist und was noch fehlt.", route: function () { return X.routes.method(); } }
   ];
   /* Was Quant fuer eine beobachtete Aktie verfolgt - der Nutzen von "Beobachten". */
   var WATCH_VALUE = ["Setup-Wechsel (entsteht, bestätigt, nicht mehr erfüllt)", "neue historische Evidenz zu einem Regelereignis", "Wechsel in oder aus einer Strategie", "steigende Risiken", "neue Regelereignisse wie ein 52-Wochen-Hoch"];
@@ -1465,7 +1465,7 @@
     main.append(el("header", { class: "q-hero q-hero--page" }, [X.globe(), el("p", { class: "q-kicker", text: "Strategien" }),
       el("h1", { class: "qx-h1", text: "Welche Art von Unternehmen suchst du?" }),
       el("p", { class: "q-hero-lead v2-lead", text: "Jeder Anlagestil sucht eine bestimmte Art von Unternehmen. Quant prüft täglich, welche Aktien alle Bedingungen erfüllen – für jede Aktie mit denselben Regeln." }),
-      X.more("Was „passt heute“ heißt", function () { return el("p", { class: "q-intro-note", text: "„Passt heute“ heißt: die Bedingungen sind heute erfüllt. Wie sich ein Stil historisch entwickelt hat, ist noch nicht getestet und nicht zertifiziert – neue Treffer meldet der Radar." }); })]));
+      X.more("Was „passt heute“ heißt", function () { return el("p", { class: "q-intro-note", text: "„Passt heute“ heißt: die Bedingungen sind heute erfüllt. Das sagt nichts darüber, wie sich ein Stil früher entwickelt hat. Neue Treffer meldet der Radar." }); })]));
     main.append(el("div", { class: "v2-collection-links qx-strats" }, list.map(function (p) {
       var ix = byId[p.profileId], art = strategyArt(p.profileId);
       var blocked = ix && ix.availability && ix.availability.state !== "AVAILABLE";
@@ -1476,7 +1476,7 @@
         el("span", { class: "v2-collection-copy" }, [el("strong", { text: p.label }), el("span", { text: p.plain }),
           el("small", { text: p.conditions.map(function (c) { return (VM.FACTORS[c.id] ? VM.FACTORS[c.id].name : c.id) + " ≥ " + c.value; }).join(" · ") + " — " + countText })]),
         el("span", { class: "v2-collection-arrow", text: "→" })]);
-    })), el("p", { class: "qx-small", style: "margin-top:20px;max-width:70ch", text: "Es gibt bewusst keine Erfolgs- oder Trefferquote: Wie ein Stil in der Vergangenheit abgeschnitten hätte, ist ein Backtest – und der bleibt geschlossen, bis Universum, Kapitalmaßnahmen und Ausführung zertifiziert sind. Stand " + X.dateDe(index && index.asOf) + "." }),
+    })), el("p", { class: "qx-small", style: "margin-top:20px;max-width:70ch", text: "Es gibt bewusst keine Erfolgs- oder Trefferquote: Ob ein Stil heute passt, sagt nichts darüber, wie er früher abgeschnitten hat. Stand " + X.dateDe(index && index.asOf) + "." }),
       X.actions([X.btn("Wie Strategien geprüft werden", X.routes.method("strategien"), "secondary")]));
   }
 
@@ -1492,7 +1492,7 @@
     var h = '<header class="qv3-intro"><p class="vu-ltag">Anlagestile</p><h1 class="vu-lt">Welche Art von Firma suchst du?</h1><p class="vu-lead">Jeder Stil ist eine feste Regel aus Eigenschaften. Quant prüft täglich, welche Aktien alle Regeln erfüllen.</p></header>' +
       '<div class="vu-stack qk-stack qv3-strategies">' + open.map(function (id) { return stilCard(ctx, byP[id], byId[id], trBy[id]); }).join("") + "</div>" +
       closed.map(function (id) { return '<p class="vu-xs vu-mu qk-foot" data-profile="' + U().esc(id) + '">„' + U().esc(VM.styleName(id, byP[id].label)) + "“ erscheint, sobald es dafür Daten gibt.</p>"; }).join("") +
-      '<a class="vu-box qk-research" href="' + U().esc(X.routes.backtest()) + '"><span class="vu-ltag">Forschung, nicht zertifiziert</span><b>Wie gut war ein Stil früher?</b><span class="vu-sm vu-mu">Gesperrt, bis Universum, Kapitalmaßnahmen und Ausführung geprüft sind.</span></a>' +
+      '<a class="vu-box qk-research" href="' + U().esc(X.routes.backtest()) + '"><span class="vu-ltag">Forschung, nicht zertifiziert</span><b>Wie gut war ein Stil früher?</b><span class="vu-sm vu-mu">Wie unsere Methoden rückwärts auf echte Kurse abgeschnitten haben.</span></a>' +
       '<p class="vu-xs vu-mu qk-foot">„Erfüllt“ heißt nur: Die Aktie passt heute zu den Regeln. Bewusst keine Trefferquote. Stand ' + U().esc(X.dateDe(index && index.asOf)) + '. <a href="' + U().esc(X.routes.method("strategien")) + '">Wie Anlagestile geprüft werden</a></p>';
     var box = el("div", { class: "vu-ui qv3 qk" }); box.innerHTML = h; main.append(box);
   }
