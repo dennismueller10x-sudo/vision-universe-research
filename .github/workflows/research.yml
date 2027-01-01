@@ -68,7 +68,7 @@ on:
         options: [portfolios, strategie-labor, holdout-quant, ema-cluster-dev, ema-cluster-archive, ema-cluster-complete, backtest2-smoke, backtest2, backtest2-survivors, merkmale-smoke, merkmale, merkmale-berichte, merkmale-domino, merkmale-tafel, merkmale-wf-smoke, merkmale-wf, quant-varianten, quant-monitor, merkmale-trader-smoke, merkmale-trader, merkmale-familie-smoke, merkmale-familie, merkmale-ereignis-smoke, merkmale-ereignis, merkmale-traderwf-smoke, merkmale-traderwf, merkmale-rueckkauf-smoke, merkmale-rueckkauf, merkmale-laufen-smoke, merkmale-laufen, merkmale-laufenwf-smoke, merkmale-laufenwf, merkmale-nachlauf-smoke, merkmale-nachlauf, merkmale-ziel20-smoke, merkmale-ziel20, merkmale-grosssuche-smoke, merkmale-grosssuche, merkmale-konzentriert-smoke, merkmale-konzentriert, merkmale-monatslauf-smoke, merkmale-monatslauf, merkmale-quantstufen-smoke, merkmale-quantstufen, merkmale-mom2-smoke, merkmale-mom2-final, merkmale-ki-smoke, merkmale-ki, merkmale-bausteine, merkmale-universen, merkmale-treffer, merkmale-elliott, elliott-depot, elliott-lernrunde, elliott-ki, elliott-ki2, elliott-ki3]
       ema_archive_metadata: {description: 'EMA-Archiv/Vervollstaendigung: Pruefsummen und verschluesselte Dateischluessel, keine Klartextschluessel', required: false, default: '', type: string}
       reviewer_public_key_b64: {description: 'portfolio: Nur holdout-quant: oeffentlicher RSA-Schluessel (PEM, base64 in einer Zeile) der Steuerung', required: false, default: '', type: string}
-      phase: {description: 'labor: dev, test, holdout, qi-smoke oder qi (Studie Qualitaet + Insider); berichte: leer = Pilot, breit, rest, welt, welt-nach:KUERZEL,KUERZEL, neu, anlagen, ablage, historie, kunden, suche, suche-klein, suche-branche, these, these-folge, these-pool, these-profil, these-voraus, these-kombi, these-kombi-haerte, these-kombi-faelle, these-kombi-laufen, these-kombi-produkt, these-makro, these-breit, these-wenige oder these-mitlauf', required: false, default: dev}
+      phase: {description: 'labor: dev, test, holdout, qi-smoke oder qi (Studie Qualitaet + Insider); berichte: leer = Pilot, breit, rest, welt, welt-nach:KUERZEL,KUERZEL, neu, luecke, anlagen, ablage, historie, kunden, suche, suche-klein, suche-branche, these, these-folge, these-pool, these-profil, these-voraus, these-kombi, these-kombi-haerte, these-kombi-faelle, these-kombi-laufen, these-kombi-produkt, these-makro, these-breit, these-wenige oder these-mitlauf', required: false, default: dev}
       max_weeks: {description: 'elliott-register: Hoechstens so viele fehlende Wochen nachholen (1-4)', default: '2'}
       job: {description: 'vorsorge-etf: probe | euprobe | nport | fundamentals', default: probe}
       limit: {description: 'etf-universum: Hoechstzahl neu abgefragter Ticker (0 = alle)', default: '0'}
@@ -2869,12 +2869,12 @@ jobs:
           node --test "scripts/research/berichte/*.test.mjs"
           mkdir -p "$RUNNER_TEMP/berichte"
       - name: Auswahl des Pilots
-        if: inputs.phase != 'breit' && inputs.phase != 'rest' && inputs.phase != 'welt' && inputs.phase != 'neu' && inputs.phase != 'ablage' && inputs.phase != 'anlagen' && !startsWith(inputs.phase, 'welt-nach:')
+        if: inputs.phase != 'luecke' && inputs.phase != 'breit' && inputs.phase != 'rest' && inputs.phase != 'welt' && inputs.phase != 'neu' && inputs.phase != 'ablage' && inputs.phase != 'anlagen' && !startsWith(inputs.phase, 'welt-nach:')
         run: |
           set -euo pipefail
           node scripts/research/berichte/auswahl.mjs --out="$RUNNER_TEMP/berichte/auswahl.json"
       - name: Berichte holen und vergleichen
-        if: inputs.phase != 'breit' && inputs.phase != 'rest' && inputs.phase != 'welt' && inputs.phase != 'neu' && inputs.phase != 'ablage' && inputs.phase != 'anlagen' && !startsWith(inputs.phase, 'welt-nach:')
+        if: inputs.phase != 'luecke' && inputs.phase != 'breit' && inputs.phase != 'rest' && inputs.phase != 'welt' && inputs.phase != 'neu' && inputs.phase != 'ablage' && inputs.phase != 'anlagen' && !startsWith(inputs.phase, 'welt-nach:')
         env:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
         run: |
@@ -2882,6 +2882,18 @@ jobs:
           node scripts/research/berichte/holen.mjs --ziel="$RUNNER_TEMP/berichte"
           node scripts/research/berichte/vorbereiten.mjs --ziel="$RUNNER_TEMP/berichte"
           rm -rf "$RUNNER_TEMP/berichte/roh"
+      # phase=luecke: unter welchen Namen melden Firmen ohne Berichts-Score ihren Umsatz (oeffentliche SEC-Zahlen, nur Zaehlung; schreibt nichts ins Repository).
+      - name: Luecken im Berichts-Score an der Quelle zaehlen
+        if: inputs.phase == 'luecke'
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: |
+          set -euo pipefail
+          curl -sSfL --retry 4 --retry-delay 10 -A "$SEC_USER_AGENT" -o "$RUNNER_TEMP/companyfacts.zip" https://www.sec.gov/Archives/edgar/daily-index/xbrl/companyfacts.zip
+          FSDS=""; for q in $(python3 -c 'import sys,datetime; sys.path.insert(0,"scripts"); from quant.sec import fsds; print(*fsds.recent_quarters(datetime.date.today(), 8))'); do
+            if curl -sSfL --retry 4 --retry-delay 10 -A "$SEC_USER_AGENT" -o "$RUNNER_TEMP/fsds-$q.zip" "https://www.sec.gov/files/dera/data/financial-statement-data-sets/$q.zip"; then FSDS="$FSDS,$RUNNER_TEMP/fsds-$q.zip"; else echo "::warning::Data Set $q fehlt"; fi
+          done
+          python3 scripts/research/gross/luecke_quelle.py --companyfacts "$RUNNER_TEMP/companyfacts.zip" --fsds "${FSDS#,}" --out "$RUNNER_TEMP/berichte/luecke-quelle.json" | tee -a "$GITHUB_STEP_SUMMARY"
       # phase=breit: die 1.000 groessten US-Firmen, je die zwei neuesten 10-K; nur Text, privat abgelegt (berichte/v1/).
       - name: Grosser Lauf holen und Lesestoff bauen
         if: inputs.phase == 'breit'
