@@ -91,6 +91,7 @@
       var r = C.parse(cat, txt.join('\n')); txt = null;
       if (!r.rows.length) throw Error('LEER');
       draft = r.rows; hinweis = r.mitAnteil ? '' : 'Die Beträge waren nicht bei allen Werten lesbar. Bitte trag die Anteile selbst ein.';
+      if (r.fremd.length) hinweis += (hinweis ? ' ' : '') + 'Nicht dabei, weil wir es noch nicht kennen: ' + r.fremd.slice(0, 5).join(', ') + '. Die Prozente gelten ohne diese Werte.';
       go('#/pruefen');
     }).catch(function () { if (document.getElementById('de-msg') !== msg) return; f.disabled = p.disabled = false; f.value = ''; msg.textContent = 'Darauf haben wir keine Werte erkannt. Nimm einen Screenshot, auf dem die Namen gut lesbar sind, oder tippe sie selbst an.'; });
   }

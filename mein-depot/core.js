@@ -15,6 +15,7 @@
   var WEAK = { ucits: 1, etf: 1, fund: 1, fonds: 1, usd: 1, eur: 1, acc: 1, dist: 1, index: 1, shares: 1, d: 1, c: 1, a: 1, b: 1, i: 1 };
   /* Rufnamen, unter denen Banken-Apps diese Werte zeigen. */
   var RUF = { 'MUV2.DE': 'Münchener Rück Munich Re', 'BMW.DE': 'BMW', 'MC.PA': 'LVMH', 'RMS.PA': 'Hermes', 'MBG.DE': 'Mercedes', 'VOW3.DE': 'VW Volkswagen', 'DTE.DE': 'Telekom', 'TSM': 'TSMC Taiwan Semiconductor' };
+  var HAUS = { ishares: 1, xtrackers: 1, vanguard: 1, amundi: 1, lyxor: 1, spdr: 1, invesco: 1, ubs: 1, hsbc: 1, vaneck: 1, wisdomtree: 1, fidelity: 1, deka: 1, dws: 1, templeton: 1, franklin: 1, carmignac: 1, flossbach: 1, jpmorgan: 1, pictet: 1, blackrock: 1, schroder: 1, robeco: 1, nordea: 1 };
   function isNum(v) { return typeof v === 'number' && isFinite(v); }
   function norm(s) {
     return String(s || '').toLowerCase().replace(/ä|ae(?=\b)/g, 'a').replace(/ö/g, 'o').replace(/ü/g, 'u').replace(/ß/g, 'ss')
@@ -70,6 +71,7 @@
       var k = Object.keys(cat.post); for (var i = 0; i < k.length; i++) if (k[i].length > 5 && near(t, k[i])) return k[i];
       return t;
     });
+    var haus = q.filter(function (t) { return HAUS[t]; })[0];
     var seen = {}, best = null, sumQ = 0;
     q.forEach(function (t) { sumQ += (cat.idf[t] || (t.length < 3 ? 1 : cat.max * 0.5)); (cat.post[t] || []).forEach(function (i) { seen[i] = 1; }); });
     Object.keys(seen).forEach(function (i) {
@@ -77,6 +79,7 @@
       var ruf = o.ruf && o.ruf.some(function (t) { return q.indexOf(t) >= 0 && !o.core.some(function (c) { return c === t && o.core.length > 1 && t.length < 4; }); });
       if (!common.length && !ruf) return;
       if (o.typ === 'A' && common.length < o.core.length && !ruf) return; // Aktien: der ganze Name muss dastehen
+      if (haus && o.typ !== 'A' && o.tok.indexOf(haus) < 0) return; // anderer Anbieter: lieber kein Treffer als ein falscher
       var all = o.tok.concat(o.ruf || []).filter(function (t, k, a) { return a.indexOf(t) === k; }).filter(function (t) { return q.indexOf(t) >= 0; });
       function sum(a) { return a.reduce(function (s, t) { return s + (cat.idf[t] || 0); }, 0); }
       var got = sum(all), score = 2 * got / (sumQ + sum(o.tok));
@@ -99,20 +102,25 @@
     return out;
   }
 
+  var KOPF = /^(depot|gesamt|summe|portfolio|cash|guthaben|verf.gbar|heute|kaufen|verkaufen|wertpapiere|suche|investments?|positionen|mein)\b/i;
   /** Gelesener Text -> [{id, sicher, w}] mit w = Anteil in % (Summe 100). Ohne lesbare Beträge bekommen alle den gleichen Anteil. */
   function parse(cat, text) {
     var lines = String(text || '').split(/\r?\n/).map(function (l) { return l.trim(); }).filter(function (l) { return l.length > 1; });
-    var rows = [], cur = null;
+    var rows = [], cur = null, offen = null, fremd = [];
     lines.forEach(function (l) {
-      var m = /[a-zA-Z]{2}/.test(l) && !/^(depot|gesamt|summe|portfolio|cash|guthaben|verf.gbar|heute|kaufen|verkaufen|wertpapiere|suche|investments?|positionen)\b/i.test(l) ? match(cat, l) : null;
-      if (/^(cash|guthaben|verf.gbar|verrechnungskonto|gesamt|summe)/i.test(l)) { cur = null; return; }
+      var m = /[a-zA-Z]{2}/.test(l) && !KOPF.test(l) ? match(cat, l) : null;
+      if (/^(cash|guthaben|verf.gbar|verrechnungskonto|gesamt|summe)/i.test(l)) { cur = offen = null; return; }
+      if (m) offen = null; else if (/^[a-zäöü]/i.test(l) && /[a-zäöü]{4}/i.test(l) && !KOPF.test(l) && !NEBEN.test(l)) offen = l.replace(/[-+−]?\d[\d.,]*\s*(€|%|EUR).*$/, '').trim();
       if (m && !(cur && cur.id === m.id)) { cur = { id: m.id, sicher: m.sicher, v: 0 }; rows.push(cur); }
-      if (cur) amounts(l).forEach(function (v) { if (v > cur.v) cur.v = v; });
+      var am = amounts(l);
+      /* Ein Name ohne Treffer mit eigenem Betrag ist ein Wert, den wir nicht kennen: melden statt dem Vorgänger zurechnen. */
+      if (offen && am.length && !(cur && cur.v === 0)) { if (fremd.indexOf(offen) < 0) fremd.push(offen); cur = null; return; }
+      if (cur) am.forEach(function (v) { if (v > cur.v) cur.v = v; });
     });
     var byId = {}, list = [];
     rows.forEach(function (r) { if (byId[r.id]) { byId[r.id].v += r.v; return; } byId[r.id] = r; list.push(r); });
     var mit = list.every(function (r) { return r.v > 0; }), sum = list.reduce(function (s, r) { return s + r.v; }, 0);
-    return { mitAnteil: mit && list.length > 0, rows: list.map(function (r) { return { id: r.id, sicher: r.sicher, w: Math.round(1000 * (mit ? r.v / sum : 1 / list.length)) / 10 }; }) };
+    return { mitAnteil: mit && list.length > 0, fremd: fremd, rows: list.map(function (r) { return { id: r.id, sicher: r.sicher, w: Math.round(1000 * (mit ? r.v / sum : 1 / list.length)) / 10 }; }) };
   }
 
   /** Suche zum Antippen. */
@@ -128,6 +136,7 @@
     return out.sort(function (a, b) { return b[0] - a[0]; }).slice(0, max || 12).map(function (x) { return x[1]; });
   }
 
+  var NEBEN = /^(aktien?|etfs?|fonds|st.ck|stk|gewinn|verlust|rendite|kurs|wert|einstand|kaufkurs|performance|seit|anteile?|isin|wkn|technologie|finanzen)\b/i;
   function days(a, b) { return Math.abs(Date.parse(a) - Date.parse(b)) / 864e5; }
 
   /** Das ganze Depot. pos: [{id, w}] -> Anteile normiert, Tagesbewegung, Durchsicht, Kosten. */

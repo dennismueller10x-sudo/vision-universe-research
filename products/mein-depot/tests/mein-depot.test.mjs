@@ -25,7 +25,7 @@ const cat = C.catalog(DATA), id = (l) => (C.match(cat, l) || {}).id;
 test("MD-1 · Namen aus Banken-Apps treffen das richtige Papier", () => {
   for (const [l, want] of [["Nvidia", "A:NVDA"], ["SAP", "A:SAP.DE"], ["Siemens", "A:SIE.DE"], ["Siemens Energy", "A:ENR.DE"], ["Microsott Corp", "A:MSFT"], ["Meta", "A:META"], ["Munich Re", "A:MUV2.DE"],
     ["Core MSCI World USD (Acc)", "E:IE00B4L5Y983"], ["S&P 500 USD (Acc)", "E:IE00B5BMR087"], ["IE00BD4TXV59 irgendwas", "E:IE00BD4TXV59"], ["WKN A0RPWH", "E:IE00B4L5Y983"], ["DWS Vermögensbildungsfonds I", "F:DE0008476524"]]) assert.equal(id(l), want, l);
-  for (const l of ["Mein Konto", "12 Stück", "Kaufen", ""]) assert.equal(id(l), undefined, l);
+  for (const l of ["Mein Konto", "12 Stück", "Kaufen", "", "Fidelity Core MSCI World"]) assert.equal(id(l), undefined, l);
 });
 
 test("MD-2 · Screenshot-Text wird zu Anteilen; Gewinne, Barbestand und Gesamtwert zählen nicht; kein Betrag im Ergebnis", () => {
@@ -35,6 +35,13 @@ test("MD-2 · Screenshot-Text wird zu Anteilen; Gewinne, Barbestand und Gesamtwe
   assert.deepEqual([...new Set(r.rows.flatMap(Object.keys))].sort(), ["id", "sicher", "w"]);
   const o = C.parse(cat, "Nvidia\nSAP 1.000,00 €");
   assert.equal(o.mitAnteil, false); assert.deepEqual(o.rows.map((x) => x.w), [50, 50]);
+});
+
+test("MD-2b · unbekannte Werte werden gemeldet und nicht dem Vorgänger zugerechnet", () => {
+  for (const t of ["Nvidia 1.000,00 €\nUniGlobal Musterfonds 9.000,00 €\nSAP 1.000,00 €", "Nvidia\n1.000,00 €\nUniGlobal Musterfonds\n9.000,00 €\nSAP\n1.000,00 €"]) {
+    const r = C.parse(cat, t); assert.deepEqual(r.fremd, ["UniGlobal Musterfonds"]); assert.deepEqual(r.rows.map((x) => [x.id, x.w]), [["A:NVDA", 50], ["A:SAP.DE", 50]]);
+  }
+  assert.deepEqual(C.parse(cat, "Nvidia\nAktie\n12 Stk. 150,00 €\n3.000,00 €").fremd, []);
 });
 
 test("MD-3 · Durchsicht: direkt und über Fonds, gleiche Firma unter verschiedenen Schreibweisen", () => {
