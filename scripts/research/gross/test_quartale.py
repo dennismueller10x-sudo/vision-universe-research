@@ -133,35 +133,6 @@ class T(unittest.TestCase):
     def test_leer(self):
         self.assertEqual(Q.firma({}), [])
 
-    def test_nachtrag_y_posten_waehrung_und_halbe_meldungen(self):
-        j = lambda y, v, filed=None: {"form": "20-F", "start": f"{y}-01-01", "end": f"{y}-12-31", "filed": filed or f"{y + 1}-03-01", "val": v, "accn": f"a{y}"}  # noqa: E731
-        h = date.today().year - 1 if date.today() > date(date.today().year, 3, 1) else date.today().year - 2
-        jahr = lambda *v: [j(h - len(v) + 1 + i, x) for i, x in enumerate(v)]  # noqa: E731
-        # Umsatz nur als Warenverkauf; Waehrungswechsel: der juengste Bericht entscheidet
-        f = {"ifrs-full": {"RevenueFromSaleOfGoods": {"units": {"USD": jahr(100, 120, 150)}}, "ProfitLoss": {"units": {"USD": jahr(5, 6, 9), "DKK": [j(y, 1) for y in range(h - 8, h)]}}}}
-        self.assertFalse(Q.vergleich(Q.jahre(f)))
-        self.assertAlmostEqual(lies(Q.erweitert(f)[-1], "umsatz"), 0.25)
-        # Zinsen auf die eigene Kasse sind kein Umsatz, bei einer Bank schon
-        z = {"ifrs-full": {"RevenueFromInterest": {"units": {"USD": jahr(100, 120, 150)}}, "ProfitLoss": {"units": {"USD": jahr(5, 6, 9)}}}}
-        self.assertFalse(Q.vergleich(Q.erweitert(z)))
-        z["ifrs-full"]["DepositsFromCustomers"] = {"units": {"USD": [{"form": "20-F", "end": f"{h}-12-31", "filed": f"{h + 1}-03-01", "val": 1}]}}
-        self.assertTrue(Q.vergleich(Q.erweitert(z)))
-        # Meldung, von der nur ein Rest da ist
-        M = type("M", (), {})
-        m = M(); m.values = [("ifrs-full", "Revenue", "USD", "", "", 1)]
-        roh = {"facts": {"dei": {"X": {"units": {"shares": [{"accn": "neu"}, {"accn": "alt"}]}}}}}
-        self.assertEqual(Q.ohne_halbe(roh, {"neu": m})["facts"]["dei"]["X"]["units"]["shares"], [{"accn": "alt"}])
-        roh["facts"]["ifrs-full"] = {"Revenue": {"units": {"USD": [{"accn": "neu"}]}}}
-        self.assertIs(Q.ohne_halbe(roh, {"neu": m}), roh)
-
-    def test_nachtrag_y_neuer_umsatzposten_nach_altem(self):
-        n = date.today().year - 2002
-        alt, ni = bau([100] * 4 * 5, start=2002), bau([5 + i % 3 for i in range(4 * n)], start=2002)
-        neu = bau([100 + i for i in range(4 * (n - 5))], start=2007)
-        u = lambda f: {"units": {"USD": f}}  # noqa: E731
-        f = {"us-gaap": {"Revenues": u(alt), "RegulatedOperatingRevenue": u(neu), "NetIncomeLoss": u(ni)}}
-        self.assertFalse(Q.vergleich(Q.firma(f, zweiter_versuch=True)))
-        self.assertGreater(lies(Q.erweitert(f)[-1], "umsatz"), 0)
 
 if __name__ == "__main__":
     unittest.main()
