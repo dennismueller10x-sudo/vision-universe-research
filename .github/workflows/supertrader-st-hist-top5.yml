@@ -31,11 +31,11 @@ on:
         default: ''
         type: string
       diagnose_kind:
-        description: 'Nur Modus diagnose: waterfall (Wasserfall je Methode) oder top1000 (dieselben Regeln auf alle Titel und auf die heute 1.000 groessten) oder techno (Vorher/Nachher mit automatischer techno-fundamentaler Auswahl je Methode) oder engine oder kk (Kullamaegi mit Auswahl der 1-2 % staerksten wie live) oder swing (ONeil, Kell, Luk, Leader-Ruecksetzer und RS-/Marktfilter auf vorhandene Methoden) oder order (dieselbe Regel mit 12 Kaufreihenfolgen) oder cash (kompletter Ausstieg bei schwachem Nasdaq)'
+        description: 'Nur Modus diagnose: waterfall (Wasserfall je Methode) oder top1000 (dieselben Regeln auf alle Titel und auf die heute 1.000 groessten) oder techno (Vorher/Nachher mit automatischer techno-fundamentaler Auswahl je Methode) oder engine oder kk (Kullamaegi mit Auswahl der 1-2 % staerksten wie live) oder swing (ONeil, Kell, Luk, Leader-Ruecksetzer und RS-/Marktfilter auf vorhandene Methoden) oder order (dieselbe Regel mit 12 Kaufreihenfolgen) oder cash (kompletter Ausstieg bei schwachem Nasdaq) oder lab (alle Methoden mit allen Stellschrauben, Auswahl nur auf 2016-2020)'
         required: false
         default: 'waterfall'
         type: choice
-        options: [waterfall, top1000, techno, engine, kk, swing, order, cash]
+        options: [waterfall, top1000, techno, engine, kk, swing, order, cash, lab]
       with_v13:
         description: 'Universum B mit V13-Delisting-Ketten zusaetzlich rechnen (Archiv 1.2.0)'
         required: false
@@ -109,6 +109,13 @@ jobs:
           [ "$fp" = "$want" ] || { echo "KEY_MISMATCH"; exit 3; }
           bash scripts/quant/v13/archive/restore-archive.sh "$M" "$RUNNER_TEMP/sth/enc" "$K" "$RUNNER_TEMP/sth/v13" v13-raw v13-derived
           rm -rf "$RUNNER_TEMP/sth/enc"
+      - name: Meldetage der Quartalszahlen (oeffentlicher SEC-Index) zwischenspeichern, nur Methoden-Labor
+        if: inputs.diagnose_kind == 'lab'
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/lab-cache
+          key: lab-earnings-1-${{ github.run_id }}
+          restore-keys: lab-earnings-1-
       - name: Backtest ausfuehren (Ausgabe nur in den Ausgabeordner)
         id: run
         env:
@@ -124,9 +131,11 @@ jobs:
           DIAG_KIND: ${{ inputs.diagnose_kind }}
           NODE_OPTIONS: --max-old-space-size=12000
           ST_WINDOW: DEV
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          LAB_EARNINGS_CACHE: ${{ runner.temp }}/lab-cache/earnings-dates.json
         run: |
           set -euo pipefail
-          W="$RUNNER_TEMP/sth"; OUT="$W/out"; mkdir -p "$OUT"
+          W="$RUNNER_TEMP/sth"; OUT="$W/out"; mkdir -p "$OUT" "$RUNNER_TEMP/lab-cache"
           args=(--snapshot "$SNAPSHOT_ID" --out "$OUT" --allow-code-version-change)
           [ -f "$W/reviewer.pem" ] && args+=(--reviewer-key "$W/reviewer.pem")
           [[ "$MODE" == "backtest" || "$MODE" == "rest8" || "$MODE" == "edge-export" || "$MODE" == "golden-diagnose" || "$MODE" == "minervini-golden" || "$MODE" == "holdout" || "$MODE" == "diagnose" ]] || { echo "MODE_INVALID"; exit 2; }
@@ -140,7 +149,7 @@ jobs:
             # Diagnose: unveraenderte Engines, nur Einstellungen und Signalauswahl; Fenster DEV, Ergebnis nur versiegelt
             [ -f "$W/reviewer.pem" ] || { echo "DIAGNOSE_NEEDS_REVIEWER_KEY"; exit 2; }
             [[ -z "$DIAG_METHODS" || "$DIAG_METHODS" =~ ^[A-Z0-9_,]+$ ]] || { echo "DIAG_METHODS_INVALID"; exit 2; }
-            [[ "$DIAG_KIND" == "waterfall" || "$DIAG_KIND" == "top1000" || "$DIAG_KIND" == "techno" || "$DIAG_KIND" == "engine" || "$DIAG_KIND" == "kk" || "$DIAG_KIND" == "swing" || "$DIAG_KIND" == "order" || "$DIAG_KIND" == "cash" ]] || { echo "DIAG_KIND_INVALID"; exit 2; }
+            [[ "$DIAG_KIND" == "waterfall" || "$DIAG_KIND" == "top1000" || "$DIAG_KIND" == "techno" || "$DIAG_KIND" == "engine" || "$DIAG_KIND" == "kk" || "$DIAG_KIND" == "swing" || "$DIAG_KIND" == "order" || "$DIAG_KIND" == "cash" || "$DIAG_KIND" == "lab" ]] || { echo "DIAG_KIND_INVALID"; exit 2; }
             dargs=(--snapshot "$SNAPSHOT_ID" --out "$OUT" --allow-code-version-change --reviewer-key "$W/reviewer.pem" --kind "$DIAG_KIND")
             [ -n "$DIAG_METHODS" ] && dargs+=(--methods "$DIAG_METHODS")
             node scripts/supertrader/source-faithful/research/run-st-diagnose.mjs "${dargs[@]}" > "$OUT/run.log" 2>&1
