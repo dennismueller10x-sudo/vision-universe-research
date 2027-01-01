@@ -1047,6 +1047,7 @@ Anlass (Owner 01.01.2027: „Ja“ zum Bau des Momentum-Depots, intern). `moment
 | Stichtag | Lauf | Titel | Prüfsumme Momentum | Gesamtprüfsumme (316 Listen) |
 |---|---|---|---|---|
 | 2026-12-31 | 53149095861 | 20 | `c77567c3cbcbb2a9c54792a65a24abe288955c2d1559b1403dcb6bbbb9e93c6f` | `1177462da679f53af4e6f6fdfee9343799c7d7a79e0a8898e2b5fbbd6201de70` |
+| 2026-12-31, maßgeblich | 53167490639 | 20 | `d9f2b23f1166d4d2fba3696879d90c1ee1d0fb9f277b76f8006ef2197009af8c` | `7d2677313186ddd9730bcbcf8bcd2e181f9898cf9ad2fbb00f19c05c192b8244` |
 
 Am ersten Stichtag sind die 16 Insider-Listen (vier Strategien in vier Welten) leer: Die SEC-Datensätze 2026q2 bis 2026q4 waren unter der
 bekannten Adresse nicht abrufbar (HTTP 404), der Sechs-Monats-Zeitraum ist dadurch nicht gedeckt. 300 Listen sind gefüllt.
@@ -1054,6 +1055,7 @@ Ursache: Die SEC legt die Dateien ab 2026q2 in einem anderen Ordner ab. Adresse 
 ersten Eröffnung (04.01.2027) neu gerechnet; beide Prüfsummen bleiben stehen.
 Derselbe Neulauf nutzt den geprüften Börsenwert (§4af, Berichtigung). Die Liste der US-Firmen ändert sich dadurch, die Momentum-Liste kann
 sich ändern; maßgeblich ist die Liste des Neulaufs, sofern sie vor der ersten Eröffnung steht.
+Neulauf fertig am 01.01.2027 vor der ersten Eröffnung: drei Auslandsfirmen ersetzt, sonst unverändert; die Insider-Listen sind gefüllt.
 
 ## 5. Ausführung und Veröffentlichung
 
