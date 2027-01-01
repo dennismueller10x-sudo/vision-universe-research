@@ -107,7 +107,7 @@ test('ST-ALERTS-3 Push: AUS liest weder Kandidatenstand noch supertrader_stage_s
   // AN: Stufen-Meldung geht raus.
   assert.deepEqual(await runPush({fcm, service, fetchImpl, now: () => now, stageAlerts: true}), {sent: 1, failed: 0});
   assert.deepEqual(rpcs, ['supertrader_stage_seen', 'push_claim_daily']);
-  assert.match(sent[0][2].body, /^NVIDIA: Regel erfüllt laut Methode Minervini · VCP .* · Forschung, nicht zertifiziert$/);
+  assert.match(sent[0][2].body, /^NVIDIA: Regel erfüllt laut Methode Minervini · VCP .* · Regel-Ergebnis, keine Prognose$/);
 });
 
 test('ST-ALERTS-4 Cron reicht den Schalter an den Push weiter; Export liest die Tabelle nur, wenn AN', () => {

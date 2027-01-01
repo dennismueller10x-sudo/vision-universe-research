@@ -65,7 +65,7 @@
     return '<section class="bs-ka"><h3>Was die Regel hier gemacht hat</h3><p class="bs-hint">Jede Zeit im Bilanz-Depot, auch die schlechten.</p><div class="bs-zt">' + l.slice().reverse().map(function (z) {
       var a = K.length && K[0][0] <= z[0] ? kursAm(K, z[0]) : null, b = K.length ? (z[1] ? kursAm(K, z[1]) : K[K.length - 1][1]) : null, v = a > 0 && b > 0 ? Math.round((b / a - 1) * 100) : null;
       return "<div><span>" + monat(z[0]) + " bis " + (z[1] ? monat(z[1]) : "heute") + "</span>" + (v === null ? "" : '<b class="' + (v >= 0 ? "p" : "m") + '">' + vorzeichen(v, 0, " %") + "</b>") + "</div>";
-    }).join("") + '</div><p class="bs-kl">Kurs von der Aufnahme bis zur Abgabe, ohne Kosten und Dividenden. Bis Dezember 2026 zurückgerechnet. Forschung, nicht zertifiziert.</p></section>';
+    }).join("") + '</div><p class="bs-kl">Kurs von der Aufnahme bis zur Abgabe, ohne Kosten und Dividenden. Bis Dezember 2026 zurückgerechnet. Keine Prognose.</p></section>';
   }
   /** Zwei Bilder auf derselben Zeitachse: oben der Kurs (gleiche Höhe = gleiche Prozentveränderung), unten der Score. */
   function bild(x, kurse, jahre) {

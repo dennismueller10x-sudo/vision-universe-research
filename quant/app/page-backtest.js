@@ -292,11 +292,11 @@
   }
 
   /* Konzept Quant 2026-11 (QX07, Screen q-backtest): Backtesting heißt „Forschung“ (#/forschung) und trägt immer das Etikett
-     „Forschung, nicht zertifiziert“. Stand in drei Zahlen, „Marktweit geprüft“ mit Balken um die Null in Prozentpunkten,
+     „Rückrechnung, keine Prognose“. Stand in drei Zahlen, „Marktweit geprüft“ mit Balken um die Null in Prozentpunkten,
      dazu der Weg ins Strategie-Labor. Nur vorhandene Zahlen. */
   var KIND_SHORT = { SETUP_BACKTEST: null, STRATEGY_BACKTEST: "Anlagestile", FACTOR_RANKING_BACKTEST: "Eigenschaften-Rang" };
   /* BACKTEST-FORSCHUNG (backtest-research-v1.json, Erzeuger scripts/quant/research/build-backtest-research.cjs):
-     feste Prueffaelle mit den sieben Zusatzmethoden. Forschung, nicht zertifiziert, nur interne Ansicht hinter der
+     feste Prueffaelle mit den sieben Zusatzmethoden. Rückrechnung, keine Prognose, nur interne Ansicht hinter der
      Zugangsmaske; Zahlen unveraendert aus dem Ergebnisvertrag, keine neue Rechnung. */
   var BR_KIND = { SAME_STOCK_REPLAY: "Rückblick einer Aktie", PATTERN_EVIDENCE: "Muster", SIGNAL_BACKTEST: "Meldungsregeln", SETUP_BACKTEST: "Setups",
     STRATEGY_BACKTEST: "Anlagestil-Depot", FACTOR_RANKING_BACKTEST: "Eigenschaften-Rang" };
@@ -310,7 +310,7 @@
   function brTitle(c) { return (BR_KIND[c.kind] || c.kind) + (c.scenarios && c.scenarios.length ? " · " + c.scenarios.map(function (x) { return BR_SCEN[x] || x; }).join(", ") : ""); }
   function brYears(p) { return p && p.from ? String(p.from).slice(0, 4) + (p.to && String(p.to).slice(0, 4) !== String(p.from).slice(0, 4) ? "–" + String(p.to).slice(0, 4) : "") : ""; }
   function brRan(c) { return BR_METHOD.filter(function (m) { return c.methods[m[0]] && c.methods[m[0]].state === "EXECUTED"; }); }
-  var BR_TAG = '<span class="qk-tag qk-tag--ink">Forschung, nicht zertifiziert · intern</span>';
+  var BR_TAG = '<span class="qk-tag qk-tag--ink">Rückrechnung, keine Prognose · intern</span>';
   /* Für Kunden in fünf Sekunden: je Methode eine Frage in Alltagssprache und ein Urteil. Die Fachtabelle steht darunter aufgeklappt. */
   var BR_PLAIN_Q = { SAME_STOCK_REPLAY: "Was wäre passiert, wenn man eine Aktie nach der Quant-Regel gekauft hätte?",
     PATTERN_EVIDENCE: "Wie ging es weiter, nachdem eine Aktie deutlich gefallen war?",
@@ -454,7 +454,7 @@
       return '<a class="qk-bt-c" href="' + U.esc(link) + '"><span><b>' + U.esc(m[1]) + "</b><span>" + U.esc(brCellNote(c) || (c.state === "EXECUTED" ? c.cases.length + (c.cases.length === 1 ? " Prüffall" : " Prüffälle") : st[1])) + "</span></span>" + (vd ? U.verdict(BR_VERDICT[vd][0], BR_VERDICT[vd][1]) : U.verdict(st[0], st[1])) + "</a>";
     }).join("") + '</div><div class="qk-rh"><div class="qk-rh-t"><h2>Prüffälle</h2></div></div><div class="vu-box qk-list">' + cases.map(function (c) {
       return '<a class="qk-bt-c" href="' + U.esc(X.routes.backtestCase(c.id)) + '"><span><b>' + U.esc(brTitle(c)) + "</b><span>" + U.esc(brYears(c.period)) + " · " + (c.state === "PREPARED_DATA_LIMITED" ? "Daten begrenzt" : brRan(c).length + " Methoden") + "</span></span></a>";
-    }).join("") + "</div>" + '<div class="qk-help">' + U.help("Vergangenheit, keine Prognose und kein Renditeversprechen. Forschung, nicht zertifiziert.") + "</div>";
+    }).join("") + "</div>" + '<div class="qk-help">' + U.help("Rückrechnung, keine Prognose und kein Renditeversprechen.") + "</div>";
   }
   async function renderMethod(main, ctx, method) {
     var U = global.VUUI, page = el("div", { class: "vu-ui qv3 qk qk-bt" }); main.append(page);
@@ -466,7 +466,7 @@
       return '<a class="qk-bt-c" href="' + U.esc(X.routes.backtestKind(k)) + '"><span><b>' + U.esc(BR_KIND[k] || k) + "</b><span>" + U.esc(brCellNote(c) || st[1]) + "</span></span>" + U.verdict(st[0], st[1]) + "</a>";
     }).join("") + "</div>" + blocks.map(function (c) {
       return '<div class="qk-rh"><div class="qk-rh-t"><h2><a href="' + U.esc(X.routes.backtestCase(c.id)) + '">' + U.esc(brTitle(c)) + "</a></h2><span class=\"vu-xs vu-mu qk-sort\">" + U.esc(brYears(c.period)) + "</span></div></div>" + brMethod(M, c.methods[M]);
-    }).join("") + '<div class="qk-help">' + U.help("Vergangenheit, keine Prognose und kein Renditeversprechen. Forschung, nicht zertifiziert.") + "</div>";
+    }).join("") + '<div class="qk-help">' + U.help("Rückrechnung, keine Prognose und kein Renditeversprechen.") + "</div>";
   }
   function brPct(v) { return pct(v, 1, true); }
   function brRow(label, value) { return '<div class="qk-br-row"><span>' + global.VUUI.esc(label) + '</span><b class="vu-num">' + value + "</b></div>"; }
@@ -525,7 +525,7 @@
     main.append(page);
     var all = await Promise.all([ctx.api.getBacktest("signal"), ctx.api.getBacktest("certification"), ctx.api.getBacktest("outcomes")]);
     var signal = all[0], cert = all[1];
-    var head = '<span class="qk-tag qk-tag--ink">Forschung, nicht zertifiziert</span>';
+    var head = '<span class="qk-tag qk-tag--ink">Rückrechnung, keine Prognose</span>';
     if (signal.state !== "AVAILABLE" || cert.state !== "AVAILABLE") { page.innerHTML = head + U.blank("Die Studien konnten gerade nicht geladen werden."); return; }
     if (ruleId) {
       page.innerHTML = '<a class="qv3-back" href="' + U.esc(X.routes.backtest()) + '"><span class="vu-round" aria-hidden="true">' + U.glyph("back", 18) + '</span><span class="vu-sm vu-mu">Forschung</span></a>' + head;

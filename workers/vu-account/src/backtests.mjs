@@ -192,7 +192,7 @@ export async function portfolioBundleViolations(b) {
   if (!b || typeof b !== 'object') return ['PORTFOLIO_BUNDLE_MISSING'];
   if (b.schemaVersion !== PORTFOLIO_SCHEMA) errors.push('PORTFOLIO_BUNDLE_SCHEMA_UNKNOWN');
   if (b.productionApproved !== false || b.publiclyActivated !== false || b.certification !== 'NOT_CERTIFIED' || b.claim !== 'NO_ALPHA_OR_CERTIFICATION_CLAIM') errors.push('PORTFOLIO_BUNDLE_FLAGS_INVALID');
-  if (b.label !== 'Forschung, nicht zertifiziert') errors.push('PORTFOLIO_BUNDLE_LABEL_MISSING');
+  if (b.label !== 'Rückrechnung, keine Prognose') errors.push('PORTFOLIO_BUNDLE_LABEL_MISSING');
   if (!['COMPUTED', 'NOT_YET_COMPUTED'].includes(b.state) || !Array.isArray(b.portfolios)) errors.push('PORTFOLIO_BUNDLE_INCOMPLETE');
   // Owner-Linie (Plan §11): keine heutige Kaufliste. Bestand nur verzögert (mindestens 365 Tage vor dem Ende), kein lastHoldings.
   const end = Array.isArray(b.window) ? Date.parse(b.window[1]) : NaN;

@@ -56,7 +56,7 @@ Das Ergebnis der Anwaltsklärung entscheidet, ob angezeigt oder umgebaut wird.
 
 **Owner-Entscheidung 30.12.2026 (Seitenende):** Rechtliche Hinweise stehen auf keiner Seite mehr am Ende, auch nicht auf der Startseite
 und in den Musterdepots; Satz und Links stehen nur im Menü „Rechtliches & Infos“ und führen auf die Webseite. Bleiben: Kennzeichnungen
-direkt an einer Rückrechnung („Forschung, nicht zertifiziert“), der Datenschutzhinweis der KI und die gesetzlichen Knöpfe zum Kündigen
+direkt an einer Rückrechnung („Rückrechnung, keine Prognose“), der Datenschutzhinweis der KI und die gesetzlichen Knöpfe zum Kündigen
 und Widerrufen auf Konto- und Preisseiten. Restrisiko: Der Risikohinweis ist nicht mehr dort zu sehen, wo die Ergebnisse stehen;
 die Anwaltsklärung umfasst das.
 
@@ -313,7 +313,7 @@ Zu vermeiden:
 - Verknüpfung mit einem Broker,
 - „Depot kopieren“.
 
-### Backtests („Forschung, nicht zertifiziert“, Backtest Lab, Piloten mit Renditekurve) – kritisch (UWG)
+### Backtests („Rückrechnung, keine Prognose“, Backtest Lab, Piloten mit Renditekurve) – kritisch (UWG)
 
 Was es ist: Keine Empfehlung, aber Werbung mit Wertentwicklung.
 

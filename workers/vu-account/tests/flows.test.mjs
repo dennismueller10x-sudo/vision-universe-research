@@ -1318,7 +1318,7 @@ test('Supertrader: Methoden folgen, Aktie melden, Stufen-Meldung per App-Push (W
   const fcm = {configured: true, send: async (token, count, message) => { sent.push({token, count, message}); }};
   assert.deepEqual(await runPush({fcm, service, fetchImpl, stageAlerts: true}), {sent: 1, failed: 0});
   assert.deepEqual(sent, [{token: 'token_annaaaaaaaaaaaaaaaaaaa', count: 1, message: noticeMessage(stageEvents(index)[0])}]);
-  assert.equal(sent[0].message.body, 'NVIDIA: Regel erfüllt laut Methode Minervini · VCP (Stand ' + asOf.slice(8, 10) + '.' + asOf.slice(5, 7) + '.) · Forschung, nicht zertifiziert');
+  assert.equal(sent[0].message.body, 'NVIDIA: Regel erfüllt laut Methode Minervini · VCP (Stand ' + asOf.slice(8, 10) + '.' + asOf.slice(5, 7) + '.) · Regel-Ergebnis, keine Prognose');
   assert.deepEqual(await runPush({fcm, service, fetchImpl, stageAlerts: true}), {sent: 0, failed: 0}, 'hoechstens eine Nachricht am Tag');
 
   // Export und Entfolgen.

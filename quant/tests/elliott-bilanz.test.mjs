@@ -38,6 +38,6 @@ test("EB-2 · Freigabe-Schalter steht auf geschlossen; Seite und Adresse vorhand
   const app = read("elliott/app.js"), js = read("elliott/bilanz.js");
   assert.match(app, /function bilanzView\(host\)/);
   assert.match(app, /sc\.src = "\/elliott\/bilanz\.js\?v=[^"]+"/, "Tagebuch lädt erst mit der Adresse");
-  assert.match(js, /Forschung, nicht zertifiziert/);
+  assert.match(js, /Regel-Ergebnis, keine Prognose/);
   assert.doesNotMatch(js.replace(/\/\*[\s\S]*?\*\//g, ""), /Trefferquote|Rendite|Kursziel|Empfehlung für/, "Wortwahl: keine Performance-Aussage");
 });

@@ -26,13 +26,16 @@
 // Sitzland; Zwecke, Rechtsgrundlagen, Speicherdauern und Drittlandgrundlage unveraendert. Namentlich bleiben Stripe, PayPal
 // und Klarna (eigene Verantwortliche; die Zahlungsseite ist sichtbar die von Stripe). Die interne Liste der Dienstleister
 // (Auskunft nach Art. 15 DSGVO) steht in docs/legal/ANWALTSMAPPE.md.
+// Fassung vu-recht-2027-01-01-1 (Owner-Freigabe 01.01.2027): Kennzeichnung der Backtests heisst „Rückrechnung, keine Prognose“
+// statt „Forschung, nicht zertifiziert“ (AGB zu Backtests, Risikohinweise). Alle Aussagen zu Annahmen, Grenzen und
+// „kein Versprechen einer Rendite“ unveraendert.
 //
 // Aenderungen an den Texten: LEGAL_VERSION hochzaehlen (eigener PR mit Owner-Freigabe, Kategorie Recht). Der oeffentliche Checkout setzt zusaetzlich VU_LEGAL_APPROVED =
 // LEGAL_VERSION voraus (config.mjs) – ohne freigegebene Texte bleibt er geschlossen.
 //
 // Mini-Auszeichnung: Bloecke {h}, {p}, {ul}, {note}; im Text **fett** und [Text](/pfad|https://…).
 
-export const LEGAL_VERSION = 'vu-recht-2026-12-29-1';
+export const LEGAL_VERSION = 'vu-recht-2027-01-01-1';
 export const LEGAL_STATUS = 'freigegeben'; // 'entwurf' | 'freigegeben'
 export const LEGAL_BASE = 'https://konto.visionuniverse.de';
 
@@ -110,7 +113,7 @@ export const DOCS = {
       {p: 'Du entscheidest selbst, ob, wann und in welchem Umfang du Geschäfte tätigst, und trägst die Folgen dieser Entscheidungen. Wenn du eine Beratung zu deiner persönlichen Situation möchtest, wende dich an eine dafür zugelassene Stelle (z. B. Bank, Wertpapierinstitut oder Honorar-Anlageberatung).'},
       {p: `Durch die Nutzung kommt kein Beratungs- oder Auskunftsvertrag zustande; Gegenstand des Vertrags ist allein die Bereitstellung der Software.`},
       {h: '4. Backtests, Musterdepots und frühere Wertentwicklung'},
-      {p: 'Backtests sind Forschung. Sie wenden eine Regel rückwirkend auf historische Kurse an und sind als **„Forschung, nicht zertifiziert“** gekennzeichnet. Sie zeigen, wie die Regel unter den angegebenen Annahmen (u. a. Zeitraum, Kosten, Ausführung, Umfang der Daten) abgeschnitten hätte – nicht, wie sie künftig abschneiden wird. Sie sind keine Prognose und kein Versprechen einer Rendite.'},
+      {p: 'Backtests sind Rückrechnungen. Sie wenden eine Regel rückwirkend auf historische Kurse an und sind als **„Rückrechnung, keine Prognose“** gekennzeichnet. Sie zeigen, wie die Regel unter den angegebenen Annahmen (u. a. Zeitraum, Kosten, Ausführung, Umfang der Daten) abgeschnitten hätte – nicht, wie sie künftig abschneiden wird. Sie sind keine Prognose und kein Versprechen einer Rendite.'},
       {p: 'Musterdepots rechnen eine Methode ohne echtes Geld nach festen Regeln vorwärts. Frühere und simulierte Wertentwicklungen sind kein verlässlicher Indikator für künftige Ergebnisse. Reale Ergebnisse können durch Kosten, Steuern, Kurslücken, Ausführungszeitpunkt und Positionsgröße erheblich abweichen.'},
       {p: 'Mehr dazu in den [Risikohinweisen und dem Haftungsausschluss](/rechtliches/risikohinweise) und unter [Methodik, Quellen und Interessen](/rechtliches/methodik) (Ersteller, Methodik, Quellen, Interessenkonflikte).'},
       {h: '5. Konto und Vertragsschluss Free'},
@@ -246,7 +249,7 @@ export const DOCS = {
         'Texte, die mit künstlicher Intelligenz erzeugt, übersetzt oder zusammengefasst werden (z. B. in der Vision Universe KI), können Fehler enthalten. Prüfe wichtige Angaben an der Quelle. Texte, Bilder und Stimmen in unseren Inhalten entstehen teilweise mit KI-Unterstützung und werden redaktionell verantwortet.',
       ]},
       {h: '4. Backtests und Musterdepots'},
-      {p: 'Backtests sind als **„Forschung, nicht zertifiziert“** gekennzeichnet. Sie rechnen eine Regel rückwirkend und hängen von Annahmen ab: Zeitraum, Kosten, Ausführungskurse und welche Aktien in den Daten enthalten sind. Fehlen Unternehmen, die inzwischen nicht mehr gehandelt werden, können Ergebnisse zu gut aussehen; die Angaben dazu stehen beim jeweiligen Backtest. Musterdepots laufen ohne echtes Geld. Frühere und simulierte Wertentwicklungen sind kein verlässlicher Indikator für künftige Ergebnisse.'},
+      {p: 'Backtests sind als **„Rückrechnung, keine Prognose“** gekennzeichnet. Sie rechnen eine Regel rückwirkend und hängen von Annahmen ab: Zeitraum, Kosten, Ausführungskurse und welche Aktien in den Daten enthalten sind. Fehlen Unternehmen, die inzwischen nicht mehr gehandelt werden, können Ergebnisse zu gut aussehen; die Angaben dazu stehen beim jeweiligen Backtest. Musterdepots laufen ohne echtes Geld. Frühere und simulierte Wertentwicklungen sind kein verlässlicher Indikator für künftige Ergebnisse.'},
       {h: '5. Daten ohne Gewähr'},
       {p: 'Die Software verwendet öffentlich verfügbare und lizenzierte Daten, u. a. Unternehmensmeldungen der US-Börsenaufsicht SEC (EDGAR) und Kursdaten von Marktdatenanbietern. Daten können verzögert, unvollständig oder fehlerhaft sein. Jede Seite nennt ihren Datenstand. Für die Richtigkeit, Vollständigkeit und Aktualität der Daten übernehmen wir keine Gewähr, soweit die Haftungsregeln der [Nutzungsbedingungen](/rechtliches/agb) nichts anderes bestimmen.'},
       {h: '6. Angaben Dritter'},

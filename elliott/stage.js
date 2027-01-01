@@ -357,7 +357,7 @@
       if (V.tm) root.innerHTML = '<div class="st" style="height:' + H + 'px">' + head(V) + '<div class="st-svgbox"></div><div class="st-bub" hidden></div>' +
         '<div class="st-ctl"><button type="button" class="st-nav" data-d="-1" aria-label="früherer Stand">‹</button><button type="button" class="st-nav st-run" aria-label="abspielen">' + (runT ? "❚❚" : "▶") + '</button><button type="button" class="st-nav" data-d="1" aria-label="späterer Stand">›</button>' +
         '<button type="button" class="st-play st-exit">Zurück zu heute</button></div></div>' +
-        '<p class="st-note st-tmnote">Zeitreise: Jeder Punkt unten ist ein Quartalsstand. Die Zählung ist nur mit den Kursen bis zu diesem Tag gerechnet; die blasse Linie danach zeigt, was wirklich geschah. Ziehen Sie unten über die Punkte. Forschung, nicht zertifiziert; Einzelwerte ohne Vergleich mit dem Zufall.</p>';
+        '<p class="st-note st-tmnote">Zeitreise: Jeder Punkt unten ist ein Quartalsstand. Die Zählung ist nur mit den Kursen bis zu diesem Tag gerechnet; die blasse Linie danach zeigt, was wirklich geschah. Ziehen Sie unten über die Punkte. Rückrechnung, keine Prognose; Einzelwerte ohne Vergleich mit dem Zufall.</p>';
       stage = root.querySelector(".st"); svgBox = root.querySelector(".st-svgbox"); bub = root.querySelector(".st-bub");
       var tmb = root.querySelector(".st-tmb"); if (tmb) tmb.addEventListener("click", function () { var Wk = SN.snaps, k = Wk.length - 1, lim = T(Wk[Wk.length - 1].a) - 2 * YEAR; while (k > 0 && T(Wk[k].a) > lim) k--; enterTm(k); });
       root.querySelectorAll(".st-nav[data-d]").forEach(function (bt) { bt.addEventListener("click", function () { halt(); snap(st.tm + Number(bt.getAttribute("data-d"))); }); });

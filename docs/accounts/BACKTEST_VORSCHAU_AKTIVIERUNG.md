@@ -49,7 +49,7 @@ Mit diesem PR gilt in `workers/vu-account/wrangler.toml`, Abschnitt `[env.produc
 |---|---|
 | `curl -i https://konto.visionuniverse.de/v1/admin/backtests` (ohne Sitzung) | **401** (statt bisher 404 `PREVIEW_NOT_ACTIVATED`): Schalter ein, Sitzung verlangt |
 | Anmeldung mit einem Konto **ohne** Rolle, Seite öffnen | Meldung „keine Berechtigung“, keine Daten (403 `NOT_BACKTEST_REVIEWER`) |
-| Anmeldung mit dem **Testkonto**, `https://research.visionuniverse.de/konto/admin/backtests/` | Übersicht der sechs Arten, Einordnung, Grenzen, „nicht zertifiziert“ |
+| Anmeldung mit dem **Testkonto**, `https://research.visionuniverse.de/konto/admin/backtests/` | Übersicht der sechs Arten, Einordnung, Grenzen, „Rückrechnung, keine Prognose“ |
 | vorgerechnete Auswahl (z. B. Replay NVDA) | Ergebnis mit Kennzahlen, Benchmark, Kosten, Drawdown, Datenqualität, Population, Nachweisart |
 | nicht vorgerechnete Auswahl | „nicht vorgerechnet“ (`NOT_PRECOMPUTED`), keine Rechnung |
 | `POST /v1/admin/backtests/lookup` ohne CSRF-Kopf | 403 |
