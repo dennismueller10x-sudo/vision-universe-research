@@ -110,6 +110,8 @@ const VIEWS=['/quant/#/','/quant/#/meldungen','/quant/#/meldungen?filter=setups'
     Reise. Sie war ein 404, und der Smoke hat nie eine Ansicht ausserhalb
     der App angesehen, obwohl die App dorthin verlinkt. */
  '/quant/methodology/',
+ /* Strategie-Labor: eigene Seite ausserhalb der App (kein main#qx-main). */
+ '/quant/labor/',
  /* ALTE ADRESSEN. Links aus Suchmaschinen, Lesezeichen und anderen Produkten
     zeigen weiter auf /vu2/?view=... und /quant/?view=... - sie muessen auf
     der richtigen neuen Route landen, nicht auf Home. */
@@ -245,7 +247,7 @@ for(const width of [1440,390]){
   currentView=view;
   await page.goto('about:blank');
   await page.goto(origin+view);
-  const app=!view.startsWith('/quant/methodology/');
+  const app=!view.startsWith('/quant/methodology/')&&!view.startsWith('/quant/labor/');
   const bad=[];
   if(app){
    /* Ein einzelner Seitenaufbau, der binnen 45 s nicht fertig meldet, hat
