@@ -1002,6 +1002,23 @@ weil das Nasdaq-Gewicht gedeckelt ist; zwei Aktienlinien einer Firma zählen zus
 gewichtet höchstens 2 Pp Abstand zu SPY und QQQ in den drei großen Welten, sonst gilt der Lauf nicht. Die Stufen 18 und 19 rechnen noch
 mit dem ungeprüften Börsenwert; ihre Zahlen gelten bis zum Vergleich mit dem neuen Lauf unter diesem Vorbehalt.
 
+**Ergebnis Teil A, Katalog (Lauf 53167444470, 31.12.2010 bis 02.10.2026, 79 Strategien × 4 Welten × 2 Größen = 632 Depots).**
+Abnahme bestanden: nach Börsenwert gewichtet 14,0 % (1.000 größte) und 14,3 % (S&P 500) gegen SPY 14,1 %, 19,9 % (Nasdaq-100) gegen QQQ 19,0 %.
+
+- **Keines der 632 Depots ist nach Korrektur gegen Zufall gesichert** (kleinstes korrigiertes p 0,89; einzeln unter 0,05 nur 1 von 632, zu
+  erwarten wären rund 30 bei reinem Zufall und gleicher mittlerer Rendite).
+- **1.000 größte US-Firmen, 20 Titel:** 28 von 79 vor SPY. Momentum 20,7 % (vier Umschichtungstage 20,7/21,2/17,6/15,8 %, größter Verlust
+  −41 %, gekappt 10,0 %, Jahre vorn 8 von 16), Forschungsausgaben je Börsenwert 20,2 % (Tage 19,7 bis 20,6 %, −34 %, gekappt 16,9 %, 11 von 16;
+  p 0,026 einzeln, 0,89 korrigiert), Momentum + Bruttogewinn + Rückkäufe 17,6 % (12 von 16).
+- **S&P 500, 20 Titel:** 28 von 79 vor SPY. Forschung 19,0 %, Momentum 9 Monate 18,0 %, Momentum 16,5 %, steigende Margen 16,5 % (13 von 16 Jahren).
+- **Nasdaq-100, 10 Titel:** 20 von 79 vor QQQ. Momentum 26,3 % (21,8 bis 26,3 %, −43 %, gekappt 21,1 %; QQQ 19,0 %), gleichmäßiger Trend 25,2 %.
+- **Nebenwerte, 20 Titel:** 27 von 79 vor IWM (9,9 %); Momentum rund −1 %.
+- **Auswahl nur aus Vorjahren ab 2016:** drei bisherige Sieger 13,1 % (1.000 größte) und 15,3 % (S&P 500) gegen SPY 14,9 %; 19,9 % (Nasdaq-100) gegen
+  QQQ 20,1 %. Über alle Welten ebenfalls 19,9 %: Die Auswahl landet im Nasdaq-100 und schlägt dort den Index nicht.
+- **Berichtigung Stufe 18/19:** Momentum mit 20 Titeln sinkt mit geprüftem Börsenwert von 23,2 auf 20,7 %, je Umschichtungstag 15,8 bis 21,2 %.
+- **Lücken:** Von den S&P-500-Mitgliedern haben 2010 nur 365 von 500 Kurse, ab 2019 mindestens 466; Nasdaq-100 2010 66 von 100, ab 2018 mindestens 93. Fehlende sind
+  überwiegend später verschwundene Firmen, die Werte sind in den frühen Jahren deshalb eher zu hoch (gleich gewichtet 12,3 gegen RSP 11,7 %).
+
 **Ergebnis Teil C, ETFs (01.01.2027, bis 02.10.2026, 439 Varianten): keine belastbare Regel.**
 
 - **Rotation:** Branchen 10 von 61 Varianten vor SPY, feine Branchen 10 von 61, Länder 14 von 61, Stile 9 von 61, Anlageklassen 2 von 61,

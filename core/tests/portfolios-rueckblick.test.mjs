@@ -8,7 +8,7 @@ import { CATALOG } from "../../scripts/research/backtest2/strategien.mjs";
 const R = createRequire(import.meta.url)("../../portfolios/rueckblick/rueckblick.js");
 const dates = Array.from({ length: 260 }, (_, i) => new Date(Date.UTC(2010, 11, 31) + i * 7 * 864e5).toISOString().slice(0, 10));
 const line = (g) => dates.map((d, i) => [d, +(g ** i).toFixed(6)]), bench = { SPY: line(1.002), QQQ: line(1.003) };
-const src = () => ({ schema: "backtest2-strategien-1.0.0", window: [dates[0], dates.at(-1)], auswahl: { "K3-alle": { cagr: 0.1, maxDd: -0.3, spy: 0.12 } }, strategien: [{ welt: "usa1000", id: "momentum", n: 20, familie: "Kursstärke", tage: [0.1], pKorrigiert: 0.4 }] });
+const src = () => ({ schema: "backtest2-strategien-1.0.0", window: [dates[0], dates.at(-1)], auswahl: { "K3-ndx": { cagr: 0.1, maxDd: -0.3, spy: 0.12, qqq: 0.2 } }, strategien: [{ welt: "usa1000", id: "momentum", n: 20, familie: "Kursstärke", tage: [0.1], pKorrigiert: 0.4 }] });
 const kurven = () => ({ kurven: Object.keys(WELTEN).flatMap((w, j) => CATALOG.map((c, k) => ({ welt: w, id: c.id, punkte: line(1.0005 + k / 5e4 + j / 1e4) }))) });
 
 test("RB-1 · Kennzahlen: Rendite pro Jahr, größter Verlust, Kalenderjahre, Zeitraum, relativ", () => {
@@ -31,7 +31,7 @@ test("RB-3 · Ansicht: vier Welten, jede Regel erreichbar, Vergleich mit Verlust
   assert.deepEqual(Object.keys(RULES).sort(), CATALOG.map((c) => c.id).sort());
   const doc = build(src(), kurven(), bench), st = { w: "ndx", id: "quality", fam: null, mode: "wert", range: 0, all: true }, h = R.view(doc, st);
   for (const c of CATALOG) assert.match(h, new RegExp(`data-id="${c.id}"`)); for (const w of Object.keys(WELTEN)) assert.match(h, new RegExp(`data-world="${w}"`));
-  assert.match(h, /interne Vorschau/); assert.match(h, /Forschung, nicht zertifiziert/); assert.match(h, /kein verlässlicher Hinweis/); assert.match(h, /Größter Verlust/); assert.match(h, /Hätte man den Sieger vorher erkannt/); assert.match(h, /Nasdaq-100 samt Dividenden/); assert.match(h, /Hält die 10 Aktien/);
+  assert.match(h, /interne Vorschau/); assert.match(h, /Forschung, nicht zertifiziert/); assert.match(h, /kein verlässlicher Hinweis/); assert.match(h, /Größter Verlust/); assert.match(h, /Hätte man den Sieger vorher erkannt/); assert.match(h, /20,0 %/); assert.match(h, /Nasdaq-100 samt Dividenden/); assert.match(h, /Hält die 10 Aktien/);
   assert.match(R.view(doc, { ...st, w: "sp500" }), /S&amp;P 500 samt Dividenden/); assert.equal((R.view(doc, { ...st, all: false }).match(/class="rb-w"/g) || []).length, 11);
   assert.doesNotMatch(h, /\b(kaufen|verkaufen|jetzt einsteigen|garantiert|Chance)\b/i); for (const r of Object.values(RULES)) assert.doesNotMatch(r, /\.$/);
 });

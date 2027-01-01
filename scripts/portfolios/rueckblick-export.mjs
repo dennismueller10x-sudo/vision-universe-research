@@ -38,20 +38,21 @@ export const WELTEN = { usa1000: ['1.000 größte US-Firmen', 'USA 1.000', 'SPY'
 export function build(src, curves, bench, depot = null, nameOf = () => null) {
   if (src?.schema !== 'backtest2-strategien-1.0.0' || src.smoke || curves?.smoke) throw new Error('LAUF_UNGUELTIG');
   const get = (w, id) => { const k = curves.kurven.find((x) => x.welt === w && x.id === id); if (!k) throw new Error(`KURVE_FEHLT ${w} ${id}`); return k.punkte; }, dates = get('usa1000', 'momentum').map((p) => p[0]), sig = (v) => +v.toPrecision(5), line = (k) => { const a = valueAt(bench[k], dates[0]); return dates.map((d) => sig(valueAt(bench[k], d) / a)); };
-  const wahl = src.auswahl?.['K3-alle'], best = (id) => { const r = src.strategien.filter((x) => x.id === id && x.welt === 'usa1000').sort((a, b) => a.n - b.n)[0]; return r; };
+  const wahl = (w) => src.auswahl?.['K3-' + w], best = (id) => { const r = src.strategien.filter((x) => x.id === id && x.welt === 'usa1000').sort((a, b) => a.n - b.n)[0]; return r; };
   return {
     schema: 'portfolio-rueckblick-1.1.0', state: 'INTERN', label: 'Forschung, nicht zertifiziert', window: src.window, dataFingerprint: src.dataFingerprint, dates,
     welten: Object.entries(WELTEN).map(([id, [name, kurz, etf, vname, n]]) => ({
       id, name, kurz, titel: n, vergleich: { name: vname, werte: line(etf) },
       depots: CATALOG.map((c) => { const p = get(id, c.id); if (p.length !== dates.length || p.some((x, i) => x[0] !== dates[i])) throw new Error(`TAGE_UNGLEICH ${id} ${c.id}`); return { id: c.id, name: c.name, familie: c.familie, rule: `Hält die ${n} Aktien, die ${RULES[c.id]}.`, werte: p.map((x) => sig(x[1])) }; }),
     })),
-    probe: wahl ? { ab: 2016, rendite: wahl.cagr, verlust: wahl.maxDd, sp500: wahl.spy, depots: src.strategien.filter((x) => x.familie !== 'Kontrolle').length, gesichert: src.strategien.filter((x) => x.pKorrigiert < 0.05).length } : null,
+    probe: { ab: 2016, depots: src.strategien.filter((x) => x.familie !== 'Kontrolle').length, gesichert: src.strategien.filter((x) => x.pKorrigiert < 0.05).length, welten: Object.fromEntries(Object.entries(WELTEN).filter(([w]) => wahl(w)).map(([w, x]) => [w, { rendite: wahl(w).cagr, verlust: wahl(w).maxDd, index: wahl(w)[x[2] === 'QQQ' ? 'qqq' : 'spy'] }])) },
     tage: best('momentum')?.tage ? { name: 'Momentum', renditen: best('momentum').tage } : null,
     live: depot ? { name: 'Momentum', start: depot.start, stichtag: depot.stichtag, pruefsumme: depot.momentum.pruefsumme, monate: depot.momentum.monate.map((x) => [x.bis, x.rendite, x.sp500]), aktien: depot.momentum.liste.map((x) => [x.ticker, nameOf(x.ticker), x.momentum]) } : null,
     regeln: [
       'Jede Regel wählt aus der Liste, wie sie am jeweiligen Tag aussah. Beim S&P 500 und beim Nasdaq-100 sind das die damaligen Mitglieder laut Meldungen der Indexfonds an die US-Börsenaufsicht.',
       'Später verschwundene Firmen zählen mit, soweit ihre Kurse vorliegen. Ein Teil fehlt, die Werte können deshalb zu hoch sein.',
       'Alle Aktien mit gleichem Gewicht, einmal im Monat neu, zum nächsten Eröffnungskurs. Handelskosten sind abgezogen, Steuern nicht.',
+      'Die Nebenwerte beginnen erst im Sommer 2011, weil vorher zu wenige kleine Firmen Zahlen in lesbarer Form gemeldet haben. Bis dahin liegt das Geld bar.',
       'Dividenden sind bei allen Regeln und beim Vergleich eingerechnet. Die Linien zeigen Wochenwerte.',
       'Firmendaten zählen erst ab dem Tag, an dem sie veröffentlicht waren.',
     ],
