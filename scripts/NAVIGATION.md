@@ -15,7 +15,7 @@ Bereichsinterne Navigation und Datenaktualisierung bleiben unabhängig davon erh
 
 Der Rahmen ist auf jeder Seite derselbe und steht vollständig in `assets/site-navigation.js` und `assets/site-navigation.css`.
 
-- **Dock** (`#vu-dock`, unten): Home `/willkommen/` · Discover `/discover/#/` · runder Universe-Knopf · News `/insights/` (Liste `DOCK`), rechts daneben die Suche als eigener runder Knopf (im Kopf entfällt sie dafür).
+- **Dock** (`#vu-dock`, unten): Home `/willkommen/` · Aktien `/markt/` (zugleich die Suche, `/markt/#/suche`) · runder Universe-Knopf · Discover `/discover/#/` · News `/insights/` (Liste `DOCK`). Einen eigenen Suchknopf gibt es seit 01.01.2027 nicht mehr.
   Umgekehrter Kontrast (Owner 29.12.2026): helle Seite = schwarze Leiste, dunkle Seite = weiße Leiste; aktiver Platz und Suche immer Lime. Die Leiste sitzt so tief wie möglich, in der App 4 px über dem unteren Rand der Hülle.
   Höhe 58 px (Owner-Wahl „Mittel“), seitlich 14 px Abstand wegen der runden Display-Ecken.
   „Ich“ (`/mein-dashboard/`) steht oben rechts im Kopf neben KI (Owner 29.12.2026); der Rasterknopf dort entfällt, das Hauptmenü öffnet der Universe-Knopf.

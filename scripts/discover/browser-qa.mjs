@@ -69,7 +69,7 @@ async function premiumMobileAudit(page,key){
   const luminance=value=>{const c=rgb(value);return c.length<3?null:(c[0]+c[1]+c[2])/3;};
   /* UI-Vereinheitlichung 10/2026: Kopf und Dock sind die gemeinsame
      Vision-Universe-Shell (vu-navigation, #vu-dock - beide im Shadow DOM). Rahmen nach App-Konzept 2 (11/2026):
-     das Dock ist Home · Discover · [Universe] · News; der aktive Platz ist lime gefuellt. */
+     das Dock ist Home · Aktien · [Universe] · Discover · News; der aktive Platz ist lime gefuellt. */
   const body=css(document.body),main=css(document.querySelector('.v2-main')),bar=css(document.querySelector('vu-navigation').shadowRoot.querySelector('header'));
   const host=document.getElementById('vu-dock'),dock=host.shadowRoot.querySelector('nav'),ds=css(dock),db=dock.getBoundingClientRect();
   const active=dock.querySelector('[aria-current=page]'),as=active&&css(active);
@@ -237,7 +237,7 @@ for(const width of (engine==='webkit'?[390]:[320,390,1440]))for(const colorSchem
  await page.evaluate(()=>scrollTo(0,innerHeight));await screenshot(page,key+'-discovery');
  await check(key+' responsive navigation remains reachable',async()=>{
   const nav=page.locator('#vu-dock nav');const state=await nav.evaluate(n=>({box:n.getBoundingClientRect().toJSON(),position:getComputedStyle(n.getRootNode().host).position,paddingBottom:parseFloat(getComputedStyle(n).paddingBottom),height:innerHeight,labels:Array.from(n.querySelectorAll('a,button')).map(a=>({label:a.textContent.trim()||a.getAttribute('aria-label'),width:a.getBoundingClientRect().width,height:a.getBoundingClientRect().height,current:a.getAttribute('aria-current')}))}));
-  assert.deepEqual(state.labels.map(i=>i.label),['Home','Discover','Alle Module','News']);assert.deepEqual(state.labels.filter(i=>i.current==='page').map(i=>i.label),['Discover'],'Dock must mark Discover inside Discover');
+  assert.deepEqual(state.labels.map(i=>i.label),['Home','Aktien','Alle Module','Discover','News']);assert.deepEqual(state.labels.filter(i=>i.current==='page').map(i=>i.label),['Discover'],'Dock must mark Discover inside Discover');
   /* Owner 22.11.2026 (Menü im Kopf): keine Reiterzeile und keine Reiter im Inhalt. Oben links stehen Modul und Bereich; ein Tipp öffnet
      alle Bereiche von Discover, der aktuelle ist markiert. */
   const head=await page.evaluate(()=>{const r=document.querySelector('vu-navigation').shadowRoot,vis=n=>!!n&&!n.hidden&&n.getClientRects().length>0&&getComputedStyle(n).display!=='none';

@@ -61,9 +61,9 @@
     n('index', { col: 'idx', group: 'company', kind: 'enum', multi: true, label: 'Indexmitglied', en: 'Index', source: 'master',
       desc: 'Mitgliedschaft in S&P 500, Nasdaq-100 oder Dow Jones laut Indexanbieter.', keywords: ['s&p', 'nasdaq-100', 'dow', 'index'] }),
     n('theme', { col: 'th', group: 'company', kind: 'enum', multi: true, since: '2026-12-06', label: 'Thema (Kern)', short: 'Thema', en: 'Theme', source: 'classification',
-      desc: 'Themenwelt aus Discover, Kern: Das Geschäft hängt wesentlich am Thema (redaktionelle Liste, SEC-Branchencode oder tragender Bezug in der Geschäftsbeschreibung des Jahresberichts). Eine Einordnung, keine Bewertung der Aktie.', keywords: ['thema', 'themenwelt', 'ki', 'künstliche intelligenz', 'theme', 'robotik', 'halbleiter'] }),
+      desc: 'Themenwelt aus Discover, Kern: Das Geschäft hängt wesentlich am Thema (redaktionelle Liste, SEC-Branchencode oder tragender Bezug in der Geschäftsbeschreibung des Jahresberichts). Europa: Branchencode und geprüfte Liste. Eine Einordnung, keine Bewertung der Aktie.', keywords: ['thema', 'themenwelt', 'ki', 'künstliche intelligenz', 'theme', 'robotik', 'halbleiter'] }),
     n('themeWide', { col: 'thx', group: 'company', kind: 'enum', multi: true, since: '2026-12-06', label: 'Thema (Kern und erweiterter Kreis)', short: 'Thema erweitert', en: 'Theme (extended)', source: 'classification',
-      desc: 'Themenwelt aus Discover, Kern und erweiterter Kreis: zusätzlich Firmen, deren Geschäftsbeschreibung im SEC-Jahresbericht das Thema deutlich nennt, ohne dass es das Geschäft trägt. Eine Einordnung, keine Bewertung der Aktie.', keywords: ['thema', 'themenwelt', 'erweitert', 'theme'] }),
+      desc: 'Themenwelt aus Discover, Kern und erweiterter Kreis: zusätzlich Firmen, deren Geschäftsbeschreibung im SEC-Jahresbericht das Thema deutlich nennt, ohne dass es das Geschäft trägt. Europa: wie Thema (Kern). Eine Einordnung, keine Bewertung der Aktie.', keywords: ['thema', 'themenwelt', 'erweitert', 'theme'] }),
 
     // ---------------- GRÖSSE & MARKT ----------------
     n('marketCap', { col: 'mcap', group: 'size', unit: 'usd', label: 'Marktkapitalisierung', short: 'Börsenwert', en: 'Market Cap', source: 'fundamentals', scale: 'log',

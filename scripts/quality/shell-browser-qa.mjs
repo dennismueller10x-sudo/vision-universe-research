@@ -72,8 +72,8 @@ const findings = [], checks = [];
 const fail = (where, msg) => { findings.push({ where, msg }); console.log('FAIL ' + where + ': ' + msg); };
 
 const browser = await pw[engine].launch(engine === 'chromium' ? { ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}), args: ['--disable-dev-shm-usage'] } : {});
-const DOCK = ['Home', 'Discover', 'News'];
-const DOCK_ACTIVE = (path) => path.startsWith('/discover/') ? 'Discover' : path.startsWith('/willkommen/') ? 'Home' : path.startsWith('/insights/') ? 'News' : null;
+const DOCK = ['Home', 'Aktien', 'Discover', 'News'];
+const DOCK_ACTIVE = (path) => path.startsWith('/markt/') ? 'Aktien' : path.startsWith('/discover/') ? 'Discover' : path.startsWith('/willkommen/') ? 'Home' : path.startsWith('/insights/') ? 'News' : null;
 /* Menü im Kopf (Owner 22.11.2026): keine Reiterzeile. Der Knopf oben links trägt Modul und Bereich, der Rasterknopf öffnet
    das Menü, die Reiterzeile des Rahmens und die Bereichs-Reiter im Inhalt der Startseiten sind nie sichtbar. */
 async function state(page) {
@@ -97,7 +97,7 @@ async function state(page) {
       menuIconsDeferred: [...head.querySelectorAll('.menu-product-icon use')].every(n=>!n.hasAttribute('href')&&n.hasAttribute('data-href')),
       dockOriginalInline: !!nav.querySelector('a[data-id=discover] svg g')&&!nav.querySelector('svg use'),
       spriteRequested: performance.getEntriesByType('resource').some(r=>new URL(r.name).pathname==='/assets/product-icons.svg'),
-      suche: (() => { const f = nav.parentNode.querySelector('a.suche[href="/discover/#/suche"]'); if (!f) return null; const b = f.getBoundingClientRect(); return { left: b.left, right: b.right, w: b.width, h: b.height, bg: getComputedStyle(f).backgroundColor, kopf: vis(head.querySelector('.hb.search')) }; })(),
+      suche: { knopf: !!nav.parentNode.querySelector('a.suche'), kopf: vis(head.querySelector('.hb.search')) },
       dock: { top: r.top, bottom: r.bottom, left: r.left, right: r.right, width: r.width },
       head: { barBottom: bar.bottom, reserved: parseFloat(getComputedStyle(document.body).paddingTop), token: getComputedStyle(document.documentElement).getPropertyValue('--vu-navigation-height').trim(), bleed: document.documentElement.hasAttribute('data-vu-bleed') },
       toggle: getComputedStyle(head.querySelector('.toggle')).display,
@@ -156,11 +156,11 @@ for (const [vpName, width, height] of VIEWPORTS) {
         if (s.strip) fail(where, 'Reiterzeile des Rahmens sichtbar');
         if (s.inTabs) fail(where, s.inTabs + ' Bereichs-Reiter im Inhalt sichtbar');
         if (!s.profile) fail(where, '„Ich“ oben rechts fehlt');
-        if (s.places.join('|') !== DOCK.join('|') || s.order !== 'AABUTTONA' || !s.menu) fail(where, 'Dock ist nicht Home · Discover · [Universe] · News: ' + s.places.join('|') + ' ' + s.order);
+        if (s.places.join('|') !== DOCK.join('|') || s.order !== 'AABUTTONAA' || !s.menu) fail(where, 'Dock ist nicht Home · Aktien · [Universe] · Discover · News: ' + s.places.join('|') + ' ' + s.order);
         const place = DOCK_ACTIVE(new URL(page.url()).pathname);
         if ((s.place[0] || null) !== place || s.place.length > 1) fail(where, `Dock: aktiv ${s.place.join('|') || '-'} statt ${place || '-'}`);
         if (!s.uni || s.uni.label !== 'Alle Module' || !s.uni.icon || s.uni.w < 44 || s.uni.h < 44 || s.uni.top < s.dock.top) fail(where, 'Universe-Knopf falsch (Name, Symbol, Größe oder nicht in der Leiste): ' + JSON.stringify(s.uni));
-        if (!s.suche || s.suche.w < 50 || s.suche.h < 50 || s.suche.left < s.dock.right || s.suche.right > s.vw || s.suche.bg !== 'rgb(200, 245, 49)' || s.suche.kopf) fail(where, 'Suchknopf neben der Leiste falsch oder doppelt im Kopf: ' + JSON.stringify(s.suche));
+        if (s.suche.knopf || s.suche.kopf) fail(where, 'Suche doppelt: sie steckt im Platz „Aktien“ (Owner 01.01.2027): ' + JSON.stringify(s.suche));
         if (s.head.token !== Math.round(s.head.barBottom) + 'px' || (!s.head.bleed && s.head.reserved < s.head.barBottom - 1)) fail(where, 'Inhalt beginnt nicht unter dem Kopf: ' + JSON.stringify(s.head));
         if(!s.menuIconsDeferred||!s.dockOriginalInline) fail(where,'Icon-Laden ist nicht menu-lazy bzw Dock inline');
         if(path==='/quant/#/screener'&&s.spriteRequested) fail(where,'Quant Screener lädt ungeöffneten Menü-Sprite');
