@@ -77,6 +77,8 @@ test('Gate-Hygiene: nur App-Pfade und ausdruecklich freigegebene Integrationen',
     'scripts/home/einstieg.mjs', 'willkommen/config/hinweis.json',
     // Verweis „Neu bei Vision Universe“ am Seitenende entfernt (Owner-Auftrag 31.12.2026).
     'willkommen/app.css',
+    // Startseite im Browser ohne Fußbereich, 1:1 wie in der App (Owner-Auftrag 01.01.2027).
+    'scripts/home/build-home.mjs', 'scripts/home/cancel-link.mjs', 'core/tests/home-cancel-link.test.mjs', 'scripts/ci/ci-checks.json', '.github/workflows/home-refresh.yml', 'docs/accounts/ACCOUNTS_AND_SUBSCRIPTIONS.md', 'docs/accounts/DEV_ENVIRONMENT.md', 'docs/accounts/LIVE_RELEASE.md',
     // Titelseite je Bereich (Owner-Auftrag 31.12.2026).
     'willkommen/bereich/index.html', 'willkommen/bereich/app.css', 'willkommen/bereich/app.js', 'willkommen/bereich/bereiche.js', 'willkommen/tests/bereich.test.mjs',
     'scripts/quality/a11y-axe-qa.mjs', 'scripts/discover/browser-qa.mjs', 'scripts/technical/world/browser-qa.mjs', 'scripts/technical/elliott-home/browser-qa.mjs', 'scripts/vu2/browser-qa.mjs', '.github/workflows/ci.yml', 'docs/quality/ui-protection-revisions/titelseiten-site-navigation-js.json', 'docs/quality/ui-protection-revisions/titelseiten-scripts-vu2-browser-qa-mjs.json',
