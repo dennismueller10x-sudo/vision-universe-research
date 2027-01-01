@@ -69,7 +69,7 @@ async function premiumMobileAudit(page,key){
   const luminance=value=>{const c=rgb(value);return c.length<3?null:(c[0]+c[1]+c[2])/3;};
   /* UI-Vereinheitlichung 10/2026: Kopf und Dock sind die gemeinsame
      Vision-Universe-Shell (vu-navigation, #vu-dock - beide im Shadow DOM). Rahmen nach App-Konzept 2 (11/2026):
-     das Dock ist Home · Discover · [Universe] · News; der aktive Platz ist lime gefuellt. */
+     das Dock ist Home · Aktien · [Universe] · Discover · News; der aktive Platz ist lime gefuellt. */
   const body=css(document.body),main=css(document.querySelector('.v2-main')),bar=css(document.querySelector('vu-navigation').shadowRoot.querySelector('header'));
   const host=document.getElementById('vu-dock'),dock=host.shadowRoot.querySelector('nav'),ds=css(dock),db=dock.getBoundingClientRect();
   const active=dock.querySelector('[aria-current=page]'),as=active&&css(active);
