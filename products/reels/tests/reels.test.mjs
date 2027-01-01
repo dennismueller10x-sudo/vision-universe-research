@@ -41,9 +41,10 @@ test("RS-3 Kürzelsuche: Großschreibung, Punkt wird Bindestrich, Unsinn abgeleh
   assert.equal(S.href("BRK-B"), "/aktie/#/BRK-B/reel");
 });
 
-test("RS-4 Startseite und Home führen zu /reels/", () => {
-  const home = read("index.html");
-  assert.match(home, /href="\/reels\/"/);
+test("RS-4 Menü und Home führen zu /reels/", () => {
+  // Die Startseite hat seit 01.01.2027 keinen Fußbereich mehr (Owner: 1:1 wie in der App); ihr Menü führt hin.
+  assert.match(read("index.html"), /data-vu-menu-toggle/);
+  assert.match(read("assets/site-navigation.js"), /'\/reels\/'/);
   assert.match(read("willkommen/app.js"), /reels: \{ name: 'Reels', href: '\/reels\/'/);
 });
 
