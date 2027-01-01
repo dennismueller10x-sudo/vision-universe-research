@@ -122,7 +122,7 @@ const ROUTES=[
    Screenreader "Quant Screener". Methodik ist sekundaer (Hero, Fuss). */
 /* Konzept Quant 2026-11, Entscheidung 3: Quant · Screener · Anlagestile · Aktien. Rahmen nach App-Konzept 2 (11/2026): die Bereiche
    stehen als Reiter unter dem Kopf, danach die uebrigen Eintraege der Menueliste „In Quant“; das Dock ist auf jeder Seite dasselbe. */
-const SOLL_BEREICHE=['Quant','Screener','Anlagestile','Aktien','Meldungen','Rangliste','Forschung','Methodik','Technische Lagen','Fundamentaldaten'];
+const SOLL_BEREICHE=['Quant','Screener','Anlagestile','Aktien','Strategie-Labor','Meldungen','Rangliste','Forschung','Methodik','Technische Lagen','Fundamentaldaten'];
 const SOLL_DOCK=['Home','Discover','News'];
 async function bereit(page,view){
  await page.waitForFunction(v=>{const m=document.querySelector('main#qx-main');return !!m&&m.dataset.ready==='true'&&m.getAttribute('aria-busy')==='false'&&(!v||m.dataset.view===v)&&!m.querySelector('.qx-loading');},view||null,{timeout:45000});
@@ -795,7 +795,7 @@ Object.defineProperty(window,'QXPages',{configurable:true,set(pages){
   await frisch(page,'#/','home');
   const quantLinks=await page.locator(leiste+' a').evaluateAll(a=>a.map(x=>x.getAttribute('href')));
   if(quantLinks.length!==SOLL_BEREICHE.length)befund('platform-header',width,'die Quant-Reiter haben nicht '+SOLL_BEREICHE.length+' Bereiche: '+quantLinks.length);
-  if(quantLinks.some(h=>!h||!h.startsWith('/quant/#/')))befund('platform-header',width,'die Quant-Navigation fuehrt aus Quant heraus: '+quantLinks.join(', '));
+  if(quantLinks.some(h=>!h||!(h.startsWith('/quant/#/')||h==='/quant/labor/')))befund('platform-header',width,'die Quant-Navigation fuehrt aus Quant heraus: '+quantLinks.join(', '));
   const kopf=await page.locator('vu-navigation a').evaluateAll(a=>a.map(x=>x.getAttribute('href')));
   // Owner 29.11.2026: Budget, Guide, Dashboard, Macro und ETF stehen nicht mehr im Menue (Status RETIRED).
   // Owner 31.12.2026: Kacheln fuehren auf die Titelseite des Bereichs (/willkommen/bereich/#/<id>); beide Wege zaehlen.
