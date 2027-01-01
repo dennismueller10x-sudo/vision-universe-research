@@ -170,7 +170,7 @@
       '<div class="qv3-bands-x vu-xs vu-mu"><b>Rang 0 %</b><b>25</b><b>45</b><b>75</b><b>90</b></div><p class="vu-sm" style="margin:10px 0 0"><b>„Sehr stark“</b> heißt: besser als 90 % aller bewerteten US-Aktien, am selben Tag gezählt.</p></div>' +
       '<div style="margin-top:10px">' + U.help("Die Stufe ist ein Vergleich, kein Gütesiegel. Sie sagt, wo eine Aktie im Feld steht, nicht ob sie für sich gut ist.") + "</div>" +
       U.sect("Alles im Detail") + '<div class="vu-box qv3-liste">' + TOPICS.filter(function (t) { return t.id !== "grenzen"; }).map(function (t) { return '<a class="qv3-li" href="' + U.esc(X.routes.method(t.id)) + '"><span><b class="vu-sm">' + U.esc(t.title) + '</b><span class="vu-xs vu-mu">' + U.esc(t.text) + "</span></span>" + U.glyph("next", 16) + "</a>"; }).join("") + "</div>" +
-      U.sect("Was Quant bewusst nicht sagt", { href: X.routes.method("grenzen"), link: "Alle Grenzen" }) + '<div class="vu-grid">' + [["Keine Empfehlung", "Kein Kauf, kein Verkauf, kein Kursziel."], ["Fehlende Daten", "Unter 80 % Abdeckung entsteht kein Wert."], ["Junge Aktien", "Zu wenig Historie wird offen genannt."], ["Backtests", "Forschung, nicht zertifiziert."]].map(function (x) { return '<div class="vu-box">' + U.verdict("none", x[0]) + '<p class="vu-xs vu-mu" style="margin:8px 0 0">' + x[1] + "</p></div>"; }).join("") + "</div>" +
+      U.sect("Was Quant bewusst nicht sagt", { href: X.routes.method("grenzen"), link: "Alle Grenzen" }) + '<div class="vu-grid">' + [["Keine Empfehlung", "Kein Kauf, kein Verkauf, kein Kursziel."], ["Fehlende Daten", "Unter 80 % Abdeckung entsteht kein Wert."], ["Junge Aktien", "Zu wenig Historie wird offen genannt."], ["Backtests", "Forschung, keine Prognose."]].map(function (x) { return '<div class="vu-box">' + U.verdict("none", x[0]) + '<p class="vu-xs vu-mu" style="margin:8px 0 0">' + x[1] + "</p></div>"; }).join("") + "</div>" +
       '<div class="vu-stack" style="margin-top:14px"><a class="vu-btn vu-btn--line vu-btn--block" href="/quant/data-inspector/">Meldedateninspektor ' + U.pro() + "</a></div>";
     var box = el("div", { class: "vu-ui qv3" }); box.innerHTML = h; main.append(box);
     if (ctx && ctx.api && ctx.api.getFactorEvidenceScreening) ctx.api.getFactorEvidenceScreening().then(function (r) {
@@ -229,7 +229,7 @@
       ["ban", "Keine Empfehlung", "Quant ordnet ein. Keine Kauf- oder Verkaufsempfehlungen, keine Wahrscheinlichkeiten für künftige Kurse. Setup-Marken sind gekennzeichnete Szenarien."],
       ["nodata", "Fehlende Daten", "Fehlt eine Kennzahl, fällt ihr Gewicht heraus. Unter 80 % Abdeckung entsteht kein Faktorwert."],
       ["clock", "Datenarme Aktien", "Junge oder selten gehandelte Titel haben oft zu wenig Historie – Quant nennt dann die fehlende Zahl."],
-      ["bars", "Backtesting", "Historische Läufe sind Forschung und nicht zertifiziert. Sie sagen nichts über künftige Kurse."]
+      ["bars", "Backtesting", "Historische Läufe sind Forschung. Sie sagen nichts über künftige Kurse."]
     ].map(function (x) { return el("div", {}, [el("span", { class: "q-icon", "aria-hidden": "true" }, [X.icon(x[0])]), el("b", { text: x[1] }), el("span", { text: x[2] })]); }))],
       { href: X.routes.method("grenzen"), label: "Alle Grenzen" }));
     main.append(X.more("Transparenz-Matrix: was offen liegt und was es nicht gibt", function () { return [el("div", { class: "q-matrix" }, [
@@ -237,7 +237,7 @@
         "Datenquellen und Stichtag jeder Zahl (Unternehmensmeldungen, Kursdatenanbieter; Quellen: /infos/#quellen)", "Kennzahlen, Gewichte und Rohwerte jedes Faktors", "Bedingungen jedes Setups und jeder Strategie",
         "Alle Vergleichsfälle im Rückblick – nie ein herausgegriffener", "Versionen jeder Regel"].map(function (x) { return el("li", { text: x }); }))]),
       el("div", { class: "is-no" }, [el("h3", { text: "Gibt es bewusst nicht – oder noch nicht" }), el("ul", {}, [
-        "„Beste Aktien“-Listen", "Kursziele und Prognosen", "Zertifizierte Trefferquoten (Backtests sind Forschung)", "Sentiment- und News-Auswertung", "Erwartungstrend (keine zeitpunktgenaue Quelle)"].map(function (x) { return el("li", { text: x }); }))])])]; }));
+        "„Beste Aktien“-Listen", "Kursziele und Prognosen", "Sentiment- und News-Auswertung", "Erwartungstrend (keine zeitpunktgenaue Quelle)"].map(function (x) { return el("li", { text: x }); }))])])]; }));
     main.append(X.actions([X.btn("Methodik im Detail (technische Dokumentation)", "/quant/methodology/", "secondary"), X.btn("Dateninspektor", "/quant/data-inspector/", "secondary")]));
   }
 
@@ -391,7 +391,7 @@
     var p = await ctx.api.getStrategyProfiles().catch(function () { return null; });
     main.append(X.card([
       para("Passt eine Aktie? Das Verhältnis aus dem Gewicht der erfüllten Bedingungen und dem Gewicht aller messbaren Bedingungen. Eine Bedingung ohne Wert zählt weder als erfüllt noch als verletzt – sie wird als offen ausgewiesen."),
-      para("Es gibt bewusst keine Trefferquote und keine historische Rendite eines Stils. Das wäre ein Backtest, und der bleibt geschlossen, bis Universum, Kapitalmaßnahmen und Ausführungsregeln zertifiziert sind."),
+      para("Es gibt bewusst keine Trefferquote und keine historische Rendite eines Stils. Ob ein Stil heute passt, sagt nichts darüber, wie er sich früher entwickelt hat."),
       el("p", { class: "qx-small", text: p && p.contract ? "Methodik " + p.contract.methodologyVersion + " · Schwellen gleich für jede Aktie, nicht an Ergebnissen optimiert." : "" })]));
     if (p && p.contract) main.append(el("div", { class: "qx-list", style: "margin-top:14px" }, p.contract.profiles.map(function (pr) {
       return el("a", { class: "qx-row", href: X.routes.strategy(pr.profileId) }, [el("div", { class: "qx-row-main" }, [el("strong", { text: pr.label }),

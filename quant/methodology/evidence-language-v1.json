@@ -26,8 +26,8 @@
   "trust": {
     "LIMITED": "Evidenz vorhanden, aber noch nicht vollständig belastbar.",
     "NOT_READY": "Noch nicht genug Evidenz für eine Aussage.",
-    "USABLE": "Evidenz belastbar, aber nicht zertifiziert.",
-    "ROBUST": "Evidenz robust, aber nicht zertifiziert.",
+    "USABLE": "Evidenz belastbar.",
+    "ROBUST": "Evidenz robust.",
     "checks": {
       "returnBasis": { "pass": "Dividenden sind berücksichtigt (Gesamtrendite).", "fail": "Dividenden sind nicht berücksichtigt." },
       "lookahead": { "pass": "Kein Blick in die Zukunft: gekauft wird erst nach dem Signal.", "fail": "Ein Blick in die Zukunft ist nicht ausgeschlossen." },
@@ -40,7 +40,7 @@
       "oos": { "pass": "Die Richtung hielt auch in neueren Daten.", "fail": "Die Richtung hat sich in neueren Daten nicht bestätigt." },
       "walkForward": { "pass": "Über die Zeit durchgehend in derselben Richtung.", "fail": "Über die Zeit nicht durchgehend in derselben Richtung." },
       "parameterStability": { "pass": "Leicht andere Einstellungen zeigen dasselbe Bild.", "fail": "Bei leicht anderen Einstellungen zeigt sich ein anderes Bild." },
-      "regimeDiversity": { "pass": "In verschiedenen Marktphasen geprüft.", "fail": "Marktphasen sind noch nicht zertifiziert." },
+      "regimeDiversity": { "pass": "In verschiedenen Marktphasen geprüft.", "fail": "Marktphasen sind noch nicht geprüft." },
       "completeness": { "pass": "Die Fälle sind vollständig ausgewertet.", "fail": "Zu viele Fälle ohne vollständiges Ergebnis." }
     }
   },

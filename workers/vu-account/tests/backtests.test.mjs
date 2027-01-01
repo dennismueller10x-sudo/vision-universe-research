@@ -303,3 +303,19 @@ test('Musterportfolios: gleiche Zugangsregeln, Paket hashgebunden und reproduzie
     assert.ok((await portfolioBundleViolations(swap((p) => ({...p, holdings: undefined})))).includes('PORTFOLIO_HOLDINGS_NOT_DELAYED'));
   }
 });
+
+test('Strategie-Labor: Panel nur mit Schalter, Sitzung und Rolle; ohne Ablage 503; Inhalt unveraendert und ohne Zwischenspeicher', async () => {
+  const P = '/v1/admin/backtests/panel', body = '{"state":"OK","gzip":"eA=="}', keys = [];
+  const env = {...ON, VU_LAB_BUCKET: {get: async k => { keys.push(k); return {body}; }}};
+  assert.equal((await call(app({...env, VU_BACKTEST_REVIEW_ENABLED: 'false'}), 'GET', P, {sub: REVIEWER})).status, 404);
+  assert.equal((await call(app(env), 'GET', P)).status, 401);
+  for (const sub of [PLAIN, PRICING]) assert.equal((await call(app(env), 'GET', P, {sub})).status, 403);
+  assert.deepEqual(keys, [], 'ohne Rolle kein Zugriff auf die Ablage');
+  const none = await call(app(ON), 'GET', P, {sub: REVIEWER});
+  assert.equal(none.status, 503); assert.deepEqual(none.body, {state: 'LAB_PANEL_UNAVAILABLE'});
+  const ok = await call(app(env), 'GET', P, {sub: REVIEWER, headers: {Origin: SITE}});
+  assert.equal(ok.status, 200); assert.deepEqual(ok.body, JSON.parse(body)); assert.deepEqual(keys, ['strategy-lab/panel-v1.json']);
+  assert.match(ok.headers.get('Cache-Control'), /no-store/); assert.equal(ok.headers.get('Access-Control-Allow-Origin'), SITE);
+  const foreign = await call(app(env), 'GET', P, {sub: REVIEWER, headers: {Origin: 'https://fremd.example'}});
+  assert.equal(foreign.headers.get('Access-Control-Allow-Origin'), null);
+});

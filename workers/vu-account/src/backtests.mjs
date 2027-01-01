@@ -10,7 +10,7 @@
 // wie backtest-spec-builder.cjs#buildSpec in eine Spec uebersetzt, deren specHash im vorgerechneten Katalog
 // nachgeschlagen wird. Was nicht vorgerechnet ist, heisst NOT_PRECOMPUTED. Fehler nur als sichere Codes, ohne Daten.
 // Nie CERTIFIED_STRATEGY ohne Zertifizierungsartefakt, das die Art zertifiziert; productionApproved immer false.
-import {HttpError, json, readJson} from './http.mjs';
+import {HttpError, corsHeaders, json, readJson, SECURITY_HEADERS} from './http.mjs';
 import {requireUser} from './auth.mjs';
 import DEFAULT_BUNDLE from '../data/backtest-review-bundle.json' with {type: 'json'};
 import DEFAULT_PORTFOLIOS from '../data/model-portfolios-bundle.json' with {type: 'json'};
@@ -218,4 +218,18 @@ export async function portfolios(ctx) {
   if (!verifiedPortfolios.has(b)) verifiedPortfolios.set(b, portfolioBundleViolations(b));
   if ((await verifiedPortfolios.get(b)).length) throw new HttpError(503, 'BACKTEST_BUNDLE_INVALID');
   return reply(ctx, 200, {state: 'OK', bundle: clone(b)});
+}
+
+// ---------------------------------------------------------------- Strategie-Labor (eigener Backtest auf Abruf)
+// GET /v1/admin/backtests/panel: reicht das private Panel (Ränge und Monatserträge, auch delisteter Titel) unverändert
+// durch. Gerechnet wird im Browser (quant/engines/strategy-lab.js). Gleiche Zugangsregeln wie die Vorschau. Die Datei
+// liegt nur in der privaten Ablage (Erzeuger research.yml, mode strategie-labor), nie im öffentlichen Repository.
+export const PANEL_KEY = 'strategy-lab/panel-v1.json';
+export async function panel(ctx) {
+  await requireBacktestReviewer(ctx);
+  const object = ctx.labBucket ? await ctx.labBucket.get(PANEL_KEY) : null;
+  if (!object) throw new HttpError(503, 'LAB_PANEL_UNAVAILABLE');
+  const h = new Headers({...SECURITY_HEADERS, ...corsHeaders(ctx.request, ctx.cfg), 'Content-Type': 'application/json; charset=utf-8', ...NO_STORE});
+  for (const c of ctx.outCookies) h.append('Set-Cookie', c);
+  return new Response(object.body, {status: 200, headers: h});
 }

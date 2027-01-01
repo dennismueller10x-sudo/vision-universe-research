@@ -143,7 +143,7 @@ test("Quant vs. Screener vs. Discover: getrennt und benannt", () => {
 });
 
 test("Strategien und Backtesting: 'passt heute' ist nicht 'getestet'; Backtesting fragt nach dem Vorteil", () => {
-  assert.match(pages, /„Passt heute“ heißt: die Bedingungen sind heute erfüllt\. Wie sich ein Stil historisch entwickelt hat, ist noch nicht getestet und nicht zertifiziert/);
+  assert.match(pages, /„Passt heute“ heißt: die Bedingungen sind heute erfüllt\. Das sagt nichts darüber, wie sich ein Stil früher entwickelt hat/);
   assert.match(backtest, /el\("h1", \{ class: "qx-h1", text: "Hatte ein Regelereignis früher wirklich einen Vorteil\?" \}\)/);
   assert.match(backtest, /wie oft der ganze Markt in denselben Wochen/);
 });

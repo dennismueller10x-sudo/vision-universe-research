@@ -211,6 +211,7 @@ function attachPitSector(securities, calendar, ic) {
   return { securities: securities.length, withDifferentSectorAtSomeDate: changed, maxAgeDays: PIT_SECTOR_MAX_AGE_DAYS };
 }
 
+// a.keepUnknownSector (Opt-in, Strategie-Labor ohne Branchengrenze): Titel ohne SIC bleiben als UNKNOWN drin statt herauszufallen.
 function buildPanel(a) {
   const basis = a.workDir ? 'TOTAL_RETURN' : 'PRICE_RETURN';
   // a.benchmark: eigener Wochenkalender (Musterdepots vorwärts: SPY-Tagesreihe, weil die Vorsorge-Reihe früher endet).
@@ -230,7 +231,7 @@ function buildPanel(a) {
   for (const f of files) {
     const id = f.slice(0, -5);
     counts.candidates++;
-    const sector = ff12(sics.get(id));
+    const sector = ff12(sics.get(id)) || (a.keepUnknownSector ? 'UNKNOWN' : null);
     if (!sector) { counts.noSector++; continue; }
     const adj = new Float64Array(T).fill(NaN), raw = new Float64Array(T).fill(NaN);
     let dv = null, srcHash;
@@ -277,7 +278,7 @@ function buildPanel(a) {
     counts.delistedRawFiles = rawIndex.files;
     for (const doc of docs.values()) {
       counts.delisted++;
-      const sector = ff12(sics.get(doc.securityId));
+      const sector = ff12(sics.get(doc.securityId)) || (a.keepUnknownSector ? 'UNKNOWN' : null);
       if (!sector) { counts.delistedNoSector++; continue; }
       // Gesamtrendite-Panel: ohne vollständige Gesamtrendite-Reihe kein Titel (keine Kursrendite gegen Gesamtrendite).
       const tr = Array.isArray(doc.totalReturnPoints) && doc.totalReturnPoints.length === doc.points.length ? doc.totalReturnPoints : null;

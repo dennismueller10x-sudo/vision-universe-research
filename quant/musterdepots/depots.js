@@ -94,7 +94,7 @@
         (nc ? '<span class="md-cardperf vu-xs">' + U.chg(nc.pct, { digits: 1 }) + " seit Live-Start</span>" : ""), { href: "#/" + encodeURIComponent(d.profileId), cls: "md-dp" });
     });
     return head(doc) + '<section class="md-sec">' + U.sect("Die fünf Depots", { level: 2 }) + rail(cards, { label: "Die fünf Depots", width: 236 }) + "</section>" +
-      '<section class="md-sec">' + performance(doc, null) + "</section>" + foot(doc) + portfolios();
+      '<section class="md-sec">' + performance(doc, null) + "</section>" + foot(doc) + next({ title: "Strategie-Labor", sub: "Faktoren selbst gewichten und die Rangliste dazu sehen", href: "/quant/labor/" }) + portfolios();
   }
   function detail(doc, depot) {
     var c = lastChanges(depot), pub = published(doc);
