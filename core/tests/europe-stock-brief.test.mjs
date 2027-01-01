@@ -57,12 +57,12 @@ test('Leitindex: DAX für deutsche Werte, sonst national; Vergleich als gleich g
   assert.equal(smi.reason, 'keine Daten');
 });
 
-test('Kurzform: Euro, Geschäftszahlen aus Fiscal.ai, Sätze ohne Empfehlung; fehlende Zahlen heißen „keine Daten“', () => {
+test('Kurzform: Euro, Geschäftszahlen ohne Anbieternamen, Sätze ohne Empfehlung; fehlende Zahlen heißen „keine Daten“', () => {
   const b = B.brief(rows[1], doc, rows);
   assert.equal(b.inEuro, true);
   assert.equal(b.fundamentals.revenueTTM, 39387e6);
   assert.equal(b.fundamentals.pe, 26.59);
-  assert.equal(b.fundamentals.source, 'Fiscal.ai');
+  assert.equal(b.fundamentals.source, 'Unternehmensberichte über einen lizenzierten Datenanbieter');
   assert.equal(b.fundamentals.revenue.toFy, 2025);
   assert.deepEqual(b.missing, []);
   const text = B.sentences(b).join(' ');

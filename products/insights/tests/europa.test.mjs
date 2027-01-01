@@ -21,7 +21,7 @@ test('IN-EU · Snapshot und Datenbox für SAP, Allianz (Euro, DAX-Werte) und Nes
   /* DAX über den ETF-Proxy, sobald der Erzeuger dax.json geschrieben hat (scripts/marketstack/europe-benchmark.mjs); sonst der beschriftete Ersatz. */
   const dax = alv.vergleich.art === 'DAX_ETF_PROXY';
   for (const d of [sap, alv]) {
-    assert.equal(d.region, 'EUROPE'); assert.equal(d.waehrung, 'EUR'); assert.equal(d.zahlenQuelle, 'Fiscal.ai');
+    assert.equal(d.region, 'EUROPE'); assert.equal(d.waehrung, 'EUR'); assert.equal(d.zahlenQuelle, 'Unternehmensberichte über einen lizenzierten Datenanbieter');
     assert.equal(d.vergleich.index, 'DAX');
     if (dax) { assert.equal(d.vergleich.art, 'DAX_ETF_PROXY'); assert.match(d.vergleich.methode, /EXS1/); }
     else { assert.ok(d.vergleich.werte >= 30); assert.match(d.vergleich.methode, /nicht der Indexstand/); }
@@ -37,7 +37,7 @@ test('IN-EU · Snapshot und Datenbox für SAP, Allianz (Euro, DAX-Werte) und Nes
   assert.ok(html.includes(alv.kurs.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '&nbsp;€'), 'Schlusskurs ALV');
   assert.match(html, dax ? /Gegenüber dem DAX, 12&nbsp;Monate/ : /DAX-Werte im Schnitt, 12&nbsp;Monate/);
   assert.match(html, /Mrd\.&nbsp;€/);
-  assert.match(html, /Geschäftszahlen von Fiscal\.ai/);
+  assert.match(html, /Geschäftszahlen aus den Unternehmensberichten bis/); assert.doesNotMatch(html, /Fiscal/);
   assert.doesNotMatch(html, /SEC|\$|13F/);
   const n = datenBox('NESN.SW', a);
   /* Euro, wenn der EZB-Kurs des Schlusstags vorliegt (Datenzweig wie die Aktienseite), sonst ehrlich in CHF. */

@@ -93,14 +93,52 @@ jobs:
       # Die Arbeitsablage zwischen Laeufen erhalten: der zweite Lauf laedt nur
       # die Tage seit dem ersten nach. Eigener Schluessel, damit der 7-GB-Stand
       # des Skalierungs-Workflows (volle Historie ab 1990) hier nicht landet.
+      # Schluessel v3 (30.12.2026, Lauf 52686743544): der v2-Stand traegt die volle Ablage ab 1990; ihr Vorlauf hat eine andere
+      # Bereinigung, der Faktorlauf sperrte 386 statt 6 Titel (unexplained_adjustment_step), 361 Aktienseiten fielen aus Discover.
+      # Seitdem kuerzt trim-restored-window.mjs die geholte Ablage auf das Abruffenster des Imports.
+      # Schluessel v2 (30.12.2026): Am 29.12. um 22:30 fehlte der Cache (verdraengt), der Import holte alles neu bei Tiingo,
+      # und der Anbieter lieferte fuer 39 Titel im Umfang nur eine Rumpfhistorie (Startdatum-Anomalie 2025-11-05, AHT 16 statt
+      # 1.001 Bars). Der Publisher wollte deshalb ihre vollen Discover-Reihen loeschen, der Forschungsreihen-Schutz brach ab
+      # (Laeufe 52627830557, 52647096787). Die beiden so entstandenen Cache-Staende tragen den alten Praefix und werden nie
+      # wieder geholt; geloescht wird nichts, sie altern selbst aus.
       - name: Arbeitsablage aus dem letzten Lauf holen
         id: restore
         uses: actions/cache/restore@v4
         with:
           path: .market-cache
-          key: discover-market-cache-${{ github.run_id }}
+          key: discover-market-cache-v3-${{ github.run_id }}
           restore-keys: |
-            discover-market-cache-
+            discover-market-cache-v3-
+
+      # Kein Cache-Treffer heisst nicht "keine Historie": die dauerhafte Ablage (R2) traegt jede Reihe. Ein kalter Neuabruf
+      # beim Anbieter ersetzt sie nicht (siehe oben). Deshalb zuerst die Ablage in die leere Arbeitsablage holen (derselbe
+      # Lesepfad wie die Materialisierung, Vorabrechnung RECOVERY), dann laedt der Import nur nach, was fehlt.
+      - name: Arbeitsablage bei Cache-Fehltreffer aus der dauerhaften Ablage holen
+        if: steps.restore.outputs.cache-matched-key == ''
+        env:
+          VU_HISTORY_S3_ENDPOINT: ${{ secrets.VU_HISTORY_S3_ENDPOINT }}
+          VU_HISTORY_S3_BUCKET: ${{ secrets.VU_HISTORY_S3_BUCKET }}
+          VU_HISTORY_S3_REGION: ${{ secrets.VU_HISTORY_S3_REGION }}
+          VU_HISTORY_S3_ACCESS_KEY_ID: ${{ secrets.VU_HISTORY_S3_ACCESS_KEY_ID }}
+          VU_HISTORY_S3_SECRET_ACCESS_KEY: ${{ secrets.VU_HISTORY_S3_SECRET_ACCESS_KEY }}
+        run: |
+          set -euo pipefail
+          for v in VU_HISTORY_S3_ENDPOINT VU_HISTORY_S3_BUCKET VU_HISTORY_S3_ACCESS_KEY_ID VU_HISTORY_S3_SECRET_ACCESS_KEY; do
+            if [ -z "${!v}" ]; then echo "::error::$v fehlt - ohne dauerhafte Ablage waere das ein kalter Neuabruf"; exit 1; fi
+          done
+          node scripts/market/preflight-zero-cost.mjs --operation RECOVERY --gate FULL_UNIVERSE \
+            --out "$RUNNER_TEMP/refresh-recovery-preflight.json"
+          node scripts/market/sync-history-store.mjs --pull --gate FULL_UNIVERSE --concurrency 24 \
+            --preflight "$RUNNER_TEMP/refresh-recovery-preflight.json" \
+            --report "$RUNNER_TEMP/refresh-recovery-sync.json"
+
+      # Nur das Abruffenster des Imports behalten (fullHistory ab initialFrom, sonst ab historyFrom): derselbe Stand wie ein
+      # warmer Cache, ohne den anders bereinigten Vorlauf der Ablage. Zurueckgeholte Reihen ohne Herkunft (fetchedAt) geben
+      # ihre letzte Kerze ab, damit der Import sie mit Herkunft neu holt (30.12.2026: golden-preview updatedAt null,
+      # INVALID_SIGNAL_PROVENANCE). Laeuft auch bei Cache-Treffer: ein aus der Ablage gefuellter Cache traegt denselben Mangel;
+      # bei einem gewoehnlichen Cache aendert der Schritt nichts. Die dauerhafte Ablage bleibt unberuehrt.
+      - name: Arbeitsablage auf Abruffenster und Herkunft pruefen
+        run: node scripts/market/trim-restored-window.mjs
 
       - name: Universumsquelle
         run: node scripts/market/universe-source.mjs
@@ -288,6 +326,11 @@ jobs:
       - name: Public-Data-Hygiene - nur der deklarierte Umfang, nur mit Grundlage
         run: node scripts/market/assert-public-data-hygiene.mjs
 
+      # Gehoert zu Gate B (30.12.2026, Lauf 52686743544: 361 Aktienseiten weg, kein Schritt rot): vergleicht den neuen Stand
+      # mit dem ausgecheckten (git HEAD) und verlangt die Herkunft der golden-preview-Reihen.
+      - name: Kein Massenverlust von Titeln, golden-preview mit Herkunft
+        run: node scripts/market/assert-no-mass-loss.mjs
+
       # Gate B: nur Pruefungen, die die neuen Daten gegen einen Datenvertrag
       # messen. Die uebrigen Testdateien liefen in Gate A auf demselben Code
       # gruen; sie laufen nach dem Commit als Gate C erneut.
@@ -335,7 +378,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: .market-cache
-          key: discover-market-cache-${{ github.run_id }}
+          key: discover-market-cache-v3-${{ github.run_id }}
 
       - name: Commit und Push
         # Erzeugerpfade dieses Laufs (core/registry/domains.json, Erzeuger

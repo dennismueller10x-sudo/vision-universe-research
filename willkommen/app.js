@@ -9,7 +9,7 @@
 (function (global) {
   'use strict';
   var BRIEFING = '/willkommen/config/marktbriefing.json', BRIEFING_BASE = 'https://www.visionuniverse.de/marktbriefing/';
-  var STORIES = '/willkommen/config/stories.json', NEWS = '/willkommen/config/news.json', BILD = '/assets/einstieg/';
+  var STORIES = '/willkommen/config/stories.json', HINWEIS = '/willkommen/config/hinweis.json', HINWEIS_KEY = 'vu-home-hinweis-v1', BILD = '/assets/einstieg/', BEREICH = '/willkommen/bereich/#/'; // Titelseite je Bereich (willkommen/bereich/)
   var SEEN_KEY = 'vu-welcome-seen-v1', WATCH_KEY = 'vu-home-watch-v1', ICONS = '/assets/product-icons.svg#';
   var MIN_S = 15, MAX_S = 45;
 
@@ -39,7 +39,7 @@
     hedgefonds: { name: 'Hedgefonds', href: '/hedgefonds/', frage: 'Was haben große Fonds gemeldet?', text: 'Große Investoren müssen ihre US-Aktien jedes Quartal melden. Hier kannst du nachsehen.', kurz: 'Was große Investoren gemeldet haben.', video: 'hedgefonds',
       sub: [['Investoren', '/hedgefonds/#/investoren'], ['Aktien', '/hedgefonds/#/aktien'], ['Datenbank', '/hedgefonds/#/datenbank'], ['Gruppen-Käufe', '/hedgefonds/#/gruppen-kaeufe']] },
     portfolios: { name: 'Portfolios', href: '/portfolios/', frage: 'Halten Musterdepots ihre Regeln?', text: 'Depots ohne echtes Geld, die streng nach Regeln arbeiten. So siehst du eine Methode im Alltag.', kurz: 'Musterdepots, die streng nach Regeln arbeiten.', video: 'score',
-      sub: [['Supertrader', '/portfolios/#/supertrader'], ['Quant', '/portfolios/#/quant'], ['KI-Depots', '/portfolios/#/ki'], ['Bericht plus Kurs', '/portfolios/#/bericht']] },
+      sub: [['Supertrader', '/portfolios/#/supertrader'], ['Quant', '/portfolios/#/quant'], ['KI-Depots', '/portfolios/#/ki'], ['Bilanz-Depot', '/portfolios/#/bericht']] },
     vorsorge: { name: 'Vorsorge', href: '/vorsorge/#/', bild: 'plan', frage: 'Reicht das später für mich?', text: 'Sparplan, ETFs und Altersvorsorgedepot. Du rechnest mit deinen eigenen Zahlen.', kurz: 'Sparrate, ETFs und staatliche Förderung mit deinen Zahlen durchrechnen.', video: 'vorsorge',
       sub: [['Planer', '/vorsorge/#/plan'], ['ETFs', '/vorsorge/#/etfs'], ['Förderung', '/vorsorge/#/foerderung'], ['Portfolio', '/vorsorge/#/portfolio'], ['Vergleichen', '/vorsorge/#/vergleichen'], ['Wissen', '/vorsorge/#/wissen']] }
   };
@@ -126,6 +126,21 @@
     return errors;
   }
   // Angeheftete zuerst, sonst neueste zuerst; gleiche Tage behalten die Reihenfolge der Datei.
+  /* Hinweis oben auf Home (config/hinweis.json): Regeln der Datei und ob er heute für dieses Gerät erscheint. */
+  function validateHinweis(c) {
+    var e = [];
+    if (!c || typeof c.aktiv !== 'boolean') return ['aktiv fehlt'];
+    if (!/^[a-z0-9-]{3,40}$/.test(c.id || '')) e.push('id');
+    if (!c.titel || c.titel.length > 34) e.push('titel');
+    if (!c.text || c.text.length > 70) e.push('text');
+    if (!internal(c.href)) e.push('href');
+    if (!/^[a-z]+$/.test(c.icon || '')) e.push('icon');
+    if (c.bis != null && !/^\d{4}-\d{2}-\d{2}$/.test(c.bis)) e.push('bis');
+    return e;
+  }
+  function hinweisZeigen(c, heute, geschlossen) {
+    return !validateHinweis(c).length && c.aktiv && c.id !== geschlossen && !(c.bis && heute > c.bis);
+  }
   function sortNews(items) {
     return items.map(function (item, i) { return { item: item, i: i }; }).sort(function (a, b) {
       return (b.item.pinned ? 1 : 0) - (a.item.pinned ? 1 : 0) || (b.item.date > a.item.date ? 1 : b.item.date < a.item.date ? -1 : a.i - b.i);
@@ -150,7 +165,7 @@
       slides: b.screens.map(function (x) { return { pill: 'Marktbriefing · ' + day, title: x.title, text: '', image: x.image, cta: { label: 'Ganzes Briefing', href: b.url } }; }) };
   }
 
-  var api = { AREAS: AREAS, GROUPS: GROUPS, STAGE: STAGE, GOALS: GOALS, goalFor: goalFor, goalCard: goalCard, validateStories: validateStories, validateNews: validateNews, sortNews: sortNews, storyDuration: storyDuration,
+  var api = { AREAS: AREAS, GROUPS: GROUPS, STAGE: STAGE, GOALS: GOALS, goalFor: goalFor, goalCard: goalCard, validateStories: validateStories, validateNews: validateNews, validateHinweis: validateHinweis, hinweisZeigen: hinweisZeigen, sortNews: sortNews, storyDuration: storyDuration,
     backStack: backStack, greeting: greeting, formatDate: formatDate, MIN_S: MIN_S, MAX_S: MAX_S, validBriefing: validBriefing, briefingStory: briefingStory };
   if (typeof module === 'object' && module.exports) module.exports = api;
   global.VUWelcome = api;
@@ -225,7 +240,7 @@
     rail.insertAdjacentHTML('beforeend', STAGE.map(function (id) {
       var a = AREAS[id];
       return '<div class="wk-slide" role="group" aria-label="' + esc(a.name) + '"><div class="wk-dev">' + phone(id) + '</div><div class="wk-say"><p class="wk-kick">' + glyph(id) + esc(groupOf(id).name) + '</p><h2>' + esc(a.titel || a.name) + '</h2><p class="wk-lead">' + esc(a.kurz) + '</p>' +
-        '<div class="wk-act"><a class="wk-btn wk-tap" href="' + esc(a.href) + '">Öffnen</a>' + (a.video ? '<button class="wk-btn wk-btn--g wk-tap" type="button" data-story="' + esc(a.video) + '">' + PLAY + 'Video</button>' : '') + '</div></div></div>';
+        '<div class="wk-act"><a class="wk-btn wk-tap" href="' + BEREICH + id + '">Öffnen</a>' + (a.video ? '<button class="wk-btn wk-btn--g wk-tap" type="button" data-story="' + esc(a.video) + '">' + PLAY + 'Video</button>' : '') + '</div></div></div>';
     }).join(''));
     var n = rail.children.length, dots = doc.getElementById('wk-dots'), at = 0, timer = 0;
     dots.innerHTML = Array.from({ length: n }, function (_, i) { return '<button type="button" data-wk-dot="' + i + '" aria-label="Bild ' + (i + 1) + ' von ' + n + '"' + (i ? '' : ' aria-current="true"') + '><i></i></button>'; }).join('');
@@ -246,34 +261,19 @@
     }, 6500);
   }
   function renderAreas() {
-    var tile = function (id) { return '<li><button class="wk-app wk-tap" type="button" aria-haspopup="dialog" data-area="' + id + '"><span>' + glyph(id) + '</span>' + esc(AREAS[id].name) + '</button></li>'; };
+    var tile = function (id) { return '<li><a class="wk-app wk-tap" href="' + BEREICH + id + '"><span>' + glyph(id) + '</span>' + esc(AREAS[id].name) + '</a></li>'; };
     var link = function (name, href, svg) { return '<li><a class="wk-app wk-tap" href="' + href + '"><span>' + svg + '</span>' + name + '</a></li>'; };
-    doc.getElementById('wk-products').innerHTML = '<ul class="wk-apps">' + GROUPS.map(function (g) { return g.areas.map(tile).join(''); }).join('') + link('Insights', '/insights/', glyph('insights')) + link('News', '/news/', ZEITUNG) + link('Academy', '/academy/', ACADEMY) + '</ul>';
+    doc.getElementById('wk-products').innerHTML = '<ul class="wk-apps">' + GROUPS.map(function (g) { return g.areas.map(tile).join(''); }).join('') + link('Insights', BEREICH + 'insights', glyph('insights')) + link('News', '/news/', ZEITUNG) + link('Academy', BEREICH + 'academy', ACADEMY) + '</ul>';
     doc.getElementById('wk-groups').innerHTML = GROUPS.map(function (g) {
       return '<section aria-labelledby="wk-g-' + g.id + '"><div class="wk-sh"><h2 id="wk-g-' + g.id + '">' + esc(g.name) + '</h2><small>' + (g.areas.length > 1 ? g.areas.length + ' Werkzeuge' : 'Altersvorsorge') + '</small></div><div class="wk-rail wk-tools' + (g.areas.length > 1 ? '' : ' wk-tools--1') + '">' + g.areas.map(function (id) {
-        return '<div class="wk-tool"><button class="wk-tool-o wk-tap" type="button" aria-haspopup="dialog" data-area="' + id + '"><span class="wk-tool-t">' + glyph(id) + '<b>' + esc(AREAS[id].name) + '</b><small>' + esc(AREAS[id].kurz) + '</small></span>' + phone(id) + '</button>' + subs(AREAS[id]) + '</div>';
+        return '<div class="wk-tool"><a class="wk-tool-o wk-tap" href="' + BEREICH + id + '"><span class="wk-tool-t">' + glyph(id) + '<b>' + esc(AREAS[id].name) + '</b><small>' + esc(AREAS[id].kurz) + '</small></span>' + phone(id) + '</a>' + subs(AREAS[id]) + '</div>';
       }).join('') + '</div></section>';
     }).join('');
   }
-  /* Ein Werkzeug im Fenster: Frage, Bild, direkte Wege, Video, Öffnen. */
-  function openArea(id) {
-    var a = AREAS[id], el;
-    if (!a) return;
-    el = pop({ id: 'wk-area-pop', cls: 'wk-pop', title: a.name, body: '<h3 class="wk-p-h">' + esc(a.frage) + '</h3><p class="wk-p-t">' + esc(a.text) + '</p><div class="wk-p-pic">' + phone(id) + '</div><h4 class="wk-p-d">Direkt zu</h4>' + subs(a) +
-      '<div class="wk-p-act">' + (a.video ? '<button class="wk-btn wk-btn--g wk-tap" type="button" data-video="' + esc(a.video) + '">' + PLAY + 'In 30 Sekunden erklärt</button>' : '') + '<a class="wk-btn wk-tap" href="' + esc(a.href) + '">' + esc(a.name) + ' öffnen</a></div>' });
-    if (el) el.addEventListener('click', function (e) { var b = e.target.closest('[data-video]'); if (b) afterClose(el, function () { openStory(b.dataset.video); }); });
-  }
   function openAll() {
     pop({ id: 'wk-all-pop', cls: 'wk-pop', title: 'Was kann die App?', body: GROUPS.map(function (g) {
-      return '<h3 class="wk-p-d">' + esc(g.name) + '</h3><ul class="wk-all">' + g.areas.map(function (id) { var a = AREAS[id]; return '<li><a href="' + esc(a.href) + '"><span class="wk-all-i">' + glyph(id) + '</span><span><b>' + esc(a.frage) + '</b><small>' + esc(a.name) + '</small></span>' + CHEV + '</a></li>'; }).join('') + '</ul>';
+      return '<h3 class="wk-p-d">' + esc(g.name) + '</h3><ul class="wk-all">' + g.areas.map(function (id) { var a = AREAS[id]; return '<li><a href="' + BEREICH + id + '"><span class="wk-all-i">' + glyph(id) + '</span><span><b>' + esc(a.frage) + '</b><small>' + esc(a.name) + '</small></span>' + CHEV + '</a></li>'; }).join('') + '</ul>';
     }).join('') });
-  }
-  /* Fenster schließen und erst weitermachen, wenn sein Verlaufseintrag wirklich weg ist; sonst nähme history.back() das nächste Fenster mit. */
-  function afterClose(el, next) {
-    var ran = false, run = function () { if (ran) return; ran = true; global.removeEventListener('popstate', later); next(); }, later = function () { setTimeout(run, 0); };
-    global.addEventListener('popstate', later);
-    U().closeSheet(el);
-    setTimeout(run, 400);
   }
   function renderFilms(host) {
     host.innerHTML = stories.stories.filter(function (s) { return s.id !== 'start'; }).map(function (s) {
@@ -284,20 +284,6 @@
     paintSeen();
   }
 
-  function newsItem(item, tag) {
-    var li = h(tag || 'li', 'wk-news-item' + (item.pinned ? ' is-pinned' : '')), head = h('p', 'wk-news-meta'), time = h('time', '', formatDate(item.date));
-    time.dateTime = item.date; head.append(h('span', 'wk-news-tag', item.tag || 'Vision Universe'), h('span', 'wk-news-dot', '·'), time);
-    li.append(head, h('h3', '', item.title), h('p', 'wk-news-text', item.text));
-    if (item.link) { var a = h('a', 'wk-news-link', item.link.label + ' →'); a.href = item.link.href; li.appendChild(a); }
-    return li;
-  }
-  function openNews() {
-    getJSON(NEWS).then(function (c) {
-      var list = h('ol', 'wk-sheet-list');
-      sortNews(c.items).forEach(function (item) { list.appendChild(newsItem(item)); });
-      pop({ id: 'wk-news-pop', cls: 'wk-pop', title: 'Neu bei Vision Universe', body: list });
-    }).catch(function () { pop({ id: 'wk-news-pop', cls: 'wk-pop', title: 'Neu bei Vision Universe', body: '<p class="wk-p-t">Neuigkeiten sind gerade nicht erreichbar.</p>' }); });
-  }
 
   /* Briefing-Bilder: erst zeigen, wenn das Bild geladen und dekodiert ist; bis dahin bleibt die vorige Folie stehen. Sonst zeigte iOS-Safari
      beim Weitertippen eine leere oder halb gezeichnete Fläche (Owner 12.12.2026). Höchstens 4 s warten, dann trotzdem zeigen.
@@ -371,10 +357,6 @@
     }
     ui.addEventListener('touchend', letGo); ui.addEventListener('touchcancel', letGo);
     paint();
-  }
-  /* „Daten & Hinweise“ am Seitenende: der freigegebene Hinweis aus assets/legal-notices.json (VUUI.legal), unverändert. */
-  function openNotes() {
-    pop({ id: 'wk-notes-pop', cls: 'wk-pop', title: 'Daten & Hinweise', body: U().legal('footer') + '<a class="wk-btn wk-btn--ol wk-tap" href="/infos/#quellen">Datenquellen und Methodik</a>' });
   }
 
   /* ---------- Vollbild-Ansicht der Highlights ---------- */
@@ -578,6 +560,18 @@
       });
     }).catch(function () { /* ohne Kurse bleibt der Abschnitt verborgen; die Watchlist steht unter „Ich“ */ });
   }
+  function renderHinweis() {
+    getJSON(HINWEIS).then(function (c) {
+      var zu = null, d = new Date(), heute = new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+      try { zu = localStorage.getItem(HINWEIS_KEY); } catch (e) { /* ohne Speicher: erscheint wieder */ }
+      if (!hinweisZeigen(c, heute, zu)) return;
+      var box = h('aside', 'wk-hinweis'), a = h('a', 'wk-tap'), ic = h('span', 'wk-hinweis-i'), t = h('span', 'wk-hinweis-t'), x = h('button', 'wk-hinweis-x', '×'), stage = doc.querySelector('.wk-stage');
+      box.setAttribute('aria-label', 'Hinweis'); a.href = c.href; ic.appendChild(icon(c.icon)); t.append(h('b', '', c.titel), h('small', '', c.text)); a.append(ic, t);
+      x.type = 'button'; x.setAttribute('aria-label', 'Hinweis schließen');
+      x.onclick = function () { try { localStorage.setItem(HINWEIS_KEY, c.id); } catch (e) { /* nur für jetzt */ } box.remove(); stage.classList.remove('hat-hinweis'); };
+      box.append(a, x); stage.classList.add('hat-hinweis'); stage.prepend(box);
+    }).catch(function () { /* ohne Datei kein Hinweis */ });
+  }
   function init() {
     // Erster Start (E11) erscheint einmal nach der E-Mail-Bestätigung, vor Home; nicht im Pro-Bestellweg (?konto=pro).
     try {
@@ -590,7 +584,7 @@
     try { step.hidden = localStorage.getItem(WATCH_KEY) === '1'; } catch (e) { /* ohne Speicher: Schritt sichtbar */ }
     function paintGoal(me) { var goal = goalCard(me); step.href = goal.href; doc.getElementById('wk-goal-step').textContent = goal.step; }
     paintGoal(null);
-    renderStage(); renderAreas();
+    renderStage(); renderAreas(); renderHinweis();
     // Anzeigename aus dem Konto (GET /v1/me), nur wenn Konten verbunden sind und jemand angemeldet ist.
     var A = global.VUAccount;
     if (A && A.available && A.available()) A.get('/v1/session').then(function (r) {
@@ -606,13 +600,10 @@
     }).catch(function () {});
     if (global.VUNavigation) global.VUNavigation.dock({});
     doc.getElementById('wk-main').addEventListener('click', function (e) {
-      var b = e.target.closest('[data-area],[data-story]');
-      if (!b) return;
-      if (b.dataset.area) openArea(b.dataset.area); else if (stories) openStory(b.dataset.story, b);
+      var b = e.target.closest('[data-story]');
+      if (b && stories) openStory(b.dataset.story, b);
     });
     doc.getElementById('wk-all').onclick = openAll;
-    doc.getElementById('wk-news').onclick = openNews;
-    doc.getElementById('wk-notes').onclick = openNotes;
     flash();
     var films = doc.getElementById('wk-highlights');
     getJSON(STORIES).then(function (c) { stories = c; renderFilms(films); }).catch(function () { films.closest('section').hidden = true; });

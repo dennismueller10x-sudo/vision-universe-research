@@ -65,11 +65,19 @@
           '<div class="gb-in" hidden><div class="gb-ke">Original' + nr + '</div><div class="gb-ps" tabindex="0" role="group" aria-label="Originalzitate">' + paper(p, r, name) + '</div><button type="button" class="gb-or" data-gb="dreh">Zurück</button></div></section>';
       }).join("");
   }
+  var MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
+  function monat(s) { var p = String(s).split("-"); return MONATE[+p[1] - 1] + " " + p[0]; }
+  /** Letzte Karte: Score und Weg zum Musterdepot. Der KI-Hinweis (KI-Verordnung Art. 50) steht nur hier, nicht mehr unter jeder Karte (Owner 29.12.2026). */
+  function schluss(r, name) {
+    var x = r.score, s = x ? x.score[x.score.length - 1] : null, d = x && Array.isArray(x.depot) ? x.depot : null;
+    return '<section class="gb-ka li" aria-label="Musterdepot"><div class="gb-in"><div class="gb-ke">Vom Bericht zum Bilanz-Depot</div>' + (Number.isFinite(s) ? '<span class="gb-za">' + s + "<small>von 100</small></span><h3>Bilanz-Score von " + esc(name) + "</h3>" : '<h3 class="xl">Welche Berichte sind gerade stark?</h3>') +
+      "<p>" + (d ? (d[1] ? "Gerade nicht im Bilanz-Depot, zuletzt dabei bis " + monat(d[1]) + "." : "Im Bilanz-Depot dabei seit " + monat(d[0]) + ".") : s === null ? "Unser Bilanz-Depot nimmt Aktien mit starkem Bericht auf, wenn der Kurs mitzieht." : "Diese Aktie war noch nicht im Bilanz-Depot.") + '</p><a class="gb-or" href="/portfolios/#/bericht">Zum Bilanz-Depot</a>' +
+      '<p class="gb-hin">Mit KI zusammengefasst. Keine Empfehlung.</p></div></section>';
+  }
   function dialog(r, name) {
     return '<div class="gb-stage"><div class="gb-oh"><div><h2>' + esc(name) + "</h2><span>" + esc(reportName(r)) + '</span></div><button type="button" class="gb-zu" data-gb="zu" aria-label="Schließen">✕</button></div>' +
-      '<div class="gb-pg" aria-hidden="true">' + "<i></i>".repeat(r.punkte.length + 1) + '</div><div class="gb-de" tabindex="0" role="group" aria-label="Karten">' + deck(r, name) + "</div>" +
-      '<div class="gb-nv"><button type="button" data-gb="-1" aria-label="Vorherige Karte">‹</button><button type="button" data-gb="1" aria-label="Nächste Karte">›</button></div>' +
-      '<p class="gb-hin">Mit KI zusammengefasst und übersetzt aus den Berichten der Firma an die US-Börsenaufsicht SEC. Die Zitate sind wörtlich. Keine Empfehlung.</p></div>';
+      '<div class="gb-pg" aria-hidden="true">' + "<i></i>".repeat(r.punkte.length + 2) + '</div><div class="gb-de" tabindex="0" role="group" aria-label="Karten">' + deck(r, name) + schluss(r, name) + "</div>" +
+      '<div class="gb-nv"><button type="button" data-gb="-1" aria-label="Vorherige Karte">‹</button><button type="button" data-gb="1" aria-label="Nächste Karte">›</button></div></div>';
   }
   var current = null;
   function isOpen() { return !!current; }
@@ -82,9 +90,9 @@
     var prev = doc.activeElement, over = doc.documentElement.style.overflow, el = doc.createElement("div"), calm = root.matchMedia && root.matchMedia("(prefers-reduced-motion: reduce)").matches;
     el.className = "gb-ov vsk"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "Geschäftsbericht " + name);
     el.innerHTML = dialog(r, name);
-    var de = el.querySelector(".gb-de"), marks = el.querySelectorAll(".gb-pg i"), arrows = el.querySelectorAll(".gb-nv button");
+    var stage = el.querySelector(".gb-stage"), de = el.querySelector(".gb-de"), marks = el.querySelectorAll(".gb-pg i"), arrows = el.querySelectorAll(".gb-nv button");
     function at() { var m = de.scrollLeft + de.clientWidth / 2, a = 0; Array.prototype.forEach.call(de.children, function (c, i) { if (c.offsetLeft - de.offsetLeft <= m) a = i; }); return a; }
-    function paint() { var a = at(); Array.prototype.forEach.call(marks, function (x, i) { x.className = i <= a ? "an" : ""; }); arrows[0].disabled = a === 0; arrows[1].disabled = a === marks.length - 1; }
+    function paint() { var a = at(); stage.setAttribute("data-ton", /\bli\b/.test(de.children[a].className) ? "li" : /\bdu\b/.test(de.children[a].className) ? "du" : "gr"); Array.prototype.forEach.call(marks, function (x, i) { x.className = i <= a ? "an" : ""; }); arrows[0].disabled = a === 0; arrows[1].disabled = a === marks.length - 1; }
     function go(i) { var c = de.children[Math.max(0, Math.min(de.children.length - 1, i))]; de.scrollTo({ left: c.offsetLeft - de.offsetLeft - (de.clientWidth - c.clientWidth) / 2, behavior: calm ? "auto" : "smooth" }); }
     de.addEventListener("scroll", paint, { passive: true });
     current = function (still) {

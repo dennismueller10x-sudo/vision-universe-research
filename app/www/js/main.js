@@ -110,8 +110,17 @@ auth.onChange(s => {
 });
 
 // ---- Navigation ----------------------------------------------------------
+// Der Einstieg ist dunkel: Rand und Statusleiste ziehen mit (DARK = helle Schrift), danach gilt wieder die Vorgabe der App.
+let dunkel = false;
+function einstiegRahmen(an) {
+  document.documentElement.classList.toggle('einstieg-offen', an);
+  if (an === dunkel) return;
+  dunkel = an;
+  try { Promise.resolve(n?.StatusBar?.setStyle?.({style: an ? 'DARK' : 'DEFAULT'})).catch(() => {}); } catch { /* ohne Plugin weiter */ }
+}
 function show(name) {
   current = name;
+  einstiegRahmen(name === 'einstieg');
   document.querySelectorAll('.view').forEach(v => { v.hidden = v.id !== 'v-' + name; });
   document.querySelectorAll('#tabs button').forEach(b => { if (b.dataset.view === name) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   const view = $('v-' + name);
@@ -126,18 +135,14 @@ document.querySelectorAll('#tabs button, .back').forEach(b => b.addEventListener
 $('skip-login').addEventListener('click', () => { gate = false; $('skip-login').hidden = true; show('start'); });
 
 // ---- Einstieg (Startbildschirm und Führung, vor der Anmeldung) -----------
-// Liegt im Bundle (ohne Netz). „Gesehen“ steht im nativen Speicher wie die übrigen App-Einstellungen; Webadressen folgt die App hier nie.
-const einstiegStore = n ? nativePreferences(n, 'vu.einstieg.v1') : {get: async () => null, set: async () => {}};
-async function einstiegBekannt() {   // antwortet der Speicher nicht rechtzeitig, gilt der Einstieg als bekannt (Maske wie bisher)
-  return Promise.race([einstiegStore.get().then(v => Boolean(v?.seen)), new Promise(r => setTimeout(() => r(true), 1500))]).catch(() => true);
-}
-$('einstieg')?.addEventListener('es:gesehen', () => { einstiegStore.set({seen: true}).catch(() => {}); });
+// Liegt im Bundle (ohne Netz) und steht bei jedem Start der App vorn (Owner 29.12.2026), auch mit Sitzung; Webadressen folgt die App hier nie.
 $('einstieg')?.addEventListener('es:ziel', event => {
   event.preventDefault();
-  if (event.detail === 'anmelden' || event.detail === 'dabei') { show('account'); return; }
+  const {signedIn} = auth.state();   // wer angemeldet ist, kommt mit jeder Wahl direkt auf Home
+  if (!signedIn && (event.detail === 'anmelden' || event.detail === 'dabei')) { show('account'); return; }
   gate = false; $('skip-login').hidden = true;
   const frame = $('v-start').querySelector('iframe');
-  if (event.detail === 'neu' && !frame.src) frame.src = config.contentOrigin + '/konto/registrieren/?plan=free';   // kostenloses Konto, Seite der Website im Rahmen
+  if (event.detail === 'neu' && !signedIn && !frame.src) frame.src = config.contentOrigin + '/konto/registrieren/?plan=free';   // kostenloses Konto, Seite der Website im Rahmen
   show('start');
 });
 
@@ -220,8 +225,8 @@ async function loadWatchlist() {
 // ---- Start ---------------------------------------------------------------
 $('config-missing').hidden = config.configured;
 (async () => {
-  // Erst die Sitzung klaeren (Face ID/Keychain), dann die erste Ansicht: ohne Sitzung die native Maske, sonst /willkommen/.
-  const start = await startFlow({native, auth, biometricEnabled: Boolean(biometric?.enabled()), bekannt: await einstiegBekannt()});
+  // Erst die Sitzung klaeren (Face ID/Keychain), dann der Einstieg; von dort Home oder die native Maske.
+  const start = await startFlow({native, auth, biometricEnabled: Boolean(biometric?.enabled())});
   gate = start.gate;
   if (gate) $('skip-login').hidden = false;   // "Spaeter anmelden" fuehrt auf die Willkommensseite ohne Konto
   show(start.view);
@@ -238,6 +243,7 @@ $('config-missing').hidden = config.configured;
       if (event.data.view === 'account' || event.data.view === 'watchlist') { if (event.data.view === 'account' && current !== 'account' && isFrameView(current)) returnTo = current; show(event.data.view); }
     });
     n.App?.addListener('backButton', () => {
+      if (current === 'einstieg') { if ($('tour').hidden) n.App?.minimizeApp(); else globalThis.VUEinstieg?.start(); return; }
       const frame = currentFrame();
       if (!frame?.contentWindow) { show(lastFrame); return; }
       askBack(frame, () => n.App?.minimizeApp(), () => n.App?.minimizeApp());

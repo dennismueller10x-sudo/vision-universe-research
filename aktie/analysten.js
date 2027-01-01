@@ -50,8 +50,8 @@
   function sheet(v, st, K) {
     if (st && (st.status === "empty" || st.status === "error")) return K.mhead(v, "analysten", "Analysten-Rating", "", "plain") +
       '<p class="k-md k-sec k-mt12">' + (st.status === "error" ? "Die Einstufungen der Banken sind gerade nicht erreichbar. Bitte später noch einmal versuchen."
-        : st.eu ? "Einzelmeldungen der Banken (Quelle Benzinga, Angabe Dritter) gibt es bisher nur für Aktien an US-Börsen. Für " + K.esc(v.short || v.name || v.ticker) + " liegen keine vor."
-        : "Für " + K.esc(v.short || v.ticker) + " gibt es in den letzten 12 Monaten keine Einzelmeldungen von Banken (Quelle Benzinga, Angabe Dritter).") + "</p>";
+        : st.eu ? "Einzelmeldungen der Banken (Angabe Dritter) gibt es bisher nur für Aktien an US-Börsen. Für " + K.esc(v.short || v.name || v.ticker) + " liegen keine vor."
+        : "Für " + K.esc(v.short || v.ticker) + " gibt es in den letzten 12 Monaten keine Einzelmeldungen von Banken (Angabe Dritter).") + "</p>";
     if (!st || st.status !== "ok") return signedOut(v, K);
     var d = st.data;
     return K.mhead(v, "analysten", "Analysten-Rating", "", "plain") + '<p class="k-xs k-mut k-b7 k-mt4">' + d.ratings + (d.ratings === 1 ? " Meldung" : " Meldungen") + ' der Banken</p><div class="k-mt12"></div>' +

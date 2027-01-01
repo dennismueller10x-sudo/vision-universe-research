@@ -209,7 +209,7 @@ test('RP-7 · Europa: eigener Block, US unverändert, Euro je Zeile, Region und 
   assert.ok(!fx2.some((t) => /Median der Mitglieder/.test(t)), 'kein Median, wenn der EXS1-Wert vorliegt');
   assert.ok(fx.some((t) => /europäischen Aktien im Datenstand/.test(t)), 'Vergleich innerhalb der Region');
   const core_ = read('reports/core.js');
-  assert.ok(!/noch keine Quant-Faktoren|europäischen Universum/.test(core_) && /EZB-Referenzkursen/.test(core_) && /Fiscal\.ai/.test(core_), 'Methodik nennt Quelle, Umrechnung und Lücken');
+  assert.ok(!/noch keine Quant-Faktoren|europäischen Universum/.test(core_) && /EZB-Referenzkursen/.test(core_) && /Geschäftsberichte der Unternehmen über einen lizenzierten Datenanbieter/.test(core_) && !/Fiscal\.ai/.test(core_), 'Methodik nennt Art der Quelle (ohne Anbieternamen), Umrechnung und Lücken');
   assert.match(read('reports/app.js'), /DAX-Werte mit KGV unter 15/, 'fertiger Europa-Report');
 });
 

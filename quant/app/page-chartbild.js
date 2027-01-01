@@ -677,7 +677,7 @@
     if (a.market) {
       if (ctx && ctx.names) ctx.names[ticker] = a.market.name;
       main.dataset.market = a.market.id;   // Elliott-Bild ohne Aktien-Verweise (elliott/wellen.css, elliott/aktie.js)
-      headHost.replaceChildren(el("h1", { class: "qx-h1 cb-name", text: a.market.name }), el("p", { class: "cb-small cb-dim", text: a.market.via + (a.market.source && a.market.source.attribution ? " · " + a.market.source.attribution : "") }));
+      headHost.replaceChildren(el("h1", { class: "qx-h1 cb-name", text: a.market.name }), el("p", { class: "cb-small cb-dim", text: a.market.via + (a.market.source && a.market.source.attribution ? " · " + (/^Quelle: /.test(a.market.source.attribution) ? a.market.source.attribution : "Daten: lizenzierter Kursdatenanbieter") : "") }));
       head = { setPrice: function () {}, setCurrent: function () {} }; dailySet = true;
     }
     /* Red-Team 2 C1: unveraenderter Schlusskurs ueber mehrere Bars (Uebernahme, Delisting, Aussetzung) – kein Chartbild, kein Kurs im Kopf. */

@@ -132,7 +132,8 @@ export const LOGO_PFAD = "assets/vision-universe-logo.png";
 /* Die oeffentlichen Namen unserer Quellen. Sie stehen in
    visual-data.mjs und werden von dort uebernommen - ein zweiter
    Begriff davon, wie unsere Quellen heissen, waere einer zu viel. */
-import { QUELLENNAME, QUELLEN_NAMENSRAUM } from "./visual-data.mjs";
+import { QUELLENNAME, QUELLEN_NAMENSRAUM, KURSDATENANBIETER } from "./visual-data.mjs";
+import { supplierHits, neutralizeSuppliers } from "../../../scripts/quality/supplier-names.mjs";
 
 /* Die Masse des kanonischen Assets. Sie stehen NICHT hier als Zahlen,
    sondern werden aus der Datei gelesen - eine zweite Angabe koennte
@@ -426,6 +427,9 @@ export function quellenName(roh) {
   const text = String(roh === null || roh === undefined ? "" : roh).trim();
   if (!text) return { ok: false, grund: "leer", name: null };
   if (QUELLENNAME[text]) return { ok: true, name: QUELLENNAME[text] };
+  /* Ein bezahlter Datenlieferant ist kein oeffentlicher Name fuer die Karte (Owner 29.12.2026, WORTWAHL Regel 5a):
+     auch als ausgeschriebener Name wird er zur neutralen Bezeichnung; Stand und Rest der Zeile bleiben. */
+  if (supplierHits(text).length) return { ok: true, name: neutralizeSuppliers(text, KURSDATENANBIETER) };
   const raum = QUELLEN_NAMENSRAUM.find((r) => text.startsWith(r.praefix));
   if (raum) return { ok: true, name: raum.name };
   if (ContentIntelligence.istSystemschluessel(text)) {
@@ -1264,7 +1268,7 @@ body{font-family:${familie};color:${FARBEN.weiss};
 
    Fuenf Balken und eine dreizeilige Hook ergaben zusammen 1375 Pixel
    auf einer 1350 Pixel hohen Flaeche. Gemessen wurde es erst, als
-   jemand hinsah: "Quelle: Tiingo" stand bei y=1346 bis 1375 - unter
+   jemand hinsah: die Quellenzeile stand bei y=1346 bis 1375 - unter
    dem Bildrand, von overflow:hidden stillschweigend abgeschnitten.
    Fuenf Zahlen in Markenoptik, ohne Herkunft. Genau das soll das
    Provenance-Modell verhindern.

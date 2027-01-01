@@ -2,7 +2,7 @@
  "schemaVersion": "vu-ti-api-3.0.0",
  "resultSchema": "vu-technical-analysis-2.0.0",
  "bundle": "ti-bundle-2.0.0",
- "generatedAt": "2026-12-29T06:09:55.025Z",
+ "generatedAt": "2027-01-01T06:04:14.239Z",
  "methodology": "quant/methodology/technical-intelligence-v2.json",
  "elliott": {
   "engine": "v3",
@@ -12,8 +12,8 @@
  },
  "counts": {
   "daily": 5,
-  "weekly": 4780,
-  "skipped": 803,
+  "weekly": 4778,
+  "skipped": 795,
   "shards": 617,
   "identityQuarantined": 15
  },
@@ -46,16 +46,16 @@
   "europe": "/quant/data/technical-intelligence/v3/europe/index.json"
  },
  "migration": "docs/technical-intelligence/API_V3_MIGRATION.md",
- "runtimeSec": 1662,
+ "runtimeSec": 1632,
  "projection": {
   "version": "elliott-projection-1.3.0",
   "store": "vu-elliott-projection-theses-1.0.0",
   "status": {
-   "ABSTAIN": 4432,
-   "NO_PROJECTION": 89,
+   "ABSTAIN": 4424,
+   "NO_PROJECTION": 88,
    "AVAILABLE": 33,
-   "DATA_INVALID": 194,
-   "WITHHELD": 37,
+   "DATA_INVALID": 192,
+   "WITHHELD": 46,
    "UNAVAILABLE": 5
   },
   "consumerVisible": 33,
@@ -124,45 +124,45 @@
     }
    },
    "candidates": {
-    "securities": 3804,
-    "entries": 16528,
+    "securities": 3803,
+    "entries": 16521,
     "perSecurity": {
-     "1": 237,
-     "2": 424,
+     "1": 239,
+     "2": 422,
      "3": 516,
      "4": 626,
-     "5": 615,
+     "5": 614,
      "6": 1386
     },
     "direction": {
-     "DOWN": 8519,
-     "UP": 8009
+     "DOWN": 8515,
+     "UP": 8006
     },
     "type": {
-     "WAVE_C": 10928,
+     "WAVE_C": 10921,
      "WAVE_3": 5113,
      "WAVE_5": 487
     },
     "failedSet": {
      "G2+G3": 1315,
-     "G2+G3+G4": 4478,
+     "G2+G3+G4": 4477,
+     "G2+G3+G4+G5": 1916,
      "G2+G3+G5": 814,
-     "G2+G3+G4+G5": 1917,
-     "G3+G4+G5": 1136,
-     "G2+G4+G5": 512,
-     "G3+G4": 3090,
+     "G2+G4+G5": 511,
+     "G3+G4+G5": 1135,
+     "G3+G4": 3089,
      "G3+G5": 603,
-     "G4+G5": 343,
+     "G4+G5": 342,
      "G4": 496,
      "G5": 55,
      "G3": 975,
-     "G2+G4": 620,
+     "G2+G4": 619,
      "G2": 80,
      "G2+G5": 94
     }
    }
   },
-  "splitResolved": 132,
+  "splitResolved": 131,
   "normalAlternative": 33,
   "motiveAlternative": 8,
   "motiveDOWN": 6,
@@ -176,36 +176,37 @@
     "sessionCompleteUtcHour": 22,
     "calendar": "US_EQUITY"
    },
-   "reference": "2026-12-28",
-   "titles": 4785,
+   "reference": "2026-12-31",
+   "titles": 4783,
    "states": {
-    "FRESH": 4740,
-    "STALE": 35,
-    "DELAYED": 8,
-    "NON_TRADING": 2
+    "FRESH": 10,
+    "DELAYED": 4727,
+    "STALE": 39,
+    "NON_TRADING": 7
    },
    "reasons": {
-    "REFRESH_STOPPED": 43,
-    "SECURITY_INACTIVE": 2
+    "REFRESH_STOPPED": 4751,
+    "NO_NEWER_BARS": 15,
+    "SECURITY_INACTIVE": 7
    },
-   "reasonsKnown": 2,
-   "delayedWithNotice": 8,
+   "reasonsKnown": 7,
+   "delayedWithNotice": 4727,
    "affected": {
-    "titles": 37,
-    "primary": 31,
-    "alternative": 31,
+    "titles": 46,
+    "primary": 38,
+    "alternative": 39,
     "motiveAlternative": 1,
     "exploreHighlights": 2,
-    "exploreCandidates": 63,
+    "exploreCandidates": 56,
     "consumerVisibleProjections": 0
    },
    "ageBuckets": {
-    "0-3": 4743,
-    "11-20": 21,
-    "21-40": 5,
-    "4-5": 6,
-    ">40": 6,
-    "6-10": 4
+    "0-3": 16,
+    "4-5": 4724,
+    "11-20": 22,
+    "21-40": 8,
+    "6-10": 7,
+    ">40": 6
    },
    "withheldTitles": [
     "AES",
@@ -216,38 +217,47 @@
     "AHT-P-G",
     "BKH",
     "BNT",
-    "CRMT",
+    "CHMI-P-A",
+    "CHMI-P-B",
+    "CHMI",
     "CSAN",
-    "DSGR",
-    "EFOR",
+    "CRMT",
     "EBMT",
+    "DSGR",
+    "ECCC",
+    "EFOR",
     "FULC",
     "GPMT-P-A",
     "GWH",
     "HL-P-B",
+    "HR",
     "HZO",
     "KEY-P-I",
     "MERC",
+    "MRT",
     "MSGS",
     "OGN",
-    "OMH",
     "NXTC",
-    "PASG",
+    "OMH",
     "OMEX",
+    "PASG",
     "PLCE",
-    "PSNL",
     "PHGE",
+    "PSNL",
     "RLYB",
-    "SST",
+    "RPID",
     "SLE",
+    "SST",
+    "STRS",
     "TGL",
     "TECH",
-    "UUU",
     "VAL",
-    "WALD"
+    "UUU",
+    "WALD",
+    "XPON"
    ],
    "systemic": {
-    "share": 0.0077,
+    "share": 0.0096,
     "maxShare": 0.2,
     "systemic": false
    }
@@ -260,7 +270,7 @@
   "skipped": 0
  },
  "europe": {
-  "count": 669,
-  "skipped": 90
+  "count": 668,
+  "skipped": 91
  }
 }

@@ -47,8 +47,8 @@ const ROUTES = [
   // dort gelten Dock, Universe-Knopf, Reiter im Inhalt und Ueberlauf. Die uebrigen Bereiche zeigen die Reiterzeile des Rahmens.
   ['Technical', '/technical/#/', 'Technical'], ['Technical', '/technical/#/chart', 'Chart'], ['Technical', '/technical/#/screener', 'Screener'], ['Technical', '/technical/#/muster', 'Muster'],
   ['Technical', '/technical/#/screener?reiter=vorlagen', 'Vorlagen'], ['Technical', '/technical/#/lernen', 'Lernen'], ['Technical', '/technical/#/assistent/trendfolge', 'Lernen'],
-  // Vorsorge (App-Konzept 2, Owner 16.11.2026): Reiter im Inhalt; erwartet ist der aktive Reiter dort (Start statt Produktname).
-  ['Vorsorge', '/vorsorge/#/', 'Start'], ['Vorsorge', '/vorsorge/#/plan', 'Planer'], ['Vorsorge', '/vorsorge/#/etfs', 'ETFs'],
+  // Vorsorge (App-Konzept 2, Owner 16.11.2026): Reiter im Inhalt; erwartet ist der aktive Reiter dort (Produktname = Übersicht).
+  ['Vorsorge', '/vorsorge/#/', 'Vorsorge'], ['Vorsorge', '/vorsorge/#/plan', 'Planer'], ['Vorsorge', '/vorsorge/#/etfs', 'ETFs'],
   ['Vorsorge', '/vorsorge/#/portfolio', 'Portfolio'], ['Vorsorge', '/vorsorge/#/foerderung', 'Förderung'], ['Vorsorge', '/vorsorge/#/monitor', 'Veränderungen'],
   // Screener: „Suchen“ (/screener/, Prototyp #screener) traegt seine Reiter im Inhalt; Filter, Treffer und Gespeichert zeigen die Reiter des Rahmens.
   ['Screener', '/screener/', 'Screener'], ['Screener','/screener/?f=roic:gt:0.1','Filter'], ['Screener','/screener/?mode=pro','Filter'], ['Screener', '/screener/?view=build', 'Filter'], ['Screener', '/screener/?view=saved', 'Gespeichert'], ['Screener', '/screener/?view=watchlist', 'Watchlist'],
@@ -148,8 +148,8 @@ for (const [vpName, width, height] of VIEWPORTS) {
         const s = await state(page);
         if (!s) { fail(where, 'kein Dock oder kein Kopf'); break; }
         if (!s.world || s.world.name !== product) fail(where, 'Knopf oben links trägt nicht das Modul: ' + JSON.stringify(s.world));
-        // Der Bereich unter dem Modulnamen: der erste Bereich heißt „Start“, Aktienseiten (null) zeigen keinen oder ihren Bereich.
-        const wanted = expected === null ? null : (expected === product ? 'Start' : expected);
+        // Der Bereich unter dem Modulnamen: die Startseite des Produkts heißt „Übersicht“ („Start“ ist die Titelseite, willkommen/bereich/), Aktienseiten (null) zeigen keinen oder ihren Bereich.
+        const wanted = expected === null ? null : (expected === product ? 'Übersicht' : expected);
         if (s.world && wanted !== null && s.world.area !== wanted) fail(where, `${pass}: Bereich oben links ${s.world.area || '-'} statt ${wanted}`);
         if (s.world && (s.world.h < 44 || s.world.clipped)) fail(where, 'Knopf oben links zu klein oder Name abgeschnitten: ' + JSON.stringify(s.world));
         if (s.grid) fail(where, 'Rasterknopf im Kopf doppelt zum Universe-Knopf');
@@ -701,7 +701,7 @@ for (const [vpName, width, height] of VIEWPORTS) {
     } catch (e) { fail(where, 'Abbruch: ' + e.message.split('\n')[0]); }
   }
   /* Zurueck/Vor ueber das Menü im Kopf (Owner 22.11.2026): Knopf oben links → Bereich wählen; der Bereich unter dem Modulnamen folgt
-     der Adresse, auch nach Zurück und Vor. Gilt für Hash-Produkte und Seiten-Produkte; die Startseiten zeigen „Start“. */
+     der Adresse, auch nach Zurück und Vor. Gilt für Hash-Produkte und Seiten-Produkte; die Startseiten zeigen „Übersicht“. */
   const area = (pg) => pg.evaluate(() => document.querySelector('vu-navigation').shadowRoot.querySelector('.world-area').textContent.trim() || null);
   const pick = async (pg, label) => {
     await pg.locator('vu-navigation').locator('button.world').click();

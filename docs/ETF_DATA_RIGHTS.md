@@ -73,6 +73,9 @@ nicht nur, ob ein Abruf technisch möglich ist, sondern ob **Anzeige (Redisplay)
    je ISIN aus dem Basisinformationsblatt/Factsheet des Anbieters, ersatzweise einzeln aus öffentlichen
    Fondsportalen nachgeschlagen; Quelle je Wert in `products/vorsorge/producer/recherche/etf-recherche.json`.
    Keine Serienabrufe gegen Fondsportale (Datenbankrecht), keine Umgehung von Sperren, nicht finanzfluss.
+   Ergänzung 31.12.2026 (Owner-Auftrag „alle Lücken schließen“): Unter dieselbe Freigabe fallen die offen verlinkten
+   Positionslisten von Robeco, ARK Invest Europe/Rize, KraneShares und Avantis. PIMCO, Pictet, BNY, Morgan Stanley und
+   onemarkets antworten mit 403 und werden nicht weiter abgefragt.
    Ergänzung 22.12.2026 (Owner-Auftrag „keine Lücken“): Anbieter, die GitHub-Runner sperren, holt
    `scripts/vorsorge/etf-ergaenzung.sh` schonend aus einer Claude-Sitzung nach; das Ergebnis (nur Kennzahlen und
    Bestände, keine NAV-Reihen) liegt auf dem Datenzweig `data/etf-ergaenzung` und wird vom Bau feldweise
@@ -87,6 +90,9 @@ nicht nur, ob ein Abruf technisch möglich ist, sondern ob **Anzeige (Redisplay)
    WisdomTree und Fidelity bleiben ausgenommen. Genutzt: L&G und First Trust (öffentliche Preisdateien), Deka nur der
    Anteilspreis der Fondsseite (der Dialog verlangt die Zustimmung zu Nutzungsbedingungen und wird nicht bestätigt).
    UBS derzeit nicht (HTTP 403 beim Probeabruf).
+   Ergänzung 01.01.2027 (Owner-Auftrag „andere Lösung ohne Anfrage“): Für gesperrte Anbieter zeigt die ETF-Welt Ersatzlisten aus bereits
+   erlaubten Quellen (SEC N-PORT, gemeinfrei; Listen anderer ETFs auf denselben Index), immer mit Hinweis. Das FCA-Meldearchiv
+   (data.fca.org.uk) wurde geprüft und wird nicht genutzt: Seine robots.txt schließt Claude-Abrufe aus.
 6. **ESMA FIRDS** (Finanzinstrumente-Referenzdaten, `registers.esma.europa.eu`, Datei FULINS_C): öffentlich
    und frei. Quelle des ETF-Universums der ETF-Welt (`scripts/vorsorge/ucits-universe.mjs`): ISIN, Name,
    CFI, Emittenten-LEI und die Handelsplätze (HAMN = LS Exchange/Trade Republic, MUND = gettex/Scalable,

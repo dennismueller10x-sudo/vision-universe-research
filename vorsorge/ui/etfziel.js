@@ -167,7 +167,7 @@
         '<section class="ez-stage" id="ez-stage"></section>' +
 '<section class="ez-reg"><p class="ez-lab">Wo sollen die Firmen sitzen? <span>Mehrere möglich</span></p><div class="ew-chips ez-chips" id="ez-re">' + REG.map(function (g) { return '<button type="button" class="ew-chip" data-re="' + g[0] + '" aria-pressed="' + (st.re.indexOf(g[0]) >= 0) + '">' + g[1] + '</button>'; }).join("") + '</div></section>' +
         '<section class="ez-prev"><div class="ez-prev__h"><h2>Rangliste</h2><div class="ez-seg" id="ez-sort">' + [["t", "Kosten"], ["5J", "5 Jahre"], ["1J", "1 Jahr"]].map(function (s) { return '<button type="button" data-s="' + s[0] + '" aria-pressed="' + (st.sort === s[0]) + '">' + s[1] + '</button>'; }).join("") + '</div></div><ol class="ez-list" id="ez-list"></ol><a class="ew-btn ez-cta" id="ez-cta" href="#/etfs/screen">Alle ansehen</a></section>' +
-        '<p class="ew-note">Die Stufe ergibt sich aus Eigenschaften der ETFs: Risikoklasse (laut Basisinformationsblatt, wo es fehlt nach EU-Methode berechnet), Anlageklasse, Region und Thema. Keine Anlageberatung und keine Empfehlung; frühere Wertentwicklung sagt nichts über die Zukunft.</p>';
+        '<p class="ew-note">Die Stufe ergibt sich aus Eigenschaften der ETFs: Risikoklasse (laut Basisinformationsblatt, wo es fehlt nach EU-Methode berechnet), Anlageklasse, Region und Thema.</p>';
       root.querySelector(".ew").innerHTML = html;
       var slider = root.querySelector("#ez-z");
       function paint() {
@@ -240,7 +240,7 @@
           html += '<section class="ez-rowsec"><div class="ez-rowh"><h2>' + esc(KORB[kk].t) + '</h2><a href="#/etfs/screen?k=' + kk + (k === "t" ? "" : "&sort=" + k) + '">Alle ›</a></div><p class="ez-rowo">' + esc(C.o.replace("Platz 1 bis 10 nach ", "Nach ")) + '</p><div class="ez-rail" role="list">' + top.map(function (it, i) { return poster2(it, i, k); }).join("") + '</div></section>';
         });
         html += '<a class="ez-more" href="#/etfs/entdecken">Mehr entdecken: Themen, gleicher Index, alle Anbieter ›</a><a class="ez-scr" href="#/etfs/screen"><span><b>ETF-Screener</b>Alle ' + nf(L.rows.length) + ' ETFs durchsuchen, filtern und ordnen</span><i aria-hidden="true">›</i></a>' +
-          '<p class="ew-note">Geordnet nach einer Kennzahl, ohne Wertung. Keine Anlageberatung und keine Empfehlung; frühere Wertentwicklung sagt nichts über die Zukunft.</p>';
+          '<p class="ew-note">Geordnet nach einer Kennzahl, ohne Wertung.</p>';
         root.querySelector(".ew").innerHTML = html;
         root.querySelector(".ez-tabs").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; k = b.getAttribute("data-m"); history.replaceState(null, "", "#/etfs/charts" + (k === "5J" ? "" : "?m=" + k)); paint(); });
       }
@@ -471,7 +471,7 @@
       '<div class="ew-chips ez-chips" id="ez-zrow">' + [[0, "Alle"]].concat(STUFEN.map(function (s) { return [s.z, s.t]; })).map(function (s) { return '<button type="button" class="ew-chip ez-zc" data-z="' + s[0] + '" aria-pressed="' + (st.z === s[0]) + '">' + (s[0] ? meter(s[0]) : "") + s[1] + '</button>'; }).join("") + '</div>' +
       '<div class="ew-chips ez-chips" id="ez-re"><button type="button" class="ew-chip ez-fbtn" id="ez-more">' + VS.glyph("bars", 14) + 'Mehr<i id="ez-fn"></i></button>' + REG.map(function (g) { return '<button type="button" class="ew-chip" data-re="' + g[0] + '" aria-pressed="' + (st.re.indexOf(g[0]) >= 0) + '">' + g[1] + '</button>'; }).join("") + '</div></div>' +
       '<p class="ez-count" id="ez-count" aria-live="polite"></p><ol class="ez-list" id="ez-list"><li class="ew-load">Wird geladen …</li></ol><div id="ez-moreb"></div>' +
-      '<p class="ew-note">Ein Fonds je Zeile. Gibt es ihn in mehreren Varianten (Dividenden wieder anlegen oder auszahlen, andere Währung), stehen sie aufklappbar darunter; die Zeile zeigt die Variante mit dem besten Wert. Keine Empfehlung; frühere Wertentwicklung sagt nichts über die Zukunft.</p>');
+      '<p class="ew-note">Ein Fonds je Zeile. Gibt es ihn in mehreren Varianten (Dividenden wieder anlegen oder auszahlen, andere Währung), stehen sie aufklappbar darunter; die Zeile zeigt die Variante mit dem besten Wert.</p>');
     var input = root.querySelector("#ez-q");
     W.liste().then(function (L) {
       function paint() {

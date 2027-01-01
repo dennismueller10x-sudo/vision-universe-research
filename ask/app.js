@@ -184,7 +184,7 @@
       }).join(''))])
     ]),
     /* Die Grenzen in einem „?“ (L6, Datenschutz, Beta, Spracheingabe) */
-    h('div', { class: 'vu-help ak-limits' }, [h('i', { 'aria-hidden': 'true', text: '?' }), h('span', {}, ['Die KI rechnet nicht selbst und gibt keine Anlageberatung. Grenzen und Datenschutz: ',
+    h('div', { class: 'vu-help ak-limits' }, [h('i', { 'aria-hidden': 'true', text: '?' }), h('span', {}, ['Die KI rechnet nicht selbst. Grenzen und Datenschutz: ',
       markup(U.q('Die KI sagt nicht, ob du kaufen oder verkaufen sollst, und beantwortet keine Fragen zu deiner persönlichen Lage. Beta: Neue Fragen pro Tag sind begrenzt; bereits gestellte Fragen kommen kostenlos aus dem Archiv. Fragen gehen an einen KI-Dienst in den USA und werden ohne Konto und IP-Adresse gespeichert, damit wir fehlende Daten nachbauen können – bitte keine persönlichen Angaben eingeben. Die AI übersetzt nur; sie rechnet nicht und gibt keine Anlageberatung.' + (Speech ? ' Die Spracheingabe nutzt die Spracherkennung deines Browsers (in Chrome über Google-Server).' : ''), 'Grenzen und Datenschutz'))])]),
     /* Seitenende: weiter zum Screener (Name und Satz aus products/screener/module.json); dorthin führt auch „Finden“. */
     markup(U.next({ title: 'Screener', sub: 'Eigene Filter', href: '/screener/' }))
@@ -774,7 +774,7 @@
       h('div', { class: 'ak-rcs' }, [].concat(briefs.map(function (x) { return h('span', { class: 'ak-rc', text: 'Firma: ' + EB.shortName(x.name) + ' (' + x.ticker + ')' }); }),
         [h('span', { class: 'ak-rc', text: 'Kurs: Schluss in ' + (b.inEuro ? 'Euro' : b.currency || EB.MISSING_TEXT) }),
           h('span', { class: 'ak-rc', text: b.reference && b.reference.available ? 'Vergleich: ' + (b.reference.kind === 'DAX_ETF_PROXY' ? 'DAX (ETF EXS1)' : b.reference.index + '-Werte im Schnitt') : 'Vergleich: ' + EB.MISSING_TEXT }),
-          h('span', { class: 'ak-rc', text: 'Geschäftszahlen: ' + (b.fundamentals.available ? b.fundamentals.source || 'Fiscal.ai' : EB.MISSING_TEXT) })]))]));
+          h('span', { class: 'ak-rc', text: 'Geschäftszahlen: ' + (b.fundamentals.available ? b.fundamentals.source || 'Unternehmensberichte' : EB.MISSING_TEXT) })]))]));
     mount.appendChild(h('h2', { class: 'vu-sect', text: 'Weiter fragen' }));
     mount.appendChild(h('div', { class: 'ak-nextq' }, [
       h('button', { class: 'vu-chip', type: 'button', onclick: function () { setContext(compactOf(question, r)); ask('Wie hat sich der Umsatz bei ' + name + ' entwickelt?', true); } }, 'Wie hat sich der Umsatz entwickelt?'),
@@ -884,7 +884,7 @@
       ans.appendChild(markup(U.bars(e.bars, { width: 320, height: 100, label: 'Umsatz je Geschäftsjahr', allLabels: true })));
     }
     var src = [b.price !== null ? 'Kurs: Tagesschluss ' + EB.venue(b.mic) + ', Stand ' + EB.dateDe(b.asOf) + (b.converted ? ', umgerechnet aus ' + b.originalCurrency + ' (EZB-Referenzkurs)' : !b.inEuro ? ', in ' + b.currency + ' (Umrechnung in Euro derzeit nicht möglich)' : '') : 'Kurs: ' + KD,
-      f.available ? 'Geschäftszahlen: ' + (f.source || 'Fiscal.ai') + (f.asOf ? ', Stand ' + EB.dateDe(f.asOf) : '') + (f.currency && f.currency !== 'EUR' ? ', in ' + f.currency : '') : 'Geschäftszahlen: ' + KD];
+      f.available ? 'Geschäftszahlen: ' + (f.source || 'Unternehmensberichte') + (f.asOf ? ', Stand ' + EB.dateDe(f.asOf) : '') + (f.currency && f.currency !== 'EUR' ? ', in ' + f.currency : '') : 'Geschäftszahlen: ' + KD];
     if (ref.available) src.push(ref.method);
     if (q) src.push('Quant: Europa-Universum' + (q.asOf ? ', Stand ' + EB.dateDe(q.asOf) : ''));
     if (t) src.push('Technical: 50- und 200-Tage-Linie auf Tagesschlüssen in Euro' + (t.asOf ? ', Stand ' + EB.dateDe(t.asOf) : ''));

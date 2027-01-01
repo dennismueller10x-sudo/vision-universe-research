@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Musterdepot „Bericht plus Kurs“ (Regel L1, scripts/research/gross/PROTOKOLL.md) fuer /portfolios/#/bericht. Forschung, nicht zertifiziert.
+/* Musterdepot „Bilanz-Depot“ (Regel L1, scripts/research/gross/PROTOKOLL.md) fuer /portfolios/#/bericht. Forschung, nicht zertifiziert.
    Eingabe: Ergebnis von scripts/research/gross/kombi.mjs --produkt=1 und die EZB-Tageskurse. Alle Betraege in Euro (Owner, 28.12.2026).
    Rueckrechnung bis LIVE_AB, danach getrennt der Live-Teil; keine Kursreihen, nur Depotwerte je Monatsende.
    Aufruf: node products/portfolios/producer/build-bericht-kurs.mjs --ein=kombi.json --ecb=eurofxref-hist.xml [--out=portfolios/data/bericht-kurs-v1.json] */

@@ -1,0 +1,2 @@
+const read = path => readFileSync(join(root, path), 'utf8');
+const src = read('discover/ui/search.js');

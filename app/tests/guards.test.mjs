@@ -69,8 +69,22 @@ test('Gate-Hygiene: nur App-Pfade und ausdruecklich freigegebene Integrationen',
     'docs/quality/ui-protection-revisions/zurueck-vor-assets-stock-navigator-js.json',
     // Leiste auf der Aktienseite und Zurück-Knopf im Kopf (Owner 29.12.2026).
     'core/tests/shell-navigation.test.mjs', 'scripts/NAVIGATION.md', 'technical/ideen/index.html', 'scripts/quality/shell-browser-qa.mjs', 'docs/quality/ui-protection-revisions/dock-aktienzentrale-assets-site-navigation-js.json', 'docs/quality/ui-protection-revisions/leiste-kontrast-suche-assets-site-navigation-js.json', 'docs/quality/ui-protection-revisions/leiste-kontrast-suche-assets-site-navigation-css.json', 'assets/site-navigation.css', 'scripts/discover/browser-qa.mjs',
+    // Startbildschirm bei jedem Start (Owner-Auftrag 29.12.2026): dieselbe Seite in der installierten Web-App.
+    'assets/einstieg/einstieg.js', 'scripts/home/index.template.html', 'index.html', 'core/tests/home-render-budget.test.mjs', 'docs/accounts/NUTZERFUEHRUNG.md',
+    // Fester Startbildschirm, kein Nachfedern, Rechtliches nur im Menü (Owner-Auftrag 30.12.2026).
+    'assets/einstieg/einstieg.css', 'ask/app.js', 'discover/ui/v3.js', 'quant/app/pages.js', 'quant/app/page-stock.js', 'docs/quality/ui-protection-revisions/rechtliches-nur-im-menue-quant-app-pages-js.json', 'docs/quality/ui-protection-revisions/rechtliches-nur-im-menue-quant-app-page-stock-js.json', 'supertrader/assets/st-redesign.js', 'vorsorge/ui/etfziel.js', 'willkommen/app.js', 'willkommen/index.html', 'willkommen/tests/willkommen.test.mjs', 'docs/legal/EINORDNUNG.md', 'docs/quality/ui-protection-revisions/rechtliches-nur-im-menue-assets-site-navigation-css.json',
+    // Einstieg immer dunkel und Hinweis oben auf Home (Owner-Auftrag 31.12.2026).
+    'scripts/home/einstieg.mjs', 'willkommen/config/hinweis.json',
+    // Verweis „Neu bei Vision Universe“ am Seitenende entfernt (Owner-Auftrag 31.12.2026).
+    'willkommen/app.css',
+    // Titelseite je Bereich (Owner-Auftrag 31.12.2026).
+    'willkommen/bereich/index.html', 'willkommen/bereich/app.css', 'willkommen/bereich/app.js', 'willkommen/bereich/bereiche.js', 'willkommen/tests/bereich.test.mjs',
+    'scripts/quality/a11y-axe-qa.mjs', 'scripts/discover/browser-qa.mjs', 'scripts/technical/world/browser-qa.mjs', 'scripts/technical/elliott-home/browser-qa.mjs', 'scripts/vu2/browser-qa.mjs', '.github/workflows/ci.yml', 'docs/quality/ui-protection-revisions/titelseiten-site-navigation-js.json', 'docs/quality/ui-protection-revisions/titelseiten-scripts-vu2-browser-qa-mjs.json',
     'supabase/migrations/20261106000400_mobile_push.sql', 'supabase/tests/15_mobile_push.sql']);
-  const bad = files.filter(f => !approved.has(f) && !/^(app\/|docs\/architecture\/ADR-00[4-9]|docs\/mobile\/|docs\/handover\/)/.test(f));
+  // Handybilder des Einstiegs, mit der neuen Leiste neu aufgenommen (Owner-Auftrag 29.12.2026); die App packt sie ein.
+  for (const b of ['discover', 'screener', 'aktie', 'fundamental', 'supertrader', 'hedgefonds', 'plan', 'foerderung']) for (const m of ['', '-hell']) approved.add(`assets/einstieg/${b}${m}.webp`);
+  // Bildschirme der Titelseiten: nur Aufnahmen der eigenen App (welche genau, prüft willkommen/tests/bereich.test.mjs)
+  const bad = files.filter(f => !approved.has(f) && !/^assets\/bereich\/[a-z]+-\d(-hell)?\.webp$/.test(f) && !/^(app\/|docs\/architecture\/ADR-00[4-9]|docs\/mobile\/|docs\/handover\/)/.test(f));
   assert.deepEqual(bad, []);
 });
 
@@ -204,7 +218,7 @@ test('Shell: das native Bundle wird vom richtigen Pfad geladen und das Startbild
   assert.equal(target, path.join(app, 'www/vendor/native.js'), 'Pfad ist relativ zu www/js/main.js');
   assert.match(main, /setTimeout\(hideSplash, 5000\)/, 'Startbild verschwindet spaetestens nach 5 s');
   const flow = read(path.join(app, 'www/js/start-flow.js'));   // Startablauf liegt in start-flow.js (Test: start-flow.test.mjs)
-  assert.match(main, /startFlow\(\{native, auth, biometricEnabled: Boolean\(biometric\?\.enabled\(\)\), bekannt: await einstiegBekannt\(\)\}\)/);
+  assert.match(main, /startFlow\(\{native, auth, biometricEnabled: Boolean\(biometric\?\.enabled\(\)\)\}\)/);
   assert.match(flow, /Promise\.race\(\[auth\.restore\(\)/, 'ein haengender Speicher blockiert den Start nicht');
   assert.match(flow, /if \(biometricEnabled\) await auth\.restore\(\{forceRefresh: true\}\)/, 'nur mit Biometrie: Pruefung und Refresh vor Sitzungsfreigabe abwarten');
 });

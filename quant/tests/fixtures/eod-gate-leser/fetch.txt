@@ -1,0 +1,2 @@
+const files = { '/quant/data/market/discover-series/ref_NEU.json': {} };
+globalThis.fetch = async (p) => files[p];

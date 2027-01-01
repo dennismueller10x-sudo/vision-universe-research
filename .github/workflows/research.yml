@@ -351,14 +351,15 @@ jobs:
           if [ "$MODE" = merkmale-tafel ]; then
             [ -n "$SEC_USER_AGENT" ] || { echo "::error::Secret SEC_USER_AGENT fehlt"; exit 1; }
             curl -sSfL --retry 4 --retry-delay 10 -A "$SEC_USER_AGENT" -o "$RUNNER_TEMP/companyfacts.zip" https://www.sec.gov/Archives/edgar/daily-index/xbrl/companyfacts.zip
-            python3 scripts/quant/portfolio/build_pit_fundamentals.py --out "$RUNNER_TEMP/pit-fundamentals" --archive "$RUNNER_TEMP/companyfacts.zip" --workers 4
-            python3 scripts/research/gross/quartale.py --companyfacts "$RUNNER_TEMP/companyfacts.zip" --fund-index "$RUNNER_TEMP/pit-fundamentals/index.json" --out "$RUNNER_TEMP/quartale.json"
+            python3 scripts/quant/portfolio/build_pit_fundamentals.py --out "$RUNNER_TEMP/pit-fundamentals" --archive "$RUNNER_TEMP/companyfacts.zip" --workers 4 --nachfolger quant/config/sec-successor-issuers.json
             # Breite Tafel (Folgetest V): zweiter Versuch fuer Banken, lange Quartale und auslaendische Jahresberichte.
             # Nachtrag W: Meldungen, die der Sammeldatei fehlen (Visa, Citigroup, TSMC), aus den Financial Statement Data Sets; ein fehlendes Quartal stoppt nichts.
             FSDS=""; for q in $(python3 -c 'import sys,datetime; sys.path.insert(0,"scripts"); from quant.sec import fsds; print(*fsds.recent_quarters(datetime.date.today(), 8))'); do
               if curl -sSfL --retry 4 --retry-delay 10 -A "$SEC_USER_AGENT" -o "$RUNNER_TEMP/fsds-$q.zip" "https://www.sec.gov/files/dera/data/financial-statement-data-sets/$q.zip"; then FSDS="$FSDS,$RUNNER_TEMP/fsds-$q.zip"; else echo "::warning::Data Set $q fehlt"; fi
             done
             python3 scripts/research/gross/quartale.py --erweitert --fsds "${FSDS#,}" --nachfolger quant/config/sec-successor-issuers.json --companyfacts "$RUNNER_TEMP/companyfacts.zip" --fund-index "$RUNNER_TEMP/pit-fundamentals/index.json" --out "$RUNNER_TEMP/quartale-breit.json"
+            # Nachtrag X (Owner-Freigabe 30.12.2026): Die Haupttafel nimmt dieselben fehlenden Meldungen und Vorgaenger-Nummern dazu.
+            python3 scripts/research/gross/quartale.py --ergaenzt --fsds "${FSDS#,}" --nachfolger quant/config/sec-successor-issuers.json --companyfacts "$RUNNER_TEMP/companyfacts.zip" --fund-index "$RUNNER_TEMP/pit-fundamentals/index.json" --out "$RUNNER_TEMP/quartale.json"
             rm -f "$RUNNER_TEMP/companyfacts.zip" "$RUNNER_TEMP"/fsds-*.zip; exit 0
           fi
           python3 scripts/quant/portfolio/build_pit_fundamentals.py --out "$RUNNER_TEMP/pit-fundamentals" --bulk --workers 4
@@ -2579,7 +2580,7 @@ jobs:
     if: needs.auswahl.outputs.berichte == 'true' && startsWith(inputs.phase, 'these')
     permissions: {contents: read}
     concurrency:
-      group: berichte-these-${{ github.ref_name }}
+      group: berichte-these-${{ inputs.phase }}-${{ github.ref_name }}
       cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 120
@@ -2728,7 +2729,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add aktie/berichte-score aktie/berichte-verlauf portfolios/data/bericht-kurs-v1.json
-          git commit -q -m "Berichts-Score und Musterdepot Bericht plus Kurs (Lauf $LAUF)" || { echo "Keine Aenderung."; exit 0; }
+          git commit -q -m "Berichts-Score und Bilanz-Depot (Lauf $LAUF)" || { echo "Keine Aenderung."; exit 0; }
           scripts/ci/push-with-retry.sh "${GITHUB_REF_NAME}"
 
   berichte-fazit:

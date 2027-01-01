@@ -118,7 +118,7 @@ async function main() {
       assert(/Was zeigt\s*der Chart/i.test(await page.locator("h1").innerText()), "Titel als Frage fehlt");
       assert(await page.evaluate(() => document.documentElement.getAttribute("data-vu-tabs")) === "inhalt", "Start zeigt seine Reiter nicht im Inhalt");
       /* Menü im Kopf (Owner 22.11.2026): die Reiter im Inhalt sind ausgeblendet; oben links steht „Technical · Start“. */
-      assert(await page.evaluate(() => { const t = document.querySelector("main .tk-tabs"), r = document.querySelector("vu-navigation").shadowRoot; return (!t || getComputedStyle(t).display === "none") && r.querySelector(".world-name").textContent.trim() === "Technical" && r.querySelector(".world-area").textContent.trim() === "Start"; }), "Kopf zeigt nicht Technical · Start oder Reiter im Inhalt noch sichtbar");
+      assert(await page.evaluate(() => { const t = document.querySelector("main .tk-tabs"), r = document.querySelector("vu-navigation").shadowRoot; return (!t || getComputedStyle(t).display === "none") && r.querySelector(".world-name").textContent.trim() === "Technical" && r.querySelector(".world-area").textContent.trim() === "Übersicht"; }), "Kopf zeigt nicht Technical · Übersicht oder Reiter im Inhalt noch sichtbar");
       assert(await page.locator(".tk-scr").count() === 5, "fünf fertige Suchen fehlen");
       await page.waitForSelector(".tk-markt .tk-seg2", { timeout: 30000 });
       assert(/über 200-Tage-Linie/.test(await page.locator(".tc-ms").innerText()), "Markt heute in der Kopfkachel fehlt");
@@ -484,7 +484,7 @@ async function main() {
         assert(m.heads.includes("Technical") && m.heads.includes("Fundamental") && m.tile === "technical", "Technical-Kachel fehlt oder nicht aktiv: " + JSON.stringify(m));
       }
       /* App-Konzept 2: „Vorlagen“ und „Lernen“ stehen als Unterpunkte (und damit als Reiter des Rahmens) neben den früheren fünf. */
-      assert(m.links.join(",") === "/technical/#/,/technical/#/screener,/technical/ideen/,/technical/#/chart,/technical/#/screener?reiter=vorlagen,/technical/#/screener/gespeichert,/technical/#/muster,/technical/#/lernen", "Unterpunkte: " + m.links.join(","));
+      assert(m.links.join(",") === "/willkommen/bereich/#/technical,/technical/#/,/technical/#/screener,/technical/ideen/,/technical/#/chart,/technical/#/screener?reiter=vorlagen,/technical/#/screener/gespeichert,/technical/#/muster,/technical/#/lernen", "Unterpunkte: " + m.links.join(","));
       assert(m.open === "true" && m.current === "Chart Studio", "Chart Studio nicht aktiv: " + JSON.stringify(m));
       await page.keyboard.press("Escape");
       await clean("Menue");

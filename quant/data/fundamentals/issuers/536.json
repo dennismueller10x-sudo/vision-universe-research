@@ -163,9 +163,9 @@
       "cik": "0000096536",
       "name": "TAYLOR DEVICES, INC.",
       "sic": "3569",
-      "rawFacts": 9636,
-      "mappedFacts": 4255,
-      "unmappedFacts": 5814,
+      "rawFacts": 9824,
+      "mappedFacts": 4364,
+      "unmappedFacts": 5913,
       "calendarYears": 16,
       "industry": null,
       "industryMetrics": {},
@@ -175,28 +175,28 @@
       ],
       "status": "INGESTED",
       "annualPeriods": 16,
-      "quarterlyPeriods": 62,
+      "quarterlyPeriods": 63,
       "firstPeriodEnd": "2011-05-31",
-      "lastPeriodEnd": "2026-08-31",
+      "lastPeriodEnd": "2026-11-30",
       "historyYears": 15.0,
       "metrics": {
         "capital_expenditures": {
           "annualPeriods": 16,
-          "quarterlyPeriods": 61,
+          "quarterlyPeriods": 62,
           "firstAvailablePeriod": "2011-05-31",
           "lastAvailablePeriod": "2026-05-31",
           "historyYears": 15.0
         },
         "eps_diluted": {
           "annualPeriods": 12,
-          "quarterlyPeriods": 2,
+          "quarterlyPeriods": 4,
           "firstAvailablePeriod": "2012-05-31",
           "lastAvailablePeriod": "2026-05-31",
           "historyYears": 14.0
         },
         "free_cash_flow": {
           "annualPeriods": 16,
-          "quarterlyPeriods": 61,
+          "quarterlyPeriods": 62,
           "firstAvailablePeriod": "2011-05-31",
           "lastAvailablePeriod": "2026-05-31",
           "historyYears": 15.0,
@@ -216,42 +216,42 @@
         },
         "net_income": {
           "annualPeriods": 16,
-          "quarterlyPeriods": 61,
+          "quarterlyPeriods": 62,
           "firstAvailablePeriod": "2011-05-31",
           "lastAvailablePeriod": "2026-05-31",
           "historyYears": 15.0
         },
         "operating_cash_flow": {
           "annualPeriods": 16,
-          "quarterlyPeriods": 61,
+          "quarterlyPeriods": 62,
           "firstAvailablePeriod": "2011-05-31",
           "lastAvailablePeriod": "2026-05-31",
           "historyYears": 15.0
         },
         "revenue": {
           "annualPeriods": 16,
-          "quarterlyPeriods": 61,
+          "quarterlyPeriods": 62,
           "firstAvailablePeriod": "2011-05-31",
           "lastAvailablePeriod": "2026-05-31",
           "historyYears": 15.0
         },
         "short_term_debt": {
-          "annualPeriods": 2,
-          "quarterlyPeriods": 2,
+          "annualPeriods": 3,
+          "quarterlyPeriods": 4,
           "firstAvailablePeriod": "2011-05-31",
-          "lastAvailablePeriod": "2012-05-31",
-          "historyYears": 1.0
+          "lastAvailablePeriod": "2020-05-31",
+          "historyYears": 9.0
         },
         "stockholders_equity": {
           "annualPeriods": 16,
-          "quarterlyPeriods": 56,
+          "quarterlyPeriods": 57,
           "firstAvailablePeriod": "2011-05-31",
           "lastAvailablePeriod": "2026-05-31",
           "historyYears": 15.0
         },
         "total_assets": {
           "annualPeriods": 16,
-          "quarterlyPeriods": 56,
+          "quarterlyPeriods": 57,
           "firstAvailablePeriod": "2011-05-31",
           "lastAvailablePeriod": "2026-05-31",
           "historyYears": 15.0
@@ -274,48 +274,48 @@
         }
       },
       "quality": {
-        "HIGH": 474,
-        "MEDIUM": 2
+        "HIGH": 483,
+        "MEDIUM": 4
       },
       "pit": {
         "state": "PIT_READY",
-        "datableValues": 476,
-        "resolvedValues": 476
+        "datableValues": 487,
+        "resolvedValues": 487
       },
       "qualitySummary": {
-        "rules_version": "1.0.0",
-        "total": 6032,
+        "rules_version": "1.1.0",
+        "total": 6117,
         "by_severity": {
-          "INFO": 5814,
-          "WARNING": 218
+          "INFO": 5913,
+          "WARNING": 204
         },
         "by_code": {
-          "CONCEPT_DISAGREEMENT": 160,
+          "CONCEPT_DISAGREEMENT": 154,
           "NEGATIVE_WHERE_IMPOSSIBLE": 1,
-          "RESTATEMENT_CONFLICT": 37,
+          "RESTATEMENT_CONFLICT": 29,
           "UNEXPECTED_DURATION": 20,
-          "UNKNOWN_CONCEPT": 5814
+          "UNKNOWN_CONCEPT": 5913
         }
       },
       "latestFiling": {
-        "accession": "0001376474-26-000624",
-        "filing_date": "2026-10-02",
+        "accession": "0001376474-26-000772",
+        "filing_date": "2026-12-31",
         "form": "10-Q",
-        "periodic_filings": 79,
-        "acceptance_datetime": "2026-10-02T16:09:37.000Z"
+        "periodic_filings": 80,
+        "acceptance_datetime": "2026-12-31T12:10:21.000Z"
       },
       "versions": {
         "normalization_schema": "1.0.0",
-        "normalization_logic": "1.10.0",
-        "formula": "1.2.0",
+        "normalization_logic": "1.20.0",
+        "formula": "1.6.0",
         "provider_adapter": "sec-edgar-1.0.0",
-        "quality_rules": "1.0.0",
+        "quality_rules": "1.1.0",
         "metric_registry": {
           "schema_version": 1,
-          "mapping_version": "1.5.0"
+          "mapping_version": "1.13.0"
         }
       },
-      "sourceDigest": "531ac9c6292e43281a1b03c961129014b1330f9a8ad928b57c23cfd07106589a",
+      "sourceDigest": "ac27500bffa6df8279f3678410ef8c3524e61f0860ad208ccec070f560b71de1",
       "issuerId": "iss_cik_0000096536"
     },
     {

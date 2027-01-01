@@ -33,7 +33,11 @@ test("Datei je Firma: Reihenfolge nach Gewicht, Balken nur in den ersten drei Pu
   const h = View.dialog(r, "Test <AG>");
   assert.match(h, /Keine Empfehlung/); assert.match(h, /&lt;b&gt;/); assert.doesNotMatch(h, /million <b>|<AG>/);
   assert.match(h, /width:51\.9%/); assert.match(h, /Jahresbericht vom 29\.7\.2026, SEC/);
-  assert.equal((h.match(/class="gb-ka /g) || []).length, 5, "Zusammenfassung und ein Punkt je Karte");
+  assert.equal((h.match(/class="gb-ka /g) || []).length, 6, "Zusammenfassung, ein Punkt je Karte, Weg zum Musterdepot");
+  assert.equal((h.match(/Mit KI zusammengefasst/g) || []).length, 1, "KI-Hinweis nur auf der letzten Karte"); assert.ok(h.indexOf("Mit KI zusammengefasst") > h.lastIndexOf('class="gb-ka '));
+  assert.match(h, /href="\/portfolios\/#\/bericht"/); assert.doesNotMatch(h, /US-Börsenaufsicht/);
+  const mit = (depot) => View.dialog({ ...r, score: { score: [90, 96], ...(depot ? { depot } : {}) } }, "Test");
+  assert.match(mit(["2026-08-31", null]), /Im Bilanz-Depot dabei seit August 2026/); assert.match(mit(["2024-08-30", "2026-11-30"]), /zuletzt dabei bis November 2026/); assert.match(mit(), /noch nicht im Bilanz-Depot/);
   assert.match(View.tile(r), /4 Punkte/); assert.match(View.tile(r), /data-ak-bericht/); assert.doesNotMatch(View.tile(r), /24,1/, "Bild ohne Zahl (Owner 28.12.2026)");
 });
 test("Balken direkt an der Aussage (übrige Firmen) gelten nach derselben Regel", () => {

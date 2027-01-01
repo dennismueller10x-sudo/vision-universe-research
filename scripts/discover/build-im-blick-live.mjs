@@ -179,7 +179,7 @@ function berechne(nachtFehler) {
     validUntil: RefreshPlan.validUntil(plan), computedAt: NOW.toISOString(), dataState: null,
     sessionClose: lage.displaySession ? lage.displaySession.close : null,
     eodAsOf: basis ? basis.asOf : null, sessionDate: null, asOf: null, asOfLocal: null,
-    rule: "Neu gerechnet aus 5-Minuten-Kursen (Tiingo IEX, verzoegert) gegen die Basis vom Schluss der Vorsitzung. " +
+    rule: "Neu gerechnet aus 5-Minuten-Kursen (IEX, verzoegert) gegen die Basis vom Schluss der Vorsitzung. " +
           "Intraday kein Schlusshoch, kein Ausbruch, kein Volumen; unbestaetigt bis zum Handelsschluss. " +
           "Nach dem Abendlauf gilt wieder die Auswahl aus den Schlusskursen.",
     coverage: { basis: basis ? basis.stocks.length : 0, withSnapshot: 0, stale: 0, missing: 0 },

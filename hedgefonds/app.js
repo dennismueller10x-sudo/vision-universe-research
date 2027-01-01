@@ -630,7 +630,7 @@
       ["Datenstand", esc(d.latestPeriodLabel || "") + (d.latestPeriodLabel ? " · " : "") + "zuletzt geprüft " + dateDE(d.generatedAt) + (errs ? " · " + errs + " Fonds derzeit nicht abrufbar" : "") + "."],
       ["Was 13F zeigt", "Nur US-Aktien, ETFs und börsennotierte Optionen zum Quartalsende, veröffentlicht bis zu 45 Tage später. Keine Short-Positionen, Anleihen oder ausländischen Aktien."],
       ["Käufe & Verkäufe", "Aus dem Vergleich zweier Quartale abgeleitet; Handelszeitpunkt und -preis sind nicht bekannt. Volumen = Stückzahländerung × Kurs zum Quartalsende, daher geschätzt. Put/Call-Positionen stehen mit dem Wert des Basiswerts."],
-      ["Zuordnung", "Ticker: OpenFIGI. Porträts: Wikimedia Commons, Urheber und Lizenz in der Detailansicht des Fonds. Fondsnamen gekürzt (ohne Rechtsform); der Name laut SEC steht in der Meldung."]
+      ["Zuordnung", "Porträts: Wikimedia Commons, Urheber und Lizenz in der Detailansicht des Fonds. Fondsnamen gekürzt (ohne Rechtsform); der Name laut SEC steht in der Meldung."]
     ].concat(extra || []), lead || "Was große Fonds gemeldet haben (13F, Angabe Dritter).");
   }
   function backLink(href, label) {
@@ -744,7 +744,7 @@
     ["Grundlage", "Quartalsmeldungen der Investoren (Form 13F-HR)."],
     ["Was 13F zeigt", "Nur US-Aktien, ETFs und börsennotierte Optionen zum Quartalsende, veröffentlicht bis zu 45 Tage später. Keine Short-Positionen, Anleihen oder ausländischen Aktien."],
     ["Käufe & Verkäufe", "Aus dem Vergleich zweier Quartale abgeleitet; Handelszeitpunkt und -preis sind nicht bekannt. Volumen = Stückzahländerung × Kurs zum Quartalsende, daher geschätzt. Put/Call-Positionen stehen mit dem Wert des Basiswerts."],
-    ["Zuordnung", "Ticker: OpenFIGI. Porträts: Wikimedia Commons, Urheber und Lizenz in der Detailansicht des Fonds. Fondsnamen gekürzt (ohne Rechtsform); der Name laut SEC steht in der Meldung."]
+    ["Zuordnung", "Porträts: Wikimedia Commons, Urheber und Lizenz in der Detailansicht des Fonds. Fondsnamen gekürzt (ohne Rechtsform); der Name laut SEC steht in der Meldung."]
   ];
   function openHinweise() {
     var d = S.data, errs = (d.errors || []).length;

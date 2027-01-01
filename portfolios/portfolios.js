@@ -8,7 +8,7 @@
    und keine Depot-Wertentwicklung nach. Eine Depot-Wertentwicklung erscheint nur, wenn der
    Export sie selbst führt (Quant: nav mit performance.state = PUBLISHED; KI: nav). Je Position
    steht die Veränderung seit Aufnahme (Schluss laut Export gegen Aufnahmekurs), wie auf
-   /quant/musterdepots/ und im Supertrader-Reiter. Rückgerechnete Werte zeigt nur „Bericht plus Kurs“ (portfolios/bericht-kurs.js,
+   /quant/musterdepots/ und im Supertrader-Reiter. Rückgerechnete Werte zeigt nur „Bilanz-Depot“ (portfolios/bericht-kurs.js,
    Owner-Freigabe 28.12.2026), mit allen Pflichtangaben.
 
      /portfolios/                     alle Depots als Kacheln
@@ -46,7 +46,7 @@
   };
   var BK = root.VUBerichtKurs || (typeof require === "function" ? require("./bericht-kurs.js") : null);
   var GROUPS = [
-    { id: "bericht", label: "Bericht", title: "Bericht plus Kurs", lead: "Starke Geschäftsberichte, die der Kurs bestätigt. Einmal im Monat nach fester Regel." },
+    { id: "bericht", label: "Bilanz", title: "Bilanz-Depot", lead: "Starke Geschäftsberichte, die der Kurs bestätigt. Einmal im Monat nach fester Regel." },
     { id: "supertrader", label: "Supertrader", title: "Supertrader-Musterdepots", lead: "Methoden bekannter Trader, streng nach Regel gerechnet, mit Aufnahme und Ungültig-Marke je Position." },
     { id: "quant", label: "Quant", title: "Quant-Musterdepots", lead: "Fünf Faktor-Profile, einmal im Monat nach Regel umgeschichtet." },
     { id: "ki", label: "KI", title: "KI-Depots", lead: "Zwei Depots, die eine KI nach fester Regel zusammenstellt, mit Begründung je Titel." }
@@ -543,7 +543,7 @@
     var asOf = maxDate(mine.map(function (d) { return d.asOf; }));
     /* Kopfkachel (Prototyp: Dachzeile mit Pille, große Zahl, h1 34 px, Zeile darunter, Balken mit Legende). */
     var hero = '<section class="pfp-px" aria-label="Überblick"><div class="pfp-tile pfp-hero"><div class="pfp-fl pfp-sb pfp-g8"><span class="pfp-eb">' + esc((g ? g.title : "Musterdepots") + (asOf ? " · Stand " + dmy(asOf) : "")) + "</span>" + pill("Rechenmodell", "pfp-pill--sm pfp-pill--ol") + "</div>" +
-      '<div class="pfp-fl pfp-g12 pfp-mt12 pfp-big"><b class="pfp-num">' + mine.length + '</b><span class="pfp-sm pfp-mut pfp-b7">' + (mine.length === 1 ? "Musterdepot" : "Musterdepots") + ",<br>ohne echtes Geld</span></div>" +
+      (g && !mine.length ? "" : '<div class="pfp-fl pfp-g12 pfp-mt12 pfp-big"><b class="pfp-num">' + mine.length + '</b><span class="pfp-sm pfp-mut pfp-b7">' + (mine.length === 1 ? "Musterdepot" : "Musterdepots") + ",<br>ohne echtes Geld</span></div>") +
       '<h1 class="pfp-h1">' + (g ? esc(g.title) : "Was die Regeln gerade halten") + '</h1><p class="pfp-sm pfp-sec">' + (g ? esc(g.lead) : "Jedes Musterdepot nimmt Aktien streng nach seiner Methode auf und gibt sie ab, ohne echtes Geld.") + "</p>" +
       (g ? "" : heroCounts(all)) +
       heroPerf(mine, g) + "</div></section>";
@@ -552,8 +552,8 @@
     var body = groups.map(function (x) {
       var list = all.filter(function (d) { return d.group === x.id; });
       if (!list.length && !g && x.id === "bericht") return "";
-      if (!list.length) return sh(x.label, { hid: "pf-g-" + x.id }) + '<div class="pfp-px">' + U.blank("Diese Depots sind gerade nicht verfügbar.", { verdict: false }) + "</div>";
-      if (x.id === "bericht") return sh("Neu: Bericht plus Kurs", { hid: "pf-g-bericht", href: "#/bericht", link: "Öffnen" }) + BK.teaser(list[0].doc, { esc: esc });
+      if (!list.length) return sh(x.label, { hid: "pf-g-" + x.id }) + '<div class="pfp-px">' + U.blank("Das Laden hat gerade nicht geklappt. Die Seite versucht es von selbst noch einmal.", { verdict: false }) + "</div>";
+      if (x.id === "bericht") return sh("Neu: Bilanz-Depot", { hid: "pf-g-bericht", href: "#/bericht", link: "Öffnen" }) + BK.teaser(list[0].doc, { esc: esc });
       /* Block „Musterdepots“ aus #supertrader: eine Kachel mit den Plätzen je Depot; Tipp öffnet das Fenster der Gruppe. */
       var seats = '<div class="pfp-px"><button type="button" class="pfp-tile pfp-tap pfp-dep" aria-haspopup="dialog" data-pf-pop="pf-t-g-' + x.id + '" data-pf-pop-title="' + esc(x.title) + '" aria-label="' + esc(x.title + ": belegte Plätze je Depot öffnen") + '">' + list.map(function (d) { return depRow(d, false); }).join("") + "</button></div>" + groupSheet(x, list);
       if (g) return sh("Plätze je Depot", { hid: "pf-g-" + x.id, right: "Rechenmodell" }) + seats + sh(list.length === 1 ? "Das Depot" : "Alle " + list.length + " Depots") + '<div class="pfp-px pfp-stack">' + list.map(card).join("") + "</div>";
@@ -581,6 +581,14 @@
   }
   /* ---------------------------------------------------------------- Laden */
   function getJSON(path) { return root.fetch(path, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); }); }
+  function warten(ms) { return new Promise(function (ok) { root.setTimeout(ok, ms); }); }
+  /* Während einer Auslieferung fehlt eine Datei manchmal für einen Moment (Befund 29.12.2026): sofort noch einmal, danach im Hintergrund weiter. */
+  function holen(path) { return getJSON(path).catch(function () { return warten(800).then(function () { return getJSON(path); }); }); }
+  /* Dasselbe für die Darstellung des Bilanz-Depots: fehlt das Skript, wird es nachgeladen. */
+  function darstellung() {
+    if (BK) return Promise.resolve();
+    return new Promise(function (ok) { var s = root.document.createElement("script"); s.src = "/portfolios/bericht-kurs.js"; s.onload = s.onerror = function () { BK = root.VUBerichtKurs || null; ok(); }; root.document.head.appendChild(s); });
+  }
   function getGz(path) {
     return root.fetch(path, { cache: "no-cache" }).then(function (r) { if (!r.ok || typeof root.DecompressionStream !== "function") throw new Error("GZ"); return new root.Response(r.body.pipeThrough(new root.DecompressionStream("gzip"))).json(); });
   }
@@ -650,9 +658,19 @@
       var h = main.querySelector("h1"); doc.title = (h && parseRoute(root.location.hash).id ? h.textContent + " – " : "") + "Portfolios · Vision Universe®";
       if (focus) { main.focus({ preventScroll: true }); root.scrollTo(0, 0); }
     }
+    /* Was beim Öffnen fehlte, wird still nachgeholt; die Seite füllt sich dann von selbst. */
+    function nachladen(src, pausen) {
+      var fehlt = keys.filter(function (k) { return !src[k]; });
+      if ((!fehlt.length && BK) || !pausen.length) return;
+      warten(pausen[0]).then(function () { return Promise.all(fehlt.map(function (k) { return getJSON(SRC[k]).then(function (d) { src[k] = d; }, function () {}); }).concat(darstellung())); }).then(function () {
+        if (keys.some(function (k) { return src[k] && fehlt.indexOf(k) >= 0; }) || (BK && src.bericht && !all.some(function (d) { return d.group === "bericht"; }))) { all = collect(src); CURRENT = all; show(false); datenstand(all); }
+        nachladen(src, pausen.slice(1));
+      });
+    }
     var keys = ["stPortfolio", "stTrend", "stHouse", "stRegistry", "quant", "ki", "bericht"];
-    Promise.all(keys.map(function (k) { return getJSON(SRC[k]).catch(function () { return null; }); })).then(function (r) {
+    Promise.all(keys.map(function (k) { return holen(SRC[k]).catch(function () { return null; }); }).concat(darstellung())).then(function (r) {
       var src = {}; keys.forEach(function (k, i) { src[k] = r[i]; });
+      nachladen(src, [2500, 6000, 15000, 30000]);
       all = collect(src); CURRENT = all;
       if (!all.some(function (d) { return !d.pending; })) throw new Error("EMPTY");
       show(false);

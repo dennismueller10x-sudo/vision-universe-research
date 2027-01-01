@@ -1,0 +1,3 @@
+const read = path => readFileSync(join(root, path), 'utf8');
+const json = path => JSON.parse(read(path));
+const m = json('/discover/data/meta.json');

@@ -202,7 +202,7 @@
   function risk(sig, cfg, name) {
     var v = cfg.vol20, dd = cfg.drawdown;
     var wer = cfg.benchmarkLabel || name || "des Trackers";
-    var reihe = cfg.series && cfg.series.source === "tiingo-equity" ? " – Tiingo, split-bereinigter Schlusskurs ohne Ausschüttungen; ETF-Kurs, kein Indexstand" : "";
+    var reihe = cfg.series && cfg.series.source === "tiingo-equity" ? " – split-bereinigter Schlusskurs ohne Ausschüttungen; ETF-Kurs, kein Indexstand" : "";
     var meth = "Schwankung: annualisierte Standardabweichung der täglichen Log-Renditen von " + wer + reihe + " – über 20 Handelstage, verglichen mit " +
       "der Verteilung desselben Trackers seit " + v.calibratedFrom + " (" + v.samples + " Beobachtungen). Erhöht ab dem " + v.elevatedPercentile + ". Perzentil (" + fmt(v.elevated, 1) +
       " %), hoch ab dem " + v.highPercentile + ". Perzentil (" + fmt(v.high, 1) + " %). Rückgang vom 52-Wochen-Hoch: erhöht ab " + fmt(dd.elevated, 0) +

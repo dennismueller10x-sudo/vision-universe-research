@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
-import { letzterSchluss, alter, grenze, ehrlichesEnde, kennzahl, MIN_ANTEIL, AKTUELL_TAGE } from "../../../scripts/vorsorge/lib/frische.mjs";
+import { letzterSchluss, alter, grenze, ehrlichesEnde, kennzahl, bestandKennzahl, istGeschlossen, MIN_ANTEIL, AKTUELL_TAGE } from "../../../scripts/vorsorge/lib/frische.mjs";
 import { abrufPlan, nurSchluss, verbraucht, LS_TAGESBUDGET } from "../../../scripts/vorsorge/lsx-prices.mjs";
 import { anfuegen, fortsetzen, frischeAnbieter } from "../../../scripts/vorsorge/etf-nav-tag.mjs";
 import { makeHttp } from "../../../scripts/vorsorge/lib/issuers.mjs";
@@ -123,4 +123,28 @@ test("FR-9 · Ablauf: werktags nach Schluss, ein Runner fuer die LS, Alarm haeng
   assert.equal(standText("2026-12-10", { grenze: "2026-12-18" }), ". Kein aktueller Kurs, letzter Stand 10.12.2026");
   assert.equal(standText(null, null), "");
   assert.match(ui, /srcTxt \+= W\.standText\(d\.pstand, L\.meta\.frische\)/);
+});
+
+test("FR-10 · Positionslisten: Alter, fehlendes Datum und stehender Anbieter loesen den Alarm aus", () => {
+  const l = (e, n, stand) => Array.from({ length: n }, () => ({ e, stand }));
+  const gut = bestandKennzahl([...l("ishares", 90, "2026-12-28"), ...l("hsbc", 5, "2026-12-09")], "2026-12-30");
+  assert.equal(gut.frisch, 90); assert.deepEqual(gut.stehend, []); assert.equal(gut.alt.hsbc.neuester, "2026-12-09");
+  const steht = bestandKennzahl([...l("ishares", 300, "2026-12-28"), ...l("spdr", 12, null)], "2026-12-30");
+  assert.equal(steht.ohneDatum, 12); assert.deepEqual(steht.stehend, ["spdr"]);
+  const liste = { frische: kennzahl([{ ps: "nav", vz: 1, st: "2026-12-29" }], "2026-12-29"), anzahl: { mitWertentwicklung: 1, mitBestaenden: 100 } };
+  assert.equal(urteil({ ...liste, bestaende: gut }).alarm, false);
+  const u = urteil({ ...liste, bestaende: steht });
+  assert.equal(u.alarmBestaende, true); assert.equal(u.alarmKurse, false); assert.match(u.text, /Stehende Anbieter: spdr/);
+  assert.equal(urteil({ ...liste, bestaende: { ...gut, anteil: 0.89 } }).alarm, true);
+  assert.equal(urteil({ ...liste, bestaende: gut }, { anzahl: { mitWertentwicklung: 1, mitBestaenden: 120 } }).geschrumpft, true, "Positionen verloren");
+});
+
+test("FR-11 · geschlossene Fonds: ohne Handelsplatz und ohne Kurs, Laufzeit-ETF nach Endmonat; duenn gehandelte bleiben", () => {
+  const g = (o) => istGeschlossen({ st: "2026-12-07", n: "X", ...o }, "2026-12-30");
+  assert.equal(g({ st: "2026-11-27" }), true, "BNP Easy Quality Europe");
+  assert.equal(g({ st: "2026-12-28" }), false, "aktueller Kurs");
+  assert.equal(g({ tr: true, n: "iShares S&P 500 3% Capped UCITS ETF" }), false);
+  assert.equal(g({ tr: true, st: "2026-12-12", n: "iShares iBonds Dec 2026 Term E ETFS" }), true);
+  assert.equal(g({ tr: true, st: "2026-12-07", n: "iShares iBonds Dec 2028 Term $ Corp" }), false);
+  assert.equal(g({ st: null }), false);
 });
