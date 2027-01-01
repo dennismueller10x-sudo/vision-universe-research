@@ -43,13 +43,13 @@ const nextMonth = d => { const y = Number(d.slice(0, 4)), m = Number(d.slice(5, 
 
 // Ertrag von Woche e bis e2. Delistung: letzter Schluss × Endwertannahme (portfolio-backtest DEFAULTS). Ein Sprung auf das
 // Fünffache in einer Woche (DQ-K5, meist unbereinigter Reverse-Split) wird nicht gutgeschrieben, ein Absturz zählt voll.
-function periodReturn(s, e, e2, lastObs) {
+function periodReturn(s, e, e2, lastObs, jump = JUMP) {
   const a = s.adj;
   if (!(a[e] > 0)) return 0; // zur Ausführung kein Kurs: nicht gekauft, bleibt Geld
   const term = s.terminal && s.terminal.lastIdx < e2 ? s.terminal.lastIdx : lastObs < e2 ? lastObs : null;
   const end = term === null ? e2 : term;
   let prev = a[e], v = a[e], skip = 1;
-  for (let t = e + 1; t <= end; t++) { if (!(a[t] > 0)) continue; if (a[t] / prev >= JUMP) skip *= a[t] / prev; prev = a[t]; v = a[t]; }
+  for (let t = e + 1; t <= end; t++) { if (!(a[t] > 0)) continue; if (a[t] / prev >= jump) skip *= a[t] / prev; prev = a[t]; v = a[t]; }
   const g = v / a[e] / skip;
   const rec = term === null ? 1 : BT.DEFAULTS.terminalRecovery[s.terminal && s.terminal.lastIdx === term ? s.terminal.kind : 'SERIES_END'];
   return g * rec - 1;
@@ -83,11 +83,11 @@ function prepare(panel) {
     return { first, last, jumps, seen: -99, bundle: cleanBundle(s.bundle) }; });
 }
 // Handelbare Titel der Woche d, nach Börsenwert, mit Querschnittsrängen. Liest nur Kurse bis d und Meldungen vor d.
-function snapshot(panel, meta, d, counts) {
+function snapshot(panel, meta, d, counts, minWeeks = HISTORY_WEEKS) {
   const cal = panel.calendar, secs = panel.securities, std = C.standardOf({}), date = cal[d], asOf = new Date(Date.parse(date) - 86400000).toISOString().slice(0, 10), rows = [];
   secs.forEach((s, i) => {
     const m = meta[i];
-    if (!m.bundle || ADR_UNITS.has(s.id) || NOT_EQUITY.has(s.id) || !(s.adj[d] > 0) || !(s.raw[d] > 0) || d - m.first < HISTORY_WEEKS || (s.terminal && s.terminal.lastIdx < d)) return;
+    if (!m.bundle || ADR_UNITS.has(s.id) || NOT_EQUITY.has(s.id) || !(s.adj[d] > 0) || !(s.raw[d] > 0) || d - m.first < minWeeks || (s.terminal && s.terminal.lastIdx < d)) return;
     const filed = PIT.visibleAnnual(m.bundle, 'shares_outstanding', asOf)[0];
     if (!filed) { counts.noMarketCap++; return; }
     const ff = F.fundamentalFactors(m.bundle, date, s.raw[d] * splitSince(s, cal, filed[4], d));
@@ -117,9 +117,9 @@ function build(panel, opt) {
   const titleOf = i => { if (!ids.has(i)) { ids.set(i, titles.length); const t = opt.tickerOf(secs[i].id); titles.push([t && !secs[i].terminal ? t : null, secs[i].terminal || meta[i].last < cal.length - 3 ? 1 : 0]); } return ids.get(i); };
   const enc = r => { const x = Math.round((1 + r) * Lab.SCALE); if (x > Lab.OPEN - 1) { counts.clipped++; return Lab.OPEN - 1; } return Math.max(0, x); };
   ends.forEach((e, k) => {
-    const d = e - 1, date = cal[d], e2 = ends[k + 1], open = e2 === undefined, { uniq, pct } = snapshot(panel, meta, d, counts);
+    const d = e - 1, date = cal[d], e2 = ends[k + 1], open = e2 === undefined, { uniq, pct } = snapshot(panel, meta, d, counts, opt.minWeeks);
     const at = col.title.length, now = new Set();
-    const push = (i, hs, get) => { col.title.push(titleOf(i)); col.ret.push(open ? Lab.OPEN : enc(periodReturn(secs[i], e, e2, meta[i].last))); col.spread.push(Math.min(255, hs)); for (const f of FACTORS) { const v = get(f); col.factor[f].push(v === null ? Lab.MISSING : Math.round(v * Lab.RANK)); } };
+    const push = (i, hs, get) => { col.title.push(titleOf(i)); col.ret.push(open ? Lab.OPEN : enc(periodReturn(secs[i], e, e2, meta[i].last, opt.jump))); col.spread.push(Math.min(255, hs)); for (const f of FACTORS) { const v = get(f); col.factor[f].push(v === null ? Lab.MISSING : Math.round(v * Lab.RANK)); } };
     uniq.forEach((r, j) => { now.add(r.i); push(r.i, r.hs, f => pct[f][j]); });
     secs.forEach((s, i) => { const m = meta[i]; if (now.has(i) || k - m.seen >= HOLD_MONTHS || m.seen < 0) return; if (m.last < e || (s.terminal && s.terminal.lastIdx < e) || !(s.adj[e] > 0)) return; push(i, 50, () => null); });
     now.forEach(i => { meta[i].seen = k; }); sets.push([d, now]);
@@ -181,11 +181,14 @@ function main() {
   // `referenzGleicheRegeln` rechnet sie auf der Auswahl des Labors und ohne Branchengrenze: dann bleibt fast nur der
   // Takt (4 Wochen statt Monat). Wie viel der ausmacht, zeigen vier um je eine Woche versetzte Starts [Ertrag, Rückgang].
   if (a.check) {
+    // Zwei Regeln des Labors, die die Referenz nicht kennt, je einzeln zurückgenommen: Mindesthistorie (52 statt 104 Wochen) und Sprungschutz.
+    const tk = id => (listed.get(id) || {}).s || null, alt = o => { const b = build(panel, { window: a.window, tickerOf: tk, ...o }); return Lab.decode(Lab.encode(b.head, b.cols)); };
+    const variants = [['labor104Wochen', alt({ minWeeks: BT.DEFAULTS.riskWindowWeeks })], ['laborOhneSprungschutz', alt({ jump: Infinity })], ['laborBeides', alt({ minWeeks: BT.DEFAULTS.riskWindowWeeks, jump: Infinity })]];
     const p = Lab.decode(raw), from = periods[0].from, to = periods.at(-1).from, x = v => Number((100 * v).toFixed(1)), same = sameRules(panel, sets, meta);
     for (const f of a.check.split(',')) {
-      const own = o => { const s = Lab.summarize(Lab.run(p, { weights: { [f]: 1 }, n: 25, every: 1, universe: MAX_UNIVERSE, ...o })); return { cagr: x(s.portfolio.cagr), maxDrawdown: x(s.portfolio.maxDrawdown), benchmark: x(s.benchmark.cagr), equal: x(s.equal.cagr) }; };
+      const own = (o, q = p) => { const s = Lab.summarize(Lab.run(q, { weights: { [f]: 1 }, n: 25, every: 1, universe: MAX_UNIVERSE, ...o })); return { cagr: x(s.portfolio.cagr), maxDrawdown: x(s.portfolio.maxDrawdown), benchmark: x(s.benchmark.cagr), equal: x(s.equal.cagr) }; };
       const ref = q => { const r = BT.runModelPortfolio(q.panel, { profileId: 'check-' + f, profileFamilies: [f], weighting: 'EQUAL', window: [from, to], ...q.cfg }), m = r.metrics && (r.metrics.portfolio || r.metrics) || {}; return { state: r.state, cagr: m.cagr === undefined ? null : x(m.cagr), maxDrawdown: m.maxDrawdown === undefined ? null : x(m.maxDrawdown) }; };
-      console.log('GEGENPROBE ' + f + ' ' + JSON.stringify({ labor: own({}), ohneDelistete: own({ survivorsOnly: true }), referenz: ref({ panel }), referenzGleicheRegeln: [0, 1, 2, 3].map(k => ref({ panel: same, cfg: { standard: { maxSectorWeight: 1 }, window: [new Date(Date.parse(from) + 7 * 86400000 * k).toISOString().slice(0, 10), to] } })).map(r => [r.cagr, r.maxDrawdown]) }));
+      console.log('GEGENPROBE ' + f + ' ' + JSON.stringify({ labor: own({}), ohneDelistete: own({ survivorsOnly: true }), ...Object.fromEntries(variants.map(([n, q]) => [n, own({}, q)])), referenz: ref({ panel }), referenzGleicheRegeln: [0, 1, 2, 3].map(k => ref({ panel: same, cfg: { standard: { maxSectorWeight: 1 }, window: [new Date(Date.parse(from) + 7 * 86400000 * k).toISOString().slice(0, 10), to] } })).map(r => [r.cagr, r.maxDrawdown]) }));
     }
   }
 }
