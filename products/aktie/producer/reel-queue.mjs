@@ -94,6 +94,18 @@ export function plan(n = 150, opts = {}) {
   return { aufraeumen: weg, recherche: rest.slice(0, n), offen: rest.length };
 }
 
+/* Dateien ohne „Warum?“ (Owner 23.12.2026), größter Börsenwert zuerst. Kein Grund für „veraltet“: der Wochenlauf trägt das Feld mit
+   dem nächsten Bericht nach; diese Liste ist für einen zusätzlichen Lauf, der die großen Werte vorzieht. */
+export function ohneWarum({ stocks = STOCKS, done = DONE } = {}) {
+  const rows = [];
+  for (const f of readdirSync(done)) {
+    if (!f.endsWith(".json") || f === "index.json" || !existsSync(join(stocks, f))) continue;
+    const c = JSON.parse(readFileSync(join(done, f), "utf8"));
+    if (!c.warum && !c.warumOffen) rows.push({ ticker: f.slice(0, -5), datenstand: c.datenstand || null, marketCap: mcap(JSON.parse(readFileSync(join(stocks, f), "utf8"))) });
+  }
+  return rows.sort((a, b) => b.marketCap - a.marketCap || a.ticker.localeCompare(b.ticker));
+}
+
 /* Europa (Owner 20.12.2026: deutsche und europäische Aktien „genau wie die US-Aktien“): Titel mit Geschäftszahlen aus Fiscal.ai
    (discover/data/europe/fundamentals) bekommen das datengetriebene Geschäftszahlen-Reel (studio/reels/tools/stock_storyboard.mjs,
    Vorlage aktie-geschaeftszahlen, in Euro). Reihenfolge wie bei den US-Aktien: größter Börsenwert zuerst. bereit = Storyboard ohne
@@ -117,6 +129,10 @@ if (MAIN && process.argv.includes("--europa")) {
     console.log(all.length + " Europa-Aktien mit Geschäftszahlen, " + bereit.length + " bereit für das Geschäftszahlen-Reel (in Euro). Die nächsten " + n + ":");
     for (const r of all.slice(0, n)) console.log(r.ticker.padEnd(10) + r.name + (r.indexes.length ? " (" + r.indexes[0] + ")" : "") + ", " + (r.marketCap ? (r.marketCap / 1e9).toFixed(1).replace(".", ",") + " Mrd." : "ohne Börsenwert") + (r.bereit ? "" : " – fehlt: " + r.fehlt.join(", ")));
   }
+} else if (MAIN && process.argv.includes("--ohne-warum")) {
+  const n = ARG("--n", 20), all = ohneWarum();
+  if (process.argv.includes("--json")) console.log(JSON.stringify({ offen: all.length, naechste: all.slice(0, n) }, null, 1));
+  else { console.log(all.length + " Inhaltsdateien ohne „Warum?“. Die nächsten " + n + ":"); for (const r of all.slice(0, n)) console.log(r.ticker.padEnd(7) + "Datenstand " + r.datenstand + ", " + mrd(r.marketCap)); }
 } else if (MAIN && process.argv.includes("--plan")) {
   const p = plan(ARG("--n", 150));
   if (process.argv.includes("--json")) console.log(JSON.stringify(p, null, 1));

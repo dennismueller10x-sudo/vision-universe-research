@@ -128,6 +128,8 @@
         : '<svg width="120" height="54" aria-hidden="true"><path class="ak-ew-none" d="M4 44 28 20 44 32 70 8 86 24 116 14" fill="none" stroke-width="2.2" stroke-dasharray="4 5" stroke-linejoin="round"/></svg>'));
     var an = analystTile(v);
     if (an) t.push(an);
+    /* Die Frage „Warum …?“ steht als Zeile direkt unter der Kachel „Aktienanalyse“ (volle Breite nach der ersten Kachelreihe). */
+    if (analyseReady()) t.splice(Math.min(2, t.length), 0, warumZeile(reelOf(state)));
     return t.join("");
   }
   function moduleCount(v) { return Object.keys(v.modules).length + (analyseReady() ? 1 : 0) + (v.shortData ? 1 : 0) + (analystOn(v) ? 1 : 0); }
@@ -332,6 +334,11 @@
      Das Unternehmens-Reel (aktie/reel.js, Owner 06.12.2026): Szenen aus der Aktiendatei, vertieft durch die recherchierte
      Inhaltsdatei aktie/reel-content/<T>.json, wenn es sie gibt (Verzeichnis: reel-content/index.json). */
   var R = root.VUReel;
+  /* „Warum …?“ (Owner 23.12.2026): kleine Zeile unter dem Reel mit der ersten Frage der Szene „Warum?“; ein Tipp öffnet das Reel dort. */
+  function warumZeile(reel) {
+    var w = reel && reel.scenes.filter(function (s) { return s.kind === "warum"; })[0];
+    return w ? '<button type="button" class="ak-warum k-tap" data-ak-reel="warum" aria-haspopup="dialog"><span class="ak-warum-ic" aria-hidden="true">' + R.svg(w.items[0].icon, 18) + '</span><span class="ak-warum-t"><b>' + esc(w.items[0].frage) + "</b><small>Zahlen bis " + esc(w.bis) + " · Antwort im Reel</small></span><span aria-hidden=\"true\">›</span></button>" : "";
+  }
   function reelOf(st) { return R && st && st.src && st.src.detail ? R.compose(st.src.detail, st.reelContent || null, null, st.reelKurse || null) : null; }
   /* Kurs-Szenen im Reel (Owner 24.12.2026): Wochenschlüsse seit Beginn (discover-series-long) und die jüngeren Tagesschlüsse
      dahinter, wie der Max-Bereich des Kurscharts; Europa: die Euro-Reihe der Seite. Fehlt die Reihe, bleibt das Reel ohne sie. */
@@ -368,7 +375,7 @@
     try { var ref = new URL(doc.referrer); return ref.origin === root.location.origin && ref.pathname !== root.location.pathname; } catch (err) { return false; }
   })();
   var reelRef = null;
-  function openReel() {
+  function openReel(szene) {
     var st = state, reel = reelOf(st), H = root.history, r0 = euRoute() || routeOfHash();
     if (!reel) return null;
     if (reelRef && reelRef.el.isConnected) return reelRef;
@@ -378,7 +385,8 @@
     /* Owner 19.12.2026: Kam man direkt aus einer anderen Seite ins Reel (z. B. „Reel des Tages“ in Discover), führt das X
        dorthin zurück, nicht auf die Aktienseite. Danach (Reel von der Aktienseite aus geöffnet) bleibt man auf der Seite. */
     var back = cameForReel; cameForReel = false;
-    return reelRef = R.open(reel, { onClose: function () {
+    var ab = szene ? reel.scenes.map(function (s) { return s.kind; }).indexOf(szene) : 0;
+    return reelRef = R.open(reel, { start: Math.max(0, ab), onClose: function () {
       if (back) { root.history.back(); return; }
       /* Nur die Reel-Adresse kürzen; aus der Aktienanalyse geöffnet, bleibt …/analyse stehen. */
       if (H && H.state && H.state.akSheet) H.back(); else if ((euRoute() || routeOfHash() || {}).mod === "reel") clearContext(st.ticker);
@@ -438,7 +446,7 @@
       '<span class="ak-an-kick">Reel</span>' +
       '<span class="ak-an-ic" aria-hidden="true">' + icons.map(function (ic, k) { return '<span class="ak-an-i' + k + '">' + R.svg(ic, 28) + "</span>"; }).join("") + "</span>" +
       '<span class="ak-an-ht" style="font-size:' + size + 'px">' + title + "</span>" +
-      '<span class="ak-an-play"><span class="ak-an-pb"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z"/></svg></span><span><b>' + (sf ? "Die Antwort steht im Reel" : "Reel starten") + "</b><small>" + (n >= 8 ? "2 Min" : "1 Min") + " · " + n + " Szenen · mit Quiz" + (card ? " · ✓ gesammelt" : "") + "</small></span></span></button>";
+      '<span class="ak-an-play"><span class="ak-an-pb"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z"/></svg></span><span><b>' + (sf ? "Die Antwort steht im Reel" : "Reel starten") + "</b><small>" + (n >= 8 ? "2 Min" : "1 Min") + " · " + n + " Szenen · mit Quiz" + (card ? " · ✓ gesammelt" : "") + "</small></span></span></button>" + warumZeile(reel);
   }
   function anFacts(d) {
     var z = d && d.geschaeftszahlen;
@@ -830,7 +838,7 @@
     if (go) { e.preventDefault(); var to = doc.getElementById(go.getAttribute("data-ak-an-go")); if (to) to.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
     var n = e.target.closest("[data-ak-sheet],[data-ak-track],[data-ak-compare],[data-ak-reel],[data-ak-bericht],[data-ak-score],[data-ak-netz]");
     if (!n || !state || !state.view) return;
-    if (n.hasAttribute("data-ak-reel")) return openReel();
+    if (n.hasAttribute("data-ak-reel")) return openReel(n.getAttribute("data-ak-reel"));
     if (n.hasAttribute("data-ak-bericht")) return openReport();
     if (n.hasAttribute("data-ak-score")) return openScore();
     if (n.hasAttribute("data-ak-netz")) return openNetz();

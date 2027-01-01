@@ -1137,7 +1137,7 @@
       if (!host.isConnected) return null;
       var start = global.VUFundamental.Bench.parse(r.query); done();
       return global.VUFundamental.BenchView(host, start, { el: el, sheet: sheet, pickFirm: pickFirm, loadFirm: loadBenchFirm,
-        loadPlayer: function () { return once('player', function () { return Promise.all([global.VUReel ? null : loadScript('/aktie/reel.js?v=6'), loadStyle('/aktie/reel.css?v=5')]); }); } });
+        loadPlayer: function () { return once('player', function () { return Promise.all([global.VUReel ? null : loadScript('/aktie/reel.js?v=7'), loadStyle('/aktie/reel.css?v=7')]); }); } });
     }).catch(function () { if (host.isConnected) { put(host, notice('Der Chart-Baukasten lädt gerade nicht.'), reloadBtn(render)); done(); } });
   }
   function benchLink(t, extra) { return navEl('#/baukasten/chart' + (t ? '?f=' + encodeURIComponent(t) + '&k=' + (extra || 'revenue.b.k~pe.l') : ''), hudGlyph('income'), t ? 'Im Chart-Baukasten vergleichen' : 'Chart-Baukasten', t ? 'Andere Aktien, Kennzahlen und den Kurs dazunehmen' : 'Bis zu vier Aktien, Kennzahlen und Kurs in einem Chart, dazu eine Story'); }
