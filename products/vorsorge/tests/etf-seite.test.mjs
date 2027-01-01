@@ -90,3 +90,8 @@ test("ES-9 US-Vergleichsfonds: Seite nennt Herkunft und Stand und gibt die Liste
   assert.match(h, /US-Vergleichsfonds/); assert.match(h, /US-Börsenaufsicht SEC, Stand/); assert.match(h, /US-Fonds TEST \(WCLD\)/);
   assert.doesNotMatch(h, /Was in WisdomTree/);
 });
+
+test("ES-10 Fonds im Fonds: Hinweis auf die Nachbildung schon auf der Hauptseite", () => {
+  const x = ES.modell({ ...A, n: "Vanguard LifeStrategy 60% Equity UCITS ETF" }, { ...d(), hsrc: null, hart: "mix", htext: "Gezeigt ist der Inhalt dieser Bausteine" }, d(), L, F);
+  assert.match(sauber(alles(x)), /mit ähnlichen ETFs nachgebildet/);
+});
