@@ -108,6 +108,8 @@
 
   /* ----------------------------------------------------------------- Helfer */
   function isNum(v) { return typeof v === "number" && isFinite(v); }
+  /* Zahl, Mio./Mrd. und Einheit bleiben in einer Zeile. */
+  function fest(s) { return String(s).replace(/(\d) (?=(?:Mrd\.|Mio\.|%|[€$£]|Prozent))/g, "$1\u00a0").replace(/(Mrd\.|Mio\.) (?=[€$£])/g, "$1\u00a0"); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function num(v, digits) { return Number(v).toLocaleString("de-DE", { minimumFractionDigits: digits || 0, maximumFractionDigits: digits || 0 }).replace(/^-/, "−"); }
   /** 716924000000 → „717 Mrd. $“; kurze Form für große Zahlen im Bild. */
@@ -602,7 +604,7 @@
     },
     warum: function (s) {
       return "<div" + a(0, "vr-kick") + ">Warum? · Zahlen bis " + esc(s.bis) + '</div><p class="vr-a vr-big" style="--d:.1s;font-size:29px">Was hinter den Zahlen steckt</p>' + s.items.map(function (x, i) {
-        return '<div class="vr-a vr-li vr-li-static" style="--d:' + (0.3 + i * 0.25) + 's">' + circle(x.icon, "vr-ic-l") + "<span><b>" + esc(x.frage) + "</b><span>" + esc(x.antwort) + "</span></span></div>";
+        return '<div class="vr-a vr-li vr-li-static" style="--d:' + (0.3 + i * 0.25) + 's">' + circle(x.icon, "vr-ic-l") + "<span><b>" + esc(x.frage) + "</b><span>" + esc(fest(x.antwort)) + "</span></span></div>";
       }).join("") + '<p class="vr-xs">Gründe, wie die Firma sie selbst nennt.</p>';
     },
     zitat: function (s) {
