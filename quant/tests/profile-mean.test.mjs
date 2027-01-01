@@ -45,5 +45,5 @@ test("Quant-Rangliste: Schaubild nur mit veroeffentlichter Messung, Liste laedt 
   assert.match(src, /IntersectionObserver/);
   assert.match(src, /type: "search"/);
   assert.match(src, /U\.q\(bandsExplain\(b, label\)/);
-  assert.match(src, /Forschung, nicht zertifiziert/);
+  assert.match(src, /Rückrechnung, keine Prognose/);
 });

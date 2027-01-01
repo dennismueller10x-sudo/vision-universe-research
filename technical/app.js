@@ -1536,7 +1536,7 @@
         el("p", { class: "tc-ideen-note", text: note }),
         rows.length ? el("dl", { class: "tc-ideen-rows" }, [].concat.apply([], rows.map(function (r) { return [el("dt", { text: r[0] }), el("dd", { text: r[1] })]; }))) : null,
         el("a", { class: "vu-btn tc-ideen-go", href: "/technical/ideen/#/" + encodeURIComponent(T), text: "Ideen-Engine öffnen →" }),
-        el("p", { class: "tc-ideen-foot", text: "Laut Methode, Forschung, nicht zertifiziert. Keine Handlungsempfehlung." + (a.asOf ? " Stand " + M.dateDe(a.asOf) + "." : "") })]);
+        el("p", { class: "tc-ideen-foot", text: "Laut Methode. Regel-Ergebnis, keine Prognose. Keine Handlungsempfehlung." + (a.asOf ? " Stand " + M.dateDe(a.asOf) + "." : "") })]);
       host.hidden = false;
     }).catch(function () { /* ohne Aktienblatt bleibt die Karte weg */ });
     return host;
@@ -1774,7 +1774,7 @@
       el("p", { class: "tc-sheet-lead", text: lead }),
       el("div", { class: "tc-kt2" }, [el("div", { class: "tc-kt" }, [el("small", { text: "Erkannt" }), el("b", { class: "num", text: M.dateDe(since) })]),
         invText ? el("div", { class: "tc-kt" }, [el("small", { text: "Ungültig laut Regel" }), el("b", { class: "num", text: invText })]) : null]),
-      x ? research : null, ev && ev.published ? h(U.help("„Lagen vorn“: Anteil der Fälle, in denen die Aktie 20 Handelstage danach besser lief als der Durchschnitt. Forschung, nicht zertifiziert.")) : null,
+      x ? research : null, ev && ev.published ? h(U.help("„Lagen vorn“: Anteil der Fälle, in denen die Aktie 20 Handelstage danach besser lief als der Durchschnitt. Rückrechnung, keine Prognose.")) : null,
       mine.length ? el("div", { class: "tc-st" }, ["Verlauf bei " + who, el("span", { text: "12 Monate" })]) : null, mine.length ? timeline(mine) : null,
       rules,
       el("div", { class: "tc-actions2" }, [el("a", { class: "vu-btn", href: M.chartHref(X.T, "studio", x ? "f=" + encodeURIComponent(x.id) : null), onclick: closeSheets }, [h(U.glyph("line", 18)), "Im Chart Studio"]),
@@ -2292,7 +2292,7 @@
       held: "Lief danach im Mittel etwas besser als der Markt, statistisch belastbar, aber nur ein Marktjahr." };
     function muWindow() {
       var w = evidence && evidence.doc && evidence.doc.window;
-      return (w && w.from ? "Alle Aktien, Erkennungen " + M.dateDe(w.from) + " – " + M.dateDe(w.to) + ", " : "") + "Ergebnis nach 20 Handelstagen gegenüber allen Aktien am selben Tag. Forschung, nicht zertifiziert. Keine Aussage über die Zukunft.";
+      return (w && w.from ? "Alle Aktien, Erkennungen " + M.dateDe(w.from) + " – " + M.dateDe(w.to) + ", " : "") + "Ergebnis nach 20 Handelstagen gegenüber allen Aktien am selben Tag. Rückrechnung, keine Prognose. Keine Aussage über die Zukunft.";
     }
     function muCard(f) {
       var e = muEv(f), s = muStamp(f), rows = e ? [["Fälle", e.n.toLocaleString("de-DE")],
@@ -2676,7 +2676,7 @@
         st.turns && st.turns.length ? muTurnRows(st.turns) : null,
         st.rows && st.rows.length ? el("dl", { class: "tc-story-rows" }, [].concat.apply([], st.rows.map(function (r) { return [el("dt", { text: r[0] }), el("dd", { text: r[1] })]; }))) : null,
         st.end ? el("button", { type: "button", class: "vu-btn vu-btn--ink vu-btn--sm", text: "Fertig", onclick: endStory }) : null,
-        el("p", { class: "tc-note", text: "Laut Methode, Stand " + M.dateDe(String(S.dates[t]).slice(0, 10)) + ". Forschung, nicht zertifiziert; keine Vorhersage, keine Empfehlung." })]);
+        el("p", { class: "tc-note", text: "Laut Methode, Stand " + M.dateDe(String(S.dates[t]).slice(0, 10)) + ". Regel-Ergebnis, keine Prognose, keine Empfehlung." })]);
       storyCap.hidden = false;
       if (!story.paused && story.i < story.steps.length - 1) story.timer = global.setTimeout(function () { storyGo(story.i + 1); }, STORY_MS);
     }
@@ -3159,7 +3159,7 @@
           el("div", { class: "vu-box tc-hilft" }, rows.map(function (t) {
             return el("div", { class: "tc-kvrow" }, [el("span", {}, [el("b", { text: name(t) }), bar(t.hitRate * 100, { mark: 50, cls: "tc-bar--hit" }), el("small", { text: de(t.hitRate * 100, 1) + " % lagen vorn · " + t.n.toLocaleString("de-DE") + " Fälle · " + d.method.horizonBars + " Tage danach" })]), h(verdictOf(t))]);
           })),
-          h(U.help("„Lagen vorn“: Anteil der Fälle, in denen die Aktie " + d.method.horizonBars + " Handelstage danach besser lief als der Durchschnitt (bei fallenden Mustern: schlechter). Der Strich im Balken steht bei 50 %. Forschung, nicht zertifiziert.")),
+          h(U.help("„Lagen vorn“: Anteil der Fälle, in denen die Aktie " + d.method.horizonBars + " Handelstage danach besser lief als der Durchschnitt (bei fallenden Mustern: schlechter). Der Strich im Balken steht bei 50 %. Rückrechnung, keine Prognose.")),
           el("p", { class: "tc-note" }, [el("a", { class: "tc-link", href: "#/muster?reiter=regeln", text: "Alle " + d.types.length + " Muster mit Belegen und Regeln" })]));
       }
       kids.push(nextCard("Chart Studio", "#/chart", "Zonen, Trend und Befunde zu einer Aktie"), footNote(meta && meta.asOf));

@@ -16,7 +16,7 @@ Maschinenlesbar mit denselben Regeln: `assets/legal-notices.json`, Feld `wording
    ist ihre eigene Einstellung. „Passt zu dir“ oder „zu deinem Depot“ ist nicht erlaubt.
 3. **Keine Handelsanweisung.** Es gibt keine Einstiegs-, Stopp- oder Zielmarken als Handlungsvorschlag. Zonen
    erscheinen nur als „Zone laut Methode“ bzw. „Ungültig-Marke laut Methode“, nie als Kursziel oder Prognose.
-4. **Vergangenheit bleibt Vergangenheit.** Backtests heißen „Forschung, nicht zertifiziert“ und nennen Zeitraum, Kosten
+4. **Vergangenheit bleibt Vergangenheit.** Backtests heißen „Rückrechnung, keine Prognose“ (Tagesergebnisse einer Regel: „Regel-Ergebnis, keine Prognose“) und nennen Zeitraum, Kosten
    und Vergleich. Kein Futur bei Renditen.
 5. **Fremdes als fremd kennzeichnen.** „Kaufen/Halten/Verkaufen“ von Analysten nur mit „Angabe Dritter“ und Datum.
    Genannt wird das Analystenhaus (z. B. „Morgan Stanley“), nicht der Datenlieferant, über den die Angabe kommt
@@ -46,7 +46,7 @@ jeweils als Zone der Elliott-Methode ohne Zeitangabe und mit „keine Anlagebera
 Worte dieser Seite zurück. Restrisiko (Anlageempfehlung nach Art. 3 Abs. 1 Nr. 34/35 MAR, Anzeige nach § 86 WpHG):
 [EINORDNUNG.md](EINORDNUNG.md) §0. Sonst gilt die Tabelle unverändert, auch für die Elliott-Wochenkarten.
 
-**Ausnahme Technical „Ideen“ (Owner-Entscheidung 29.11.2026, Weg A):** Die Seite `technical/ideen/` nennt je Idee „Einstiegszone“, „Kursziel 1/2“ und „Absicherung“, jeweils „laut Methode“, ohne Zeitangabe, mit Quellen der Zone, der Bilanz der Lage (Forschung, nicht zertifiziert) und „keine Anlageberatung“; Restrisiko wie beim Elliott-Bild ([EINORDNUNG.md](EINORDNUNG.md) §0). Sie steht bis zur Freigabe der Engine nicht im Menü (Entwurf). Test: `technical/tests/technical-wording.test.mjs`.
+**Ausnahme Technical „Ideen“ (Owner-Entscheidung 29.11.2026, Weg A):** Die Seite `technical/ideen/` nennt je Idee „Einstiegszone“, „Kursziel 1/2“ und „Absicherung“, jeweils „laut Methode“, ohne Zeitangabe, mit Quellen der Zone, der Bilanz der Lage (Rückrechnung, keine Prognose) und „keine Anlageberatung“; Restrisiko wie beim Elliott-Bild ([EINORDNUNG.md](EINORDNUNG.md) §0). Sie steht bis zur Freigabe der Engine nicht im Menü (Entwurf). Test: `technical/tests/technical-wording.test.mjs`.
 
 ## Tabelle: nicht verwenden → stattdessen
 
@@ -77,7 +77,7 @@ Worte dieser Seite zurück. Restrisiko (Anlageempfehlung nach Art. 3 Abs. 1 Nr. 
 | „Gründe, (jetzt) Aktien zu kaufen“ (Reels) | Owner-Entscheidung 26.11.2026: in Reels erlaubt, wenn alle Gründe den Gesamtmarkt betreffen (Index, VIX, Saisonalität); nie zusammen mit einzelnen Aktien, und ein Gegenargument gehört dazu | Kaufaufforderung zu Einzelwerten wäre Anlageempfehlung (MAR) |
 
 **Erlaubt und erwünscht:** „keine Empfehlung“, „keine Anlageberatung“, „kein Kursziel“, „Rechenmodell“, „Musterdepot ohne
-echtes Geld“, „Forschung, nicht zertifiziert“, „Datenstand“, „Regelversion“, „erfüllt die Regel“.
+echtes Geld“, „Rückrechnung, keine Prognose“, „Regel-Ergebnis, keine Prognose“, „Datenstand“, „Regelversion“, „erfüllt die Regel“.
 
 **Unbedenklich als Fachbegriff:** Wenn „Kauf“ oder „Verkauf“ ein Ereignis Dritter beschreibt, ist das in Ordnung, z. B.
 „Insider-Kauf (Form 4)“, „Fonds hat verkauft (13F)“, „die Firma kauft eigene Aktien zurück“. Dasselbe gilt für

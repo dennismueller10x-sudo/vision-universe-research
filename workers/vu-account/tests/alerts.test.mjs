@@ -447,8 +447,8 @@ test('ALARME-12 Sammelmail-Aufbau: Pflicht-Hinweis wortgleich, Abmeldelink, Stic
   }
   assert.match(mail.text, /Tagesschluss 50,00 USD liegt unter deiner Schwelle 180,00 USD/);
   // Supertrader: nicht freigegebene Methoden tragen das Pflicht-Etikett (assets/legal-notices.json, labels.research).
-  assert.equal(notices.labels.research, 'Forschung, nicht zertifiziert');
-  assert.match(mail.text, /Erfüllt die Regel einer Methode · Forschung, nicht zertifiziert/);
+  assert.equal(notices.labels.research, 'Regel-Ergebnis, keine Prognose');
+  assert.match(mail.text, /Erfüllt die Regel einer Methode · Regel-Ergebnis, keine Prognose/);
   assert.equal(alertEventText(EV(1, {type: 'SUPERTRADER_SIGNAL', subtype: 'VALID_SIGNAL', evidence: {released: true}})), 'Erfüllt die Regel einer Methode');
   // Wortwahl (docs/legal/WORTWAHL.md, assets/legal-notices.json wording): ausserhalb des Pflicht-Hinweises, der „keine …empfehlung“ sagt.
   const own = (mail.subject + '\n' + mail.text).replace(ALERT_LEGAL_NOTICE, '');

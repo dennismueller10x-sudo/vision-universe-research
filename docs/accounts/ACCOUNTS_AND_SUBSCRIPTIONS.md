@@ -122,7 +122,7 @@ eigener Speicher: die Aktie steht in der Watchlist, ihr Eintrag hat `alerts.SUPE
 `SUPERTRADER_SIGNAL` im Konto. Der Push-Lauf (`src/push.mjs#stageNotices`) liest den veröffentlichten Kandidatenstand
 `supertrader/data/sf-candidates/index.json` (`changes`) und baut daraus Stufen-Meldungen (`src/st-notices.mjs`); `push_claim_daily`
 ordnet sie gemeldeten Aktien (jede Stufe, über `ticker_at_add`) und gefolgten Methoden („Regel erfüllt“, „Plan fertig“) zu, weiter
-höchstens eine Nachricht am Tag. Wortlaut nur nach Regel mit „Forschung, nicht zertifiziert“. **Eingebaut, aus bis zur Anwaltsprüfung**: Schalter
+höchstens eine Nachricht am Tag. Wortlaut nur nach Regel mit „Regel-Ergebnis, keine Prognose“. **Eingebaut, aus bis zur Anwaltsprüfung**: Schalter
 `VU_SUPERTRADER_ALERTS_ENABLED` (Worker) und `ST_ALERTS_UI` (Frontend), Migration nur vorbereitet in `supabase/prepared/supertrader_follows.sql`
 ([FREIGABEN.md](FREIGABEN.md), „Supertrader Folgen/Melden“).
 

@@ -140,7 +140,7 @@ async function main() {
   const statusText = (s) => STATUS_DE[s] || s;
   const metaZeile = (e) => `${e.intern ? "Fassung " + escape(e.intern) : "Fassung nicht angegeben"}${
       e.status ? " · Status: " + escape(statusText(e.status)) : ""}${
-      e.label && e.label !== e.name ? " · interner Name: " + escape(e.label) : ""}`;
+      e.label && e.label !== e.name ? " · interner Name: " + escape(e.label === "Forschung, nicht zertifiziert" ? "Rückrechnung, keine Prognose" : e.label) : ""}`;
   const karten = eintraege.map((e, i) => `
    <article class="contract vu-tap">
     <h2>${escape(e.name)}</h2>

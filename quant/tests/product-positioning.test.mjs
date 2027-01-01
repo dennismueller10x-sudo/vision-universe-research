@@ -63,7 +63,7 @@ test("App-Konzept 2 · Quant Heute: Reiter, Prototyp-Blöcke in Reihenfolge, dan
   /* Marktlage: Bogen und Lagewort aus market-regime-v1, Verlauf nur aus regime.history (veröffentlichte Beobachtungen), Fenster mit allen Maßen. */
   for (const s of ["qpGauge(above * 100, 260)", "regime.history", "pts.length >= 2", "qk2-regime-tpl", "U().bindPops(page)", "qk2-measure", "/quant/markt/",
     '"Bei deinen Aktien"', "qpWatchCard(ctx, c)", '"Heute im Markt"', "sm.newStrategyMatches", "sm.newHighs", "sm.riskRisingTickers", 'X.routes.radar(x[2])',
-    '"Deine Faktor-Landkarte"', '"Anlagestile"', 'qpSh("Screener"', "askF.every(", 'ctx.api.getBacktest("signal")', "Forschung, nicht zertifiziert",
+    '"Deine Faktor-Landkarte"', '"Anlagestile"', 'qpSh("Screener"', "askF.every(", 'ctx.api.getBacktest("signal")', "Rückrechnung, keine Prognose",
     "button\", { type: \"button\", class: \"vu-find qv3-search", '"Chartbild bei deinen Aktien"', '"Neu in einem Anlagestil"', '"Setup bestätigt"']) at(s);
   assert.ok(!/Empfehlung|Signal|Kursziel(?!\.)/.test(home.replace(/Keine Anlageempfehlung, keine Prognose, kein Kursziel|Keine Empfehlung/g, "")), "Wortwahl auf der Startseite");
   /* Zurückgestellt (Owner): Spiel/Quiz („Quant-Duell“) entfällt; keine Gesamtnote. */

@@ -9,11 +9,11 @@
 //   removed    -> STAGE_LEFT (keine Stufe mehr; die vorige Stufe nennt der Stand nicht)
 // Wer was bekommt, entscheidet die Datenbank (push_claim_daily): gemeldete Aktien jede Stufe, gefolgte Methoden nur
 // „Regel erfuellt“ und „Plan fertig“ erreicht. Der interne Code SUPERTRADER_SIGNAL bleibt intern; sichtbar sind nur die
-// Saetze aus noticeText(). Jede Meldung traegt „Forschung, nicht zertifiziert“ (assets/legal-notices.json, labels.research).
+// Saetze aus noticeText(). Jede Meldung traegt „Regel-Ergebnis, keine Prognose“ (assets/legal-notices.json, labels.research).
 
 export const SF_INDEX_URL = 'https://research.visionuniverse.de/supertrader/data/sf-candidates/index.json';
 export const SF_SCHEMA = 'supertrader-sf8-candidates-1.0.0';
-export const RESEARCH = 'Forschung, nicht zertifiziert';
+export const RESEARCH = 'Regel-Ergebnis, keine Prognose';
 export const TITLE = 'Supertrader · Regel-Ergebnis der Methode';
 export const STAGES = Object.freeze(['CHART_CANDIDATE', 'CONFIRMED_RESEARCH_SETUP', 'MODELED_TRADE_PLAN']);
 export const STAGE_WORD = Object.freeze({CHART_CANDIDATE: 'Muster erkannt', CONFIRMED_RESEARCH_SETUP: 'Regel erfüllt', MODELED_TRADE_PLAN: 'Plan fertig'});

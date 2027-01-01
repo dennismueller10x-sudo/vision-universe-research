@@ -409,7 +409,7 @@
     var box = function (l, v) { return '<div class="qk-mini"><small>' + U().esc(l) + '</small><b class="vu-num">' + U().esc(v || "–") + "</b></div>"; };
     /* Rückblick nur, wo er heute schon steht, immer mit Etikett (Entscheidung 6). */
     var name = qName(ctx, c.ticker);
-    var back = c.replay && c.replay.sufficient ? "Ähnliche Lagen bei " + name + ": " + Math.round(c.replay.positiveShare * 100) + " % von " + c.replay.completed + " Fällen später höher · Forschung, nicht zertifiziert"
+    var back = c.replay && c.replay.sufficient ? "Ähnliche Lagen bei " + name + ": " + Math.round(c.replay.positiveShare * 100) + " % von " + c.replay.completed + " Fällen später höher · Rückrechnung, keine Prognose"
       : c.replay && c.replay.state === "AVAILABLE" ? "Zu wenige frühere Fälle für eine Aussage." : null;
     return '<a class="vu-box qk-setup" href="' + U().esc(X.routes.aktie(c.ticker)) + '"' + X.stockAttrs(c.ticker, name) + '><span class="qk-setup-h">' + U().logo(c.ticker) + '<span class="qk-setup-n"><b>' + U().esc(name) + '</b><span class="vu-xs vu-mu"><b>' + U().esc(c.ticker) + "</b></span></span>" + U().verdict("strong", "Bestätigt") + "</span>" +
       '<span class="qk-grid2">' + box("Zone laut Methode", tr && zoneText(tr.entry)) + box("Ungültig laut Methode", inv != null ? usd(inv) : null) + "</span>" +
@@ -704,7 +704,7 @@
       var since = signal.source && /^\d{4}/.test(signal.source.from || "") ? String(signal.source.from).slice(0, 4) : null;
       forHost.replaceChildren(frag(qpSh("Forschung" + (since ? ": getestet seit " + since : "")) + '<div class="qp-px"><div class="qp-tile qp-for"><div class="qp-xs qp-mut qp-b7">Anteil im Plus nach 6 Monaten, Prozentpunkte zum Markt derselben Wochen</div><div class="qp-fbs">' +
         rules.map(function (x) { return qpFb(global.QXEvidence.RULE_LABEL[x.id] || x.id, x.horizons.m6.baseRate.deltaPositiveShare, X.routes.backtest(x.id)); }).join("") +
-        '</div><div class="qp-for-f"><span class="qp-pill qp-pill--ol">Forschung, nicht zertifiziert</span><span class="qp-pill qp-pill--dk">' + edge + " von " + rules.length + " mit Vorteil</span></div></div></div>"));
+        '</div><div class="qp-for-f"><span class="qp-pill qp-pill--ol">Rückrechnung, keine Prognose</span><span class="qp-pill qp-pill--dk">' + edge + " von " + rules.length + " mit Vorteil</span></div></div></div>"));
     }
   }
 
@@ -1492,7 +1492,7 @@
     var h = '<header class="qv3-intro"><p class="vu-ltag">Anlagestile</p><h1 class="vu-lt">Welche Art von Firma suchst du?</h1><p class="vu-lead">Jeder Stil ist eine feste Regel aus Eigenschaften. Quant prüft täglich, welche Aktien alle Regeln erfüllen.</p></header>' +
       '<div class="vu-stack qk-stack qv3-strategies">' + open.map(function (id) { return stilCard(ctx, byP[id], byId[id], trBy[id]); }).join("") + "</div>" +
       closed.map(function (id) { return '<p class="vu-xs vu-mu qk-foot" data-profile="' + U().esc(id) + '">„' + U().esc(VM.styleName(id, byP[id].label)) + "“ erscheint, sobald es dafür Daten gibt.</p>"; }).join("") +
-      '<a class="vu-box qk-research" href="' + U().esc(X.routes.backtest()) + '"><span class="vu-ltag">Forschung, nicht zertifiziert</span><b>Wie gut war ein Stil früher?</b><span class="vu-sm vu-mu">Wie unsere Methoden rückwärts auf echte Kurse abgeschnitten haben.</span></a>' +
+      '<a class="vu-box qk-research" href="' + U().esc(X.routes.backtest()) + '"><span class="vu-ltag">Rückrechnung, keine Prognose</span><b>Wie gut war ein Stil früher?</b><span class="vu-sm vu-mu">Wie unsere Methoden rückwärts auf echte Kurse abgeschnitten haben.</span></a>' +
       '<p class="vu-xs vu-mu qk-foot">„Erfüllt“ heißt nur: Die Aktie passt heute zu den Regeln. Bewusst keine Trefferquote. Stand ' + U().esc(X.dateDe(index && index.asOf)) + '. <a href="' + U().esc(X.routes.method("strategien")) + '">Wie Anlagestile geprüft werden</a></p>';
     var box = el("div", { class: "vu-ui qv3 qk" }); box.innerHTML = h; main.append(box);
   }

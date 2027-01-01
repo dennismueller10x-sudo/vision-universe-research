@@ -79,7 +79,7 @@ test('Ablauf: Uebersicht vom Server, Auswahl geht an den Server, Ergebnis nur au
   const sigEntry = BUNDLE.entries.find(e => e.label.startsWith('Signal 2022 Baer, nur TREND_DOWN, 1.'));
   const api = fakeApi((m, p, b) => {
     if (m === 'GET' && p === '/v1/admin/backtests') return {ok: true, status: 200, state: 'OK', data: OVERVIEW};
-    if (m === 'GET' && p === '/v1/admin/backtests/portfolios') return {ok: true, status: 200, data: {state: 'OK', bundle: {state: 'NOT_YET_COMPUTED', label: 'Forschung, nicht zertifiziert', limits: ['x'], portfolios: []}}};
+    if (m === 'GET' && p === '/v1/admin/backtests/portfolios') return {ok: true, status: 200, data: {state: 'OK', bundle: {state: 'NOT_YET_COMPUTED', label: 'Rückrechnung, keine Prognose', limits: ['x'], portfolios: []}}};
     if (m === 'POST' && p === '/v1/admin/backtests/lookup') {
       const e = BUNDLE.entries.find(x => JSON.stringify(x.selection) === JSON.stringify(b.selection));
       return {ok: true, status: 200, data: e ? found(e) : NOT};
@@ -195,12 +195,12 @@ test('Seite: noindex, gemeinsame Shell, nicht verlinkt von oeffentlichen Seiten 
 });
 
 test('Musterportfolios: Tabelle nur aus dem Paket, Kennzeichnung immer sichtbar, ohne Ergebnis keine Zahlen', () => {
-  const none = R.portfolioModel({state: 'NOT_YET_COMPUTED', label: 'Forschung, nicht zertifiziert', limits: ['Grenze'], portfolios: []});
+  const none = R.portfolioModel({state: 'NOT_YET_COMPUTED', label: 'Rückrechnung, keine Prognose', limits: ['Grenze'], portfolios: []});
   assert.equal(none.state, 'NOT_YET_COMPUTED'); assert.deepEqual(none.rows, []);
   const doc = fakeDocument(), mount = doc.createElement('section');
   R.renderPortfolios(doc, mount, none);
-  assert.ok(mount.textContent.includes('Forschung, nicht zertifiziert') && mount.textContent.includes('Noch nicht gerechnet'));
-  const m = R.portfolioModel({state: 'COMPUTED', label: 'Forschung, nicht zertifiziert', limits: ['L'], openLimits: ['O'], window: ['2012-01-06', '2026-10-02'], data: {},
+  assert.ok(mount.textContent.includes('Rückrechnung, keine Prognose') && mount.textContent.includes('Noch nicht gerechnet'));
+  const m = R.portfolioModel({state: 'COMPUTED', label: 'Rückrechnung, keine Prognose', limits: ['L'], openLimits: ['O'], window: ['2012-01-06', '2026-10-02'], data: {},
     portfolios: [{name: 'GARP', state: 'RUN', metrics: {cagr: 0.1, benchmarkCagr: 0.12, excessCagr: -0.02, annualizedVolatility: 0.15, maxDrawdown: -0.3, beta: 0.9}, construction: {averagePositions: 25}, chart: [], holdings: {asOf: '2025-09-26', delayDays: 365, positions: [{ticker: 'AAA', weight: 0.05}]}}]});
   assert.deepEqual(m.rows[0], ['GARP', R.pct(0.1), R.pct(0.12), R.pct(-0.02), R.pct(0.15), R.pct(-0.3), '0,90', '25,0']);
   assert.deepEqual(m.limits, ['L', 'O']);

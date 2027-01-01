@@ -163,7 +163,7 @@ export function contactMessage({name, email, message, receivedAt}) {
 export const ALERT_LEGAL_NOTICE = 'Vision Universe ist eine Software zur Analyse von Aktien. Die Ergebnisse entstehen automatisch nach beschriebenen Regeln und sind für alle gleich. Keine Anlageberatung, keine Anlageempfehlung, keine Kauf- oder Verkaufsempfehlung. Aktien können bis zum Totalverlust fallen. Frühere und simulierte Ergebnisse sind kein verlässlicher Hinweis auf die Zukunft.';
 export const ALERT_MAIL_LINES = 60;
 const SITE = 'https://research.visionuniverse.de';
-const RESEARCH_LABEL = 'Forschung, nicht zertifiziert';
+const RESEARCH_LABEL = 'Regel-Ergebnis, keine Prognose';
 const deDate = iso => (/^\d{4}-\d{2}-\d{2}/.test(String(iso || '')) ? `${iso.slice(8, 10)}.${iso.slice(5, 7)}.${iso.slice(0, 4)}` : '–');
 const deNumber = n => new Intl.NumberFormat('de-DE', {minimumFractionDigits: 2, maximumFractionDigits: 4}).format(Number(n));
 const percent = n => `${n > 0 ? '+' : ''}${new Intl.NumberFormat('de-DE', {minimumFractionDigits: 1, maximumFractionDigits: 1}).format(n * 100)} %`;

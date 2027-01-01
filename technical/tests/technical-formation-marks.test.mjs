@@ -34,7 +34,7 @@ test("Gegenprobe: Urteil aus formation-evidence.json, unter der Mindestzahl kein
   assert.match(simple, /evidence\.byType\[f\.type\]/);
   assert.match(simple, /if \(!e\.published\) return \["few", "zu wenige Fälle"\]/);
   assert.match(simple, /e\.significant && \(muUp\(f\) \? e\.excess20Mean > 0 : e\.excess20Mean < 0\) \? \["held", "hielt"\] : \["none", "kein Vorteil belegt"\]/);
-  assert.match(simple, /Forschung, nicht zertifiziert\. Keine Aussage über die Zukunft\./);
+  assert.match(simple, /Rückrechnung, keine Prognose\. Keine Aussage über die Zukunft\./);
 });
 
 test("Icon-Kacheln öffnen ein Fenster (Owner 19.12.2026), keine KI-Stempel", () => {
