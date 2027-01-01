@@ -52,6 +52,7 @@ Stand 26.10.2026. Stil wie die Instagram-Reels zu Quant und Minervini: dunkler G
 | `<id>/script.txt` | Sprechertext im Skriptformat (`[[s2]]` Szenen, `[[e:name]]` Ereignisse, `{gesprochen|Anzeige}`), siehe `studio/reels/tools/build_script.py` |
 | `<id>/voice-v<n>.m4a`, `words-v<n>.json`, `timing-v<n>.json` | Aufnahme, Wortzeiten, Zeitplan (Neubau ohne neue Kosten) |
 | `<id>/scenes.js` | sechs Szenen: Schlagzeile, Grafik, Animation auf den Ereigniszeiten |
+| `<id>/bilder/` | echte Ansichten aus der App (seit 01.01.2027, Wunsch des Owners: Beispiele zeigen); `Story.bilder()` und `K.flip()` blättern sie durch |
 | `kit/story.html`, `kit.css`, `kit.js` | gemeinsamer Motor (Logo, Rubrik, Untertitel, Glow, Kamerafahrt, Endkarte; `filmUntil` für einen Film darunter) |
 | `kit/render.mjs` | Bildfolge (30 fps) über einen lokalen Server im Repo-Wurzelordner |
 | `kit/sfx.py`, `kit/finish.sh` | Effekte, Mischung (−16 LUFS), Master 1080 × 1920 und App-Fassung 720 × 1280 |
