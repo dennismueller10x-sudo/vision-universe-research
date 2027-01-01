@@ -32,7 +32,7 @@ import { splitBereinigt, lsxLookup, lsxHistory, weekly } from "../../../scripts/
 import { makeHttp } from "../../../scripts/vorsorge/lib/issuers.mjs";
 import { perfFromNav } from "../../../scripts/vorsorge/etf-collector.mjs";
 import { letzterSchluss, alter, ehrlichesEnde, kennzahl, bestandKennzahl, istDuenn, istGeschlossen, NAV_ALT_TAGE, ERLOSCHEN_TAGE } from "../../../scripts/vorsorge/lib/frische.mjs";
-import { ersatzFuer, ersatzText, ausschnitt, ladeNport, NPORT_TAGE } from "./ersatzlisten.mjs";
+import { ersatzFuer, ersatzText, ausschnitt, mische, ladeNport, NPORT_TAGE } from "./ersatzlisten.mjs";
 import { bestandNetto, istKasse } from "../../../scripts/vorsorge/lib/bestand-netto.mjs";
 import { performance as perfOf, parseEcbHist } from "../../../scripts/vorsorge/lib/performance.mjs";
 import { mischePunkte, anschluss, fortschreiben } from "../../../scripts/vorsorge/lib/punkte.mjs";
@@ -544,7 +544,7 @@ async function main() {
     const e = ersatzFuer(isin, name); if (!e || e.key === isin) return null;
     if (e.art === "ucits") return best[e.key]?.positionen?.length ? { e, src: e.key, text: ersatzText(e) } : null;
     const src = e.art + ":" + e.key;
-    if (!(src in zusatz)) zusatz[src] = e.art === "teil" ? ausschnitt(best.IE000OL3XN92, e.key) : nport[e.key] && Date.parse(STICHTAG) - Date.parse(nport[e.key].stand) <= NPORT_TAGE * 864e5 ? nport[e.key] : null;
+    if (!(src in zusatz)) zusatz[src] = e.art === "teil" ? ausschnitt(best.IE000OL3XN92, e.key) : e.art === "mix" ? mische(e.key, best) : nport[e.key] && Date.parse(STICHTAG) - Date.parse(nport[e.key].stand) <= NPORT_TAGE * 864e5 ? nport[e.key] : null;
     return zusatz[src]?.positionen?.length ? { e, src, text: ersatzText(e, zusatz[src]) } : null;
   };
 

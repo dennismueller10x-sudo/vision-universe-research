@@ -29,7 +29,11 @@ Häuser ohne offene Datei (u. a. Allianz, UniActive, Columbia Threadneedle, Nord
 **Ersatzlisten (01.01.2027)**, `products/vorsorge/producer/ersatzlisten.mjs`: für ETFs, deren Anbieter Abrufe sperrt (vor allem Vanguard, WisdomTree,
 Fidelity), ohne jeden Abruf dort. `teil`: Vanguards FTSE-Regionen als Ausschnitt der vollen Liste des iShares FTSE All-World. `ucits`: ein anderer ETF
 auf denselben oder einen fast gleichen Index. `us`: US-Schwesterfonds laut SEC N-PORT (`vorsorge/data/holdings`, höchstens 300 Tage alt, die 100 größten
-Positionen), ohne Quant-Wert und KGV, auf der Seite als „US-Vergleichsfonds“. Jede Liste trägt ihren Hinweis in `htext`. Nur eindeutige Paare; eine
+Positionen), ohne Quant-Wert und KGV, auf der Seite als „US-Vergleichsfonds“. `mix`: Vanguard LifeStrategy 20 bis 80 aus
+seinen Bausteinen (Anteile laut Fondsseite 2026, feste Tabelle `MIX`; einmal im Jahr prüfen), jeder Baustein über einen anderen ETF. Vanguard ESG Global
+All Cap aus den US-Fonds ESGV und VSGX; den USA-Anteil liefert der Vergleich mit VT. Bewusst offen: Vanguard FTSE All-World High Dividend Yield
+(VYM und VYMI zusammen ergäben 56 % USA mit Broadcom an der Spitze, der Fonds hat rund 41 %), WisdomTree Artificial Intelligence und Global Quality
+Dividend Growth, Fidelity Quality Income (andere Indizes als die US-Fonds). Jede Liste trägt ihren Hinweis in `htext`. Nur eindeutige Paare; eine
 eigene Liste des Anbieters geht immer vor. Die SEC-Meldungen
 frischt `research.yml` (`vorsorge-etf`, Job `nport`) am 20. Januar, April, Juli und Oktober auf (`core/registry/schedule.json`).
 
