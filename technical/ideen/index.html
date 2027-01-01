@@ -124,6 +124,14 @@ svg{display:block;width:100%}
   .app>.sec:has(#bil){grid-column:1;padding-right:12px}
   .app>.sec:has(#rg){grid-column:2;grid-row:6/span 2;padding-left:12px;padding-top:14px}
 }
+/* Musterdepot (Owner 01.01.2027) */
+.md{background:var(--card);border-radius:20px;padding:14px 14px 6px}.md-top{display:flex;gap:10px;align-items:flex-end;justify-content:space-between}
+.md-v{font-size:30px;font-weight:900;letter-spacing:-.02em;line-height:1}.md-v small{display:block;font-size:12px;color:var(--mut);font-weight:700;margin-top:4px;letter-spacing:0}
+.md-s{text-align:right;font-weight:800;font-size:15px}.md-s small{display:block;font-size:11.5px;color:var(--mut);font-weight:700}
+.md-lg{display:flex;gap:14px;font-size:11.5px;font-weight:700;color:var(--mut);margin:8px 0 2px}.md-lg i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.md-p{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:11px 0;border-top:1px solid var(--hair)}.md-p b{font-size:14.5px}.md-p em{font-style:normal;font-weight:800;text-align:right}
+.md-p small{grid-column:1/-1;color:var(--mut);font-size:12px;font-weight:600;line-height:1.35}.md-p .ew{color:inherit}.md-n{color:var(--mut);font-size:12.5px;font-weight:600;line-height:1.4;margin:8px 0 10px}
+.md-h{font-size:12px;letter-spacing:.08em;color:var(--mut);font-weight:800;text-transform:uppercase;margin:16px 0 2px}
 </style></head><body class="tc-body"><vu-navigation theme="light" theme-switch no-preview></vu-navigation><script>document.querySelector("vu-navigation").setAttribute("theme",document.documentElement.getAttribute("data-theme")||"light");</script><script src="/assets/site-navigation.js"></script><div class="app vu-ui">
 <div class="draft">Forschung, nicht zertifiziert · <span id="asof"></span> · Firmenzahlen SEC · Auswahl vom <span id="sel"></span></div>
 <nav class="tabs"><a href="/technical/">Heute</a><a class="on" href="/technical/ideen/">Ideen</a><a href="/technical/#/muster">Muster</a><a href="/technical/#/screener">Screener</a><a href="/technical/#/chart">Chart</a><a href="/technical/#/lernen">Lernen</a></nav>
@@ -137,6 +145,7 @@ svg{display:block;width:100%}
 <div class="st" id="st"></div>
 <div class="sec"><h2 class="h2">Warum in der Auswahl (oder nicht)</h2><div class="rg" id="rg"></div></div>
 <div class="sec"><div class="bil" id="bil"></div></div>
+<div class="sec" id="md-sec" hidden><h2 class="h2">Musterdepot</h2><div class="md" id="md"></div></div>
 <p class="legal">Zonen, Kursziele und Absicherung sind Ergebnisse der Methode, keine Prognose und ohne Zeitangabe. Keine Anlageberatung, keine Aufforderung zum Kauf oder Verkauf.</p>
 </div>
 <script src="/core/identity.js"></script>
@@ -207,6 +216,22 @@ function techCheck(x){const lt=document.documentElement.getAttribute("data-theme
 }
 function render(){document.getElementById("asof").textContent=kursStand(Z.ideas[cur].asOf||Z.raw.asOf);strip();stage();side()}
 render();
+/* Musterdepot: Rechenmodell ohne echtes Geld, Kurve ab Live-Start gegen SPY, Aufgenommen/Abgegeben, Elliott-Marken je Wert */
+function musterdepot(){const M=Z.raw.musterdepot;if(!M||!M.kurve||!M.kurve.length)return;document.getElementById("md-sec").hidden=false;
+ const lt=document.documentElement.getAttribute("data-theme")!=="dark",G=lt?"#4f8a00":"#c8f531",S=lt?"#9a9a9a":"#6a6a6a",sg=v=>v==null?"–":(v>=0?"+":"−")+Math.abs(v*100).toFixed(1).replace(".",",")+" %",dm=s=>s.split("-").reverse().join(".");
+ const K=M.kurve,W=480,H=170,pad=8,vs=K.flatMap(k=>[k[1],k[2]]).filter(v=>v!=null),lo=Math.min(...vs,100)*0.99,hi=Math.max(...vs,100)*1.01;
+ const X=i=>pad+(K.length<2?0:i*(W-2*pad)/(K.length-1)),Y=v=>10+(1-(v-lo)/(hi-lo))*(H-30),ln=j=>K.map((k,i)=>k[j]==null?"":(i?"L":"M")+X(i).toFixed(1)+" "+Y(k[j]).toFixed(1)).join("");
+ const ax=`<text class="ax" x="${pad}" y="${H-4}">${dm(K[0][0])}</text><text class="ax" x="${W-pad}" y="${H-4}" text-anchor="end">${dm(K.at(-1)[0])}</text>`;
+ const svg=`<svg viewBox="0 0 ${W} ${H}" style="height:${H}px" role="img" aria-label="Wertentwicklung Musterdepot gegen SPY"><line x1="0" x2="${W}" y1="${Y(100)}" y2="${Y(100)}" stroke="${S}" stroke-opacity=".35" stroke-dasharray="2 4"/><path d="${ln(2)}" fill="none" stroke="${S}" stroke-width="1.8" stroke-dasharray="5 4"/><path d="${ln(1)}" fill="none" stroke="${G}" stroke-width="2.6" stroke-linejoin="round"/>${ax}</svg>`;
+ const el=e=>!e?"Elliott: keine Zählung":"Elliott: "+(e.welle?"laufende Welle "+e.welle+" "+e.richtung:e.art+" "+e.richtung)+(e.ungueltig?" · ungültig "+(e.ungueltigSeite||"unter")+"\u00a0"+num(e.ungueltig)+"\u00a0$":"")+(e.ziel?" · nächstes Ziel "+num(e.ziel.lo)+"–"+num(e.ziel.hi)+"\u00a0$":"");
+ const pos=M.positionen.map(p=>`<div class="md-p"><b>${p.name}</b><em style="color:${p.rendite==null?"inherit":p.rendite>=0?G:(lt?"#d92d20":"#ff4d6d")}">${sg(p.rendite)}</em><small>Aufgenommen ${dm(p.aufgenommen)} zu ${p.einstieg==null?"–":num(p.einstieg)+" $"} · jetzt ${p.kurs==null?"–":num(p.kurs)+" $"} · Anteil ${Math.round(p.gewicht*100)}\u00a0%</small><small class="ew">${el(p.elliott)}</small></div>`).join("");
+ const ab=M.abgegeben.length?M.abgegeben.map(p=>`<div class="md-p"><b>${p.name}</b><em>${sg(p.rendite)}</em><small>Aufgenommen ${dm(p.aufgenommen)} zu ${num(p.einstieg)} $ · abgegeben ${dm(p.abgegeben)}${p.ausstieg?" zu "+num(p.ausstieg)+" $":""}</small></div>`).join(""):`<p class="md-n">Noch keine Abgaben. Die erste Umschichtung folgt mit der nächsten Monatsauswahl.</p>`;
+ document.getElementById("md").innerHTML=`<div class="k">${M.label} · Live seit ${dm(M.liveStart)} · Forschung, nicht zertifiziert</div>
+ <div class="md-top" style="margin-top:10px"><div class="md-v">${sg(M.wert)}<small>Musterdepot seit Live-Start</small></div><div class="md-s">${sg(M.spy)}<small>SPY im selben Zeitraum</small></div></div>
+ <div class="md-lg"><span><i style="background:${G}"></i>Musterdepot</span><span><i style="background:${S}"></i>SPY</span><span style="margin-left:auto">Stand ${dm(M.stand)}</span></div>${svg}
+ <p class="md-n">${M.regel} Die Elliott-Marken je Wert zeigen die Zählung von oben: wo sie ungültig würde und das nächste Kursziel der Zählung. Sie ändern die Auswahl nicht.</p>
+ <div class="md-h">Im Depot (${M.positionen.length})</div>${pos}<div class="md-h">Abgegeben</div>${ab}`;}
+musterdepot();
 const ID=window.VUCore&&window.VUCore.Identity,E=window.VUIdeen,msg=t=>{const m=document.getElementById("findmsg");m.hidden=!t;m.textContent=t||"";};
 async function loadStock(T){
  T=String(T||"").toUpperCase().trim();if(!/^[A-Z0-9.\-]{1,10}$/.test(T))return;msg("");
