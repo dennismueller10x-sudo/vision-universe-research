@@ -62,3 +62,21 @@ test("Margen- und Umsatz-Ausblick stehen nebeneinander; P&L. beendet einen Satz"
   assert.ok(got.some((s) => /71%/.test(s.text)) && got.some((s) => /revenue/i.test(s.text)));
   assert.equal(sentences("Now the rest of the P&L. Gross margins were 74.8%.").length, 2);
 });
+
+test("gruende: Ueberschrift, Rueckverweis und Aufzaehlung gehoeren zum Satz, Moeglichkeiten nicht", async () => {
+  const { gruende } = await import("../statements.mjs");
+  const g = gruende(["Cost of revenue", "Cost of revenue increased $2.1 billion for the three months ended September 30, 2026. The increase was primarily due to higher memory prices.",
+    "Net income increased $118 million, driven by:", "•", "• higher electric rates of $80 million;", "• lower interest expense.", "We may see lower revenue due to tariffs."]);
+  assert.equal(g.length, 2);
+  assert.equal(g[0].kopf, "Cost of revenue"); assert.match(g[0].davor, /\$2\.1 billion/);
+  assert.match(g[1].text, /driven by: higher electric rates of \$80 million; lower interest expense\.$/);
+});
+
+test("stories: Bericht zum Datenstand, neuere Zahlen werden gemeldet", async () => {
+  const { waehle } = await import("../stories.mjs");
+  const sub = (a) => ({ filings: { recent: { form: a.map((x) => x[0]), filingDate: a.map((x) => x[1]), reportDate: a.map((x) => x[2]), accessionNumber: a.map((_, i) => "a" + i), primaryDocument: a.map(() => "d.htm"), items: a.map((x) => x[3] || "") } } });
+  const alt = waehle(sub([["10-Q", "2026-11-01", "2026-09-30"], ["8-K", "2026-10-28", "2026-10-28", "2.02,9.01"], ["10-Q", "2026-08-01", "2026-06-30"]]), "2026-09-30");
+  assert.equal(alt.neuer, null); assert.equal(alt.bericht.accession, "a0"); assert.equal(alt.meldung.accession, "a1");
+  assert.equal(waehle(sub([["10-Q", "2026-12-20", "2026-11-30"], ["10-Q", "2026-09-20", "2026-08-31"]]), "2026-08-31").neuer, "10-Q 2026-11-30");
+  assert.equal(waehle(sub([["8-K", "2026-12-18", "2026-12-18", "2.02"], ["10-Q", "2026-09-28", "2026-08-31"]]), "2026-08-31").neuer, "8-K 2026-12-18");
+});

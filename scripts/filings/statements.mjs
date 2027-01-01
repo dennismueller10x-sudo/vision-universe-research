@@ -130,18 +130,27 @@ export function deepLink(url, text) {
  * Im Lagebericht steht der Gegenstand oft nur in der Ueberschrift ("Cost of revenue" ... "The increase was primarily due to ...").
  * Darum je Fundsatz: naechste kurze Ueberschrift (`kopf`) und, wenn der Satz zurueckverweist, der Satz davor (`davor`). */
 const RUECKVERWEIS = /^(?:The|This|These|Such|Both)\b.{0,60}\b(?:increases?|decreases?|declines?|changes?|improvements?|growth|reductions?|variance)\b|^(?:It|They|This|These)\b/;
-const istKopf = (p) => p.length >= 4 && p.length <= 90 && !/[.;,]$/.test(p) && /[A-Za-z]{4}/.test(p) && !/\$|\d{3}|%/.test(p);
+const istKopf = (p) => !/table of contents/i.test(p) && p.length >= 4 && p.length <= 90 && !/[.;,]$/.test(p) && /[A-Za-z]{4}/.test(p) && !/\$|\d{3}|%/.test(p);
 const NUR_LANG = /\b(?:six|nine)[- ]months?\b/i, QUARTAL = /\b(?:three[- ]months?|quarter|thirteen weeks|twelve weeks|twelve months|fiscal (?:year )?20\d\d|year ended)\b/i;
+/* Zahlen der ganzen Firma vor Zahlen einer Sparte. */
+const GESAMT = /\b(?:total (?:net )?(?:revenues?|sales)|net (?:sales|revenues?|income|loss|interest income)|revenues? (?:increased|decreased|was|were)|gross (?:profit|margin)|operating (?:income|loss|profit)|research and development|provision for credit losses|cash (?:used in|provided by) operating)\b/i;
 export function gruende(paras, { max = 14, perTopic = 4 } = {}) {
   const found = []; let kopf = "";
   paras.forEach((p, at) => {
     if (istKopf(p)) { kopf = p; return; }
     const ss = sentences(p);
+    /* "... was driven by:" - die Gruende stehen als Aufzaehlung darunter; die ersten drei gehoeren dazu. */
+    if (/:$/.test(p) && CAUSE.test(ss[ss.length - 1])) {
+      const rest = []; for (let j = at + 1; j < paras.length && j < at + 9 && rest.length < 3; j++) { const q = paras[j].replace(/^[•●▪–—\-*]\s*/, ""); if (q.length < 12) continue; if (!/[a-z]{3}/.test(q) || /:$/.test(q)) break; rest.push(q.slice(0, 170)); if (/\.$/.test(q)) break; }
+      if (rest.length) ss[ss.length - 1] += " " + rest.join(" ");
+    }
     ss.forEach((text, k) => {
       if (text.length < 40 || text.length > 600 || BOILERPLATE.test(text) || !CAUSE.test(text) || !MOVE.test(text)) return;
       const rueck = RUECKVERWEIS.test(text), davor = rueck && k > 0 ? ss[k - 1].slice(-300) : "";
       const topic = topicOf(text) || topicOf((kopf + ". " + davor).trim()); if (!topic || topic === "outlook") return;
       let n = 3 + (NUMBER.test(text + " " + davor) ? 2 : 0) + (/\b(?:primarily|mainly|largely|principally|driven)\b/i.test(text) ? 1 : 0) + (QUARTAL.test(text + davor) ? 1 : 0);
+      if (GESAMT.test(text.slice(0, 90)) || (rueck && GESAMT.test(kopf + " " + davor.slice(0, 90)))) n += 1;
+      if (/\bsegment\b/i.test(text.slice(0, 120) + davor.slice(0, 120))) n -= 1;
       if (HYPOTHETICAL.test(text)) n -= 3;
       if (NUR_LANG.test(text) && !QUARTAL.test(text)) n -= 2;
       if (text.length > 420) n -= 1;
