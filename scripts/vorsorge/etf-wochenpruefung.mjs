@@ -29,6 +29,9 @@ export const automatisch = (url) => { const h = host(url); return !!h && !NICHT_
 export function kostenBestaetigt(text, ter) {
   const t = String(text || "").replace(/\s+/g, " "), re = /(laufende kosten|verwaltungsgeb|gesamtkostenquote|\bTER\b|ongoing (charge|cost)|management fees|total expense|frais de gestion|frais courants|spese correnti|commissioni di gestione)/gi;
   let gefunden = false;
+  // Manche Dokumente runden auf eine Stelle („0,9 %“) und nennen den genauen Wert als Betrag je 10.000 EUR („86 EUR“).
+  const gerundet = new RegExp(`(^|\\D)${ter.toFixed(1).replace(".", "[.,]")}\\s?%[^%]{0,120}?\\D${Math.round(ter * 100)} (EUR|€)`);
+  for (const m of t.matchAll(re)) if (gerundet.test(t.slice(m.index, m.index + 320))) return true;
   for (const m of t.matchAll(re)) for (const z of t.slice(m.index, m.index + 320).matchAll(/(\d{1,2}[.,]\d{1,3})\s?%/g)) {
     gefunden = true; if (Math.abs(Number(z[1].replace(",", ".")) - ter) < 0.0051) return true;
   }

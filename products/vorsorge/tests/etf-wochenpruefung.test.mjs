@@ -9,6 +9,8 @@ test("WP-1 gesperrte Anbieter und Fondsportale werden nie automatisch abgerufen"
 test("WP-2 Kosten zaehlen nur in der Naehe eines Kostenworts", () => {
   assert.equal(kostenBestaetigt("Laufende Kosten: Verwaltungsgebühren 0,29 % des Werts Ihrer Anlage", 0.29), true);
   assert.equal(kostenBestaetigt("Ongoing charges 0.35% of the value", 0.29), false);
+  assert.equal(kostenBestaetigt("Laufende Kosten pro Jahr Verwaltungsgebühren und 0,9 % des Werts Ihrer Anlage pro Jahr 86 EUR", 0.86), true);
+  assert.equal(kostenBestaetigt("Laufende Kosten pro Jahr Verwaltungsgebühren und 0,9 % des Werts Ihrer Anlage pro Jahr 92 EUR", 0.86), false);
   assert.equal(kostenBestaetigt("Die Rendite lag bei 0,29 % im Jahr", 0.29), null);
 });
 test("WP-3 Plan: am laengsten ungeprueft zuerst, Faelligkeit und alte Listen", () => {
