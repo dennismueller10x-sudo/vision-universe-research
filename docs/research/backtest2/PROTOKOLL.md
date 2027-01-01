@@ -963,6 +963,46 @@ Laufenlassen; Stufe 18 zeigt, dass die Liste nach Börsenwert anders aussieht. `
 - **Seite:** `/portfolios/rueckblick/` zeigt die neun Kurven; Export `scripts/portfolios/rueckblick-export.mjs`. Ohne Owner-Freigabe
   (`state: PUBLISHED`) bleibt sie zu, das Datenartefakt wird bis dahin nicht committet.
 
+## 4af. Stufe 20: Strategie-Katalog und Breitsuche in vier Aktienwelten, ETF-Rotation (01.01.2027, vor dem Lauf festgelegt)
+
+Anlass (Owner 01.01.2027): mehr Strategien, auch innerhalb von S&P 500 und Nasdaq, quer über unsere Themen, alles Rechenbare rechnen.
+
+- **Vier Welten:** 1.000 größte US-Firmen; S&P 500 und Nasdaq-100 mit den **damaligen** Mitgliedern aus den SEC-Bestandsmeldungen von
+  SPY und QQQ (INDEXPOP 1.2.0, letzter Bestand vor dem Stichtag, höchstens 430 Tage alt); Nebenwerte (Rang 1.001 bis 2.500).
+  Maßstab SPY, beim Nasdaq-100 QQQ, bei Nebenwerten IWM; SPY steht immer daneben.
+- **Kontrolle der Daten:** alle Mitglieder nach Börsenwert gegen SPY und QQQ, alle gleich gewichtet gegen RSP. Die Abweichung zeigt, wie
+  viel fehlende ausgeschiedene Titel das Ergebnis schönen.
+- **Teil A, Katalog** (`strategien.mjs`, `merkmale-strategien`): 79 benannte Strategien aus 11 Familien (Kursstärke, Branchen, Umkehr,
+  Qualität, Bewertung, Wachstum, Ausschüttung, Risiko, Ereignis, Mischung, Größe) × 4 Welten × 2 Depotgrößen (20/50, Nasdaq 10/20) =
+  632 Depots. Monatlich ab 12/2010, nächste Eröffnung, Gewichte laufen mit, Kosten auf jede Änderung. Die kleinere Größe zusätzlich
+  mit Umschichtung 5, 10 und 15 Sitzungen später. Alle Ergebnisse werden berichtet, keines entfällt.
+- **Urteil Katalog:** p je Depot gegen den eigenen Maßstab und p korrigiert um alle 632 Versuche (Maximum studentisiert, Block-Bootstrap,
+  1.999 Ziehungen). Bestanden nur bei korrigiertem p < 0,05. Dazu zehn Auswahlregeln nur aus Vorjahren (bestes, 3, 10 beste; alle
+  Jahre, 3 Jahre, 1 Jahr; je Welt) ab 2016 und sechs feste Mischungen.
+- **Teil B, Breitsuche** (`merkmale-welten`): 1 bis 4 aus 57 Merkmalen (425.923 Auswahlen) × 4 Titelzahlen × 3 Gewichte × Puffer ×
+  Marktphase je Welt, zusammen 81.777.216 Depots. Neu sind 30 Merkmale: Trendgüte, Marktabhängigkeit, Saison, Branchenstärke,
+  Kapitalrendite, EV/EBIT, Margen, Gewinnwachstum, Ausschüttung, Dividendenreihe, Schulden, Piotroski, Forschung, Gewinnüberraschung,
+  Kursreaktion auf Zahlen, Käufe des Managements und andere. Urteil wie Stufe 19 (W1 bis W4, p < 0,0125; Zufallstest).
+- **Teil C, ETFs** (`rotation.mjs`, lokal): 439 Varianten ab 1993 bis 2006 je nach ETF: Rotation über Branchen, Länder, Stile und
+  Anlageklassen, Trendfilter, feste Mischungen, Hebel auf SPY und QQQ, dazu echte Strategie-ETFs als Gegencheck.
+- **Grenzen:** Ausgeschiedene Titel fehlen vor 2019 teilweise (S&P 500 rund 34 % der Mitglieder 2010, 3 % 2025). Branche ist die heutige
+  SIC-Gruppe. Nasdaq-Bestand bis 2019 nur einmal im Jahr. Jahre ab 2011 sind mehrfach angesehen; auch ein Bestehen ist nur ein Kandidat.
+- **Nicht rechenbar mangels Historie:** Analystenschätzungen, Nachrichten, Leerverkäufe, Geldfluss. Elliott, Chartmuster und die
+  Supertrader-Methoden sind in Stufe 1 bis 17 und in den eigenen Produktprotokollen geprüft und hier nicht wiederholt.
+
+## 4ag. Musterdepot „Momentum“ im Vorwärtslauf, intern (registriert 01.01.2027, zählt ab Stichtag 31.12.2026)
+
+Anlass (Owner 01.01.2027: „Ja“ zum Bau des Momentum-Depots, intern). `momentum-depot.mjs`, Modus `merkmale-momentumdepot`.
+
+- **Regel (fest):** 20 Titel mit der höchsten Kursrendite von vor 12 bis vor 1 Monat unter den 1.000 größten US-Firmen, gleich gewichtet,
+  Stichtag letzter Monatsschluss, Handel zur nächsten Eröffnung, nach Kosten, Vergleich S&P 500. Erster Monat: Januar 2027.
+- **Stumm daneben** laufen alle 79 Katalog-Strategien in allen vier Welten (316 Listen), damit später niemand nachträglich den Sieger
+  aussucht. Eine Gesamtprüfsumme hält alle Listen je Stichtag fest.
+- Aktienlisten und Renditen stehen nur im Artefakt des Laufs, nicht im Repository. Eine Regeländerung ist ein neues Depot.
+
+| Stichtag | Lauf | Titel | Prüfsumme Momentum | Gesamtprüfsumme (316 Listen) |
+|---|---|---|---|---|
+
 ## 5. Ausführung und Veröffentlichung
 
 - Umsetzung: `scripts/research/backtest2/` (Markt, Signale, Depotführung, Suche, Lauf mit Workern). Workflow `research.yml`, Teil

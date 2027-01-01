@@ -109,8 +109,8 @@ export function makeRunner(d, uni = UNI, slots = SLOTS) {
 export const regimeReturn = (on, wasOn, r, bps) => (on ? r - (wasOn ? 0 : bps) : wasOn ? -bps : 0);
 
 const YEARS = (d) => { const a = d.year[0]; return { a, n: d.year[d.E - 1] - a + 1 }; };
-function sweep(d, sets, from, step, out, next) {
-  const run = makeRunner(d), { a, n: Y } = YEARS(d), nav = new Float64Array(BOOKS * 2), peak = new Float64Array(BOOKS * 2), dd = new Float64Array(BOOKS * 2); let done = 0;
+function sweep(d, sets, out, next, uni, slots) {
+  const BOOKS = uni.length * slots.length * 6, PLAIN = uni.length * slots.length, run = makeRunner(d, uni, slots), { a, n: Y } = YEARS(d), nav = new Float64Array(BOOKS * 2), peak = new Float64Array(BOOKS * 2), dd = new Float64Array(BOOKS * 2); let done = 0;
   for (;;) {
     const c = Atomics.add(next, 0, 1); if (c >= sets.length) break;
     nav.fill(0); peak.fill(0); dd.fill(0);
@@ -147,22 +147,22 @@ export function blockDraws(E, reps, seed = 20261223, p = 1 / 8) {
 
 if (!isMainThread && workerData?.breitsuche) {
   const { d, sets, out, next, part } = workerData;
-  if (part.kind === 'sweep') parentPort.postMessage(sweep(d, sets, 0, 1, out, next));
+  if (part.kind === 'sweep') parentPort.postMessage(sweep(d, sets, out, next, part.uni, part.slots));
   else { const n = part.to - part.from, X = out.plain.subarray(part.from * d.E, part.to * d.E); parentPort.postMessage(realityCheck(X, n, d.E, part.draws)); }
 }
 const spawn = (data) => new Promise((ok, no) => { const w = new Worker(new URL(import.meta.url), { workerData: { breitsuche: true, ...data } }); w.once('message', ok); w.once('error', no); });
 
 /** Große Suche: alle Depots, Verteilung, Beständigkeit, Auswahl nur aus Vorjahren, Zufallstest. */
-export async function search(d, spyM, { sets = combos(), workers = os.availableParallelism(), reps = 500, first = FIRST_TEST, split = SPLIT, mix = [100, 1000] } = {}) {
-  const { a, n: Y } = YEARS(d), S = sets.length * BOOKS * 2, spyL = F64(d.E); spyM.forEach((x, e) => { spyL[e] = Math.log(1 + x); });
+export async function search(d, spyM, { sets = combos(), workers = os.availableParallelism(), reps = 500, first = FIRST_TEST, split = SPLIT, mix = [100, 1000], uni = UNI, slots = SLOTS, keys = KEYS, names = NAMES } = {}) {
+  const BOOKS = uni.length * slots.length * 6, PLAIN = uni.length * slots.length, { a, n: Y } = YEARS(d), S = sets.length * BOOKS * 2, spyL = F64(d.E); spyM.forEach((x, e) => { spyL[e] = Math.log(1 + x); });
   const out = { years: F32(S * Y), dd: F32(S), capped: F64(sets.length * BOOKS), plain: F32(sets.length * PLAIN * d.E), spy: spyL }, next = new Int32Array(new SharedArrayBuffer(4));
-  await Promise.all(Array.from({ length: workers }, () => spawn({ d, sets, out, next, part: { kind: 'sweep' } })));
+  await Promise.all(Array.from({ length: workers }, () => spawn({ d, sets, out, next, part: { kind: 'sweep', uni, slots } })));
   const spyY = new Float64Array(Y), mY = new Float64Array(Y); for (let e = 0; e < d.E; e++) { spyY[d.year[e] - a] += spyL[e]; mY[d.year[e] - a]++; }
   const sum = (s, y0, y1) => { let v = 0; for (let y = y0; y < y1; y++) v += out.years[s * Y + y]; return v; }, months = (y0, y1) => { let v = 0; for (let y = y0; y < y1; y++) v += mY[y]; return v; };
   const ann = (l, y0, y1) => Math.exp(l * 12 / months(y0, y1)) - 1, spyS = (y0, y1) => { let v = 0; for (let y = y0; y < y1; y++) v += spyY[y]; return v; };
   const all = new Float32Array(S); for (let s = 0; s < S; s++) all[s] = ann(sum(s, 0, Y), 0, Y);
   const sorted = Float32Array.from(all).sort(), q = (p) => sorted[Math.min(S - 1, Math.floor(p * S))], spyAll = ann(spyS(0, Y), 0, Y), share = (f) => { let c = 0; for (let s = 0; s < S; s++) if (f(s)) c++; return c / S; };
-  const label = (s) => { const k = Math.floor(s / 2), c = Math.floor(k / BOOKS), x = decodeBook(k % BOOKS); return { merkmale: sets[c].map((i) => NAMES[KEYS[i]]), liste: UNI[x.u], titel: SLOTS[x.n], gewicht: WEIGHT[x.w], puffer: x.b === 1, marktphase: REGIME[s % 2] }; };
+  const label = (s) => { const k = Math.floor(s / 2), c = Math.floor(k / BOOKS), x = decodeBook(k % BOOKS); return { merkmale: sets[c].map((i) => names[keys[i]]), liste: uni[x.u], titel: slots[x.n], gewicht: WEIGHT[x.w], puffer: x.b === 1, marktphase: REGIME[s % 2] }; };
   const topBy = (val, n) => { const buf = new Float32Array(S); for (let s = 0; s < S; s++) buf[s] = val(s); const cut = Float32Array.from(buf).sort()[S - n]; const r = []; for (let s = 0; s < S; s++) if (buf[s] >= cut) r.push(s); return r.sort((x, y) => buf[y] - buf[x] || x - y).slice(0, n); };
   const med = (v) => { const z = v.slice().sort((x, y) => x - y); return z[Math.floor(z.length / 2)]; };
   const sp = split - a, early = topBy((s) => sum(s, 0, sp), 1000), late = (s) => ann(sum(s, sp, Y), sp, Y), lateAll = new Float32Array(S); for (let s = 0; s < S; s++) lateAll[s] = late(s);
@@ -170,7 +170,7 @@ export async function search(d, spyM, { sets = combos(), workers = os.availableP
   const best = topBy((s) => all[s], 15).map((s) => ({ ...label(s), cagr: all[s], maxDd: out.dd[s], gekapptOhnePhase: Math.exp(out.capped[Math.floor(s / 2)] * 12 / d.E) - 1, frueh: ann(sum(s, 0, sp), 0, sp), spaet: lateAll[s] }));
   const persistence = { grenze: split, fruehMedian: med(early.map((s) => ann(sum(s, 0, sp), 0, sp))), fruehSpy: ann(spyS(0, sp), 0, sp), spaetMedian: med(early.map(late)), spaetSpy: spyLate, spaetMedianAller: lateAll.slice().sort()[Math.floor(S / 2)], anteilVorSpy: early.filter((s) => late(s) > spyLate).length / early.length };
   // Auswahl nur aus Vorjahren
-  const cache = new Map(), run = makeRunner(d), series = (s) => {
+  const cache = new Map(), run = makeRunner(d, uni, slots), series = (s) => {
     const k = Math.floor(s / 2), c = Math.floor(k / BOOKS), id = k % BOOKS; if (!cache.has(c)) { const z = new Float32Array(BOOKS * d.E * 2); run(sets[c], (i, e, r, _, bps) => { z[(i * d.E + e) * 2] = r; z[(i * d.E + e) * 2 + 1] = regimeReturn(d.on[e], e === 0 ? 0 : d.on[e - 1], r, bps); }); cache.set(c, z); if (cache.size > 400) cache.delete(cache.keys().next().value); }
     const z = cache.get(c); return (e) => z[(id * d.E + e) * 2 + (s % 2)];
   };
