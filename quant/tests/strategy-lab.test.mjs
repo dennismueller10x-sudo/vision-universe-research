@@ -105,7 +105,7 @@ test("SL12 · Meine Strategien: Stand, Änderungen, Fälligkeit, neuer Stand", (
 });
 test("SL13 · Backtest-Ansicht: Kennzeichnung, Pflichtangaben und Paket; die Seite wirbt ohne Zugang nicht mit Renditen", async () => {
   const b = B.build(raw(), opt), p = await P.unpack({ schemaVersion: "strategy-lab-package-1.0.0", gzip: gzipSync(L.encode(b.head, b.cols)).toString("base64") }), html = P.backtest(p, P.clean({ weights: { momentum: 5 }, n: 20, every: 1, universe: 500 }), 3);
-  assert.match(html, /Forschung, nicht zertifiziert/); assert.match(html, /Ehrlichkeits-Check/); assert.match(html, /Kennzahlen für Profis/); assert.match(html, /Trennt die Regel/); assert.match(html, /3 in dieser Sitzung/); assert.match(html, /Interne Ansicht/); assert.doesNotMatch(html, /undefined|NaN/);
+  assert.match(html, /Forschung, nicht zertifiziert/); assert.match(html, /Ehrlichkeits-Check/); assert.match(html, /Kennzahlen für Profis/); assert.match(html, /Trennt die Regel/); assert.match(html, /Auch der Termin zählt/); assert.match(html, /nur an diesen Terminen gemessen/); assert.match(html, /3 in dieser Sitzung/); assert.match(html, /Interne Ansicht/); assert.doesNotMatch(html, /undefined|NaN/);
   assert.doesNotMatch(readFileSync(new URL("../labor/index.html", import.meta.url), "utf8"), /Backtest|Rendite/);
 });
 
