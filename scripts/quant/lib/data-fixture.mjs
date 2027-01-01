@@ -97,14 +97,16 @@ export function fixtureRoot(bundlePath) {
 export const RESEARCH_SERIES_FIXTURE = "quant/tests/fixtures/research-series";
 const OVERLAY_DIRS = ["quant/data/market/discover-series", "quant/data/market/discover-series-long"];
 
-export function researchSeriesRoot({ root = REPO, fixture = join(root, RESEARCH_SERIES_FIXTURE) } = {}) {
+/* jung (01.01.2027): { ref_XXXX: Wochen } kuerzt eine lange Reihe auf ihre ersten Wochen, nur in der Spiegelwurzel. So bleibt das
+   Testbeispiel „zu junge Notierung“ jung; ANDG (Boersengang 17.12.2025) hatte nach einem Jahr live genug Kurse. */
+export function researchSeriesRoot({ root = REPO, fixture = join(root, RESEARCH_SERIES_FIXTURE), jung = {} } = {}) {
   const fehlend = [];
   for (const d of OVERLAY_DIRS) {
     const fx = join(fixture, d);
     if (!existsSync(fx)) continue;
     for (const n of readdirSync(fx)) if (!existsSync(join(root, d, n))) fehlend.push([d, n]);
   }
-  if (!fehlend.length) return root;
+  if (!fehlend.length && !Object.keys(jung).length) return root;
   const dest = mkdtempSync(join(tmpdir(), "vu-research-root-"));
   const ancestors = new Set();
   for (const d of OVERLAY_DIRS) { const s = d.split("/"); for (let i = 1; i < s.length; i++) ancestors.add(s.slice(0, i).join("/")); }
@@ -127,6 +129,12 @@ export function researchSeriesRoot({ root = REPO, fixture = join(root, RESEARCH_
   /* readdirSync der Spiegelwurzel (Temp, nicht umgelenkt); lstat/exists folgen dem Symlink ins Repo und waeren umgelenkt. */
   const gelegt = new Map(OVERLAY_DIRS.map((d) => [d, new Set(readdirSync(join(dest, d)))]));
   for (const [d, n] of fehlend) if (!gelegt.get(d).has(n)) symlinkSync(join(fixture, d, n), join(dest, d, n));
+  for (const [id, wochen] of Object.entries(jung)) {
+    const ziel = join(dest, OVERLAY_DIRS[1], id + ".json"), doc = JSON.parse(readFileSync(ziel, "utf8"));
+    doc.points = doc.points.slice(0, wochen); doc.to = doc.points.at(-1)[0];
+    rmSync(ziel);   // der Symlink, nicht sein Ziel im Repository
+    writeFileSync(ziel, JSON.stringify(doc));
+  }
   process.on("exit", () => rmSync(dest, { recursive: true, force: true }));
   return dest;
 }
