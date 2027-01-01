@@ -3,7 +3,7 @@
  "method": "market-briefing-1.0.0",
  "kind": "CLOSE",
  "session": "2026-12-31",
- "generatedAt": "2027-01-01T02:21:41.875Z",
+ "generatedAt": "2027-01-01T07:38:36.529Z",
  "fresh": {
   "ok": true,
   "session": "2026-12-31",
@@ -14,8 +14,8 @@
    "id": "overview",
    "type": "MARKET",
    "kicker": "Wall Street am Donnerstag",
-   "title": "Wall Street kaum verändert",
-   "sub": null,
+   "title": "Iran-Sorgen am letzten Handelstag, das Jahr endet trotzdem im Plus",
+   "sub": "Berichte über mögliche neue US-Angriffe auf Iran trieben am Silvestertag Öl und Zinsen nach oben. Die Rendite zehnjähriger US-Anleihen schloss so hoch wie zu keinem Jahresende seit 1999. Der S&P 500 verlor 0,9 %, beendet 2026 aber mit rund 6 % Plus, dem vierten Jahresgewinn in Folge.",
    "stats": [
     {
      "label": "Nasdaq 100",
@@ -861,6 +861,43 @@
    "source": "Indizes über ETF-Proxies (QQQ, SPY) · Tagesverlauf in 5-Minuten-Schritten, verzögert"
   },
   {
+   "id": "third-1",
+   "type": "THIRD",
+   "kicker": "Iran und Zinsen",
+   "title": "Ölpreis springt, Zinsen steigen auf Jahreshoch",
+   "sub": "Medienberichte, Präsident Trump bereite neue Angriffe auf Iran vor, ließen den Ölpreis um mehr als 5 % auf über 80 Dollar je Barrel steigen. Teureres Öl heißt mehr Inflation, deshalb zogen die Renditen kräftig an: Alle US-Staatsanleihen ab drei Jahren Laufzeit rentieren jetzt über 5 %, so El-Erian. Die zehnjährige Rendite endet das Jahr so hoch wie seit 1999 nicht. Für Anleger heißt das: 2027 beginnt mit teurem Geld, und die Lage am Golf bleibt ein Risiko für Zinsen und Aktien.",
+   "columns": null,
+   "bars": null,
+   "quote": null,
+   "stats": [
+    {
+     "label": "Rendite 10 Jahre",
+     "value": 5.21,
+     "unit": "%",
+     "sub": "US Treasury, 31.12."
+    },
+    {
+     "label": "Rendite 2 Jahre",
+     "value": 4.98,
+     "unit": "%",
+     "sub": "US Treasury, 31.12."
+    },
+    {
+     "label": "Rendite 30 Jahre",
+     "value": 5.59,
+     "unit": "%",
+     "sub": "US Treasury, 31.12."
+    }
+   ],
+   "line": null,
+   "compare": null,
+   "speaker": null,
+   "lead": true,
+   "source": "X · @elerianm, bestätigt über @KobeissiLetter, @MikeZaccardi und eigene Zinsdaten · 31.12.2026",
+   "url": "https://x.com/elerianm/status/2138633374189117572",
+   "publisher": "X"
+  },
+  {
    "id": "indices",
    "type": "MARKET",
    "kicker": "Indizes",
@@ -957,69 +994,46 @@
    "source": "Tagesschlüsse · Hoch = höchster Schluss in 12 Monaten"
   },
   {
-   "id": "valuation",
-   "type": "OWN",
-   "kicker": "Bewertung",
-   "title": "NVDA: KGV seit dem Kurshoch um 44 % gesunken",
-   "sub": "Kurs geteilt durch den Gewinn je Aktie der letzten vier gemeldeten Quartale. Am jeweiligen 12-Monats-Hoch und am 31.12. (NVDA: Hoch vor 12 Wochen).",
-   "columns": {
-    "legend": [
-     "am Kurshoch",
-     "31.12.2026"
-    ],
+   "id": "third-2",
+   "type": "THIRD",
+   "kicker": "Jahresbilanz 2026",
+   "title": "Viertes Plusjahr in Folge, aber ein schwaches",
+   "sub": "Der S&P 500 beendet 2026 mit 6,1 % Plus, mit Dividenden sind es laut Charlie Bilello 7,4 %. Es ist der vierte Jahresgewinn in Folge. Die Nasdaq 100 legte knapp 8 % zu, der Dow Jones nur knapp 3 %. Für Anleger heißt das: Trotz Krieg, Zinserhöhungen und Zöllen hat der breite US-Markt 2026 zugelegt.",
+   "columns": null,
+   "bars": {
+    "unit": "%",
     "rows": [
      {
-      "label": "NVDA",
-      "values": [
-       25.7,
-       14.5
-      ]
+      "label": "Nasdaq 100",
+      "value": 7.85,
+      "sub": "Kursplus 2026"
      },
      {
-      "label": "GOOGL",
-      "values": [
-       21,
-       14.7
-      ]
+      "label": "S&P 500",
+      "value": 6.08,
+      "sub": "Kursplus 2026"
      },
      {
-      "label": "AVGO",
-      "values": [
-       51.7,
-       41.6
-      ]
+      "label": "Russell 2000",
+      "value": 5.6,
+      "sub": "Kursplus 2026"
      },
      {
-      "label": "MSFT",
-      "values": [
-       29,
-       23.9
-      ]
-     },
-     {
-      "label": "META",
-      "values": [
-       26.5,
-       24
-      ]
-     },
-     {
-      "label": "AAPL",
-      "values": [
-       40,
-       37.6
-      ]
-     },
-     {
-      "label": "AMZN",
-      "values": [
-       23,
-       21.8
-      ]
+      "label": "Dow Jones",
+      "value": 2.85,
+      "sub": "Kursplus 2026"
      }
     ]
    },
-   "source": "SEC EDGAR (Gewinn je Aktie, verwässert) · eigene Rechnung"
+   "quote": null,
+   "stats": null,
+   "line": null,
+   "compare": null,
+   "speaker": null,
+   "lead": false,
+   "source": "X · @charliebilello, bestätigt über @KobeissiLetter und eigene Kursdaten · 31.12.2026",
+   "url": "https://x.com/charliebilello/status/2138746585962127413",
+   "publisher": "X"
   },
   {
    "id": "breadth",
@@ -1210,6 +1224,24 @@
    "source": "Vision Universe Marktbreite · US-Aktienuniversum · Tagesschluss"
   },
   {
+   "id": "third-3",
+   "type": "THIRD",
+   "kicker": "Statistik",
+   "title": "Vier Minusmonate zum Jahresende, zuletzt 1941",
+   "sub": "Der S&P 500 fiel im September, Oktober, November und Dezember. Laut Bespoke gab es vier Minusmonate zum Jahresschluss zuletzt 1941. Charlie Bilello ergänzt: Seit der Index 1957 in seiner heutigen Form startete, gab es das noch nie, nicht einmal drei in Folge. Für Anleger heißt das: Das Jahresplus stammt fast ganz aus dem Frühjahr und Sommer, der Schwung ist zum Jahresende verloren gegangen.",
+   "columns": null,
+   "bars": null,
+   "quote": null,
+   "stats": null,
+   "line": null,
+   "compare": null,
+   "speaker": null,
+   "lead": false,
+   "source": "X · @bespokeinvest, bestätigt über @charliebilello · 31.12.2026",
+   "url": "https://x.com/bespokeinvest/status/2138655533515379199",
+   "publisher": "X"
+  },
+  {
    "id": "rates",
    "type": "MARKET",
    "kicker": "Zinsen und Sachwerte",
@@ -1259,8 +1291,8 @@
      },
      {
       "label": "Bitcoin",
-      "value": -1.21,
-      "sub": "Woche +0,2 %"
+      "value": -1.27,
+      "sub": "Woche +0,1 %"
      }
     ]
    },
@@ -1321,6 +1353,24 @@
    "source": "Liquide US-Aktien (≥ 20 Mio. USD Umsatz, ≥ 5 USD) · Tagesschluss"
   },
   {
+   "id": "third-4",
+   "type": "THIRD",
+   "kicker": "Ausblick",
+   "title": "Der erste Handelstag ist oft der unruhigste",
+   "sub": "Jim Bianco bereitet auf Montag vor, den ersten Handelstag 2027. Die heftigsten Tage eines Jahres kommen zwar durch Ereignisse, die niemand vorhersieht. Nach dem Kalender allein ist aber meist der erste Handelstag des Jahres der mit den größten Ausschlägen. Für Anleger heißt das: Nach dem schwachen Jahresende und den Iran-Schlagzeilen sind am Montag größere Schwankungen möglich.",
+   "columns": null,
+   "bars": null,
+   "quote": "Wenn man allein nach dem Kalender einen unruhigen Tag nennen müsste, dann ist es meist der erste Tag des Jahres.",
+   "stats": null,
+   "line": null,
+   "compare": null,
+   "speaker": "Jim Bianco (übersetzt)",
+   "lead": false,
+   "source": "X · @biancoresearch · 31.12.2026",
+   "url": "https://x.com/biancoresearch/status/2138714997484065059",
+   "publisher": "X"
+  },
+  {
    "id": "picture",
    "type": "OWN",
    "kicker": "Unser Marktbild",
@@ -1369,9 +1419,72 @@
    ],
    "note": "Das Marktbild beschreibt den beobachteten Zustand aus festen Regeln. Es ist keine Prognose und keine Anlageberatung.",
    "source": "Vision Universe Market Pulse · Tagesschluss"
+  },
+  {
+   "id": "agenda",
+   "type": "AGENDA",
+   "kicker": "Ausblick",
+   "title": "Die nächsten Tage",
+   "sub": null,
+   "agenda": {
+    "days": [
+     {
+      "date": "2027-01-01",
+      "weekday": "Freitag",
+      "items": [
+       {
+        "kind": "markt",
+        "kindLabel": "Börsenkalender",
+        "label": "US-Börsen geschlossen (Neujahr)",
+        "time": null,
+        "sub": null,
+        "source": "NYSE",
+        "url": "https://www.nyse.com/markets/hours-calendars"
+       }
+      ]
+     },
+     {
+      "date": "2027-01-04",
+      "weekday": "Montag",
+      "items": [
+       {
+        "kind": "markt",
+        "kindLabel": "Börsenkalender",
+        "label": "Erster Handelstag 2027",
+        "time": null,
+        "sub": null,
+        "source": "NYSE",
+        "url": "https://www.nyse.com/markets/hours-calendars"
+       }
+      ]
+     }
+    ],
+    "counts": {
+     "markt": 2
+    }
+   },
+   "source": "Termine laut NYSE",
+   "sources": [
+    {
+     "label": "US-Börsen geschlossen (Neujahr)",
+     "source": "NYSE",
+     "url": "https://www.nyse.com/markets/hours-calendars"
+    },
+    {
+     "label": "Erster Handelstag 2027",
+     "source": "NYSE",
+     "url": "https://www.nyse.com/markets/hours-calendars"
+    }
+   ]
   }
  ],
- "dropped": [],
+ "dropped": [
+  {
+   "id": "valuation",
+   "title": "NVDA: KGV seit dem Kurshoch um 44 % gesunken",
+   "reason": "Redaktion: heute nicht im Heft"
+  }
+ ],
  "notes": {
   "forecast": "Beschreibung des beobachteten Zustands, keine Prognose, keine Anlageberatung.",
   "indices": "Indizes über ETF-Proxies; echte Indexstände sind eine Datenlücke (CAPABILITY_GAP)."
@@ -1387,12 +1500,13 @@
  },
  "counts": {
   "MARKET": 5,
-  "OWN": 3,
-  "THIRD": 0,
-  "AGENDA": 0
+  "OWN": 2,
+  "THIRD": 4,
+  "AGENDA": 1
  },
  "summary": [
   "Am Donnerstag, 31. Dezember 2026 verloren der Nasdaq 100 1,1 %, der S&P 500 0,8 % und der Dow Jones 0,9 %.",
+  "Ölpreis springt, Zinsen steigen auf Jahreshoch (X).",
   "Größte Bewegung unter den Schwergewichten: AVGO −1,7 %.",
   "66 % von 4.963 US-Aktien schlossen im Minus; 9 Aktien schlossen auf einem 52-Wochen-Tief, 11 auf einem 52-Wochen-Hoch.",
   "Die Rendite zehnjähriger US-Staatsanleihen stieg um 15 Basispunkte auf 5,21 %."
