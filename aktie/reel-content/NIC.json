@@ -107,5 +107,12 @@
     {"titel": "FDIC Summary of Deposits: Einlagen in Wisconsin nach Bank, Stand 30.06.2026 (Abfrage der FDIC-Schnittstelle)", "url": "https://api.fdic.gov/banks/sod?filters=STALPBR%3A%22WI%22%20AND%20YEAR%3A2026&fields=CERT%2CNAMEFULL%2CDEPSUMBR&limit=10000", "abgerufen": "2026-12-13"},
     {"titel": "FDIC Summary of Deposits: Einlagen in Iowa und Minnesota nach Bank, Stand 30.06.2026 (Abfrage der FDIC-Schnittstelle)", "url": "https://api.fdic.gov/banks/sod?filters=STALPBR%3A%22IA%22%20AND%20YEAR%3A2026&fields=CERT%2CNAMEFULL%2CDEPSUMBR&limit=10000", "abgerufen": "2026-12-13"},
     {"titel": "Nicolet Bankshares: Jahresbericht 2025 (Form 10-K, Wettbewerb, Kundenkreis)", "url": "https://www.sec.gov/Archives/edgar/data/1174850/000117485026000077/nic-20251231.htm", "abgerufen": "2026-12-13"}
-  ]
+  ],
+  "warum": {
+    "periode": "2026-09-30",
+    "punkte": [
+      {"icon":"bank","frage":"Warum wuchsen die verzinsten Anlagen?","antwort":"Vor allem durch die Übernahme von MidWestOne: im Schnitt der neun Monate +4,8 Mrd. $ oder 59 % auf 12,9 Mrd. $.","original":"Average interest-earning assets increased $4.8 billion (59%) to $12.9 billion over the comparable 2025 period, primarily due to the MidWestOne acquisition.","beleg":[3]},
+      {"icon":"down","frage":"Warum sank das Kapital?","antwort":"Kursverluste im Anleihebestand durch Zinsanstieg, Aktienrückkäufe und Dividende: −37 Mio. $ seit Ende Juni.","original":"Total capital was $2.2 billion at September 30, 2026, a decrease of $37 million from June 30, 2026, with earnings more than offset by unfavorable market valuations on the investment portfolio from recent interest rate increases, common stock repurchases, and the quarterly common stock dividend.","beleg":[4]}
+    ]
+  }
 }

@@ -133,7 +133,8 @@
       "abgerufen": "2026-12-06"
     },
     {"titel": "FDIC Summary of Deposits: Einlagen in Puerto Rico nach Bank, Stand 30.06.2026 (Abfrage der FDIC-Schnittstelle)", "url": "https://api.fdic.gov/banks/sod?filters=STALPBR%3A%22PR%22%20AND%20YEAR%3A2026&fields=NAMEFULL%2CDEPSUMBR&limit=10000", "abgerufen": "2026-12-13"},
-    {"titel": "BankRegReports: Einlagenanteile in Puerto Rico nach FDIC-Daten, Stand 30.06.2026", "url": "https://www.bankregreports.com/rankings/deposits-by-state/pr/", "abgerufen": "2026-12-13"}
+    {"titel": "BankRegReports: Einlagenanteile in Puerto Rico nach FDIC-Daten, Stand 30.06.2026", "url": "https://www.bankregreports.com/rankings/deposits-by-state/pr/", "abgerufen": "2026-12-13"},
+    {"titel":"First Bancorp PR: Ergebnismitteilung bis 30.09.2026 (8-K EX-99.2, SEC)","url":"https://www.sec.gov/Archives/edgar/data/1057706/000105770626000028/exhibit992.htm","abgerufen":"2027-01-01"}
   ],
   "geschaeft": {
     "schritte": [
@@ -156,5 +157,12 @@
   },
   "zuletzt": [
     {"datum": "2026-10-22", "art": "ergebnis", "text": "Drittes Quartal 2026: Gewinn 96,1 Mio. $ (0,63 $ je Aktie); neues Rückkaufprogramm über 350 Mio. $, Dividende plus 25 %.", "beleg": [0]}
-  ]
+  ],
+  "warum": {
+    "periode": "2026-09-30",
+    "punkte": [
+      {"icon":"bank","frage":"Warum sank der Zinsüberschuss?","antwort":"Höhere Kosten für Einlagen, und im Vorquartal gab es einen Sonderertrag: 1,6 Mio. $ weniger als im Vorquartal.","original":"Secs.\" 3Q26 NIM Key highlights Net interest income decreased by $1.6 million to $227.5 million primarily reflecting the following: $3.4 million in interest income recognized during 2Q26 from purchase discount and deferred fees accelerations due to certain refinancings and an increase of $4.8 million in deposit costs Partially offset by higher commercial and construction loan balances, reinvestment of…","beleg":[6]},
+      {"icon":"down","frage":"Warum sank das Eigenkapital?","antwort":"Vor allem verloren Anleihen im Bestand durch Zinsänderungen 119,4 Mio. $ an Wert: −101,3 Mio. $ zum Vorquartal.","original":"4Q25 1Q26 2Q26 3Q26 Key highlights Total equity amounted to $1.9 billion, a decrease of $101.3 million from prior quarter driven by a $119.4 million decrease in the fair value of available-for-sale debt securities due to changes in market interest rates recognized as part of accumulated other comprehensive loss Repurchased $50.0 million in common stock and declared $30.4 million in common stock dividends;…","beleg":[6]}
+    ]
+  }
 }
