@@ -60,6 +60,25 @@ export function dqCut(cols) {
   return -2; // Sprung am ersten Balken: keine gueltigen Balken
 }
 
+/** Nur breite Tafel des Berichts-Scores (PROTOKOLL.md, Nachtrag Y): Es gilt der Abschnitt nach dem letzten Sprung, sobald der Titel damit in die Tafel
+ *  kommt (10 Schlusskurse fuer den Umsatz, mindestens 1 Dollar). Sonst faellt ein Titel fuer immer heraus, der irgendwann um das Fuenffache sprang
+ *  (Vanda 2009, Riot, QXO, Corteva nach der Abspaltung). Reicht er nicht (EyePoint nach dem Einbruch unter 1 Dollar), gilt der letzte lange Abschnitt
+ *  davor, und die Reihe endet am Sprung wie bei dqCut. Rueckgabe wie dort: letzter gueltiger Tag, wenn die Reihe vorzeitig endet, sonst -1.
+ *  Nicht fuer Renditestudien: dort waere das ein Blick voraus. */
+export const AB_SPRUNG_MIN = 253;
+export function dqAbSprung(cols) {
+  const teile = []; let prev = NaN, da = null;
+  for (let t = 0; t < cols.c.length; t++) {
+    const c = cols.c[t]; if (!(c > 0)) continue;
+    if (!da || c / prev >= DQ_K || c / prev <= 1 / DQ_K) teile.push(da = { von: t, bis: t, n: 0 });
+    da.bis = t; da.n++; prev = c;
+  }
+  if (teile.length < 2) return -1;
+  const z = teile.at(-1), w = z.n >= 10 && cols.rc[z.bis] >= 1 ? z : teile.findLast((x) => x.n >= AB_SPRUNG_MIN) || teile[0], ende = w === z;
+  for (const k of ['o', 'h', 'l', 'c', 'rc', 'v']) { cols[k].fill(NaN, 0, w.von); if (!ende) cols[k].fill(NaN, w.bis + 1); }
+  return ende ? -1 : w.bis;
+}
+
 function loadRawByTicker(dir, wanted) {
   const out = new Map(), files = [];
   const walk = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const f = path.join(d, e.name); if (e.isDirectory()) walk(f); else if (e.name === 'series.jsonl.gz') files.push(f); } };
@@ -73,7 +92,7 @@ function loadRawByTicker(dir, wanted) {
   return out;
 }
 
-export function loadMarket({ workDir, delistedDir = null, delistedRawDir = null, to = null, limit = 0, log = console.log }) {
+export function loadMarket({ workDir, delistedDir = null, delistedRawDir = null, to = null, limit = 0, abSprung = false, log = console.log }) {
   const diagnostics = { jumps2to5: {}, delistedColumns: {} }, delistedCik = new Map();
   const cal = loadCalendar(ROOT, to), T = cal.dates.length, dayIdx = new Map(cal.dates.map((d, i) => [d, i]));
   const counts = { current: 0, currentNoBars: 0, delisted: 0, delistedNoRaw: 0, dqExcluded: 0, dqTruncated: 0, loaded: 0 };
@@ -89,9 +108,9 @@ export function loadMarket({ workDir, delistedDir = null, delistedRawDir = null,
       const t = dayIdx.get(String(b.date).slice(0, 10)); if (t === undefined) continue;
       cols.o[t] = +b.adjustedOpen; cols.h[t] = +b.adjustedHigh; cols.l[t] = +b.adjustedLow; cols.c[t] = +b.adjustedClose; cols.rc[t] = +b.close; cols.v[t] = +b.volume;
     }
-    const cut = dqCut(cols);
+    const gesprungen = dqJumpAt(cols) >= 0, cut = abSprung ? dqAbSprung(cols) : dqCut(cols);
     if (cut === -2) { counts.dqExcluded++; continue; }
-    if (cut >= 0) counts.dqTruncated++;
+    if (gesprungen) counts.dqTruncated++;
     tally(diagnostics.jumps2to5, 'heutige Titel', cols);
     prepared.push([id, cols, cut >= 0 ? { t: cut, recovery: 1, kind: 'DQ_K5_CUT' } : null]);
   }
