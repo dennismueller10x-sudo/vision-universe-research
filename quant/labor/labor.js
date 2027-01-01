@@ -52,7 +52,7 @@
   function pct(v, sign) { if (typeof v !== "number" || !isFinite(v)) return "–"; var x = v * 100; return (x < -0.049 ? "−" : sign && x > 0.049 ? "+" : "") + Math.abs(x).toLocaleString("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " %"; }
 
   /* ---------------------------------------------------------------- Modell (rein, testbar) */
-  function fresh() { return { weights: Object.assign({}, PRESETS[0][1]), n: 20, every: 3, universe: 1000, neutral: 0, maxSector: 0, weighting: "equal" }; }
+  function fresh() { return { weights: Object.assign({}, PRESETS[0][1]), n: 20, every: 3, universe: 1000, neutral: 0, maxSector: 25, weighting: "equal" }; }
   function clean(c) {
     var d = fresh(), w = {}; c = c || {};
     FACTORS.forEach(function (f) { var v = Math.round(Number(c.weights && c.weights[f[0]])); if (v > 0) w[f[0]] = Math.min(STEP, v); });
@@ -233,6 +233,15 @@
       ["Längste Zeit unter dem alten Hoch", x.longestUnderwater + " Monate"]], "Kennzahlen für Profis");
     return out;
   }
+  /* Woher die Rendite kam; die vier Teile ergeben zusammen genau den Abstand zum S&P 500 pro Jahr. */
+  function origin(p, c) {
+    var a = L.attribute(L.run(p, Object.assign({}, c, { detail: true }))); if (!a) return "";
+    var pts = function (v) { return pct(v, true).replace(" %", " Pkt."); }, q = [["Auswahlkreis", a.parts.pool, "alle Aktien der Auswahl, gleich gewichtet, gegen den S&P 500"], ["Branchen", a.parts.sectors, "welche Branchen die Regel höher oder niedriger gewichtet hat"], ["Aktienauswahl", a.parts.stocks, "die gewählten Aktien gegen ihre eigene Branche"], ["Kosten", a.parts.costs, "Gebühren und halber Spread"]], max = Math.max.apply(null, q.map(function (x) { return Math.abs(x[1]); }).concat([0.001])), t = a.titles;
+    var name = function (x) { var n = p.head.titles[x.title]; return n && n[0] ? esc(n[0]) : "nicht mehr börsennotiert"; };
+    return '<div class="vu-sect"><h3>Woher kam die Rendite?</h3></div><p class="vu-sm vu-mu">Abstand zum S&amp;P 500 pro Jahr: <b>' + pct(a.excess, true).replace(" %", " Prozentpunkte") + "</b>. Die vier Teile, ebenfalls in Prozentpunkten, ergeben zusammen genau diesen Abstand.</p>" + '<div class="sl-q">' + q.map(function (x) { return '<div class="sl-q__r"><span>' + esc(x[0]) + '</span><i class="' + (x[1] < 0 ? "is-dn" : "") + '" style="width:' + Math.max(1, Math.round(Math.abs(x[1]) / max * 100)) + '%"></i><b class="vu-num">' + pct(x[1], true).replace(" %", "") + "</b></div>"; }).join("") + '</div><p class="vu-xs vu-mu">' + q.map(function (x) { return esc(x[0] + ": " + x[2]); }).join(". ") + ".</p>" +
+      '<p class="vu-sm"><b>' + t.winners + " von " + t.count + " Aktien trugen positiv bei.</b> Vor Kosten waren es " + pct(t.gross) + " pro Jahr. Hätten die zehn stärksten Aktien nichts verdient, wären es " + pct(t.withoutTop) + " gewesen. Die stärksten: " + t.top.slice(0, 5).map(name).join(", ") + ".</p>" +
+      '<details class="sl-d"><summary>Branche für Branche</summary>' + table(["Branche", "Gewicht", "Alle Aktien", "Branchen", "Aktienauswahl"], a.sectors.map(function (z) { return [esc((L.SECTORS[z.sector] || L.SECTORS[0])[1]), pct(z.weight), pct(z.base), pts(z.allocation), pts(z.selection)]; }), "Beitrag je Branche") + "</details>";
+  }
   function backtest(p, c, variants) {
     if (!L.normalize(c.weights, p.head.factors)) return "";
     if (L.needsExtras(c) && !p.extras) return '<section class="sl-sec" id="sl-bt">' + U.blank("Für Branchen und Gewichtung fehlen die historischen Daten noch. Sie kommen mit dem nächsten Datenlauf.", { verdict: false }) + "</section>";
@@ -243,7 +252,7 @@
     return '<section class="sl-sec" id="sl-bt"><div class="vu-sect"><h2>Backtest deiner Regel</h2>' + U.research() + '</div><p class="vu-xs vu-mu">Interne Ansicht, nicht öffentlich.</p>' + period(p, c) + '<div class="vu-grid sl-tiles">' +
       U.tile("Deine Regel pro Jahr", pct(P.cagr), "S&P 500: " + pct(B.cagr)) + U.tile("Größter Rückgang", pct(P.maxDrawdown), "S&P 500: " + pct(B.maxDrawdown)) + U.tile("Alle Aktien der Auswahl", pct(s.equal.cagr), "pro Jahr, gleich gewichtet, ohne Kosten") + U.tile("Umschlag pro Jahr", Math.round(r.turnoverPerYear * 100) + " %", "Kosten " + pct(r.costPerYear)) + "</div>" + curve(r.months) +
       (s.fiveYear.windows ? '<p class="vu-sm">In ' + s.fiveYear.ahead + " von " + s.fiveYear.windows + " Fünfjahres-Zeiträumen lag die Regel im Backtest über dem Vergleichsmaßstab.</p>" : "") +
-      pro(p, c, r) +
+      origin(p, c) + pro(p, c, r) +
       '<div class="vu-sect"><h3>Ehrlichkeits-Check</h3></div><p class="vu-sm vu-mu">Dieselbe Regel, je eine Annahme geändert. Große Abstände heißen: Das Ergebnis hängt an dieser Annahme.</p>' + table(["Annahme", "pro Jahr", "Unterschied", "Größter Rückgang"], [["<b>Deine Regel</b>", pct(P.cagr), "", pct(P.maxDrawdown)]].concat(h.map(function (x) { return [esc(x.title) + '<small class="vu-mu">' + esc(x.why) + "</small>", pct(x.cagr), pct(x.cagr - P.cagr, true).replace(" %", " Pkt."), pct(x.maxDrawdown)]; })), "Ehrlichkeits-Check") +
       '<div class="vu-sect"><h3>Kalenderjahre</h3></div>' + table(["Jahr", "Regel", "S&P 500", "Abstand"], s.years.slice().reverse().map(function (y) { return [y.year + (y.partial ? "*" : ""), pct(y.portfolio, true), pct(y.benchmark, true), pct(y.portfolio - y.benchmark, true).replace(" %", " Pkt.")]; }), "Kalenderjahre") +
       '<details class="sl-d"><summary>Monat für Monat</summary>' + table(["Jahr"].concat(nn), s.years.slice().reverse().map(function (y) { return [y.year].concat(nn.map(function (_, i) { var v = y.months[i + 1]; return v === undefined ? "" : '<span class="' + (v < 0 ? "sl-dn" : "sl-up") + '">' + pct(v).replace(" %", "") + "</span>"; })); }), "Monatsergebnisse in Prozent") + "</details>" +

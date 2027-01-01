@@ -198,3 +198,14 @@ test("SL26 · Branchenvergleich: dieselben vier Regeln wie die Vorlagen der Seit
   const out = B.sectorCheck(done(B.build(raw(), opt)));
   assert.equal(out.length, 4); assert.deepEqual(Object.keys(out[0]), ["regel", "ohne", "neutral", "grenze25", "neutralUndGrenze"]); assert.ok(Number.isFinite(out[0].neutral.cagr));
 });
+test("SL27 · Herkunft der Rendite: Teile ergeben genau den Abstand, Vorzeichen von Hand, Voreinstellung 25 % je Branche", () => {
+  const names = [["A", 0], ["B", 0], ["C", 0], ["D", 0]], flat = Array.from({ length: 12 }, () => ({ bench: 0.01, rows: [[0, 0.04, 4, 90, null, 6], [1, 0.02, 4, 10, null, 6], [2, 0, 4, 20, null, 11], [3, 0, 4, 30, null, 11]] }));
+  const a = L.attribute(L.run(hand(flat, names), { ...cfg, detail: true })); // A allein: alle 1,5 %, Technik 3 %, A 4 %
+  const total = x => Object.values(x.parts).reduce((s, v) => s + v, 0); near(total(a), a.excess, 1e-9); near(a.parts.pool / a.parts.sectors, 0.5 / 1.5, 1e-6); near(a.parts.stocks / a.parts.sectors, 1 / 1.5, 1e-6); near(a.parts.costs, 0);
+  assert.equal(a.titles.count, 1); near(a.titles.gross, 1.04 ** 12 - 1, 1e-9); near(a.titles.withoutTop, 0, 1e-9); near(a.sectors.find(s => s.sector === 11).base, 0.5); near(a.sectors.find(s => s.sector === 6).weight, 1);
+  let z = 7; const rnd = () => (z = z * 16807 % 2147483647) / 2147483647, wild = Array.from({ length: 30 }, () => ({ bench: rnd() * 0.1 - 0.045, rows: names.map((_, i) => [i, rnd() * 0.3 - 0.14, 20, Math.floor(rnd() * 100), null, [6, 6, 11, 4][i], 100 + i, 0.3]).filter(r => r[0] !== 3 || rnd() > 0.4) }));
+  for (const o of [{}, { n: 2, every: 3, weighting: "size" }, { n: 3, every: 6, maxSector: 40 }]) { const r = L.run(hand(wild, names), { ...cfg, ...o, costs: true, detail: true }), b = L.attribute(r), s = L.summarize(r); near(b.excess, s.portfolio.cagr - s.benchmark.cagr, 1e-9); near(total(b), b.excess, 1e-9); assert.ok(b.parts.costs < 0); near(b.sectors.reduce((x, q) => x + q.allocation, 0), b.parts.sectors, 1e-9); }
+  assert.equal(L.attribute(L.run(hand(flat, names), cfg)), null, "nur auf Anforderung");
+  assert.equal(P.clean({ weights: { momentum: 1 } }).maxSector, 0, "gespeicherte Regeln bleiben, wie sie waren");
+  const p = done(B.build(raw(), opt)), html = P.backtest(p, P.clean({ weights: { momentum: 5 }, universe: 1000, n: 20, maxSector: 25 }), 1); assert.match(html, /Woher kam die Rendite/); assert.match(html, /Branche für Branche/); assert.doesNotMatch(html, /undefined|NaN/);
+});
