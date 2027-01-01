@@ -4,7 +4,7 @@
  "note": "Lange Discover-Kursreihen (Wochenschluss, split-bereinigt) aus der Historienablage. Erzeugt von scripts/market/publish-long-series.mjs; geprueft von assert-public-data-hygiene.mjs.",
  "grain": "weekly",
  "range": "MAX",
- "count": 5593,
+ "count": 5588,
  "pathPattern": "/quant/data/market/discover-series-long/<securityId>.json",
  "summary": {
   "requested": 6,
@@ -13,5 +13,10 @@
   "missing": 0,
   "tooShort": 0,
   "failed": 0
+ },
+ "pruned": {
+  "at": "2027-01-01T06:22:18.784Z",
+  "removed": 5,
+  "reason": "nicht mehr im Umfang (--prune-only)"
  }
 }
