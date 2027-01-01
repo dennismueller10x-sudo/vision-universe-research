@@ -11,6 +11,7 @@ test("EL-1 nur eindeutige Paare", () => {
   assert.equal(key("Vanguard FTSE Japan UCITS ETF - (USD) Accumulating"), "teil:japan");
   assert.equal(key("Vanguard FTSE Developed Europe ex UK UCITS ETF"), "teil:europaExUk");
   assert.equal(key("Vanguard FTSE Developed Europe UCITS ETF"), "teil:europa");
+  assert.equal(key("Vanguard USD Treasury Bond UCITS ETF (acc)"), "ucits:IE00BF2GFH28");
   assert.equal(key("Vanguard FTSE Global All-Cap UCITS ETF"), "us:VT");
   assert.equal(key("WisdomTree Cloud Computing UCITS ETF - USD Acc"), "us:WCLD");
   assert.equal(key("VANGUARD FUNDS PLC (USD) Distributing", "IE00B95PGT31"), "teil:japan");

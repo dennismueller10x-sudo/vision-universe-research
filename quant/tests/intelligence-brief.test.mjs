@@ -41,6 +41,9 @@ const api = Service.create({
    eigener Vorlage, ein bestätigtes Setup, ein Multi-Class-Titel mit
    zurückgehaltener Bewertung, ein zu junger Titel. */
 const PROBE = ["NVDA", "AAPL", "WSBCO", "GOOGL", "JPM", "RILYN", "WBD", "AACO", "AACG"];
+/* Setup-Zustaende wechseln taeglich; am 31.12.2026 stand keiner der neun Titel in einem entscheidbaren Zustand.
+   Die Setup-Pruefung laeuft deshalb zusaetzlich ueber grosse Titel verschiedener Sektoren. */
+const SETUP_PROBE = [...PROBE, "MSFT", "XOM", "META", "AMZN", "KO", "CAT", "GE", "LLY", "COST", "WMT", "PLTR", "AVGO", "NFLX", "UNH", "HD", "PG", "CVX", "NEE", "V", "ORCL"];
 
 test("eine Stärke liegt über dem Mittelfeld - sonst heisst sie nicht so", () => {
   /* Der Fehler in Worten: die höchste von fünf schwachen Eigenschaften ist
@@ -185,7 +188,7 @@ test("ein Mustervergleich ist entweder ein Befund oder eine Lücke, nie beides",
 
 test("das Setup beantwortet vier Fragen, und wo es eine nicht kann, sagt es warum", async () => {
   let entscheidbar = 0;
-  for (const ticker of PROBE) {
+  for (const ticker of SETUP_PROBE) {
     const b = await api.getIntelligenceBrief(ticker);
     const s = b.setup;
     if (s.state === "UNAVAILABLE") { assert.ok(s.reason, ticker + ": Absage ohne Grund"); continue; }
