@@ -5,7 +5,8 @@ html[data-vu-dock] .sl{padding-bottom:24px}
 .sl:focus{outline:none}
 .sl-skip,.sl-vh{position:absolute;left:-9999px}
 .sl-skip:focus{left:12px;top:12px;z-index:99;padding:8px 12px;border-radius:999px;background:var(--vu-lime);color:#000;font-weight:800}
-.sl .sl-head{border-radius:22px;padding:18px;background:#0e1013;color:#fff}
+.sl .sl-head{border-radius:22px;padding:18px;color:#fff}
+:root:not([data-theme=dark]) .sl .sl-head.vu-night{background:#0e1013}
 :root[data-theme=dark] .sl .sl-head{background:#1c1f24}
 .sl-head h1{margin:6px 0 0;font-size:34px;font-weight:900;letter-spacing:-.045em;line-height:1.02;color:#fff}
 .sl-head p{margin:8px 0 0;color:#bdbdbd;font-size:14px;line-height:1.4}
