@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "generated": true,
-  "generated_at_utc": "2026-12-31T06:28:45.703Z",
+  "generated_at_utc": "2027-01-01T06:25:11.757Z",
   "generator": "scripts/universe/build-sec-universe.mjs",
   "description": "SEC-Universum aus dem kanonischen Company Master. NICHT von Hand pflegen - Aenderungen gehoeren in den Master oder in die CIK-Zuordnung. quant/config/sec-universe.json bleibt der handgepflegte Validierungssatz und steht hier an erster Stelle; eine Regression an diesen fuenf Titeln faellt damit weiterhin zuerst auf. Das Feld `cik` ist wie dort ein Hinweis: die Pipeline loest den Ticker gegen die SEC-Ticker-Map auf. Fuer ein generiertes Universum gehoert `--skip-unresolved` dazu - ein Kuerzel, das die SEC nicht kennt, ist hier der Normalfall und kein Konfigurationsfehler.",
   "sources": {
@@ -23,13 +23,13 @@
   "limit": null,
   "limitNote": "Keine Obergrenze. Die Groesse ergibt sich aus dem Master und der CIK-Zuordnung.",
   "totals": {
-    "instrumentsInMaster": 7843,
+    "instrumentsInMaster": 7845,
     "candidates": 5479,
     "companies": 5480,
     "validationSet": 5,
-    "withDeliveredStockPage": 5162,
+    "withDeliveredStockPage": 5159,
     "excluded": {
-      "noCik": 1200,
+      "noCik": 1202,
       "notUs": 0,
       "wrongType": 165,
       "inactive": 0,
@@ -5662,17 +5662,6 @@
       "cik": "0001299709",
       "instrumentId": "vu_fde5ae15932e74",
       "exchange": "NYSE",
-      "active": true,
-      "cikSource": "sec:company_tickers_exchange",
-      "why": "Traegt heute eine Aktienseite.",
-      "role": "deliveredStockPage"
-    },
-    {
-      "ticker": "AXG",
-      "name": "Solowin Holdings, Ltd.",
-      "cik": "0001959224",
-      "instrumentId": "vu_3817cf69e42547",
-      "exchange": "NASDAQ",
       "active": true,
       "cikSource": "sec:company_tickers_exchange",
       "why": "Traegt heute eine Aktienseite.",
@@ -21763,17 +21752,6 @@
       "name": "GigaCloud Technology Inc",
       "cik": "0001857816",
       "instrumentId": "vu_6540d44d10ce1e",
-      "exchange": "NASDAQ",
-      "active": true,
-      "cikSource": "sec:company_tickers_exchange",
-      "why": "Traegt heute eine Aktienseite.",
-      "role": "deliveredStockPage"
-    },
-    {
-      "ticker": "GCTK",
-      "name": "Glucotrack, Inc.",
-      "cik": "0001506983",
-      "instrumentId": "vu_ccb03420282e1e",
       "exchange": "NASDAQ",
       "active": true,
       "cikSource": "sec:company_tickers_exchange",
@@ -47734,17 +47712,6 @@
       "role": "deliveredStockPage"
     },
     {
-      "ticker": "SITC",
-      "name": "SITE Centers Corp.",
-      "cik": "0000894315",
-      "instrumentId": "vu_a65140fd44991d",
-      "exchange": "NYSE",
-      "active": true,
-      "cikSource": "sec:company_tickers_exchange",
-      "why": "Traegt heute eine Aktienseite.",
-      "role": "deliveredStockPage"
-    },
-    {
       "ticker": "SITE",
       "name": "SiteOne Landscape Supply, Inc.",
       "cik": "0001650729",
@@ -59269,6 +59236,17 @@
       "role": "universe"
     },
     {
+      "ticker": "AXG",
+      "name": "Solowin Holdings, Ltd.",
+      "cik": "0001959224",
+      "instrumentId": "vu_3817cf69e42547",
+      "exchange": "NASDAQ",
+      "active": true,
+      "cikSource": "sec:company_tickers_exchange",
+      "why": "Aus dem Company Master; US-Emittent mit CIK.",
+      "role": "universe"
+    },
+    {
       "ticker": "AXINU",
       "name": "Axiom Intelligence Acquisition Corp 1",
       "cik": "0002057030",
@@ -60367,6 +60345,17 @@
       "cik": "0001820872",
       "instrumentId": "vu_c4a32e60f1d292",
       "exchange": "NYSE",
+      "active": true,
+      "cikSource": "sec:company_tickers_exchange",
+      "why": "Aus dem Company Master; US-Emittent mit CIK.",
+      "role": "universe"
+    },
+    {
+      "ticker": "GCTK",
+      "name": "Glucotrack, Inc.",
+      "cik": "0001506983",
+      "instrumentId": "vu_ccb03420282e1e",
+      "exchange": "NASDAQ",
       "active": true,
       "cikSource": "sec:company_tickers_exchange",
       "why": "Aus dem Company Master; US-Emittent mit CIK.",
@@ -61904,6 +61893,17 @@
       "alsoTickers": [
         "SIMAW"
       ],
+      "role": "universe"
+    },
+    {
+      "ticker": "SITC",
+      "name": "SITE Centers Corp.",
+      "cik": "0000894315",
+      "instrumentId": "vu_a65140fd44991d",
+      "exchange": "NYSE",
+      "active": true,
+      "cikSource": "sec:company_tickers_exchange",
+      "why": "Aus dem Company Master; US-Emittent mit CIK.",
       "role": "universe"
     },
     {

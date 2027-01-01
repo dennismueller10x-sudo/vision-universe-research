@@ -483,9 +483,9 @@
       "cik": "0001758530",
       "name": "So-Young International Inc.",
       "sic": "7374",
-      "rawFacts": 3917,
-      "mappedFacts": 741,
-      "unmappedFacts": 3024,
+      "rawFacts": 4545,
+      "mappedFacts": 857,
+      "unmappedFacts": 3516,
       "calendarYears": 9,
       "industry": null,
       "industryMetrics": {},
@@ -594,8 +594,8 @@
         }
       },
       "quality": {
-        "HIGH": 59,
-        "MEDIUM": 19
+        "HIGH": 58,
+        "MEDIUM": 20
       },
       "pit": {
         "state": "PIT_READY",
@@ -603,35 +603,37 @@
         "resolvedValues": 78
       },
       "qualitySummary": {
-        "rules_version": "1.0.0",
-        "total": 3347,
+        "rules_version": "1.1.0",
+        "total": 3891,
         "by_severity": {
-          "INFO": 3024,
-          "WARNING": 323
+          "INFO": 3516,
+          "WARNING": 375
         },
         "by_code": {
-          "CONCEPT_DISAGREEMENT": 323,
-          "UNKNOWN_CONCEPT": 3024
+          "CONCEPT_DISAGREEMENT": 374,
+          "RESTATEMENT_CONFLICT": 1,
+          "UNKNOWN_CONCEPT": 3516
         }
       },
       "latestFiling": {
-        "accession": "0001104659-26-047129",
-        "filing_date": "2026-04-23",
-        "form": "20-F",
-        "periodic_filings": 7
+        "accession": "0001104659-26-141797",
+        "filing_date": "2026-12-31",
+        "form": "20-F/A",
+        "periodic_filings": 8,
+        "acceptance_datetime": "2026-12-31T11:10:02.000Z"
       },
       "versions": {
         "normalization_schema": "1.0.0",
-        "normalization_logic": "1.9.0",
-        "formula": "1.2.0",
+        "normalization_logic": "1.20.0",
+        "formula": "1.6.0",
         "provider_adapter": "sec-edgar-1.0.0",
-        "quality_rules": "1.0.0",
+        "quality_rules": "1.1.0",
         "metric_registry": {
           "schema_version": 1,
-          "mapping_version": "1.5.0"
+          "mapping_version": "1.13.0"
         }
       },
-      "sourceDigest": "ab19dc9c2e55975f40d852c74bd052ffc82b6a4fbd1ec43d4bed97852300ecc2",
+      "sourceDigest": "8fa0cb18d6ca1b1071d5470a0d6d5f3035f9e526133d24796af4d1db7a6a4fa8",
       "issuerId": "iss_cik_0001758530"
     },
     {
