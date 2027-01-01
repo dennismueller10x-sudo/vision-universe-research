@@ -735,7 +735,7 @@
   }
   function blank(title, text) {
     main.setAttribute("aria-busy", "false");
-    main.innerHTML = '<div class="k-px" style="padding-top:40px"><h1 style="font-size:22px">' + esc(title) + '</h1><p class="k-md k-mut k-mt8">' + esc(text) + '</p><a class="k-btn k-mt16 k-tap" href="/discover/#/suche">Aktie suchen</a></div>';
+    main.innerHTML = '<div class="k-px" style="padding-top:40px"><h1 style="font-size:22px">' + esc(title) + '</h1><p class="k-md k-mut k-mt8">' + esc(text) + '</p><a class="k-btn k-mt16 k-tap" href="/markt/#/suche">Aktie suchen</a></div>';
   }
   function hedgeOf(ticker) {
     return S.data.getJSON("/hedgefonds/data/stocks/index.json").then(function (ix) {

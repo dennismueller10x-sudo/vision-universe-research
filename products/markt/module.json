@@ -1,7 +1,7 @@
 {
  "schema": "vu-module-2",
  "id": "markt",
- "label": "Markt auf einen Blick",
+ "label": "Aktien",
  "status": "LIVE",
  "route": "/markt/",
  "access": "free",
@@ -10,6 +10,9 @@
  "reads": [
   "eodPrices",
   "longSeries"
+ ],
+ "producers": [
+  "products/markt/producer/build-verzeichnis.mjs"
  ],
  "tests": [
   "products/markt/tests/*.test.mjs"
