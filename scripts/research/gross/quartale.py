@@ -348,6 +348,10 @@ def erweitert(facts):
     return j if vergleich(j) else a
 
 
+def umsatzposten():
+    return {("us-gaap", c) for c in DAUER["rev"] + ERSATZ_UMSATZ + ["InterestIncomeExpenseNet"]} | {("ifrs-full", c) for c in IFRS["rev"]}
+
+
 def konzepte():
     """Alle Posten, die oben gelesen werden: (Taxonomie, Name)."""
     plan = [c for d in (DAUER, BESTAND) for cs in d.values() for c in cs] + EPS + AKTIEN + ERSATZ_UMSATZ + VOR_STEUERN + ["InterestIncomeExpenseNet", "NoninterestIncome"]
@@ -381,7 +385,12 @@ def _eine(name):
         zusatz = _ZUSATZ.get(cik) or {}
         if _ERGAENZT:
             zusatz = {k: m for k, m in zusatz.items() if any(v[1] in DAUER["rev"] for v in m.values)}
-        voll, neu = fsds.supplement_company_facts(voll, zusatz)
+        if _ERWEITERT:  # Nachtrag Y: Von manchen Meldungen kennt die Sammeldatei nur das Deckblatt (TSMC 2025); das Deckblatt zaehlt nicht als Meldung.
+            voll = {**voll, "facts": {k: v for k, v in (voll.get("facts") or {}).items() if k != "dei"}}
+            # Wer sonst Umsatz meldet, dessen Meldung ohne Umsatz (gemeinsame Meldung mehrerer Gesellschaften) zaehlt auch hier nicht.
+            if any(voll["facts"].get(x, {}).get(c) for x, c in umsatzposten()):
+                zusatz = {k: m for k, m in zusatz.items() if any((v[0], v[1]) in umsatzposten() for v in m.values)}
+        voll, neu = fsds.supplement_company_facts(voll, zusatz, allow_unjudged=_ERWEITERT)
         f = voll.get("facts") or {}
         if _ERGAENZT:
             e = firma(f) if alt or neu else a

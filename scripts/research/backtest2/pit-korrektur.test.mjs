@@ -8,7 +8,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { allocate, setSecurity, setTerminal, finalize } from './market.mjs';
 import { forwardReturn, monthEnds } from './merkmale.mjs';
-import { dqCut, dqJumpAt } from './data.mjs';
+import { dqAbSprung, dqCut, dqJumpAt } from './data.mjs';
 import { sideBps, setCostBase, costBase, FEE_BPS, SLIPPAGE_BPS } from './engine.mjs';
 
 const cols = (c, o = c) => ({ o: Float64Array.from(o), h: Float64Array.from(c), l: Float64Array.from(c), c: Float64Array.from(c), rc: Float64Array.from(c), v: new Float64Array(c.length).fill(1e6) });
@@ -64,4 +64,10 @@ test('D9 · Grundkosten je Lauf einstellbar, Standard unveraendert 1 + 5 bp', ()
   assert.throws(() => setCostBase(101));
   setCostBase(FEE_BPS + SLIPPAGE_BPS);
   assert.equal(sideBps(5e7), vorher);
+});
+
+test('Nachtrag Y: fuer die breite Tafel beginnt die Reihe am letzten Sprung', () => {
+  const mk = (c) => Object.fromEntries(['o', 'h', 'l', 'c', 'rc', 'v'].map((k) => [k, Float64Array.from(c)])), x = mk([1, 1, 10, 11, NaN, 1, 1.1, 1.2]), y = mk([5, 6, 7]);
+  assert.equal(dqAbSprung(x), 5); assert.deepEqual([...x.c].map((v) => v > 0), [false, false, false, false, false, true, true, true]); assert.ok(Number.isNaN(x.v[2]));
+  assert.equal(dqAbSprung(y), -1); assert.deepEqual([...y.c], [5, 6, 7]);
 });

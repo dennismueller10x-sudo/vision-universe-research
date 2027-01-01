@@ -222,8 +222,8 @@ export function report(res) {
   return L.join('\n') + '\n';
 }
 
-function loadBundleIndex(dir) {
-  const idx = JSON.parse(fs.readFileSync(path.join(dir, 'index.json'), 'utf8')), bySec = new Map();
+function loadBundleIndex(dir, datei = 'index.json') {
+  const idx = JSON.parse(fs.readFileSync(path.join(dir, datei), 'utf8')), bySec = new Map();
   for (const [cik, e] of Object.entries(idx.issuers || {})) for (const id of e.securityIds || []) bySec.set(id, cik);
   return bySec;
 }
@@ -239,8 +239,8 @@ export function loadInputs(a) {
   const cal = JSON.parse(fs.readFileSync(path.join(ROOT, 'quant/data/market/multi-asset/series/SPY.json'), 'utf8')).points.map((p) => p[0]).filter((d) => d >= '2007-01-01');
   /* latest (Monatslauf): bis zum letzten Monatsschluss des Kalenders, unabhängig vom Stand der Gesamtrendite-Reihen */
   const end = a.latest ? latestFormation(cal) : [lastCompleteMonthEnd(cal), cal.findLast((d) => d <= benchEnd)].sort()[0];
-  const { market: m, counts, diagnostics, delistedCik } = loadMarket({ workDir: a.workDir, delistedDir: a.delistedDir, delistedRawDir: a.delistedRawDir, to: end, limit: a.smoke ? 400 : 0 });
-  const secCik = loadBundleIndex(a.fundamentals), cache = new Map();
+  const { market: m, counts, diagnostics, delistedCik } = loadMarket({ workDir: a.workDir, delistedDir: a.delistedDir, delistedRawDir: a.delistedRawDir, to: end, limit: a.smoke ? 400 : 0, abSprung: !!a.abSprung });
+  const secCik = loadBundleIndex(a.fundamentals, a.fundIndex), cache = new Map();
   const bundleOf = (s) => {
     const id = m.ids[s], cik = secCik.get(id) || delistedCik.get(id);
     if (!cik) return null;

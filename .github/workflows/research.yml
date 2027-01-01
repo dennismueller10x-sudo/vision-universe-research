@@ -154,9 +154,15 @@ jobs:
           fi
           echo "Dateien im Push: $(wc -l < "$PUSH_FILES"), unbekannt=$PUSH_FILES_UNKNOWN"
           export PUSH_FILES PUSH_FILES_UNKNOWN
+          # Zweiter Monatstermin des Berichts-Scores (8., Tafel und Mitlauf): faellt aus, wenn der erste (6.) den Vormonat schon geliefert hat.
+          # Ist der Stand nicht lesbar, laeuft er: ein doppelter Lauf schadet nicht (eine festgehaltene Liste wird nie ueberschrieben).
+          case "${SCHEDULE:-}" in "23 2 8 * *"|"23 5 8 * *")
+            stand=$(gh api "repos/$REPO/contents/aktie/berichte-score/index.json?ref=main" -H "Accept: application/vnd.github.raw" --jq .asOf || true)
+            if [ "${stand:0:7}" = "$(date -u -d "$(date -u +%Y-%m-01) -1 day" +%Y-%m)" ]; then echo "Berichts-Score steht schon auf $stand - zweiter Termin entfaellt"; SCHEDULE=erledigt; fi ;;
+          esac
           python3 - <<'PY'
           import fnmatch, json, os, re
-          SPEC = json.loads(r"""{"anpassung-diagnose": {"crons": [], "dispatch": true, "required": []}, "berichte": {"crons": ["13 4 * * 6", "11 21 5 * *", "23 5 6 * *"], "dispatch": true, "required": []}, "delisting-probe": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"]}, "required": []}, "edge2-paper": {"crons": ["47 8 * * 6"], "dispatch": true, "required": []}, "elliott-register": {"crons": ["23 9 * * 6", "47 7 * * 0", "17 6 * * 1", "41 5 * * 3"], "dispatch": true, "required": []}, "emerging-leaders": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"]}, "required": []}, "etf-universum": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"], "paths": ["products/vorsorge/producer/**", "vorsorge/engines/**", ".github/workflows/research.yml"]}, "required": []}, "europa-esef": {"crons": [], "dispatch": true, "required": []}, "hausstrategie-forschung": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"]}, "required": []}, "labor": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"]}, "required": ["phase"]}, "muster-gesamtrendite": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"]}, "required": []}, "mustervolumen": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"]}, "required": []}, "portfolio": {"crons": ["23 2 6 * *", "41 14 7 * *"], "dispatch": true, "push": {"branches": ["claude/**"]}, "required": []}, "faktor-gewichte": {"crons": [], "dispatch": true, "required": []}, "faktor-prognose": {"crons": [], "dispatch": true, "required": []}, "quality-marge-pit": {"crons": [], "dispatch": true, "required": []}, "v13-archiv": {"crons": [], "dispatch": false, "push": {"branches": ["claude/**"]}, "required": []}, "vorsorge-etf": {"crons": ["37 3 20 1,4,7,10 *"], "dispatch": true, "push": {"branches": ["claude/**"], "paths": ["products/vorsorge/producer/**", "vorsorge/engines/**", ".github/workflows/research.yml"]}, "required": []}, "vorsorge-recht": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"], "paths": [".github/workflows/research.yml", "products/vorsorge/producer/fetch-legal-sources.sh"]}, "required": []}}""")
+          SPEC = json.loads(r"""{"anpassung-diagnose": {"crons": [], "dispatch": true, "required": []}, "berichte": {"crons": ["13 4 * * 6", "11 21 5 * *", "23 5 6 * *", "23 5 8 * *"], "dispatch": true, "required": []}, "delisting-probe": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"]}, "required": []}, "edge2-paper": {"crons": ["47 8 * * 6"], "dispatch": true, "required": []}, "elliott-register": {"crons": ["23 9 * * 6", "47 7 * * 0", "17 6 * * 1", "41 5 * * 3"], "dispatch": true, "required": []}, "emerging-leaders": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"]}, "required": []}, "etf-universum": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"], "paths": ["products/vorsorge/producer/**", "vorsorge/engines/**", ".github/workflows/research.yml"]}, "required": []}, "europa-esef": {"crons": [], "dispatch": true, "required": []}, "hausstrategie-forschung": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"]}, "required": []}, "labor": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"]}, "required": ["phase"]}, "muster-gesamtrendite": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"]}, "required": []}, "mustervolumen": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"]}, "required": []}, "portfolio": {"crons": ["23 2 6 * *", "23 2 8 * *", "41 14 7 * *"], "dispatch": true, "push": {"branches": ["claude/**"]}, "required": []}, "faktor-gewichte": {"crons": [], "dispatch": true, "required": []}, "faktor-prognose": {"crons": [], "dispatch": true, "required": []}, "quality-marge-pit": {"crons": [], "dispatch": true, "required": []}, "v13-archiv": {"crons": [], "dispatch": false, "push": {"branches": ["claude/**"]}, "required": []}, "vorsorge-etf": {"crons": ["37 3 20 1,4,7,10 *"], "dispatch": true, "push": {"branches": ["claude/**"], "paths": ["products/vorsorge/producer/**", "vorsorge/engines/**", ".github/workflows/research.yml"]}, "required": []}, "vorsorge-recht": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"], "paths": [".github/workflows/research.yml", "products/vorsorge/producer/fetch-legal-sources.sh"]}, "required": []}}""")
           ev, ref = os.environ.get("EVENT", ""), os.environ.get("REF", "")
           def glob_re(p):
               # GitHub-Filtermuster: ** beliebig, * ohne '/', ? ein Zeichen, [..] Klasse; Praefix '!' = Ausschluss
@@ -228,7 +234,7 @@ jobs:
   portfolio:
     needs: [auswahl]
     if: >-
-      needs.auswahl.outputs.portfolio == 'true' && (((inputs.zeitplan != '') && (inputs.zeitplan == '23 2 6 * *' || inputs.zeitplan == '41 14 7 * *')) || (github.event_name == 'workflow_dispatch' && !inputs.zeitplan) || contains(github.event.head_commit.message, '[quant-portfolio-research]') || contains(github.event.head_commit.message, '[edge-e3:') || contains(github.event.head_commit.message, '[edge2:') || contains(github.event.head_commit.message, '[elliott-depot]') || contains(github.event.head_commit.message, '[elliott-lernrunde]'))
+      needs.auswahl.outputs.portfolio == 'true' && (((inputs.zeitplan != '') && (inputs.zeitplan == '23 2 6 * *' || inputs.zeitplan == '23 2 8 * *' || inputs.zeitplan == '41 14 7 * *')) || (github.event_name == 'workflow_dispatch' && !inputs.zeitplan) || contains(github.event.head_commit.message, '[quant-portfolio-research]') || contains(github.event.head_commit.message, '[edge-e3:') || contains(github.event.head_commit.message, '[edge2:') || contains(github.event.head_commit.message, '[elliott-depot]') || contains(github.event.head_commit.message, '[elliott-lernrunde]'))
     permissions: {contents: write}
     concurrency:
       group: quant-portfolio-research-${{ github.ref_name }}-${{ (github.event_name == 'push' && !contains(github.event.head_commit.message, '[quant-portfolio-research]') && !contains(github.event.head_commit.message, '[edge-e3:') && !contains(github.event.head_commit.message, '[edge2:') && !contains(github.event.head_commit.message, '[elliott-depot]') && !contains(github.event.head_commit.message, '[elliott-lernrunde]')) && github.run_id || 'run' }}
@@ -352,13 +358,13 @@ jobs:
           if [ "$MODE" = merkmale-tafel ]; then
             [ -n "$SEC_USER_AGENT" ] || { echo "::error::Secret SEC_USER_AGENT fehlt"; exit 1; }
             curl -sSfL --retry 4 --retry-delay 10 -A "$SEC_USER_AGENT" -o "$RUNNER_TEMP/companyfacts.zip" https://www.sec.gov/Archives/edgar/daily-index/xbrl/companyfacts.zip
-            python3 scripts/quant/portfolio/build_pit_fundamentals.py --out "$RUNNER_TEMP/pit-fundamentals" --archive "$RUNNER_TEMP/companyfacts.zip" --workers 4 --nachfolger quant/config/sec-successor-issuers.json
+            python3 scripts/quant/portfolio/build_pit_fundamentals.py --out "$RUNNER_TEMP/pit-fundamentals" --archive "$RUNNER_TEMP/companyfacts.zip" --workers 4 --nachfolger quant/config/sec-successor-issuers.json --zuordnung quant/data/universe/cik-map.json
             # Breite Tafel (Folgetest V): zweiter Versuch fuer Banken, lange Quartale und auslaendische Jahresberichte.
             # Nachtrag W: Meldungen, die der Sammeldatei fehlen (Visa, Citigroup, TSMC), aus den Financial Statement Data Sets; ein fehlendes Quartal stoppt nichts.
             FSDS=""; for q in $(python3 -c 'import sys,datetime; sys.path.insert(0,"scripts"); from quant.sec import fsds; print(*fsds.recent_quarters(datetime.date.today(), 8))'); do
               if curl -sSfL --retry 4 --retry-delay 10 -A "$SEC_USER_AGENT" -o "$RUNNER_TEMP/fsds-$q.zip" "https://www.sec.gov/files/dera/data/financial-statement-data-sets/$q.zip"; then FSDS="$FSDS,$RUNNER_TEMP/fsds-$q.zip"; else echo "::warning::Data Set $q fehlt"; fi
             done
-            python3 scripts/research/gross/quartale.py --erweitert --fsds "${FSDS#,}" --nachfolger quant/config/sec-successor-issuers.json --companyfacts "$RUNNER_TEMP/companyfacts.zip" --fund-index "$RUNNER_TEMP/pit-fundamentals/index.json" --out "$RUNNER_TEMP/quartale-breit.json"
+            python3 scripts/research/gross/quartale.py --erweitert --fsds "${FSDS#,}" --nachfolger quant/config/sec-successor-issuers.json --companyfacts "$RUNNER_TEMP/companyfacts.zip" --fund-index "$RUNNER_TEMP/pit-fundamentals/index-breit.json" --out "$RUNNER_TEMP/quartale-breit.json"
             # Nachtrag X (Owner-Freigabe 30.12.2026): Die Haupttafel nimmt dieselben fehlenden Meldungen und Vorgaenger-Nummern dazu.
             python3 scripts/research/gross/quartale.py --ergaenzt --fsds "${FSDS#,}" --nachfolger quant/config/sec-successor-issuers.json --companyfacts "$RUNNER_TEMP/companyfacts.zip" --fund-index "$RUNNER_TEMP/pit-fundamentals/index.json" --out "$RUNNER_TEMP/quartale.json"
             rm -f "$RUNNER_TEMP/companyfacts.zip" "$RUNNER_TEMP"/fsds-*.zip; exit 0
@@ -609,7 +615,7 @@ jobs:
               --delisted-dir "$DELISTED_DIR" --delisted-raw-dir "$DELISTED_RAW_DIR" --fundamentals "$RUNNER_TEMP/pit-fundamentals" --texte "$RUNNER_TEMP/historie" \
               --quartale "$RUNNER_TEMP/quartale.json" $([ -d "$RUNNER_TEMP/kunden" ] && echo "--kunden $RUNNER_TEMP/kunden") --out "$RUNNER_TEMP/tafel" | grep '^TAFEL ' | tee "$RUNNER_TEMP/tafel.txt"
             # Zweite Tafel mit allen Titeln, nur fuer die Anzeige des Berichts-Scores (Folgetest T). Scheitert sie, bleibt die erste gueltig.
-            node --max-old-space-size=14336 scripts/research/gross/tafel.mjs --breit 1 --work-dir "$RUNNER_TEMP/canonical-history" \
+            node --max-old-space-size=14336 scripts/research/gross/tafel.mjs --breit 1 --fund-index index-breit.json --work-dir "$RUNNER_TEMP/canonical-history" \
               --delisted-dir "$DELISTED_DIR" --delisted-raw-dir "$DELISTED_RAW_DIR" --fundamentals "$RUNNER_TEMP/pit-fundamentals" --texte "$RUNNER_TEMP/historie" \
               --quartale "$RUNNER_TEMP/quartale-breit.json" $([ -d "$RUNNER_TEMP/kunden" ] && echo "--kunden $RUNNER_TEMP/kunden") --out "$RUNNER_TEMP/tafel-breit" | grep '^TAFEL ' | tee -a "$RUNNER_TEMP/tafel.txt" \
               || { echo "::warning::Breite Tafel fehlt"; rm -rf "$RUNNER_TEMP/tafel-breit"; }
@@ -2623,6 +2629,8 @@ jobs:
           set -euo pipefail
           node --test scripts/research/gross/these.test.mjs scripts/research/gross/gewinnerpool.test.mjs scripts/research/gross/vorauszahlung.test.mjs scripts/research/gross/ki.test.mjs
           node scripts/research/berichte/ablage.mjs tafel-laden --ziel="$RUNNER_TEMP/tafel"
+          # Monatslauf nie still auf der Tafel des Vormonats: fehlt die neue, wird der Lauf rot und der zweite Termin (8.) holt ihn nach.
+          if [ "$PHASE" = these-mitlauf ]; then node -e 'const d=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")).monate.at(-1).date,n=new Date(),soll=new Date(Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),0)).toISOString().slice(0,7);if(d.slice(0,7)<soll){console.log("::error::Tafel endet "+d+", erwartet "+soll);process.exit(1)}console.log("Tafel bis "+d)' "$RUNNER_TEMP/tafel/meta.json"; fi
           case "$PHASE" in these-mitlauf|these-breit|these-wenige) node scripts/research/berichte/ablage.mjs tafel-laden --art=breit --ziel="$RUNNER_TEMP/tafel-breit" || { [ "$PHASE" = these-mitlauf ] && rm -rf "$RUNNER_TEMP/tafel-breit"; } ;; esac
       # phase=these-pool: Folgetest E (Depot aus den Verdreifacher-Regeln) und Gewinner-Studie mit Gegenrechnung.
       - name: Verdreifacher-Regeln als Depot pruefen
@@ -2692,7 +2700,7 @@ jobs:
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/aus"
           node --max-old-space-size=13000 scripts/research/gross/kombi.mjs --tafel="$RUNNER_TEMP/tafel" --produkt=1 --out="$RUNNER_TEMP/aus/score.json"
-          if [ -d "$RUNNER_TEMP/tafel-breit" ]; then node --max-old-space-size=13000 scripts/research/gross/kombi.mjs --tafel="$RUNNER_TEMP/tafel-breit" --breit=1 --out="$RUNNER_TEMP/aus/breit.json"; fi
+          if [ -d "$RUNNER_TEMP/tafel-breit" ]; then node --max-old-space-size=13000 scripts/research/gross/kombi.mjs --tafel="$RUNNER_TEMP/tafel-breit" --breit=1 --out="$RUNNER_TEMP/aus/breit.json"; node --max-old-space-size=13000 scripts/research/gross/luecke.mjs --tafel="$RUNNER_TEMP/tafel-breit" --out="$RUNNER_TEMP/aus/luecke.json" | tee -a "$GITHUB_STEP_SUMMARY" || echo "::warning::Lueckenzaehlung fehlt"; fi
       # Folgetest U: dieselbe Regel mit weniger Aktien (nur Forschung, im selben Lauf).
       - name: Depot mit weniger Aktien pruefen
         if: inputs.phase == 'these-breit' || inputs.phase == 'these-wenige'
@@ -2742,15 +2750,16 @@ jobs:
           LAUF: ${{ github.run_id }}
         run: |
           set -euo pipefail
-          node products/aktie/producer/build-berichte-score.mjs --ein="$RUNNER_TEMP/ein/score.json" $([ -f "$RUNNER_TEMP/ein/breit.json" ] && echo "--breit=$RUNNER_TEMP/ein/breit.json")
+          # Fehlen zu viele Scores (breite Tafel ausgefallen), bleibt der alte Score stehen; das Depot kommt trotzdem, und der Lauf wird am Ende rot.
+          SCORE=0; node products/aktie/producer/build-berichte-score.mjs --ein="$RUNNER_TEMP/ein/score.json" $([ -f "$RUNNER_TEMP/ein/breit.json" ] && echo "--breit=$RUNNER_TEMP/ein/breit.json") || SCORE=1
           curl -fsS --retry 4 --retry-all-errors -m 120 https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.xml -o "$RUNNER_TEMP/ecb.xml"
           node products/portfolios/producer/build-bericht-kurs.mjs --ein="$RUNNER_TEMP/ein/score.json" --ecb="$RUNNER_TEMP/ecb.xml"
           node --test products/aktie/tests/berichte.test.mjs products/portfolios/tests/bericht-kurs.test.mjs
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add aktie/berichte-score aktie/berichte-verlauf portfolios/data/bericht-kurs-v1.json
-          git commit -q -m "Berichts-Score und Bilanz-Depot (Lauf $LAUF)" || { echo "Keine Aenderung."; exit 0; }
-          scripts/ci/push-with-retry.sh "${GITHUB_REF_NAME}"
+          if git commit -q -m "Berichts-Score und Bilanz-Depot (Lauf $LAUF)"; then scripts/ci/push-with-retry.sh "${GITHUB_REF_NAME}"; else echo "Keine Aenderung."; fi
+          [ "$SCORE" = 0 ] || { echo "::error::Berichts-Score nicht erneuert, alter Stand bleibt"; exit 1; }
 
   berichte-fazit:
     needs: [auswahl, berichte-suche, berichte-lernen]

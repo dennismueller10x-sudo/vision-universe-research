@@ -60,6 +60,15 @@ export function dqCut(cols) {
   return -2; // Sprung am ersten Balken: keine gueltigen Balken
 }
 
+/** Nur breite Tafel des Berichts-Scores (PROTOKOLL.md, Nachtrag Y): Die Reihe beginnt am LETZTEN Sprung, statt am ersten zu enden. Sonst faellt ein
+ *  Titel fuer immer heraus, der irgendwann um das Fuenffache sprang (Vanda 2009, Riot, QXO). Nicht fuer Renditestudien: dort waere das ein Blick voraus. */
+export function dqAbSprung(cols) {
+  let prev = NaN, ab = -1;
+  for (let t = 0; t < cols.c.length; t++) { const c = cols.c[t]; if (!(c > 0)) continue; if (prev > 0) { const q = c / prev; if (q >= DQ_K || q <= 1 / DQ_K) ab = t; } prev = c; }
+  if (ab > 0) for (const k of ['o', 'h', 'l', 'c', 'rc', 'v']) cols[k].fill(NaN, 0, ab);
+  return ab;
+}
+
 function loadRawByTicker(dir, wanted) {
   const out = new Map(), files = [];
   const walk = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const f = path.join(d, e.name); if (e.isDirectory()) walk(f); else if (e.name === 'series.jsonl.gz') files.push(f); } };
@@ -73,7 +82,7 @@ function loadRawByTicker(dir, wanted) {
   return out;
 }
 
-export function loadMarket({ workDir, delistedDir = null, delistedRawDir = null, to = null, limit = 0, log = console.log }) {
+export function loadMarket({ workDir, delistedDir = null, delistedRawDir = null, to = null, limit = 0, abSprung = false, log = console.log }) {
   const diagnostics = { jumps2to5: {}, delistedColumns: {} }, delistedCik = new Map();
   const cal = loadCalendar(ROOT, to), T = cal.dates.length, dayIdx = new Map(cal.dates.map((d, i) => [d, i]));
   const counts = { current: 0, currentNoBars: 0, delisted: 0, delistedNoRaw: 0, dqExcluded: 0, dqTruncated: 0, loaded: 0 };
@@ -89,9 +98,9 @@ export function loadMarket({ workDir, delistedDir = null, delistedRawDir = null,
       const t = dayIdx.get(String(b.date).slice(0, 10)); if (t === undefined) continue;
       cols.o[t] = +b.adjustedOpen; cols.h[t] = +b.adjustedHigh; cols.l[t] = +b.adjustedLow; cols.c[t] = +b.adjustedClose; cols.rc[t] = +b.close; cols.v[t] = +b.volume;
     }
-    const cut = dqCut(cols);
+    const sprung = abSprung ? dqAbSprung(cols) : -1, cut = abSprung ? -1 : dqCut(cols);
     if (cut === -2) { counts.dqExcluded++; continue; }
-    if (cut >= 0) counts.dqTruncated++;
+    if (cut >= 0 || sprung >= 0) counts.dqTruncated++;
     tally(diagnostics.jumps2to5, 'heutige Titel', cols);
     prepared.push([id, cols, cut >= 0 ? { t: cut, recovery: 1, kind: 'DQ_K5_CUT' } : null]);
   }
