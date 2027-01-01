@@ -190,6 +190,7 @@
         "vorsorge/engines/series-codec.js",
         "vu2/index.html",
         "worker/tests/extended-bars.test.mjs",
+        "worker/tests/markets.test.mjs",
         "worker/tests/extended-quote.test.mjs",
         "worker/tests/vu-live.test.mjs",
         "workers/vu-ask/tests/vu-ask.test.mjs",
@@ -238,6 +239,8 @@
       "paths": ["screener/**", "products/screener/**", "products/screener/producer/**"],
       "reads": [
         "core/*",
+        "scripts/discover/europe-themes.mjs",
+        "discover/config/europe-themes.json",
         "discover/config/company-recognition.json",
         "discover/config/themes.json",
         "discover/engines/europe-detail.js",

@@ -1050,7 +1050,7 @@
         if (my !== tok) return;
         var hits = M.search(entries, q, 6); firstHit = hits[0] || null;
         if (!hits.length && !mets.length && !eu.length) {
-          put(out, emptyState({ id: 'search', verdict: 'Kein Treffer', title: '„' + q + '“: keine US-Firma mit Pflichtmeldungen', text: 'Fundamental zeigt US-Firmen mit Pflichtmeldungen. Kurse und Chart findest du trotzdem.', actions: [el('a', { class: 'vu-btn vu-btn--sm vu-btn--line', href: '/discover/#/suche' }, 'In Discover suchen')] }),
+          put(out, emptyState({ id: 'search', verdict: 'Kein Treffer', title: '„' + q + '“: keine US-Firma mit Pflichtmeldungen', text: 'Fundamental zeigt US-Firmen mit Pflichtmeldungen. Kurse und Chart findest du trotzdem.', actions: [el('a', { class: 'vu-btn vu-btn--sm vu-btn--line', href: '/markt/#/suche' }, 'In Discover suchen')] }),
             el('p', { class: 'vu-ltag fu-gap', text: 'Probier' }), el('div', { class: 'vu-box fu-rows' }, EXAMPLES.slice(0, 3).map(function (e) { return frag(UI.stockRow({ ticker: e[0], name: e[1], sub: e[0], href: '/aktie/#/' + e[0], preview: true, noPrice: true })); })));
           return;
         }

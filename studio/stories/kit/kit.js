@@ -23,8 +23,11 @@
     });
     return out;
   }
+  // Echte Ansichten aus der App (studio/stories/<id>/bilder): liegen uebereinander, flip() blaettert sie zu den Zeiten T durch
+  function bilder(id, src, style) { return '<div id="' + id + '" class="abs ansicht" style="' + style + '">' + src.map(function (s, i) { return '<img id="' + id + i + '" src="../' + (Q.get('v') || 'start') + '/bilder/' + s + '.webp" alt="">'; }).join('') + '</div>'; }
   function define(def) {
     DEF = def;
+    if (def.look) document.documentElement.classList.add(def.look);   // 'neu' = App-Design seit 16.11.2026 (kit.css)
     $('kick').textContent = def.kicker || '';
     $('finKick').textContent = def.finKick || 'App';
     $('finSub').textContent = def.finSub || '';
@@ -44,6 +47,7 @@
     draw: function (id, t, at, d) { var el = $(id); if (el) el.style.strokeDashoffset = 1 - eo(seg(t, at, at + (d || .9))); },
     fill: function (id, t, at, to, d) { var el = $(id); if (el) el.style.width = (to * eo(seg(t, at, at + (d || .8)))) + '%'; },
     count: function (id, t, at, d, a, b, fmt) { var el = $(id); if (!el) return; var v = a + (b - a) * eo(seg(t, at, at + d)); el.textContent = fmt ? fmt(v) : Math.round(v).toLocaleString('de-DE'); },
+    flip: function (id, t, at) { var n = 0; at.forEach(function (x, i) { if (t >= x) n = i; }); at.forEach(function (x, i) { var k = i ? eo(seg(t, x, x + .45)) : 1, el = $(id + i); el.style.visibility = i <= n && i >= n - 1 ? 'visible' : 'hidden'; el.style.transform = 'translateX(' + ((1 - k) * 102 - (i === n - 1 ? 18 * eo(seg(t, at[n], at[n] + .45)) : 0)) + '%)'; }); },
     pulse: function (t, at, d) { var x = seg(t, at, at + (d || .5)); return Math.sin(Math.PI * x); },
     $: $
   };
@@ -94,12 +98,12 @@
     $('fin').style.opacity = fin; $('fin').style.transform = 'scale(' + (1.04 - .04 * fin) + ')';
     $('logo').style.opacity = $('kick').style.opacity = 1 - seg(t, end, end + .3);
   }
-  window.Story = { define: define, icon: icon, K: K };
+  window.Story = { define: define, icon: icon, bilder: bilder, K: K };
   window.render = render;
   fetch('/assets/product-icons.svg').then(function (r) { return r.text(); }).then(function (svg) {
     var d = document.createElement('div'); d.style.display = 'none'; d.innerHTML = svg; document.body.prepend(d);
     var s = document.createElement('script'); s.src = '../' + (Q.get('v') || 'start') + '/scenes.js';
-    s.onload = function () { document.fonts.ready.then(function () { render(0); window.__ready = true; }); };
+    s.onload = function () { Promise.all([document.fonts.ready].concat([].map.call(document.images, function (i) { return i.decode().catch(function () {}); }))).then(function () { render(0); window.__ready = true; }); };
     document.body.appendChild(s);
   });
 })();

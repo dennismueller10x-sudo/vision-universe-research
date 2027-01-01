@@ -2,7 +2,7 @@
    VISION UNIVERSE QUANT — strategy-lab.js             Strategie-Labor (Rechenkern)
 
    Rechnet eine selbst gewichtete Faktor-Strategie auf Abruf, im Browser oder in Node.
-   Forschung, nicht zertifiziert. Reine Funktionen: kein Abruf, keine Uhr.
+   Rückrechnung, keine Prognose. Reine Funktionen: kein Abruf, keine Uhr.
 
    Panel (Erzeuger scripts/quant/portfolio/build-strategy-lab-panel.cjs):
      Entscheidung zum vorletzten Wochenschluss eines Monats, Ausführung zum letzten. Periode k läuft von der
@@ -10,6 +10,8 @@
      Je Periode: zuerst die handelbaren Titel nach Börsenwert, danach nur noch gehaltene („carry“, nicht wählbar).
      Ränge 0–1000 in Zehnteln (höher = mehr von der Eigenschaft), 65535 = fehlt; ganze Zahlen ließen sich bis zu
      15 von 1.500 Titeln einen Rang teilen, und der Börsenwert entschied über kleine Depots. Monatsertrag als (1+r)·5000, 65535 = noch offen.
+     Ab 1.2.0 je Zeile auch Branche (Index in SECTORS), Börsenwert (ln Mio. $ · 1000) und Jahresschwankung (· 10000);
+     1.1.0 bleibt lesbar, kann aber weder Branchen-Ausgleich noch Gewichtung (extras = false).
    ========================================================================= */
 (function (root, factory) {
   "use strict";
@@ -18,11 +20,16 @@
   root.VUStrategyLab = api;
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   "use strict";
-  var VERSION = "strategy-lab-1.1.0", SCHEMA = "strategy-lab-panel-1.1.0";
+  var VERSION = "strategy-lab-1.2.0", SCHEMA = "strategy-lab-panel-1.2.0", SCHEMA_OLD = "strategy-lab-panel-1.1.0";
   var MISSING = 65535, RANK = 10, OPEN = 65535, SCALE = 5000;
   var MIN_WEIGHT = 0.6;      /* wie der Quant Score: Rang nur, wenn mindestens 60 % des Gewichts belegt sind */
   var FLAT_BPS = 6;          /* Gebühr 1 + Slippage 5 je Seite (portfolio-construction STANDARD); halber Spread kommt je Titel dazu */
   var EVERY = [1, 3, 6, 12], UNIVERSES = [500, 1000, 1500], SIZES = [5, 10, 15, 20, 25, 30, 50];
+  /* Branchen wie in den Musterportfolios (Fama/French-12 aus dem SIC-Code, model-portfolios.cjs#ff12). Reihenfolge = Code im Panel. */
+  var SECTORS = [["UNKNOWN", "Ohne Angabe"], ["NoDur", "Täglicher Bedarf"], ["Durbl", "Autos und Haushalt"], ["Manuf", "Industrie"], ["Enrgy", "Energie"], ["Chems", "Chemie"], ["BusEq", "Technik"],
+    ["Telcm", "Telekommunikation"], ["Utils", "Versorger"], ["Shops", "Handel"], ["Hlth", "Gesundheit"], ["Money", "Finanzen und Immobilien"], ["Other", "Übrige"]];
+  var CAPS = [0, 25, 40], WEIGHTINGS = ["equal", "size", "risk"];
+  var MIN_SECTOR = 15;       /* Branchen-Ausgleich erst ab so vielen bewerteten Firmen; kleinere Branchen messen sich am ganzen Markt */
 
   function fail(code) { var e = new Error(code); e.code = code; throw e; }
 
@@ -31,21 +38,24 @@
     var bytes = buffer instanceof Uint8Array ? buffer : new Uint8Array(buffer);
     var dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength), len = dv.getUint32(0, true);
     var head = JSON.parse(new TextDecoder().decode(bytes.subarray(4, 4 + len)));
-    if (head.schemaVersion !== SCHEMA) fail("PANEL_SCHEMA_UNKNOWN");
-    var n = head.rows, at = 4 + len;
-    if (bytes.byteLength !== at + n * (5 + 2 * head.factors.length)) fail("PANEL_LENGTH_MISMATCH");
+    if (head.schemaVersion !== SCHEMA && head.schemaVersion !== SCHEMA_OLD) fail("PANEL_SCHEMA_UNKNOWN");
+    var n = head.rows, at = 4 + len, extras = head.schemaVersion === SCHEMA;
+    if (bytes.byteLength !== at + n * ((extras ? 10 : 5) + 2 * head.factors.length)) fail("PANEL_LENGTH_MISMATCH");
     function u16() { var a = new Uint16Array(n), i; for (i = 0; i < n; i++) a[i] = dv.getUint16(at + 2 * i, true); at += 2 * n; return a; }
     function u8() { var a = bytes.slice(at, at + n); at += n; return a; }
     var p = { head: head, title: u16(), ret: u16(), spread: u8(), factor: {} };
     head.factors.forEach(function (f) { p.factor[f] = u16(); });
+    p.extras = extras; if (extras) { p.sector = u8(); p.cap = u16(); p.vol = u16(); }
     return p;
   }
   function encode(head, cols) {
-    var h = new TextEncoder().encode(JSON.stringify(head)), n = head.rows, out = new Uint8Array(4 + h.length + n * (5 + 2 * head.factors.length)), dv = new DataView(out.buffer), at = 4 + h.length, i;
+    var h = new TextEncoder().encode(JSON.stringify(head)), n = head.rows, out = new Uint8Array(4 + h.length + n * (10 + 2 * head.factors.length)), dv = new DataView(out.buffer), at = 4 + h.length, i;
     dv.setUint32(0, h.length, true); out.set(h, 4);
     [cols.title, cols.ret].forEach(function (c) { for (i = 0; i < n; i++) dv.setUint16(at + 2 * i, c[i], true); at += 2 * n; });
     out.set(cols.spread, at); at += n;
     head.factors.forEach(function (f) { var c = cols.factor[f]; for (i = 0; i < n; i++) dv.setUint16(at + 2 * i, c[i], true); at += 2 * n; });
+    out.set(cols.sector, at); at += n;
+    [cols.cap, cols.vol].forEach(function (c) { for (i = 0; i < n; i++) dv.setUint16(at + 2 * i, c[i], true); at += 2 * n; });
     return out;
   }
 
@@ -62,12 +72,49 @@
     for (k in w) { v = get(k); if (v !== null && v !== undefined) { s += w[k] * v; have += w[k]; } }
     return have >= MIN_WEIGHT - 1e-9 ? s / have : null;
   }
+  /* Auswahl aus bewerteten Titeln [{score, order, sector}]. neutral: Rang innerhalb der eigenen Branche statt im ganzen Markt.
+     maxSector (Prozent): höchstens so viele der n Titel je Branche, mindestens einer. Gleichstand: größerer Börsenwert zuerst. */
+  function order(list, neutral) {
+    if (neutral) {
+      var groups = {}, set = function (l, all) { var r = ranksOf(l.map(function (x) { return x.score; })); l.forEach(function (x, i) { if (all || l.length >= MIN_SECTOR) x.eff = 100 * (r[i] + 0.5) / l.length; }); };
+      set(list, true);
+      list.forEach(function (x) { if (x.sector) (groups[x.sector] = groups[x.sector] || []).push(x); });
+      Object.keys(groups).forEach(function (k) { set(groups[k], false); });
+    } else list.forEach(function (x) { x.eff = x.score; });
+    return list.sort(function (a, b) { return b.eff - a.eff || a.order - b.order; });
+  }
+  function choose(list, c) {
+    var sorted = order(list, c.neutral); if (!c.maxSector) return sorted.slice(0, c.n);
+    var max = Math.max(1, Math.floor(c.n * c.maxSector / 100 + 1e-9)), n = {}, out = [], i;
+    for (i = 0; i < sorted.length && out.length < c.n; i++) { var k = sorted[i].sector || 0; if ((n[k] || 0) < max) { n[k] = (n[k] || 0) + 1; out.push(sorted[i]); } }
+    return out;
+  }
+  /* Gewichte der Auswahl. size = nach Börsenwert, risk = ruhigere Aktien höher (1 / Schwankung). Höchstens 10 % je Aktie
+     (bei unter 20 Aktien das Doppelte der Gleichverteilung); der Überschuss geht anteilig an die übrigen. Fehlt ein Wert, zählt der mittlere. */
+  function weigh(sel, kind) {
+    var n = sel.length; if (!n) return [];
+    if (!kind || kind === "equal") return sel.map(function () { return 1 / n; });
+    var raw = sel.map(function (x) { var v = kind === "size" ? x.cap : x.vol > 0 ? 1 / x.vol : null; return v > 0 ? v : null; }), ok = raw.filter(function (v) { return v !== null; }).sort(function (a, b) { return a - b; });
+    if (!ok.length) return sel.map(function () { return 1 / n; });
+    raw = raw.map(function (v) { return v === null ? ok[ok.length >> 1] : v; });
+    var cap = Math.min(1, Math.max(0.1, 2 / n)), fixed = raw.map(function () { return false; }), out, again = true;
+    while (again) {
+      var free = 0, left = 1; raw.forEach(function (v, i) { if (fixed[i]) left -= cap; else free += v; }); again = false;
+      out = raw.map(function (v, i) { return fixed[i] ? cap : left * v / free; });
+      out.forEach(function (w, i) { if (!fixed[i] && w > cap + 1e-12) { fixed[i] = true; again = true; } });
+    }
+    return out;
+  }
+  function needsExtras(c) { return !!(c.neutral || c.maxSector || (c.weighting && c.weighting !== "equal")); }
   function checkConfig(head, c) {
     var w = normalize(c.weights, head.factors);
     if (!w) fail("WEIGHTS_REQUIRED");
     if (EVERY.indexOf(c.every) < 0) fail("EVERY_INVALID");
     if (!(c.universe >= 1) || c.universe > head.maxUniverse) fail("UNIVERSE_INVALID");
     if (!(c.n >= 1 && c.n <= 100 && c.n === Math.floor(c.n))) fail("SIZE_INVALID");
+    if (c.weighting && WEIGHTINGS.indexOf(c.weighting) < 0) fail("WEIGHTING_INVALID");
+    if (c.maxSector && !(c.maxSector > 0 && c.maxSector <= 100)) fail("MAX_SECTOR_INVALID");
+    if (needsExtras(c) && head.schemaVersion !== SCHEMA) fail("PANEL_WITHOUT_SECTORS");
     return w;
   }
   /* Die n bestplatzierten Titel der Periode k. Gleichstand: größerer Börsenwert zuerst. */
@@ -76,10 +123,11 @@
     for (i = per.at; i < end; i++) {
       if (c.survivorsOnly && p.head.titles[p.title[i]][1]) continue;
       s = score(w, function (f) { var v = p.factor[f][i]; return v === MISSING ? null : v / RANK; });
-      if (s !== null) list.push([s, i]);
+      if (s !== null) list.push({ row: i, order: i, title: p.title[i], score: s, sector: p.extras ? p.sector[i] : 0 });
     }
-    list.sort(function (a, b) { return b[0] - a[0] || a[1] - b[1]; });
-    return list.slice(0, c.n).map(function (x) { return { row: x[1], title: p.title[x[1]], score: x[0] }; });
+    list = choose(list, c);
+    if (p.extras) list.forEach(function (x) { x.cap = p.cap[x.row] === MISSING ? null : Math.exp(p.cap[x.row] / 1000); x.vol = p.vol[x.row] === MISSING ? null : p.vol[x.row] / 1e4; });
+    return list;
   }
 
   /* Ein Lauf. Rückgabe: Monatsreihe, Umschichtungen, Kosten, Bestand der letzten Umschichtung. */
@@ -91,11 +139,11 @@
     for (k = first; k < K; k++) {
       var per = P[k];
       if ((k - first) % c.every === 0) {
-        var sel = pick(p, k, w, c), target = new Map(), each = sel.length ? 1 / sel.length : 0, traded = 0, cost = 0;
-        sel.forEach(function (x) { target.set(x.title, { w: each, hs: p.spread[x.row] }); });
+        var sel = pick(p, k, w, c), target = new Map(), shares = weigh(sel, c.weighting), traded = 0, cost = 0;
+        sel.forEach(function (x, i) { target.set(x.title, { w: shares[i], hs: p.spread[x.row] }); });
         held.forEach(function (h, t) { var d = Math.abs((target.has(t) ? target.get(t).w : 0) - h.w); traded += d; cost += d * (FLAT_BPS + h.hs) / 1e4; });
         target.forEach(function (x, t) { if (!held.has(t)) { traded += x.w; cost += x.w * (FLAT_BPS + x.hs) / 1e4; } });
-        rebalances.push({ k: k, date: per.from, titles: sel.map(function (x) { return x.title; }), inn: sel.filter(function (x) { return !held.has(x.title); }).length, out: Array.from(held.keys()).filter(function (t) { return !target.has(t); }).length });
+        rebalances.push({ k: k, date: per.from, titles: sel.map(function (x) { return x.title; }), sectors: sel.map(function (x) { return x.sector; }), weights: shares, inn: sel.filter(function (x) { return !held.has(x.title); }).length, out: Array.from(held.keys()).filter(function (t) { return !target.has(t); }).length });
         held = target; cash = sel.length ? 0 : 1; turnover += traded / 2;
         if (c.costs !== false) { nav *= 1 - cost; costs += cost; }
       }
@@ -117,7 +165,7 @@
     if (months.length < 1) return { version: VERSION, state: "NO_HISTORY", months: [] };
     var all = new Set(); rebalances.forEach(function (r) { r.titles.forEach(function (t) { all.add(t); }); });
     all.forEach(function (t) { if (head.titles[t][1]) delistedHeld++; });
-    return { version: VERSION, state: "RUN", config: { weights: w, n: c.n, every: c.every, universe: c.universe, costs: c.costs !== false, survivorsOnly: !!c.survivorsOnly }, months: months, rebalances: rebalances,
+    return { version: VERSION, state: "RUN", config: { weights: w, n: c.n, every: c.every, universe: c.universe, costs: c.costs !== false, survivorsOnly: !!c.survivorsOnly, neutral: !!c.neutral, maxSector: c.maxSector || 0, weighting: c.weighting || "equal" }, months: months, rebalances: rebalances,
       turnoverPerYear: turnover / (months.length / 12), costPerYear: costs / (months.length / 12), distinctTitles: all.size, distinctDelisted: delistedHeld };
   }
 
@@ -158,16 +206,16 @@
     var head = p.head, w = checkConfig(head, c), nav = [1, 1, 1, 1, 1], ics = [], months = 0, top = 0;
     head.periods.forEach(function (per, k) {
       if (per.open || (c.from && per.from < c.from)) return;
-      var list = pick(p, k, w, { n: Infinity, universe: c.universe }), N = list.length; if (N < 50) return;
+      var list = pick(p, k, w, { n: Infinity, universe: c.universe, neutral: c.neutral }), N = list.length; if (N < 50) return;
       var ret = list.map(function (x) { return p.ret[x.row] / SCALE - 1; }), sum = [0, 0, 0, 0, 0], cnt = [0, 0, 0, 0, 0];
       ret.forEach(function (r, i) { var g = Math.floor(i * 5 / N); sum[g] += r; cnt[g]++; });
       var g = sum.map(function (x, i) { return x / cnt[i]; }); g.forEach(function (x, i) { nav[i] *= 1 + x; }); if (g[0] > g[4]) top++; months++;
-      var ic = corr(ranksOf(list.map(function (x) { return x.score; })), ranksOf(ret)); if (ic !== null) ics.push(ic);
+      var ic = corr(ranksOf(list.map(function (x) { return x.eff; })), ranksOf(ret)); if (ic !== null) ics.push(ic);
     });
     if (months < 12) return null;
     var m = ics.reduce(function (a, b) { return a + b; }, 0) / ics.length, sd = Math.sqrt(ics.reduce(function (a, b) { return a + (b - m) * (b - m); }, 0) / (ics.length - 1));
     return { months: months, cagr: nav.map(function (v) { return Math.pow(v, 12 / months) - 1; }), topAhead: top, ic: m, icT: sd > 0 ? m / sd * Math.sqrt(ics.length) : null };
   }
-  return { VERSION: VERSION, SCHEMA: SCHEMA, MISSING: MISSING, RANK: RANK, OPEN: OPEN, SCALE: SCALE, FLAT_BPS: FLAT_BPS, MIN_WEIGHT: MIN_WEIGHT, EVERY: EVERY, UNIVERSES: UNIVERSES, SIZES: SIZES,
-    decode: decode, encode: encode, normalize: normalize, score: score, pick: pick, run: run, summarize: summarize, relative: relative, layers: layers };
+  return { VERSION: VERSION, SCHEMA: SCHEMA, MISSING: MISSING, RANK: RANK, OPEN: OPEN, SCALE: SCALE, FLAT_BPS: FLAT_BPS, MIN_WEIGHT: MIN_WEIGHT, EVERY: EVERY, UNIVERSES: UNIVERSES, SIZES: SIZES, SECTORS: SECTORS, CAPS: CAPS, WEIGHTINGS: WEIGHTINGS, MIN_SECTOR: MIN_SECTOR,
+    decode: decode, encode: encode, normalize: normalize, score: score, choose: choose, weigh: weigh, needsExtras: needsExtras, pick: pick, run: run, summarize: summarize, relative: relative, layers: layers };
 });

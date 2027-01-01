@@ -133,7 +133,7 @@ async function main() {
       assert(await page.locator(".tc-tiles3, .tc-ranks, .tc-tcard, [data-quiz]").count() === 0, "alte Zahlen- oder Bestenlisten-Kacheln oder Quiz");
       await page.waitForSelector(".tk-rail .tk-nc, .tk-rail .tk-note", { timeout: 30000 });
       if (await page.locator(".tk-nc").count()) assert(/^\/aktie\/#\/[A-Z0-9.-]+$/.test(await page.locator(".tk-nc").first().getAttribute("href")) && await page.locator(".tk-nc[data-vu-stock]").count() === await page.locator(".tk-nc").count(), "Heute neu: Aktien-Ziel fehlt");
-      await page.waitForFunction(() => !!document.getElementById("vu-dock"), null, { timeout: 10000 });
+      await page.waitForFunction(() => !!document.getElementById("vu-dock"), null, { timeout: 10000, polling: 100 }); /* fester Takt: der Standard wartet auf neue Bilder, und ohne Bewegung zeichnet der Browser keine */
       await clean("Start");
       /* Ein anderer Bereich zeigt wieder die Reiterzeile des Rahmens. */
       await navigate(page,base + "#/screener");
@@ -459,7 +459,7 @@ async function main() {
 
     await check(key + " Menue", async () => {
       await navigate(page,base + "#/chart/NVDA");
-      await page.waitForFunction(() => !!document.getElementById("vu-dock"), null, { timeout: 10000 });
+      await page.waitForFunction(() => !!document.getElementById("vu-dock"), null, { timeout: 10000, polling: 100 }); /* fester Takt: der Standard wartet auf neue Bilder, und ohne Bewegung zeichnet der Browser keine */
       await page.locator("#vu-dock button.menu").click();
       await page.waitForFunction(() => { const p = document.querySelector("vu-navigation").shadowRoot.querySelector(".panel"); return getComputedStyle(p).visibility === "visible"; }, null, { timeout: 3000 });
       /* Zwei Menue-Generationen: das Akkordeon (bis 11/2026) und das Raster des Redesigns (Mockup N3: Kacheln,
