@@ -5,9 +5,11 @@
      ucits  anderer physischer ETF auf denselben oder einen fast gleichen Index.
      mix    Fonds im Fonds (Vanguard LifeStrategy): die Bausteine mit ihren veroeffentlichten Anteilen, jeder Baustein ueber einen anderen
             ETF auf denselben oder einen fast gleichen Index.
+     top    die groessten Positionen des Fonds selbst, einzeln auf einer oeffentlichen Fondsseite nachgeschlagen und woechentlich geprueft
+            (recherche/etf-toplisten.json, WOCHENPRUEFUNG.md). Unvollstaendig, daher ohne Quant-Wert, Laender und Branchen.
      us     US-Schwesterfonds desselben Hauses oder auf denselben Index: SEC Form N-PORT (gemeinfrei), liegt als
             vorsorge/data/holdings/<Serie>.json im Repo. Quartalsweise und mit Verzug, daher ohne Quant-Wert und Bewertung.
-   Nur eindeutige Paare. Weicht die Strategie ab (z. B. WisdomTree Artificial Intelligence: anderer Index als WTAI), bleibt die Luecke. */
+   Nur eindeutige Paare. Weicht die Strategie ab (z. B. WisdomTree Artificial Intelligence: anderer Index als der US-Fonds WTAI), gilt `top` oder es bleibt die Luecke. */
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -24,7 +26,7 @@ export const REGIONEN = {
 };
 const teil = (r) => ({ art: "teil", key: r }), ucits = (q, gleich = true) => ({ art: "ucits", key: q, gleich }), us = (s, gleich = false) => ({ art: "us", key: s, gleich });
 
-const mix = (k) => ({ art: "mix", key: k });
+const mix = (k) => ({ art: "mix", key: k }), top = (k) => ({ art: "top", key: k });
 /* LifeStrategy: Anteile in Prozent laut Fondsseite, Stand 2026 (30.06. bzw. 30.09.). Der Aktienteil (All-World, Developed World, Nordamerika,
    S&P 500, Regionen, Schwellenlaender) ergibt zusammen die Weltgewichte und steht deshalb als ein Baustein. Rest auf 100 %: Kasse, anteilig verteilt. */
 const WELTANLEIHEN = "IE00B3F81409", TREASURY = "IE00BF2GFH28", EUROSTAAT = "IE00B3S5XW04", USDCORP = "IE0003LGI4Z6", EURCORP = "IE00B3T9LM79", GILT = "IE00B3W74078";
@@ -42,6 +44,8 @@ const ISIN = {
 };
 const V = "^VANGUARD ", W = "^WISDOMTREE ", F = "^FIDELITY ";
 const NAMEN = [
+  [V + "FTSE ALL-WORLD HIGH DIVIDEND YIELD", top("vhyl")], [F + "GLOBAL QUALITY INCOME", top("fgqi")], [F + "US QUALITY INCOME", top("fusd")],
+  [W + "ARTIFICIAL INTELLIGENCE UCITS", top("wtai")], [W + "GLOBAL QUALITY DIVIDEND GROWTH", top("ggra")],
   [V + "FTSE JAPAN\\b", teil("japan")], [V + "FTSE DEVELOPED EUROPE EX[ -]U\\.?K", teil("europaExUk")], [V + "FTSE DEVELOPED EUROPE UCITS", teil("europa")],
   [V + "FTSE (DEVELOPED )?EUROZONE UCITS", teil("eurozone")], [V + "FTSE NORTH AMERICA UCITS", teil("nordamerika")], [V + "FTSE DEVELOPED ASIA PACIFIC EX JAPAN", teil("asienExJapan")],
   [V + "FTSE 250\\b", ucits("IE00B00FV128")], [V + "FTSE GLOBAL ALL-CAP", us("VT", true)],
@@ -82,6 +86,7 @@ export function ersatzText(e, quelle) {
   if (e.art === "teil") return `Der Anbieter stellt keine frei abrufbare Liste bereit. Gezeigt ist der Ausschnitt ${REGIONEN[e.key][0]} aus der vollen Liste des iShares FTSE All-World (${AW}), auf 100 % gerechnet. Die Gewichte können leicht abweichen`;
   if (e.art === "ucits") return `Der Anbieter stellt keine frei abrufbare Liste bereit. Gezeigt sind die Bestände eines anderen ETF auf ${e.gleich ? "denselben" : "einen fast gleichen"} Index (${e.key}). ${e.gleich ? "Die Gewichte können leicht abweichen" : "Einzelne Positionen und Gewichte können abweichen"}`;
   if (e.art === "mix") return `Der Anbieter stellt keine frei abrufbare Liste bereit. Der Fonds besteht aus mehreren ETFs: rund ${MIX[e.key].aktien} % Aktien weltweit und ${100 - MIX[e.key].aktien} % Anleihen. Gezeigt ist der Inhalt dieser Bausteine, nachgebildet mit anderen ETFs auf gleiche oder fast gleiche Indizes (${MIX[e.key].teile.map(([i]) => i).join(", ")}). Einzelne Papiere und Gewichte können abweichen`;
+  if (e.art === "top") return `Der Anbieter stellt keine frei abrufbare Liste bereit. Gezeigt sind die ${quelle.positionen.length} größten Positionen laut ${new URL(quelle.quelle).hostname.replace(/^www\./, "")}, Stand ${tag(quelle.stand)}`;
   if (e.key === "ESGV+VSGX") return `Der Anbieter stellt keine frei abrufbare Liste bereit. Gezeigt sind die Bestände der beiden US-Fonds Vanguard ESG U.S. Stock (ESGV) und Vanguard ESG International Stock (VSGX), nach Marktgröße gemischt (${Math.round(quelle.usAnteil)} % USA), laut Meldung an die US-Börsenaufsicht SEC, Stand ${tag(quelle.stand)}. Gewichte und einzelne Titel können abweichen`;
   return `Der Anbieter stellt keine frei abrufbare Liste bereit. Gezeigt sind die Bestände des US-Fonds ${quelle.fondsname} (${e.key}) ${e.gleich ? "auf denselben Index" : "mit ähnlicher Ausrichtung"} laut Meldung an die US-Börsenaufsicht SEC, Stand ${tag(quelle.stand)}. Der europäische ETF kann davon abweichen`;
 }
@@ -150,6 +155,18 @@ export function ladeNport(dir, normLand) {
     if (s) { const l = nportListe(JSON.parse(roh), normLand); if (l) out[s] = l; }
   }
   const esg = mischeUs(out.ESGV, out.VSGX, out.VT); if (esg) out["ESGV+VSGX"] = esg;
+  return out;
+}
+/** Nachgeschlagene groesste Positionen (recherche/etf-toplisten.json) -> Sammlerformat; zu alt oder unplausibel -> keine Liste. */
+export const TOP_TAGE = 75;
+export function ladeToplisten(datei, stichtag, normLand = (x) => x) {
+  const out = {}; if (!existsSync(datei)) return out;
+  for (const [k, f] of Object.entries(JSON.parse(readFileSync(datei, "utf8")).fonds || {})) {
+    const positionen = (f.positionen || []).map(([name, ticker, gewicht, c]) => ({ name, isin: null, ticker, gewicht, land: normLand(land(c)), sektor: null, klasse: "Aktien" }));
+    const summe = positionen.reduce((s, p) => s + p.gewicht, 0), tage = (Date.parse(stichtag) - Date.parse(f.stand)) / 864e5;
+    if (positionen.length < 10 || !(summe > 0 && summe <= 100) || !(f.anzahl >= positionen.length) || !(tage <= TOP_TAGE)) continue;
+    out[k] = { stand: f.stand, anzahl: f.anzahl, quelle: f.quelle, positionen: positionen.sort((a, b) => b.gewicht - a.gewicht), la: [], nurTop: true };
+  }
   return out;
 }
 /** Hoechstalter einer N-PORT-Liste in Tagen: quartalsweise, bis 60 Tage Verzug, ein ausgelassenes Quartal Reserve. */
