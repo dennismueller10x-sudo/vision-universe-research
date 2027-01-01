@@ -112,7 +112,7 @@ function snapshot(panel, meta, d, counts, minWeeks = HISTORY_WEEKS) {
 }
 
 function build(panel, opt) {
-  const cal = panel.calendar, ends = schedule(cal, opt.window), secs = panel.securities, meta = prepare(panel);
+  const cal = panel.calendar, ends = opt.ends || schedule(cal, opt.window), secs = panel.securities, meta = prepare(panel);
   const ids = new Map(), titles = [], col = { title: [], ret: [], spread: [], factor: Object.fromEntries(FACTORS.map(f => [f, []])) }, periods = [], sets = [], counts = { clipped: 0, duplicateIssuer: 0, noMarketCap: 0, implausibleMarketCap: 0, illiquid: 0 };
   const titleOf = i => { if (!ids.has(i)) { ids.set(i, titles.length); const t = opt.tickerOf(secs[i].id); titles.push([t && !secs[i].terminal ? t : null, secs[i].terminal || meta[i].last < cal.length - 3 ? 1 : 0]); } return ids.get(i); };
   const enc = r => { const x = Math.round((1 + r) * Lab.SCALE); if (x > Lab.OPEN - 1) { counts.clipped++; return Lab.OPEN - 1; } return Math.max(0, x); };
@@ -141,6 +141,15 @@ function build(panel, opt) {
 function sameRules(panel, sets, meta) {
   const T = panel.calendar.length;
   return { ...panel, securities: panel.securities.map((s, i) => { const at = Array(T).fill(null); sets.forEach(([d, now], k) => { if (now.has(i)) at.fill('ALLE', d, k + 1 < sets.length ? sets[k + 1][0] : T); }); return { ...s, sector: 'ALLE', sectorAt: at, bundle: meta[i].bundle }; }) };
+}
+
+function samePhase(panel, { window, from, to, phase, tickerOf }) {
+  const cal = panel.calendar, start = cal.indexOf(from) + phase, end = cal.indexOf(to), ends = [], x = v => Number((100 * v).toFixed(1));
+  for (let t = start; t < end; t += BT.DEFAULTS.rebalanceWeeks) ends.push(t + 1);
+  if (ends.at(-1) < end) ends.push(end);
+  const b = build(panel, { window, ends, minWeeks: BT.DEFAULTS.riskWindowWeeks, jump: Infinity, tickerOf }), p = Lab.decode(Lab.encode(b.head, b.cols));
+  const lab = f => { const r = Lab.run(p, { weights: { [f]: 1 }, n: 25, every: 1, universe: MAX_UNIVERSE }), M = r.months, y = (Date.parse(M.at(-1).to) - Date.parse(M[0].from)) / 31557600000; return [x(M.at(-1).nav ** (1 / y) - 1), x(Lab.summarize(r).portfolio.maxDrawdown)]; };
+  return { lab, same: sameRules(panel, b.sets, b.meta), cfg: { standard: { maxSectorWeight: 1 }, window: [cal[start], to] } };
 }
 
 // Ränge von heute, ohne Rendite und ohne Kurs: letzte Woche, in der mindestens 80 % der Titel einen Schluss haben.
@@ -178,19 +187,16 @@ function main() {
   console.log(JSON.stringify(sum));
   // Gegenprobe (Forschung, nicht zertifiziert): dieselbe Familie mit der Referenz-Engine portfolio-backtest.cjs (Wochenbasis,
   // Branchen- und Gewichtsgrenzen, ganzes Universum). Gleich müssen die Zahlen nicht sein, nur in derselben Größenordnung.
-  // `referenzGleicheRegeln` rechnet sie auf der Auswahl des Labors und ohne Branchengrenze: dann bleibt fast nur der
-  // Takt (4 Wochen statt Monat). Wie viel der ausmacht, zeigen vier um je eine Woche versetzte Starts [Ertrag, Rückgang].
+  // `gleicherTakt` rechnet beide auf derselben Auswahl, ohne Branchengrenze, mit 104 Wochen Mindesthistorie und im selben
+  // Vier-Wochen-Takt, je Startwoche [Ertrag, Rückgang]: Was dann noch abweicht, liegt an der Rechnung und nicht an den Regeln.
   if (a.check) {
-    // Zwei Regeln des Labors, die die Referenz nicht kennt, je einzeln zurückgenommen: Mindesthistorie (52 statt 104 Wochen) und Sprungschutz.
-    const tk = id => (listed.get(id) || {}).s || null, alt = o => { const b = build(panel, { window: a.window, tickerOf: tk, ...o }); return Lab.decode(Lab.encode(b.head, b.cols)); };
-    const variants = [['labor104Wochen', alt({ minWeeks: BT.DEFAULTS.riskWindowWeeks })], ['laborOhneSprungschutz', alt({ jump: Infinity })], ['laborBeides', alt({ minWeeks: BT.DEFAULTS.riskWindowWeeks, jump: Infinity })]];
-    const p = Lab.decode(raw), from = periods[0].from, to = periods.at(-1).from, x = v => Number((100 * v).toFixed(1)), same = sameRules(panel, sets, meta);
+    const p = Lab.decode(raw), from = periods[0].from, to = periods.at(-1).from, x = v => Number((100 * v).toFixed(1)), phases = [0, 1, 2, 3].map(k => samePhase(panel, { window: a.window, from, to, phase: k, tickerOf: () => null }));
     for (const f of a.check.split(',')) {
-      const own = (o, q = p) => { const s = Lab.summarize(Lab.run(q, { weights: { [f]: 1 }, n: 25, every: 1, universe: MAX_UNIVERSE, ...o })); return { cagr: x(s.portfolio.cagr), maxDrawdown: x(s.portfolio.maxDrawdown), benchmark: x(s.benchmark.cagr), equal: x(s.equal.cagr) }; };
+      const own = o => { const s = Lab.summarize(Lab.run(p, { weights: { [f]: 1 }, n: 25, every: 1, universe: MAX_UNIVERSE, ...o })); return { cagr: x(s.portfolio.cagr), maxDrawdown: x(s.portfolio.maxDrawdown), benchmark: x(s.benchmark.cagr), equal: x(s.equal.cagr) }; };
       const ref = q => { const r = BT.runModelPortfolio(q.panel, { profileId: 'check-' + f, profileFamilies: [f], weighting: 'EQUAL', window: [from, to], ...q.cfg }), m = r.metrics && (r.metrics.portfolio || r.metrics) || {}; return { state: r.state, cagr: m.cagr === undefined ? null : x(m.cagr), maxDrawdown: m.maxDrawdown === undefined ? null : x(m.maxDrawdown) }; };
-      console.log('GEGENPROBE ' + f + ' ' + JSON.stringify({ labor: own({}), ohneDelistete: own({ survivorsOnly: true }), ...Object.fromEntries(variants.map(([n, q]) => [n, own({}, q)])), referenz: ref({ panel }), referenzGleicheRegeln: [0, 1, 2, 3].map(k => ref({ panel: same, cfg: { standard: { maxSectorWeight: 1 }, window: [new Date(Date.parse(from) + 7 * 86400000 * k).toISOString().slice(0, 10), to] } })).map(r => [r.cagr, r.maxDrawdown]) }));
+      console.log('GEGENPROBE ' + f + ' ' + JSON.stringify({ labor: own({}), ohneDelistete: own({ survivorsOnly: true }), referenz: ref({ panel }), gleicherTakt: phases.map(q => ({ labor: q.lab(f), ...(({ cagr, maxDrawdown }) => ({ referenz: [cagr, maxDrawdown] }))(ref({ panel: q.same, cfg: q.cfg })) })) }));
     }
   }
 }
 if (require.main === module) main();
-module.exports = { build, sameRules, current, snapshot, prepare, cleanBundle, splitSince, schedule, periodReturn, FACTORS, MAX_UNIVERSE };
+module.exports = { build, sameRules, samePhase, current, snapshot, prepare, cleanBundle, splitSince, schedule, periodReturn, FACTORS, MAX_UNIVERSE };

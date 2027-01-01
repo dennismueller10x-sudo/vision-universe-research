@@ -9,7 +9,7 @@ import {execFileSync} from 'node:child_process';
 import { researchSeriesRoot } from "../../scripts/quant/lib/data-fixture.mjs";
 const require=createRequire(import.meta.url),Service=require('../api/product-services.js'),Policy=require('../engines/display-policy.js'),Query=require('../engines/query.js');
 const A=require('../engines/weekly-real-adapter.cjs'),B=require('../engines/weekly-benchmark.cjs'),C=require('../api/real-backtest-contract.js'),{run}=require('../../scripts/quant/run-real-weekly-backtest.cjs'),{materialize}=require('../../scripts/quant/materialize-real-backtest-read.cjs');
-const repo=researchSeriesRoot(),/* B2c */out=mkdtempSync(join(tmpdir(),'vu-backtest-read-'));
+const repo=researchSeriesRoot({jung:{ref_ANDG:30}}),/* B2c; ANDG bleibt eine junge Notierung */out=mkdtempSync(join(tmpdir(),'vu-backtest-read-'));
 /* Datenwurzel = Repository, nur die langen Reihen enden am letzten SPY-Tag. SPY (Datenzweig, multi-asset) und die langen
    Reihen (samstags) ziehen zu verschiedenen Zeiten nach; sonst fehlt der Marktvergleich am letzten Bewertungstag und der
    Test haengt am Wochentag statt am Vertrag (Daten loesen Alarm aus). Alles andere ist ein Symlink ins Repository. */

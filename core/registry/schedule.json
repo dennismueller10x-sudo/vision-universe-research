@@ -608,6 +608,17 @@
    }
   },
   {
+   "id": "research-vorsorge-nport",
+   "workflow": "research.yml",
+   "cron": "37 3 20 1,4,7,10 *",
+   "timer": "waker",
+   "inputs": {
+    "teil": "vorsorge-etf",
+    "job": "nport"
+   },
+   "note": "US-ETF-Bestaende aus SEC N-PORT; die SEC stellt den Quartalssatz Anfang des Folgequartals bereit"
+  },
+  {
    "id": "research-edge2-paper",
    "workflow": "research.yml",
    "cron": "47 8 * * 6",

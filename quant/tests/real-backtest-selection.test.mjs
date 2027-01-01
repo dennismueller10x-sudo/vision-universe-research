@@ -4,10 +4,11 @@ import {createRequire} from 'node:module';
 import fs from 'node:fs';
 import {tmpdir} from 'node:os';
 import {resolve,join} from 'node:path';
-import { researchSeriesRoot, youngListing } from "../../scripts/quant/lib/data-fixture.mjs";
+import { researchSeriesRoot } from "../../scripts/quant/lib/data-fixture.mjs";
 const require=createRequire(import.meta.url),Reader=require('../../server/quant-backtest-reader.cjs'),Selection=require('../api/real-backtest-selection.js'),{materialize}=require('../../scripts/quant/materialize-real-backtest-read.cjs');
-const root=researchSeriesRoot(),/* B2c */output=fs.mkdtempSync(join(tmpdir(),'vu-selection-')),YOUNG=youngListing(root),tickers=['NVDA','MSFT','XOM','ARM','AAPL','BGC',YOUNG,'AACT'];
-/* Junge Notierung der Klasse C: aus dem Datenstand gesucht, ein fester Name altert heraus (ANDG am 31.12.2026). */
+/* Junge Notierung der Klasse C: ANDG (Stammaktie seit 17.12.2025) statt AAAC. AAAC ist ein ETF (Columbia AAA CLO ETF),
+   seit der Eignung vom 05.11.2026 belegt aus dem Produktuniversum genommen; seine Reihe wird nicht mehr veroeffentlicht. */
+const root=researchSeriesRoot({jung:{ref_ANDG:30}}),/* B2c; ANDG auf die ersten 30 Wochen gekuerzt, damit sie eine junge Notierung bleibt */output=fs.mkdtempSync(join(tmpdir(),'vu-selection-')),tickers=['NVDA','MSFT','XOM','ARM','AAPL','BGC','ANDG','AACT'];
 materialize({root,output,ids:tickers.map(t=>'ref_'+t)});
 const service=Reader.create({directory:output,root,enabled:true,audience:'INTERNAL_REVIEW',allowedTickers:tickers}),client=Selection.create({service});
 test.after(()=>fs.rmSync(output,{recursive:true,force:true}));
@@ -25,7 +26,7 @@ test('8 real identities retain quality and benchmark dimensions; blocked listing
  /* AACT: seit Teil B3 (21.11.2026) beendete Notierung ausserhalb des Produktuniversums - keine Identitaet, keine Performance */
  if(ticker==='AACT'){assert.notEqual(s.state,'AVAILABLE_LIMITED',JSON.stringify(s));assert.equal(s.result,undefined);continue;}
  assert.equal(s.identity.ticker,ticker);assert.equal(s.certification,'NOT_CERTIFIED');assert.equal(s.returnBasis,'PRICE_RETURN');
- if(['AAPL','BGC',YOUNG,'AACT'].includes(ticker)){assert.equal(s.state,'BLOCKED');assert.equal(s.result,undefined);for(const section of Selection.sections){const d=await client.read(s.selection,section);assert.equal(d.state,'BLOCKED');assert.equal(d.result,undefined);}}
+ if(['AAPL','BGC','ANDG','AACT'].includes(ticker)){assert.equal(s.state,'BLOCKED');assert.equal(s.result,undefined);for(const section of Selection.sections){const d=await client.read(s.selection,section);assert.equal(d.state,'BLOCKED');assert.equal(d.result,undefined);}}
  else{assert.equal(s.state,'AVAILABLE_LIMITED');assert.ok(s.result.endCapital>0);}
  }
  const xom=await client.load('XOM');assert.equal(xom.benchmarkState,'BENCHMARK_UNAVAILABLE');assert.ok(xom.quality.limitations.includes('DIVIDENDS_EXCLUDED'));
