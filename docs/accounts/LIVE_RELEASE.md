@@ -10,7 +10,7 @@ Nichts hiervon ist erledigt. Jeder Schritt braucht die **ausdrückliche Freigabe
 
 - [ ] AGB/Nutzungsbedingungen, Widerrufsbelehrung inkl. Muster-Widerrufsformular, Datenschutzerklärung (Supabase, Cloudflare, Stripe, Brevo) veröffentlicht; `termsVersion` in `konto/konto.js` auf die veröffentlichte Version setzen.
 - [ ] AV-Verträge/DPAs: Supabase, Cloudflare, Brevo; Stripe-Bedingungen akzeptiert.
-- [ ] Kündigungsbutton dauerhaft erreichbar: Footer-Link der Startseite erscheint mit `konto/config.js`; ob er auf *jeder* Seite stehen muss (Shell-PR), entscheidet die Rechtsberatung (O4, [DEV_ENVIRONMENT.md](DEV_ENVIRONMENT.md) Teil 4). Bestätigungen brauchen Brevo in Produktion; `billing_cancellation_health()` muss `open = 0`, `mails_dead = 0` melden.
+- [ ] Kündigungsbutton dauerhaft erreichbar: Link steht auf jeder Kontoseite und unter `/preise/` (Startseite seit 01.01.2027 ohne Fußbereich); ob er auf *jeder* Seite stehen muss (Shell-PR), entscheidet die Rechtsberatung (O4, [DEV_ENVIRONMENT.md](DEV_ENVIRONMENT.md) Teil 4). Bestätigungen brauchen Brevo in Produktion; `billing_cancellation_health()` muss `open = 0`, `mails_dead = 0` melden.
 - [ ] `VU_CANCELLATION_AUTO_PROCESS` bleibt `false`, bis der Owner es ausdrücklich freigibt (eigener PR; der Deploy-Workflow erzwingt `false`). Bis dahin: Bearbeitung binnen 24 h, Überwachung `account-monitor.yml` aktiv.
 - [ ] Checkout-Button-Beschriftung (§ 312j BGB) und Zustimmung zum vorzeitigen Leistungsbeginn geprüft; ggf. `STRIPE_CHECKOUT_REQUIRE_TERMS=true` mit hinterlegter AGB-URL im Stripe-Dashboard.
 - [ ] Umsatzsteuer: nur DE oder Stripe Tax (OSS) entschieden; Preise brutto.

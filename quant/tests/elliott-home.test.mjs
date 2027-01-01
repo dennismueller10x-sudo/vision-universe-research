@@ -361,7 +361,9 @@ test("EH-17 · routes: /elliott/#/<T> is the native route; Quant only redirects 
   assert.match(read("ask/app.js"), /href: '\/elliott\/#\/' \+ encodeURIComponent\(x\.symbol\)/);
   assert.doesNotMatch(read("ask/app.js"), /quant\/#\/elliott/);
   assert.doesNotMatch(read("scripts/home/index.template.html"), /aktie\/NVDA\/(chartbild|technik)/);
-  assert.match(read("index.html"), /href="\/elliott\/"/, "Startseite fuehrt ueber die native Elliott-Route");
+  /* Die Startseite hat seit 01.01.2027 keine Linkliste mehr (Owner: 1:1 wie in der App); der Weg geht ueber ihr Menue. */
+  assert.match(read("index.html"), /data-vu-menu-toggle/);
+  assert.match(read("assets/site-navigation.js"), /['"]\/elliott\/['"]/, "das Menue der Startseite fuehrt ueber die native Elliott-Route");
 });
 
 test("EH-18 · Elliott detail context: breadcrumb back to Elliott, honest abstention instead of a redirect", () => {

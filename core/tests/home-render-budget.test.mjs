@@ -42,7 +42,6 @@ test('Einstieg: drei Sätze, vier Bilder der Führung, Wege als normale Links', 
   assert.match(html, /href="\/konto\/anmelden\/"/);
   assert.match(html, /href="\/willkommen\/"/);
   assert.equal((html.match(/<h1/g) || []).length, 1);
-  for (const w of ['discover', 'quant', 'technical', 'fundamental', 'supertrader', 'hedgefonds', 'elliott', 'screener', 'vorsorge', 'preise', 'insights']) assert.ok(html.includes(`href="/${w}/"`), w);
   assert.doesNotMatch(template, /\d+,\d\d\s*€/, 'kein fester Pro-Preis');
 });
 

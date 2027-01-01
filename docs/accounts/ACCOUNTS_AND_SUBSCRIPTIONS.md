@@ -236,8 +236,8 @@ Aktiviert werden Methoden **im Stripe-Dashboard** (dynamische Zahlungsmethoden),
   (Kontoadresse, Rechnungs-/Abo-Nummer). Ausgeführt wird sie von einer berechtigten Person – `VU_CANCELLATION_AUTO_PROCESS=false` ist
   Owner-Vorgabe und im Deploy-Workflow hart gesetzt. Frist 24 h, danach Alarm. Bei Zuordnung zu einem Konto mit anderer Adresse erfährt
   der Kontoinhaber es immer. Bestätigungen laufen über den Postausgang mit Wiederholung und Nachbearbeitung (`retry`/`drop`). Ablauf,
-  Prüfschritte und Werkzeuge: [DEV_ENVIRONMENT.md](DEV_ENVIRONMENT.md), Teil 3. Footer-Link „Verträge hier kündigen“ in der Spalte
-  „Rechtliches“ der Startseite, aktiv sobald Konten freigeschaltet sind (Teil 4, Restrisiko dort).
+  Prüfschritte und Werkzeuge: [DEV_ENVIRONMENT.md](DEV_ENVIRONMENT.md), Teil 3. „Verträge hier kündigen“ steht auf jeder Kontoseite
+  und unter `/preise/`, nicht mehr auf der Startseite (Teil 4, Restrisiko dort).
 - **Button-Lösung § 312j BGB:** Der Bestell-Button liegt bei Stripe Checkout (Abo-Modus, deutsch „Abonnieren“). Rechtlich prüfen lassen; alternativ eingebetteter Checkout mit eigenem Button „zahlungspflichtig abonnieren“.
 - **Widerrufsrecht** bei digitalen Inhalten/Dienstleistungen: Belehrung, Muster-Widerrufsformular, ggf. Zustimmung zum vorzeitigen Beginn (`consent_collection` – Schalter `STRIPE_CHECKOUT_REQUIRE_TERMS`).
 - **AGB/Nutzungsbedingungen** existieren noch nicht (Registrierung verweist auf „Nutzungsbedingungen“ als Entwurf, `termsVersion: entwurf-2026-10`).
