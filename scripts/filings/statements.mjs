@@ -16,12 +16,12 @@ export const TOPICS = Object.freeze({
 });
 const ORDER = ["outlook", "margin", "customers", "costs", "profit", "cash", "regulation", "revenue"];
 
-const CAUSE = /\b(due (?:primarily |mainly |largely |in part )?to|driven (?:primarily |mainly |largely |in part )?by|primarily (?:from|reflect\w*|related to|attributable to)|attributable to|as a result of|resulting from|reflect(?:s|ed|ing)|because(?: of)?|led by|offset by|benefit(?:ed|ing)? from|impacted by|thanks to|caused by|stemm(?:ed|ing) from)\b/i;
-const MOVE = /\b(increase[ds]?|decrease[ds]?|grew|growth|declin\w+|rose|fell|higher|lower|improv\w+|down|up|exceeded|doubled|tripled)\b/i;
-const NUMBER = /\d[\d.,]*\s?(?:%|percent|basis points|million|billion|thousand)|\$\s?\d/i;
+export const CAUSE = /\b(due (?:primarily |mainly |largely |in part )?to|driven (?:primarily |mainly |largely |in part )?by|primarily (?:from|reflect\w*|related to|attributable to)|attributable to|as a result of|resulting from|reflect(?:s|ed|ing)|because(?: of)?|led by|offset by|benefit(?:ed|ing)? from|impacted by|thanks to|caused by|stemm(?:ed|ing) from)\b/i;
+export const MOVE = /\b(increase[ds]?|decrease[ds]?|grew|growth|declin\w+|rose|fell|higher|lower|improv\w+|down|up|exceeded|doubled|tripled)\b/i;
+export const NUMBER = /\d[\d.,]*\s?(?:%|percent|basis points|million|billion|thousand)|\$\s?\d/i;
 /* Pflichttexte, die in jedem Bericht gleich klingen und nichts erklaeren. */
-const BOILERPLATE = /forward-looking|safe harbor|undertake no obligation|incorporated by reference|critical accounting|recently issued accounting|table of contents|see note|refer to|in accordance with|GAAP financial measures?|reconciliation of|webcast|conference call|risks and uncertainties|not necessarily indicative|constant currency (?:is|information)|fiscal year (?:is|ends)/i;
-const HYPOTHETICAL = /\b(could|may|might|would|if we|no assurance|cannot (?:predict|assure))\b/i;
+export const BOILERPLATE = /forward-looking|safe harbor|undertake no obligation|incorporated by reference|critical accounting|recently issued accounting|table of contents|see note|refer to|in accordance with|GAAP financial measures?|reconciliation of|webcast|conference call|risks and uncertainties|not necessarily indicative|constant currency (?:is|information)|fiscal year (?:is|ends)/i;
+export const HYPOTHETICAL = /\b(could|may|might|would|if we|no assurance|cannot (?:predict|assure))\b/i;
 
 const ENT = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", ndash: "–", mdash: "—", rsquo: "’", lsquo: "‘", rdquo: "”", ldquo: "“", bull: "•", reg: "®", trade: "™", sect: "§", hellip: "…" };
 const decode = (s) => s.replace(/&(#x[0-9a-f]+|#\d+|\w+);/gi, (m, e) => {
@@ -124,4 +124,36 @@ export function verbatim(text, paras) { const t = squash(text); return paras.som
 export function deepLink(url, text) {
   const w = squash(text).split(" "), enc = (a) => encodeURIComponent(a.join(" ")).replace(/-/g, "%2D");
   return url + "#:~:text=" + (w.length <= 10 ? enc(w) : enc(w.slice(0, 5)) + "," + enc(w.slice(-5)));
+}
+
+/* ---- Gruende fuer die Szene "Warum?" der Aktienanalyse-Story (stories.mjs) ----
+ * Im Lagebericht steht der Gegenstand oft nur in der Ueberschrift ("Cost of revenue" ... "The increase was primarily due to ...").
+ * Darum je Fundsatz: naechste kurze Ueberschrift (`kopf`) und, wenn der Satz zurueckverweist, der Satz davor (`davor`). */
+const RUECKVERWEIS = /^(?:The|This|These|Such|Both)\b.{0,60}\b(?:increases?|decreases?|declines?|changes?|improvements?|growth|reductions?|variance)\b|^(?:It|They|This|These)\b/;
+const istKopf = (p) => p.length >= 4 && p.length <= 90 && !/[.;,]$/.test(p) && /[A-Za-z]{4}/.test(p) && !/\$|\d{3}|%/.test(p);
+const NUR_LANG = /\b(?:six|nine)[- ]months?\b/i, QUARTAL = /\b(?:three[- ]months?|quarter|thirteen weeks|twelve weeks|twelve months|fiscal (?:year )?20\d\d|year ended)\b/i;
+export function gruende(paras, { max = 14, perTopic = 4 } = {}) {
+  const found = []; let kopf = "";
+  paras.forEach((p, at) => {
+    if (istKopf(p)) { kopf = p; return; }
+    const ss = sentences(p);
+    ss.forEach((text, k) => {
+      if (text.length < 40 || text.length > 600 || BOILERPLATE.test(text) || !CAUSE.test(text) || !MOVE.test(text)) return;
+      const rueck = RUECKVERWEIS.test(text), davor = rueck && k > 0 ? ss[k - 1].slice(-300) : "";
+      const topic = topicOf(text) || topicOf((kopf + ". " + davor).trim()); if (!topic || topic === "outlook") return;
+      let n = 3 + (NUMBER.test(text + " " + davor) ? 2 : 0) + (/\b(?:primarily|mainly|largely|principally|driven)\b/i.test(text) ? 1 : 0) + (QUARTAL.test(text + davor) ? 1 : 0);
+      if (HYPOTHETICAL.test(text)) n -= 3;
+      if (NUR_LANG.test(text) && !QUARTAL.test(text)) n -= 2;
+      if (text.length > 420) n -= 1;
+      if (n >= 3) found.push({ topic, text, kopf: kopf.slice(0, 90), davor, n, at });
+    });
+  });
+  found.sort((a, b) => b.n - a.n || a.at - b.at);
+  const out = [], count = {};
+  for (const f of found) {
+    if (out.length >= max) break;
+    if ((count[f.topic] || 0) >= perTopic || out.some((o) => o.text === f.text || (o.kopf === f.kopf && similar(o.text, f.text) > 0.8))) continue;
+    count[f.topic] = (count[f.topic] || 0) + 1; out.push(f);
+  }
+  return out.sort((a, b) => a.at - b.at);
 }
