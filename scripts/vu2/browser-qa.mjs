@@ -855,7 +855,7 @@ Object.defineProperty(window,'QXPages',{configurable:true,set(pages){
   await frisch(tablet,hash);
   if(await tablet.evaluate(()=>document.documentElement.scrollWidth>innerWidth))befund(view,768,'tablet overflow');
   const nav=tablet.locator('#vu-dock nav');
-  if(!await nav.isVisible()||await nav.locator('a').count()!==3||await nav.locator('button').count()!==1)befund(view,768,'tablet navigation incomplete');
+  if(!await nav.isVisible()||await nav.locator('a').count()!==4||await nav.locator('button').count()!==1)befund(view,768,'tablet navigation incomplete');
   if(await tablet.locator('nav.qx-nav, nav.qx-tabbar, nav.v2-dock').count()!==0)befund(view,768,'zwei Navigationen auf 768 px');
   await tablet.screenshot({path:out+'/'+view+'-768.png',fullPage:true});checks.push({view,width:768,pass:true});
  });}
