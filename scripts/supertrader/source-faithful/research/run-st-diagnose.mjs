@@ -754,6 +754,9 @@ export const LAB_FINALS = Object.freeze({
   MINERVINI_SEPA: ['build:ADD_PULLBACK', 'exit:SMA200', 'market:BLOCK', 'guard:TIME_20'], TURTLE_S2: ['market:SPY_200', 'exit:HOLD_126'], POCKET_PIVOT: ['select:RS80'],
   WEINSTEIN_TRADER: ['rank:RANK_LIQUID', 'build:PYR_WIDE', 'select:LIQUID_20M', 'exit:HOLD_126'], MINERVINI_POWER_PLAY: ['build:PYR_WIDE'], TURTLE_S1: ['market:CASH', 'stop:STOP_ATR2'],
   KK_BREAKOUT: ['exit:SMA200', 'select:CALM', 'build:PYR_503020', 'market:BLOCK'], KK_EP: ['exit:CHANDELIER_5', 'rank:RANK_LIVELY', 'select:LIQUID_20M', 'size:RISK_1'], DARVAS: ['rank:RANK_LIVELY', 'exit:EMA21', 'select:LIVELY', 'market:BLOCK'],
+  LUK_PULLBACK: ['exit:SMA200', 'select:LIQUID_20M', 'size:RISK_1'], LEADER_PULLBACK: ['exit:HOLD_20', 'rank:RANK_LIVELY'], LEADER_MIX: ['market:BLOCK', 'size:EW10'],
+  BUYABLE_GAP_UP: ['stop:STOP_15', 'select:GROUP', 'rank:RANK_LIVELY'], HOLY_GRAIL_W_RAS97: ['exit:HOLD_126', 'market:STAGED', 'rank:RANK_LIQUID', 'guard:BREAKEVEN_10'],
+  KK_PARABOLIC_LONG: ['size:EW5', 'earnings:NO_BUY_10', 'stop:STOP_ATR3'], KK_PARABOLIC_SHORT: ['target:HOLD_1', 'size:RISK_1', 'stop:STOP_5', 'streak:STREAK_1'],
 });
 /** SPY mit Dividenden in denselben Abschnitten wie die Ketten (gleiche Kennzahlfunktion). */
 export function spyMetrics(ds, { window = L.WINDOW } = {}) {

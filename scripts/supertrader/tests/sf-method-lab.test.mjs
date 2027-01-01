@@ -136,6 +136,7 @@ test('LAB-9: Härtetest einer Kette: Kosten senken das Ergebnis, Zufallsketten s
 });
 test('LAB-10: Härtetest-Tabelle: jede Kette nennt bekannte Methoden und Stellschrauben, Leerverkauf und SPY-Vergleich laufen', () => {
   const ctx = D.labContext(DS, { qqq: QQQ, window: WIN }), opts = { orders: 2, random: 2, randomOrders: 1 };
+  assert.deepEqual([...new Set(Object.keys(D.LAB_FINALS).map((k) => k.split('__')[0]))].sort(), [...D.LAB_METHODS].sort(), 'jede Labormethode hat eine Endkette');
   for (const [name, chain] of Object.entries(D.LAB_FINALS)) {
     const key = name.split('__')[0], L = key === 'KK_PARABOLIC_SHORT' ? ctx.short.levers : ctx.levers; assert.ok(D.LAB_METHODS.includes(key), name);
     const cats = chain.map((c) => c.split(':')[0]); assert.equal(new Set(cats).size, cats.length, `${name}: je Kategorie höchstens eine Stellschraube`); for (const c of chain) { const [cat, id] = c.split(':'); assert.ok(L[cat]?.[id] || id === 'TOP_THEMES' || id === 'GROUP' || id === 'LEADER' || cat === 'earnings', `${name} ${c}`); }
