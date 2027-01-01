@@ -112,9 +112,39 @@
   function icon(id, s) { return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="' + SPRITE + esc(id) + '"/></svg>'; }
   var HEART = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.3-9.4C1.4 8 3.6 4.5 7 4.5c2 0 3.7 1.1 5 3 1.3-1.900 3-3 5-3 3.400 0 5.600 3.500 4.300 7.100C19.500 16.400 12 21 12 21z"/></svg>';
   var CHEV = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+  /* Breite Schriftzüge (Coca-Cola, 6:1) und weiße Logos (01.01.2027): Im Quadrat schrumpft ein breiter Schriftzug
+     zum unlesbaren Strich, ein weißes Logo verschwindet auf der weißen Kachel. Wie discover/ui/logos.js bekommen
+     große Kacheln (b, x) die breite Fassung files/wide/<T>.png in einer gleich hohen, breiteren Kachel; Logos der
+     Liste „dark“ eine dunkle Kachel. Seitenverhältnisse: wide.min.json (Release) bzw. index.json (Quelle). */
+  var LOGO = "/discover/logos/", logoWide = null, logoDark = null, logoInfo = null;
+  function logoLoad() {
+    if (logoInfo || typeof root.fetch !== "function" || !root.document) return;
+    var get = function (p) { return root.fetch(LOGO + p, { cache: "default" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); };
+    var idx = root.__vuLogoIndex || get("index.json");
+    logoInfo = Promise.all([get("wide.min.json"), idx]).then(function (r) {
+      var w = r[0] && r[0].w, i = r[1] || {};
+      logoWide = w || i.wide || {};
+      logoDark = {}; (i.d || i.dark || []).forEach(function (s) { logoDark[s] = true; });
+      logoScan(root.document);
+      if (typeof root.MutationObserver === "function") new root.MutationObserver(function (ms) { ms.forEach(function (m) { Array.prototype.forEach.call(m.addedNodes, function (n) { if (n.nodeType === 1) logoScan(n); }); }); }).observe(root.document.documentElement, { childList: true, subtree: true });
+    });
+  }
+  function logoRatio(t) { var r = logoWide && +logoWide[t]; return r >= 1.6 ? Math.min(2.4, Math.pow(r, 0.55)) : 0; }
+  function logoFix(el) {
+    var t = el.getAttribute("data-lw"), r = logoRatio(t), img = el.querySelector("img");
+    el.removeAttribute("data-lw");
+    if (logoDark && logoDark[t]) el.classList.add("k-lg--dark");
+    if (r && img) { el.classList.add("k-lg--w"); el.style.setProperty("--lw", r.toFixed(2)); img.src = LOGO + "files/wide/" + encodeURIComponent(t) + ".png"; }
+  }
+  function logoScan(n) {
+    if (n.matches && n.matches(".k-lg[data-lw]")) logoFix(n);
+    if (n.querySelectorAll) Array.prototype.forEach.call(n.querySelectorAll(".k-lg[data-lw]"), logoFix);
+  }
   function logo(ticker, cls) {
-    var t = String(ticker || "");
-    return '<span class="k-lg' + (cls ? " " + cls : "") + '" data-mono="' + esc(t.slice(0, 4)) + '"><img src="/discover/logos/files/' + encodeURIComponent(t) + '.png" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>';
+    var t = String(ticker || ""), gross = cls === "b" || cls === "x", r = gross && logoRatio(t), dark = logoDark && logoDark[t];
+    if (gross) logoLoad();
+    var pfad = r ? "files/wide/" : "files/";
+    return '<span class="k-lg' + (cls ? " " + cls : "") + (r ? " k-lg--w" : "") + (dark ? " k-lg--dark" : "") + '" data-mono="' + esc(t.slice(0, 4)) + '"' + (r ? ' style="--lw:' + r.toFixed(2) + '"' : "") + (gross && !logoWide && t ? ' data-lw="' + esc(t) + '"' : "") + '><img src="' + LOGO + pfad + encodeURIComponent(t) + '.png" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>';
   }
 
   /* --------------------------------------------------------------- Modell
