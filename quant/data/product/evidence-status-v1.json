@@ -1,6 +1,6 @@
 {
  "schemaVersion": "evidence-status-1.0.0",
- "generatedAt": "2026-12-31T09:59:53.815Z",
+ "generatedAt": "2027-01-01T08:39:25.230Z",
  "kinds": [
   {
    "id": "HISTORICAL_REPLAY",
@@ -35,22 +35,22 @@
     "outOfSample": "nicht anwendbar - beschreibt, prüft keine Regel"
    },
    "coverage": {
-    "universe": 5304,
+    "universe": 5300,
     "covered": 5021,
-    "available": 4021,
+    "available": 3977,
     "sufficient": {
-     "m1": 1927,
-     "m3": 1846,
-     "m6": 1791,
-     "m12": 1715
+     "m1": 1872,
+     "m3": 1781,
+     "m6": 1723,
+     "m12": 1640
     },
     "broad": {
-     "m6": 654
+     "m6": 570
     },
     "reasons": {
-     "NOT_COVERED": 283,
-     "NO_PRICE_CONDITION_TODAY": 963,
-     "NO_COMPARABLE_CASE": 37
+     "NOT_COVERED": 279,
+     "NO_PRICE_CONDITION_TODAY": 1000,
+     "NO_COMPARABLE_CASE": 44
     }
    }
   },
@@ -78,10 +78,10 @@
     }
    },
    "trust": {
-    "sample": 926288,
+    "sample": 925821,
     "period": [
      "1992-01-31",
-     "2026-12-29"
+     "2026-12-31"
     ],
     "costs": {
      "roundTripBps": 20,
@@ -116,7 +116,7 @@
      "id": "SURVIVORSHIP",
      "label": "Dekotierte Titel mit Kurshistorie, Überlebenden-Kontrolle",
      "required": "Kontrolle aktiv",
-     "measured": "224 Titel mit Historie, Kontrolle nicht aktiv",
+     "measured": "227 Titel mit Historie, Kontrolle nicht aktiv",
      "state": "FAIL"
     },
     {
@@ -130,7 +130,7 @@
      "id": "PIT_FUNDAMENTALS",
      "label": "Fundamentaldaten zeitpunktgenau",
      "required": "datierbar je Wert",
-     "measured": "4915 von 5739 Titeln",
+     "measured": "4910 von 5734 Titeln",
      "state": "PASS"
     },
     {
@@ -169,7 +169,7 @@
      "id": "PIT",
      "label": "Stände unverändert (contentHash)",
      "required": "bestanden",
-     "measured": "65 von 65 geprüft",
+     "measured": "66 von 66 geprüft",
      "state": "PASS"
     },
     {
@@ -183,14 +183,14 @@
      "id": "HISTORYDATES",
      "label": "veröffentlichte Stichtage",
      "required": "120",
-     "measured": "65",
+     "measured": "66",
      "state": "FAIL"
     },
     {
      "id": "HISTORYSPAN",
      "label": "Spanne der Historie",
      "required": "180 Tage",
-     "measured": "111 Tage",
+     "measured": "112 Tage",
      "state": "FAIL"
     },
     {
@@ -263,8 +263,8 @@
     {
      "id": "MOMENTUM_IMPROVED",
      "trust": "LIMITED",
-     "n": 87149,
-     "titles": 4844,
+     "n": 87103,
+     "titles": 4841,
      "displayAllowed": true,
      "failed": [
       "survivorship",
@@ -274,8 +274,8 @@
     {
      "id": "MOMENTUM_DETERIORATED",
      "trust": "LIMITED",
-     "n": 86949,
-     "titles": 4845,
+     "n": 86901,
+     "titles": 4842,
      "displayAllowed": true,
      "failed": [
       "oos",
@@ -287,8 +287,8 @@
     {
      "id": "TREND_UP",
      "trust": "LIMITED",
-     "n": 84495,
-     "titles": 4819,
+     "n": 84448,
+     "titles": 4816,
      "displayAllowed": true,
      "failed": [
       "survivorship",
@@ -298,8 +298,8 @@
     {
      "id": "TREND_DOWN",
      "trust": "LIMITED",
-     "n": 84027,
-     "titles": 4812,
+     "n": 83978,
+     "titles": 4809,
      "displayAllowed": true,
      "failed": [
       "oos",
@@ -312,8 +312,8 @@
     {
      "id": "NEW_52W_HIGH",
      "trust": "LIMITED",
-     "n": 55396,
-     "titles": 4617,
+     "n": 55362,
+     "titles": 4614,
      "displayAllowed": true,
      "failed": [
       "oos",
@@ -337,22 +337,22 @@
    "setupRules": 9
   },
   "HISTORICAL_REPLAY_COVERAGE": {
-   "universe": 5304,
+   "universe": 5300,
    "covered": 5021,
-   "available": 4021,
+   "available": 3977,
    "sufficient": {
-    "m1": 1927,
-    "m3": 1846,
-    "m6": 1791,
-    "m12": 1715
+    "m1": 1872,
+    "m3": 1781,
+    "m6": 1723,
+    "m12": 1640
    },
    "broad": {
-    "m6": 654
+    "m6": 570
    },
    "reasons": {
-    "NOT_COVERED": 283,
-    "NO_PRICE_CONDITION_TODAY": 963,
-    "NO_COMPARABLE_CASE": 37
+    "NOT_COVERED": 279,
+    "NO_PRICE_CONDITION_TODAY": 1000,
+    "NO_COMPARABLE_CASE": 44
    }
   }
  }
