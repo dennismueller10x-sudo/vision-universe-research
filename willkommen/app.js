@@ -22,7 +22,7 @@
       sub: [['Neuer Filter', '/screener/?view=build'], ['Treffer', '/screener/?view=results'], ['Gespeichert', '/screener/?view=saved'], ['Watchlist', '/screener/?view=watchlist']] },
     reports: { name: 'Reports', href: '/reports/', frage: 'Wie sieht meine Liste als Report aus?', text: 'Aus deinen Bedingungen wird ein fertiges Heft mit Erklärungen, als PDF zum Lesen und Speichern.', kurz: 'Deine Liste als fertiges PDF-Heft.', video: null,
       sub: [['Report bauen', '/reports/#/b/eyJ3byI6ImFsbCIsIkwiOnt9LCJidyI6bnVsbCwibiI6MjUsInQiOiIifQ']] },
-    reels: { name: 'Reels', href: '/reels/', frage: 'Wie verdient die Firma ihr Geld?', text: 'Eine Firma in rund zwei Minuten: was sie macht, womit sie verdient und wie die Zahlen aussehen.', kurz: 'Eine Firma in zwei Minuten verstehen.', video: null,
+    reels: { name: 'Reels', href: '/reels/', frage: 'Wie verdient die Firma ihr Geld?', text: 'Eine Firma in rund zwei Minuten: was sie macht, womit sie verdient und wie die Zahlen aussehen.', kurz: 'Eine Firma in zwei Minuten verstehen.', video: 'reels',
       sub: [['Musterbeispiele', '/reels/#beispiele'], ['Reel suchen', '/reels/#suche']] },
     atlas: { name: 'KI', href: '/ask/', bild: 'ai', titel: 'Frag die KI', frage: 'Kann ich einfach fragen?', text: 'Du fragst in deinen Worten. Die App rechnet mit echten Daten und nennt die Quelle.', kurz: 'In deinen Worten fragen. Antwort mit Quelle.', video: 'atlas',
       sub: [['Frage stellen', '/ask/']] },
