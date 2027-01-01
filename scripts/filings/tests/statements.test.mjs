@@ -79,6 +79,10 @@ test("stories: Bericht zum Datenstand, neuere Zahlen werden gemeldet", async () 
   assert.equal(alt.neuer, null); assert.equal(alt.bericht.accession, "a0"); assert.equal(alt.meldung.accession, "a1");
   assert.equal(waehle(sub([["10-Q", "2026-12-20", "2026-11-30"], ["10-Q", "2026-09-20", "2026-08-31"]]), "2026-08-31").neuer, "10-Q 2026-11-30");
   assert.equal(waehle(sub([["8-K", "2026-12-18", "2026-12-18", "2.02"], ["10-Q", "2026-09-28", "2026-08-31"]]), "2026-08-31").neuer, "8-K 2026-12-18");
+  const boersengang = waehle(sub([["6-K", "2026-12-31", ""], ["6-K", "2026-09-10", ""], ["20-F", "2026-08-20", "2026-08-14"]]), "2026-06-30");
+  assert.equal(boersengang.neuer, null, "20-F zum Boersengang ist kein neuer Bericht"); assert.deepEqual([boersengang.sechs.length, boersengang.spaet.length, boersengang.bericht], [1, 1, null]);
+  const vertippt = waehle(sub([["10-Q", "2026-10-29", "2026-10-29"], ["10-Q", "2026-07-30", "2026-06-30"]]), "2026-09-30");
+  assert.equal(vertippt.neuer, null, "vertipptes Periodenende ist kein neuer Bericht"); assert.equal(vertippt.bericht.accession, "a0"); assert.equal(vertippt.sechs.length, 0);
 });
 
 test("gruende: umgebrochene Druckzeilen werden ein Satz, Ueberschriften bleiben getrennt", async () => {

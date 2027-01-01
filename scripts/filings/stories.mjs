@@ -19,14 +19,16 @@ const tage = (a, b) => (Date.parse(a) - Date.parse(b)) / TAG;
 export function waehle(sub, datenstand) {
   const r = sub?.filings?.recent || {}, k = (r.form || []).map((form, i) => ({ form, filed: r.filingDate[i], period: r.reportDate[i] || null,
     accession: r.accessionNumber[i], doc: r.primaryDocument[i], items: String(r.items?.[i] || "").split(",") })).sort((a, b) => b.filed.localeCompare(a.filed));
-  const berichte = k.filter((x) => /^(10-Q|10-K|20-F|40-F|10-KT|10-QT)$/.test(x.form) && x.period), meldungen = k.filter((x) => x.form === "8-K" && x.items.includes("2.02"));
+  /* Ein Periodenende hoechstens 8 Tage vor der Einreichung ist keins: 20-F zum Boersengang (Stichtag der Transaktion) oder ein vertippter 10-Q. */
+  const alle = k.filter((x) => /^(10-Q|10-K|20-F|40-F|10-KT|10-QT)$/.test(x.form) && x.period), berichte = alle.filter((x) => tage(x.filed, x.period) > 8), meldungen = k.filter((x) => x.form === "8-K" && x.items.includes("2.02"));
   const neuerBericht = berichte.find((x) => tage(x.period, datenstand) > 5);
   const neueMeldung = meldungen.find((x) => tage(x.filed, datenstand) > 100 && !berichte.some((b) => Math.abs(tage(b.period, datenstand)) <= 5 && tage(x.filed, b.filed) <= 3));
   const stichtag = neuerBericht ? neuerBericht.period : datenstand, neuer = neuerBericht ? neuerBericht.form + " " + neuerBericht.period : neueMeldung ? "8-K " + neueMeldung.filed : null;
-  const bericht = berichte.find((x) => Math.abs(tage(x.period, stichtag)) <= 5) || null;
+  const bericht = berichte.find((x) => Math.abs(tage(x.period, stichtag)) <= 5) || alle.find((x) => /^10-[QK]$/.test(x.form) && !berichte.includes(x) && tage(x.filed, stichtag) > 0 && tage(x.filed, stichtag) <= 75) || null;
   const meldung = neueMeldung && !neuerBericht ? neueMeldung : meldungen.filter((x) => tage(x.filed, stichtag) > 0 && tage(x.filed, stichtag) <= 100).pop() || null;
-  const sechs = berichte.length && /^10/.test(berichte[0].form) ? [] : k.filter((x) => x.form === "6-K" && tage(x.filed, stichtag) > 0 && tage(x.filed, stichtag) <= 130).slice(-8);
-  return { bericht, meldung, sechs: bericht && /^10/.test(bericht.form) ? [] : sechs, neuer, stichtag, letzte: k[0]?.filed || null };
+  const nur6k = !(alle.length && /^10/.test(alle[0].form)) && !(bericht && /^10/.test(bericht.form)), zwischen = (von, bis) => nur6k ? k.filter((x) => x.form === "6-K" && tage(x.filed, stichtag) > von && tage(x.filed, stichtag) <= bis).slice(-8) : [];
+  /* spaet: Halbjahreszahlen auslaendischer Firmen duerfen bis zu sechs Monate brauchen; nur gelesen, wenn vorher kein Grund gefunden wurde. */
+  return { bericht, meldung, sechs: zwischen(0, 130), spaet: zwischen(130, 190), neuer, stichtag, letzte: k[0]?.filed || null };
 }
 const ERGEBNIS = /\b(?:three|six|nine|twelve)[- ]months?|quarter|half[- ]year|fiscal year/i;
 
@@ -52,7 +54,7 @@ export async function firma(x, get) {
   const anlagen = async (f, n = 2) => { const base = folder(x.cik, f.accession); return exhibits(await get(`${base}${f.accession}-index.htm`)).slice(0, n).map((a) => ({ type: a.type, url: base + a.file })); };
   if (w.meldung) for (const a of await anlagen(w.meldung)) nimm("mitteilung", "8-K " + a.type, w.meldung.filed, w.stichtag, a.url, await get(a.url));
   if (w.bericht) { const url = folder(x.cik, w.bericht.accession) + w.bericht.doc; nimm("bericht", w.bericht.form, w.bericht.filed, w.bericht.period, url, await get(url)); }
-  for (const f of w.sechs) { if (gr.length >= 12) break;
+  for (const f of [...w.sechs, ...w.spaet]) { if (gr.length >= 12 || (gr.length && w.spaet.includes(f))) break;
     let l = await anlagen(f, 4); if (!l.length) l = [{ type: "", url: folder(x.cik, f.accession) + f.doc }];
     for (const a of l) { const html = await get(a.url); if (html.length < 8000 || !ERGEBNIS.test(html)) continue; nimm("mitteilung", ("6-K " + a.type).trim(), f.filed, f.period, a.url, html); } }
   return { t: x.t, ds: x.ds, stichtag: w.stichtag, neuer: w.neuer || undefined, docs, gruende: gr };
