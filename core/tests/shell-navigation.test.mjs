@@ -377,7 +377,7 @@ test('the tab strip is reserved at first paint exactly on pages that request the
 test('the menu is the sheet „Dein Universe“ on phones, the side panel on desktop, and keeps every part', () => {
   // Reihenfolge im Menue (Prototyp T.universe): Griff, Ueberschrift und Schliessen, Gruppen mit Kacheln, Suche, „In <Welt>“, Mein Bereich, Weitere Produkte, Einstellungen, Rechtliches
   const order = ['<span class="grab" aria-hidden="true"></span>', '<div class="panel-head"><h2 class="uni-title">Dein Universe</h2>', '<p class="uni-sub">Alle Module, von jeder Seite aus.</p>', '<div class="groups"></div>', '<form class="find" role="search">', '<section class="here" hidden>', '<h2>Mein Bereich</h2><div class="mine">', '<details class="more"><summary><span>Weitere Produkte</span></summary>',
-    '<div class="settings" role="group" aria-label="Einstellungen"><div class="choices appearance" role="group" aria-label="Darstellung"></div><div class="choices currency" role="group" aria-label="Anzeigewährung"></div></div>', '${legalMenu()}</nav>'];
+    '<div class="settings" role="group" aria-label="Einstellungen"><div class="choices appearance" role="group" aria-label="Darstellung"></div><div class="choices currency" role="group" aria-label="Anzeigewährung"></div>${window.VULang?\'<div class="choices language" role="group" aria-label="Sprache" translate="no"></div>\':\'\'}</div>', '${legalMenu()}</nav>'];
   let at = source.indexOf('<nav class="panel" id="site-panel" aria-label="Vision Universe Menü" aria-hidden="true">');
   assert.ok(at > 0);
   for (const part of order) { const next = source.indexOf(part, at); assert.ok(next > at, part); at = next; }
