@@ -311,6 +311,23 @@
       "consumers": ["Quant (/quant/musterdepots/)"]
     },
     {
+      "id": "strategyLab",
+      "label": "Strategie-Labor (Faktor-Ränge)",
+      "layer": "PRODUCT",
+      "group": "Quant",
+      "critical": false,
+      "artifact": "/quant/data/product/strategy-lab-v1.json",
+      "timestamp": ["asOf"],
+      "records": "rows",
+      "role": "Ränge der 1.500 größten US-Firmen in acht Faktoren (Point-in-Time-Faktoren wie in den Musterportfolios, dazu Dividende und Börsenwert) für den Faktor-Mischer. Ohne Kurse und ohne Renditen, Rechenmodell, keine Empfehlung.",
+      "producer": "scripts/quant/portfolio/build-strategy-lab-panel.cjs",
+      "workflow": "pipeline-weekly.yml (Teil musterdepots)",
+      "schedule": "samstags 08:23 UTC, zusammen mit den Musterdepots",
+      "freshness": { "kind": "hours", "warnAfter": 264, "staleAfter": 504 },
+      "consumers": ["Quant (/quant/labor/)"],
+      "activation": {"state": "ACTIVATING", "decision": "Owner 01.01.2027 (Freigabe Strategie-Labor): erster Lauf pipeline-weekly Teil musterdepots nach dem Merge, danach Feld entfernen."}
+    },
+    {
       "id": "backtestResearch",
       "label": "Backtest-Forschung (Zusatzmethoden)",
       "layer": "PRODUCT",
