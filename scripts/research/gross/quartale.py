@@ -51,6 +51,11 @@ BESTAND = {
 JAHRESFORM = {"20-F", "20-F/A", "40-F", "40-F/A", "10-K", "10-K/A", "10-KT", "10-K405"}
 ERSATZ_UMSATZ = ["RevenuesNetOfInterestExpense", "RealEstateRevenueNet", "HealthCareOrganizationRevenue", "OilAndGasRevenue", "RegulatedAndUnregulatedOperatingRevenue", "ElectricUtilityRevenue",
                  "PremiumsEarnedNet", "GrossInvestmentIncomeOperating", "InvestmentIncomeInterestAndDividend", "OperatingLeasesIncomeStatementLeaseRevenue"]
+# Nachtrag Y, nur wenn alle Versuche davor ohne Jahresvergleich bleiben: oberste Ertragszeile weiterer Branchen (Gasversorger, Investmentbanken, Hypothekenfonds).
+ERSATZ_Y = ["RegulatedOperatingRevenue", "InvestmentBankingRevenue", "InterestAndDividendIncomeOperating", "InterestIncomeOperating"]
+IFRS_Y = ["RevenueAndOperatingIncome", "RevenueFromSaleOfGoods", "RevenueFromRenderingOfServices", "RevenueFromRenderingOfTransportServices", "RevenueFromSaleOfGold", "InsuranceRevenue"]
+IFRS_BANK = ["InterestRevenueExpense", "RevenueFromInterest"]  # nur bei Firmen mit Kundenkrediten oder -einlagen; sonst sind es Zinsen auf die eigene Kasse
+BANKBILANZ = ["LoansAndAdvancesToCustomers", "DepositsFromCustomers"]
 VOR_STEUERN = ["IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest", "IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments"]
 IFRS = {
     "rev": ["Revenue", "RevenueFromContractsWithCustomers"], "gp": ["GrossProfit"], "op": ["ProfitLossFromOperatingActivities", "ProfitLossBeforeTax"], "ni": ["ProfitLossAttributableToOwnersOfParent", "ProfitLoss"],
@@ -234,7 +239,12 @@ def summe(a, b):
     return {e: [(max(a[e][0][0], b[e][0][0]), a[e][0][1] + b[e][0][1])] for e in a.keys() & b.keys()}
 
 
-def firma(facts, zweiter_versuch=False):
+def juengst(q, ende, tage=800):
+    """Zahl der Zeitraeume in den letzten `tage` vor `ende`."""
+    return sum(e > ende - tage for e in q)
+
+
+def firma(facts, zweiter_versuch=False, dritter=False):
     gaap = facts.get("us-gaap") or {}
     q = (lambda c: quartale(fakten(gaap, c, "USD"), kurz=70, lang=125)) if zweiter_versuch else (lambda c: quartale(fakten(gaap, c, "USD")))
     R = {k: Reihe(misch([q(c) for c in cs]), groesster=k == "rev", tol=24 if zweiter_versuch else 14) for k, cs in DAUER.items()}
@@ -243,6 +253,13 @@ def firma(facts, zweiter_versuch=False):
         if len(R["rev"].roh) < 0.6 * n:
             wahl = [summe(q("InterestIncomeExpenseNet"), q("NoninterestIncome"))] + [q(c) for c in ERSATZ_UMSATZ]
             R["rev"] = Reihe(misch([max(wahl + [{e: [x[:2] for x in l] for e, l in R["rev"].roh.items()}], key=len)]), tol=24)
+        if dritter and R["ni"].roh:
+            # Alte Umsatzreihen verdecken, dass der Posten spaeter wechselte (Xcel 2019): gezaehlt werden nur die letzten gut zwei Jahre.
+            bis = max(R["ni"].roh)
+            soll, ohne = juengst(R["ni"].roh, bis), lambda x: {e: [y[:2] for y in l] for e, l in x.items()}  # noqa: E731
+            if juengst(R["rev"].roh, bis) < 0.6 * soll:
+                wahl = [summe(q("InterestIncomeExpenseNet"), q("NoninterestIncome"))] + [q(c) for c in DAUER["rev"] + ERSATZ_UMSATZ + ERSATZ_Y]
+                R["rev"] = Reihe(misch([max([ohne(R["rev"].roh)] + wahl, key=lambda x: juengst(x, bis))]), tol=24)
         if len(R["op"].roh) < 0.6 * n:
             R["op"] = Reihe(misch([max([q(c) for c in VOR_STEUERN], key=len)]), tol=24)
     R["eps"] = Reihe(misch([quartale(fakten(gaap, c, "USD/shares")) for c in EPS]))
@@ -268,24 +285,31 @@ def firma(facts, zweiter_versuch=False):
     return out
 
 
-def jahre(facts):
+def jahre(facts, dritter=False):
     """Ein Satz je Jahresbericht (20-F, 40-F, 10-K): Jahr gegen Vorjahr. Gleiche Merkmale, soweit ein Jahresbericht sie hergibt."""
     beste = None
     for name, plan in (("ifrs-full", IFRS), ("us-gaap", {**DAUER, **BESTAND})):
         tax = facts.get(name) or {}
-        je = {}
+        je, bis = {}, {}
         for c in plan["rev"] + plan["ni"]:
             for w, l in ((tax.get(c) or {}).get("units") or {}).items():
                 if len(w) == 3:
                     je[w] = je.get(w, 0) + sum(f.get("form") in JAHRESFORM for f in l)
-        if je and (beste is None or max(je.values()) > beste[0]):
-            w = max(sorted(je), key=je.get)
-            beste = (je[w], tax, plan, w)
+                    bis[w] = max([bis.get(w, "")] + [f["end"] for f in l if f.get("form") in JAHRESFORM and f.get("end")])
+        # Dritter Versuch: Waehrung und Regelwerk des juengsten Berichts (Genmab und Nebius wechselten in den Dollar), sonst die mit den meisten Zahlen.
+        guete = (lambda w: (bis[w], je[w])) if dritter else (lambda w: (je[w],))  # noqa: E731
+        if je and (beste is None or max(map(guete, je)) > beste[4]):
+            w = max(sorted(je), key=guete)
+            beste = (je[w], tax, plan, w, guete(w))
     if not beste or not beste[0]:
         return []
-    _, tax, plan, w = beste
+    _, tax, plan, w, _ = beste
     dauer = lambda c: {e: l for e, l in _jahreswerte(fakten(tax, c, w, JAHRESFORM)).items()}  # noqa: E731
     R = {k: Reihe(misch([dauer(c) if k in DAUER else bestaende(fakten(tax, c, w, JAHRESFORM)) for c in cs]), groesster=k == "rev") for k, cs in plan.items()}
+    if dritter and plan is IFRS and R["ni"].roh and juengst(R["rev"].roh, max(R["ni"].roh), 400) < 1:
+        bank = any(f["end"] > date.fromordinal(max(R["ni"].roh) - 800).isoformat() for c in BANKBILANZ for l in ((tax.get(c) or {}).get("units") or {}).values() for f in l)
+        wahl = [dauer(c) for c in IFRS_Y[:1] + (IFRS_BANK if bank else []) + IFRS_Y[1:]]
+        R["rev"] = Reihe(misch([max(wahl, key=lambda x: juengst(x, max(R["ni"].roh)) >= 2)]))  # die erste Zeile mit zwei aktuellen Jahren
     tage = sorted({x[0] for k in ("rev", "ni") for l in R[k].roh.values() for x in l})
     out, letzte = [], 0
     for t in tage:
@@ -339,8 +363,13 @@ def erweitert(facts):
         return a
     b = firma(facts, zweiter_versuch=True)
     if not (vergleich(b) and frisch(b)):
+        b = firma(facts, zweiter_versuch=True, dritter=True)
+    if not (vergleich(b) and frisch(b)):
         b = a
     j = jahre(facts)
+    if not (vergleich(j) and frisch(j)):
+        k = jahre(facts, dritter=True)
+        j = k if vergleich(k) and frisch(k) else j
     if vergleich(b) and frisch(b):
         return [z for z in j if z[0] < b[0][0]] + b
     if vergleich(a):  # frueher Quartale, heute nur noch Jahresberichte (oder gar nichts mehr)
@@ -349,13 +378,27 @@ def erweitert(facts):
 
 
 def umsatzposten():
-    return {("us-gaap", c) for c in DAUER["rev"] + ERSATZ_UMSATZ + ["InterestIncomeExpenseNet"]} | {("ifrs-full", c) for c in IFRS["rev"]}
+    return {("us-gaap", c) for c in DAUER["rev"] + ERSATZ_UMSATZ + ERSATZ_Y + ["InterestIncomeExpenseNet"]} | {("ifrs-full", c) for c in IFRS["rev"] + IFRS_Y + IFRS_BANK}
+
+
+def ohne_halbe(roh, zusatz):
+    """Nachtrag Y: Kennt die Sammeldatei von einer Meldung weder Umsatz noch Gewinn (nur Deckblatt oder Einzelwerte, TSMC und Infosys 2025/26) und die zweite
+    Quelle den Umsatz, zaehlt die Meldung als fehlend: ihre Reste gehen, damit sie im Ganzen aus der zweiten Quelle kommt."""
+    wichtig = umsatzposten() | {("us-gaap", c) for c in DAUER["ni"]} | {("ifrs-full", c) for c in IFRS["ni"]}
+    halb = {k for k, m in zusatz.items() if any((v[0], v[1]) in umsatzposten() for v in m.values)}
+    facts = roh.get("facts") or {}
+    for x, c in wichtig:
+        for l in ((facts.get(x, {}).get(c) or {}).get("units") or {}).values():
+            halb -= {f.get("accn") for f in l}
+    if not halb:
+        return roh
+    return {**roh, "facts": {x: {c: {**b, "units": {u: [f for f in l if f.get("accn") not in halb] for u, l in (b.get("units") or {}).items()}} for c, b in cs.items()} for x, cs in facts.items()}}
 
 
 def konzepte():
     """Alle Posten, die oben gelesen werden: (Taxonomie, Name)."""
-    plan = [c for d in (DAUER, BESTAND) for cs in d.values() for c in cs] + EPS + AKTIEN + ERSATZ_UMSATZ + VOR_STEUERN + ["InterestIncomeExpenseNet", "NoninterestIncome"]
-    return {("us-gaap", c) for c in plan} | {("ifrs-full", c) for cs in IFRS.values() for c in cs}
+    plan = [c for d in (DAUER, BESTAND) for cs in d.values() for c in cs] + EPS + AKTIEN + ERSATZ_UMSATZ + ERSATZ_Y + VOR_STEUERN + ["InterestIncomeExpenseNet", "NoninterestIncome"]
+    return {("us-gaap", c) for c in plan} | {("ifrs-full", c) for cs in [*IFRS.values(), IFRS_Y, IFRS_BANK, BANKBILANZ] for c in cs}
 
 
 _Z = None
@@ -385,10 +428,10 @@ def _eine(name):
         zusatz = _ZUSATZ.get(cik) or {}
         if _ERGAENZT:
             zusatz = {k: m for k, m in zusatz.items() if any(v[1] in DAUER["rev"] for v in m.values)}
-        if _ERWEITERT:  # Nachtrag Y: Von manchen Meldungen kennt die Sammeldatei nur das Deckblatt (TSMC 2025); das Deckblatt zaehlt nicht als Meldung.
-            voll = {**voll, "facts": {k: v for k, v in (voll.get("facts") or {}).items() if k != "dei"}}
+        if _ERWEITERT:
+            voll = ohne_halbe(voll, zusatz)
             # Wer sonst Umsatz meldet, dessen Meldung ohne Umsatz (gemeinsame Meldung mehrerer Gesellschaften) zaehlt auch hier nicht.
-            if any(voll["facts"].get(x, {}).get(c) for x, c in umsatzposten()):
+            if any((voll.get("facts") or {}).get(x, {}).get(c) for x, c in umsatzposten()):
                 zusatz = {k: m for k, m in zusatz.items() if any((v[0], v[1]) in umsatzposten() for v in m.values)}
         voll, neu = fsds.supplement_company_facts(voll, zusatz, allow_unjudged=_ERWEITERT)
         f = voll.get("facts") or {}
