@@ -134,3 +134,14 @@ test('LAB-9: Härtetest einer Kette: Kosten senken das Ergebnis, Zufallsketten s
   assert.ok(a.costs5.cagr < a.final.cagr); assert.ok(a.withoutTop10.cagr < a.final.cagr); assert.equal(a.random.n, 5); assert.ok(a.random.draws.every((d) => d.chain.length === 2)); assert.ok(a.final.reconciliation);
   assert.throws(() => M.checkChain(plan, m, ctx, ['exit:NIX'], o), /CHAIN_LEVER_MISSING/);
 });
+test('LAB-10: Härtetest-Tabelle: jede Kette nennt bekannte Methoden und Stellschrauben, Leerverkauf und SPY-Vergleich laufen', () => {
+  const ctx = D.labContext(DS, { qqq: QQQ, window: WIN }), opts = { orders: 2, random: 2, randomOrders: 1 };
+  for (const [name, chain] of Object.entries(D.LAB_FINALS)) {
+    const key = name.split('__')[0], L = key === 'KK_PARABOLIC_SHORT' ? ctx.short.levers : ctx.levers; assert.ok(D.LAB_METHODS.includes(key), name);
+    const cats = chain.map((c) => c.split(':')[0]); assert.equal(new Set(cats).size, cats.length, `${name}: je Kategorie höchstens eine Stellschraube`); for (const c of chain) { const [cat, id] = c.split(':'); assert.ok(L[cat]?.[id] || id === 'TOP_THEMES' || id === 'GROUP' || id === 'LEADER' || cat === 'earnings', `${name} ${c}`); }
+  }
+  for (const k of ['KK_EP', 'ONEIL_CANSLIM__2', 'TURTLE_S2', 'MINERVINI_POWER_PLAY']) { const r = D.compareLabCheck(DS, k, ctx, { window: WIN, opts }); assert.equal(r.perOrder.length, 2, k); assert.equal(r.random.n, 2, k); assert.ok(r.final.reconciliation && r.costs5.reconciliation, k); }
+  const s = D.compareLabCheck(DS, 'KK_PARABOLIC_SHORT', ctx, { window: WIN, chain: ['rise:RISE_30', 'target:HOLD_5'], opts }); assert.ok(s.final.trades > 0); assert.ok(s.costs5.cagr < s.final.cagr); assert.ok(s.final.reconciliation);
+  const a = D.spyMetrics(DS, { window: WIN }), r = DS.spyTR.filter((x) => x.date >= WIN.from && x.date <= WIN.to), y = (Date.parse(r.at(-1).date) - Date.parse(r[0].date)) / (365.25 * 864e5); near(a.cagr, (r.at(-1).value / r[0].value) ** (1 / y) - 1, 1e-12, 'SPY');
+  const pub = JSON.stringify(D.publicPart({ receipt: {}, methods: { X: s } })); assert.ok(!/cagr|h2|drawdown/i.test(pub));
+});

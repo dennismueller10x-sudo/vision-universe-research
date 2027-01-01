@@ -52,13 +52,13 @@ import { KK_MOMENTUM_INTERPRETATION } from '../product/detectors.mjs';
 import { KK_EP_ADAPTER, EP_VARIANTS, KK_PL_ADAPTER, PL_VARIANTS, PS_VARIANTS, runParabolicShort, KK_EP_PS_VERSION } from './kk-ep-parabolic.mjs';
 import { SWING_ADAPTERS, SWING_VARIANTS, SWING_RULES, SWING_OVERLAY, SWING_METHODS, SWING_VERSION, rsThresholds, rsPass, emaMarketDates, LEADER_MIX_ADAPTER, LEADER_MIX_CONFIG, marketStates, shiftedStates } from './swing-leaders.mjs';
 
-import { LAB_VERSION, buildPlan, adapterMethod, minerviniMethod, turtleMethod, makeLevers, labMethod, runLab, breadthAbove200, topGroups, dailyInterest } from './method-lab.mjs';
-import { buildShortPlan, shortLevers, labShort } from './short-lab.mjs';
+import { LAB_VERSION, buildPlan, adapterMethod, minerviniMethod, turtleMethod, makeLevers, labMethod, labMetrics, checkChain, runLab, breadthAbove200, topGroups, dailyInterest } from './method-lab.mjs';
+import { buildShortPlan, shortLevers, labShort, checkShort } from './short-lab.mjs';
 import { loadEarningsDates, cikKey } from './earnings-dates.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..', '..', '..', '..');
-export const ST_DIAGNOSE_VERSION = 'st-diagnose-1.9.0'; // 1.9.0: Methoden-Labor (lab); 1.7.0: Reihenfolge-Probe (order); 1.6.0: Swing-Leader (O'Neil, Kell, Luk, Leader-Rücksetzer) und RS-/Marktfilter auf vorhandene Methoden (swing)
+export const ST_DIAGNOSE_VERSION = 'st-diagnose-1.10.0'; // 1.10.0: Härtetest der Laborketten (labcheck); 1.9.0: Methoden-Labor (lab); 1.7.0: Reihenfolge-Probe (order); 1.6.0: Swing-Leader (O'Neil, Kell, Luk, Leader-Rücksetzer) und RS-/Marktfilter auf vorhandene Methoden (swing)
 export const DIAG_METHODS = Object.freeze(['TURTLE_S1', 'TURTLE_S2', 'DARVAS', 'KK_BREAKOUT', 'HOLY_GRAIL_W_RAS97', 'BUYABLE_GAP_UP', 'WEINSTEIN_INVESTOR']);
 export const COSTS = Object.freeze({ REF: Object.freeze({ slippageBps: 10, commissionBps: 1 }), LOW: Object.freeze({ slippageBps: 3, commissionBps: 1 }), ZERO: Object.freeze({ slippageBps: 0, commissionBps: 0 }) });
 export const SELECTION = Object.freeze({ topK: 5, lookback: 126, rule: 'je Handelstag nur die topK Signale mit der höchsten Rendite über lookback Sitzungen bis zum Signalschluss (kausal)' });
@@ -744,8 +744,31 @@ export function compareLab(ds, key, ctx, { built = null, window = L.WINDOW, log 
   return labMethod(plan, method, { levers: ctx.levers, controls }, { log, outOfTime, ...(orders ? { orders } : {}), ...(rounds ? { rounds } : {}) });
 }
 
+/**
+ * Endketten des Labors, unverändert aus den Läufen übernommen (jeweils letzte Runde der H1-Suche). '__2' = Zwischenstand, der erst nach
+ * Blick auf H2 auffiel: nur zur Einordnung, kein vorab festgelegtes Ergebnis.
+ */
+export const LAB_FINALS = Object.freeze({
+  WEINSTEIN_INVESTOR: ['rank:RANK_LIQUID', 'select:LIQUID_20M', 'exit:HOLD_126', 'size:EW10'], KELL_CYCLE: ['exit:SMA50', 'size:RISK_1', 'select:ABOVE_200'],
+  ONEIL_CANSLIM: ['stop:STOP_ATR3', 'market:CASH_200', 'size:EW5', 'exit:EMA21'], ONEIL_CANSLIM__2: ['stop:STOP_ATR3', 'market:CASH_200'],
+  MINERVINI_SEPA: ['build:ADD_PULLBACK', 'exit:SMA200', 'market:BLOCK', 'guard:TIME_20'], TURTLE_S2: ['market:SPY_200', 'exit:HOLD_126'], POCKET_PIVOT: ['select:RS80'],
+  WEINSTEIN_TRADER: ['rank:RANK_LIQUID', 'build:PYR_WIDE', 'select:LIQUID_20M', 'exit:HOLD_126'], MINERVINI_POWER_PLAY: ['build:PYR_WIDE'], TURTLE_S1: ['market:CASH', 'stop:STOP_ATR2'],
+  KK_BREAKOUT: ['exit:SMA200', 'select:CALM', 'build:PYR_503020', 'market:BLOCK'], KK_EP: ['exit:CHANDELIER_5', 'rank:RANK_LIVELY', 'select:LIQUID_20M', 'size:RISK_1'], DARVAS: ['rank:RANK_LIVELY', 'exit:EMA21', 'select:LIVELY', 'market:BLOCK'],
+});
+/** SPY mit Dividenden in denselben Abschnitten wie die Ketten (gleiche Kennzahlfunktion). */
+export function spyMetrics(ds, { window = L.WINDOW } = {}) {
+  const r = ds.spyTR.filter((x) => x.date >= window.from && x.date <= window.to); return labMetrics(r.map((x) => x.date), r.map((x) => x.value));
+}
+export function compareLabCheck(ds, name, ctx, { window = L.WINDOW, log = () => {}, outOfTime = () => false, chain = LAB_FINALS[name], opts = {} } = {}) {
+  const key = name.split('__')[0], o = { log, outOfTime, ...opts };
+  if (key === 'KK_PARABOLIC_SHORT') return checkShort(buildShortPlan(ds, window), ctx.short, chain, o);
+  const method = labMethodOf(ds, key, { window }), own = LAB_BASE[key]; if (own) { if (!ctx.levers.select[own]) throw new Error(`LAB_BASE_MISSING ${own}`); method.base = ctx.levers.select[own]; }
+  return checkChain(buildPlan(ds, method, window), method, ctx, chain, o);
+}
+
 export function publicPart(result) {
   return { schema: 'st-diagnose-public-1.0.0', ...LABEL, receipt: result.receipt, methods: Object.fromEntries(Object.entries(result.methods).map(([k, m]) => [k, m.search ? { signals: m.signals, trades: m.base.trades, levers: Object.keys(m.levers).length, rounds: m.search.length }
+    : m.random ? { trades: m.final.trades, chainLength: m.chain.length, randomChains: m.random.n }
     : m.steps
     ? { population: m.population, steps: Object.fromEntries(Object.entries(m.steps).map(([s, x]) => [s, { trades: x.trades ?? null }])) }
     : m.before ? { rules: m.rules, tradesBefore: m.before.trades, tradesAfter: m.after.trades }
@@ -754,7 +777,7 @@ export function publicPart(result) {
 }
 
 /** Braucht dieser Lauf Branchengruppen? Dieselbe Antwort steuert die CIK-Zuordnung und den Gruppenbau. */
-export const needsGroups = (kind, methods) => kind === 'lab' || kind === 'swing' || kind === 'order' || (kind === 'cash' && methods.some((m) => CASH_CASES[m].group)) || (kind === 'techno' && methods.some((m) => TECHNO_RULES[m].rules.some((x) => x !== 'EARNINGS'))) || (kind === 'engine' && methods.some((m) => ENGINE_SPECS[m]?.techno));
+export const needsGroups = (kind, methods) => kind === 'lab' || kind === 'labcheck' || kind === 'swing' || kind === 'order' || (kind === 'cash' && methods.some((m) => CASH_CASES[m].group)) || (kind === 'techno' && methods.some((m) => TECHNO_RULES[m].rules.some((x) => x !== 'EARNINGS'))) || (kind === 'engine' && methods.some((m) => ENGINE_SPECS[m]?.techno));
 
 async function main() {
   const argv = process.argv.slice(2), arg = argOf(argv), die = (c, n = 2) => { console.error(c); process.exit(n); };
@@ -765,8 +788,8 @@ async function main() {
   const reviewerPem = arg('--reviewer-key') ? fs.readFileSync(arg('--reviewer-key'), 'utf8') : null;
   if (!reviewerPem || !/BEGIN PUBLIC KEY/.test(reviewerPem)) die('REVIEWER_KEY_REQUIRED');
   const kind = arg('--kind') || 'waterfall';
-  if (!['waterfall', 'top1000', 'techno', 'engine', 'kk', 'swing', 'order', 'cash', 'lab'].includes(kind)) die('KIND_INVALID');
-  const allowed = kind === 'lab' ? LAB_METHODS : kind === 'cash' ? Object.keys(CASH_CASES) : kind === 'order' ? Object.keys(ORDER_CASES) : kind === 'swing' ? SWING_METHODS : kind === 'kk' ? ['KK_BREAKOUT'] : kind === 'top1000' ? TOP1000_METHODS : kind === 'techno' ? TECHNO_METHODS : kind === 'engine' ? ENGINE_METHODS : DIAG_METHODS;
+  if (!['waterfall', 'top1000', 'techno', 'engine', 'kk', 'swing', 'order', 'cash', 'lab', 'labcheck'].includes(kind)) die('KIND_INVALID');
+  const allowed = kind === 'labcheck' ? Object.keys(LAB_FINALS) : kind === 'lab' ? LAB_METHODS : kind === 'cash' ? Object.keys(CASH_CASES) : kind === 'order' ? Object.keys(ORDER_CASES) : kind === 'swing' ? SWING_METHODS : kind === 'kk' ? ['KK_BREAKOUT'] : kind === 'top1000' ? TOP1000_METHODS : kind === 'techno' ? TECHNO_METHODS : kind === 'engine' ? ENGINE_METHODS : DIAG_METHODS;
   const methods = (arg('--methods') || allowed.join(',')).split(',').filter(Boolean);
   for (const m of methods) if (!allowed.includes(m)) die(`METHOD_INVALID ${m}`);
   const t0 = Date.now(), log = (m) => console.log(`[st-hist-top5 +${Math.round((Date.now() - t0) / 1000)}s] ${m}`);
@@ -800,11 +823,11 @@ async function main() {
   }
   const th = kind === 'swing' || kind === 'order' || kind === 'cash' ? rsThresholds(qa.ds) : null;
   // QQQ nur für die Marktlage (split-bereinigter Schluss, Tiingo); der Stand steht als Hash im Ergebnis
-  const qqqRaw = kind === 'cash' || kind === 'lab' ? fs.readFileSync(path.join(ROOT, 'quant/data/market/multi-asset/series/QQQ.json'), 'utf8') : null;
+  const qqqRaw = kind === 'cash' || kind === 'lab' || kind === 'labcheck' ? fs.readFileSync(path.join(ROOT, 'quant/data/market/multi-asset/series/QQQ.json'), 'utf8') : null;
   const qqq = qqqRaw ? JSON.parse(qqqRaw).points.map(([date, close]) => ({ date, close })) : null;
   if (qqqRaw) result.qqqSha256 = sha(qqqRaw);
   let lab = null;
-  if (kind === 'lab') {
+  if (kind === 'lab' || kind === 'labcheck') {
     const cikOf = new Map(qa.ds.securities.map((s) => [s.id, secPit[s.id.split('#')[0]]?.cik]).filter(([, c]) => c));
     const e = process.env.SEC_USER_AGENT ? await loadEarningsDates(cikOf.values(), { from: L.WINDOW.from, userAgent: process.env.SEC_USER_AGENT, file: process.env.LAB_EARNINGS_CACHE || null, log, deadlineMs: 60 * 60e3 }) : null;
     const earnings = e && e.dates.size ? new Map([...cikOf].map(([id, c]) => [id, e.dates.get(cikKey(c))]).filter(([, d]) => d)) : null;
@@ -813,8 +836,9 @@ async function main() {
     const rate = JSON.parse(fs.readFileSync(path.join(ROOT, 'quant/data/market/multi-asset/series/US_EFFR.json'), 'utf8')).points.map((p) => [p[0], p[1]]);
     lab = labContext(qa.ds, { qqq, rate, built, earnings }); log('universe lab context ready');
   }
+  if (kind === 'labcheck') result.spy = spyMetrics(qa.ds);
   const outOfTime = () => Date.now() - t0 > 200 * 60e3;
-  for (const key of methods) result.methods[key] = kind === 'lab' ? compareLab(qa.ds, key, lab, { built, log, outOfTime }) : kind === 'cash' ? compareCash(qa.ds, key, { qqq, built, th, log, outOfTime }) : kind === 'order' ? compareOrder(qa.ds, key, { built, th, log }) : kind === 'swing' ? compareSwing(qa.ds, key, { built, th, log }) : kind === 'kk' ? compareKk(qa.ds, { log }) : kind === 'top1000' ? compareTop1000(qa.ds, key, { log }) : kind === 'techno' ? compareTechno(qa.ds, key, { built, log }) : kind === 'engine' ? compareEngine(qa.ds, key, { built, log }) : diagnoseMethod(qa.ds, key, { log });
+  for (const key of methods) result.methods[key] = kind === 'labcheck' ? compareLabCheck(qa.ds, key, lab, { log, outOfTime }) : kind === 'lab' ? compareLab(qa.ds, key, lab, { built, log, outOfTime }) : kind === 'cash' ? compareCash(qa.ds, key, { qqq, built, th, log, outOfTime }) : kind === 'order' ? compareOrder(qa.ds, key, { built, th, log }) : kind === 'swing' ? compareSwing(qa.ds, key, { built, th, log }) : kind === 'kk' ? compareKk(qa.ds, { log }) : kind === 'top1000' ? compareTop1000(qa.ds, key, { log }) : kind === 'techno' ? compareTechno(qa.ds, key, { built, log }) : kind === 'engine' ? compareEngine(qa.ds, key, { built, log }) : diagnoseMethod(qa.ds, key, { log });
   result.receipt = { version: ST_DIAGNOSE_VERSION, kind, snapshotId, datasetSha256, datasetVerified: v.datasetVerified, codeVersionChanged: !!v.codeVersionChanged, methods, runId: process.env.GITHUB_RUN_ID || 'local', commit: process.env.GITHUB_SHA || null };
   result.receipt.resultSha256 = sha(result.methods);
   fs.mkdirSync(OUT, { recursive: true });

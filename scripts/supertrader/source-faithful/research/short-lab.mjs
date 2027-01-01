@@ -6,7 +6,7 @@
  */
 import { fin, smaAt, eligibleAtPriorSession, RESEARCH_UNIVERSE } from '../common/series.mjs';
 import { PS_REFERENCE_CONFIG } from './kk-ep-parabolic.mjs';
-import { labMetrics, lineOf, LAB_ORDERS, labSearch, combine } from './method-lab.mjs';
+import { labMetrics, lineOf, LAB_ORDERS, labSearch, checkSearch, combine } from './method-lab.mjs';
 import { fillRank } from './minervini-execution.mjs';
 import { marketStates } from './swing-leaders.mjs';
 export const SHORT_LAB_VERSION = 'short-lab-1.0.0';
@@ -85,3 +85,4 @@ export function shortLevers({ qqq, spy, earnings = null }) {
 }
 export const combineShort = (...os) => { const c = combine(...os); const cfg = Object.assign({}, ...os.filter(Boolean).map((o) => o.cfg)); return { ...c, cfg }; };
 export const labShort = (plan, ctx, opts = {}) => labSearch({ key: 'KK_PARABOLIC_SHORT', securities: plan.secs.length, signals: plan.signals.length, base: {}, run: (o, order, split) => runShortLab(plan, o, { order, split }), join: combineShort }, ctx, { orders: LAB_ORDERS, ...opts });
+export const checkShort = (plan, ctx, chain, opts) => checkSearch({ key: 'KK_PARABOLIC_SHORT', base: {}, join: combineShort, run: (o, order, extra) => runShortLab(plan, o, { order, ...extra }), costs5: { slippageBps: 15, commissionBps: 5 } }, ctx, chain, opts);

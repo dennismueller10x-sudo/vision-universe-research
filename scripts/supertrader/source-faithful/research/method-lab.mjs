@@ -404,17 +404,19 @@ export function labSearch(bench, { levers, controls }, { orders = LAB_ORDERS, ro
  * Härtetest einer fertigen Kombination (Kette aus 'kategorie:ID', vorab aus dem Labor übernommen): mehr Kaufreihenfolgen, fünffache
  * Kosten, ohne die zehn einträglichsten Titel (Rückschau, nur als Klumpenmaß) und gegen zufällig gezogene Ketten gleicher Länge.
  */
-export function checkChain(plan, method, ctx, chain, { orders = 24, random = 24, randomOrders = 4, seed = 'check', log = () => {}, outOfTime = () => false } = {}) {
-  const pick = (k) => { const i = k.indexOf(':'), v = ctx.levers[k.slice(0, i)]?.[k.slice(i + 1)]; if (!v) throw new Error(`CHAIN_LEVER_MISSING ${k}`); return v; }, base = method.base ?? {}, o = combine(base, ...chain.map(pick));
-  const runs = (x, n, extra = {}) => Array.from({ length: n }, (_, k) => runLab(plan, method, x, { order: k, ...extra })), b = runs(base, orders), policy = { ...PLATFORM_RESEARCH_PORTFOLIO_POLICY, slippageBps: 15, commissionBps: 5 };
-  const detail = runs(o, orders, { details: true }), out = { key: method.key, chain, base: summarizeRuns(b), final: summarizeRuns(detail, b) }; log(`${method.key} BASE: ${out.base.trades} trades`);
-  out.costs5 = summarizeRuns(runs(o, 8, { policy }), runs(base, 8, { policy }));
-  out.withoutTop10 = summarizeRuns(detail.slice(0, 8).map((r, k) => { const by = new Map(); for (const t of r.tradeList) by.set(t.id, (by.get(t.id) ?? 0) + t.pnl); const bad = new Set([...by].sort((x, y) => y[1] - x[1]).slice(0, 10).map((y) => y[0])); return runLab(plan, method, combine(o, { filters: [(g, x) => !bad.has(x.id)] }), { order: k }); }));
+export const checkChain = (plan, method, ctx, chain, opts) => checkSearch({ key: method.key, base: method.base ?? {}, join: combine, run: (o, order, extra) => runLab(plan, method, o, { order, ...extra }), costs5: { policy: { ...PLATFORM_RESEARCH_PORTFOLIO_POLICY, slippageBps: 15, commissionBps: 5 } } }, ctx, chain, opts);
+/** Derselbe Härtetest für jede Abrechnung: bench = { key, base, join, run(o, order, extra), costs5 (Zusatz mit fünffachen Kosten) }. */
+export function checkSearch(bench, ctx, chain, { orders = 24, random = 24, randomOrders = 4, seed = 'check', log = () => {}, outOfTime = () => false } = {}) {
+  const pick = (k) => { const i = k.indexOf(':'), v = ctx.levers[k.slice(0, i)]?.[k.slice(i + 1)]; if (!v) throw new Error(`CHAIN_LEVER_MISSING ${k}`); return v; }, { base, join } = bench, o = join(base, ...chain.map(pick));
+  const runs = (x, n, extra = {}) => Array.from({ length: n }, (_, k) => bench.run(x, k, extra)), b = runs(base, orders);
+  const detail = runs(o, orders, { details: true }), out = { key: bench.key, chain, base: summarizeRuns(b), final: summarizeRuns(detail, b), perOrder: detail.map((r) => ({ cagr: r.cagr, h1: r.h1?.cagr ?? null, h2: r.h2?.cagr ?? null, maxDrawdown: r.maxDrawdown })) }; log(`${bench.key} BASE: ${out.base.trades} trades`);
+  out.costs5 = summarizeRuns(runs(o, 8, bench.costs5), runs(base, 8, bench.costs5));
+  out.withoutTop10 = summarizeRuns(detail.slice(0, 8).map((r, k) => { const by = new Map(); for (const t of r.tradeList) by.set(t.id, (by.get(t.id) ?? 0) + t.pnl); const bad = new Set([...by].sort((x, y) => y[1] - x[1]).slice(0, 10).map((y) => y[0])); return bench.run(join(o, { filters: [(g, x) => !bad.has(x.id)] }), k, {}); }));
   const cats = Object.keys(ctx.levers), draws = [];
   for (let n = 0; n < random && !outOfTime(); n++) {
     const order = cats.map((c) => [fillRank(seed, `${n}|${c}`), c]).sort((x, y) => x[0] - y[0]).slice(0, chain.length).map((y) => y[1]), ids = order.map((c) => { const k = Object.keys(ctx.levers[c]); return `${c}:${k[fillRank(seed, `${n}|${c}|id`) % k.length]}`; });
-    const s = summarizeRuns(runs(combine(base, ...ids.map(pick)), randomOrders)); draws.push({ chain: ids, cagr: s.cagr, h1: s.h1, h2: s.h2, maxDrawdown: s.maxDrawdown });
+    const s = summarizeRuns(runs(join(base, ...ids.map(pick)), randomOrders)); draws.push({ chain: ids, cagr: s.cagr, h1: s.h1, h2: s.h2, maxDrawdown: s.maxDrawdown });
   }
   const share = (k) => (draws.length ? draws.filter((d) => d[k] < out.final[k]).length / draws.length : null); out.random = { n: draws.length, beatsH1: share('h1'), beatsH2: share('h2'), medianH2: median(draws.map((d) => d.h2)), draws };
-  log(`${method.key} REF: ${out.final.trades} trades`); return out;
+  log(`${bench.key} REF: ${out.final.trades} trades`); return out;
 }
