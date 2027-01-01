@@ -34,6 +34,7 @@ import BarMerge from "../../quant/engines/realtime/bar-merge.js";
 import MarketHours from "../../quant/engines/realtime/market-hours.js";
 import { createTiingoLink } from "./tiingo-link.mjs";
 import kalender from "../../quant/config/market-calendar.json" with { type: "json" };
+import { indexTakt, TAKT_PFAD } from "./markets.mjs";
 
 /* Additive wire contract: indices 0..7 retain their legacy meaning.
    The parallel semantics array describes the LAST EVENT, not the OHLC candle.
@@ -211,6 +212,12 @@ export class VuLive {
 
     if (url.pathname.endsWith("/health")) {
       return new Response(JSON.stringify(this.health(), null, 2),
+        { headers: { "content-type": "application/json; charset=utf-8" } });
+    }
+
+    /* DAX und Dow fuer /markt/ (markets.mjs): eigenes Objekt MARKT_OBJEKT, ohne Zuschauer und ohne Tiingo-Verbindung. */
+    if (url.pathname === TAKT_PFAD) {
+      return new Response(JSON.stringify(await indexTakt(this.state.storage, this.env)),
         { headers: { "content-type": "application/json; charset=utf-8" } });
     }
 

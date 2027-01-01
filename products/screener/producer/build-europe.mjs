@@ -13,6 +13,7 @@ import { ecbEuroLayer, DATA_BRANCH_REF, FX_DIR, fetchDataBranch } from '../../..
 import { attachFundamentals } from './europe-fundamentals.mjs';
 import * as EuropeColumns from './europe-product-columns.mjs';
 import { technicalIntelligenceColumns } from './build-universe.mjs';
+import { europeThemes } from '../../../scripts/discover/europe-themes.mjs';
 
 const require = createRequire(import.meta.url);
 const Calendar = require('../../../core/europe-exchange-calendar.js');
@@ -71,6 +72,8 @@ export async function buildEurope({ root = process.cwd(), fx: fxIn } = {}) {
   /* Sektor und Branche wie die US-Zeilen (sec, sic2): discover/data/europe/classification.json (scripts/discover/build-europe-classification.mjs). */
   const clsPath = join(base, 'classification.json');
   const cls = existsSync(clsPath) ? ((await json(clsPath)).securities || {}) : {};
+  /* Themen wie die Spalte th der US-Zeilen (Owner 01.01.2027: auch deutsche und europaeische Aktien den Themen zuordnen). */
+  const themes = existsSync(join(root, 'discover/config/europe-themes.json')) ? europeThemes({ root }) : new Map();
   let withSector = 0;
   let converted = 0, nativeKept = 0;
   /* Quant, Chartbild, Technik, relative Staerke und Sektor (Owner 21.12.2026: Filter gelten auch fuer Europa), alles aus
@@ -126,6 +129,7 @@ export async function buildEurope({ root = process.cwd(), fx: fxIn } = {}) {
       /* Sektor wie US aus der SIC-Zuordnung (discover/data/europe/classification.json); ohne Eintrag die Fiscal-Berichtsvorlage. */
       sector: cls[s.securityId] ? cls[s.securityId].sector : EuropeColumns.europeSector(root, s.securityId),
       ...(cls[s.securityId] ? { sic2: cls[s.securityId].sic2, sic4: cls[s.securityId].sic4 } : {}),
+      themes: themes.get(s.securityId) || [],
     });
     if (cls[s.securityId]) withSector++;
   }
@@ -146,7 +150,7 @@ export async function buildEurope({ root = process.cwd(), fx: fxIn } = {}) {
   return {
     schema: SCHEMA, universeId: 'EUROPE', universeLabel: 'Europäische Aktien', asOf, count: rows.length,
     blocked: blocked.size, basis: 'RAW_UNADJUSTED', rule: Metrics.RULE, metricsVersion: Metrics.VERSION,
-    catalogSha256: manifest.catalog?.sha256 || null, coverage: { ...filled, sector: withSector }, emptyReasons: reasons,
+    catalogSha256: manifest.catalog?.sha256 || null, coverage: { ...filled, sector: withSector, themes: rows.filter((r) => r.themes.length).length }, emptyReasons: reasons,
     currency: { display: 'EUR', convertedFromOther: converted, keptInListingCurrency: nativeKept, fxSource: 'EZB-Referenzkurse je Tag (quant/data/market/fx/ecb)', ...(fx && fx.fxStand ? { fxAsOf: fx.fxStand.asOf } : {}), ...(compare ? { compare } : {}) },
     /* returns: Renditen des Proxys bis zum Kursstand (Brief.daxReturns, dieselbe Rechnung wie row.dax) – eine Zahl fuer Reports. */
     analytics: { version: EuropeColumns.VERSION, quant: EQ ? { asOf: EQ.asOf, version: EQ.version, normalization: EQ.normalization, rows: rows.filter((r) => r.quant).length } : null,

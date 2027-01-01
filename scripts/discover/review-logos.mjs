@@ -13,7 +13,8 @@
  *   node scripts/discover/review-logos.mjs --reject="ABC:Unterschrift;XYZ:Partnerlogo"
  *   node scripts/discover/review-logos.mjs --exclude="ABC:Logo einer anderen Firma"
  *
- * --reject sperrt das BILD (der naechste Lauf versucht die naechste
+ * --reject sperrt das BILD - Adresse und Inhalt (sha1), so kommt es auch
+ * unter neuer Adresse nicht zurueck - (der naechste Lauf versucht die naechste
  * Quelle), --exclude den TITEL (nie ein Logo - z. B. wenn dasselbe Bild
  * bei einer anderen Firma richtig ist). --approve-all gibt alles frei,
  * was nach --reject/--exclude noch wartet.
@@ -22,6 +23,7 @@ import { readFileSync, writeFileSync, existsSync, rmSync, readdirSync } from "no
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { isLightOnTransparent } from "./company-logos-web.mjs";
+import { sperreEintragen } from "./company-logos-lib.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const L = join(root, "discover", "logos");
@@ -83,8 +85,7 @@ function entfernen(s, grund, alsTitel) {
   const c = credits[s];
   if (!c) { console.log("Kein Logo: " + s); return; }
   if (alsTitel) exclusions.symbols[s] = grund + ", " + heute;
-  else if (c.source === "WIKIMEDIA_COMMONS") rejects.titles[c.title] = s + ": " + grund;
-  else rejects.urls[c.iconUrl] = s + ": " + grund;
+  else sperreEintragen(rejects, s, c, grund);
   for (const p of [c.path, c.wide]) if (p && existsSync(join(L, p))) rmSync(join(L, p));
   delete credits[s];
   delete freigabe.symbols[s];
@@ -137,7 +138,7 @@ if (geaendert) {
     sum.indexCoverage[id] = { ...v, members: m.length, withLogo: m.length - ohne.length, missing: ohne.map((s) => s + ":" + (miss.reasons[s] || "?")) };
   }
 
-  rejects.urls = sortiert(rejects.urls); rejects.titles = sortiert(rejects.titles || {});
+  rejects.urls = sortiert(rejects.urls); rejects.titles = sortiert(rejects.titles || {}); rejects.hashes = sortiert(rejects.hashes || {});
   exclusions.symbols = sortiert(exclusions.symbols); freigabe.symbols = sortiert(freigabe.symbols);
   miss.reasons = sortiert(miss.reasons); cj.credits = sortiert(credits);
   writeFileSync(join(L, "index.json"), JSON.stringify(idx) + "\n");
