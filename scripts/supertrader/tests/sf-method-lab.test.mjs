@@ -3,6 +3,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as M from '../source-faithful/research/method-lab.mjs';
 import * as D from '../source-faithful/research/run-st-diagnose.mjs';
+import { buildShortPlan, runShortLab, labShort } from '../source-faithful/research/short-lab.mjs';
+import { runParabolicShort, PS_VARIANTS } from '../source-faithful/research/kk-ep-parabolic.mjs';
 import { loadEarningsDates } from '../source-faithful/research/earnings-dates.mjs';
 import { runResearchLifecycle, prepareAll, PLATFORM_RESEARCH_PORTFOLIO_POLICY } from '../source-faithful/research/lifecycle-engine.mjs';
 import { buildSetupIndex, runMinerviniLifecycle, EQUITY_RESEARCH_PORTFOLIO_POLICY } from '../source-faithful/research/minervini-execution.mjs';
@@ -34,7 +36,7 @@ const key = (t) => `${t.id}|${t.entryDate}|${t.exitDate}`;
 
 test('LAB-1: gleiche Trades und gleiche Kurve wie die Referenz-Engine, je Methode und Kaufreihenfolge', () => {
   let total = 0;
-  for (const k of ['DARVAS', 'KK_BREAKOUT', 'KK_EP', 'POCKET_PIVOT', 'BUYABLE_GAP_UP', 'WEINSTEIN_INVESTOR', 'WEINSTEIN_TRADER', 'HOLY_GRAIL_W_RAS97', 'ONEIL_CANSLIM', 'KELL_CYCLE', 'LUK_PULLBACK', 'LEADER_PULLBACK', 'LEADER_MIX']) {
+  for (const k of ['DARVAS', 'KK_BREAKOUT', 'KK_EP', 'KK_PARABOLIC_LONG', 'POCKET_PIVOT', 'BUYABLE_GAP_UP', 'WEINSTEIN_INVESTOR', 'WEINSTEIN_TRADER', 'HOLY_GRAIL_W_RAS97', 'ONEIL_CANSLIM', 'KELL_CYCLE', 'LUK_PULLBACK', 'LEADER_PULLBACK', 'LEADER_MIX']) {
     const m = D.labMethodOf(DS, k, { window: WIN }), plan = M.buildPlan(DS, m, WIN), prep0 = prepareAll(DS, m.adapter, m.config);
     for (const order of [0, 2]) {
       const d = D.reorderedDataset(DS, order), prepared = order ? new Map([...prep0].map(([id, x]) => [`o${order}~${id}`, x])) : prep0;
@@ -111,4 +113,24 @@ test('LAB-7: Meldetage nur aus 8-K Item 2.02, ältere Seiten im Fenster, Lücken
   const fetchImpl = async (u, o) => { seen.push([u, o.headers['User-Agent']]); return u.includes('CIK0000000001.json') ? { ok: true, json: async () => ({ filings: { recent: page, files: [{ name: 'old.json', filingFrom: '2015-01-01', filingTo: '2018-04-01' }] } }) } : u.endsWith('old.json') ? { ok: true, json: async () => ({ form: ['8-K'], items: ['2.02'], filingDate: ['2017-02-01'] }) } : { ok: false, status: 404 }; };
   const r = await loadEarningsDates(['1', '2'], { from: '2016-01-04', userAgent: 'test', fetchImpl, perSecond: 1000 });
   assert.deepEqual(r.dates.get('0000000001'), ['2017-02-01', '2018-05-02']); assert.equal(r.dates.size, 1); assert.equal(r.failed, 1); assert.ok(seen.every(([, ua]) => ua === 'test'));
+});
+
+test('LAB-8: Leerverkauf gleich der Referenz-Abrechnung je Variante; alle Stellschrauben mit Kassenabgleich', () => {
+  const spike = { ...DS, securities: Array.from({ length: 40 }, (_, k) => ({ id: `S${String(k).padStart(2, '0')}`, terminal: k === 2 ? { date: '2017-09-15' } : null, bars: walk(900 + k * 7, 0.0002, 0.03, false).map((b, i) => { const f = 1 + 2.5 * Math.max(0, 1 - Math.abs((i % 160) - 80) / 12), v = 4e7; return { ...b, open: b.open * f, high: b.high * f, low: b.low * f, close: b.close * f * (i % 160 === 81 ? 0.9 : 1), rawClose: b.close * f, volume: v, rawVolume: v }; }) })) };
+  for (const s of spike.securities) for (const b of s.bars) { b.high = Math.max(b.high, b.open, b.close); b.low = Math.min(b.low, b.open, b.close); }
+  const plan = buildShortPlan(spike, WIN); let n = 0;
+  for (const v of PS_VARIANTS) {
+    const ref = runParabolicShort(spike, { cfg: v.config, from: WIN.from, to: WIN.to }), lab = runShortLab(plan, { cfg: v.config }, { details: true }); n += ref.trades.length;
+    assert.deepEqual(lab.tradeList.map(key).sort(), ref.trades.filter((t) => t.status === 'CLOSED').map(key).sort(), v.id); ref.curve.forEach((p, t) => near(lab.curve[t], p.equity, 1e-4, `${v.id} ${p.date}`)); assert.ok(lab.reconciliation);
+  }
+  assert.ok(n > 50, `${n} Trades`);
+  const ctx = D.labContext(DS, { qqq: QQQ, window: WIN, earnings: new Map([['S01', ['2017-01-03']]]) }), r = labShort(plan, ctx.short, { orders: 2, rounds: 2 });
+  for (const [id, x] of [...Object.entries(r.levers), ...Object.entries(r.controls)]) assert.equal(x.reconciliation, true, id); assert.ok(r.controls.BORROW_0.cagr >= r.controls.BORROW_100.cagr);
+});
+
+test('LAB-9: Härtetest einer Kette: Kosten senken das Ergebnis, Zufallsketten sind reproduzierbar, unbekannte Stellschraube bricht ab', () => {
+  const ctx = D.labContext(DS, { qqq: QQQ, window: WIN }), m = D.labMethodOf(DS, 'POCKET_PIVOT', { window: WIN }), plan = M.buildPlan(DS, m, WIN), o = { orders: 3, random: 5, randomOrders: 1 };
+  const a = M.checkChain(plan, m, ctx, ['exit:SMA50', 'size:EW10'], o); assert.deepEqual(M.checkChain(plan, m, ctx, ['exit:SMA50', 'size:EW10'], o).random, a.random);
+  assert.ok(a.costs5.cagr < a.final.cagr); assert.ok(a.withoutTop10.cagr < a.final.cagr); assert.equal(a.random.n, 5); assert.ok(a.random.draws.every((d) => d.chain.length === 2)); assert.ok(a.final.reconciliation);
+  assert.throws(() => M.checkChain(plan, m, ctx, ['exit:NIX'], o), /CHAIN_LEVER_MISSING/);
 });

@@ -53,6 +53,7 @@ import { KK_EP_ADAPTER, EP_VARIANTS, KK_PL_ADAPTER, PL_VARIANTS, PS_VARIANTS, ru
 import { SWING_ADAPTERS, SWING_VARIANTS, SWING_RULES, SWING_OVERLAY, SWING_METHODS, SWING_VERSION, rsThresholds, rsPass, emaMarketDates, LEADER_MIX_ADAPTER, LEADER_MIX_CONFIG, marketStates, shiftedStates } from './swing-leaders.mjs';
 
 import { LAB_VERSION, buildPlan, adapterMethod, minerviniMethod, turtleMethod, makeLevers, labMethod, runLab, breadthAbove200, topGroups, dailyInterest } from './method-lab.mjs';
+import { buildShortPlan, shortLevers, labShort } from './short-lab.mjs';
 import { loadEarningsDates, cikKey } from './earnings-dates.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -712,7 +713,7 @@ export function compareCash(ds, key, { qqq, built = null, th = rsThresholds(ds),
 }
 
 /** Methoden-Labor (01.01.2027): alle Methoden mit allen Stellschrauben, Auswahl nur auf 2016–2020 (method-lab.mjs). */
-export const LAB_METHODS = Object.freeze(['DARVAS', 'KK_BREAKOUT', 'KK_EP', 'POCKET_PIVOT', 'BUYABLE_GAP_UP', 'WEINSTEIN_INVESTOR', 'WEINSTEIN_TRADER', 'HOLY_GRAIL_W_RAS97', 'MINERVINI_SEPA', 'MINERVINI_POWER_PLAY', 'TURTLE_S1', 'TURTLE_S2', 'ONEIL_CANSLIM', 'KELL_CYCLE', 'LUK_PULLBACK', 'LEADER_PULLBACK', 'LEADER_MIX']);
+export const LAB_METHODS = Object.freeze(['DARVAS', 'KK_BREAKOUT', 'KK_EP', 'POCKET_PIVOT', 'BUYABLE_GAP_UP', 'WEINSTEIN_INVESTOR', 'WEINSTEIN_TRADER', 'HOLY_GRAIL_W_RAS97', 'MINERVINI_SEPA', 'MINERVINI_POWER_PLAY', 'TURTLE_S1', 'TURTLE_S2', 'ONEIL_CANSLIM', 'KELL_CYCLE', 'LUK_PULLBACK', 'LEADER_PULLBACK', 'LEADER_MIX', 'KK_PARABOLIC_LONG', 'KK_PARABOLIC_SHORT']);
 const LAB_BASE = Object.freeze({ WEINSTEIN_INVESTOR: 'GROUP', WEINSTEIN_TRADER: 'GROUP', ONEIL_CANSLIM: 'RS80', KELL_CYCLE: 'RS90', LUK_PULLBACK: 'RS90', LEADER_PULLBACK: 'RS90', LEADER_MIX: 'RS90' });
 export function labMethodOf(ds, key, { window = L.WINDOW } = {}) {
   const lc = SF5_LIFECYCLES.find((x) => x.key === key);
@@ -720,19 +721,22 @@ export function labMethodOf(ds, key, { window = L.WINDOW } = {}) {
   if (SWING_ADAPTERS[key]) return adapterMethod(key, SWING_ADAPTERS[key], SWING_VARIANTS[key][0].config);
   if (key === 'LEADER_MIX') return adapterMethod(key, LEADER_MIX_ADAPTER, { ...LEADER_MIX_CONFIG, stopMax: 0.07 }, { maxOpen: 10 });
   if (key === 'KK_EP') return adapterMethod(key, KK_EP_ADAPTER, EP_VARIANTS[0].config);
+  if (key === 'KK_PARABOLIC_LONG') return adapterMethod(key, KK_PL_ADAPTER, PL_VARIANTS[0].config);
   if (key.startsWith('TURTLE_')) return turtleMethod(key.slice(7));
   const strategy = key === 'MINERVINI_SEPA' ? 'SEPA' : 'POWER_PLAY';
   return minerviniMethod(strategy, buildSetupIndex(ds, strategy, { from: window.from }), { ...MIN_REFERENCE_CONFIG, intrabarOrder: 'OPTIMISTIC' });
 }
 export function labContext(ds, { qqq, rate = null, built = null, th = rsThresholds(ds, { percentiles: [80, 90, 95] }), earnings = null, window = L.WINDOW } = {}) {
   const dates = ds.calendar.filter((d) => d >= window.from && d <= window.to), missing = dates.filter((d) => !qqq.some((b) => b.date === d)).length; if (missing > 5) throw new Error(`QQQ_DATES_MISSING ${missing}`);
-  return makeLevers({
+  const ctx = makeLevers({
     qqq, spy: ds.benchmark, dates, breadth: breadthAbove200(ds), rs: th, earnings, interest: rate ? dailyInterest(dates, rate) : null, weekKey: isoWeekKey,
     growth: (s, d, eps, rev) => minerviniEarningsCheck(s, d, 'SPLIT_Q4', { epsYoyAbove: eps, revenueYoyAbove: rev }).pass,
     ...(built ? { techno: (s, d, rules, unknown) => technoCheck(s, d, built, rules, { unknownGroupPasses: unknown }).pass, groupOf: (id, d) => leadFn(built)(id, d).group ?? null, top: topGroups(built) } : {}),
   });
+  return { ...ctx, short: shortLevers({ qqq, spy: ds.benchmark, earnings }) };
 }
 export function compareLab(ds, key, ctx, { built = null, window = L.WINDOW, log = () => {}, outOfTime = () => false, orders, rounds } = {}) {
+  if (key === 'KK_PARABOLIC_SHORT') return labShort(buildShortPlan(ds, window), ctx.short, { log, outOfTime, ...(orders ? { orders } : {}), ...(rounds ? { rounds } : {}) });
   const method = labMethodOf(ds, key, { window }), plan = buildPlan(ds, method, window), own = LAB_BASE[key];
   if (own && ctx.levers.select[own]) method.base = ctx.levers.select[own]; else if (own) throw new Error(`LAB_BASE_MISSING ${own}`);
   const controls = { ...ctx.controls }, spec = ENGINE_SPECS[key];
