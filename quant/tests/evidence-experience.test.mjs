@@ -115,10 +115,13 @@ test("Checkliste: Wichtigstes bestanden + alles Offene, Rest klappt auf", () => 
   assert.equal(all(E.trustChecklist(study({ checkedIds: undefined, openChecks: undefined })), (x) => x.tag === "ul").length, 0, "ohne Pruefliste keine erfundenen Haken");
 });
 
-test("Zertifiziert erscheint nur mit Status CERTIFIED", () => {
-  assert.match(text(E.certifiedLine(null)), /Für dieses Regelereignis liegt noch kein vollständig zertifizierter Backtest vor\./);
-  assert.match(text(E.certifiedLine({ status: "LIMITED" })), /noch kein vollständig zertifizierter/);
-  assert.match(text(E.certifiedLine({ status: "CERTIFIED" })), /Alle methodischen Prüfungen/);
+test("Kein Zertifizierungsstand im Quant-Produkt (Owner 01.01.2027)", () => {
+  for (const f of ["page-backtest", "page-evidence", "page-stock", "page-method", "pages"]) {
+    const src = read("quant/app/" + f + ".js");
+    for (const w of ["Stand der Zertifizierung", "Was zur Zertifizierung fehlt", "Zertifizierter Backtest", "zertifizierter Backtest", "certifiedLine", "sammelt Historie", "Genug Stichtage", "Voraussichtlich genug Historie"]) assert.ok(!src.includes(w), f + ": " + w);
+  }
+  assert.equal(E.tierWord("TESTED", "CERTIFIED"), "Historisch getestet");
+  assert.match(read("quant/app/page-backtest.js"), /Delistete Titel fehlen in den Ergebnissen/, "die Einschränkung der Daten bleibt offengelegt");
 });
 
 test("Benachrichtigen: Auswahl je Aktie auf dem Geraet, ehrlich ohne Versand", () => {
@@ -156,12 +159,12 @@ test("Beobachtet: Evidenz-Verlauf je Aktie, kein Portfolio", () => {
   assert.match(text(E3.watchTimeline("SPY", "SPY", { state: "UNAVAILABLE", reason: "NOT_IN_SETUP_UNIVERSE" }, "#")), /nicht im Setup-Universum/);
 });
 
-test("Aktienseite: Was geschah frueher? in drei getrennten Stufen", () => {
+test("Aktienseite: Was geschah frueher? in zwei getrennten Stufen", () => {
   const src = read("quant/app/page-stock.js");
-  const a = src.indexOf("A · Diese Aktie selbst"), b = src.indexOf("B · Marktweit getestetes Regelereignis"), c = src.indexOf("C · Zertifizierter Backtest");
-  assert.ok(a > 0 && b > a && c > b, "A, B, C in dieser Reihenfolge");
+  const a = src.indexOf("A · Diese Aktie selbst"), b = src.indexOf("B · Marktweit getestetes Regelereignis");
+  assert.ok(a > 0 && b > a, "A vor B");
   assert.match(src, /Beobachtet, nicht getestet/);
-  assert.match(src, /historisch entwickelt hat, ist noch nicht getestet und nicht zertifiziert/, "Strategie passt != Strategie getestet");
+  assert.match(src, /Das sagt nichts darüber, wie sich dieser Stil früher entwickelt hat/, "Strategie passt != Strategie getestet");
   assert.match(src, /nicht mit den marktweiten Signal-Backtests vermischt/, "Setup-Evidenz getrennt von Signal-Backtests");
   assert.match(src, /alertPanel\(ticker\)/);
 });
@@ -169,7 +172,7 @@ test("Aktienseite: Was geschah frueher? in drei getrennten Stufen", () => {
 test("Backtesting-Seite beginnt mit 'Was ist hier bereits belastbar?'", () => {
   const src = read("quant/app/page-backtest.js");
   assert.match(src, /Was ist hier bereits belastbar\?/);
-  for (const g of ["Historisch beobachtet", "Historisch getestet", "Zertifiziert"]) assert.ok(src.includes(g), g);
+  for (const g of ["Historisch beobachtet", "Historisch getestet"]) assert.ok(src.includes(g), g);
   assert.ok(src.indexOf("trustOverview(") < src.lastIndexOf("picks"), "Ueberblick vor den Einzelstudien");
 });
 

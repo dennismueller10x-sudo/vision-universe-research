@@ -42,8 +42,8 @@
     PARITY_NOT_MEASURED: "Die Nachrechnung ist nicht gemessen.",
     NO_REBALANCE_CONTRACT: "Es gibt keinen Rebalancing-Vertrag.",
     PIT_FUNDAMENTALS_MISSING: "Zeitpunktgenaue Fundamentaldaten fehlen.",
-    SETUP_OUTCOMES_NOT_CERTIFIED: "Die Setup-Methodik gibt Ausgangszahlen erst nach ihrer Zertifizierung frei.",
-    NOT_CERTIFIED: "Die Setup-Methodik gibt Ausgangszahlen erst nach ihrer Zertifizierung frei.",
+    SETUP_OUTCOMES_NOT_CERTIFIED: "Für Setups gibt es noch zu wenige abgeschlossene Fälle.",
+    NOT_CERTIFIED: "Für Setups gibt es noch zu wenige abgeschlossene Fälle.",
     HISTORY_TOO_SHORT: "Die Historie ist zu kurz.",
     NO_STUDY: "Es gibt keine Studie.",
     TOTAL_RETURN_MISSING: "Die Gesamtrendite fehlt.",
@@ -57,7 +57,7 @@
     SURVIVOR_BY_CONSTRUCTION: "Eine Aktie mit langer Historie hat überlebt.",
     DESCRIPTIVE_NOT_A_TEST: "Beschreibt, was geschah; prüft keine Regel.",
     CLUSTERED_SAMPLE: "Die Fälle ballen sich in wenigen Zeiträumen.",
-    REGIME_HISTORY_NOT_CERTIFIED: "Die Historie der Marktphasen ist nicht zertifiziert.",
+    REGIME_HISTORY_NOT_CERTIFIED: "Die Historie der Marktphasen ist noch zu kurz.",
     EDGE_NOT_CONFIRMED_OUT_OF_SAMPLE: "Ein Vorteil gegenüber dem Markt bestätigt sich in neueren Daten nicht.",
     NO_RULE_CERTIFIED: "Keine Regel erfüllt alle Gates.",
     OWNER_APPROVAL_REQUIRED: "Alle Gates bestanden – die Methodik verlangt eine ausdrückliche Owner-Freigabe.",
@@ -66,12 +66,11 @@
     OOS_NOT_MEASURABLE_YET: "Die Prüfung außerhalb des Lernzeitraums braucht abgeschlossene Ergebnisse.",
     PRESENT_AND_UNQUANTIFIED_IN_PART: "Der Überlebenden-Effekt ist nicht quantifiziert."
   };
-  var STATUS_WORD = { CERTIFIED: "zertifiziert", LIMITED: "eingeschränkt", COLLECTING_HISTORY: "sammelt Historie", WITHHELD: "zurückgehalten" };
-  var TIER_WORD = { OBSERVED: "Historisch beobachtet", TESTED: "Historisch getestet", CERTIFIED: "Zertifiziert" };
-  /* Beobachtet / getestet / zertifiziert - zertifiziert nur mit Status CERTIFIED. */
-  function tierWord(tier, status) { return status === "CERTIFIED" ? TIER_WORD.CERTIFIED : TIER_WORD[tier] || TIER_WORD.TESTED; }
+  var TIER_WORD = { OBSERVED: "Historisch beobachtet", TESTED: "Historisch getestet", CERTIFIED: "Historisch getestet" };
+  /* Beobachtet oder getestet; kein Zertifizierungsstand im Produkt (Owner 01.01.2027). */
+  function tierWord(tier) { return TIER_WORD[tier] || TIER_WORD.TESTED; }
   function statusBadge(status, tier) {
-    return el("span", { class: "q-cert-badge cert-" + String(status || "WITHHELD").toLowerCase() }, [el("b", { text: tierWord(tier, status) }), el("span", { text: " · " + (STATUS_WORD[status] || status) })]);
+    return el("span", { class: "q-cert-badge cert-" + String(status || "WITHHELD").toLowerCase() }, [el("b", { text: tierWord(tier) })]);
   }
   function pp(v) { return typeof v === "number" && isFinite(v) ? (v > 0 ? "+" : v < 0 ? "−" : "±") + Math.abs(v * 100).toLocaleString("de-DE", { maximumFractionDigits: 1, minimumFractionDigits: 1 }) + " Pp" : "–"; }
   function baseLine(b) {
@@ -123,8 +122,8 @@
   var TRUST_PLAIN = {
     LIMITED: "Evidenz vorhanden, aber noch nicht vollständig belastbar.",
     NOT_READY: "Noch nicht genug Evidenz für eine Aussage.",
-    USABLE: "Evidenz belastbar, aber nicht zertifiziert.",
-    ROBUST: "Evidenz robust, aber nicht zertifiziert."
+    USABLE: "Evidenz belastbar.",
+    ROBUST: "Evidenz robust."
   };
   var TRUST_SHORT = { LIMITED: "eingeschränkt", NOT_READY: "nicht bereit", USABLE: "belastbar", ROBUST: "robust" };
   /* Kurzform der Edge-Sprache fuer Beleg-Chips und Ueberblick (VU3); der volle Satz bleibt edgeSentence. */
@@ -142,7 +141,7 @@
     ["oos", "Die Richtung hielt auch in neueren Daten.", "Die Richtung hat sich in neueren Daten nicht bestätigt.", "Out-of-Sample"],
     ["walkForward", "Über die Zeit durchgehend in derselben Richtung.", "Über die Zeit nicht durchgehend in derselben Richtung.", "Walk-Forward"],
     ["parameterStability", "Leicht andere Einstellungen zeigen dasselbe Bild.", "Bei leicht anderen Einstellungen zeigt sich ein anderes Bild.", "Parameterstabilität"],
-    ["regimeDiversity", "In verschiedenen Marktphasen geprüft.", "Marktphasen sind noch nicht zertifiziert.", "Marktphasen"],
+    ["regimeDiversity", "In verschiedenen Marktphasen geprüft.", "Marktphasen sind noch nicht geprüft.", "Marktphasen"],
     ["completeness", "Die Fälle sind vollständig ausgewertet.", "Zu viele Fälle ohne vollständiges Ergebnis.", "Vollständigkeit"]
   ];
 
@@ -239,13 +238,6 @@
     kids.push(trustChecklist(b));
     return el("div", { class: "q-evx" }, kids);
   }
-  /* Zertifiziert: nur mit Status CERTIFIED - sonst ein ruhiger Satz. */
-  function certifiedLine(cert, opts) {
-    var ok = cert && cert.status === "CERTIFIED", subject = (opts && opts.subject) || "dieses Regelereignis";
-    return el("div", { class: "q-ev-cert" + (ok ? " is-on" : "") }, [el("span", { class: "q-ev-tier tier-certified" + (ok ? "" : " is-off"), text: "Zertifiziert" }),
-      el("p", { text: ok ? "Alle methodischen Prüfungen sind bestanden." : "Für " + subject + " liegt noch kein vollständig zertifizierter Backtest vor. Das ist der normale Stand – nicht ein fehlendes Ergebnis." })]);
-  }
-
   /* ===================================================================
      BENACHRICHTIGEN (vorbereitet, Alert-Vertrag quant-alert-event-3.0.0)
      Die Auswahl bleibt auf diesem Geraet; versendet wird noch nichts
@@ -341,7 +333,7 @@
     var first = (events || [])[0], w = first && first.backtest;
     if (!w) return null;
     var prog = w.progress ? " Gesammelt: " + int(w.progress.historyDates) + " veröffentlichte Stände, " + int(w.progress.completedM6) + " abgeschlossene Ergebnisse." : "";
-    return el("div", { class: "q-rc-hist is-off" }, [el("p", { class: "q-rc-hist-head" }, [el("b", { text: "Historischer Backtest noch nicht freigegeben" }), w.certification ? statusBadge(w.certification.status, w.certification.tier) : null]),
+    return el("div", { class: "q-rc-hist is-off" }, [el("p", { class: "q-rc-hist-head" }, [el("b", { text: "Noch zu wenige Fälle für einen Rückblick" }), w.certification ? statusBadge(w.certification.status, w.certification.tier) : null]),
       el("small", { text: reasonText(w.reason) + prog })]);
   }
 
@@ -385,11 +377,11 @@
   }
 
 
-  global.QXEvidence = { TRUST_WORD: TRUST_WORD, STATUS_WORD: STATUS_WORD, TIER_WORD: TIER_WORD, REASON: REASON, RULE_LABEL: RULE_LABEL,
+  global.QXEvidence = { TRUST_WORD: TRUST_WORD, TIER_WORD: TIER_WORD, REASON: REASON, RULE_LABEL: RULE_LABEL,
     tierWord: tierWord, statusBadge: statusBadge, pp: pp, baseLine: baseLine, reasonText: reasonText, pct: pct, share: share, num: num, int: int,
     share1: share1, trustPill: trustPill, returnWord: returnWord, evidenceBlock: evidenceBlock, trackingSection: trackingSection,
     LANGUAGE_VERSION: LANGUAGE_VERSION, EDGE: EDGE, EDGE_THRESHOLDS_PP: EDGE_THRESHOLDS_PP, TRUST_PLAIN: TRUST_PLAIN, TRUST_SHORT: TRUST_SHORT, EDGE_SHORT: EDGE_SHORT, CHECK_WORDS: CHECK_WORDS,
     edgeOf: edgeOf, edgeSentence: edgeSentence, oosAnswer: oosAnswer, trustPlain: trustPlain, trustChecklist: trustChecklist,
     ALERT_CHOICES: ALERT_CHOICES, alertsFor: alertsFor, alertMatch: alertMatch, alertPanel: alertPanel, watchTimeline: watchTimeline, hasEdge: hasEdge,
-    drawdownSentence: drawdownSentence, sampleSentence: sampleSentence, SAMPLE_WHY: SAMPLE_WHY, signalEvidence: signalEvidence, certifiedLine: certifiedLine };
+    drawdownSentence: drawdownSentence, sampleSentence: sampleSentence, SAMPLE_WHY: SAMPLE_WHY, signalEvidence: signalEvidence, };
 })(typeof window !== "undefined" ? window : globalThis);

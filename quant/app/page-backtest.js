@@ -18,7 +18,7 @@
   var SVG = "http://www.w3.org/2000/svg";
 
   var E = global.QXEvidence;
-  var TRUST_WORD = E.TRUST_WORD, STATUS_WORD = E.STATUS_WORD, RULE_LABEL = E.RULE_LABEL, tierWord = E.tierWord, statusBadge = E.statusBadge, pp = E.pp, baseLine = E.baseLine,
+  var TRUST_WORD = E.TRUST_WORD, RULE_LABEL = E.RULE_LABEL, tierWord = E.tierWord, statusBadge = E.statusBadge, pp = E.pp, baseLine = E.baseLine,
     reasonText = E.reasonText, pct = E.pct, share = E.share, num = E.num, int = E.int, trustPill = E.trustPill, returnWord = E.returnWord,
     evidenceBlock = E.evidenceBlock, trackingSection = E.trackingSection;
   /* ------------------------------------------------------------- Grafiken */
@@ -125,7 +125,7 @@
   function ruleBody(r, study, kind) {
     var out = [], h = r.horizons, m6 = h.m6, unitDays = kind === "setup";
     var hz = ["m1", "m3", "m6", "m12"];
-    if (kind === "signal") out.push(X.section("Auf einen Blick", "Wie oft lag das Regelereignis nach 6 Monaten höher – und wie oft der Markt in denselben Wochen.", [evidenceFlags(r, study), global.QXEvidence.signalEvidence(ruleEvidence(r)), global.QXEvidence.certifiedLine(null)]));
+    if (kind === "signal") out.push(X.section("Auf einen Blick", "Wie oft lag das Regelereignis nach 6 Monaten höher – und wie oft der Markt in denselben Wochen.", [evidenceFlags(r, study), global.QXEvidence.signalEvidence(ruleEvidence(r))]));
     out.push(X.section("Regel", null, [el("p", { class: "dx-bewertung-lesart", text: X.say(r.plain) }),
       el("dl", { class: "qx-kv" }, [].concat.apply([], [
         ["Version", (r.version ? r.id + " " + r.version : r.id) + " · " + (study.engineVersion || "")],
@@ -193,7 +193,7 @@
       el("ul", { class: "q-checks" }, study.trustChecks.map(function (c) {
         var k = r.checks[c.id] || {};
         return el("li", { class: k.state === "PASS" ? "is-pass" : "is-fail" }, [el("span", { text: (k.state === "PASS" ? "✓ " : "✗ ") + c.label }),
-          el("small", { text: typeof k.value === "string" ? k.value : k.reason ? reasonText(k.reason) : "" })]);
+          el("small", { text: c.id === "regimeDiversity" && k.state !== "PASS" ? reasonText(k.reason) : typeof k.value === "string" ? k.value : k.reason ? reasonText(k.reason) : "" })]);
       })),
       el("p", { class: "qx-small", text: X.say(study.trustRule.plain) })]));
 
@@ -212,7 +212,7 @@
       })));
       if (r.oos) kids.push(el("h3", { class: "qx-sub", text: "Lernen, Prüfen, Testen" }), el("ul", { class: "qx-small" }, ["train", "validation", "test"].map(function (k) {
         var s = r.oos[k]; return el("li", { text: { train: "Lernen", validation: "Prüfen", test: "Testen" }[k] + ": " + int(s.n) + " Fälle, Median-Abstand " + pct(s.medianExcess, 1, true) + (typeof s.deltaPositiveShare === "number" ? ", gegenüber Base Rate " + pp(s.deltaPositiveShare) + (s.ci ? " (95 %: " + pp(s.ci[0]) + " bis " + pp(s.ci[1]) + ")" : "") : "") });
-      })), el("p", { class: "qx-small", text: r.edgeOutOfSample ? "Der Abstand zur Base Rate hält im Testzeitraum (Intervall ohne Null, gleiche Richtung wie beim Lernen)." : "Ein Abstand zur Base Rate bestätigt sich im Testzeitraum nicht eindeutig – keine Zertifizierung." }));
+      })), el("p", { class: "qx-small", text: r.edgeOutOfSample ? "Der Abstand zur Base Rate hält im Testzeitraum (Intervall ohne Null, gleiche Richtung wie beim Lernen)." : "Ein Abstand zur Base Rate bestätigt sich im Testzeitraum nicht eindeutig." }));
       if (r.regimes) kids.push(el("h3", { class: "qx-sub", text: "Marktphasen (SPY über 26 Wochen)" }), el("ul", { class: "qx-small" }, Object.keys(r.regimes).map(function (k) {
         var g = r.regimes[k]; return el("li", { text: { UP: "steigend", DOWN: "fallend", SIDEWAYS: "seitwärts" }[k] + ": " + int(g.n) + " Fälle" + (r.display.allowed ? ", " + share(g.positiveShare) + " im Plus, Median " + pct(g.median, 1, true) : "") });
       })));
@@ -235,18 +235,13 @@
     var out = [];
     var st = outcomes && outcomes.study && outcomes.study[ruleId];
     out.push(X.section("Setup-Backtest aus veröffentlichten Ständen", "Gezählt wird nur, was am jeweiligen Tag tatsächlich veröffentlicht war – keine nachträgliche Rekonstruktion.", [
-      el("p", {}, [statusBadge(kindCert.status, kindCert.tier)]),
-      el("ul", { class: "q-checks" }, kindCert.gates.map(function (g) { return el("li", { class: g.state === "PASS" ? "is-pass" : "is-fail" }, [el("span", { text: (g.state === "PASS" ? "✓ " : "✗ ") + g.label }),
-        el("small", { text: (g.value !== null && g.value !== undefined ? String(g.value) : "") + (g.required !== null && g.required !== undefined ? " · nötig " + g.required : "") + (g.state !== "PASS" && g.reason ? " · " + reasonText(g.reason) : "") })]); })),
       outcomes ? el("dl", { class: "qx-kv" }, [].concat.apply([], [
         ["Veröffentlichte Stände", int(outcomes.history.dates) + " seit " + X.dateDe(outcomes.history.from)],
         ["Wechsel dieser Art", int(st ? st.events : 0)],
         ["Abgeschlossene 6-Monats-Ergebnisse", int(st ? st.variants.NEXT_CLOSE.m6.status.COMPLETED : 0) + " (offen: " + int(st ? st.variants.NEXT_CLOSE.m6.status.PENDING : 0) + ")"],
-        ["Erste 6-Monats-Ergebnisse", kindCert.eta && kindCert.eta.firstCompletedM6 ? "ab etwa " + X.dateDe(kindCert.eta.firstCompletedM6) : "–"],
-        ["Genug Stichtage", kindCert.eta && kindCert.eta.historyDates && kindCert.eta.historyDates.date ? "etwa " + X.dateDe(kindCert.eta.historyDates.date) : "–"],
-        ["Freigabe", kindCert.ownerApproval && kindCert.ownerApproval.required ? "Die Setup-Methodik verlangt nach bestandenen Gates eine ausdrückliche Owner-Freigabe." : "automatisch"]
+        ["Erste 6-Monats-Ergebnisse", kindCert.eta && kindCert.eta.firstCompletedM6 ? "ab etwa " + X.dateDe(kindCert.eta.firstCompletedM6) : "–"]
       ].map(function (x) { return [el("dt", { text: x[0] }), el("dd", { text: x[1] })]; }))) : null,
-      el("p", { class: "qx-small", text: "Einstieg zum Schluss des Folgetags (Vergleich: Schluss des Stichtags); Ausstieg bei Schluss unter der Ungültig-Marke laut Methode, an der ersten Marke der Methode oberhalb, bei veröffentlichtem Abstieg oder nach 126 Handelstagen. Kosten LOW/BASE/HIGH. Ergebniszahlen erscheinen erst nach der Zertifizierung." }),
+      el("p", { class: "qx-small", text: "Einstieg zum Schluss des Folgetags (Vergleich: Schluss des Stichtags); Ausstieg bei Schluss unter der Ungültig-Marke laut Methode, an der ersten Marke der Methode oberhalb, bei veröffentlichtem Abstieg oder nach 126 Handelstagen. Kosten LOW/BASE/HIGH. Ergebniszahlen erscheinen, sobald genug Fälle abgeschlossen sind." }),
       kindCert.replay ? el("p", { class: "qx-small", text: "Nachgeprüft: " + kindCert.replay.parity + " veröffentlichte Setup-Stände wurden aus Kursen bis zum jeweiligen Tag exakt nachgerechnet. Die Rekonstruktion ist kein Ersatz für veröffentlichte Stände und liefert keine Ergebnisse." }) : null
     ]));
     return out;
@@ -274,21 +269,10 @@
       openChecks: Object.keys(checks).filter(function (k) { return checks[k] && checks[k].state !== "PASS"; }), checkedIds: Object.keys(checks) };
   }
   function lowerFirst(t) { return t ? t.charAt(0).toLowerCase() + t.slice(1) : t; }
-  /* Was allen getesteten Regeln zur Zertifizierung fehlt - aus den offenen Pruefungen. */
-  function missingForCertification(signal, cert) {
-    var E = global.QXEvidence, common = null;
-    signal.rules.forEach(function (r) {
-      var open = Object.keys(r.checks || {}).filter(function (k) { return r.checks[k] && r.checks[k].state !== "PASS"; });
-      common = common === null ? open : common.filter(function (k) { return open.indexOf(k) >= 0; });
-    });
-    var words = (common || []).map(function (id) { var w = E.CHECK_WORDS.filter(function (c) { return c[0] === id; })[0]; return w ? w[2] : null; }).filter(Boolean);
-    return words.length ? " Allen getesteten Signalen fehlt noch: " + words.join(" ") : "";
-  }
-  /* WAS IST HIER BEREITS BELASTBAR? Drei Gruppen aus dem Zertifizierungsstand. */
+  /* WAS IST HIER BEREITS BELASTBAR? Zwei Gruppen: beobachtet und getestet (Owner 01.01.2027: kein Zertifizierungsstand im Produkt). */
   function trustOverview(signal, cert) {
     var E = global.QXEvidence;
     var by = function (tier) { return cert.kinds.filter(function (k) { return k.tier === tier && k.status !== "CERTIFIED"; }); };
-    var certified = cert.kinds.filter(function (k) { return k.status === "CERTIFIED"; });
     var obs = by("OBSERVED"), tested = by("TESTED");
     var group = function (cls, title, plain, items) {
       return el("div", { class: "q-belast-col " + cls }, [el("span", { class: "q-ev-tier " + cls, text: title }), el("p", { class: "q-belast-plain", text: plain }), el("ul", {}, items)]);
@@ -303,15 +287,13 @@
         group("tier-observed", "Historisch beobachtet", "Beschreibt, was früher geschah – ohne eine Regel zu prüfen und ohne Vergleich mit dem Markt.",
           obs.map(function (k) { return el("li", { text: k.label + ": verfügbar" }); })),
         group("tier-tested", "Historisch getestet", "Feste Regeln, marktweit ausgewertet und mit dem Markt derselben Wochen verglichen. Evidenz vorhanden, aber noch nicht vollständig belastbar.",
-          signalItems.concat(tested.filter(function (k) { return k.id !== "SIGNAL_BACKTEST"; }).map(function (k) { return el("li", { text: k.label + ": " + (STATUS_WORD[k.status] || k.status) }); }))),
-        group("tier-certified" + (certified.length ? "" : " is-off"), "Zertifiziert", certified.length ? "Alle methodischen Prüfungen bestanden." : "Noch keine Backtest-Art ist zertifiziert. Das ist der ehrliche Stand, kein Fehler." + missingForCertification(signal, cert),
-          certified.map(function (k) { return el("li", { text: k.label }); }))
+          signalItems.concat(tested.filter(function (k) { return k.id !== "SIGNAL_BACKTEST"; }).map(function (k) { return el("li", { text: k.label }); })))
       ])]);
   }
 
   /* Konzept Quant 2026-11 (QX07, Screen q-backtest): Backtesting heißt „Forschung“ (#/forschung) und trägt immer das Etikett
      „Forschung, nicht zertifiziert“. Stand in drei Zahlen, „Marktweit geprüft“ mit Balken um die Null in Prozentpunkten,
-     „Sammelt noch Historie“, „Was zur Zertifizierung fehlt“ (die bisherige Übersicht, aufklappbar). Nur vorhandene Zahlen. */
+     dazu der Weg ins Strategie-Labor. Nur vorhandene Zahlen. */
   var KIND_SHORT = { SETUP_BACKTEST: null, STRATEGY_BACKTEST: "Anlagestile", FACTOR_RANKING_BACKTEST: "Eigenschaften-Rang" };
   /* BACKTEST-FORSCHUNG (backtest-research-v1.json, Erzeuger scripts/quant/research/build-backtest-research.cjs):
      feste Prueffaelle mit den sieben Zusatzmethoden. Forschung, nicht zertifiziert, nur interne Ansicht hinter der
@@ -416,9 +398,7 @@
   function brCert(res, k) { var c = res.certification && res.certification.kinds && res.certification.kinds[k]; return c || null; }
   function brCertBadge(res, k) {
     var c = brCert(res, k), U = global.VUUI; if (!c) return "";
-    /* Ein Begriff (Owner 29.11.2026): „zertifiziert“ heißt auf dieser Seite nur der Zertifizierungsstand der Backtest-Art
-       (backtest-certification-v1, „Stand der Zertifizierung“). Der Prüfstand der Methode sagt, WIE gerechnet wurde, nicht
-       dass die Art zertifiziert ist - er heißt deshalb „Methodisch geprüft“, unabhängig vom Label im Artefakt. */
+    /* Der Prüfstand der Methode sagt, WIE gerechnet wurde: „Methodisch geprüft“, unabhängig vom Label im Artefakt. */
     return U.verdict(c.status === "CERTIFIED" ? "strong" : c.status === "LIMITED" ? "mid" : "weak", BR_METHOD_WORD[c.status] || c.status);
   }
   /* Pflichtangaben je Backtest-Ansicht (assets/legal-notices.json, Schluessel backtest, required). */
@@ -559,25 +539,17 @@
       legacy.before(rh);
       return;
     }
-    var nOf = function (st) { return cert.kinds.filter(function (k) { return k.status === st; }).length; };
     var rules = signal.rules.filter(function (r) { return r.horizons.m6 && r.horizons.m6.baseRate && typeof r.horizons.m6.baseRate.deltaPositiveShare === "number"; })
       .sort(function (a, b) { return b.horizons.m6.baseRate.deltaPositiveShare - a.horizons.m6.baseRate.deltaPositiveShare; });
     var max = Math.max.apply(null, [0.005].concat(rules.map(function (r) { return Math.abs(r.horizons.m6.baseRate.deltaPositiveShare); })));
     var ppTxt = function (v) { var x = v * 100; return (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(x).toLocaleString("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 }); };
-    var setupCert = cert.kinds.filter(function (k) { return k.id === "SETUP_BACKTEST"; })[0];
-    var collecting = [];
-    if (setupCert && setupCert.status !== "CERTIFIED") collecting.push(["Setup bestätigt", X.routes.backtest("SETUP_CONFIRMED")], ["Setup entsteht", X.routes.backtest("SETUP_NEW")]);
-    cert.kinds.forEach(function (k) { if (KIND_SHORT[k.id] && k.status === "COLLECTING_HISTORY") collecting.push([KIND_SHORT[k.id], null]); });
     var h = head + '<h1 class="vu-lt qk-bt-t">Hatte eine Meldung früher einen Vorteil?</h1><p class="vu-lead">Für jede Meldung: wie es 6 Monate danach im Vergleich zum Markt derselben Wochen lief.</p>' +
-      '<div class="qk-today qk-bt-stand"><span class="qk-tg">' + [[nOf("CERTIFIED") + " von " + cert.kinds.length, "zertifiziert"], [String(nOf("LIMITED")), "eingeschränkt geprüft"], [String(nOf("COLLECTING_HISTORY")), "sammeln Historie"]].map(function (x) { return '<span><b class="vu-num">' + x[0] + "</b><span>" + x[1] + "</span></span>"; }).join("") + "</span></div>" +
       '<div class="qk-rh"><div class="qk-rh-t"><h2>Marktweit geprüft</h2><span class="vu-xs vu-mu qk-sort">Prozentpunkte zum Markt</span></div></div><div class="vu-box qk-list">' +
       rules.map(function (r) {
         var d = r.horizons.m6.baseRate.deltaPositiveShare, w = Math.max(2, Math.round(Math.abs(d) / max * 50)), edge = global.QXEvidence.edgeOf(ruleEvidence(r));
         return '<a class="qk-bt-r" href="' + U.esc(X.routes.backtest(r.id)) + '"><span><b>' + U.esc(RULE_LABEL[r.id] || r.id) + '</b><span>' + U.esc(edge.label) + '</span></span><span class="qk-bt-bar" aria-hidden="true"><i class="' + (d >= 0 ? "is-up" : "is-dn") + '" style="width:' + w + "%;" + (d >= 0 ? "left:50%" : "right:50%") + '"></i></span><b class="vu-num">' + ppTxt(d) + "</b></a>";
       }).join("") + "</div>" +
-      '<div class="qk-help">' + U.help("+1,4 heißt: Nach der Meldung lagen 1,4 Prozentpunkte mehr Fälle nach 6 Monaten höher als im Markt derselben Wochen. Vergangenheit, keine Prognose.") + "</div>" +
-      (collecting.length ? '<div class="qk-rh"><div class="qk-rh-t"><h2>Sammelt noch Historie</h2></div></div><div class="vu-box qk-list">' + collecting.map(function (c) {
-        return (c[1] ? '<a class="qk-bt-c" href="' + U.esc(c[1]) + '">' : '<div class="qk-bt-c">') + "<b>" + U.esc(c[0]) + "</b>" + U.verdict("none", "sammelt") + (c[1] ? "</a>" : "</div>"); }).join("") + "</div>" : "");
+      '<div class="qk-help">' + U.help("+1,4 heißt: Nach der Meldung lagen 1,4 Prozentpunkte mehr Fälle nach 6 Monaten höher als im Markt derselben Wochen. Vergangenheit, keine Prognose.") + "</div>";
     /* Für Kunden zuerst die einfache Übersicht (eine Frage und ein Urteil je Methode); der Meldungsvergleich in Prozentpunkten steht aufgeklappt darunter. */
     var simple = await ctx.api.getBacktest("research").catch(function () { return null; });
     if (simple && simple.state === "AVAILABLE" && simple.matrix) {
@@ -591,11 +563,7 @@
       await researchSection(page, ctx);
     }
     await longrunSection(page);
-    var more = el("details", { class: "vu-box qk-bt-more" }, [el("summary", {}, [el("b", { text: "Was zur Zertifizierung fehlt" })])]);
-    var body = el("div", { class: "qk-bt-legacy" }); more.append(body); page.append(more);
-    await render(body, ctx, null, true);
-    var hero = body.querySelector(".q-hero"); if (hero) hero.remove();
-    var picks = body.querySelector(".q-bt-picks"); if (picks) picks.remove();
+    page.append(el("a", { class: "vu-box qk-research", href: "/quant/labor/" }, [el("b", { text: "Eigene Strategie zusammenstellen" }), el("span", { class: "vu-sm vu-mu", text: "Im Strategie-Labor Faktoren mischen und sehen, welche Aktien heute vorn liegen." })]));
   }
   /* LANGFRIST UND EIGENE PRUEFUNG (Owner 22.11.2026: neue Forschung ins Frontend). Zwei feste Dateien unter
      /quant/methodology/ (Erzeuger scripts/research/longrun/atlas.mjs bzw. Bericht Backtest 2.0); keine Rechnung hier.
@@ -662,12 +630,10 @@
     var picks = [];
     signal.rules.forEach(function (r) { var rc = ruleCert(r.id);
       picks.push(el("a", { class: "q-bt-pick" + (r.display.allowed ? " is-on" : " is-off"), href: X.routes.backtest(r.id) }, [el("small", { text: "Radar-Signal · marktweit" }), el("b", { text: RULE_LABEL[r.id] || r.id }),
-        el("span", { text: r.horizons.m6.baseRate ? pp(r.horizons.m6.baseRate.deltaPositiveShare) + " gegenüber dem Markt · " + global.QXEvidence.edgeOf(ruleEvidence(r)).label : STATUS_WORD.LIMITED })])); });
+        el("span", { text: r.horizons.m6.baseRate ? pp(r.horizons.m6.baseRate.deltaPositiveShare) + " gegenüber dem Markt · " + global.QXEvidence.edgeOf(ruleEvidence(r)).label : "–" })])); });
     ["SETUP_CONFIRMED", "SETUP_NEW"].forEach(function (id) {
-      picks.push(el("a", { class: "q-bt-pick is-off", href: X.routes.backtest(id) }, [el("small", { text: "Setup-Wechsel · veröffentlicht" }), el("b", { text: RULE_LABEL[id] }), el("span", { text: STATUS_WORD[setupCert.status] })]));
+      picks.push(el("a", { class: "q-bt-pick is-off", href: X.routes.backtest(id) }, [el("small", { text: "Setup-Wechsel · veröffentlicht" }), el("b", { text: RULE_LABEL[id] }), el("span", { text: "noch zu wenige abgeschlossene Fälle" })]));
     });
-    ["STRATEGY_BACKTEST", "FACTOR_RANKING_BACKTEST"].forEach(function (id) { var k = kindOf(id);
-      picks.push(el("div", { class: "q-bt-pick is-off" }, [el("small", { text: id === "STRATEGY_BACKTEST" ? "Anlagestil" : "Faktor-Ranking" }), el("b", { text: k.label }), el("span", { text: STATUS_WORD[k.status] })])); });
     main.append(trustOverview(signal, cert));
     main.append(el("nav", { class: "q-bt-picks", "aria-label": "Regel oder Setup wählen" }, picks));
     main.append(returnBasisLine(signal));
@@ -685,16 +651,8 @@
       setupProgress(setupCert, outcomes, ruleId).forEach(function (n) { main.append(n); });
     } else if (ruleId) main.append(X.notice("Regel nicht gefunden", "Diese Regel gibt es nicht. Wähle oben eine Regel oder ein Setup."));
 
-    var nOf = function (st) { return cert.kinds.filter(function (k) { return k.status === st; }).length; };
-    main.append(X.section("Stand der Zertifizierung", "Zertifiziert: " + nOf("CERTIFIED") + " von " + cert.kinds.length + " Backtest-Arten · eingeschränkt " + nOf("LIMITED") + " · sammelt Historie " + nOf("COLLECTING_HISTORY") + " · zurückgehalten " + nOf("WITHHELD") + ". Jeder Status folgt aus gemessenen Gates.", [el("div", { class: "q-evkinds" }, cert.kinds.map(function (k) {
-      var eta = k.eta && (k.eta.membership || k.eta.factor || k.eta.historyDates);
-      return el("div", { class: "q-evkind " + (k.status === "CERTIFIED" ? "is-on" : k.status === "LIMITED" ? "is-limited" : "is-off") }, [el("b", { text: k.label }), statusBadge(k.status, k.tier),
-        el("ul", {}, k.gates.map(function (g) { return el("li", { class: g.state === "PASS" ? "is-pass" : "is-fail" }, [el("span", { text: (g.state === "PASS" ? "✓ " : "✗ ") + g.label }),
-          el("small", { text: (g.value !== null && g.value !== undefined ? " – " + g.value : "") + (g.required !== null && g.required !== undefined ? " (nötig " + g.required + ")" : "") })]); })),
-        k.reason ? el("p", { class: "qx-small", text: reasonText(k.reason) }) : null,
-        eta && eta.date ? el("p", { class: "qx-small", text: "Voraussichtlich genug Historie: " + X.dateDe(eta.date) + " (wird täglich neu geprüft)." }) : null,
-        k.ownerApproval && k.ownerApproval.required ? el("p", { class: "qx-small", text: "Nach bestandenen Gates ist eine Owner-Freigabe nötig." }) : null]);
-    })), el("p", { class: "qx-small", text: "Überlebende: Gate " + (cert.survivorship.gate === "PASS" ? "bestanden (kein Backtest steht deshalb über „eingeschränkt“)" : "nicht bestanden") + ", Kontrolle " + (cert.survivorship.control === "PASS" ? "aktiv" : cert.survivorship.control === "PARTIAL" ? "teilweise – delistete Titel ab 2016 nur in einer Vergleichsrechnung, nicht in den Ergebnissen" : "nicht vorhanden – delistete Titel fehlen in den Ergebnissen, sie wirken eher zu günstig") + ". " +
+    /* Kein Zertifizierungsstand mehr (Owner 01.01.2027); die Einschränkung der Daten bleibt offengelegt. */
+    main.append(X.section("Grenzen der Daten", null, [el("p", { class: "qx-small", text: (cert.survivorship.control === "PASS" ? "" : cert.survivorship.control === "PARTIAL" ? "Delistete Titel sind ab 2016 nur in einer Vergleichsrechnung enthalten, nicht in den Ergebnissen. " : "Delistete Titel fehlen in den Ergebnissen, sie wirken eher zu günstig. ") +
       int(cert.survivorship.DELISTED_IDENTIFIED) + " delistete Titel bekannt, davon " + int(cert.survivorship.DELISTED_WITH_HISTORY) + " mit sauberer Kurshistorie. " + SURVIVORSHIP_PLAIN })], { href: X.routes.method("historie"), label: "Methodik" }));
   }
 
@@ -728,5 +686,5 @@
     return box;
   }
 
-  global.QXBacktest = { TRUST_WORD: TRUST_WORD, STATUS_WORD: STATUS_WORD, tierWord: tierWord, statusBadge: statusBadge, reasonText: reasonText, evidenceBlock: evidenceBlock, trackingSection: trackingSection, render: render, pathChart: pathChart, historyCard: historyCard };
+  global.QXBacktest = { TRUST_WORD: TRUST_WORD, tierWord: tierWord, statusBadge: statusBadge, reasonText: reasonText, evidenceBlock: evidenceBlock, trackingSection: trackingSection, render: render, pathChart: pathChart, historyCard: historyCard };
 })(typeof window !== "undefined" ? window : globalThis);
