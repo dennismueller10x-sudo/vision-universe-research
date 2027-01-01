@@ -46,9 +46,9 @@ const ticker = id => id.startsWith('ref_') ? id.slice(4) : id.startsWith('dl_') 
 
 function build(root, inFile) {
   const file = path.join(root, inFile);
-  const base = { schemaVersion: SCHEMA, audience: 'INTERNAL_REVIEW', label: 'Forschung, nicht zertifiziert', certification: 'NOT_CERTIFIED', productionApproved: false, publiclyActivated: false,
+  const base = { schemaVersion: SCHEMA, audience: 'INTERNAL_REVIEW', label: 'Rückrechnung, keine Prognose', certification: 'NOT_CERTIFIED', productionApproved: false, publiclyActivated: false,
     claim: 'NO_ALPHA_OR_CERTIFICATION_CLAIM', standard: 'VU_PORTFOLIO_STANDARD_1',
-    limits: ['Forschung, nicht zertifiziert. Historische Rekonstruktion, keine Empfehlung, keine Renditezusage.', 'Nur intern; eine öffentliche Darstellung braucht eine eigene Owner-Freigabe und die Rechtsberatung.'] };
+    limits: ['Rückrechnung, keine Prognose. Historische Rekonstruktion, keine Empfehlung, keine Renditezusage.', 'Nur intern; eine öffentliche Darstellung braucht eine eigene Owner-Freigabe und die Rechtsberatung.'] };
   if (!fs.existsSync(file)) return { ...base, state: 'NOT_YET_COMPUTED', source: null, portfolios: [] };
   const bytes = fs.readFileSync(file), doc = JSON.parse(bytes);
   if (doc.certification !== 'NOT_CERTIFIED' || doc.productionApproved !== false || doc.publiclyActivated !== false) throw Error('SOURCE_FLAGS_INVALID');

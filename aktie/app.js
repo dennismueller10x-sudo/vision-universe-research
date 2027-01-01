@@ -239,7 +239,7 @@
             (mt && mt.plain ? '<div class="k-sm k-sec k-mt4">' + esc(mt.plain) + "</div>" : "") +
             (e.met.length ? '<div class="k-xs k-mut k-b7 k-mt4">' + e.met.length + (e.met.length === 1 ? " Regel" : " Regeln") + " erfüllt" + (e.notMet.length ? ", " + e.notMet.length + " nicht" : "") + (e.pending.length ? ", " + e.pending.length + " offen" : "") + "</div>" : "") + "</div>";
         }).join("") +
-        '<p class="k-xs k-mut k-mt8">Forschung, nicht zertifiziert. Methoden beschreiben Regel-Ereignisse, keine Empfehlung.' + (m.asOf ? " Schlusskurse vom " + dateDe(m.asOf) + "." : "") + "</p>" + mfoot(m.href, "Supertrader");
+        '<p class="k-xs k-mut k-mt8">Regel-Ergebnis, keine Prognose. Keine Empfehlung.' + (m.asOf ? " Schlusskurse vom " + dateDe(m.asOf) + "." : "") + "</p>" + mfoot(m.href, "Supertrader");
     },
     hedgefonds: function (v) {
       var m = v.modules.hedgefonds, q = m.period ? "Q" + Math.ceil(+m.period.slice(5, 7) / 3) + " " + m.period.slice(0, 4) : "";

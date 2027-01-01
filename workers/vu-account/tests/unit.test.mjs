@@ -357,7 +357,7 @@ test('Rechtstexte Fassung 4: Analyse-Software ohne Empfehlungen, Risikohinweise,
   const agb = plainText('agb');
   assert.match(agb, /Software zur Analyse von Aktien/);
   for (const re of [/Keine Anlageberatung und keine persönliche Empfehlung/, /Keine Anlage- oder Abschlussvermittlung/,
-    /Keine Finanzportfolioverwaltung oder Vermögensverwaltung/, /Du entscheidest selbst/, /Forschung, nicht zertifiziert/,
+    /Keine Finanzportfolioverwaltung oder Vermögensverwaltung/, /Du entscheidest selbst/, /Rückrechnung, keine Prognose/,
     /kein verlässlicher Indikator für künftige Ergebnisse/, /keine Prognose und kein Versprechen einer Rendite/]) assert.match(agb, re);
   // Abschnitte fortlaufend nummeriert
   const nums = DOCS.agb.blocks.filter(b => b.h).map(b => Number(b.h.split('.')[0]));
@@ -394,8 +394,8 @@ test('Hinweisdatei assets/legal-notices.json: freigeschaltet, Pflichtstellen vor
     assert.ok(n.notices[k] && n.notices[k].text.length > 40, k);
     for (const l of n.notices[k].links || []) assert.ok(n.links[l], `${k}: Link ${l}`);
   }
-  assert.equal(n.labels.research, 'Forschung, nicht zertifiziert');
-  assert.match(n.notices.backtest.text, /^Forschung, nicht zertifiziert/);
+  assert.equal(n.labels.research, 'Regel-Ergebnis, keine Prognose');
+  assert.match(n.notices.backtest.text, /^Rückrechnung, keine Prognose/);
   assert.match(n.notices.footer.text, /keine Anlageberatung|Keine Anlageberatung/);
   assert.equal(n.links.risikohinweise, LEGAL_BASE + LINKS.risikohinweise);
   assert.equal(n.links.methodik, LEGAL_BASE + LINKS.methodik);

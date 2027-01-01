@@ -93,7 +93,7 @@ test("Berichts-Score: Zeilen nur nach bestandener Prüfung, Karte im Fenster, Da
   /* Regel des Musterdepots: Bericht und Kurs einzeln, Zeiten im Depot auch mit Verlust. */
   const R = (s, kurs, depot) => { const q = Score.regel({ score: [s], kurs, depot }); return q.wort + " " + q.bericht; };
   assert.deepEqual([R(96, 1), R(96, 0), R(96, -1), R(60, 1), R(23, 1), R(60, 0, ["2025-01-31", null]), R(60, -1, ["2025-01-31", "2025-06-30"]), R(90)], ["Rein 1", "Beobachten 1", "Raus 1", "Beobachten 0", "Raus -1", "Rein 0", "Raus 0", "Beobachten 1"]);
-  const g = Score.seite({ ...y, kurs: 1, depot: ["2025-04-30", "2025-05-31"], zeiten: [["2025-04-30", "2025-05-31"]] }, "T", v, { points: [["2025-04-30", 100], ["2025-05-31", 80], ["2025-06-30", 90]] }); assert.match(g, /April 2025 bis Mai 2025/); assert.match(g, /−20 %/); assert.match(g, /Forschung, nicht zertifiziert/); assert.doesNotMatch(g, /kaufen|verkaufen|signal|undefined|NaN/i);
+  const g = Score.seite({ ...y, kurs: 1, depot: ["2025-04-30", "2025-05-31"], zeiten: [["2025-04-30", "2025-05-31"]] }, "T", v, { points: [["2025-04-30", 100], ["2025-05-31", 80], ["2025-06-30", 90]] }); assert.match(g, /April 2025 bis Mai 2025/); assert.match(g, /−20 %/); assert.match(g, /zurückgerechnet\. Keine Prognose/); assert.doesNotMatch(g, /kaufen|verkaufen|signal|undefined|NaN/i);
   const dir = new URL("../../../aktie/berichte-score/", import.meta.url), da = readdirSync(dir).filter((k) => k !== "index.json"); assert.ok(da.length > 50); let n = 0;
   for (const k of da) { const z = JSON.parse(readFileSync(new URL(k, dir), "utf8")); assert.equal(z.schema, B.SCHEMA); for (const [t, y] of Object.entries(z.firmen)) { assert.ok(Score.valid(y), t); n++; } } assert.ok(n > 1000);
 });

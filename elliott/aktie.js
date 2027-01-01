@@ -207,7 +207,7 @@
     main.dataset.ak2 = "1"; cb.classList.add("is-ak2");
     var card = cb.querySelector(".cb-chart-card"), ctr = card && card.querySelector(".cb-controls");
 
-    /* Kapitel: Kachel öffnet das Fenster. Die Zeile unter dem Titel („Forschung, nicht zertifiziert“ …) steht dort über dem Inhalt. */
+    /* Kapitel: Kachel öffnet das Fenster. Die Zeile unter dem Titel („Rückrechnung, keine Prognose“ …) steht dort über dem Inhalt. */
     Array.prototype.forEach.call(cb.querySelectorAll(".cb-eps > details.cb-ep"), function (d) {
       fill(d);
       alsFenster(cb, d, function () { return text(d, ".cb-ep-t b"); }, function () { return text(d, ".cb-ep-t span"); }, ":scope > .cb-ep-body");

@@ -346,7 +346,7 @@
       ul.appendChild(li);
     });
     $('md-feed-help').textContent = 'Ereignisse aus den veröffentlichten Daten der Welten, ohne neue Speicherung. Keine Empfehlung.' +
-      (ev.research ? ' Supertrader-Methoden: Forschung, nicht zertifiziert.' : '');
+      (ev.research ? ' Supertrader-Methoden: Regel-Ergebnis, keine Prognose.' : '');
   }});
 
   /* Weiter lernen (nicht im Prototyp, Inhalt der bisherigen Seite): nächstes ungesehenes Video der Willkommensseite (nur gelesen). */

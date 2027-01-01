@@ -27,7 +27,7 @@ test('Modell: Art im Konto, gefolgte Methoden, gemeldete Aktien (nicht ausgescha
 
 test('Einstellungen: Abschnitt, Skript, Wortlaut', () => {
   const html = read('konto/einstellungen/index.html');
-  for (const part of ['id="supertrader-meldungen"', 'id="st-meldungen-methods"', 'id="st-meldungen-stocks"', 'Forschung, nicht zertifiziert. Keine Empfehlung.',
+  for (const part of ['id="supertrader-meldungen"', 'id="st-meldungen-methods"', 'id="st-meldungen-stocks"', 'Keine Prognose. Keine Empfehlung.',
     '<script src="/konto/supertrader-meldungen.js"></script>', 'data-notification="SUPERTRADER_SIGNAL"']) assert.ok(html.includes(part), part);
   for (const t of Object.values(M.TEXT)) for (const re of [/signal/i, /empfehl/i, /einstieg/i, /\bkauf/i, /verkauf/i, /chance/i, /kursziel/i]) assert.doesNotMatch(t, re, t);
 });

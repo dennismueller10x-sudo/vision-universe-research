@@ -14,8 +14,8 @@
       el("div", { class: "ek-f1" }, [el("span", { class: "ek-num ek-big", text: b.revisions.toLocaleString("de-DE") }), el("b", { class: "ek-mut", text: "Statusmeldungen (bestätigt, ungültig, Zone)" })])])]));
     host.append(c.sh("Abrechnung"), el("div", { class: "ek-rail", role: "list", "aria-label": "Abrechnungstermine" }, b.horizons.map(function (h) {
       return el("div", { class: "ek-tile ek-stat", role: "listitem" }, [el("span", { class: "ek-num ek-lc", text: h.h.replace("M", "") }), el("b", { class: "ek-xs", text: (H_TXT[h.h] || h.h) + " · erste Abrechnung " + M.dateDe(h.firstEvaluableWeek) }), el("span", { class: "ek-xs ek-mut", text: h.pending.toLocaleString("de-DE") + " Lesarten offen" })]); })));
-    host.append(el("p", { class: "ek-sub ek-sm ek-mut", style: "margin-top:14px", text: b.resultsPublic ? "Ergebnisse: siehe abgelaufene Horizonte (Forschung, nicht zertifiziert)." : b.evaluatedGroups ? "Erste Horizonte sind abgerechnet. Die Ergebnisse erscheinen hier, sobald sie zur Veröffentlichung freigegeben sind." : "Noch kein Horizont ist abgelaufen. Abgerechnet wird gegen eine gleichzeitige Vergleichsgruppe ohne dieselbe Lesart." }),
+    host.append(el("p", { class: "ek-sub ek-sm ek-mut", style: "margin-top:14px", text: b.resultsPublic ? "Ergebnisse: siehe abgelaufene Horizonte (Regel-Ergebnis, keine Prognose)." : b.evaluatedGroups ? "Erste Horizonte sind abgerechnet. Die Ergebnisse erscheinen hier, sobald sie zur Veröffentlichung freigegeben sind." : "Noch kein Horizont ist abgelaufen. Abgerechnet wird gegen eine gleichzeitige Vergleichsgruppe ohne dieselbe Lesart." }),
       el("p", { class: "ek-xs ek-mut", style: "overflow-wrap:anywhere", text: "Prüfsumme der Kette (SHA-256, Eintrag " + b.head.seq.toLocaleString("de-DE") + "): " + b.head.hash }),
-      el("p", { class: "vu-mu vu-xs el-exp", text: "Forschung, nicht zertifiziert. Keine Anlageberatung, keine Empfehlung." }));
+      el("p", { class: "vu-mu vu-xs el-exp", text: "Regel-Ergebnis, keine Prognose. Keine Anlageberatung, keine Empfehlung." }));
   };
 })(window);
