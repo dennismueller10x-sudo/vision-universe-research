@@ -32,7 +32,7 @@ import { splitBereinigt, lsxLookup, lsxHistory, weekly } from "../../../scripts/
 import { makeHttp } from "../../../scripts/vorsorge/lib/issuers.mjs";
 import { perfFromNav } from "../../../scripts/vorsorge/etf-collector.mjs";
 import { letzterSchluss, alter, ehrlichesEnde, kennzahl, bestandKennzahl, istDuenn, istGeschlossen, NAV_ALT_TAGE, ERLOSCHEN_TAGE } from "../../../scripts/vorsorge/lib/frische.mjs";
-import { ersatzFuer, ersatzText, ausschnitt, mische, ladeNport, NPORT_TAGE } from "./ersatzlisten.mjs";
+import { ersatzFuer, ersatzText, ausschnitt, mische, ladeNport, ladeToplisten, NPORT_TAGE } from "./ersatzlisten.mjs";
 import { bestandNetto, istKasse } from "../../../scripts/vorsorge/lib/bestand-netto.mjs";
 import { performance as perfOf, parseEcbHist } from "../../../scripts/vorsorge/lib/performance.mjs";
 import { mischePunkte, anschluss, fortschreiben } from "../../../scripts/vorsorge/lib/punkte.mjs";
@@ -258,7 +258,7 @@ export function mitRecherche(f, rq, isin) {
   if (!rq) return f;
   const g = { ...(f || { isin }) };
   if (g.sri == null && Number.isInteger(rq.sri) && rq.sri >= 1 && rq.sri <= 7) { g.sri = rq.sri; g.sriQuelle = "recherche"; }
-  if (g.ter == null && g.laufendeKosten == null && typeof rq.ter === "number" && rq.ter >= 0 && rq.ter < 5) g.ter = rq.ter;
+  if (g.ter == null && g.laufendeKosten == null && typeof rq.ter === "number" && rq.ter >= 0 && rq.ter < 5) { g.ter = rq.ter; g.terGeprueft = rq.geprueft || rq.stand || null; }
   if (!evNorm(g.ertragsverwendung) && (rq.ertrag === "A" || rq.ertrag === "T")) g.ertragsverwendung = rq.ertrag === "A" ? "ausschüttend" : "thesaurierend";
   if (g.fondsvolumen == null && typeof rq.volumenMioEur === "number" && rq.volumenMioEur > 0) { g.fondsvolumen = rq.volumenMioEur * 1e6; g.volWaehrung = "EUR"; }
   if (!g.kidUrl && /^https:\/\//.test(rq.quelle || "")) g.kidUrl = rq.quelle;
@@ -534,17 +534,17 @@ async function main() {
       q: quantSichtbar(qw, qc) ? r2(qs / qw) : null, qc, fc: r2((fw / total) * 100),
       fx: quantSichtbar(qw, qc) ? fx.map(([a, b]) => (b ? Math.round(a / b) : null)) : null,
       mu: { kgv: hm("e"), evs: hm("s"), eve: hm("b"), kbv: hm("k"), fcf: ys.f[1] ? r2((ys.f[0] / ys.f[1]) * 100) : null, abd: r2((ys.e[1] / total) * 100) },
-      top10: r2(pos.slice(0, 10).reduce((s, p) => s + p.gewicht, 0) / total * 100), la: B.la || top(land), se: top(sektor), kl: klPct, misch: istMischfonds((fondsW / total) * 100, klPct),
+      top10: r2(pos.slice(0, 10).reduce((s, p) => s + p.gewicht, 0) / total * 100), la: B.la || top(land), se: B.nurTop ? null : top(sektor), kl: klPct, misch: istMischfonds((fondsW / total) * 100, klPct),
     };
   }
 
   /* Ersatzlisten ohne Abruf beim Anbieter (ersatzlisten.mjs): Ausschnitt, anderer ETF, US-Schwesterfonds laut SEC. */
-  const nport = ladeNport(args.holdings || join(ROOT, "vorsorge/data/holdings"), normLand), traeger = new Map(), zusatz = {}; // zusatz getrennt von best, damit nichts davon in den gespeicherten Sammlerstand geraet
+  const nport = ladeNport(args.holdings || join(ROOT, "vorsorge/data/holdings"), normLand), toplisten = ladeToplisten(args.toplisten || join(ROOT, "products/vorsorge/producer/recherche/etf-toplisten.json"), STICHTAG, normLand), traeger = new Map(), zusatz = {}; // zusatz getrennt von best, damit nichts davon in den gespeicherten Sammlerstand geraet
   const ersatz = (isin, name) => {
     const e = ersatzFuer(isin, name); if (!e || e.key === isin) return null;
     if (e.art === "ucits") return best[e.key]?.positionen?.length ? { e, src: e.key, text: ersatzText(e) } : null;
     const src = e.art + ":" + e.key;
-    if (!(src in zusatz)) zusatz[src] = e.art === "teil" ? ausschnitt(best.IE000OL3XN92, e.key) : e.art === "mix" ? mische(e.key, best) : nport[e.key] && Date.parse(STICHTAG) - Date.parse(nport[e.key].stand) <= NPORT_TAGE * 864e5 ? nport[e.key] : null;
+    if (!(src in zusatz)) zusatz[src] = e.art === "teil" ? ausschnitt(best.IE000OL3XN92, e.key) : e.art === "mix" ? mische(e.key, best) : e.art === "top" ? toplisten[e.key] || null : nport[e.key] && Date.parse(STICHTAG) - Date.parse(nport[e.key].stand) <= NPORT_TAGE * 864e5 ? nport[e.key] : null;
     return zusatz[src]?.positionen?.length ? { e, src, text: ersatzText(e, zusatz[src]) } : null;
   };
 
@@ -621,7 +621,7 @@ async function main() {
       const b = ixPhys.get(basisIndex(nm0))?.[0]; if (b && !q) sib = basis = b;
     }
     if (sib === u.isin) sib = null;
-    const er = !sib && !best[u.isin]?.positionen?.length ? ersatz(u.isin, nm0) : null, erUs = er?.e.art === "us";
+    const er = !sib && !best[u.isin]?.positionen?.length ? ersatz(u.isin, nm0) : null, erUs = er?.e.art === "us" || er?.e.art === "top";
     if (er) sib = er.src;
     const ohneQ = basis || erUs;
     const src = sib && ixSwap === sib ? sib : best[u.isin]?.positionen?.length ? u.isin : sib;
@@ -680,7 +680,7 @@ async function main() {
     const eigenSrc = er && er.e.art !== "ucits", erst = eigenSrc ? traeger.get(src) || (traeger.set(src, u.isin), u.isin) : null;
     const hsrc = eigenSrc ? (erst === u.isin ? null : erst) : src && src !== u.isin ? src : null;
     (detail[sk] ||= {})[u.isin] = {
-      kid: f?.kidUrl || null, kidStand: f?.kidStand || f?.recherche?.stand || null, rq: f?.recherche || null, idx: f?.index || null, halte: f?.haltedauerJahre ?? null,
+      kid: f?.kidUrl || null, kidStand: f?.kidStand || f?.recherche?.stand || null, rq: f?.recherche || null, tgp: f?.terGeprueft || null, idx: f?.index || null, halte: f?.haltedauerJahre ?? null,
       perf: zz, pstand, // Reiner Anteilswert einer ausschuettenden Klasse: wie ein Boersenkurs ohne Ausschuettungen.
       phinweis: ps === "nav" && (f?.wertentwicklung?.hinweis || (navs[u.isin]?.art === "nav" && evR === "A")) ? "ohne Ausschuettungen" : null,
       pab: ps === "kurs" && fs ? fs.ab : null, // ab hier Anteilswerte des Anbieters statt LS-Kurs

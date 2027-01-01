@@ -368,7 +368,7 @@ for(const width of [1440,390]){
     const soll=elliottBild?'':/#\/aktie\/NVDA\/zahlen/.test(page.url())?'Fundamentaldaten':SECTION[route];
     if(soll!==undefined&&markiert.map(t=>t.trim()).join('|')!==soll)bad.push('NAV_MARKE:'+leiste+':'+markiert.join('|'));
     const plaetze=(await page.locator(dock+' a').allTextContents()).map(t=>t.trim());
-    if(plaetze.join('|')!=='Home|Discover|News'||await page.locator(dock+' button.menu').count()!==1)bad.push('DOCK:'+plaetze.join('|'));
+    if(plaetze.join('|')!=='Home|Aktien|Discover|News'||await page.locator(dock+' button.menu').count()!==1)bad.push('DOCK:'+plaetze.join('|'));
     /* App-Konzept 2 (Prototyp #quant): der Quant-Start traegt seine Reiter im Inhalt (<html data-vu-tabs="inhalt">, nav.qp-tabs) -
        die fuenf Sprungmarken des Prototyps, dahinter die uebrigen Bereiche; die Reiterzeile des Rahmens ist dort ausgeblendet. */
     /* Klickentwurf Modul-Aktienseiten (Owner 17.11.2026): Aktienseiten (Quant #/aktie/<T>, Elliott-Bild) haben keine Reiter;

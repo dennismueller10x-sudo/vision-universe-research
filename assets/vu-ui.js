@@ -311,7 +311,7 @@
   /** C20 Suche mit Atlas-Knopf. */
   function search(o) {
     var x = o || {};
-    return '<a class="vu-find" href="' + esc(x.href || "/discover/#/suche") + '">' + glyph("search", 18) + "<span>" + esc(x.placeholder || "Aktie, Thema oder Frage …") + '</span><i aria-hidden="true">' + glyph("spark", 18) + "</i></a>";
+    return '<a class="vu-find" href="' + esc(x.href || "/markt/#/suche") + '">' + glyph("search", 18) + "<span>" + esc(x.placeholder || "Aktie, Thema oder Frage …") + '</span><i aria-hidden="true">' + glyph("spark", 18) + "</i></a>";
   }
 
   /* ------------------------------------------------------------- App-Konzept 2 (Owner-Freigabe 14.11.2026)
