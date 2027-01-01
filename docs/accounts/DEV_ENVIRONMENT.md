@@ -85,16 +85,14 @@ geschwärzt, weil Actions-Protokolle öffentlich sind) bzw. lokal `node scripts/
    die Versuche zurück und sendet sofort. Ist die Adresse nachweislich unzustellbar, `drop` mit Begründung; Bearbeiter und Grund werden
    festgehalten, der Vorgang zählt nicht mehr als offen. Die Kündigung selbst bleibt davon unberührt wirksam.
 
-## Teil 4 – Kündigungslink im Footer
+## Teil 4 – Kündigungslink
 
-Die Startseite hat den einzigen Footer mit Rechtslinks. In der bestehenden Spalte „Rechtliches“ erscheint „Verträge hier kündigen“
-(`/konto/kuendigen/`) als letzter Eintrag – gleiche Schrift, keine neue Spalte, Menü unverändert. Schalter ist allein der Endpunkt in
-`konto/config.js` (`scripts/home/cancel-link.mjs`); solange er leer ist, bleibt `/index.html` Byte für Byte gleich. Alle Kontoseiten
-tragen den Link bereits.
+Die Startseite hat seit 01.01.2027 keinen Fußbereich mehr (Owner: „1:1 aussehen wie in der App“). „Verträge hier kündigen“
+(`/konto/kuendigen/`, ohne Anmeldung) steht auf jeder Kontoseite, auch auf der Anmeldung einen Tipp hinter dem Start, und unter `/preise/`.
 
 Rechtliche Einschätzung (von der Rechtsberatung zu bestätigen): § 312k Abs. 2 BGB verlangt eine ständig verfügbare, unmittelbar und leicht
 zugängliche Schaltfläche. Ein Footer-Link auf jeder Seite ist verbreitete Praxis. **Restrisiko:** Die Produktwelten (Quant, Discover …)
-haben keinen Footer; dort ist der Link nur über die Startseite erreichbar. Falls die Rechtsberatung den Link auf *jeder* Seite verlangt:
+und die Startseite haben keinen Footer; dort führt der Weg über Konto oder Preise. Vor dem öffentlichen Verkauf mit der Rechtsberatung klären. Falls die Rechtsberatung den Link auf *jeder* Seite verlangt:
 eine Zeile im Fuß der globalen Shell (eigener Shell-PR mit Shell-QA, Menü bleibt unverändert).
 
 ## Was ausdrücklich aus bleibt

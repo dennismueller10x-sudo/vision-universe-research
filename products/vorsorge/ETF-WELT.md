@@ -31,9 +31,10 @@ Fidelity), ohne jeden Abruf dort. `teil`: Vanguards FTSE-Regionen als Ausschnitt
 auf denselben oder einen fast gleichen Index. `us`: US-Schwesterfonds laut SEC N-PORT (`vorsorge/data/holdings`, höchstens 300 Tage alt, die 100 größten
 Positionen), ohne Quant-Wert und KGV, auf der Seite als „US-Vergleichsfonds“. `mix`: Vanguard LifeStrategy 20 bis 80 aus
 seinen Bausteinen (Anteile laut Fondsseite 2026, feste Tabelle `MIX`; einmal im Jahr prüfen), jeder Baustein über einen anderen ETF. Vanguard ESG Global
-All Cap aus den US-Fonds ESGV und VSGX; den USA-Anteil liefert der Vergleich mit VT. Bewusst offen: Vanguard FTSE All-World High Dividend Yield
-(VYM und VYMI zusammen ergäben 56 % USA mit Broadcom an der Spitze, der Fonds hat rund 41 %), WisdomTree Artificial Intelligence und Global Quality
-Dividend Growth, Fidelity Quality Income (andere Indizes als die US-Fonds). Jede Liste trägt ihren Hinweis in `htext`. Nur eindeutige Paare; eine
+All Cap aus den US-Fonds ESGV und VSGX; den USA-Anteil liefert der Vergleich mit VT. `top`: Vanguard FTSE All-World High Dividend Yield,
+WisdomTree Artificial Intelligence und Global Quality Dividend Growth, Fidelity Global und US Quality Income zeigen ihre eigenen 25 größten Positionen, einzeln
+nachgeschlagen (`recherche/etf-toplisten.json`), ohne Quant-Wert, Länder und Branchen; US-Fonds taugen dort nicht als Ersatz (andere Indizes). Aktuell hält sie die
+[Wochenprüfung](WOCHENPRUEFUNG.md), nach 75 Tagen ohne neuen Stand verschwinden sie. Jede Liste trägt ihren Hinweis in `htext`. Nur eindeutige Paare; eine
 eigene Liste des Anbieters geht immer vor. Die SEC-Meldungen
 frischt `research.yml` (`vorsorge-etf`, Job `nport`) am 20. Januar, April, Juli und Oktober auf (`core/registry/schedule.json`).
 
