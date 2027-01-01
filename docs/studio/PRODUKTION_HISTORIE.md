@@ -21,6 +21,10 @@ Stand 2026-10-22. Damit eine neue Sitzung nicht bei null beginnt.
 | „KI-Beben 2027“, Story mit Link-Platz (26.12.2026) | an den Owner geliefert | 9 s mit Musik und Standbild, Vorlage `report-story`, ohne Kosten |
 | „KI-Beben 2027“, Serie in 3 Teilen (26.12.2026) | zurückgestellt zugunsten des Hauptvideos, nichts veröffentlicht | 52 bis 57 s, Vorlage `ki-beben-serie`. Hooks: „+89 %. In nur fünf Wochen. Und genau jetzt warnt ein Top-Investor“, „99 von 100 Menschen fallen gerade zurück“, „9.800 Cyber-Vorfälle im Jahr“. Der Report blättert sich als Heft mit echten Seiten auf, Schluss „komplett kostenlos auf visionuniverse.de“. Owner zur stummen Vorschau: stärkerer Ablauf mit Fachinfo, damit die Leute dranbleiben; Text daraufhin mit offener Frage im Hook, Wendung in der Mitte und eigenem Prüf-Nutzen neu geschrieben. Stimme Helmut, drei Aufnahmen |
 
+| 2027 und dein Geld (`reel_2027`) | fertig, Owner postet selbst | Kosten, Medianlohn, AV-Depot, Screener. Lehren: Handy im Pro-Max-Format (Playwright `iPhone 15 Pro Max`, 440 × 800), App-Teil nie lange statisch, Cover immer aus dem letzten Cover-Raster |
+| AV-Depot Teil 1 (`reel_avd1`) | fertig, Owner: „passt direkt im ersten Anlauf“ | Zulage-Erklärvideo, Hook mit 540 € im ersten Bild |
+| AV-Depot Teil 2 (`reel_avd2`) v4 | fertig, 73,7 s | „1,2 Mio. € oder 14.000 €, der Unterschied ist dein Alter“. 8,9 % = MSCI World brutto USD seit 1987 (Factsheet), mit zweiter Methode geprüft. Lehren: „MSCI“ Buchstabe für Buchstabe klingt unnatürlich, gesprochen wird „Weltindex“; „ETF“ als `{E-T-Eff|ETF}` und bei Bedarf einzeln mit `atempo 1.55` beschleunigen; App-Teil als Rundgang (Verlauf, Max, Positionen, Quant, Kosten, Fähig, Vergleich) |
+| Tesla Optimus Gen 3 (`reel_tsla`) v3 | fertig, 73 s | Bildmaterial nur aus dem offiziellen Tesla-Video. Hook nach vier Runden: „Die neueste Version von Teslas Roboter Optimus wird alles verändern.“ Owner: Hook muss Instagram allgemein erreichen (kein Model S/X, keine Insider-Begriffe). Kein Vergleich mit Figure (Owner: Figure ist nicht weiter). „Die Börse wacht auf“ nicht mit einer Produktvorstellung mischen, nur Börsengänge zeigen. Das Tesla-Video enthält einen Rückblick mit alten Aufnahmen (weiß-schwarzer Gen-2-Roboter am Hang, goldene Version im Büro): vor dem Schnitt Originalton mitlesen und alte Szenen nur für „früher“ nutzen |
 Die Videodateien liegen nicht im Repo. Die Vorlagen und Skripte liegen in `studio/reels/`.
 
 ## Entscheidungen des Owners (Auswahl)
@@ -62,6 +66,8 @@ Die Videodateien liegen nicht im Repo. Die Vorlagen und Skripte liegen in `studi
 | HeyGen-Guthaben 0 beim neuen Text | vorher `GET /v3/users/me` prüfen, Owner lädt auf |
 | Bull- und Basisfall-Zahlen im selben Reel | Chips „BULL CASE" oder „BASISFALL" und Zahlen aus derselben Spalte |
 | Apify-Suche (Search-Scraper) Timeouts | Hashtag- und Profil-Scraper nutzen |
+| Hintergrund läuft dem Ton davon (je Schnitt wenige Frames zu lang, nach 20 Schnitten etwa 0,5 s) | Stücke framegenau schneiden: `-frames:v` = round(Ende × 30) − round(Start × 30) |
+| Falsches Wort in einer guten Aufnahme (z. B. „Nasdaq“) oder ein Satz soll raus | nur den Satz neu sprechen, mit gleichem `tighten`-Faktor einsetzen, Wortzeiten verschieben, `timing.json` neu bauen (unter 0,01 USD) |
 | BMF-Seiten 503 | Bundestag, Bundesrat, BGBl., Bundesregierung als Quelle |
 | Bundesrat-Datum widersprüchlich (24.04. oder 08.05.) | bundesrat.de: 08.05.2026 |
 | Verlorene Shell-Sitzung durch `pkill -f` | keine pkill-Befehle mit Mustern, die den eigenen Prozess treffen |
