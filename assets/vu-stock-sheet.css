@@ -105,3 +105,6 @@
 /* Verlauf außerhalb der Hauptsitzung unter dem 1T-Chart: gemeinsamer Teil aus core/extended-quote.js#mountPart
    (Grundstil dort); hier nur die Farben der Aktienseite. */
 .vsk-ext{--vu-ext-rand:var(--k-ol,rgba(255,255,255,.28));--vu-ext-up:var(--k-lc,#c8f531);color:var(--k-ink,#f4f5f1)}
+/* Breite Schriftzüge und weiße Logos (assets/vu-stock-sheet.js#logo): gleich hohe, breitere Kachel; dunkle Kachel für weiße Logos. */
+.vsk .k-lg.k-lg--w.k-lg--w,.ak .k-lg.k-lg--w.k-lg--w{aspect-ratio:var(--lw);width:auto}
+.vsk .k-lg.k-lg--dark,.ak .k-lg.k-lg--dark,.vsk .k-lg.k-lg--dark img,.ak .k-lg.k-lg--dark img{background:#16181d}
