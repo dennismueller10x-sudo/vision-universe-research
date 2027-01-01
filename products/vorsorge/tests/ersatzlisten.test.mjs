@@ -1,8 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { ersatzFuer, ersatzText, ausschnitt, nportListe, ladeNport, mische, mischeUs, MIX } from "../producer/ersatzlisten.mjs";
+import { ersatzFuer, ersatzText, ausschnitt, nportListe, ladeNport, ladeToplisten, TOP_TAGE, mische, mischeUs, MIX } from "../producer/ersatzlisten.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "../../..");
 const key = (n, i = "X") => { const e = ersatzFuer(i, n); return e && e.art + ":" + e.key; };
@@ -15,8 +16,7 @@ test("EL-1 nur eindeutige Paare", () => {
   assert.equal(key("Vanguard FTSE Global All-Cap UCITS ETF"), "us:VT");
   assert.equal(key("WisdomTree Cloud Computing UCITS ETF - USD Acc"), "us:WCLD");
   assert.equal(key("VANGUARD FUNDS PLC (USD) Distributing", "IE00B95PGT31"), "teil:japan");
-  for (const n of ["Vanguard FTSE Developed Europe Small-Cap UCITS ETF", "Vanguard FTSE Global Small-Cap UCITS ETF", "WisdomTree Artificial Intelligence UCITS ETF", "WisdomTree Global Quality Dividend Growth UCITS ETF",
-    "Fidelity US Quality Income UCITS ETF", "ARK Artificial Intelligence & Robotics UCITS ETF", "Vanguard FTSE All-World High Dividend Yield UCITS ETF", "iShares Core S&P 500 UCITS ETF", null]) assert.equal(key(n), null, n);
+  for (const n of ["Vanguard FTSE Developed Europe Small-Cap UCITS ETF", "Vanguard FTSE Global Small-Cap UCITS ETF", "ARK Artificial Intelligence & Robotics UCITS ETF", "WisdomTree Global Quality Growth UCITS ETF", "iShares Core S&P 500 UCITS ETF", null]) assert.equal(key(n), null, n);
 });
 
 test("EL-2 Ausschnitt: nur die Laender der Region, auf 100 %", () => {
@@ -60,4 +60,22 @@ test("EL-6 ESG Global All Cap: USA-Anteil aus dem Welt-Fonds", () => {
   const echt = ladeNport(join(ROOT, "vorsorge/data/holdings"), (x) => x)["ESGV+VSGX"];
   assert.ok(echt.usAnteil > 55 && echt.usAnteil < 72, String(echt.usAnteil));
   assert.match(ersatzText({ art: "us", key: "ESGV+VSGX" }, echt), /ESGV.*VSGX.*SEC/);
+});
+
+const TOPDATEI = join(ROOT, "products/vorsorge/producer/recherche/etf-toplisten.json");
+test("EL-7 Toplisten: jeder Eintrag gueltig, mit Quelle und Stand, und einem ETF zugeordnet", () => {
+  const roh = JSON.parse(readFileSync(TOPDATEI, "utf8")).fonds, l = ladeToplisten(TOPDATEI, Object.values(roh).map((f) => f.stand).sort()[0]);
+  assert.deepEqual(Object.keys(l).sort(), Object.keys(roh).sort());
+  for (const [k, f] of Object.entries(roh)) {
+    assert.match(f.quelle, /^https:/, k); assert.ok(f.geprueft >= f.stand, k);
+    assert.equal(key(f.fonds + " UCITS ETF"), "top:" + k);
+    assert.equal(new Set(f.positionen.map((p) => p[0])).size, f.positionen.length, k + ": doppelte Position");
+    assert.deepEqual(l[k].la, [], "aus 25 Positionen keine Laenderverteilung ableiten");
+    assert.match(ersatzText({ art: "top", key: k }, l[k]), new RegExp(`die ${f.positionen.length} größten Positionen laut .*Stand \\d\\d\\.\\d\\d\\.\\d{4}`));
+  }
+});
+test("EL-8 Toplisten: zu alt wird nicht mehr gezeigt", () => {
+  const spaet = new Date(Date.now() + (TOP_TAGE + 400) * 864e5).toISOString().slice(0, 10);
+  assert.deepEqual(ladeToplisten(TOPDATEI, spaet), {});
+  assert.deepEqual(ladeToplisten("/gibt/es/nicht.json", "2027-01-01"), {});
 });
