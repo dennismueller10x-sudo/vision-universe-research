@@ -137,6 +137,7 @@ Auftrag des Owners: mehrere Aktien, mehrere Kennzahlen und den Aktienkurs in ein
 - **Zeitachse nach Kalender:** Ein Geschäftsjahr steht in dem Kalenderjahr, in dem seine Mitte liegt (NVIDIA GJ 2026 bis 25.01.2026 und Broadcom GJ 2025 bis 02.11.2025 gehören zu 2025). Der heutige Firmenvergleich paart nach GJ-Nummer und stellt damit Zeiträume nebeneinander, die bis zu elf Monate auseinanderliegen. Bewertung steht am Kursdatum nach dem Jahresbericht.
 - **Kurs:** Wochenreihe `discover-series-long`. Eine Firma in Dollar, mehrere als Index ab dem ersten gemeinsamen Datum; eigene Skala rechts mit Hinweis.
 - **Farbe = Firma** (bleibt beim Entfernen anderer), Form = Art der Zahl. Keine neue Kennzahlenrechnung: alle Werte unverändert aus `catalog.js#seriesOf`.
+- **Optik (zweiter Entwurf, 01.01.2027):** Aufbau wie das Charting von Fiscal.ai, Gestaltung nach `assets/vu-ui.css`: zwei Suchfelder, je Kennzahl eine Zeile mit Symbolen (Linie, Balken, gestapelt, Kurs dahinter, Werte), Zeitregler mit zwei Griffen, kräftige Balken mit Werten, Endwert-Schilder rechts, gespeicherte Charts als Reiter. Mit Kurs nehmen Balken die unteren zwei Drittel ein. Gestapelt nur ohne negative Werte; die Summe steht nur, wenn alle Firmen einen Wert haben.
 - **Stufen:** 1. Ansicht mit Vorlagen und Link (vorhandene Daten genügen). 2. „Meine Charts“ im Konto, Bild-Download, Reports. 3. mehr als 8 Quartale, fortlaufendes KGV, Europa, Index als Vergleichslinie (braucht erweiterte Datenläufe).
 - **Offen (Owner):** frei oder Pro. Vorschlag: frei, Speichern mit kostenlosem Konto.
 
