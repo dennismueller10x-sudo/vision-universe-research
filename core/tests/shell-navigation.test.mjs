@@ -117,7 +117,7 @@ test('Insights and Portfolios carry the dock: News leads to a page with the glob
 test('product tabs: former dock places first, then the remaining entries of the menu group, each destination once', () => {
   const labels = id => Array.from(tabEntries(PRODUCTS.find(p => p.id === id)), e => e.label);
   assert.deepEqual(labels('discover'), ['Discover','Swipen','Themen','Strategien','Suchen','Märkte','Watchlist','Alle Reihen']);
-  assert.deepEqual(labels('quant'), ['Quant','Screener','Anlagestile','Aktien','Meldungen','Rangliste','Forschung','Methodik','Technische Lagen','Fundamentaldaten']);
+  assert.deepEqual(labels('quant'), ['Quant','Screener','Anlagestile','Aktien','Strategie-Labor','Meldungen','Rangliste','Forschung','Methodik','Technische Lagen','Fundamentaldaten']);
   assert.deepEqual(labels('technical'), ['Technical','Screener','Chart','Muster','Ideen','Vorlagen','Gespeichert','Lernen']);
   assert.deepEqual(labels('fundamental'), ['Fundamental','Ranglisten','Branchen','Methodik','Suchen']);
   assert.deepEqual(labels('supertrader'), ['Supertrader','Methoden','Treffer','Forschung','Quellen']);
@@ -147,6 +147,7 @@ test('the active tab is the tab of the current page: a tab from the menu group w
   // Leistenplaetze: product.active wie bisher
   assert.equal(active('quant', '/quant/'), 'Quant');
   assert.equal(active('quant', '/quant/#/screener/profi'), 'Screener');
+  assert.equal(active('quant', '/quant/labor/'), 'Strategie-Labor');
   assert.equal(active('quant', '/quant/#/aktie/AAPL/technik'), 'Aktien');
   assert.equal(active('discover', '/discover/#/thema/ki'), 'Themen');
   assert.equal(active('discover', '/discover/#/s/US_REAL/NVDA'), null, 'Aktienseite: kein Reiter aktiv, wie bisher kein Leistenplatz');
