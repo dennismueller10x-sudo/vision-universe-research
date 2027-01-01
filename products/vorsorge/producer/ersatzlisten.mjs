@@ -35,6 +35,7 @@ const NAMEN = [
   [V + "FTSE 250\\b", ucits("IE00B00FV128")], [V + "FTSE GLOBAL ALL-CAP", us("VT", true)],
   [V + "RUSSELL 1000 (US )?GROWTH", ucits("IE0005E8B9S4")], [V + "RUSSELL 1000 (US )?VALUE", ucits("IE0002EKOXU6")],
   [V + "RUSSELL 2000 US SMALL", ucits("IE00BJ38QD84")], [V + "RUSSELL MID-CAP", us("IWR", true)],
+  [V + "USD TREASURY BOND", ucits("IE00BF2GFH28", false)],
   [V + "US TREASURY 0-1", ucits("IE00BGR7L912", false)], [V + "US TREASURY 1-3", ucits("IE00BF2FNG46", false)],
   [V + "US TREASURY 3-7", ucits("IE00BF2FNQ44", false)], [V + "US TREASURY 7-10", ucits("IE00BF2FN646", false)],
   [V + "U\\.?K\\.? GILT", ucits("IE00B3W74078")], [V + "GLOBAL AGGREGATE BOND", ucits("IE00B3F81409", false)],

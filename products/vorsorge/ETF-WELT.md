@@ -30,7 +30,8 @@ Häuser ohne offene Datei (u. a. Allianz, UniActive, Columbia Threadneedle, Nord
 Fidelity), ohne jeden Abruf dort. `teil`: Vanguards FTSE-Regionen als Ausschnitt der vollen Liste des iShares FTSE All-World. `ucits`: ein anderer ETF
 auf denselben oder einen fast gleichen Index. `us`: US-Schwesterfonds laut SEC N-PORT (`vorsorge/data/holdings`, höchstens 300 Tage alt, die 100 größten
 Positionen), ohne Quant-Wert und KGV, auf der Seite als „US-Vergleichsfonds“. Jede Liste trägt ihren Hinweis in `htext`. Nur eindeutige Paare; eine
-eigene Liste des Anbieters geht immer vor.
+eigene Liste des Anbieters geht immer vor. Die SEC-Meldungen
+frischt `research.yml` (`vorsorge-etf`, Job `nport`) am 20. Januar, April, Juli und Oktober auf (`core/registry/schedule.json`).
 
 **ESMA-Ausfall (31.12.2026)**: Antwortet das Register nicht, versucht der Lauf es dreimal und nimmt dann das Verzeichnis des letzten
 erfolgreichen Laufs, höchstens 16 Tage alt. So fallen die Tageskurse nicht mit aus; neue ETFs kommen mit dem nächsten ESMA-Abruf dazu.
