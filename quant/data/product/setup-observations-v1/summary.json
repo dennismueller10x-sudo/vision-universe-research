@@ -3,7 +3,7 @@
  "engineVersion": "vu-setup-1.0.0",
  "mappingVersion": "setup-mapping-1.0.0",
  "methodologyVersion": "setup-state-v1.0.0",
- "generatedAt": "2027-01-01T08:21:06.000Z",
+ "generatedAt": "2027-01-01T20:37:47.000Z",
  "asOf": "2026-12-31",
  "approval": {
   "state": "APPROVED",
@@ -323,12 +323,12 @@
    "predicateHash": null
   }
  ],
- "universe": 5300,
- "observed": 5300,
+ "universe": 5298,
+ "observed": 5298,
  "unavailable": 0,
  "stateCounts": {
   "NO_SETUP": 4468,
-  "WATCH": 410,
+  "WATCH": 408,
   "SETUP_FORMING": 416,
   "CONFIRMED": 6,
   "ACTIVE": 0,
@@ -339,7 +339,7 @@
  "ruleCounts": {
   "setup.forming.complete-setup-awaiting-trigger": 416,
   "setup.none.fallback": 4468,
-  "setup.watch.bullish-trend": 316,
+  "setup.watch.bullish-trend": 314,
   "setup.watch.confirmed-structure-near-high": 94,
   "setup.confirmed.structure-trend-volume": 6
  },
@@ -432,7 +432,7 @@
  "inputs": {
   "technical": {
    "artifact": "technical-product-artifact-1.0.0",
-   "instruments": 5300
+   "instruments": 5298
   }
  },
  "shards": [
@@ -1063,9 +1063,20 @@
   "ZY",
   "Z_"
  ],
- "observationDrift": null,
+ "observationDrift": {
+  "asOf": "2026-12-31",
+  "publishedHash": "2cb9fc9a25f86df44d35119b46ec59c4",
+  "recomputedHash": "fa4f7438069462231a3c5b9f1f3374d6",
+  "rowsPublished": 5168,
+  "rowsToday": 5167,
+  "rowsAdded": 0,
+  "rowsChanged": 1,
+  "addedOnly": false,
+  "columnsDiffer": false,
+  "note": "Die veroeffentlichte Beobachtung bleibt unveraendert. Sie wurde an diesem Stichtag veroeffentlicht und wird nicht durch eine heutige Neuberechnung ersetzt - auch nicht durch eine, die nur Zeilen hinzufuegen wuerde."
+ },
  "staleBundles": {
-  "count": 132,
+  "count": 131,
   "cutoff": "2026-12-31",
   "rule": "Bundles mit dataCutoff vor dem Stichtag gehen nicht in die Beobachtung dieses Stichtags ein.",
   "byDataCutoff": {
@@ -1085,7 +1096,7 @@
    "2026-10-02": 2,
    "2026-12-10": 2,
    "2026-12-28": 2,
-   "2026-12-11": 3,
+   "2026-12-11": 2,
    "2026-11-19": 1,
    "2026-10-26": 1,
    "2026-12-09": 1,

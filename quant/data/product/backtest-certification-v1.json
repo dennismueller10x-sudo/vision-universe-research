@@ -1,6 +1,6 @@
 {
  "schemaVersion": "backtest-certification-1.0.0",
- "generatedAt": "2027-01-01T08:39:07.760Z",
+ "generatedAt": "2027-01-01T21:07:56.309Z",
  "asOf": "2027-01-01",
  "methodology": "backtest-certification-1.1.0",
  "kinds": [
@@ -253,7 +253,7 @@
        "label": "Stichprobe",
        "category": "QUALITY",
        "state": "PASS",
-       "value": "87103 Fälle mit 6-Monats-Ergebnis aus 4841 Titeln",
+       "value": "87061 Fälle mit 6-Monats-Ergebnis aus 4840 Titeln",
        "required": null,
        "reason": null
       },
@@ -334,7 +334,7 @@
        "label": "Unabhängigkeit der Fälle",
        "category": "QUALITY",
        "state": "PASS",
-       "value": "1850 Wochen, 142 Quartale, effektiv ≈ 21121 unabhängige Fälle",
+       "value": "1850 Wochen, 142 Quartale, effektiv ≈ 21184 unabhängige Fälle",
        "required": null,
        "reason": null
       },
@@ -361,7 +361,7 @@
        "label": "Vorteil gegenüber der Base Rate im Testzeitraum",
        "category": "QUALITY",
        "state": "PASS",
-       "value": "Δ -0.0137",
+       "value": "Δ -0.0136",
        "required": null,
        "reason": null
       }
@@ -393,24 +393,24 @@
       }
      ],
      "sample": {
-      "n": 87103,
-      "titles": 4841
+      "n": 87061,
+      "titles": 4840
      },
      "independence": {
-      "uniqueTitles": 4841,
+      "uniqueTitles": 4840,
       "uniquePeriods": 1850,
       "independentClusters": 142,
       "clusterUnit": "Quartal",
-      "effectiveN": 21121,
-      "designEffect": 4.12
+      "effectiveN": 21184,
+      "designEffect": 4.11
      },
      "returnType": "TOTAL_RETURN",
      "baseRate": {
       "positiveShare": 0.554,
-      "base": 0.5677,
-      "delta": -0.0137,
+      "base": 0.5676,
+      "delta": -0.0136,
       "ci": [
-       -0.0199,
+       -0.0198,
        -0.0074
       ]
      }
@@ -441,7 +441,7 @@
        "label": "Stichprobe",
        "category": "QUALITY",
        "state": "PASS",
-       "value": "86901 Fälle mit 6-Monats-Ergebnis aus 4842 Titeln",
+       "value": "86861 Fälle mit 6-Monats-Ergebnis aus 4841 Titeln",
        "required": null,
        "reason": null
       },
@@ -522,7 +522,7 @@
        "label": "Unabhängigkeit der Fälle",
        "category": "QUALITY",
        "state": "PASS",
-       "value": "1851 Wochen, 142 Quartale, effektiv ≈ 25959 unabhängige Fälle",
+       "value": "1851 Wochen, 142 Quartale, effektiv ≈ 26002 unabhängige Fälle",
        "required": null,
        "reason": null
       },
@@ -602,16 +602,16 @@
       }
      ],
      "sample": {
-      "n": 86901,
-      "titles": 4842
+      "n": 86861,
+      "titles": 4841
      },
      "independence": {
-      "uniqueTitles": 4842,
+      "uniqueTitles": 4841,
       "uniquePeriods": 1851,
       "independentClusters": 142,
       "clusterUnit": "Quartal",
-      "effectiveN": 25959,
-      "designEffect": 3.35
+      "effectiveN": 26002,
+      "designEffect": 3.34
      },
      "returnType": "TOTAL_RETURN",
      "baseRate": {
@@ -650,7 +650,7 @@
        "label": "Stichprobe",
        "category": "QUALITY",
        "state": "PASS",
-       "value": "84448 Fälle mit 6-Monats-Ergebnis aus 4816 Titeln",
+       "value": "84411 Fälle mit 6-Monats-Ergebnis aus 4815 Titeln",
        "required": null,
        "reason": null
       },
@@ -731,7 +731,7 @@
        "label": "Unabhängigkeit der Fälle",
        "category": "QUALITY",
        "state": "PASS",
-       "value": "1850 Wochen, 142 Quartale, effektiv ≈ 27941 unabhängige Fälle",
+       "value": "1850 Wochen, 142 Quartale, effektiv ≈ 27948 unabhängige Fälle",
        "required": null,
        "reason": null
       },
@@ -758,7 +758,7 @@
        "label": "Vorteil gegenüber der Base Rate im Testzeitraum",
        "category": "QUALITY",
        "state": "FAIL",
-       "value": "Δ -0.0117",
+       "value": "Δ -0.0118",
        "required": null,
        "reason": "EDGE_NOT_CONFIRMED_OUT_OF_SAMPLE"
       }
@@ -792,27 +792,27 @@
        "id": "edgeOutOfSample",
        "category": "QUALITY",
        "reason": "EDGE_NOT_CONFIRMED_OUT_OF_SAMPLE",
-       "value": "Δ -0.0117",
+       "value": "Δ -0.0118",
        "required": null
       }
      ],
      "sample": {
-      "n": 84448,
-      "titles": 4816
+      "n": 84411,
+      "titles": 4815
      },
      "independence": {
-      "uniqueTitles": 4816,
+      "uniqueTitles": 4815,
       "uniquePeriods": 1850,
       "independentClusters": 142,
       "clusterUnit": "Quartal",
-      "effectiveN": 27941,
+      "effectiveN": 27948,
       "designEffect": 3.02
      },
      "returnType": "TOTAL_RETURN",
      "baseRate": {
       "positiveShare": 0.5574,
-      "base": 0.5691,
-      "delta": -0.0117,
+      "base": 0.5692,
+      "delta": -0.0118,
       "ci": [
        -0.0172,
        -0.0063
@@ -845,223 +845,7 @@
        "label": "Stichprobe",
        "category": "QUALITY",
        "state": "PASS",
-       "value": "83978 Fälle mit 6-Monats-Ergebnis aus 4809 Titeln",
-       "required": null,
-       "reason": null
-      },
-      {
-       "id": "oos",
-       "label": "Prüfung außerhalb des Lernzeitraums",
-       "category": "QUALITY",
-       "state": "FAIL",
-       "value": null,
-       "required": null,
-       "reason": "OOS_DIRECTION_NOT_CONFIRMED"
-      },
-      {
-       "id": "walkForward",
-       "label": "Walk-Forward",
-       "category": "QUALITY",
-       "state": "FAIL",
-       "value": "2 von 4 Folds in derselben Richtung",
-       "required": null,
-       "reason": "FOLDS_DISAGREE"
-      },
-      {
-       "id": "survivorship",
-       "label": "Überlebende-Kontrolle",
-       "category": "STRUCTURAL",
-       "state": "FAIL",
-       "value": "Hauptstudie: nur heute gelistete Titel. 3090 delistete Listings ab 2016 gehen in die Sensitivitätsrechnung ein, nicht in dieses Ergebnis.",
-       "required": null,
-       "reason": "MAIN_STUDY_SURVIVORS_ONLY"
-      },
-      {
-       "id": "returnBasis",
-       "label": "Gesamtrendite (inkl. Dividenden)",
-       "category": "STRUCTURAL",
-       "state": "PASS",
-       "value": "Gesamtrendite (canonical-total-return-1.0.0, weekly-total-return-1.0.0)",
-       "required": null,
-       "reason": null
-      },
-      {
-       "id": "costs",
-       "label": "Kosten",
-       "category": "QUALITY",
-       "state": "PASS",
-       "value": "BASE 30 bps je Runde; LOW 10, HIGH 60 gemessen",
-       "required": null,
-       "reason": null
-      },
-      {
-       "id": "slippage",
-       "label": "Ausführungsabschlag",
-       "category": "QUALITY",
-       "state": "PASS",
-       "value": "10 bps je Runde (in BASE enthalten)",
-       "required": null,
-       "reason": null
-      },
-      {
-       "id": "benchmark",
-       "label": "Vergleich mit Markt und Index",
-       "category": "QUALITY",
-       "state": "PASS",
-       "value": "Base Rate derselben Woche und SPY über dasselbe Fenster, beide passiv",
-       "required": null,
-       "reason": null
-      },
-      {
-       "id": "regimeDiversity",
-       "label": "Verschiedene Marktphasen",
-       "category": "QUALITY",
-       "state": "FAIL",
-       "value": "Die Regime-Historie der Market-Regime-Engine ist nicht zertifiziert; keine eigene Ersatz-Einteilung",
-       "required": null,
-       "reason": "REGIME_HISTORY_NOT_CERTIFIED"
-      },
-      {
-       "id": "independence",
-       "label": "Unabhängigkeit der Fälle",
-       "category": "QUALITY",
-       "state": "PASS",
-       "value": "1849 Wochen, 142 Quartale, effektiv ≈ 27942 unabhängige Fälle",
-       "required": null,
-       "reason": null
-      },
-      {
-       "id": "parameterStability",
-       "label": "Parameter-Stabilität",
-       "category": "QUALITY",
-       "state": "FAIL",
-       "value": "36 Wochen, 44 Wochen, Verzug 0, Verzug 1, Verzug 2: gleiche Richtung nein",
-       "required": null,
-       "reason": "NEIGHBOURS_DISAGREE"
-      },
-      {
-       "id": "completeness",
-       "label": "Vollständigkeit",
-       "category": "QUALITY",
-       "state": "PASS",
-       "value": "0.998 der abgeschlossenen Fälle mit allen vier Zeiträumen",
-       "required": null,
-       "reason": null
-      },
-      {
-       "id": "edgeOutOfSample",
-       "label": "Vorteil gegenüber der Base Rate im Testzeitraum",
-       "category": "QUALITY",
-       "state": "FAIL",
-       "value": "Δ -0.0014",
-       "required": null,
-       "reason": "EDGE_NOT_CONFIRMED_OUT_OF_SAMPLE"
-      }
-     ],
-     "trust": "LIMITED",
-     "published": true,
-     "ownerApproval": {
-      "required": false,
-      "given": false
-     },
-     "minimumTrust": "USABLE",
-     "status": "LIMITED",
-     "readiness": "NOT_READY",
-     "reason": "MAIN_STUDY_SURVIVORS_ONLY",
-     "blockers": [
-      {
-       "id": "survivorship",
-       "category": "STRUCTURAL",
-       "reason": "MAIN_STUDY_SURVIVORS_ONLY",
-       "value": "Hauptstudie: nur heute gelistete Titel. 3090 delistete Listings ab 2016 gehen in die Sensitivitätsrechnung ein, nicht in dieses Ergebnis.",
-       "required": null
-      },
-      {
-       "id": "oos",
-       "category": "QUALITY",
-       "reason": "OOS_DIRECTION_NOT_CONFIRMED",
-       "value": null,
-       "required": null
-      },
-      {
-       "id": "walkForward",
-       "category": "QUALITY",
-       "reason": "FOLDS_DISAGREE",
-       "value": "2 von 4 Folds in derselben Richtung",
-       "required": null
-      },
-      {
-       "id": "regimeDiversity",
-       "category": "QUALITY",
-       "reason": "REGIME_HISTORY_NOT_CERTIFIED",
-       "value": "Die Regime-Historie der Market-Regime-Engine ist nicht zertifiziert; keine eigene Ersatz-Einteilung",
-       "required": null
-      },
-      {
-       "id": "parameterStability",
-       "category": "QUALITY",
-       "reason": "NEIGHBOURS_DISAGREE",
-       "value": "36 Wochen, 44 Wochen, Verzug 0, Verzug 1, Verzug 2: gleiche Richtung nein",
-       "required": null
-      },
-      {
-       "id": "edgeOutOfSample",
-       "category": "QUALITY",
-       "reason": "EDGE_NOT_CONFIRMED_OUT_OF_SAMPLE",
-       "value": "Δ -0.0014",
-       "required": null
-      }
-     ],
-     "sample": {
-      "n": 83978,
-      "titles": 4809
-     },
-     "independence": {
-      "uniqueTitles": 4809,
-      "uniquePeriods": 1849,
-      "independentClusters": 142,
-      "clusterUnit": "Quartal",
-      "effectiveN": 27942,
-      "designEffect": 3.01
-     },
-     "returnType": "TOTAL_RETURN",
-     "baseRate": {
-      "positiveShare": 0.5672,
-      "base": 0.5686,
-      "delta": -0.0014,
-      "ci": [
-       -0.0069,
-       0.004
-      ]
-     }
-    },
-    {
-     "id": "NEW_52W_HIGH",
-     "gates": [
-      {
-       "id": "pit",
-       "label": "Point-in-Time",
-       "category": "HARD",
-       "state": "PASS",
-       "value": "302 Fälle mit abgeschnittener und verfälschter Zukunft geprüft, 0 Abweichungen",
-       "required": null,
-       "reason": null
-      },
-      {
-       "id": "lookahead",
-       "label": "Kein Blick in die Zukunft",
-       "category": "HARD",
-       "state": "PASS",
-       "value": "Einstieg strikt nach der Signalwoche (Schluss der Folgewoche)",
-       "required": null,
-       "reason": null
-      },
-      {
-       "id": "sample",
-       "label": "Stichprobe",
-       "category": "QUALITY",
-       "state": "PASS",
-       "value": "55362 Fälle mit 6-Monats-Ergebnis aus 4614 Titeln",
+       "value": "83942 Fälle mit 6-Monats-Ergebnis aus 4808 Titeln",
        "required": null,
        "reason": null
       },
@@ -1142,7 +926,223 @@
        "label": "Unabhängigkeit der Fälle",
        "category": "QUALITY",
        "state": "PASS",
-       "value": "1844 Wochen, 142 Quartale, effektiv ≈ 11926 unabhängige Fälle",
+       "value": "1849 Wochen, 142 Quartale, effektiv ≈ 28001 unabhängige Fälle",
+       "required": null,
+       "reason": null
+      },
+      {
+       "id": "parameterStability",
+       "label": "Parameter-Stabilität",
+       "category": "QUALITY",
+       "state": "FAIL",
+       "value": "36 Wochen, 44 Wochen, Verzug 0, Verzug 1, Verzug 2: gleiche Richtung nein",
+       "required": null,
+       "reason": "NEIGHBOURS_DISAGREE"
+      },
+      {
+       "id": "completeness",
+       "label": "Vollständigkeit",
+       "category": "QUALITY",
+       "state": "PASS",
+       "value": "0.998 der abgeschlossenen Fälle mit allen vier Zeiträumen",
+       "required": null,
+       "reason": null
+      },
+      {
+       "id": "edgeOutOfSample",
+       "label": "Vorteil gegenüber der Base Rate im Testzeitraum",
+       "category": "QUALITY",
+       "state": "FAIL",
+       "value": "Δ -0.0014",
+       "required": null,
+       "reason": "EDGE_NOT_CONFIRMED_OUT_OF_SAMPLE"
+      }
+     ],
+     "trust": "LIMITED",
+     "published": true,
+     "ownerApproval": {
+      "required": false,
+      "given": false
+     },
+     "minimumTrust": "USABLE",
+     "status": "LIMITED",
+     "readiness": "NOT_READY",
+     "reason": "MAIN_STUDY_SURVIVORS_ONLY",
+     "blockers": [
+      {
+       "id": "survivorship",
+       "category": "STRUCTURAL",
+       "reason": "MAIN_STUDY_SURVIVORS_ONLY",
+       "value": "Hauptstudie: nur heute gelistete Titel. 3090 delistete Listings ab 2016 gehen in die Sensitivitätsrechnung ein, nicht in dieses Ergebnis.",
+       "required": null
+      },
+      {
+       "id": "oos",
+       "category": "QUALITY",
+       "reason": "OOS_DIRECTION_NOT_CONFIRMED",
+       "value": null,
+       "required": null
+      },
+      {
+       "id": "walkForward",
+       "category": "QUALITY",
+       "reason": "FOLDS_DISAGREE",
+       "value": "1 von 4 Folds in derselben Richtung",
+       "required": null
+      },
+      {
+       "id": "regimeDiversity",
+       "category": "QUALITY",
+       "reason": "REGIME_HISTORY_NOT_CERTIFIED",
+       "value": "Die Regime-Historie der Market-Regime-Engine ist nicht zertifiziert; keine eigene Ersatz-Einteilung",
+       "required": null
+      },
+      {
+       "id": "parameterStability",
+       "category": "QUALITY",
+       "reason": "NEIGHBOURS_DISAGREE",
+       "value": "36 Wochen, 44 Wochen, Verzug 0, Verzug 1, Verzug 2: gleiche Richtung nein",
+       "required": null
+      },
+      {
+       "id": "edgeOutOfSample",
+       "category": "QUALITY",
+       "reason": "EDGE_NOT_CONFIRMED_OUT_OF_SAMPLE",
+       "value": "Δ -0.0014",
+       "required": null
+      }
+     ],
+     "sample": {
+      "n": 83942,
+      "titles": 4808
+     },
+     "independence": {
+      "uniqueTitles": 4808,
+      "uniquePeriods": 1849,
+      "independentClusters": 142,
+      "clusterUnit": "Quartal",
+      "effectiveN": 28001,
+      "designEffect": 3
+     },
+     "returnType": "TOTAL_RETURN",
+     "baseRate": {
+      "positiveShare": 0.5672,
+      "base": 0.5686,
+      "delta": -0.0014,
+      "ci": [
+       -0.0068,
+       0.004
+      ]
+     }
+    },
+    {
+     "id": "NEW_52W_HIGH",
+     "gates": [
+      {
+       "id": "pit",
+       "label": "Point-in-Time",
+       "category": "HARD",
+       "state": "PASS",
+       "value": "301 Fälle mit abgeschnittener und verfälschter Zukunft geprüft, 0 Abweichungen",
+       "required": null,
+       "reason": null
+      },
+      {
+       "id": "lookahead",
+       "label": "Kein Blick in die Zukunft",
+       "category": "HARD",
+       "state": "PASS",
+       "value": "Einstieg strikt nach der Signalwoche (Schluss der Folgewoche)",
+       "required": null,
+       "reason": null
+      },
+      {
+       "id": "sample",
+       "label": "Stichprobe",
+       "category": "QUALITY",
+       "state": "PASS",
+       "value": "55336 Fälle mit 6-Monats-Ergebnis aus 4613 Titeln",
+       "required": null,
+       "reason": null
+      },
+      {
+       "id": "oos",
+       "label": "Prüfung außerhalb des Lernzeitraums",
+       "category": "QUALITY",
+       "state": "FAIL",
+       "value": null,
+       "required": null,
+       "reason": "OOS_DIRECTION_NOT_CONFIRMED"
+      },
+      {
+       "id": "walkForward",
+       "label": "Walk-Forward",
+       "category": "QUALITY",
+       "state": "FAIL",
+       "value": "1 von 4 Folds in derselben Richtung",
+       "required": null,
+       "reason": "FOLDS_DISAGREE"
+      },
+      {
+       "id": "survivorship",
+       "label": "Überlebende-Kontrolle",
+       "category": "STRUCTURAL",
+       "state": "FAIL",
+       "value": "Hauptstudie: nur heute gelistete Titel. 3090 delistete Listings ab 2016 gehen in die Sensitivitätsrechnung ein, nicht in dieses Ergebnis.",
+       "required": null,
+       "reason": "MAIN_STUDY_SURVIVORS_ONLY"
+      },
+      {
+       "id": "returnBasis",
+       "label": "Gesamtrendite (inkl. Dividenden)",
+       "category": "STRUCTURAL",
+       "state": "PASS",
+       "value": "Gesamtrendite (canonical-total-return-1.0.0, weekly-total-return-1.0.0)",
+       "required": null,
+       "reason": null
+      },
+      {
+       "id": "costs",
+       "label": "Kosten",
+       "category": "QUALITY",
+       "state": "PASS",
+       "value": "BASE 30 bps je Runde; LOW 10, HIGH 60 gemessen",
+       "required": null,
+       "reason": null
+      },
+      {
+       "id": "slippage",
+       "label": "Ausführungsabschlag",
+       "category": "QUALITY",
+       "state": "PASS",
+       "value": "10 bps je Runde (in BASE enthalten)",
+       "required": null,
+       "reason": null
+      },
+      {
+       "id": "benchmark",
+       "label": "Vergleich mit Markt und Index",
+       "category": "QUALITY",
+       "state": "PASS",
+       "value": "Base Rate derselben Woche und SPY über dasselbe Fenster, beide passiv",
+       "required": null,
+       "reason": null
+      },
+      {
+       "id": "regimeDiversity",
+       "label": "Verschiedene Marktphasen",
+       "category": "QUALITY",
+       "state": "FAIL",
+       "value": "Die Regime-Historie der Market-Regime-Engine ist nicht zertifiziert; keine eigene Ersatz-Einteilung",
+       "required": null,
+       "reason": "REGIME_HISTORY_NOT_CERTIFIED"
+      },
+      {
+       "id": "independence",
+       "label": "Unabhängigkeit der Fälle",
+       "category": "QUALITY",
+       "state": "PASS",
+       "value": "1844 Wochen, 142 Quartale, effektiv ≈ 11912 unabhängige Fälle",
        "required": null,
        "reason": null
       },
@@ -1222,21 +1222,21 @@
       }
      ],
      "sample": {
-      "n": 55362,
-      "titles": 4614
+      "n": 55336,
+      "titles": 4613
      },
      "independence": {
-      "uniqueTitles": 4614,
+      "uniqueTitles": 4613,
       "uniquePeriods": 1844,
       "independentClusters": 142,
       "clusterUnit": "Quartal",
-      "effectiveN": 11926,
-      "designEffect": 4.64
+      "effectiveN": 11912,
+      "designEffect": 4.65
      },
      "returnType": "TOTAL_RETURN",
      "baseRate": {
-      "positiveShare": 0.5804,
-      "base": 0.5676,
+      "positiveShare": 0.5803,
+      "base": 0.5675,
       "delta": 0.0128,
       "ci": [
        0.0045,
@@ -1247,7 +1247,7 @@
    ],
    "source": {
     "asOf": "2027-01-01",
-    "generatedAt": "2027-01-01T08:37:09.251Z",
+    "generatedAt": "2027-01-01T21:04:39.329Z",
     "returnType": "TOTAL_RETURN",
     "studySchemaVersion": "signal-backtest-study-2.0.0",
     "studyEngineVersion": "signal-backtest-2.0.0",
@@ -1257,8 +1257,8 @@
     "benchmarkContract": "benchmark-contract-1.0.0",
     "totalReturnCoverage": {
      "unit": "SECURITY_PRICE_SERIES",
-     "titles": 5607,
-     "withTotalReturn": 5490,
+     "titles": 5605,
+     "withTotalReturn": 5489,
      "share": 0.979,
      "minimumShare": 0.95
     },
@@ -1548,7 +1548,7 @@
    },
    "replay": {
     "role": "PIT-Nachweis der Engine (rekonstruiert, keine Ergebnisquelle)",
-    "parity": "10041/10041",
+    "parity": "10107/10107",
     "mismatches": 0
    }
   },
@@ -1819,13 +1819,13 @@
    "meaning": "Kontrolle: historische Nicht-Überlebende sind in der Studie enthalten. Nur dann ist der Überlebenden-Effekt kontrolliert."
   },
   "DELISTED_IDENTIFIED": 4322,
-  "DELISTED_WITH_HISTORY": 3335,
+  "DELISTED_WITH_HISTORY": 3334,
   "DELISTED_BACKTEST_ELIGIBLE": 3066,
   "tickerReuseAmbiguous": 536,
   "securityMasterClasses": {
-   "A": 1,
+   "A": 0,
    "B": 0,
-   "C": 372,
+   "C": 373,
    "D": 201,
    "E": 0,
    "F": 20
