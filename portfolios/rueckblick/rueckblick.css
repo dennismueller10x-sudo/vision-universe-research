@@ -14,6 +14,8 @@
 .rb-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:14px -14px 0;padding:4px 14px}.rb-chips::-webkit-scrollbar{display:none}
 .rb-chips button,.rb-seg button{height:44px;padding:0 15px;border-radius:99px;background:var(--t);font-weight:700;font-size:14px;white-space:nowrap;flex:none}
 .rb-chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.rb-world{margin-top:16px;overflow-x:auto;scrollbar-width:none;border-radius:99px}.rb-world .rb-seg{background:var(--t);width:max-content}.rb-chips.is-fam{margin-top:8px}.rb-chips.is-fam button{background:none;color:var(--mut);padding:0 10px}.rb-chips.is-fam button[aria-pressed=true]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--line);border-radius:0}.rb-chips.is-rule{margin-top:2px}
+.rb-more{min-height:44px;width:100%;margin-top:10px!important;border-radius:99px;background:var(--c)!important;font-weight:700!important}.rb-two{margin-top:14px}
 .rb-fig{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:flex-end}
 .rb-fig>div{display:flex;flex-direction:column}
 .rb-key{display:flex;align-items:center;gap:7px;color:var(--mut);font-size:13.5px;font-weight:600}
@@ -31,7 +33,7 @@
 .rb-stats .rb-tile{margin:0}.rb-stats span{display:block;color:var(--mut);font-size:13.5px}.rb-stats strong{display:block;font-size:26px;font-weight:900;letter-spacing:-.04em;line-height:1.15;margin:4px 0 2px;font-variant-numeric:tabular-nums}
 .rb-cmp{display:grid;gap:2px;margin-top:10px}
 .rb-cmp button,.rb-cmp div.rb-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:baseline;text-align:left;padding:10px 0;min-height:44px;border-top:1px solid var(--hair);width:100%}
-.rb-cmp b{font-weight:700}.rb-cmp .rb-v{font-weight:800;font-variant-numeric:tabular-nums;text-align:right}.rb-cmp small{color:var(--mut);font-size:13px;font-weight:500}
+.rb-cmp b{font-weight:700;hyphens:auto;overflow-wrap:anywhere}@media(max-width:560px){.rb-cmp small{display:block}.rb-world .rb-seg button{padding:0 11px;font-size:13px}}.rb-cmp .rb-v{font-weight:800;font-variant-numeric:tabular-nums;text-align:right}.rb-cmp small{color:var(--mut);font-size:13px;font-weight:500}
 .rb-cmp .rb-w{grid-column:1/-1;height:6px;border-radius:0 4px 4px 0;background:var(--track);position:relative}.rb-w i{position:absolute;inset:0 auto 0 0;border-radius:0 4px 4px 0;background:var(--line)}.is-ref .rb-w i{background:var(--ref)}
 .rb-w u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
 .rb table{width:100%;border-collapse:collapse;margin-top:10px;font-variant-numeric:tabular-nums}.rb th,.rb td{text-align:right;padding:9px 0;border-top:1px solid var(--hair);font-size:14.5px}.rb th{color:var(--mut);font-weight:600;font-size:13px;border:0}.rb th:first-child,.rb td:first-child{text-align:left}.rb td:first-child{font-weight:700}

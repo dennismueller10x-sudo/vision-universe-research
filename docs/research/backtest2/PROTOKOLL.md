@@ -990,6 +990,21 @@ Anlass (Owner 01.01.2027): mehr Strategien, auch innerhalb von S&P 500 und Nasda
 - **Nicht rechenbar mangels Historie:** Analystenschätzungen, Nachrichten, Leerverkäufe, Geldfluss. Elliott, Chartmuster und die
   Supertrader-Methoden sind in Stufe 1 bis 17 und in den eigenen Produktprotokollen geprüft und hier nicht wiederholt.
 
+**Ergebnis Teil C, ETFs (01.01.2027, bis 02.10.2026, 439 Varianten): keine belastbare Regel.**
+
+- **Rotation:** Branchen 10 von 61 Varianten vor SPY, feine Branchen 10 von 61, Länder 14 von 61, Stile 9 von 61, Anlageklassen 2 von 61,
+  Aktien und Anleihen 0 von 61, Nasdaq/S&P/Gold/Anleihen 3 von 46. Mittlerer Abstand je Gruppe −1,5 bis −3,8 Pp im Jahr.
+- **Zufallstest** über 420 Varianten ab 12/2006: p 0,97 studentisiert. Nur aus Vorjahren gewählt ab 2012 (SPY 15,1 %): bestes aller
+  Vorjahre 6,3 %, 10 beste 7,4 %, bestes der letzten 3 Jahre 12,1 %, 10 beste davon 9,9 %.
+- **Trendfilter** senken Verluste (SPY seit 1993 −25 statt −55 %) und kosten Rendite (9,1 statt 10,9 %). Dual Momentum seit 2003 8,0 % (SPY 11,3 %).
+- **Hebel:** Nasdaq-100 dreifach ab 2010 36,7 % p. a., ab 12/1999 −3,3 % p. a. mit praktisch vollem Verlust zwischendurch; dreifach mit
+  Trendfilter 12,3 % (−88 %). S&P 500 doppelt seit 1995 13,6 % (−88 %), ohne Hebel 10,6 % (−55 %). Der Nachbau trifft die echten Fonds
+  SSO, UPRO, QLD und TQQQ auf höchstens 1 Pp im Jahr. Geldmarktsatz vor 07/2000 mit 4 % angenommen.
+- **Echte Strategie-ETFs:** vor SPY seit Auflage nur MTUM (15,8 gegen 14,6 %) und SPMO (18,9 gegen 14,8 %), QQQ (10,7 gegen 8,6 %);
+  Quality, Value, ruhige Aktien, Cash-Kühe, Rückkäufe, Dividenden und PDP lagen dahinter. Auch am echten Geld trägt nur Kursstärke, mit rund
+  1 bis 4 Pp, nicht mit 9 Pp.
+- Die ETF-Listen sind heute gewählt, geschlossene Fonds fehlen.
+
 ## 4ag. Musterdepot „Momentum“ im Vorwärtslauf, intern (registriert 01.01.2027, zählt ab Stichtag 31.12.2026)
 
 Anlass (Owner 01.01.2027: „Ja“ zum Bau des Momentum-Depots, intern). `momentum-depot.mjs`, Modus `merkmale-momentumdepot`.

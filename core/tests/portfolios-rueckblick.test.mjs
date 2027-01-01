@@ -3,11 +3,13 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
-import { build, preview, RULES } from "../../scripts/portfolios/rueckblick-export.mjs";
+import { build, preview, RULES, WELTEN } from "../../scripts/portfolios/rueckblick-export.mjs";
+import { CATALOG } from "../../scripts/research/backtest2/strategien.mjs";
 const R = createRequire(import.meta.url)("../../portfolios/rueckblick/rueckblick.js");
 const dates = Array.from({ length: 260 }, (_, i) => new Date(Date.UTC(2010, 11, 31) + i * 7 * 864e5).toISOString().slice(0, 10));
-const line = (g) => dates.map((d, i) => [d, +(g ** i).toFixed(6)]);
-const src = () => ({ schema: "backtest2-kurven-1.0.0", window: [dates[0], dates.at(-1)], kurven: [...Object.keys(RULES).map((id, k) => ({ id, name: id, points: line(1.001 + k / 1e4) })), { id: "spy", name: "SPY", points: line(1.002) }] });
+const line = (g) => dates.map((d, i) => [d, +(g ** i).toFixed(6)]), bench = { SPY: line(1.002), QQQ: line(1.003) };
+const src = () => ({ schema: "backtest2-strategien-1.0.0", window: [dates[0], dates.at(-1)], auswahl: { "K3-alle": { cagr: 0.1, maxDd: -0.3, spy: 0.12 } }, strategien: [{ welt: "usa1000", id: "momentum", n: 20, familie: "Kursstärke", tage: [0.1], pKorrigiert: 0.4 }] });
+const kurven = () => ({ kurven: Object.keys(WELTEN).flatMap((w, j) => CATALOG.map((c, k) => ({ welt: w, id: c.id, punkte: line(1.0005 + k / 5e4 + j / 1e4) }))) });
 
 test("RB-1 · Kennzahlen: Rendite pro Jahr, größter Verlust, Kalenderjahre, Zeitraum, relativ", () => {
   const p = [["2010-12-31", 1], ["2011-06-30", 2], ["2011-12-30", 1.2], ["2012-12-31", 1.8]];
@@ -19,17 +21,22 @@ test("RB-1 · Kennzahlen: Rendite pro Jahr, größter Verlust, Kalenderjahre, Ze
 });
 
 test("RB-2 · Ohne Owner-Freigabe keine Zahlen: Seite bleibt zu, auch mit Datei; kein Datenartefakt mit anderem Stand", async () => {
-  const doc = build(src()); assert.equal(doc.state, "INTERN"); assert.equal(R.validate(doc), null);
+  const doc = build(src(), kurven(), bench); assert.equal(doc.state, "INTERN"); assert.equal(R.validate(doc), null);
   const el = { innerHTML: "" }, dom = { getElementById: () => el }, old = globalThis.fetch;
   try { for (const body of [doc, null, { schema: "x" }]) { globalThis.fetch = async () => ({ ok: !!body, json: async () => body }); await R.start(dom); assert.match(el.innerHTML, /noch nicht freigegeben/); assert.doesNotMatch(el.innerHTML, /%/); } } finally { globalThis.fetch = old; }
   const f = new URL("../../portfolios/data/rueckblick-v1.json", import.meta.url); if (existsSync(f)) assert.equal(JSON.parse(readFileSync(f, "utf8")).state, "PUBLISHED");
 });
 
-test("RB-3 · Ansicht: alle neun Regeln, S&P 500 mit Verlust, Hinweis; keine Aufforderung; Rauchtest-Kurven verweigert", () => {
-  const doc = build(src()), h = R.view(doc, { id: "quality", mode: "wert", range: 0 });
-  for (const id of Object.keys(RULES)) assert.match(h, new RegExp(`data-id="${id}"`));
-  assert.match(h, /interne Vorschau/); assert.match(h, /Forschung, nicht zertifiziert/); assert.match(h, /kein verlässlicher Hinweis/); assert.match(h, /Größter Verlust/);
-  assert.doesNotMatch(h, /\b(kaufen|verkaufen|jetzt einsteigen|garantiert|Chance)\b/i);
-  assert.throws(() => build({ ...src(), smoke: true })); assert.match(preview(doc), /VU_RUECKBLICK_VORSCHAU/);
-  const kaputt = build(src()); kaputt.depots[0].points = kaputt.depots[0].points.slice(1); assert.equal(R.validate(kaputt), "PUNKTE");
+test("RB-3 · Ansicht: vier Welten, jede Regel erreichbar, Vergleich mit Verlust, Gegenprobe, Hinweis; keine Aufforderung", () => {
+  assert.deepEqual(Object.keys(RULES).sort(), CATALOG.map((c) => c.id).sort());
+  const doc = build(src(), kurven(), bench), st = { w: "ndx", id: "quality", fam: null, mode: "wert", range: 0, all: true }, h = R.view(doc, st);
+  for (const c of CATALOG) assert.match(h, new RegExp(`data-id="${c.id}"`)); for (const w of Object.keys(WELTEN)) assert.match(h, new RegExp(`data-world="${w}"`));
+  assert.match(h, /interne Vorschau/); assert.match(h, /Forschung, nicht zertifiziert/); assert.match(h, /kein verlässlicher Hinweis/); assert.match(h, /Größter Verlust/); assert.match(h, /Hätte man den Sieger vorher erkannt/); assert.match(h, /Nasdaq-100 samt Dividenden/); assert.match(h, /Hält die 10 Aktien/);
+  assert.match(R.view(doc, { ...st, w: "sp500" }), /S&amp;P 500 samt Dividenden/); assert.equal((R.view(doc, { ...st, all: false }).match(/class="rb-w"/g) || []).length, 11);
+  assert.doesNotMatch(h, /\b(kaufen|verkaufen|jetzt einsteigen|garantiert|Chance)\b/i); for (const r of Object.values(RULES)) assert.doesNotMatch(r, /\.$/);
+});
+
+test("RB-4 · Unvollständige Daten und Rauchtests werden abgelehnt; Vorschau enthält die Daten", () => {
+  assert.throws(() => build({ ...src(), smoke: true }, kurven(), bench)); const k = kurven(); k.kurven.pop(); assert.throws(() => build(src(), k, bench), /KURVE_FEHLT/); const t = kurven(); t.kurven[5].punkte = t.kurven[5].punkte.slice(1); assert.throws(() => build(src(), t, bench), /TAGE_UNGLEICH/);
+  const doc = build(src(), kurven(), bench); assert.match(preview(doc), /VU_RUECKBLICK_VORSCHAU/); doc.welten[0].depots[0].werte.pop(); assert.equal(R.validate(doc), "PUNKTE");
 });

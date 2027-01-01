@@ -1,38 +1,56 @@
 #!/usr/bin/env node
 /**
- * Baut das Artefakt der Seite /portfolios/rueckblick/ aus den Wochenkurven des Forschungslaufs `merkmale-breit`
- * (kurven.json, docs/research/backtest2/PROTOKOLL.md §4ae). Rechnet nichts neu.
- *   node scripts/portfolios/rueckblick-export.mjs --kurven kurven.json --out rueckblick-v1.json [--vorschau DATEI.html]
+ * Baut das Artefakt der Seite /portfolios/rueckblick/ aus dem Forschungslauf `merkmale-strategien` (strategien.json und
+ * strategie-kurven.json, docs/research/backtest2/PROTOKOLL.md §4af). Rechnet keine Strategie neu; die Vergleichslinien
+ * (S&P 500 und Nasdaq-100 mit Dividenden) kommen aus vorsorge/data/series.
+ *   node scripts/portfolios/rueckblick-export.mjs --lauf VERZEICHNIS --out rueckblick-v1.json [--vorschau DATEI.html]
  * state bleibt INTERN; PUBLISHED setzt nur die Owner-Freigabe (öffentliche Renditeaussage). Ergebnis nicht committen, solange INTERN.
  * --vorschau schreibt zusätzlich eine einzelne HTML-Datei mit denselben Seitendateien (nur für den Owner).
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { CATALOG } from '../research/backtest2/strategien.mjs';
+import { loadBenchmarks } from '../research/backtest2/data.mjs';
+import { valueAt } from '../research/backtest2/search.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
+/** Ein Satz je Strategie, Form „Hält die Aktien, …“. */
 export const RULES = {
-  momentum: 'Hält die 20 Aktien, die in den letzten zwölf Monaten am stärksten gestiegen sind. Der jüngste Monat zählt nicht mit.',
-  quality: 'Hält die 20 Firmen mit den besten Werten bei Gewinnkraft, Eigenkapital und Zahlungsfluss.',
-  value: 'Hält die 20 Aktien, die gemessen an Gewinn, Zahlungsfluss und Buchwert am günstigsten sind.',
-  wachstum: 'Hält die 20 Firmen, deren Umsatz über ein und drei Jahre am schnellsten gewachsen ist.',
-  ruhig: 'Hält die 20 Aktien, deren Kurs im letzten Jahr am wenigsten geschwankt hat.',
-  rueckkauf: 'Hält die 20 Firmen, die im letzten Jahr am meisten eigene Aktien eingezogen haben.',
-  'quality-momentum': 'Hält die 20 Aktien, die bei Kursstärke und Firmenqualität zusammen am besten abschneiden.',
-  'value-momentum': 'Hält die 20 Aktien, die bei Kursstärke und günstiger Bewertung zusammen am besten abschneiden.',
-  multifaktor: 'Hält die 20 Aktien, die bei Kursstärke, Qualität, Bewertung und ruhigem Kurs zusammen am besten abschneiden.',
+  momentum: 'in den letzten zwölf Monaten am stärksten gestiegen sind. Der jüngste Monat zählt nicht mit', momentum9: 'in den letzten neun Monaten am stärksten gestiegen sind. Der jüngste Monat zählt nicht mit', momentum6: 'in den letzten sechs Monaten am stärksten gestiegen sind. Der jüngste Monat zählt nicht mit',
+  'momentum-mix': 'über sechs, neun und zwölf Monate zusammen am stärksten gestiegen sind', 'momentum-risiko': 'gemessen an ihrer Schwankung am stärksten gestiegen sind', 'momentum-rest': 'am stärksten gestiegen sind, wenn man den Anteil des Gesamtmarkts herausrechnet', 'momentum-frueh': 'vor sieben bis zwölf Monaten am stärksten gestiegen sind',
+  hoch52: 'am nächsten an ihrem höchsten Kurs der letzten 52 Wochen stehen', trendguete: 'in den letzten 90 Tagen am gleichmäßigsten und steilsten gestiegen sind', stetig: 'im letzten Jahr an den meisten Tagen gestiegen sind', 'momentum-stetig': 'zu den stärksten zehn Prozent gehören und dabei am stetigsten gestiegen sind',
+  'momentum-trend': 'am stärksten gestiegen sind, aber nur solange der S&P 500 über seiner 200-Tage-Linie liegt. Sonst liegt das Geld bar', 'momentum-quartal': 'am stärksten gestiegen sind, neu gewählt nur alle drei Monate', 'momentum-halbjahr': 'am stärksten gestiegen sind, neu gewählt nur alle sechs Monate', 'momentum-ruhig': 'am stärksten gestiegen sind, ohne die Titel mit den wildesten Ausschlägen',
+  branchen: 'in den stärksten Branchen am meisten gestiegen sind', 'in-branche': 'ihre eigene Branche am deutlichsten übertroffen haben', 'branche-aktie': 'selbst stark sind und aus einer starken Branche kommen',
+  umkehr1m: 'im letzten Monat am meisten verloren haben', umkehr3j: 'in den drei Jahren davor am schlechtesten liefen', 'quality-dip': 'zu den besten Firmen gehören und zuletzt am meisten gefallen sind', 'trend-dip': 'im Jahresverlauf stark sind und im letzten Monat am meisten nachgegeben haben', saison: 'im jeweiligen Kalendermonat früher am besten liefen',
+  quality: 'bei Gewinnkraft, Eigenkapital und Zahlungsfluss die besten Werte haben', gpa: 'den höchsten Bruttogewinn je Bilanzsumme erzielen', roic: 'auf das eingesetzte Kapital am meisten verdienen', piotroski: 'die meisten der neun Bilanztests nach Piotroski bestehen', 'stetige-gewinne': 'über Jahre die gleichmäßigsten Gewinne erzielen', margen: 'ihre Gewinnspannen am stärksten verbessert haben', cash: 'Gewinne am besten mit echtem Zahlungsfluss unterlegen', burggraben: 'hohe Margen, hohe Kapitalrendite und stetige Gewinne verbinden',
+  value: 'gemessen an Gewinn, Zahlungsfluss und Buchwert am günstigsten sind', 'ev-ebit': 'gemessen am Betriebsgewinn am günstigsten sind', zauberformel: 'günstig sind und zugleich viel auf ihr Kapital verdienen (Joel Greenblatt)', 'zauberformel-jahr': 'günstig sind und viel auf ihr Kapital verdienen, neu gewählt nur einmal im Jahr', fcf: 'gemessen am freien Zahlungsfluss am günstigsten sind', umsatz: 'gemessen am Umsatz am günstigsten sind', 'gp-ev': 'den höchsten Bruttogewinn je Unternehmenswert haben', 'value-branche': 'deutlich günstiger sind als ihre eigene Branche', 'trending-value': 'zu den günstigsten zehn Prozent gehören und davon am stärksten steigen (James O’Shaughnessy)', 'value-piotroski': 'günstig sind und die meisten Bilanztests bestehen', garp: 'wachsen und trotzdem günstig bewertet sind',
+  wachstum: 'über ein und drei Jahre den Umsatz am schnellsten steigern', rule40: 'Umsatzwachstum und Zahlungsfluss zusammen am besten verbinden', gewinnwachstum: 'den Gewinn im letzten Jahr am stärksten gesteigert haben', canslim: 'Gewinn, Umsatz und Kurs zugleich stark steigern (nach William O’Neil)', innovation: 'gemessen am Börsenwert am meisten für Forschung ausgeben', 'wachstum-momentum': 'schnell wachsen und deren Kurs stark steigt', 'wachstum-profitabel': 'schnell wachsen und dabei gut verdienen',
+  rueckkauf: 'im letzten Jahr am meisten eigene Aktien eingezogen haben', dividende: 'die höchste Dividendenrendite haben', 'dividenden-wachstum': 'ihre Dividende am längsten Jahr für Jahr steigern', ausschuettung: 'über Dividende und Rückkäufe am meisten an ihre Besitzer zurückgeben', 'ausschuettung-momentum': 'viel zurückgeben und deren Kurs stark steigt', schuldenabbau: 'viel zurückgeben und zugleich Schulden abbauen',
+  ruhig: 'im letzten Jahr am wenigsten geschwankt haben', beta: 'am wenigsten vom Gesamtmarkt abhängen', konservativ: 'ruhig sind, viel ausschütten und steigen (nach Pim van Vliet)', 'ruhig-quality': 'ruhig laufen und zu guten Firmen gehören', 'ruhig-momentum': 'ruhig laufen und trotzdem stark steigen',
+  ueberraschung: 'beim Gewinn zuletzt am stärksten positiv überrascht haben', reaktion: 'nach den letzten Zahlen am stärksten gestiegen sind', 'ueberraschung-momentum': 'positiv überrascht haben und deren Kurs stark steigt', insider: 'im letzten halben Jahr von den meisten eigenen Führungskräften gekauft wurden', 'insider-value': 'von Führungskräften gekauft wurden und günstig sind', 'insider-momentum': 'von Führungskräften gekauft wurden und stark steigen', 'insider-quality': 'von Führungskräften gekauft wurden und zu guten Firmen gehören',
+  'quality-momentum': 'bei Kursstärke und Firmenqualität zusammen am besten abschneiden', 'value-momentum': 'bei Kursstärke und günstiger Bewertung zusammen am besten abschneiden', 'quality-value': 'bei Firmenqualität und günstiger Bewertung zusammen am besten abschneiden', qvm: 'bei Qualität, Bewertung und Kursstärke zusammen am besten abschneiden', multifaktor: 'bei Kursstärke, Qualität, Bewertung und ruhigem Kurs zusammen am besten abschneiden', 'momentum-gpa': 'bei Kursstärke und Bruttogewinn zusammen am besten abschneiden', 'momentum-rueckkauf': 'bei Kursstärke und Aktienrückkäufen zusammen am besten abschneiden', ideen: 'bei Kursstärke, Bruttogewinn und Rückkäufen zusammen am besten abschneiden', 'momentum-roic': 'viel auf ihr Kapital verdienen und davon am stärksten steigen', 'gewinner-quality': 'stark gestiegen sind und davon zu den besten Firmen gehören',
+  groesste: 'den höchsten Börsenwert haben', kleinste: 'den kleinsten Börsenwert der Liste haben',
 };
-export function build(src) {
-  if (src?.schema !== 'backtest2-kurven-1.0.0' || src.smoke) throw new Error('KURVEN_UNGUELTIG');
-  const pick = (id) => { const s = src.kurven.find((x) => x.id === id); if (!s) throw new Error('KURVE_FEHLT ' + id); return s; }, spy = pick('spy');
+export const WELTEN = { usa1000: ['1.000 größte US-Firmen', 'USA 1.000', 'SPY', 'S&P 500', 20], sp500: ['S&P 500', 'S&P 500', 'SPY', 'S&P 500', 20], ndx: ['Nasdaq-100', 'Nasdaq-100', 'QQQ', 'Nasdaq-100', 10], neben: ['Nebenwerte (Platz 1.001 bis 2.500)', 'Nebenwerte', 'SPY', 'S&P 500', 20] };
+
+/** src: strategien.json, curves: strategie-kurven.json, bench: { SPY: [[Datum, Wert]], QQQ: … } */
+export function build(src, curves, bench) {
+  if (src?.schema !== 'backtest2-strategien-1.0.0' || src.smoke || curves?.smoke) throw new Error('LAUF_UNGUELTIG');
+  const get = (w, id) => { const k = curves.kurven.find((x) => x.welt === w && x.id === id); if (!k) throw new Error(`KURVE_FEHLT ${w} ${id}`); return k.punkte; }, dates = get('usa1000', 'momentum').map((p) => p[0]), sig = (v) => +v.toPrecision(5), line = (k) => { const a = valueAt(bench[k], dates[0]); return dates.map((d) => sig(valueAt(bench[k], d) / a)); };
+  const wahl = src.auswahl?.['K3-alle'], best = (id) => { const r = src.strategien.filter((x) => x.id === id && x.welt === 'usa1000').sort((a, b) => a.n - b.n)[0]; return r; };
   return {
-    schema: 'portfolio-rueckblick-1.0.0', state: 'INTERN', label: 'Forschung, nicht zertifiziert', window: src.window, dataFingerprint: src.dataFingerprint,
-    depots: Object.keys(RULES).map((id) => { const s = pick(id); return { id, name: s.name, rule: RULES[id], points: s.points }; }),
-    vergleich: { id: 'spy', name: 'S&P 500', points: spy.points },
+    schema: 'portfolio-rueckblick-1.1.0', state: 'INTERN', label: 'Forschung, nicht zertifiziert', window: src.window, dataFingerprint: src.dataFingerprint, dates,
+    welten: Object.entries(WELTEN).map(([id, [name, kurz, etf, vname, n]]) => ({
+      id, name, kurz, titel: n, vergleich: { name: vname, werte: line(etf) },
+      depots: CATALOG.map((c) => { const p = get(id, c.id); if (p.length !== dates.length || p.some((x, i) => x[0] !== dates[i])) throw new Error(`TAGE_UNGLEICH ${id} ${c.id}`); return { id: c.id, name: c.name, familie: c.familie, rule: `Hält die ${n} Aktien, die ${RULES[c.id]}.`, werte: p.map((x) => sig(x[1])) }; }),
+    })),
+    probe: wahl ? { ab: 2016, rendite: wahl.cagr, verlust: wahl.maxDd, sp500: wahl.spy, depots: src.strategien.filter((x) => x.familie !== 'Kontrolle').length, gesichert: src.strategien.filter((x) => x.pKorrigiert < 0.05).length } : null,
+    tage: best('momentum')?.tage ? { name: 'Momentum', renditen: best('momentum').tage } : null,
     regeln: [
-      'Jede Regel wählt aus den 1.000 größten US-Firmen, so wie die Liste am jeweiligen Tag aussah.',
-      'Später verschwundene Firmen zählen mit, soweit ihre Kurse vorliegen. Ein Teil fehlt vermutlich, die Werte können deshalb zu hoch sein.',
-      '20 Aktien mit gleichem Gewicht, einmal im Monat neu, zum nächsten Eröffnungskurs. Handelskosten sind abgezogen, Steuern nicht.',
-      'Dividenden sind bei allen Regeln und beim S&P 500 eingerechnet. Die Linien zeigen Wochenwerte.',
+      'Jede Regel wählt aus der Liste, wie sie am jeweiligen Tag aussah. Beim S&P 500 und beim Nasdaq-100 sind das die damaligen Mitglieder laut Meldungen der Indexfonds an die US-Börsenaufsicht.',
+      'Später verschwundene Firmen zählen mit, soweit ihre Kurse vorliegen. Ein Teil fehlt, die Werte können deshalb zu hoch sein.',
+      'Alle Aktien mit gleichem Gewicht, einmal im Monat neu, zum nächsten Eröffnungskurs. Handelskosten sind abgezogen, Steuern nicht.',
+      'Dividenden sind bei allen Regeln und beim Vergleich eingerechnet. Die Linien zeigen Wochenwerte.',
       'Firmendaten zählen erst ab dem Tag, an dem sie veröffentlicht waren.',
     ],
     hinweis: 'Rückrechnung ohne echtes Geld. Die Regeln beschreiben eine Methode und sind keine Empfehlung. Frühere und simulierte Ergebnisse sind kein verlässlicher Hinweis auf die Zukunft; Aktien können bis zum Totalverlust fallen.',
@@ -40,10 +58,10 @@ export function build(src) {
 }
 export function preview(doc) {
   const read = (f) => fs.readFileSync(path.join(ROOT, 'portfolios/rueckblick', f), 'utf8'), json = JSON.stringify(doc).replace(/</g, '\\u003c');
-  return `<!DOCTYPE html>\n<html lang="de">\n<head>\n<meta charset="utf-8">\n<title>Rückblick Musterdepots</title>\n<meta name="claude:search" content="Interne Vorschau eines Bereichs mit Verlaufscharts: neun einfache Aktien-Regeln zurückgerechnet gegen den S&amp;P 500. Regel antippen, Zeitraum wählen, Verlauf, Verluste und Jahre vergleichen.">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<style>:root{color-scheme:dark}body{margin:0;background:#000}:root[data-theme=light]{color-scheme:light}:root[data-theme=light] body{background:#fff}\n${read('rueckblick.css')}</style>\n</head>\n<body>\n<main class="rb" id="rb-main" tabindex="-1"></main>\n<script>window.VU_RUECKBLICK_VORSCHAU=${json};</script>\n<script>${read('rueckblick.js')}</script>\n</body>\n</html>\n`;
+  return `<!DOCTYPE html>\n<html lang="de">\n<head>\n<meta charset="utf-8">\n<title>Rückblick Musterdepots</title>\n<meta name="claude:search" content="Interne Vorschau mit Verlaufscharts: ${CATALOG.length} Aktien-Strategien in vier Aktienwelten (1.000 größte US-Firmen, S&amp;P 500, Nasdaq-100, Nebenwerte), zurückgerechnet gegen den Index. Welt und Strategie wählen, Verlauf, Verluste und Jahre vergleichen.">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<style>:root{color-scheme:dark}body{margin:0;background:#000}:root[data-theme=light]{color-scheme:light}:root[data-theme=light] body{background:#fff}\n${read('rueckblick.css')}</style>\n</head>\n<body>\n<main class="rb" id="rb-main" tabindex="-1"></main>\n<script>window.VU_RUECKBLICK_VORSCHAU=${json};</script>\n<script>${read('rueckblick.js')}</script>\n</body>\n</html>\n`;
 }
 if (import.meta.url === `file://${process.argv[1]}`) {
   const a = {}; for (let i = 2; i < process.argv.length; i += 2) a[process.argv[i].slice(2)] = process.argv[i + 1];
-  if (!a.kurven || !a.out) throw new Error('--kurven und --out sind Pflicht');
-  const doc = build(JSON.parse(fs.readFileSync(a.kurven, 'utf8'))); fs.writeFileSync(a.out, JSON.stringify(doc)); if (a.vorschau) fs.writeFileSync(a.vorschau, preview(doc));
+  if (!a.lauf || !a.out) throw new Error('--lauf und --out sind Pflicht');
+  const read = (f) => JSON.parse(fs.readFileSync(path.join(a.lauf, f), 'utf8')), doc = build(read('strategien.json'), read('strategie-kurven.json'), loadBenchmarks()); fs.writeFileSync(a.out, JSON.stringify(doc)); if (a.vorschau) fs.writeFileSync(a.vorschau, preview(doc));
 }
