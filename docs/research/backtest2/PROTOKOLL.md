@@ -1019,6 +1019,22 @@ Abnahme bestanden: nach Börsenwert gewichtet 14,0 % (1.000 größte) und 14,3 %
 - **Lücken:** Von den S&P-500-Mitgliedern haben 2010 nur 365 von 500 Kurse, ab 2019 mindestens 466; Nasdaq-100 2010 66 von 100, ab 2018 mindestens 93. Fehlende sind
   überwiegend später verschwundene Firmen, die Werte sind in den frühen Jahren deshalb eher zu hoch (gleich gewichtet 12,3 gegen RSP 11,7 %).
 
+**Ergebnis Teil B, Breitsuche (Lauf 53172807434, 81.777.216 Depots über 190 Monate): nichts besteht.**
+
+| Welt (Maßstab) | Median | vor Maßstab | bestes Depot | W1 | W2 | W3 | W4 | Maßstab ab 2016 | Zufallstest p |
+|---|---|---|---|---|---|---|---|---|---|
+| 1.000 größte (SPY 14,1 %) | 10,3 % | 15,6 % | 47,3 % | 21,8 % | 24,6 % | 20,4 % | 16,2 % | 14,9 % | 0,51 / 0,38 |
+| S&P 500 (SPY 14,1 %) | 10,7 % | 17,2 % | 33,5 % | 11,1 % | 15,5 % | 15,7 % | 15,1 % | 14,9 % | 0,45 / 0,52 |
+| Nasdaq-100 (QQQ 19,0 %) | 13,5 % | 12,1 % | 47,4 % | 13,3 % | 24,0 % | 23,9 % | 21,7 % | 20,1 % | 0,54 / 0,61 |
+| Nebenwerte (IWM 9,9 %) | 6,7 % | 21,3 % | 45,2 % | 5,5 % | 6,8 % | 9,7 % | 10,2 % | 10,2 % | 0,80 / 0,67 |
+
+- **Maßgeblich W1 bis W4** (nur aus Vorjahren gewählt, 2016 bis 10/2026): keines der 16 Ergebnisse erreicht p < 0,0125. Am nächsten kommt W2 in den
+  1.000 größten: Mischung der 100 bis dahin besten Depots, 24,6 % gegen 14,9 %, größter Verlust −26 gegen −24 % auf Monatsbasis, p 0,067 vor
+  Korrektur für 16 Versuche. Kandidat für einen Vorwärtstest, kein Nachweis.
+- **Der Beste ist Zufall:** Unter zufälligen Vorzeichen entsteht ein mindestens so gutes bestes Depot in 45 bis 80 % der Ziehungen.
+- **Beständigkeit:** Die Besten bis 2018 (Median 24 bis 33 % p. a.) lagen danach zu 45 % (1.000 größte), 42 % (S&P 500), 56 % (Nasdaq-100) und 25 %
+  (Nebenwerte) vor ihrem Maßstab.
+
 **Ergebnis Teil C, ETFs (01.01.2027, bis 02.10.2026, 439 Varianten): keine belastbare Regel.**
 
 - **Rotation:** Branchen 10 von 61 Varianten vor SPY, feine Branchen 10 von 61, Länder 14 von 61, Stile 9 von 61, Anlageklassen 2 von 61,
