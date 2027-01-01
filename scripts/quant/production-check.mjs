@@ -47,6 +47,7 @@ export const ROUTEN = [
   { pfad: "/quant/#/vergleich/NVDA,MSFT", name: "Vergleich" },
   { pfad: "/quant/#/methodik", name: "Methodik" },
   { pfad: "/quant/#/forschung", name: "Forschung (nur lesen)" },
+  { pfad: "/quant/labor/", name: "Strategie-Labor", eigen: true },
   { pfad: "/quant/musterdepots/", name: "Musterdepots", eigen: true },
   { pfad: "/quant/ai/", name: "KI-Depots", eigen: true },
   { pfad: "/quant/backtests/", name: "Backtests", eigen: true }

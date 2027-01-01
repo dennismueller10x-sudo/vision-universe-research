@@ -47,21 +47,21 @@ test('the former dock places of every product start with the product name, never
   assert.match(source, /menu\.onclick=\(\)=>this\.openMenu\(menu\)/);
 });
 
-test('one global dock on every page with a dock: Home, Discover, Universe button, News; Ich im Kopf', () => {
-  assert.deepEqual(JSON.parse(JSON.stringify(DOCK)), [['home','Home','/willkommen/','home'],['discover','Discover','/discover/#/','discover'],['news','News','/insights/','insights']]);
-  const files = { '/willkommen/': 'willkommen/index.html', '/discover/': 'discover/index.html', '/insights/': 'insights/index.html' };
+test('one global dock on every page with a dock: Home, Aktien, Universe button, Discover, News; Ich im Kopf', () => {
+  assert.deepEqual(JSON.parse(JSON.stringify(DOCK)), [['home','Home','/willkommen/','home'],['aktien','Aktien','/markt/#/','search'],['discover','Discover','/discover/#/','discover'],['news','News','/insights/','insights']]);
+  const files = { '/willkommen/': 'willkommen/index.html', '/markt/': 'markt/index.html', '/discover/': 'discover/index.html', '/insights/': 'insights/index.html' };
   for (const [, , href, icon] of DOCK) {
     assert.match(readFileSync(join(root, files[new URL(href, 'https://x').pathname]), 'utf8'), /\/assets\/site-navigation\.js/, href + ' laedt die Shell');
     assert.ok(DOCK_PRODUCT_ICONS[icon] || dockIcons[icon], icon + ': Symbol ohne Sprite-Abruf');
     assert.doesNotMatch(dockProductIcon(icon), /use|href/);
   }
-  // Zwei Plaetze links, der runde Knopf in der Mitte, einer rechts; der Knopf traegt das Ebenen-Symbol und heisst „Alle Module“
+  // Zwei Plaetze links, der runde Knopf in der Mitte, zwei rechts; der Knopf traegt das Ebenen-Symbol und heisst „Alle Module“
   assert.match(source, /const links=DOCK\.slice\(0,2\)\.map\(place\);/);
   assert.match(source, /links\.push\(\.\.\.DOCK\.slice\(2\)\.map\(place\)\);/);
-  assert.deepEqual(Object.keys(DOCK_ICONS), ['home','discover','news','universe','suche']);
+  assert.deepEqual(Object.keys(DOCK_ICONS), ['home','discover','news','universe','aktien']);
   for (const [id] of DOCK) assert.match(dockIcon(id), /<g class="linie">.*<g class="voll">/, id + ': Linie und ausgefuelltes Symbol');
-  // Suche: eigener Knopf neben der Leiste, im Kopf dafuer nicht (Owner 29.12.2026)
-  assert.match(source, /find\.href='\/discover\/#\/suche';find\.setAttribute\('aria-label','Aktie suchen'\)/);
+  // Die Suche steckt im Platz „Aktien“, der runde Suchknopf ist entfallen (Owner 01.01.2027); im Kopf steht sie nur ohne Leiste
+  assert.doesNotMatch(source, /className='suche'|\.suche\{/);
   assert.match(styles(THEMES.light), /:host\(\[dock\]\) \.search\{display:none\}/);
   assert.match(source, /menu\.className='menu uni'/);
   assert.match(source, /menu\.setAttribute\('aria-label','Alle Module'\)/);
@@ -70,6 +70,7 @@ test('one global dock on every page with a dock: Home, Discover, Universe button
   // Aktiv nach Ort; in den uebrigen Produkten ist kein Platz aktiv
   const on = url => dockActive(loc(url));
   assert.equal(on('/willkommen/'), 'home');
+  assert.equal(on('/markt/#/aktien'), 'aktien');
   assert.equal(on('/discover/#/welten'), 'discover');
   assert.equal(on('/insights/'), 'news');
   assert.equal(on('/insights/reports/'), 'news');
@@ -116,7 +117,7 @@ test('Insights and Portfolios carry the dock: News leads to a page with the glob
 test('product tabs: former dock places first, then the remaining entries of the menu group, each destination once', () => {
   const labels = id => Array.from(tabEntries(PRODUCTS.find(p => p.id === id)), e => e.label);
   assert.deepEqual(labels('discover'), ['Discover','Swipen','Themen','Strategien','Suchen','Märkte','Watchlist','Alle Reihen']);
-  assert.deepEqual(labels('quant'), ['Quant','Screener','Anlagestile','Aktien','Meldungen','Rangliste','Forschung','Methodik','Technische Lagen','Fundamentaldaten']);
+  assert.deepEqual(labels('quant'), ['Quant','Screener','Anlagestile','Aktien','Strategie-Labor','Meldungen','Rangliste','Forschung','Methodik','Technische Lagen','Fundamentaldaten']);
   assert.deepEqual(labels('technical'), ['Technical','Screener','Chart','Muster','Ideen','Vorlagen','Gespeichert','Lernen']);
   assert.deepEqual(labels('fundamental'), ['Fundamental','Ranglisten','Branchen','Methodik','Suchen']);
   assert.deepEqual(labels('supertrader'), ['Supertrader','Methoden','Treffer','Forschung','Quellen']);
@@ -146,6 +147,7 @@ test('the active tab is the tab of the current page: a tab from the menu group w
   // Leistenplaetze: product.active wie bisher
   assert.equal(active('quant', '/quant/'), 'Quant');
   assert.equal(active('quant', '/quant/#/screener/profi'), 'Screener');
+  assert.equal(active('quant', '/quant/labor/'), 'Strategie-Labor');
   assert.equal(active('quant', '/quant/#/aktie/AAPL/technik'), 'Aktien');
   assert.equal(active('discover', '/discover/#/thema/ki'), 'Themen');
   assert.equal(active('discover', '/discover/#/s/US_REAL/NVDA'), null, 'Aktienseite: kein Reiter aktiv, wie bisher kein Leistenplatz');
@@ -284,7 +286,7 @@ test('active dock state follows deep links after reload', () => {
 });
 
 test('the dock respects safe areas, keeps touch targets and sits below overlays and the menu', () => {
-  // Umgekehrter Kontrast (Owner 29.12.2026): helle Seite = schwarze Leiste, dunkle Seite = weisse Leiste; aktiver Platz und Suche immer Lime
+  // Umgekehrter Kontrast (Owner 29.12.2026): helle Seite = schwarze Leiste, dunkle Seite = weisse Leiste; aktiver Platz immer Lime
   const dockDark = dockStyles(THEMES.dark), dockLight = dockStyles(THEMES.light);
   for (const d of [dockDark, dockLight]) {
     assert.match(d, /env\(safe-area-inset-bottom\)/);
@@ -292,7 +294,6 @@ test('the dock respects safe areas, keeps touch targets and sits below overlays 
     assert.match(d, /nav a\{flex:1 1 0;[^}]*height:calc\(var\(--h\) - 8px\)/);
     assert.match(d, /nav a\[aria-current=page\],nav a\[aria-current=page\]:hover\{background:#c8f531;color:#101318\}/, 'aktiver Platz gefuellt in Lime');
     assert.match(d, /\.uni\{flex:none;width:var\(--u\);height:var\(--u\);[^}]*color:#c8f531\}/, 'Universe-Knopf in der Leiste');
-    assert.match(d, /\.suche\{[^}]*width:var\(--h\);height:var\(--h\);[^}]*background:#c8f531;color:#101318/, 'Suche immer Lime');
     assert.match(d, /:host\{--h:58px;--i:23px;--f:10\.5px;--u:48px;/, 'Groesse „Mittel“ (Owner 29.12.2026)');
     assert.match(d, /z-index:900/);
   }
@@ -326,7 +327,7 @@ test('the dock respects safe areas, keeps touch targets and sits below overlays 
   assert.match(styles(THEMES.light), /:host\(\[dock\]\) \.toggle\{display:none\}/);
   assert.match(styles(THEMES.light), /@media\(max-width:1199px\)\{:host\(\[dock\]\) \.quick\{display:none\}\}/);
   assert.match(source, /class="world mod" type="button" hidden/);
-  assert.match(source, /class="hb search" href="\/discover\/#\/suche"/);
+  assert.match(source, /class="hb search" href="\/markt\/#\/suche"/);
   assert.match(source, /class="hb profile" href="\/mein-dashboard\/"/);
 });
 
@@ -658,7 +659,7 @@ test('Kopf nach Prototyp: Welten-Wechsler als Pille, KI (neongrüner Funke), Suc
   // Owner 16.11.2026: „das i würde ich rausmachen …“, „das Datum … auch ausblenden“; neuer Knopf KI vor Suche und Profil
   const order = ['<button class="world mod" type="button" hidden aria-haspopup="true" aria-expanded="false" aria-controls="site-panel"><span class="hud mi"></span><span class="world-t"><span class="world-name"></span> <small class="world-area"></small></span><svg class="chev"',
     '<a class="hb ki" href="/ask/?fokus=1" aria-label="Vision Universe KI fragen">${SPARK}<span class="ki-t" aria-hidden="true"><small>Vision Universe</small><b>KI</b></span></a>',
-    '<a class="hb search" href="/discover/#/suche" aria-label="Aktie suchen">', '<a class="hb profile" href="/mein-dashboard/" aria-label="Mein Bereich">'];
+    '<a class="hb search" href="/markt/#/suche" aria-label="Aktie suchen">', '<a class="hb profile" href="/mein-dashboard/" aria-label="Mein Bereich">'];
   let at = 0;
   for (const part of order) { const next = head.indexOf(part, at); assert.ok(next >= at && next >= 0, part); at = next + 1; }
   assert.doesNotMatch(head, /class="hb info"|class="live"|aria-label="Daten und Hinweise"/, '„i“ und Datums-Pille sind entfallen');

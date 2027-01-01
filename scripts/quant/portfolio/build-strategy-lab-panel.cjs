@@ -101,7 +101,7 @@ function snapshot(panel, meta, d, counts, minWeeks = HISTORY_WEEKS) {
     if (m.jumps.some(t => t > d - 53 && t <= d)) { pf.momentum12_1 = null; pf.negVol52 = null; }
     const paid = ff.fundamentalsAsOfEnd ? PIT.visibleAnnual(m.bundle, 'dividends_paid', asOf)[0] : null;
     const y = paid && paid[2] === ff.fundamentalsAsOfEnd && Math.abs(paid[3]) > 0 ? Math.abs(paid[3]) / ff.marketCap : null;
-    rows.push({ i, ...pf, ...ff, dividend: y !== null && y < 0.25 ? y : null, size: -ff.marketCap, hs: C.halfSpreadBps(liq).bps, dv: liq.dollarVolume || 0 });
+    rows.push({ i, ...pf, ...ff, dividend: y !== null && y < 0.25 ? y : null, size: -ff.marketCap, sector: Math.max(0, Lab.SECTORS.findIndex(x => x[0] === ((s.sectorAt && s.sectorAt[d]) || s.sector))), hs: C.halfSpreadBps(liq).bps, dv: liq.dollarVolume || 0 });
   });
   // Ein Emittent zählt einmal (mehrere Aktienklassen tragen denselben Börsenwert): die meistgehandelte Linie, ohne Umsatzdaten die erste der SEC-Liste.
   const byCik = new Map(), order = r => { const k = (secs[r.i].bundle.securityIds || []).indexOf(secs[r.i].id); return k < 0 ? 1e9 + r.i : k; };
@@ -113,14 +113,14 @@ function snapshot(panel, meta, d, counts, minWeeks = HISTORY_WEEKS) {
 
 function build(panel, opt) {
   const cal = panel.calendar, ends = opt.ends || schedule(cal, opt.window), secs = panel.securities, meta = prepare(panel);
-  const ids = new Map(), titles = [], col = { title: [], ret: [], spread: [], factor: Object.fromEntries(FACTORS.map(f => [f, []])) }, periods = [], sets = [], counts = { clipped: 0, duplicateIssuer: 0, noMarketCap: 0, implausibleMarketCap: 0, illiquid: 0 };
+  const ids = new Map(), titles = [], col = { title: [], ret: [], spread: [], sector: [], cap: [], vol: [], factor: Object.fromEntries(FACTORS.map(f => [f, []])) }, periods = [], sets = [], counts = { clipped: 0, duplicateIssuer: 0, noMarketCap: 0, implausibleMarketCap: 0, illiquid: 0 };
   const titleOf = i => { if (!ids.has(i)) { ids.set(i, titles.length); const t = opt.tickerOf(secs[i].id); titles.push([t && !secs[i].terminal ? t : null, secs[i].terminal || meta[i].last < cal.length - 3 ? 1 : 0]); } return ids.get(i); };
   const enc = r => { const x = Math.round((1 + r) * Lab.SCALE); if (x > Lab.OPEN - 1) { counts.clipped++; return Lab.OPEN - 1; } return Math.max(0, x); };
   ends.forEach((e, k) => {
     const d = e - 1, date = cal[d], e2 = ends[k + 1], open = e2 === undefined, { uniq, pct } = snapshot(panel, meta, d, counts, opt.minWeeks);
     const at = col.title.length, now = new Set();
-    const push = (i, hs, get) => { col.title.push(titleOf(i)); col.ret.push(open ? Lab.OPEN : enc(periodReturn(secs[i], e, e2, meta[i].last, opt.jump))); col.spread.push(Math.min(255, hs)); for (const f of FACTORS) { const v = get(f); col.factor[f].push(v === null ? Lab.MISSING : Math.round(v * Lab.RANK)); } };
-    uniq.forEach((r, j) => { now.add(r.i); push(r.i, r.hs, f => pct[f][j]); });
+    const push = (i, hs, get, r) => { col.sector.push(r ? r.sector : 0); col.cap.push(r ? Math.max(0, Math.min(Lab.MISSING - 1, Math.round(1000 * Math.log(r.marketCap / 1e6)))) : Lab.MISSING); col.vol.push(r && r.negVol52 < 0 ? Math.min(Lab.MISSING - 1, Math.round(-1e4 * r.negVol52)) : Lab.MISSING); col.title.push(titleOf(i)); col.ret.push(open ? Lab.OPEN : enc(periodReturn(secs[i], e, e2, meta[i].last, opt.jump))); col.spread.push(Math.min(255, hs)); for (const f of FACTORS) { const v = get(f); col.factor[f].push(v === null ? Lab.MISSING : Math.round(v * Lab.RANK)); } };
+    uniq.forEach((r, j) => { now.add(r.i); push(r.i, r.hs, f => pct[f][j], r); });
     secs.forEach((s, i) => { const m = meta[i]; if (now.has(i) || k - m.seen >= HOLD_MONTHS || m.seen < 0) return; if (m.last < e || (s.terminal && s.terminal.lastIdx < e) || !(s.adj[e] > 0)) return; push(i, 50, () => null); });
     now.forEach(i => { meta[i].seen = k; }); sets.push([d, now]);
     periods.push({ from: cal[e], to: open ? null : cal[e2], month: nextMonth(cal[e]), decision: date, at, rows: col.title.length - at, eligible: uniq.length, bench: open ? null : panel.benchmark.levels[e2] / panel.benchmark.levels[e] - 1, ...(open ? { open: true } : {}) });
@@ -128,10 +128,10 @@ function build(panel, opt) {
   // Anfang ohne genügend Titel (SEC-Zahlen beginnen um 2010) fällt weg: ein Backtest über zehn Aktien sagt nichts.
   while (periods.length && periods[0].eligible < MIN_ELIGIBLE) periods.shift();
   if (!periods.length) throw Error('NO_PERIOD_WITH_ENOUGH_TITLES');
-  const cut = periods[0].at; for (const c of [col.title, col.ret, col.spread, ...Object.values(col.factor)]) c.splice(0, cut); periods.forEach(p => { p.at -= cut; });
+  const cut = periods[0].at; for (const c of [col.title, col.ret, col.spread, col.sector, col.cap, col.vol, ...Object.values(col.factor)]) c.splice(0, cut); periods.forEach(p => { p.at -= cut; });
   if (titles.length > 65535) throw Error('TOO_MANY_TITLES');
   const tr = panel.basis === 'TOTAL_RETURN', delisted = titles.filter(t => t[1]).length;
-  const head = { schemaVersion: Lab.SCHEMA, label: 'Forschung, nicht zertifiziert', certification: 'NOT_CERTIFIED', asOf: periods.at(-1).from, factors: FACTORS, maxUniverse: MAX_UNIVERSE, rows: col.title.length,
+  const head = { schemaVersion: Lab.SCHEMA, label: 'Rückrechnung, keine Prognose', certification: 'NOT_CERTIFIED', asOf: periods.at(-1).from, factors: FACTORS, maxUniverse: MAX_UNIVERSE, rows: col.title.length,
     basis: panel.basis, benchmark: tr ? 'S&P 500 (SPY) mit Dividenden' : 'S&P 500 (SPY) ohne Dividenden', includesDelisted: secs.some(s => s.terminal), pitFundamentals: panel.meta.fundamentalsSource === 'PIT_ORIGINAL_FILING',
     terminalRecovery: BT.DEFAULTS.terminalRecovery, counts: { titles: titles.length, delisted, ...counts }, provenance: { datasetHash: panel.provenance.datasetHash, engines: [MP.VERSION, F.VERSION, C.VERSION] }, periods, titles };
   return { head, cols: col, sets, meta };
@@ -157,8 +157,8 @@ function current(panel, listed) {
   const meta = prepare(panel), secs = panel.securities, n = secs.filter((_, i) => meta[i].last >= panel.calendar.length - 5).length;
   let d = panel.calendar.length - 1; while (d > 0 && secs.filter(s => s.adj[d] > 0).length < 0.8 * n) d--;
   const counts = { noMarketCap: 0, implausibleMarketCap: 0, illiquid: 0, duplicateIssuer: 0 }, { uniq, pct } = snapshot(panel, meta, d, counts), rows = [];
-  uniq.forEach((r, j) => { const e = listed.get(secs[r.i].id); if (e) rows.push([e.s, e.n, Math.round(r.marketCap / 1e6), FACTORS.map(f => pct[f][j])]); });
-  return { schemaVersion: 'strategy-lab-current-1.0.0', label: 'Rechenmodell, keine Empfehlung', recommendation: false, asOf: panel.calendar[d], currency: 'USD', factors: FACTORS, columns: ['ticker', 'name', 'marketCapMillion', 'ranks'], rows };
+  uniq.forEach((r, j) => { const e = listed.get(secs[r.i].id); if (e) rows.push([e.s, e.n, Math.round(r.marketCap / 1e6), FACTORS.map(f => pct[f][j]), r.sector, r.negVol52 < 0 ? Math.round(-1000 * r.negVol52) / 10 : null]); });
+  return { schemaVersion: 'strategy-lab-current-1.0.0', label: 'Rechenmodell, keine Empfehlung', recommendation: false, asOf: panel.calendar[d], currency: 'USD', factors: FACTORS, columns: ['ticker', 'name', 'marketCapMillion', 'ranks', 'sector', 'volatility'], sectors: Lab.SECTORS, rows };
 }
 
 function main() {
