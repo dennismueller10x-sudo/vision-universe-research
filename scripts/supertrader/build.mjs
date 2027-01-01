@@ -1008,7 +1008,7 @@ function writeStaticPages() {
     ['index.html', 'home', 'Supertrader — Vision Universe®', '13 Methoden berühmter Trader als feste Regeln, jeden Tag auf alle US-Aktien angewendet. Musterdepots zeigen, was die Regel tun würde. Ohne echtes Geld.', 1],
     ['treffer/index.html', 'signals', 'Treffer — Supertrader — Vision Universe®', 'Wo steht welche Aktie im Ablauf einer Methode? Wartet, Aufgenommen, Im Musterdepot, Abgegeben — mit vollständigem Protokoll.', 2],
     ['strategies/index.html', 'strategies', 'Methoden — Supertrader — Vision Universe®', 'Was sucht welche Methode? Ein Name je Methode, fünf mit Musterdepot.', 2],
-    ['forschung/index.html', 'backtests', 'Forschung — Supertrader — Vision Universe®', 'Wie belastbar ist welche Methode? Prüfstand, Datenabdeckung und Stand je Methode. Forschung, nicht zertifiziert.', 2],
+    ['forschung/index.html', 'backtests', 'Forschung — Supertrader — Vision Universe®', 'Wie belastbar ist welche Methode? Prüfstand, Datenabdeckung und Stand je Methode. Rückrechnung, keine Prognose.', 2],
     ['stock/index.html', 'stock', 'Methoden — Supertrader — Vision Universe®', 'Welche der 13 Methoden eine Aktie erkennen.', 2],
     ['beispiel/index.html', 'replay', 'So läuft ein Durchgang — Supertrader — Vision Universe®', 'Historisches Beispiel an echten Kursen: wie Bestätigung, Aufnahme, Ungültig-Marke und Abgabe im Musterdepot ablaufen. Kein aktueller Treffer.', 2],
     ['sources/index.html', 'sources', 'Quellen — Supertrader — Vision Universe®', 'Woher die Regeln der Supertrader-Methoden stammen: Bücher, Interviews, eigene Websites der Trader.', 2],

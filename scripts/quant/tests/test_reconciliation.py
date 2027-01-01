@@ -409,6 +409,59 @@ class BelegteAbgaengeTests(unittest.TestCase):
         self.assertFalse(a["reconciled"])
         self.assertIsNone(a["explainedDelta"])
 
+
+class DauerregelFreigabeTests(unittest.TestCase):
+    """Steuerung 01.01.2027: ein Zugang ueber die Dauerregel fuehrt ohne Handfreigabe zu reconciled=true. Die Freigabe legt der
+    Lauf selbst ab (scripts/market/record-auto-expansion.mjs); ihr Ausgangsstand liegt nach belegten Abgaengen unter dem
+    abgenommenen Umfang (EIGQ 30.12.2026). Gezaehlt wird sie, weil sie nach der Messung entstanden ist."""
+
+    AKZ = BelegteAbgaengeTests.AKZ
+    MARKT = BelegteAbgaengeTests.MARKT
+    GEMESSEN = BelegteAbgaengeTests.GEMESSEN
+    GEMESSEN_AM = "2026-12-29T07:43:31.878Z"
+
+    def lauf(self, d, freigabe):
+        d = Path(d)
+        BelegteAbgaengeTests.stand(self, d, [], {})               # Verzeichnisse und Eignung
+        cm = d / "quant/data/market/history/coverage-metrics.json"
+        doc = json.loads(cm.read_text()); doc["generatedAt"] = self.GEMESSEN_AM; cm.write_text(json.dumps(doc))
+        (d / "quant/data/market/security-master/eligibility.json").write_text(json.dumps({"decisions": [
+            {"securityId": "ref_J", "product_eligibility": "EXCLUDED",
+             "product_eligibility_reason": "CONFIRMED_LISTING_ENDED:MASTER_INACTIVE"}]}))
+        frei = d / "docs/data/security-master"
+        frei.mkdir(parents=True)
+        (frei / (freigabe["id"] + ".json")).write_text(json.dumps(freigabe))
+        aktuell = self.GEMESSEN[:9] + ["ref_K"]                       # J belegt weg (technisch zu kurz), K neu und gedeckt
+        records = [{"memberId": m} for m in aktuell]
+        ids = set(aktuell)
+        z = rec._zugaenge_im_stand(records, ids, ids, root=d)
+        return rec._accepted_state(self.MARKT, 9, 8, 10, zugaenge=lambda basis: z(basis, frei),
+                                   abgaenge=rec._abgaenge_im_stand(records, root=d))
+
+    @staticmethod
+    def freigabe(**k):
+        doc = {"id": "eligibility-expansion-auto-2026-12-30-1", "quelle": "DAUERREGEL", "generatedAt": "2026-12-30T06:21:00Z",
+               "productUniverseBefore": 9, "membersAdded": ["ref_K"]}
+        doc.update(k)
+        return doc
+
+    def test_zugang_der_dauerregel_ohne_handfreigabe_geht_auf(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            a = self.lauf(d, self.freigabe())
+        self.assertTrue(a["reconciled"], a.get("explainedDelta"))
+        self.assertEqual(a["explainedDelta"]["class"], "APPROVED_UNIVERSE_EXIT")
+        self.assertEqual(a["explainedDelta"]["additions"], ["ref_K"])
+
+    def test_freigabe_vor_der_messung_oder_ohne_dauerregel_zaehlt_unter_dem_umfang_nicht(self):
+        import tempfile
+        for k in ({"generatedAt": "2026-12-29T06:20:00Z"}, {"quelle": None}, {"generatedAt": None}):
+            with tempfile.TemporaryDirectory() as d:
+                a = self.lauf(d, self.freigabe(**k))
+            self.assertFalse(a["reconciled"], k)
+            self.assertIn("ohne Freigabe", a["explainedDelta"]["reason"], k)
+
+
 if __name__ == "__main__":
     unittest.main()
 

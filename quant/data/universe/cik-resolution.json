@@ -1,22 +1,22 @@
 {
   "version": "company-master-1.0.0",
-  "generatedAt": "2027-01-01T06:26:05.137Z",
+  "generatedAt": "2027-01-01T19:49:23.578Z",
   "source": {
     "cikMap": "OK",
     "config": "quant/config/sec-universe.json"
   },
   "note": "Drei Zustaende, nicht zwei. AMBIGUOUS heisst: es gaebe eine Wahl, und sie wird nicht getroffen (§3). Keine geratene CIK.",
   "totals": {
-    "CIK_RESOLVED": 6499,
-    "CIK_UNRESOLVED": 1346,
+    "CIK_RESOLVED": 6521,
+    "CIK_UNRESOLVED": 1349,
     "CIK_AMBIGUOUS": 0,
-    "instruments": 7845
+    "instruments": 7870
   },
   "unresolvedByEligibility": {
-    "EXCLUDED": 1014,
+    "EXCLUDED": 1016,
     "SEPARATE_CLASS": 295,
     "REVIEW": 25,
-    "ELIGIBLE": 12
+    "ELIGIBLE": 13
   },
   "resolved": [
     {
@@ -441,6 +441,14 @@
       "symbol": "ACCS",
       "cik": "0000843006",
       "issuerId": "iss_cik_0000843006",
+      "source": "sec:company_tickers_exchange"
+    },
+    {
+      "member": "ref_ACCV",
+      "instrumentId": "vu_f413b3069a4072",
+      "symbol": "ACCV",
+      "cik": "0002141406",
+      "issuerId": "iss_cik_0002141406",
       "source": "sec:company_tickers_exchange"
     },
     {
@@ -945,6 +953,14 @@
       "symbol": "ADPT",
       "cik": "0001478320",
       "issuerId": "iss_cik_0001478320",
+      "source": "sec:company_tickers_exchange"
+    },
+    {
+      "member": "ref_ADRX",
+      "instrumentId": "vu_2d7916b4395972",
+      "symbol": "ADRX",
+      "cik": "0001802369",
+      "issuerId": "iss_cik_0001802369",
       "source": "sec:company_tickers_exchange"
     },
     {
@@ -3156,6 +3172,14 @@
       "source": "sec:company_tickers_exchange"
     },
     {
+      "member": "ref_AOMC",
+      "instrumentId": "vu_4473c6b3844130",
+      "symbol": "AOMC",
+      "cik": "0000798528",
+      "issuerId": "iss_cik_0000798528",
+      "source": "sec:company_tickers_exchange"
+    },
+    {
       "member": "ref_AOMD",
       "instrumentId": "vu_f009bf09ea35cc",
       "symbol": "AOMD",
@@ -4908,6 +4932,14 @@
       "source": "sec:company_tickers_exchange"
     },
     {
+      "member": "ref_AVRX",
+      "instrumentId": "vu_d4d0060acf22d9",
+      "symbol": "AVRX",
+      "cik": "0001661059",
+      "issuerId": "iss_cik_0001661059",
+      "source": "sec:company_tickers_exchange"
+    },
+    {
       "member": "ref_AVT",
       "instrumentId": "vu_116c2cbe239981",
       "symbol": "AVT",
@@ -4953,6 +4985,14 @@
       "symbol": "AVY",
       "cik": "0000008818",
       "issuerId": "iss_cik_0000008818",
+      "source": "sec:company_tickers_exchange"
+    },
+    {
+      "member": "ref_AVZO",
+      "instrumentId": "vu_c215fcff4f4530",
+      "symbol": "AVZO",
+      "cik": "0001739410",
+      "issuerId": "iss_cik_0001739410",
       "source": "sec:company_tickers_exchange"
     },
     {
@@ -15978,46 +16018,6 @@
       "cik": "0001101239",
       "issuerId": "iss_cik_0001101239",
       "source": "sec:company_tickers_exchange"
-    },
-    {
-      "member": "ref_EQNR",
-      "instrumentId": "vu_61c90dde64e188",
-      "symbol": "EQNR",
-      "cik": "0001140625",
-      "issuerId": "iss_cik_0001140625",
-      "source": "sec:company_tickers_exchange"
-    },
-    {
-      "member": "ref_EQPT",
-      "instrumentId": "vu_b97d2785dff050",
-      "symbol": "EQPT",
-      "cik": "0001693736",
-      "issuerId": "iss_cik_0001693736",
-      "source": "sec:company_tickers_exchange"
-    },
-    {
-      "member": "ref_EQS",
-      "instrumentId": "vu_7383c401d547c4",
-      "symbol": "EQS",
-      "cik": "0000878932",
-      "issuerId": "iss_cik_0000878932",
-      "source": "sec:company_tickers_exchange"
-    },
-    {
-      "member": "ref_EQT",
-      "instrumentId": "vu_69d30ca86460c2",
-      "symbol": "EQT",
-      "cik": "0000033213",
-      "issuerId": "iss_cik_0000033213",
-      "source": "sec:company_tickers_exchange"
-    },
-    {
-      "member": "ref_EQX",
-      "instrumentId": "vu_ca38daeea85c10",
-      "symbol": "EQX",
-      "cik": "0001756607",
-      "issuerId": "iss_cik_0001756607",
-      "source": "sec:company_tickers_exchange"
     }
   ],
   "resolvedTruncated": true,
@@ -16109,7 +16109,7 @@
       "instrumentId": "vu_8658b1f83e144e",
       "symbol": "AAPGV",
       "exchange": "NASDAQ",
-      "securityClass": "ADR",
+      "securityClass": "WHEN_ISSUED",
       "productEligibility": "EXCLUDED",
       "reason": "Kuerzel steht nicht in den SEC-Verzeichnissen."
     },
@@ -16726,6 +16726,15 @@
       "reason": "Kuerzel steht nicht in den SEC-Verzeichnissen."
     },
     {
+      "member": "ref_AMBX",
+      "instrumentId": "vu_aadaf96f81c767",
+      "symbol": "AMBX",
+      "exchange": "NASDAQ",
+      "securityClass": "EQUITY_COMMON",
+      "productEligibility": "ELIGIBLE",
+      "reason": "Kuerzel steht nicht in den SEC-Verzeichnissen."
+    },
+    {
       "member": "ref_AMH_P_G",
       "instrumentId": "vu_0d155365d6eb9b",
       "symbol": "AMH-P-G",
@@ -16775,7 +16784,7 @@
       "instrumentId": "vu_feb2d5e963ca9c",
       "symbol": "ANABV",
       "exchange": "NASDAQ",
-      "securityClass": "EQUITY_COMMON",
+      "securityClass": "WHEN_ISSUED",
       "productEligibility": "EXCLUDED",
       "reason": "Kuerzel steht nicht in den SEC-Verzeichnissen."
     },
@@ -16784,7 +16793,7 @@
       "instrumentId": "vu_19750b00738864",
       "symbol": "ANGIV",
       "exchange": "NASDAQ",
-      "securityClass": "EQUITY_COMMON",
+      "securityClass": "WHEN_ISSUED",
       "productEligibility": "EXCLUDED",
       "reason": "Kuerzel steht nicht in den SEC-Verzeichnissen."
     },
@@ -17270,8 +17279,8 @@
       "instrumentId": "vu_d552fc171c8cbd",
       "symbol": "AXMVV",
       "exchange": "NASDAQ",
-      "securityClass": "EQUITY_COMMON",
-      "productEligibility": "ELIGIBLE",
+      "securityClass": "WHEN_ISSUED",
+      "productEligibility": "EXCLUDED",
       "reason": "Kuerzel steht nicht in den SEC-Verzeichnissen."
     },
     {
@@ -17811,15 +17820,6 @@
       "symbol": "BLEUU",
       "exchange": "NASDAQ",
       "securityClass": "UNIT",
-      "productEligibility": "EXCLUDED",
-      "reason": "Kuerzel steht nicht in den SEC-Verzeichnissen."
-    },
-    {
-      "member": "ref_BLEUW",
-      "instrumentId": "vu_a77a6c2a64b234",
-      "symbol": "BLEUW",
-      "exchange": "NASDAQ",
-      "securityClass": "WARRANT",
       "productEligibility": "EXCLUDED",
       "reason": "Kuerzel steht nicht in den SEC-Verzeichnissen."
     }

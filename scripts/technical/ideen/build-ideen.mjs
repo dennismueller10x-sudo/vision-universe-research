@@ -101,7 +101,7 @@ for (const r of fresh) {
 }
 for (const f of fs.readdirSync(SH)) if (f.endsWith(".json")) fs.unlinkSync(path.join(SH, f));
 for (const [k, v] of Object.entries(byShard)) fs.writeFileSync(path.join(SH, k + ".json"), JSON.stringify({ schemaVersion: "vu-technical-ideen-aktie-1", version: VERSION, asOf, auswahlMonat: monat, aktien: v }));
-const out = { schemaVersion: "vu-technical-ideen-1", version: VERSION, generatedAt: new Date().toISOString(), asOf, monat, label: "Forschung, nicht zertifiziert",
+const out = { schemaVersion: "vu-technical-ideen-1", version: VERSION, generatedAt: new Date().toISOString(), asOf, monat, label: "Regel-Ergebnis, keine Prognose",
   regel: { ...RULE, text: "Unter den 1.000 größten US-Werten (Schluss ≥ 5 $) die 20 mit dem besten Mittel aus Kurstrend (12 Monate ohne den letzten), Profitabilität (Bruttogewinn je Bilanzsumme) und Rückkäufen; gehaltene Werte bleiben, solange sie unter den besten 40 liegen." },
   universum: sel.universum, bewertbar: sel.bewertbar, auswahlAm: sel.asOf, ideas, vorwaerts };
 fs.mkdirSync(OUT, { recursive: true }); fs.writeFileSync(path.join(OUT, "ideen-v1.json"), JSON.stringify(out));

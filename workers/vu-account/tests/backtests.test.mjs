@@ -285,7 +285,7 @@ test('Musterportfolios: gleiche Zugangsregeln, Paket hashgebunden und reproduzie
   assert.equal(r.status, 200);
   assert.match(r.headers.get('cache-control'), /no-store/);
   const b = r.body.bundle;
-  assert.equal(b.label, 'Forschung, nicht zertifiziert');
+  assert.equal(b.label, 'Rückrechnung, keine Prognose');
   assert.equal(b.certification, 'NOT_CERTIFIED');
   assert.equal(b.productionApproved, false);
   assert.deepEqual(await portfolioBundleViolations(b), []);

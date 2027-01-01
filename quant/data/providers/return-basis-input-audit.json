@@ -1,6 +1,6 @@
 {
  "schemaVersion": "return-basis-input-audit-1.0.0",
- "generatedAt": "2027-01-01T08:09:10.000Z",
+ "generatedAt": "2027-01-01T20:17:58.000Z",
  "versions": {
   "audit_logic": "1.0.0"
  },
@@ -9,25 +9,25 @@
  "scope": "CANONICAL_HISTORY",
  "scopeNote": "Gelesen wurde der wiederhergestellte kanonische Barstore.",
  "counters": {
-  "CANONICAL_PRODUCT_UNIVERSE": 5734,
-  "CANONICAL_HISTORY_UNIVERSE": 5733,
-  "RAW_CLOSE_AVAILABLE": 5733,
-  "SPLIT_FACTOR_AVAILABLE": 5733,
-  "DIVIDEND_COLUMN_AVAILABLE": 5733,
-  "DIVIDEND_EVENTS_AVAILABLE": 2883,
-  "ADJUSTED_CLOSE_AVAILABLE": 5733,
-  "TRADING_DATES_AVAILABLE": 5733,
-  "ADJUSTMENT_STATUS_PRESENT": 5733,
-  "RETURN_BASIS_IDENTIFIABLE_UNIVERSE": 5733
+  "CANONICAL_PRODUCT_UNIVERSE": 5755,
+  "CANONICAL_HISTORY_UNIVERSE": 5729,
+  "RAW_CLOSE_AVAILABLE": 5729,
+  "SPLIT_FACTOR_AVAILABLE": 5729,
+  "DIVIDEND_COLUMN_AVAILABLE": 5729,
+  "DIVIDEND_EVENTS_AVAILABLE": 2882,
+  "ADJUSTED_CLOSE_AVAILABLE": 5729,
+  "TRADING_DATES_AVAILABLE": 5729,
+  "ADJUSTMENT_STATUS_PRESENT": 5729,
+  "RETURN_BASIS_IDENTIFIABLE_UNIVERSE": 5729
  },
  "bySource": {
-  "CANONICAL_STORE": 5733
+  "CANONICAL_STORE": 5729
  },
  "byAdjustmentStatus": {
-  "adjusted": 5733
+  "adjusted": 5729
  },
  "exclusions": {
-  "NO_SERIES": 1
+  "NO_SERIES": 26
  },
  "identifiableBySector": {
   "Technology": 18,
@@ -39,7 +39,7 @@
   "Energy": 8,
   "Utilities": 7,
   "Real Estate": 8,
-  "(unclassified)": 5633
+  "(unclassified)": 5629
  },
  "series": [
   {
@@ -9686,18 +9686,6 @@
    "from": "1992-12-09",
    "to": "2026-12-31",
    "dividendEvents": 137,
-   "splitEvents": 3,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_TECH",
-   "ticker": "TECH",
-   "sector": "(unclassified)",
-   "bars": 8561,
-   "from": "1992-12-09",
-   "to": "2026-12-11",
-   "dividendEvents": 74,
    "splitEvents": 3,
    "adjustmentStatus": "adjusted",
    "source": "CANONICAL_STORE"
@@ -20307,18 +20295,6 @@
    "to": "2026-12-31",
    "dividendEvents": 0,
    "splitEvents": 3,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_LAB",
-   "ticker": "LAB",
-   "sector": "(unclassified)",
-   "bars": 1190,
-   "from": "2022-04-05",
-   "to": "2026-12-31",
-   "dividendEvents": 0,
-   "splitEvents": 2,
    "adjustmentStatus": "adjusted",
    "source": "CANONICAL_STORE"
   },
@@ -68805,30 +68781,6 @@
   {
    "securityId": "ref_EIGQ",
    "ticker": "EIGQ",
-   "sector": "(unclassified)",
-   "bars": 3,
-   "from": "2026-12-29",
-   "to": "2026-12-31",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_AXMVV",
-   "ticker": "AXMVV",
-   "sector": "(unclassified)",
-   "bars": 4,
-   "from": "2026-12-28",
-   "to": "2026-12-31",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_FLEXV",
-   "ticker": "FLEXV",
    "sector": "(unclassified)",
    "bars": 3,
    "from": "2026-12-29",

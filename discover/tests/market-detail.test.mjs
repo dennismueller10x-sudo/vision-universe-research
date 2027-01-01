@@ -111,7 +111,7 @@ test("Market Pulse: fuenf Dimensionen, Schlagzeile, Methodik sichtbar, veraltete
   assert.equal(find(node, (n) => n.attrs && n.attrs["data-dimension"] && /dx-puls-dim/.test(n.attrs.class)).length, 5);
   assert.match(t, /Methodik:/);
   assert.match(t, /kein Gesamtscore, keine Prognose, keine Anlageberatung/);
-  assert.match(t, /Makro-Umfeld .* noch nicht zertifiziert/);
+  assert.match(t, /Makro-Umfeld .* noch nicht ausreichend geprüft/);
   assert.doesNotMatch(t, /\/100|Score \d/);
   const alt = Object.values(pulse.dimensions).some((d) => d.evidence.some((e) => e.current === false));
   if (alt) assert.match(t, /nicht aktuell/);

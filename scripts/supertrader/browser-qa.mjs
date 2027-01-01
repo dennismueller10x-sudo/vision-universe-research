@@ -250,7 +250,7 @@ async function main() {
           const r = n.getBoundingClientRect(), own = document.querySelector('main .stp-tabs'), vis = (x) => !!x && x.getClientRects().length > 0 && getComputedStyle(x).display !== 'none';
           return t.hidden && !vis(own) && h.querySelector('.world-name')?.textContent.trim() === 'Supertrader' && r.height > 0 && r.bottom <= innerHeight + 1 && r.bottom >= innerHeight - 40 && [...n.querySelectorAll('a')].map((a) => a.textContent.trim()).join('|') === 'Home|Aktien|Discover|News' && !!n.querySelector('button.menu'); })(),
         homeB: location.pathname === '/supertrader/' ? [...document.querySelectorAll('.st-q[data-q="B"]')].filter((e) => e.textContent.trim() === 'B-Setup').length : 0,
-        researchSection: !!document.querySelector('.st-research, .vu-research') || /Forschung, nicht zertifiziert/i.test(document.body.innerText),
+        researchSection: !!document.querySelector('.st-research, .vu-research') || /(Rückrechnung|Regel-Ergebnis), keine Prognose/i.test(document.body.innerText),
         researchInNear: [...document.querySelectorAll('.st-sec')].filter((x) => /Am nächsten an der Zone/.test(x.querySelector('h2')?.textContent || '')).some((x) => x.querySelector('.st-note-tag.research')),
         evBanner: !!document.querySelector('.st-r-belast'),
         fidBanner: !!document.querySelector('.st-r-fid, .st-fidban, .st-fid'),

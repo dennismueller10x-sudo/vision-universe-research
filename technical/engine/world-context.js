@@ -42,10 +42,10 @@
   /* Abgeschlossene Zustaende (Protokoll), alle anderen sind aktuell. */
   var FINAL = ["CLOSED", "INVALIDATED", "RETIRED", "REASSESSED"];
   /* Wortlaut der Statuscodes aus summary.status. LIVE_NOT_APPROVED wie supertrader/assets/sf-research.js (BLOCK_TXT);
-     DIAGNOSTIC_NOT_CERTIFIED woertlich: diagnostisch, nicht zertifiziert. Unbekannte Codes erscheinen unveraendert,
+     DIAGNOSTIC_NOT_CERTIFIED in Nutzersprache (Owner 01.01.2027: kein Zertifizierungsstand). Unbekannte Codes erscheinen unveraendert,
      nie still als "freigegeben". */
   var STATUS_TXT = {
-    DIAGNOSTIC_NOT_CERTIFIED: "diagnostisch, nicht zertifiziert",
+    DIAGNOSTIC_NOT_CERTIFIED: "Regel-Ergebnis, keine Prognose",
     LIVE_NOT_APPROVED: "nicht für den Live-Betrieb freigegeben",
     NONE: "keine Orders"
   };

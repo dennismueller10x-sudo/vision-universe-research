@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Musterdepot „Bilanz-Depot“ (Regel L1, scripts/research/gross/PROTOKOLL.md) fuer /portfolios/#/bericht. Forschung, nicht zertifiziert.
+/* Musterdepot „Bilanz-Depot“ (Regel L1, scripts/research/gross/PROTOKOLL.md) fuer /portfolios/#/bericht. Rückrechnung, keine Prognose.
    Eingabe: Ergebnis von scripts/research/gross/kombi.mjs --produkt=1 und die EZB-Tageskurse. Alle Betraege in Euro (Owner, 28.12.2026).
    Rueckrechnung bis LIVE_AB, danach getrennt der Live-Teil; keine Kursreihen, nur Depotwerte je Monatsende.
    Veroeffentlichte Monatswerte bleiben stehen: Jeder Lauf haengt nur die neuen Monate an (nachgereichte SEC-Zahlen verschieben sonst die ganze
@@ -45,7 +45,7 @@ export function bauen(d, usd, tickerVon, bisher = null) {
     const jz = jahre.map(([y]) => { const i = tage.findIndex((t) => t.startsWith(String(y))), e = tage.findLastIndex((t) => t.startsWith(String(y))); return b[e] / b[Math.max(0, i - 1)]; }), js = jahre.map(([y]) => { const i = tage.findIndex((t) => t.startsWith(String(y))), e = tage.findLastIndex((t) => t.startsWith(String(y))); return s[e] / s[Math.max(0, i - 1)]; }), l = d.zehn.wechsel.at(-1);
     zehn = { depot: b.map(Math.round), kennzahlen: bahn(b), jahreVorn: jz.filter((x, i) => x > js[i]).length, jahre: jz.map((x) => Math.round((x - 1) * 100)), aufnahmenJeJahr: Math.round(d.zehn.wechsel.filter((x) => x[0] < tage.at(-1)).slice(1).reduce((q, x) => q + x[1].length, 0) / jj), bestand: [...seit].map(([x, tag]) => [id(x), d.firmen[x] ? am(d.firmen[x], L) : null, tag]).sort((x, y) => (y[1] ?? 0) - (x[1] ?? 0) || (x[0] < y[0] ? -1 : 1)), raus: l[2].map(id).sort(), live: T.length > n ? r1(w.at(-1) / w[n - 1] - 1) : null };
   }
-  return { schemaVersion: SCHEMA, label: "Rechenmodell, kein echtes Geld", research: "Forschung, nicht zertifiziert", recommendation: false, asOf: L, waehrung: "EUR", liveAb: LIVE_AB, startwert: START,
+  return { schemaVersion: SCHEMA, label: "Rechenmodell, kein echtes Geld", research: "Rückrechnung, keine Prognose", recommendation: false, asOf: L, waehrung: "EUR", liveAb: LIVE_AB, startwert: START,
     rueckrechnung: { von: tage[0], bis: tage.at(-1), monate: n - 1, tage, depot: a.map(Math.round), sp500: s.map(Math.round), kennzahlen: { depot: bahn(a), sp500: bahn(s), jahreVorn: jahre.filter((x) => x[3]).length, jahre: jahre.length, titel: Math.round(K.slice(0, n - 1).reduce((q, k) => q + k[5], 0) / (n - 1)), aufnahmenJeJahr: Math.round(da.slice(1).reduce((q, w) => q + w[1].length, 0) / jj) }, jahre: jahre.map((x) => x.slice(0, 3)) },
     live, bestand, wechsel, gedreht, namen, zehn, tests: TESTS };
 }

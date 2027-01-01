@@ -509,7 +509,7 @@
       kopfzeile("Die Messwerte im Detail", "Fünf Messwerte, ein Bild",
         "Aus diesen fünf Messwerten entsteht die Einordnung. Jede Zeile zeigt den Wert auf seiner Skala mit den echten Schwellen; der Ring markiert die vorherige Bewertung. Antippen für Belege und Methodik."),
       el("div", { class: "dx-m3-dims" }, zeilen),
-      el("p", { class: "dx-m3-fuss", text: "Makro-Umfeld (Inflation, Wachstum, Arbeitsmarkt): noch nicht zertifiziert und deshalb nicht Teil der Einordnung. Kein Gesamtscore." })
+      el("p", { class: "dx-m3-fuss", text: "Makro-Umfeld (Inflation, Wachstum, Arbeitsmarkt): noch nicht ausreichend geprüft und deshalb nicht Teil der Einordnung. Kein Gesamtscore." })
     ]);
   }
 
