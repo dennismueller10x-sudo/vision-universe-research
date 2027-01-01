@@ -301,7 +301,7 @@ test("RL-16 Burggraben gegen die Zahlen: „keiner“ bei hoher Marge und „kla
   assert.equal(grabenFehler(undefined, 100, 25), null);
 });
 
-test("RL-17 Warum?: Gründe gehören zum Datenstand, Zitat mit Sprecher und Datum, Szene verschwindet nach 200 Tagen", async () => {
+test("RL-17 Warum?: Gründe gehören zum Datenstand, Zitat mit Sprecher und Datum, Szene verschwindet nach 270 Tagen", async () => {
   const { warumFehler } = await import("../producer/reel-check.mjs");
   const { ohneWarum } = await import("../producer/reel-queue.mjs");
   const base = () => { const c = Object.assign(content(), { stand: "2026-12-10", datenstand: "2026-09-30" }); delete c.warum; delete c.warumOffen; return c; };
@@ -314,7 +314,7 @@ test("RL-17 Warum?: Gründe gehören zum Datenstand, Zitat mit Sprecher und Datu
   assert.equal(s.bis, "30.09.2026"); assert.equal(z.datum, "28.10.2026"); assert.equal(z.uebersetzt, true);
   assert.equal(JSON.stringify(z).includes("chance"), false, "Wortlaut bleibt in der Datei");
   const da = (heute) => R.compose(detail(), gut, heute).scenes.some((x) => x.kind === "warum");
-  assert.equal(da("2027-04-18"), true); assert.equal(da("2027-04-19"), false, "201 Tage nach dem Periodenende");
+  assert.equal(da("2027-06-27"), true); assert.equal(da("2027-06-28"), false, "271 Tage nach dem Periodenende");
   const fehler = (w) => R.validateContent(Object.assign(base(), { warum: { ...gut.warum, ...w } })).join(" | ");
   assert.match(fehler({ periode: "2026-06-30" }), /muss dem Datenstand entsprechen/);
   assert.match(fehler({ punkte: [] }), /1 bis 3/);

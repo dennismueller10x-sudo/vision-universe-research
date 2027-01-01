@@ -129,6 +129,11 @@ export function deepLink(url, text) {
 /* ---- Gruende fuer die Szene "Warum?" der Aktienanalyse-Story (stories.mjs) ----
  * Im Lagebericht steht der Gegenstand oft nur in der Ueberschrift ("Cost of revenue" ... "The increase was primarily due to ...").
  * Darum je Fundsatz: naechste kurze Ueberschrift (`kopf`) und, wenn der Satz zurueckverweist, der Satz davor (`davor`). */
+/* Deutsche Mitteilungen (Europa-Stories, europa.mjs) */
+const CAUSE_DE = /\b(?:aufgrund|wegen|bedingt|getrieben|infolge|dank|belastet\w*|zurückzuführen|beigetragen|trug\w*|resultier\w+|profitier\w+|ursächlich|geprägt|getragen|Gründe? (?:dafür|hierfür)|durch)\b/i;
+const MOVE_DE = /(?:stieg\w*|gestiegen\w*|sank\w*|gesunken\w*|erhöh\w*|verringer\w*|rückgang|rückgänge|anstieg\w*|wachstum\w*|zuwachs|zuwächse|verbesser\w*|verschlechter\w*|zurückgegangen|ging\w* \S+(?: \S+){0,12} zurück|reduzier\w*|wuchs\w*|höhere\w*|niedriger\w*|geringer\w*|rückläufig\w*|steigerung\w*|legte\w*)/i;
+const TOPICS_DE = [["margin", /marge|rohertrag|bruttoergebnis|materialaufwand/i], ["costs", /kosten|aufwand|aufwendungen|personal/i], ["profit", /ergebnis|gewinn|verlust|EBIT|überschuss|fehlbetrag/i], ["cash", /cash ?flow|mittelzufluss|mittelabfluss|verschuld|investition|liquid|vorräte/i], ["revenue", /umsatz|umsätze|erlöse|auftragseingang|absatz|gesamtleistung|prämien|mieterträge|zinsüberschuss|provision/i]];
+const topicDe = (x) => { let hit = null, at = Infinity; for (const [t, re] of TOPICS_DE) { const i = x.search(re); if (i >= 0 && i < at) { at = i; hit = t; } } return hit; };
 const RUECKVERWEIS = /^(?:The|This|These|Such|Both)\b.{0,60}\b(?:increases?|decreases?|declines?|changes?|improvements?|growth|reductions?|variance)\b|^(?:It|They|This|These)\b/;
 const istKopf = (p) => !/table of contents/i.test(p) && p.length >= 4 && p.length <= 90 && !/[.;,]$/.test(p) && /[A-Za-z]{4}/.test(p) && !/\$|\d{3}|%/.test(p);
 const NUR_LANG = /\b(?:six|nine)[- ]months?\b/i, QUARTAL = /\b(?:three[- ]months?|quarter|thirteen weeks|twelve weeks|twelve months|fiscal (?:year )?20\d\d|year ended)\b/i;
@@ -153,9 +158,9 @@ export function gruende(roh, { max = 14, perTopic = 4 } = {}) {
       if (rest.length) ss[ss.length - 1] += " " + rest.join(" ");
     }
     ss.forEach((text, k) => {
-      if (text.length < 40 || text.length > 600 || BOILERPLATE.test(text) || !CAUSE.test(text) || !MOVE.test(text)) return;
+      if (text.length < 40 || text.length > 600 || BOILERPLATE.test(text) || !(CAUSE.test(text) && MOVE.test(text)) && !(CAUSE_DE.test(text) && MOVE_DE.test(text))) return;
       const rueck = RUECKVERWEIS.test(text), davor = rueck && k > 0 ? ss[k - 1].slice(-300) : "";
-      const topic = topicOf(text) || topicOf((kopf + ". " + davor).trim()); if (!topic || topic === "outlook") return;
+      const topic = topicOf(text) || topicOf((kopf + ". " + davor).trim()) || (CAUSE_DE.test(text) ? topicDe(text) || topicDe(kopf + " " + davor) : null); if (!topic || topic === "outlook") return;
       let n = 3 + (NUMBER.test(text + " " + davor) ? 2 : 0) + (/\b(?:primarily|mainly|largely|principally|driven)\b/i.test(text) ? 1 : 0) + (QUARTAL.test(text + davor) ? 1 : 0);
       if (GESAMT.test(text.slice(0, 90)) || (rueck && GESAMT.test(kopf + " " + davor.slice(0, 90)))) n += 1;
       if (/\bsegment\b/i.test(text.slice(0, 120) + davor.slice(0, 120))) n -= 1;

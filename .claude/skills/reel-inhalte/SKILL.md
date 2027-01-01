@@ -109,7 +109,7 @@ Bezahlte Datenlieferanten werden nie genannt: weder im Video noch im eingeblende
 4c. **Warum? (Owner 23.12.2026: für alle Aktien, immer zum jüngsten Bericht).** Pflicht bei jeder Datei, die angefasst wird
    (`reel-check` und `reel-europa --check` melden es ab Stand 03.01.2027). Erklärt, *warum* sich die jüngsten Zahlen verändert haben.
    - **`warum.periode`** = `datenstand`. Neuer Bericht heißt neue Gründe; die Prüfung lehnt alte ab. Das Reel blendet die Szene
-     200 Tage nach dem Periodenende selbst aus.
+     270 Tage nach dem Periodenende selbst aus.
    - **`warum.punkte`** (1–3, `{icon, frage, antwort, original, beleg}`): Frage mit „Warum …?“ (höchstens 48 Zeichen) zu dem, was sich am
      stärksten verändert hat (Umsatz, Marge, Gewinn oder Verlust, Investitionen, Schulden). Antwort (höchstens 150 Zeichen) mit dem
      Grund **der Firma** und, wenn Platz ist, einer Zahl mit Vergleich. Beispiel: „Warum stieg die Bruttomarge?“ → „Mehr teure
@@ -127,6 +127,10 @@ Bezahlte Datenlieferanten werden nie genannt: weder im Video noch im eingeblende
      (höchstens 160 Zeichen), `original` = Wortlaut (höchstens 260). Nur ein Satz, nie ganze Passagen (die Mitschriften sind geschützt).
      Nur gelesene Seiten, keine Suchtreffer-Vorschau; keine Sperren oder Bezahlschranken umgehen. Nichts gefunden: Feld weglassen.
      Prognosen der Firma nur mit „Nvidia erwartet …“, nie als unsere Aussage.
+   - **Quellen in Serie (ohne Einzelabruf):** USA: Workflow `firecrawl-fiscal-test.yml`, `modus=stories` (`tickers` leer = alle; SEC, 0 Credits):
+     `scripts/filings/stories.mjs` liefert je Aktie die wörtlichen Begründungssätze aus Bericht und Mitteilung und meldet `neuer`, wenn die SEC
+     jüngere Zahlen führt als die Story. Europa: `node scripts/filings/europa.mjs --out=<Datei> [--tickers=…]` liest die Mitteilungen aus `belege`.
+     Aus diesen Sätzen schreiben, den Satz als `original` übernehmen; nur wenn nichts Brauchbares dabei ist, einzeln recherchieren.
    - **Nachholen:** Ohne Auftrag kommt `warum` mit dem nächsten Bericht jeder Firma dazu. Auftrag „Warum nachholen“:
      `node products/aktie/producer/reel-queue.mjs --ohne-warum --n <Anzahl>`; nur dieses Feld und seine Belege ergänzen. `stand` und
      `datenstand` bleiben (sonst übersieht `--ereignisse` Meldungen dazwischen); gibt es schon einen neueren Bericht, Schritt 3 nehmen.

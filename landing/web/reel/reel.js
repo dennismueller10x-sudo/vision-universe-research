@@ -102,8 +102,9 @@
      letzten 20 Jahre, damit Betrag und Sparplan greifbar bleiben. Die ETF-Reels (vorsorge/ui/etf-reel.js) nutzen dieselben Szenen. */
   var KURS_JAHRE = 20, MON = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
   /* „Warum?“ (Owner 23.12.2026): Gründe hinter den jüngsten Zahlen, so wie die Firma sie nennt. Gehört immer zum Datenstand der
-     Datei; ohne neuen Bericht verschwindet die Szene 200 Tage nach dem Periodenende von selbst. */
-  var WARUM_TAGE = 200;
+     Datei; ohne neuen Bericht verschwindet die Szene 270 Tage nach dem Periodenende von selbst
+     (neun Monate: Firmen mit Halbjahresberichten legen erst Ende März nach). */
+  var WARUM_TAGE = 270;
 
   /* ----------------------------------------------------------------- Helfer */
   function isNum(v) { return typeof v === "number" && isFinite(v); }
