@@ -3,7 +3,8 @@
  * Baut das Artefakt der Seite /portfolios/rueckblick/ aus dem Forschungslauf `merkmale-strategien` (strategien.json und
  * strategie-kurven.json, docs/research/backtest2/PROTOKOLL.md §4af). Rechnet keine Strategie neu; die Vergleichslinien
  * (S&P 500 und Nasdaq-100 mit Dividenden) kommen aus vorsorge/data/series.
- *   node scripts/portfolios/rueckblick-export.mjs --lauf VERZEICHNIS --out rueckblick-v1.json [--vorschau DATEI.html]
+ *   node scripts/portfolios/rueckblick-export.mjs --lauf VERZEICHNIS --out rueckblick-v1.json [--depot momentum-depot.json] [--vorschau DATEI.html]
+ * --depot: Stand des laufenden Momentum-Depots (§4ag) für den Abschnitt „Läuft live mit“.
  * state bleibt INTERN; PUBLISHED setzt nur die Owner-Freigabe (öffentliche Renditeaussage). Ergebnis nicht committen, solange INTERN.
  * --vorschau schreibt zusätzlich eine einzelne HTML-Datei mit denselben Seitendateien (nur für den Owner).
  */
@@ -34,7 +35,7 @@ export const RULES = {
 export const WELTEN = { usa1000: ['1.000 größte US-Firmen', 'USA 1.000', 'SPY', 'S&P 500', 20], sp500: ['S&P 500', 'S&P 500', 'SPY', 'S&P 500', 20], ndx: ['Nasdaq-100', 'Nasdaq-100', 'QQQ', 'Nasdaq-100', 10], neben: ['Nebenwerte (Platz 1.001 bis 2.500)', 'Nebenwerte', 'SPY', 'S&P 500', 20] };
 
 /** src: strategien.json, curves: strategie-kurven.json, bench: { SPY: [[Datum, Wert]], QQQ: … } */
-export function build(src, curves, bench) {
+export function build(src, curves, bench, depot = null, nameOf = () => null) {
   if (src?.schema !== 'backtest2-strategien-1.0.0' || src.smoke || curves?.smoke) throw new Error('LAUF_UNGUELTIG');
   const get = (w, id) => { const k = curves.kurven.find((x) => x.welt === w && x.id === id); if (!k) throw new Error(`KURVE_FEHLT ${w} ${id}`); return k.punkte; }, dates = get('usa1000', 'momentum').map((p) => p[0]), sig = (v) => +v.toPrecision(5), line = (k) => { const a = valueAt(bench[k], dates[0]); return dates.map((d) => sig(valueAt(bench[k], d) / a)); };
   const wahl = src.auswahl?.['K3-alle'], best = (id) => { const r = src.strategien.filter((x) => x.id === id && x.welt === 'usa1000').sort((a, b) => a.n - b.n)[0]; return r; };
@@ -46,6 +47,7 @@ export function build(src, curves, bench) {
     })),
     probe: wahl ? { ab: 2016, rendite: wahl.cagr, verlust: wahl.maxDd, sp500: wahl.spy, depots: src.strategien.filter((x) => x.familie !== 'Kontrolle').length, gesichert: src.strategien.filter((x) => x.pKorrigiert < 0.05).length } : null,
     tage: best('momentum')?.tage ? { name: 'Momentum', renditen: best('momentum').tage } : null,
+    live: depot ? { name: 'Momentum', start: depot.start, stichtag: depot.stichtag, pruefsumme: depot.momentum.pruefsumme, monate: depot.momentum.monate.map((x) => [x.bis, x.rendite, x.sp500]), aktien: depot.momentum.liste.map((x) => [x.ticker, nameOf(x.ticker), x.momentum]) } : null,
     regeln: [
       'Jede Regel wählt aus der Liste, wie sie am jeweiligen Tag aussah. Beim S&P 500 und beim Nasdaq-100 sind das die damaligen Mitglieder laut Meldungen der Indexfonds an die US-Börsenaufsicht.',
       'Später verschwundene Firmen zählen mit, soweit ihre Kurse vorliegen. Ein Teil fehlt, die Werte können deshalb zu hoch sein.',
@@ -60,8 +62,9 @@ export function preview(doc) {
   const read = (f) => fs.readFileSync(path.join(ROOT, 'portfolios/rueckblick', f), 'utf8'), json = JSON.stringify(doc).replace(/</g, '\\u003c');
   return `<!DOCTYPE html>\n<html lang="de">\n<head>\n<meta charset="utf-8">\n<title>Rückblick Musterdepots</title>\n<meta name="claude:search" content="Interne Vorschau mit Verlaufscharts: ${CATALOG.length} Aktien-Strategien in vier Aktienwelten (1.000 größte US-Firmen, S&amp;P 500, Nasdaq-100, Nebenwerte), zurückgerechnet gegen den Index. Welt und Strategie wählen, Verlauf, Verluste und Jahre vergleichen.">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<style>:root{color-scheme:dark}body{margin:0;background:#000}:root[data-theme=light]{color-scheme:light}:root[data-theme=light] body{background:#fff}\n${read('rueckblick.css')}</style>\n</head>\n<body>\n<main class="rb" id="rb-main" tabindex="-1"></main>\n<script>window.VU_RUECKBLICK_VORSCHAU=${json};</script>\n<script>${read('rueckblick.js')}</script>\n</body>\n</html>\n`;
 }
+const names = () => { const m = new Map(JSON.parse(fs.readFileSync(path.join(ROOT, 'quant/data/market/security-master/company-names.json'), 'utf8')).rows.map((r) => [r.ticker, r.displayName || r.companyName])); return (t) => m.get(t) || null; };
 if (import.meta.url === `file://${process.argv[1]}`) {
   const a = {}; for (let i = 2; i < process.argv.length; i += 2) a[process.argv[i].slice(2)] = process.argv[i + 1];
   if (!a.lauf || !a.out) throw new Error('--lauf und --out sind Pflicht');
-  const read = (f) => JSON.parse(fs.readFileSync(path.join(a.lauf, f), 'utf8')), doc = build(read('strategien.json'), read('strategie-kurven.json'), loadBenchmarks()); fs.writeFileSync(a.out, JSON.stringify(doc)); if (a.vorschau) fs.writeFileSync(a.vorschau, preview(doc));
+  const read = (f) => JSON.parse(fs.readFileSync(path.join(a.lauf, f), 'utf8')), doc = build(read('strategien.json'), read('strategie-kurven.json'), loadBenchmarks(), a.depot ? JSON.parse(fs.readFileSync(a.depot, 'utf8')) : null, a.depot ? names() : undefined); fs.writeFileSync(a.out, JSON.stringify(doc)); if (a.vorschau) fs.writeFileSync(a.vorschau, preview(doc));
 }

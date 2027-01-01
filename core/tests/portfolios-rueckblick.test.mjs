@@ -40,3 +40,8 @@ test("RB-4 · Unvollständige Daten und Rauchtests werden abgelehnt; Vorschau en
   assert.throws(() => build({ ...src(), smoke: true }, kurven(), bench)); const k = kurven(); k.kurven.pop(); assert.throws(() => build(src(), k, bench), /KURVE_FEHLT/); const t = kurven(); t.kurven[5].punkte = t.kurven[5].punkte.slice(1); assert.throws(() => build(src(), t, bench), /TAGE_UNGLEICH/);
   const doc = build(src(), kurven(), bench); assert.match(preview(doc), /VU_RUECKBLICK_VORSCHAU/); doc.welten[0].depots[0].werte.pop(); assert.equal(R.validate(doc), "PUNKTE");
 });
+
+test("RB-5 · Laufendes Depot: vor dem ersten Monatsschluss keine Rendite, danach verkettet; ohne Stand kein Abschnitt", () => {
+  const depot = (monate) => ({ start: "2026-12-31", stichtag: "2027-02-26", momentum: { pruefsumme: "x", monate, liste: [{ ticker: "AAA", momentum: 1.5 }] } }), st = { w: "usa1000", id: "momentum", fam: null, mode: "wert", range: 0, all: false }, v = (m) => R.view(build(src(), kurven(), bench, m && depot(m), () => "Alpha AG"), st);
+  assert.match(v([]), /Der erste Monat läuft/); assert.match(v([]), /Alpha AG/); assert.match(v([{ bis: "a", rendite: 0.1, sp500: 0 }, { bis: "b", rendite: 0.1, sp500: 0.01 }]), /\+21,0 %/); assert.doesNotMatch(v(null), /läuft live mit/);
+});
