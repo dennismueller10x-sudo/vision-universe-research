@@ -66,3 +66,11 @@ test('Auswahl aus dem Katalog nutzt nur Vorjahre', () => {
   const year = Array.from({ length: 84 }, (_, e) => 2011 + Math.floor(e / 12)), A = { welt: 'w', id: 'a', monthly: year.map((y) => (y < 2016 ? 0.02 : -0.02)) }, B = { welt: 'w', id: 'b', monthly: year.map((y) => (y < 2016 ? 0 : 0.02)) }, r = walkCatalog([A, B], year, { first: 2016, k: 1 });
   assert.deepEqual(r.wahl[0], { jahr: 2016, wahl: ['w:a'] }); assert.ok(r.monthly.slice(0, 12).every((x) => x === -0.02));
 });
+
+test('Größe aus dem Indexgewicht: nur ohne glaubwürdige Meldung, S&P 500 vor dem gedeckelten Nasdaq-Gewicht, zwei Aktienlinien zählen zusammen', () => {
+  const m = market(), b = bundles.slice(); b[5] = null; const plain = table(m, (s) => bundles[s], { from: '2012-06' }).months[0].rows, c0 = (s) => plain.find((r) => r.s === s).cap;
+  const w = (f) => new Map(Array.from({ length: 20 }, (_, s) => [s, c0(s) / 1e6 * f(s)])), at = [{ date: '2012-03-31' }], opt = { from: '2012-06', cikOf: (s) => (s === 8 || s === 9 ? 'X' : 'C' + s) };
+  const spy = [{ ...at[0], members: w((s) => (s === 8 || s === 9 ? 0.5 : 1)), total: 20 }], qqq = [{ ...at[0], members: w((s) => (s === 3 ? 0.01 : 1)), total: 20 }], r = table(m, (s) => b[s], { ...opt, member: { SPY: spy, QQQ: qqq } }).months[0].rows, c = (s) => r.find((x) => x.s === s);
+  assert.equal(c(3).cap, c0(3)); assert.ok(Math.abs(c(5).cap / c0(5) - 1) < 1e-6); assert.equal(c(8).cap, c0(8)); assert.equal(c(8).teil, c0(8) / 2);
+  const only = table(m, (s) => b[s], { ...opt, member: { QQQ: qqq } }).months[0].rows; assert.ok(Math.abs(only.find((x) => x.s === 3).cap / (c0(3) * 0.01) - 1) < 1e-6);
+});

@@ -997,7 +997,8 @@ Meldung Stammaktien zählt, während der Kurs für Hinterlegungsscheine gilt (LT
 Neue Regel in `boersenwert.mjs`, festgelegt vor dem neuen Lauf und ohne Blick auf Depotrenditen: (1) Firmen, die nur jährlich melden
 (20-F/40-F), zählen nicht zu den US-Firmen; Indexmitglieder bleiben. (2) Aktienzahl gegen Gewinn ÷ Gewinn je Aktie, sonst gegen das
 Vorjahr: nahe 10^±3, ±6, ±9 berichtigt, sonst über Faktor 30 kein Wert. (3) Tagesumsatz unter 0,02 % des Börsenwerts ab 2 Mrd. $: kein
-Wert. (4) Indexmitglieder mit mehr als vierfacher Abweichung vom Indexgewicht: Größe aus dem Gewicht. **Abnahme:** nach Börsenwert
+Wert. (4) Indexmitglieder mit mehr als vierfacher Abweichung vom Indexgewicht: Größe aus dem Gewicht. Das S&P-500-Gewicht geht vor,
+weil das Nasdaq-Gewicht gedeckelt ist; zwei Aktienlinien einer Firma zählen zusammen. **Abnahme:** nach Börsenwert
 gewichtet höchstens 2 Pp Abstand zu SPY und QQQ in den drei großen Welten, sonst gilt der Lauf nicht. Die Stufen 18 und 19 rechnen noch
 mit dem ungeprüften Börsenwert; ihre Zahlen gelten bis zum Vergleich mit dem neuen Lauf unter diesem Vorbehalt.
 

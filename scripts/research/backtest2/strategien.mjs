@@ -129,9 +129,10 @@ export function table(m, bundleOf, { from = FROM, pool = POOL, shift = 0, sicOf 
     for (const [f, l] of Object.entries(member)) inIdx[f] = membersAt(l, date);
     for (let s = 0; s < m.S; s++) { const i = s * m.T + t; if (!(m.c[i] > 0)) continue; const isIn = Object.values(inIdx).some((x) => x && x.members.has(s)); if (m.rank[i] > 3000 && !isIn) continue; const { cap, grund } = checkedCap(m, s, t, bundleOf(s)); if (grund) pruef[grund] = (pruef[grund] || 0) + 1; if (cap > 0 || isIn) caps.push([s, cap > 0 ? cap : 0, 0, grund === 'AUSLAND']); }
     caps.sort((a, b) => b[1] - a[1] || a[0] - b[0]);
-    for (const x of Object.values(inIdx)) if (x) { const q = caps.filter(([s, c]) => c > 0 && x.members.get(s) > 0).map(([s, c]) => c / x.members.get(s)).sort((a, b) => a - b), f = q[q.length >> 1]; if (f) for (const r of caps) { const g = x.members.get(r[0]) * f; if (g > 0 && !(r[1] / g > 1 / 4 && r[1] / g < 4)) { if (r[1]) pruef.GEWICHT = (pruef.GEWICHT || 0) + 1; r[2] = g; r[1] = 0; } } } // ohne glaubwürdige Meldung: Größe aus dem Indexgewicht
+    const sp = inIdx.SPY?.members, lines = new Map(); for (const [s] of caps) { const c = cikOf(s); if (c) lines.set(c, (lines.get(c) || 0) + 1); }
+    for (const x of [inIdx.SPY, inIdx.QQQ]) if (x) { const q = caps.filter(([s, c]) => c > 0 && x.members.get(s) > 0).map(([s, c]) => c / x.members.get(s)).sort((a, b) => a - b), f = q[q.length >> 1]; if (f) for (const r of caps) { if (x !== inIdx.SPY && sp?.has(r[0])) continue; const n = lines.get(cikOf(r[0])) || 1, g = x.members.get(r[0]) * f * n; if (g > 0 && !(r[1] / g > 1 / 4 && r[1] / g < 4)) { if (r[1]) pruef.GEWICHT = (pruef.GEWICHT || 0) + 1; r[2] = g; r[1] = 0; } } } // ohne glaubwürdige Meldung: Größe aus dem Indexgewicht
     caps.sort((a, b) => (b[1] || b[2] || 0) - (a[1] || a[2] || 0) || a[0] - b[0]);
-    const rows = [], lines = new Map(); let pos = 0; for (const [s] of caps) { const c = cikOf(s); if (c) lines.set(c, (lines.get(c) || 0) + 1); }
+    const rows = []; let pos = 0;
     for (const [s, cap0, est, fremd] of caps) {
       const isIn = Object.values(inIdx).some((x) => x && x.members.has(s)), place = !fremd && (cap0 > 0 || est > 0) ? pos++ : 99999; if (place >= pool && !isIn) continue;
       const r = tn === undefined ? 0 : forwardReturn(m, s, t, tn); if (!isNum(r)) continue;
