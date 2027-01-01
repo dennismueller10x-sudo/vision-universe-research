@@ -69,7 +69,7 @@
     ["euro-govt", "Euro-Staatsanleihen", /EUR(O)?\s*GOV(ERNMEN)?T/],
     ["euro-corp", "Euro-Unternehmensanleihen", /EUR(O)?\s*CORP/],
     ["usd-corp", "USD-Unternehmensanleihen", /(USD|US)\s*CORP/],
-    ["euro-geldmarkt", "Euro-Geldmarkt (€STR)", /€STR|ESTR|EURO\s*OVERNIGHT|EUR\s*OVERNIGHT|EURO\s*CASH|MONEY\s*MARKET|GELDMARKT|EONIA/],
+    ["euro-geldmarkt", "Euro-Geldmarkt (€STR)", /€STR|\bESTR\b|EURO\s*OVERNIGHT|EUR\s*OVERNIGHT|EURO\s*CASH|MONEY\s*MARKET|GELDMARKT|EONIA/],
     ["gold", "Gold", /\bGOLD\b(?!MAN)/],
   ];
 
@@ -143,7 +143,7 @@
   // Eindeutige Namenssignale gehen vor: synthetische ETFs (Swap) halten oft einen Aktienkorb,
   // obwohl sie Geldmarkt, Anleihen oder Rohstoffe abbilden (21.12.2026).
   function klasseAusName(n) {
-    if (/MANAGED\s*FUTURES|AUTOCALLABLE|DEFINED\s*RETURN|\bGARANT\b|STRATEGIC\s*(BALANCE|DYNAMIC|DEFENSIVE)|DIVERSIFIED\s*PORTFOLIO|GROWTH\s*PORTFOLIO|BALANCED\s*ALLOCATION|\d+%\s*EQUITY/.test(n)) return "Multi-Asset";
+    if (/MANAGED\s*FUTURES|AUTOCALLABLE|LIFECYCLE|DEFINED\s*RETURN|\bGARANT\b|STRATEGIC\s*(BALANCE|DYNAMIC|DEFENSIVE)|DIVERSIFIED\s*PORTFOLIO|GROWTH\s*PORTFOLIO|BALANCED\s*ALLOCATION|\d+%\s*EQUITY/.test(n)) return "Multi-Asset";
     if (/(OVERNIGHT|MONEY\s*MARKET|GELDMARKT|€STR|\bESTR\b|EONIA|\bCASH\b(?!\s*COWS)|FED\s*FUNDS|T-?BILL|1-3\s*MONTH|0-3\s*MONTH|ULTRA[\s-]*SHORT)/.test(n)) return "Geldmarkt";
     if (/\bCLO\b(?=\s+\S)|MORTGAGE(?!\s*(REAL|REIT))|\bMBS\b|SHORT\s*DURATION\s*INCOME|\bTIPS\b|\bGOV\b|GOVT|TREASURY|\bBONDS?\b|\bCORPORATES\b|CORPBO|FIXED\s*INCOME|\bSBI\b.*(AAA|BBB|FOREIGN|DOM)|\bAAA\b/.test(n)) return "Anleihen";
     if (/\bCMCI\b|COMMODIT/.test(n) && !/MINER|MINING|PRODUCER/.test(n)) return "Rohstoffe";

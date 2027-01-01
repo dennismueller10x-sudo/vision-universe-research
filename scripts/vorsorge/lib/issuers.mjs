@@ -291,6 +291,19 @@ const amundi = {
 };
 
 /* --------------------------------------------------------------- SPDR/SSGA */
+/** Stand der Bestandsdatei: "Holdings As Of:" steht in einer Zelle, das Datum in der naechsten (bis 30.12.2026 nicht gelesen). */
+export function spdrStand(rows) {
+  const z = rows.find((r) => r.some((c) => /Holdings As Of/i.test(c || ""))) || [], i = z.findIndex((c) => /Holdings As Of/i.test(c || ""));
+  return i < 0 ? null : isoDate(String(z[i]).replace(/.*As Of:?\s*/i, "")) || isoDate(z[i + 1]);
+}
+/** Bestandsdatei in drei Aufbauten: Aktien/Anleihen ("Percent of Fund"), CLO-ETFs (Identifier = ISIN, "Weight") und der
+    Rohstoff-ETF (Identifier = CUSIP, Swap-Zeilen "TRS"). Die beiden letzten wurden bis 31.12.2026 nicht gelesen. */
+export function spdrBestand(rows) {
+  const hi = rows.findIndex((r) => (r.includes("ISIN") && r.some((c) => /Percent of Fund/i.test(c))) || (r.includes("Identifier") && r.includes("Weight")));
+  const H = rows[hi] || [], at = (re) => H.findIndex((c) => re.test(c)), z = (r, i) => (i >= 0 && r[i] && r[i] !== "-" ? r[i] : null);
+  const iI = at(/^(ISIN|Identifier)$/), iN = at(/Security Name|^Name$/i), iW = at(/Percent of Fund|^Weight$/i), iC = at(/Country/i), iS = at(/Sector/i);
+  return hi < 0 ? [] : rows.slice(hi + 1).filter((r) => r[iN] && num(r[iW]) != null).map((r) => ({ name: r[iN], isin: H[iI] === "ISIN" || /^[A-Z]{2}[A-Z0-9]{9}\d$/.test(r[iI] || "") ? r[iI] || null : null, ticker: null, gewicht: num(r[iW]), land: z(r, iC), sektor: z(r, iS), klasse: null }));
+}
 const spdr = {
   id: "spdr",
   async index(http) {
@@ -316,16 +329,13 @@ const spdr = {
     // Manche Fonds (z. B. Swap-ETFs) haben keine taegliche Bestandsliste: dann nur Kennzahlen und NAV.
     let rows = [];
     try { rows = xlsxRows(await http.req(`https://www.ssga.com/library-content/products/fund-data/etfs/emea/holdings-daily-emea-en-${meta.id}.xlsx`, { as: "buffer" })); } catch { /* ohne Bestaende */ }
-    const asOf = rows.flat().find((c) => /Holdings As Of/i.test(c)) || "";
-    const hi = rows.findIndex((r) => r.includes("ISIN") && r.some((c) => /Percent of Fund/i.test(c)));
-    const H = rows[hi] || [], at = (re) => H.findIndex((c) => re.test(c));
-    const iI = at(/^ISIN$/), iN = at(/Security Name/i), iW = at(/Percent of Fund/i), iC = at(/Country/i), iS = at(/Sector/i);
-    const positionen = hi < 0 ? [] : rows.slice(hi + 1).filter((r) => r[iN]).map((r) => ({ name: r[iN], isin: r[iI] || null, ticker: null, gewicht: num(r[iW]), land: r[iC] || null, sektor: r[iS] || null, klasse: null }));
+    const stand = spdrStand(rows);
+    const positionen = spdrBestand(rows);
     const kidUrl = meta.kid ? new URL(meta.kid, "https://www.ssga.com").href : `https://www.ssga.com/library-content/kids?isin=${isin}&documentType=kid&country=de&language=de&ticker=${meta.id}`;
     const kidDe = kidUrl.replace(/language=[a-z]{2}/, "language=de");
     let nav = null;
     try { nav = await this.nav(http, isin, meta); } catch { /* NAV optional */ }
-    return { fakten: { name: meta.name, ter: num(meta.ter), auflage: isoDate(meta.auflage), waehrung: meta.volWaehrung || nav?.waehrung || null, fondsvolumen: meta.volumen }, holdings: { stand: isoDate(asOf.replace(/.*As Of:\s*/i, "")), positionen: pctRows(positionen) }, kidUrl: kidDe, nav };
+    return { fakten: { name: meta.name, ter: num(meta.ter), auflage: isoDate(meta.auflage), waehrung: meta.volWaehrung || nav?.waehrung || null, fondsvolumen: meta.volumen }, holdings: { stand, positionen: pctRows(positionen) }, kidUrl: kidDe, nav };
   },
 };
 
@@ -385,25 +395,36 @@ const vaneck = {
 };
 
 /* ------------------------------------------------------------------- HANetf */
-const HAN_UA = "Mozilla/5.0";
+/** Produktliste: eine Tabellenzeile je Anteilsklasse. Seit dem Umbau stehen zwischen Name und Kuerzel Zusaetze ("New", "Active"). */
+export function hanVerzeichnis(html) {
+  const out = new Map();
+  for (const row of String(html).split(/<tr\b/).slice(1)) {
+    const links = [...row.matchAll(/hanetf\.com\/fund\/([^/"]+)\/?"[^>]*>([^<]+)<\/a>/g)].map((m) => [m[1], m[2].trim()]);
+    const i = links.findIndex((l) => /^[A-Z]{2}[A-Z0-9]{9}\d$/.test(l[1])), kz = i > 0 ? links[i - 1][1] : null;
+    if (i < 2 || !/^[A-Z0-9.]+$/.test(kz) || out.has(links[i][1])) continue;
+    const ter = (row.match(/<td>(\d+(?:\.\d+)?)%<\/td>/) || [])[1];
+    out.set(links[i][1], { id: kz, name: links[0][1].replace(/&#8211;/g, "-").replace(/&amp;|&#038;/g, "&").trim(), slug: links[0][0], ter: ter ? Number(ter) : null });
+  }
+  return out;
+}
 const hanetf = {
   id: "hanetf",
+  sperre: null,
+  /** Eigener User-Agent; nach der ersten Sperre (Captcha, 403, 429) fragt der Lauf HANetf nicht weiter an. */
+  async hol(http, url, as) {
+    if (this.sperre) throw Error(this.sperre);
+    try {
+      const r = await http.req(url, { as });
+      if (/sgcaptcha/.test(as === "text" ? r : r.subarray(0, 400).toString("latin1"))) throw Error("HANETF_CAPTCHA");
+      return r;
+    } catch (e) { if (/CAPTCHA|HTTP_4(03|29)/.test(e.message)) this.sperre = e.message; throw e; }
+  },
   async index(http) {
-    const out = new Map();
-    for (let attempt = 0; attempt < 3 && !out.size; attempt++) {
-      const html = await http.req("https://hanetf.com/product-list/", { as: "text", ua: HAN_UA });
-      for (const row of html.split(/<tr\b/).slice(1)) {
-        const m = row.match(/hanetf\.com\/fund\/([^/"]+)\/">([^<]+)<\/a><\/td><td><a [^>]*>([A-Z0-9.]+)<\/a><\/td><td><a [^>]*>([A-Z]{2}[A-Z0-9]{9}\d)<\/a>/);
-        if (!m || out.has(m[4])) continue;
-        const ter = (row.match(/<td>(\d+(?:\.\d+)?)%<\/td>/) || [])[1];
-        out.set(m[4], { id: m[3], name: m[2].replace(/&#8211;/g, "-").trim(), slug: m[1], ter: ter ? Number(ter) : null });
-      }
-    }
+    const out = hanVerzeichnis(await this.hol(http, "https://hanetf.com/product-list/", "text"));
     return out;
   },
   async nav(http, isin, meta) {
-    const nb = await http.req(`https://hanetf.com/wp-content/assets/upload/NAV_history-${meta.id}-${isin}-all-all.xlsx`, { as: "buffer", ua: HAN_UA });
-    if (/sgcaptcha/.test(nb.subarray(0, 400).toString("latin1"))) throw Error("HANETF_CAPTCHA"); // Bot-Schutz: nicht umgehen
+    const nb = await this.hol(http, `https://hanetf.com/wp-content/assets/upload/NAV_history-${meta.id}-${isin}-all-all.xlsx`, "buffer");
     const nr = xlsxRows(nb);
     const hi = nr.findIndex((r) => /^Date$/i.test(r[0] || "") && r.some((c) => /^NAV$/i.test(c)));
     const iN = (nr[hi] || []).findIndex((c) => /^NAV$/i.test(c));
@@ -413,8 +434,7 @@ const hanetf = {
   },
   async fund(http, isin, meta) {
     if (!meta?.slug) throw Error("HANETF_NICHT_IM_VERZEICHNIS");
-    const buf = await http.req(`https://hanetf.com/wp-content/assets/upload/Holdings-${meta.id}-${isin}-all-all.xlsx`, { as: "buffer", ua: HAN_UA });
-    if (/sgcaptcha/.test(buf.subarray(0, 400).toString("latin1"))) throw Error("HANETF_CAPTCHA"); // Bot-Schutz: nicht umgehen
+    const buf = await this.hol(http, `https://hanetf.com/wp-content/assets/upload/Holdings-${meta.id}-${isin}-all-all.xlsx`, "buffer");
     const rows = xlsxRows(buf);
     const asOf = (rows.flat().find((c) => /As Of/i.test(c)) || "").replace(/.*As Of:\s*/i, "");
     const hi = rows.findIndex((r) => r.some((c) => /^Weight/i.test(c)) && r.some((c) => /Security Description/i.test(c)));
@@ -450,7 +470,7 @@ const jpmorgan = {
       replikation: fd.replicationMethodTypeName || null, ertragsverwendung: sc.distributingCode || null, fondsvolumen: num(fd.aum?.value), waehrung: sc.currencyCode || null };
     const rows = fd.dailyHoldingsAll?.data || [];
     const positionen = rows.map((h) => ({ name: h.securityDescription, isin: h.securityIsin || null, ticker: h.securityTicker || null, gewicht: num(h.marketValuePercent), land: h.country || null, sektor: h.sector || null, klasse: h.assetClass || null }));
-    const stand = isoDate(fd.dailyHoldingsAll?.asOfDate || rows[0]?.asOfDate);
+    const stand = isoDate(fd.dailyHoldingsAll?.effectiveDate || rows[0]?.navDate);
     let nav = null;
     try { nav = await this.nav(http, isin); } catch { /* NAV optional */ }
     return { fakten, holdings: { stand, positionen: pctRows(positionen) }, kidUrl: `https://wl.fundsquare.net/serv/down-doc/request?cdClient=jpmorgan&isin=${isin}&docTypeCode=KIDD&docLang=DE&docCountry=DE`, nav };
@@ -460,6 +480,13 @@ const jpmorgan = {
 /* ------------------------------------------------------------ BNP Paribas */
 const BNP = "https://api.bnpparibas-am.com";
 const bnpGet = (http, path, as = "json") => http.req(BNP + path, { as, headers: { origin: "https://www.bnpparibas-am.com", referer: "https://www.bnpparibas-am.com/" } });
+/** Bestandsliste der Reihe "BNP Paribas Easy II" (Dokument DOC_FUND_INVENTORY_ETF, englische Spalten, Datum je Zeile). */
+export function bnpInventar(rows) {
+  const hi = rows.findIndex((r) => r.includes("ISIN") && r.some((c) => /^Weight/i.test(c || ""))), H = rows[hi] || [], at = (re) => H.findIndex((c) => re.test(c || ""));
+  const iI = at(/^ISIN$/), iN = at(/Security Name/i), iK = at(/Asset Type/i), iW = at(/^Weight/i), iD = at(/Nav Date/i);
+  const z = hi < 0 ? [] : rows.slice(hi + 1).filter((r) => r[iN] && num(r[iW]) != null);
+  return { stand: isoDate(z[0]?.[iD]), positionen: z.map((r) => ({ name: r[iN], isin: /^[A-Z]{2}[A-Z0-9]{10}$/.test(r[iI] || "") ? r[iI] : null, ticker: null, gewicht: num(r[iW]), land: null, sektor: null, klasse: r[iK] || null })) };
+}
 const bnp = {
   id: "bnp",
   async index(http) {
@@ -500,6 +527,8 @@ const bnp = {
       stand = /^\d{5}$/.test(String(raw)) ? new Date(Date.UTC(1899, 11, 30) + Number(raw) * 864e5).toISOString().slice(0, 10) : isoDate(raw);
       positionen = hi < 0 ? [] : scaleToPercent(rows.slice(hi + 1).filter((r) => r[iN]).map((r) => ({ name: r[iN], isin: r[iI] || null, ticker: null, gewicht: num(r[iW]), land: null, sektor: null, klasse: r[iK] || null })));
     }
+    const easy2 = !positionen.length && (f?.publications?.ENG?.documents || []).find((d) => d.doc_type === "DOC_FUND_INVENTORY_ETF")?.url;
+    if (easy2) { try { ({ stand, positionen } = bnpInventar(xlsxRows(await http.req(easy2, { as: "buffer" })))); } catch { /* Bestand optional */ } }
     let nav = null;
     // Die Schnittstelle kennt nur die Waehrung der Klasse; die des Teilfonds liefert bei "UCITS ETF EUR" eines Dollarfonds nichts.
     for (const cur of new Set([bnpWaehrung(fakten.name), fakten.waehrung, "EUR"].filter(Boolean))) {
@@ -822,6 +851,7 @@ export function adapterForName(name) {
   if (/^(GS|GSAENH)[-. ]/.test(n)) return "goldman";
   if (/^(WT|WTI|WISDOMTR)[-. ]/.test(n)) return "wisdomtree";
   if (/^(FT|FTGF)[-. ]/.test(n) && !/FIRST/.test(n)) return "franklin";
+  if (/^ROBECO\b/.test(n)) return "robeco";
   return null;
 }
 

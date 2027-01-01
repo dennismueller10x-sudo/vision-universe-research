@@ -73,3 +73,20 @@ test("ES-7 Dach-ETF: Positionen heißen Fonds, kurze Namen, kein „Irland 0 %�
   assert.deepEqual(x.h.map((p) => p[0]), ["EUR Corporate Bond SRI PAB", "USD High Yield (gesichert)"]);
   assert.equal(x.hn, 2); assert.match(h, /Fonds im Fonds/); assert.doesNotMatch(h, /Irland|Konzentriert|data-es-s="mix"/);
 });
+
+test("ES-8 Puffer-ETF zeigt den Index dahinter mit Hinweis, ohne Quant-Wert und KGV; ohne Liste steht der Grund", () => {
+  const x = ES.modell({ ...A, n: "iShares US Large Cap Max Buffer Sep UCITS ETF", q: null, qc: null }, { ...d(), h: null, hsrc: B.i, hart: "basis" }, d(), L, F), h = sauber(alles(x));
+  assert.match(h, /hält Optionen oder Tauschgeschäfte auf einen Index statt einzelner Aktien/);
+  for (const t of ["Index mit 1.200 Aktien", "Index dahinter", "Der Index hinter", "Tauschgeschäfte auf diesen Index"]) assert.ok(ES.seite(x, {}).includes(t), t);
+  assert.match(ES.analyse(x), /bezieht sich über Optionen oder Tauschgeschäfte auf einen Index mit/);
+  assert.doesNotMatch(h, /bündelt|data-es-s="(quant|wert)"/);
+  const leer = { ...d(), h: null, la: null, se: null, fx: null, mu: null, top10: null };
+  assert.match(ES.seite(ES.modell({ ...A, hn: null, q: null }, leer, null, L, F), {}), /Für diesen ETF liegt keine Positionsliste vor/);
+  assert.match(ES.seite(ES.modell({ ...A, kl: "Geldmarkt", sw: true, hn: null, q: null }, leer, null, L, F), {}), /über ein Tauschgeschäft einem Zinssatz/);
+});
+
+test("ES-9 US-Vergleichsfonds: Seite nennt Herkunft und Stand und gibt die Liste nicht als eigene aus", () => {
+  const x = ES.modell({ ...A, n: "WisdomTree Cloud Computing UCITS ETF", q: null, qc: null }, { ...d(), hsrc: null, hart: "us", htext: "Gezeigt sind die Bestände des US-Fonds TEST (WCLD)" }, null, L, F), h = sauber(alles(x));
+  assert.match(h, /US-Vergleichsfonds/); assert.match(h, /US-Börsenaufsicht SEC, Stand/); assert.match(h, /US-Fonds TEST \(WCLD\)/);
+  assert.doesNotMatch(h, /Was in WisdomTree/);
+});

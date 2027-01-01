@@ -17,6 +17,7 @@
    Muenchen) zaehlen als "weitere deutsche Boerse".
 
    Aufruf: node scripts/vorsorge/ucits-universe.mjs --out <datei.json> [--file <FULINS_C.xml|.zip>]
+           node scripts/vorsorge/ucits-universe.mjs --pruefe <universe.json>   (taugt der Stand als Rueckfall?)
 */
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname } from "node:path";
@@ -96,10 +97,31 @@ export function toUniverse(map) {
   return rows;
 }
 
+/** Abruf mit zwei Wiederholungen: Das ESMA-Register antwortet zeitweise mit 502 und einer HTML-Seite. */
+export async function holen(url, lesen, { pausen = [20e3, 60e3], abruf = fetch } = {}) {
+  for (let i = 0; ; i++) {
+    try {
+      const r = await abruf(url, { signal: AbortSignal.timeout(180e3) });
+      if (!r.ok) throw Error("FIRDS_HTTP_" + r.status);
+      return await lesen(r);
+    } catch (e) {
+      if (i >= pausen.length) throw e;
+      console.log("ESMA-Abruf fehlgeschlagen, neuer Versuch:", e.message);
+      await new Promise((f) => setTimeout(f, pausen[i]));
+    }
+  }
+}
+/** Rueckfall auf das letzte Verzeichnis: vollstaendig und hoechstens 16 Tage alt (ESMA veroeffentlicht woechentlich). */
+export const RUECKFALL_TAGE = 16;
+export function rueckfallOk(u, heute = new Date().toISOString().slice(0, 10)) {
+  const t = u && u.stand ? (Date.parse(heute) - Date.parse(u.stand)) / 864e5 : NaN;
+  return !!u && u.schema === "vu-vorsorge-ucits-universe-1.0.0" && Array.isArray(u.rows) && u.rows.length > 3000 && t >= 0 && t <= RUECKFALL_TAGE;
+}
+
 async function latestFile() {
   const to = new Date().toISOString().slice(0, 10), from = new Date(Date.now() - 21 * 864e5).toISOString().slice(0, 10);
   const q = `${SOLR}?q=*&fq=file_type:FULINS&fq=publication_date:%5B${from}T00:00:00Z%20TO%20${to}T23:59:59Z%5D&wt=json&rows=500`;
-  const d = await (await fetch(q)).json();
+  const d = await holen(q, (r) => r.json());
   const files = d.response.docs.filter((x) => /^FULINS_C_/.test(x.file_name)).sort((a, b) => b.publication_date.localeCompare(a.publication_date));
   if (!files.length) throw Error("FIRDS_KEINE_DATEI");
   const date = files[0].publication_date.slice(0, 10);
@@ -107,6 +129,11 @@ async function latestFile() {
 }
 
 async function main() {
+  if (args.pruefe) {
+    const u = JSON.parse(readFileSync(args.pruefe, "utf8")), ok = rueckfallOk(u);
+    console.log("Rueckfall", u.stand, u.rows?.length, ok ? "ok" : "zu alt oder unvollstaendig");
+    process.exit(ok ? 0 : 1);
+  }
   if (!args.out) { console.error("--out fehlt"); process.exit(2); }
   let xmls = [], stand;
   if (args.file) {
@@ -117,9 +144,7 @@ async function main() {
     const files = await latestFile();
     stand = files[0].publication_date.slice(0, 10);
     for (const f of files) {
-      const r = await fetch(f.download_link);
-      if (!r.ok) throw Error("FIRDS_HTTP_" + r.status);
-      xmls.push(unzipFirst(Buffer.from(await r.arrayBuffer())).toString("utf8"));
+      xmls.push(await holen(f.download_link, async (r) => unzipFirst(Buffer.from(await r.arrayBuffer())).toString("utf8")));
       console.log("geladen", f.file_name);
     }
   }

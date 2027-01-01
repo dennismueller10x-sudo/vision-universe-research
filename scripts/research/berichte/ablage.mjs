@@ -55,7 +55,8 @@ export async function historieLaden(s3, ziel, art = "historie") {
 }
 /* Grosstafel (gross/tafel.mjs): lizenzierte Kursableitungen, nur privat; meta.json zuletzt, damit ein halber Stand nie gilt. */
 const TAFEL = ["P.bin", "roh.bin", "R.bin", "S.bin", "rang.bin", "bps.bin", "meta.json"];
-const tafelOrdner = (art) => { if (art && !/^(breit|ergaenzt)$/.test(art)) throw new Error("Unbekannte Tafel: " + art); return PRAEFIX + (art ? "tafel-" + art + "/" : "tafel/"); };
+/* Haupttafel seit Nachtrag X: tafel-ergaenzt/ (mit den fehlenden Meldungen). Unter tafel/ bleibt der letzte Stand davor liegen. */
+const tafelOrdner = (art) => { if (art && art !== "breit") throw new Error("Unbekannte Tafel: " + art); return PRAEFIX + (art ? "tafel-breit/" : "tafel-ergaenzt/"); };
 export async function tafel(s3, ziel, art = "") { for (const x of TAFEL) await s3.put(tafelOrdner(art) + x + ".gz", zlib.gzipSync(fs.readFileSync(path.join(ziel, x)), { level: 4 }), gz); return { teile: TAFEL.length }; }
 export async function tafelLaden(s3, ziel, art = "") { fs.mkdirSync(ziel, { recursive: true }); for (const x of TAFEL) { const b = await s3.get(tafelOrdner(art) + x + ".gz"); if (!b) throw new Error(x + " fehlt"); fs.writeFileSync(path.join(ziel, x), zlib.gunzipSync(b)); } return { teile: TAFEL.length }; }
 /* Mitlauf (gross/kombi.mjs --mitlauf): je Monatsschluss eine Liste, einmal geschrieben und nie geaendert. */

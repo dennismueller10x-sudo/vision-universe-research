@@ -151,6 +151,9 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Vor der ersten erfassten Sitzung (erster Lauf eines Jahres, due=false) gibt es das Verzeichnis noch nicht:
+          # dann ist nichts zu committen, und das Vormerken darf nicht an einem fehlenden Pfad scheitern.
+          if [ ! -e scripts/supertrader/source-faithful/paper/log ]; then echo "nichts Neues (noch kein Protokoll)"; exit 0; fi
           git add scripts/supertrader/source-faithful/paper/log
           if git diff --cached --quiet; then echo "nichts Neues"; exit 0; fi
           # nur anhaengen: ausser dem Protokoll selbst darf der Commit nur neue Dateien hinzufuegen

@@ -13,6 +13,7 @@
      (die Seite zeigt nur Balken der Wertentwicklung). Die Produktsuche (403) wird nicht genutzt. */
 import { inflateRawSync } from "node:zlib";
 import { helpers } from "./issuers.mjs";
+import { xlsxRows } from "./xlsx.mjs";
 
 const { num, isoDate } = helpers;
 const pctRows = (rows) => rows.filter((p) => p.gewicht != null && Number.isFinite(p.gewicht));
@@ -180,6 +181,33 @@ export function hsWaehrung(data) {
   const d = (data || []).find((x) => x.columnId === "DropDown_PriceCurrency");
   return (d?.groups || []).flatMap((g) => g.options || []).find((o) => o.id === d.selected)?.value || null;
 }
+/** HSBC-Bestandsdatei in drei Aufbauten: Index-ETFs (.xls, Spalte Weighting), Anleihen-ETFs (.xlsx, nur Marktwerte, keine ISIN)
+    und Geldmarktfonds (.xlsx, "Portfolio holdings listing"). Die beiden .xlsx-Aufbauten wurden bis 30.12.2026 nicht gelesen. */
+export function hsbcBestand(rows) {
+  let positionen = [], stand = null;
+  const mw = rows.findIndex((r) => r.includes("SecurityNameTPAProvided"));
+  if (mw >= 0) {
+    const k = Object.fromEntries(rows[mw].map((c, i) => [c, i])), z = rows.slice(mw + 1).filter((r) => r[k.SecurityNameTPAProvided] && Number.isFinite(Number(r[k.MarketValue])));
+    const summe = z.reduce((s, r) => s + Number(r[k.MarketValue]), 0);
+    if (!(summe > 0)) return { stand, positionen };
+    // Buchungszeilen haben weder Kupon noch Faelligkeit; das Papier selbst schon.
+    return { stand: ddmmyyyy(z[0][k.PortfolioDate]), positionen: z.map((r) => ({ name: r[k.SecurityNameTPAProvided], isin: null, ticker: null, gewicht: (Number(r[k.MarketValue]) / summe) * 100, land: null, sektor: null,
+      klasse: r[k.MaturityDate] ? "Bond" : r[k.Coupon] ? "Fonds" : "Cash" })) };
+  }
+  const gm = rows.findIndex((r) => r.includes("Issuer Name") && r.includes("%"));
+  if (gm >= 0) {
+    const H = rows[gm], at = (n) => H.indexOf(n), z = rows.slice(gm + 1).filter((r) => r[at("Issuer Name")] && Number.isFinite(Number(r[at("%")] || NaN)));
+    stand = rows.slice(0, gm).map((r) => excelDate(r[0])).find(Boolean) || null;
+    return { stand, positionen: z.map((r) => ({ name: r[at("Issuer Name")], isin: ISIN_RE.test(r[at("ISIN")] || "") ? r[at("ISIN")] : null, ticker: null, gewicht: Number(r[at("%")]) * 100, land: r[at("Country Risk")] || null, sektor: null, klasse: "Geldmarkt" })) };
+  }
+  const hi = rows.findIndex((r) => r.some((c) => /^ISIN$/i.test(String(c))) && r.some((c) => /Weight/i.test(String(c))));
+  const H = (rows[hi] || []).map(String), at = (re) => H.findIndex((c) => re.test(c));
+  const iI = at(/^ISIN$/i), iN = at(/SecurityName|^Name$/i), iW = at(/Weight/i), iC = at(/^Country/i), iS = at(/Sector/i), iK = at(/Asset/i), iT = at(/Ticker/i);
+  const dRow = rows.find((r) => /^Date$/i.test(String(r[0])));
+  stand = dRow ? excelDate(dRow[1]) || isoDate(dRow[1]) : null;
+  if (hi >= 0) positionen = rows.slice(hi + 1).filter((r) => r[iN]).map((r) => ({ name: String(r[iN]).trim(), isin: ISIN_RE.test(String(r[iI] || "")) ? r[iI] : null, ticker: iT >= 0 ? r[iT] || null : null, gewicht: typeof r[iW] === "number" ? r[iW] : num(r[iW]), land: iC >= 0 ? r[iC] || null : null, sektor: iS >= 0 ? r[iS] || null : null, klasse: iK >= 0 ? r[iK] || null : null }));
+  return { stand, positionen };
+}
 const hsbc = {
   id: "hsbc",
   async index(http) {
@@ -232,13 +260,8 @@ const hsbc = {
     // Bestaende (.xls BIFF8)
     let positionen = [], stand = null;
     try {
-      const rows = xlsRows(await http.req(`${HS}/api/v1/download/document/${isin.toLowerCase()}/de/de/holdings`, { as: "buffer" }));
-      const hi = rows.findIndex((r) => r.some((c) => /^ISIN$/i.test(String(c))) && r.some((c) => /Weight/i.test(String(c))));
-      const H = (rows[hi] || []).map(String), at = (re) => H.findIndex((c) => re.test(c));
-      const iI = at(/^ISIN$/i), iN = at(/SecurityName|^Name$/i), iW = at(/Weight/i), iC = at(/^Country/i), iS = at(/Sector/i), iK = at(/Asset/i), iT = at(/Ticker/i);
-      const dRow = rows.find((r) => /^Date$/i.test(String(r[0])));
-      stand = dRow ? excelDate(dRow[1]) || isoDate(dRow[1]) : null;
-      if (hi >= 0) positionen = rows.slice(hi + 1).filter((r) => r[iN]).map((r) => ({ name: String(r[iN]).trim(), isin: ISIN_RE.test(String(r[iI] || "")) ? r[iI] : null, ticker: iT >= 0 ? r[iT] || null : null, gewicht: typeof r[iW] === "number" ? r[iW] : num(r[iW]), land: iC >= 0 ? r[iC] || null : null, sektor: iS >= 0 ? r[iS] || null : null, klasse: iK >= 0 ? r[iK] || null : null }));
+      const buf = await http.req(`${HS}/api/v1/download/document/${isin.toLowerCase()}/de/de/holdings`, { as: "buffer" });
+      ({ stand, positionen } = hsbcBestand(buf.subarray(0, 2).toString("latin1") === "PK" ? xlsxRows(buf) : xlsRows(buf)));
     } catch { /* ohne Bestaende */ }
     // NAV-Historie (.xlsx ueber fund-history)
     let nav = null;
@@ -260,6 +283,11 @@ const hsbc = {
 /* ========================================================== Janus Henderson */
 const JH = "https://www.janushenderson.com/de-de/investor";
 const htmlText = (s) => String(s).replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&#0?39;|&#8217;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, " ").trim();
+/** Janus rechnet die Gewichte abgesicherter Klassen in deren Waehrung um (Summe 8 % bei SEK, 130 % bei GBP): auf 100 % zurueck. */
+export const aufHundert = (rows) => {
+  const sum = rows.reduce((s, p) => s + p.gewicht, 0);
+  return sum > 1 && Math.abs(sum - 100) > 3 ? rows.map((p) => ({ ...p, gewicht: (p.gewicht / sum) * 100 })) : scaleToPercent(rows);
+};
 const janus = {
   id: "janus",
   async index(http) {
@@ -306,10 +334,11 @@ const janus = {
       }
     }
     const kid = html.match(/data-name="KID"[^>]*href="([^"]+)"/) || html.match(/href="([^"]+)"[^>]*data-name="KID"/);
-    return { fakten, holdings: { stand, positionen: scaleToPercent(pctRows(positionen)) }, kidUrl: kid ? kid[1] : null, nav: null };
+    return { fakten, holdings: { stand, positionen: aufHundert(pctRows(positionen)) }, kidUrl: kid ? kid[1] : null, nav: null };
   },
 };
 
 import { lg, firsttrust } from "./issuers-zielgruppe.mjs";
-export const EXTRA_ADAPTERS = { hsbc, janus, lg, firsttrust };
+import { KLEIN_ADAPTERS } from "./issuers-klein.mjs";
+export const EXTRA_ADAPTERS = { hsbc, janus, lg, firsttrust, ...KLEIN_ADAPTERS };
 export { hsbc, janus };

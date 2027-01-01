@@ -1,6 +1,6 @@
 {
   "version": "company-master-1.0.0",
-  "generatedAt": "2026-12-30T08:31:07.509Z",
+  "generatedAt": "2027-01-01T06:26:05.137Z",
   "source": {
     "cikMap": "OK",
     "config": "quant/config/sec-universe.json"
@@ -8,15 +8,15 @@
   "note": "Drei Zustaende, nicht zwei. AMBIGUOUS heisst: es gaebe eine Wahl, und sie wird nicht getroffen (§3). Keine geratene CIK.",
   "totals": {
     "CIK_RESOLVED": 6499,
-    "CIK_UNRESOLVED": 1344,
+    "CIK_UNRESOLVED": 1346,
     "CIK_AMBIGUOUS": 0,
-    "instruments": 7843
+    "instruments": 7845
   },
   "unresolvedByEligibility": {
     "EXCLUDED": 1014,
     "SEPARATE_CLASS": 295,
     "REVIEW": 25,
-    "ELIGIBLE": 10
+    "ELIGIBLE": 12
   },
   "resolved": [
     {
@@ -17266,6 +17266,15 @@
       "reason": "Kuerzel steht nicht in den SEC-Verzeichnissen."
     },
     {
+      "member": "ref_AXMVV",
+      "instrumentId": "vu_d552fc171c8cbd",
+      "symbol": "AXMVV",
+      "exchange": "NASDAQ",
+      "securityClass": "EQUITY_COMMON",
+      "productEligibility": "ELIGIBLE",
+      "reason": "Kuerzel steht nicht in den SEC-Verzeichnissen."
+    },
+    {
       "member": "ref_AXS_P_E",
       "instrumentId": "vu_7b4cc903ed70a7",
       "symbol": "AXS-P-E",
@@ -17811,15 +17820,6 @@
       "symbol": "BLEUW",
       "exchange": "NASDAQ",
       "securityClass": "WARRANT",
-      "productEligibility": "EXCLUDED",
-      "reason": "Kuerzel steht nicht in den SEC-Verzeichnissen."
-    },
-    {
-      "member": "ref_BLFY",
-      "instrumentId": "vu_5e7fe0a473cc11",
-      "symbol": "BLFY",
-      "exchange": "NASDAQ",
-      "securityClass": "EQUITY_COMMON",
       "productEligibility": "EXCLUDED",
       "reason": "Kuerzel steht nicht in den SEC-Verzeichnissen."
     }

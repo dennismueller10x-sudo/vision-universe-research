@@ -841,6 +841,8 @@ jobs:
       - name: Syntax
         run: |
           node --check willkommen/app.js
+          node --check willkommen/bereich/bereiche.js
+          node --check willkommen/bereich/app.js
           node --check studio/stories/build-story.mjs
       - name: Inhalt und Seite
         run: node --test "willkommen/tests/*.test.mjs"

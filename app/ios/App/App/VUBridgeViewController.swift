@@ -60,6 +60,11 @@ class VUBridgeViewController: CAPBridgeViewController, UIGestureRecognizerDelega
         super.capacitorDidLoad()
         guard let webView = webView else { return }
         webView.allowsBackForwardNavigationGestures = false   // eigene Geste, siehe oben
+        // Die Hülle selbst scrollt nie, nur die Seite darin. Ohne diese Zeilen ließ sich am Seitenende die ganze Ansicht samt Leiste
+        // hochschieben (Owner 30.12.2026).
+        webView.scrollView.bounces = false
+        webView.scrollView.alwaysBounceVertical = false
+        webView.scrollView.alwaysBounceHorizontal = false
         let left = UIScreenEdgePanGestureRecognizer(target: self, action: #selector(handleEdge(_:)))
         left.edges = .left
         left.delegate = self

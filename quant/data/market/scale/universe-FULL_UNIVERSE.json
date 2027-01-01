@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-30T08:30:45.776Z",
+  "generatedAt": "2027-01-01T06:21:40.322Z",
   "gate": "FULL_UNIVERSE",
   "targetSize": null,
-  "actualSize": 7837,
+  "actualSize": 7839,
   "method": "APPEND_ONLY_EXPANSION_FROM_US_SECURITY_MASTER",
   "provider": "tiingo",
   "universeSource": {
@@ -34,10 +34,10 @@
     "Energy": 8,
     "Utilities": 7,
     "Real Estate": 8,
-    "UNKNOWN": 7737
+    "UNKNOWN": 7739
   },
   "byExchange": {
-    "NASDAQ": 4712,
+    "NASDAQ": 4714,
     "NYSE": 2607,
     "NYSE MKT": 28,
     "AMEX": 242,
@@ -59,7 +59,9 @@
     "1 Titel aus dem US-Wertpapierstamm angehaengt (us-security-master-1.3.0); der Bestand von 7834 Titeln blieb unveraendert.",
     "1 Titel aus dem US-Wertpapierstamm angehaengt (us-security-master-1.3.0); der Bestand von 7835 Titeln blieb unveraendert.",
     "0 Titel aus dem US-Wertpapierstamm angehaengt (us-security-master-1.3.0); der Bestand von 7836 Titeln blieb unveraendert.",
-    "1 Titel aus dem US-Wertpapierstamm angehaengt (us-security-master-1.3.0); der Bestand von 7836 Titeln blieb unveraendert."
+    "1 Titel aus dem US-Wertpapierstamm angehaengt (us-security-master-1.3.0); der Bestand von 7836 Titeln blieb unveraendert.",
+    "2 Titel aus dem US-Wertpapierstamm angehaengt (us-security-master-1.3.0); der Bestand von 7837 Titeln blieb unveraendert.",
+    "0 Titel aus dem US-Wertpapierstamm angehaengt (us-security-master-1.3.0); der Bestand von 7839 Titeln blieb unveraendert."
   ],
   "securities": [
     {
@@ -148964,33 +148966,69 @@
       "industryStatus": "SOURCE_MISSING",
       "startDate": "2026-12-29",
       "selection": "appendedFrom:US_SECURITY_MASTER"
+    },
+    {
+      "securityId": "ref_AXMVV",
+      "ticker": "AXMVV",
+      "company": null,
+      "exchange": "NASDAQ",
+      "country": "US",
+      "currency": "USD",
+      "assetType": "Stock",
+      "instrumentType": "COMMON_STOCK",
+      "active": true,
+      "providerSymbol": "AXMVV",
+      "provider": "tiingo",
+      "sector": null,
+      "sectorStatus": "SOURCE_MISSING",
+      "industry": null,
+      "industryStatus": "SOURCE_MISSING",
+      "startDate": "2026-12-28",
+      "selection": "appendedFrom:US_SECURITY_MASTER"
+    },
+    {
+      "securityId": "ref_FLEXV",
+      "ticker": "FLEXV",
+      "company": null,
+      "exchange": "NASDAQ",
+      "country": "US",
+      "currency": "USD",
+      "assetType": "Stock",
+      "instrumentType": "COMMON_STOCK",
+      "active": true,
+      "providerSymbol": "FLEXV",
+      "provider": "tiingo",
+      "sector": null,
+      "sectorStatus": "SOURCE_MISSING",
+      "industry": null,
+      "industryStatus": "SOURCE_MISSING",
+      "startDate": "2026-12-29",
+      "selection": "appendedFrom:US_SECURITY_MASTER"
     }
   ],
   "expansion": {
-    "baselineSize": 7836,
-    "appended": 1,
-    "appendedByExchange": {
-      "NASDAQ": 1
-    },
+    "baselineSize": 7839,
+    "appended": 0,
+    "appendedByExchange": {},
     "securityMasterVersion": "us-security-master-1.3.0",
-    "securityMasterGeneratedAt": "2026-12-30T00:00:00Z",
+    "securityMasterGeneratedAt": "2027-01-01T00:00:00Z",
     "skipped": {
-      "notAdded": 109787,
+      "notAdded": 109799,
       "notEligible": 0,
       "notCommonEquity": 0,
       "notPrimaryVenue": 0,
       "alreadyInBaseline": 0,
       "duplicateWithinAppend": 0,
       "inactive": 0,
-      "notRecent": 123,
-      "secNotListed": 3,
+      "notRecent": 125,
+      "secExchangeMismatch": 1,
       "tickerForm": 2,
       "deferredOverCap": 0
     },
     "invariants": {
-      "baselineEntries": 7836,
-      "resultEntries": 7837,
-      "appended": 1,
+      "baselineEntries": 7839,
+      "resultEntries": 7839,
+      "appended": 0,
       "baselineFieldChanges": 0,
       "baselineEntriesDropped": 0,
       "checked": [

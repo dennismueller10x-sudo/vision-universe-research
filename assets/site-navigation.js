@@ -130,7 +130,7 @@
     {id:'elliott', label:'Elliott', href:'/elliott/', icon:'elliott', claim:'Wellenstruktur', entries:[['Übersicht','/elliott/','⌂'],['Zählbar','/elliott/#/?zaehlbar=1','◬'],['Aufwärts','/elliott/#/?richtung=auf','↗'],['Abwärts','/elliott/#/?richtung=ab','↘'],['Neu und verändert','/elliott/#/?neu=1','✧'],['Suchen','/elliott/#/?suche=1','⌕']]},
     {id:'screener', label:'Screener', href:'/screener/', icon:'screener', claim:'Eigene Filter', entries:[['Übersicht','/screener/','⌂'],['Filter hinzufügen','/screener/?view=build','⧩'],['Treffer','/screener/?view=results','⌕'],['Gespeichert','/screener/?view=saved','▤'],['Watchlist','/screener/?view=watchlist','♡']]},
     {id:'vorsorge', label:'Vorsorge', href:'/vorsorge/#/', icon:'vorsorge', claim:'Sparplan und Rente', entries:[['Vorsorge Home','/vorsorge/#/','☂'],['Planer','/vorsorge/#/plan','◬'],['ETFs','/vorsorge/#/etfs','◫'],['ETF-Screener','/vorsorge/#/etfs/screen','☰'],['Mein Mix','/vorsorge/#/etfs/mix','◔'],['Portfolio','/vorsorge/#/portfolio','◎'],['Vergleichen','/vorsorge/#/vergleichen','⧩'],['Förderung','/vorsorge/#/foerderung','✧'],['Veränderungen','/vorsorge/#/monitor','≋'],['Wissen','/vorsorge/#/wissen','▤']]},
-    {id:'portfolios', label:'Portfolios', href:'/portfolios/', icon:'portfolios', claim:'Alle Musterdepots: Bericht plus Kurs, Supertrader, Quant, KI', entries:[['Übersicht','/portfolios/','⌂'],['Bericht plus Kurs','/portfolios/#/bericht','▤'],['Supertrader','/portfolios/#/supertrader','⚑'],['Quant','/portfolios/#/quant','⧩'],['KI-Depots','/portfolios/#/ki','✧']]},
+    {id:'portfolios', label:'Portfolios', href:'/portfolios/', icon:'portfolios', claim:'Alle Musterdepots: Bilanz-Depot, Supertrader, Quant, KI', entries:[['Übersicht','/portfolios/','⌂'],['Bilanz-Depot','/portfolios/#/bericht','▤'],['Supertrader','/portfolios/#/supertrader','⚑'],['Quant','/portfolios/#/quant','⧩'],['KI-Depots','/portfolios/#/ki','✧']]},
     {id:'insights', label:'Insights', href:'/insights/', icon:'insights', claim:'Marktbriefing, Tagesthemen, Magazin und Reports', entries:[['Artikel','/insights/','▤'],['Marktbriefing','/insights/marktbriefing/','◆'],['Aktienmagazin','/insights/magazin/','▣'],['Reports','/insights/reports/','▥']]},
     {id:'reports', label:'Reports', href:'/reports/', icon:'reports', claim:'Eigene Listen als PDF', entries:[['Übersicht','/reports/','⌂'],['Report bauen','/reports/#/b/eyJ3byI6ImFsbCIsIkwiOnt9LCJidyI6bnVsbCwibiI6MjUsInQiOiIifQ','⧩']]},
     {id:'reels', label:'Reels', href:'/reels/', icon:'reels', claim:'Firmen in zwei Minuten verstehen', entries:[['Übersicht','/reels/','⌂'],['Musterbeispiele','/reels/#beispiele','▶'],['Reel suchen','/reels/#suche','⌕'],['So findest du sie','/reels/#finden','▤']]},
@@ -224,7 +224,7 @@
       active: loc => ({'': 'hedgefonds', investoren: 'investoren', datenbank: 'investoren', aktien: 'aktien', aktie: 'aktien', 'gruppen-kaeufe': 'gruppen', 'smart-money': 'gruppen'}[hashPart(loc, 0)] || null)},
     /* Portfolios: #/<gruppe> filtert die Uebersicht, #/<gruppe>/<id> ist ein Depot (gehoert zur Gruppe). */
     {id: 'portfolios', label: 'Portfolios', match: p => p.startsWith('/portfolios/'),
-      items: [['portfolios','Portfolios','/portfolios/#/','portfolios'],['bericht','Bericht','/portfolios/#/bericht','book'],['supertrader','Supertrader','/portfolios/#/supertrader','signals'],['quant','Quant','/portfolios/#/quant','grid'],['ki','KI','/portfolios/#/ki','spark']],
+      items: [['portfolios','Portfolios','/portfolios/#/','portfolios'],['bericht','Bilanz','/portfolios/#/bericht','book'],['supertrader','Supertrader','/portfolios/#/supertrader','signals'],['quant','Quant','/portfolios/#/quant','grid'],['ki','KI','/portfolios/#/ki','spark']],
       active: loc => loc.pathname === '/portfolios/' ? ({'': 'portfolios', bericht: 'bericht', supertrader: 'supertrader', quant: 'quant', ki: 'ki'}[hashPart(loc, 0)] || null) : null},
     /* Mein Bereich (Mockups E02, E07, E08): Start /willkommen/, Ich /mein-dashboard/ (im Kopf „Ich“), lokal Gemerktes
        /mein-dashboard/#/gespeichert, Konto /konto/ mit Einstellungen und Abonnement. Bestellweg (Tarife, Kuendigen), Anmeldung,
@@ -240,6 +240,13 @@
         return hashPart(loc, 0) === 'gespeichert' ? 'gespeichert' : 'watchlist';
       }}
   ];
+  /* Titelseiten der Bereiche (Owner 31.12.2026): /willkommen/bereich/#/<id> erklaert den Bereich und fuehrt hinein (willkommen/bereich/).
+     Kachel im Menue und „Start“ in der Bereichsliste fuehren dorthin; die bisherige Startseite des Produkts heisst „Übersicht“ und
+     behaelt ihre Adresse. Auf der Titelseite gilt der Bereich als aktuelles Produkt (Kopf, Menue, Dock). */
+  const TITEL = '/willkommen/bereich/', TITEL_IDS = ['discover','insights','reels','quant','fundamental','technical','hedgefonds','elliott','supertrader','portfolios','screener','reports','vorsorge','atlas','academy'];
+  const titelId = loc => { const id = loc && loc.pathname.replace(/index\.html$/, '') === TITEL ? hashPart(loc, 0) : ''; return TITEL_IDS.includes(id) ? id : null; };
+  const titelHref = id => TITEL_IDS.includes(id) ? TITEL + '#/' + id : null;
+  PRODUCTS.forEach(p => { const own = p.match; p.match = (path, loc) => { const id = titelId(loc); return id ? id === p.id : own(path, loc); }; });
   const DOCK = [['home','Home','/willkommen/','home'],['discover','Discover','/discover/#/','discover'],['news','News','/insights/','insights']];
   /* Seiten ausserhalb der Produkte, die das Dock tragen, wenn sie es anfordern (ohne Reiterzeile): Insights, das Ziel des Platzes „News“. */
   const dockPage = loc => loc.pathname.startsWith('/insights/') || dockSelf(loc);
@@ -253,7 +260,7 @@
     if (product) return product.id !== 'mein';
     return !/^\/($|konto\/|preise\/|website2?\/|landing\/|brand-media\/|studio\/|social\/|status\/|etf\/|offline)/.test(p);
   };
-  const dockActive = loc => { const p = loc.pathname; return p.startsWith('/willkommen/') ? 'home' : p.startsWith('/discover/') ? 'discover' : p.startsWith('/insights/') ? 'news' : null; };
+  const dockActive = loc => { const p = loc.pathname, titel = titelId(loc); return titel ? ({discover: 'discover', insights: 'news'}[titel] || null) : p.startsWith('/willkommen/') ? 'home' : p.startsWith('/discover/') ? 'discover' : p.startsWith('/insights/') ? 'news' : null; };
   /* Reiter eines Produkts: Leistenplaetze in ihrer Reihenfolge, dann die uebrigen Eintraege der Menuegruppe; gleiches Ziel nur
      einmal (/quant/ und /quant/#/ sind dieselbe Seite). Reiter aus der Menuegruppe tragen keine id. */
   const routeKey = href => { const u = new URL(href, 'https://x'); return u.pathname + u.search + (/^#\/?$/.test(u.hash) ? '' : u.hash); };
@@ -300,6 +307,8 @@
     return target.pathname.length + wanted.length * 10 + (target.search.length + (target.hash.split('?')[1] || '').length) * 20;
   };
   const menuState = loc => {
+    const titel = titelId(loc);
+    if (titel) return {group: titel, href: titelHref(titel), expanded: null};
     const product = PRODUCTS.find(p => p.match(loc.pathname, loc));
     let group = product && groups.find(g => g.id === product.id), href = null, best = -1;
     for (const candidate of groups) for (const [, target] of candidate.entries) {
@@ -486,7 +495,8 @@
      ist.“); die Fenster „Daten & Hinweise“ und „Datenstand“ bleiben ueber das Seitenende und das Menue erreichbar.
      Home, Ich, Konto und News tragen wie im Prototyp ihren eigenen Namen statt des Produktnamens. */
   const worldOf = loc => {
-    const p = loc.pathname;
+    const p = loc.pathname, titel = titelId(loc);
+    if (titel) { const g = groups.find(x => x.id === titel); return {label: g ? g.label : {atlas: 'KI', academy: 'Academy'}[titel], icon: g ? g.icon : 'layers'}; }
     if (p.startsWith('/willkommen/')) return {label: 'Home', icon: 'layers'};
     if (p.startsWith('/mein-dashboard/')) return {label: 'Ich', icon: 'layers'};
     if (p.startsWith('/insights/')) return {label: 'News', icon: 'insights'};
@@ -879,7 +889,7 @@
       menuGroups().forEach(({title,tiles:list})=>{
         const h=document.createElement('h2');h.textContent=title;const grid=document.createElement('div');grid.className='tiles';
         list.forEach(({id,label,href,icon,claim,kicker,badge})=>{
-          const a=document.createElement('a');a.className='tile';a.href=href;a.dataset.group=id;
+          const a=document.createElement('a');a.className='tile';a.href=titelHref(id)||href;a.dataset.group=id;
           a.innerHTML=`<span class="menu-product-icon" aria-hidden="true">${productIcon(icon)}</span><span${kicker?' class="ki-name"':''}>${kicker?`<em class="kicker">${kicker}</em>`:''}<b>${label}${badge?` <span class="beta">${badge}</span>`:''}</b><small>${claim}</small></span>`;
           if(kicker)a.setAttribute('aria-label',`${kicker} ${label}, ${claim}${badge?', '+badge:''}`);
           grid.append(a);
@@ -913,11 +923,13 @@
         syncArea();
         fit();
       };
-      /* Menü im Kopf (Owner 22.11.2026): unter dem Modulnamen steht der Bereich, in dem man ist (der erste Bereich heißt „Start“). */
+      /* Menü im Kopf (Owner 22.11.2026): unter dem Modulnamen steht der Bereich, in dem man ist („Start“ ist die Titelseite). */
       const areaOf=()=>{
         const product=PRODUCTS.find(p=>p.match(location.pathname,location));if(!product)return null;
-        const entries=tabEntries(product),on=tabActive(product,entries,location,dockBus.state);
-        return {product,entries,on,label:on?(on===entries[0]?'Start':on.label):''};
+        /* „Start“ ist die Titelseite des Bereichs, die Startseite des Produkts heisst „Übersicht“ (Owner 31.12.2026). */
+        const bereiche=tabEntries(product),titel=titelHref(product.id),start=titel?{id:null,label:'Start',href:titel}:null;
+        const on=start&&titelId(location)?start:tabActive(product,bereiche,location,dockBus.state);
+        return {product,entries:start?[start].concat(bereiche):bereiche,on,home:bereiche[0],label:on?(on===bereiche[0]?(start?'Übersicht':'Start'):on.label):''};
       };
       const syncArea=()=>{
         const a=areaOf(),label=a&&!world.hidden?a.label:'';
@@ -933,9 +945,10 @@
         a.entries.forEach((e,i)=>{
           const link=document.createElement('a');link.href=e.href;if(e===a.on)link.setAttribute('aria-current','page');
           link.innerHTML='<i aria-hidden="true"></i><span></span>'+ico(dockIcons.next);
-          link.querySelector('i').textContent=i===0?'⌂':glyph(a.product,e.href);link.querySelector('span').textContent=i===0?'Start':(e.name||e.label);
+          link.querySelector('i').textContent=i===0?'⌂':e===a.home?'▣':glyph(a.product,e.href);link.querySelector('span').textContent=i===0?'Start':e===a.home?'Übersicht':(e.name||e.label);
           link.addEventListener('click',event=>{
             if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+            if(titelHref(a.product.id)===link.getAttribute('href')||titelId(location))return;
             const intent=new CustomEvent('vu-dock-navigate',{cancelable:true,detail:{product:a.product.id,id:e.id,href:link.getAttribute('href')}});
             if(!document.dispatchEvent(intent))event.preventDefault();
             /* Produkte mit pushState (Screener) melden keinen hashchange: den Bereich oben links danach nachziehen. */
@@ -985,7 +998,7 @@
           menuLocation=location.href;hereLinks.replaceChildren();here.hidden=!group;
           if(group){
             root.querySelector('.here-title').textContent='In '+group.label;
-            group.entries.forEach(([label,href])=>{const a=document.createElement('a');a.href=href;a.innerHTML=`<span></span>${ico(dockIcons.next)}`;a.firstChild.textContent=label;hereLinks.append(a);});
+            (titelHref(group.id)?[['Start',titelHref(group.id)]]:[]).concat(group.entries).forEach(([label,href])=>{const a=document.createElement('a');a.href=href;a.innerHTML=`<span></span>${ico(dockIcons.next)}`;a.firstChild.textContent=label;hereLinks.append(a);});
           }
         }
         root.querySelectorAll('.links a').forEach(a=>{if(a.getAttribute('href')===state.href)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});

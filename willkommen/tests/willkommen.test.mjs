@@ -67,7 +67,8 @@ test('Icons, Produktziele und lokale Medien existieren',()=>{
 
 test('Seite laedt Navigation, Stil und Skript; keine Produktwelt wird veraendert',()=>{
   const html=read('willkommen/index.html');
-  for(const part of ['<vu-navigation','/assets/site-navigation.js','/willkommen/app.css','<script src="/willkommen/app.js"></script>','id="wk-highlights"','id="wk-products"','id="wk-news"'])assert(html.includes(part),part);
+  for(const part of ['<vu-navigation','/assets/site-navigation.js','/willkommen/app.css','<script src="/willkommen/app.js"></script>','id="wk-highlights"','id="wk-products"'])assert(html.includes(part),part);
+  assert(!/Neu bei Vision Universe/.test(html+read('willkommen/app.js')),'der Verweis am Seitenende ist entfernt (Owner 31.12.2026)');
 });
 
 test('Videos: versionierter Name, Rezept im Studio, hoechstens 6 MB',()=>{
@@ -86,31 +87,36 @@ test('Videos: versionierter Name, Rezept im Studio, hoechstens 6 MB',()=>{
 const visibleText=(html,code)=>[html.replace(/<script[\s\S]*?<\/script>|<!--[\s\S]*?-->|<[^>]+>/g,' '),...(code.replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm,'').match(/'[^'\n]*'/g)||[])].join(' ');
 test('Home: Aufbau des Prototyps, alle Bereiche erreichbar',()=>{
   const html=read('willkommen/index.html'),code=read('willkommen/app.js');
-  const order=['id="wk-stage"','id="wk-hero-play"','id="wk-all"','id="wk-goal"','id="wk-products"','id="wk-watch"','id="wk-highlights"','id="wk-groups"','id="wk-news"','id="wk-notes"'].map(x=>html.indexOf(x));
+  const order=['id="wk-stage"','id="wk-hero-play"','id="wk-all"','id="wk-goal"','id="wk-products"','id="wk-watch"','id="wk-highlights"','id="wk-groups"'].map(x=>html.indexOf(x));
   assert(order.every((v,i)=>v>0&&(!i||v>order[i-1])),'Reihenfolge der Abschnitte');
   for(const part of ['/assets/vu-ui.css?v=vu-ui-1.4.0','/assets/vu-ui.js?v=vu-ui-1.4.0','href="/mein-dashboard/"','href="/willkommen/start/"','id="wk-flash"'])assert(html.includes(part),part);
   const main=html.slice(html.indexOf('<main'),html.indexOf('</main>'));
   assert(!/style="/.test(main)&&!/\son[a-z]+=/.test(main),'keine Inline-Styles und -Handler im Inhalt');
   assert.equal((html.match(/<h1/g)||[]).length,1);
   // gemeinsame Bausteine statt eigener: Fenster, Logo, Hinweis; Aktien öffnen das Vorschau-Fenster des Rahmens und tragen einen normalen Link
-  for(const part of ['U().popup(','pop({','U().closeSheet(','U().logo(','U().legal('])assert(code.includes(part),part);
+  for(const part of ['U().popup(','pop({','U().closeSheet(','U().logo('])assert(code.includes(part),part);
   assert(code.includes('data-vu-stock="')&&code.includes('data-vu-stock-name="')&&code.includes('class="wk-st wk-tap" href="'));
   // 13 Bereiche, jeder in genau einer Gruppe; die Bühne zeigt eine Auswahl davon
   const ids=W.GROUPS.flatMap(g=>g.areas);
   assert.equal(ids.length,13);assert.deepEqual([...ids].sort(),Object.keys(W.AREAS).sort());
   assert.equal(W.STAGE.length,6);for(const id of W.STAGE)assert(W.AREAS[id],id);
   assert.match(W.AREAS.elliott.kurz,/Experimentell/);assert.match(W.AREAS.elliott.text,/Experimentell/);
-  for(const href of ['/insights/','/news/','/academy/'])assert(code.includes("'"+href+"'"),href);
+  assert(code.includes("'/news/'"));
+  // Jeder Bereich öffnet seine Titelseite (Owner 31.12.2026, willkommen/bereich/)
+  assert(code.includes("BEREICH = '/willkommen/bereich/#/'"));
+  for(const link of ["BEREICH + 'insights'","BEREICH + 'academy'","BEREICH + id"])assert(code.includes(link),link);
   // dieselben Konto-Aufrufe wie bisher
   const calls=[...code.matchAll(/A\.get\('([^']+)'/g)].map(m=>m[1]).sort();
   assert.deepEqual([...new Set(calls)],['/v1/me','/v1/session','/v1/watchlist']);
   assert(!/A\.(post|patch)\(/.test(code)&&!/sessionStorage/.test(code),'schreibt nichts ins Konto');
 });
 
-test('Home: Leitsatz ohne Renditeversprechen, mit Risikohinweis',()=>{
+test('Home: Leitsatz ohne Renditeversprechen, Risikohinweis nur im Menü',()=>{
   const html=read('willkommen/index.html');
   assert.match(html,/<h1>Mach mehr aus deinem Vermögen\.<\/h1>/);
-  assert.match(html,/Keine Anlageberatung\. Aktien können bis zum Totalverlust fallen\./);
+  // Owner 30.12.2026: keine rechtlichen Hinweise am Seitenende; der Satz steht im Menü „Rechtliches & Infos“
+  assert.doesNotMatch(html,/Anlageberatung|Totalverlust|Daten &amp; Hinweise/);
+  assert.match(read('assets/site-navigation.js'),/Keine Anlageberatung[^"]*Aktien können bis zum Totalverlust fallen\./);
   const text=visibleText(html,read('willkommen/app.js')).toLowerCase();
   for(const word of ['mehr rendite','bessere rendite','mehr gewinn','schlage den markt','geld verdienen','garantiert','sicher reich'])assert(!text.includes(word),word);
 });
@@ -141,4 +147,18 @@ test('Marktbriefing: alle Szenen über das Menü, nur mit gueltiger Datei vom Ge
   assert.match(read('willkommen/app.js'),/location\.hash === '#marktbriefing'/);
   assert.match(read('products/insights/module.json'),/"Marktbriefing", "\/insights\/marktbriefing\/"/);
   assert.match(read('insights/marktbriefing/index.html'),/url=\/willkommen\/#marktbriefing/);
+});
+
+test('Hinweis auf Home: Datei gültig, erscheint nur aktiv, nicht geschlossen und bis zum letzten Tag (Owner 31.12.2026)',()=>{
+  const c=JSON.parse(read('willkommen/config/hinweis.json'));
+  assert.deepEqual(W.validateHinweis(c),[]);
+  assert(read('assets/product-icons.svg').includes('id="'+c.icon+'"'),'Icon');
+  assert(existsSync(new URL(c.href.split(/[#?]/)[0].slice(1)+'index.html',root)),'Ziel');
+  const an={...c,aktiv:true,bis:'2027-01-10'};
+  assert.equal(W.hinweisZeigen(an,'2027-01-10',null),true);
+  assert.equal(W.hinweisZeigen(an,'2027-01-11',null),false,'abgelaufen');
+  assert.equal(W.hinweisZeigen(an,'2027-01-01',c.id),false,'geschlossen');
+  assert.equal(W.hinweisZeigen(an,'2027-01-01','altes-thema'),true,'neues Thema erscheint wieder');
+  assert.equal(W.hinweisZeigen({...an,aktiv:false},'2027-01-01',null),false);
+  for(const falsch of [{href:'//evil.example'},{href:'https://evil.example'},{titel:'x'.repeat(35)},{text:''},{id:'A B'},{bis:'10.01.2027'}])assert(W.validateHinweis({...an,...falsch}).length,JSON.stringify(falsch));
 });

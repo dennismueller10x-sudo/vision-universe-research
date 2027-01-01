@@ -1,10 +1,10 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "XIFR",
-  "stand": "2026-12-17",
+  "stand": "2026-12-30",
   "datenstand": "2026-09-30",
   "hook": "Rund 10 Gigawatt Ökostrom, verwaltet von *NextEra*.",
-  "satz": "XPLR Infrastructure besitzt Anteile an Wind-, Solar- und Batterieparks in 28 US-Bundesstaaten und liefert den Strom über lange Festpreisverträge.",
+  "satz": "XPLR Infrastructure besitzt Anteile an Wind-, Solar- und Batterieparks in 28 US-Bundesstaaten. Ein Ares-Fonds will die börsengehandelten Anteile übernehmen.",
   "karte": "Wind- und Solarparks mit Festpreis",
   "bausteine": [
     { "icon": "leaf", "name": "Windparks" },
@@ -23,7 +23,7 @@
     { "icon": "globe", "titel": "Breit verteilt", "kurz": "Anlagen in 28 Bundesstaaten.", "text": "Wind, Sonne und Batterien sind über 28 US-Bundesstaaten verteilt. Ein schwaches Windjahr in einer Region trifft nicht das ganze Portfolio." }
   ],
   "risiken": [
-    { "icon": "leaf", "titel": "Wetter bestimmt Erzeugung", "kurz": "Wenig Wind heißt weniger Strom.", "text": "Wie viel Strom die Parks liefern, hängt von Wind und Sonne ab. Schwache Jahre senken Erlöse und Mittelzuflüsse." },
+    { "icon": "clock", "titel": "Übernahme noch offen", "kurz": "Ares bietet 11,00 $ je Anteil in bar.", "text": "Die Anteilseigner und Behörden müssen noch zustimmen. Der Abschluss wird im zweiten Quartal 2027 erwartet; die Übernahme kann auch scheitern." },
     { "icon": "down", "titel": "Schwankende Ergebnisse", "kurz": "2025 Verlust, 2026 wieder Gewinn.", "text": "XPLR wies 2025 einen Nettoverlust von 28 Mio. $ aus. Im dritten Quartal 2026 stand ein Gewinn von 51 Mio. $ bei 332 Mio. $ Umsatz." },
     { "icon": "scale", "titel": "Politik und Regulierung", "kurz": "Regeln für Windkraft ändern sich.", "text": "Der Jahresbericht nennt geänderte Bundespolitik und Anordnungen zur Genehmigung von Windanlagen sowie mögliche Aussetzungen von Wegerechten als Risiko." }
   ],
@@ -53,18 +53,15 @@
     "beleg": [0, 4]
   },
   "zuletzt": [
-    {
-      "datum": "2026-11-03",
-      "art": "ergebnis",
-      "text": "Drittes Quartal 2026: Umsatz 332 Mio. $, Gewinn der Anteilseigner von XPLR 51 Mio. $ (Vorjahresquartal: Verlust von 37 Mio. $).",
-      "beleg": [4]
-    }
+    { "datum": "2026-12-24", "art": "uebernahme", "text": "Vereinbart: Ein Ares-Fonds übernimmt alle börsengehandelten Anteile für 11,00 $ je Anteil in bar. Abschluss im zweiten Quartal 2027 erwartet.", "beleg": [5] },
+    { "datum": "2026-11-03", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 332 Mio. $, Gewinn der Anteilseigner von XPLR 51 Mio. $ (Vorjahresquartal: Verlust von 37 Mio. $).", "beleg": [4] }
   ],
   "belege": [
     { "titel": "XPLR Infrastructure: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1603145/000160314526000007/xplr-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "XPLR Infrastructure, LP: Ergebnisse viertes Quartal und Gesamtjahr 2025 (PR Newswire)", "url": "https://www.prnewswire.com/news-releases/xplr-infrastructure-lp-fourth-quarter-and-full-year-2025-financial-results-available-on-companys-website-302683090.html", "abgerufen": "2026-12-06" },
     { "titel": "XPLR Infrastructure: Ergebnisse 2025 (MarketScreener)", "url": "https://uk.marketscreener.com/news/xplr-infrastructure-lp-reports-earnings-results-for-the-fourth-quarter-and-full-year-ended-december-ce7e5adcda80f624", "abgerufen": "2026-12-06" },
     { "titel": "XPLR Infrastructure: Ergebnisse drittes Quartal 2026 (Exhibit 99 zum 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1603145/000160314526000037/xplrq32026exhibit99.htm", "abgerufen": "2026-12-09" },
-    { "titel": "XPLR Infrastructure: Quartalsbericht Form 10-Q zum 30.09.2026", "url": "https://www.sec.gov/Archives/edgar/data/1603145/000160314526000039/xplr-20260930.htm", "abgerufen": "2026-12-17" }
+    { "titel": "XPLR Infrastructure: Quartalsbericht Form 10-Q zum 30.09.2026", "url": "https://www.sec.gov/Archives/edgar/data/1603145/000160314526000039/xplr-20260930.htm", "abgerufen": "2026-12-17" },
+    { "titel": "XPLR Infrastructure: Übernahme durch Ares für 11,00 $ je Anteil (Anlage 99.3 zum 8-K, 24.12.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1603145/000110465926140786/tm2632419d1_ex99-3.htm", "abgerufen": "2026-12-30" }
   ]
 }

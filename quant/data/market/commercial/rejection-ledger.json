@@ -1,15 +1,56 @@
 {
   "schemaVersion": "rejection-ledger-1.0.0",
   "auftrag": "Owner 18.09.2026 P0: Rejection-Checkpoint klassifizieren statt loeschen",
-  "checkedAt": "2026-12-30T05:32:06.490Z",
+  "checkedAt": "2026-12-31T22:32:21.454Z",
   "applied": true,
   "staleAfterDays": 7,
-  "checkpointsFound": 0,
-  "files": [],
+  "checkpointsFound": 1,
+  "files": [
+    {
+      "file": ".market-cache/tiingo/checkpoints/incremental.json",
+      "runId": "incremental",
+      "total": 2,
+      "byClass": {
+        "PERMANENT_REJECT": 0,
+        "TEMPORARY_REJECT": 2,
+        "STALE_REJECT": 0
+      },
+      "byCode": {
+        "unexplained_adjustment_step": 1,
+        "adjustment_status_contradicted": 1
+      },
+      "retryDue": 0,
+      "keptBlocked": 2,
+      "oldest": "2026-12-31T06:41:58.178Z",
+      "newest": "2026-12-31T07:09:05.183Z",
+      "keptExamples": [
+        {
+          "securityId": "ref_FFTT",
+          "codes": [
+            "unexplained_adjustment_step"
+          ],
+          "class": "TEMPORARY_REJECT",
+          "reason": "Anbieter-, Daten- oder Qualitaetszustand, 1-mal gesehen (Frist 20 h)",
+          "at": "2026-12-31T06:41:58.178Z",
+          "confirmations": 1
+        },
+        {
+          "securityId": "ref_SLBT",
+          "codes": [
+            "adjustment_status_contradicted"
+          ],
+          "class": "TEMPORARY_REJECT",
+          "reason": "Anbieter-, Daten- oder Qualitaetszustand, 1-mal gesehen (Frist 20 h)",
+          "at": "2026-12-31T07:09:05.183Z",
+          "confirmations": 1
+        }
+      ]
+    }
+  ],
   "totals": {
-    "before": 0,
+    "before": 2,
     "retryDue": 0,
-    "keptBlocked": 0,
+    "keptBlocked": 2,
     "removed": 0
   }
 }

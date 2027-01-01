@@ -102,8 +102,33 @@ export function closure(root, entrypoints) {
   return seen;
 }
 
+/* Ein Leser des Repository-Stands: eine im Test definierte Hilfsfunktion, die readFileSync auf die Wurzel des
+   Repositories anwendet (new URL('../..' + p, import.meta.url) oder join(ROOT|root, p)), oder eine, die eine solche
+   aufruft. Wird sie mit einem Datenpfad mit fuehrendem Schraegstrich aufgerufen ('/quant/data/...'), liest der Test
+   den erzeugten Stand. Ein Pfad-String allein (Schluessel eines fetch- oder loadJSON-Mocks, eine Fixture unter
+   join(FX, ...)) ist kein Lesezugriff (30./31.12.2026: signal-split-adjusted-bars stand so gegen die Regel in Gate A
+   und sperrte den Refresh, Laeufe 52754808930, 52853393046, 52871650796). */
+const ROOT_READER = /\b(?:const|let|var|function)\s+([A-Za-z_$][\w$]*)\s*(?:=[^\n;]*?=>|\()[^\n]*readFileSync\(\s*(?:new URL\(\s*["'`]\.\.\/\.\.["'`]\s*\+|join\(\s*(?:ROOT|root)\s*,)/g;
+const HELPER = /\b(?:const|let|var|function)\s+([A-Za-z_$][\w$]*)\s*(?:=[^\n;]*?=>|\()([^\n]*)/g;
+const DATA_ARG = "\\(\\s*[\"'`]\\/?(?:quant|discover|supertrader|social|screener)\\/data\\b";
+
+export function rootReaders(source) {
+  const names = new Set([...source.matchAll(ROOT_READER)].map((m) => m[1]));
+  /* eine Stufe Verkettung: const json = (p) => JSON.parse(read(p)) */
+  for (const m of source.matchAll(HELPER)) {
+    if (names.has(m[1])) continue;
+    for (const n of names) if (new RegExp("\\b" + n.replace(/\$/g, "\\$") + "\\(").test(m[2])) { names.add(m[1]); break; }
+  }
+  return names;
+}
+
 export function readsGeneratedData(root, file) {
-  return DATA_READ_PATTERN.test(readFileSync(join(root, file), "utf8"));
+  const source = readFileSync(join(root, file), "utf8");
+  if (DATA_READ_PATTERN.test(source)) return true;
+  for (const n of rootReaders(source)) {
+    if (new RegExp("\\b" + n.replace(/\$/g, "\\$") + DATA_ARG).test(source)) return true;
+  }
+  return false;
 }
 
 /**

@@ -2,31 +2,31 @@
   "note": "Drei Ebenen, drei Nenner. Sie duerfen NICHT addiert werden - die erste zaehlt aufgeloeste Werte, die zweite rohe XBRL-Fakten, die dritte Titel.",
   "values": {
     "denominator": {
-      "RESOLVED_VALUES": 1904532,
+      "RESOLVED_VALUES": 1904631,
       "ISSUERS_WITH_VALUES": 5351
     },
     "byState": {
-      "VALID": 1733272,
-      "WARNING": 171260
+      "VALID": 1733357,
+      "WARNING": 171274
     },
     "note": "Zustand je aufgeloestem Wert. VALID entspricht der internen Stufe HIGH, WARNING der Stufe MEDIUM."
   },
   "findings": {
     "denominator": {
-      "RAW_XBRL_FACTS_WITH_FINDING": 50463929
+      "RAW_XBRL_FACTS_WITH_FINDING": 50465788
     },
     "byState": {
-      "AMBIGUOUS": 1262889,
-      "RESTATED": 304263,
-      "NON_COMPARABLE": 71213,
-      "MISSING": 48807619,
+      "AMBIGUOUS": 1262991,
+      "RESTATED": 304270,
+      "NON_COMPARABLE": 71246,
+      "MISSING": 48809336,
       "WARNING": 17945
     },
     "byCode": {
-      "UNKNOWN_CONCEPT": 48807619,
-      "CONCEPT_DISAGREEMENT": 1252068,
-      "RESTATEMENT_CONFLICT": 304263,
-      "UNEXPECTED_DURATION": 55021,
+      "UNKNOWN_CONCEPT": 48809336,
+      "CONCEPT_DISAGREEMENT": 1252170,
+      "RESTATEMENT_CONFLICT": 304270,
+      "UNEXPECTED_DURATION": 55054,
       "PERIOD_MISMATCH": 14931,
       "FISCAL_PERIOD_CONFLICT": 12466,
       "FUTURE_DATA_LEAK": 7513,
@@ -41,23 +41,23 @@
   },
   "titles": {
     "denominator": {
-      "PRODUCT_TITLES": 5739
+      "PRODUCT_TITLES": 5734
     },
     "byState": {
-      "AVAILABLE": 4820,
+      "AVAILABLE": 4813,
       "PARTIAL": 450,
       "MISSING": 83,
       "NOT_APPLICABLE": 53,
       "REQUIRES_REVIEW": 0,
-      "UNAVAILABLE": 333
+      "UNAVAILABLE": 335
     },
     "note": "AVAILABLE = mindestens drei Jahre aufloesbare Historie. PARTIAL = Werte, aber kuerzer. MISSING = Einreichungen vorhanden, kein aufloesbarer Wert, und die Struktur muesste welche haben. NOT_APPLICABLE = die Kennzahlen existieren fuer diese Struktur nicht (SPAC, geschlossener Fonds). REQUIRES_REVIEW = nicht belastbar einzuordnen. UNAVAILABLE = kein Factbook."
   },
   "metricsByMissingRate": [
     {
       "metric": "total_debt",
-      "MISSING_COUNT": 2477,
-      "MISSING_RATE": 46.2904
+      "MISSING_COUNT": 2476,
+      "MISSING_RATE": 46.2717
     },
     {
       "metric": "revenue",
@@ -102,8 +102,8 @@
   ],
   "highestMissingRate": {
     "metric": "total_debt",
-    "MISSING_COUNT": 2477,
-    "MISSING_RATE": 46.2904
+    "MISSING_COUNT": 2476,
+    "MISSING_RATE": 46.2717
   },
   "versions": {
     "normalization_schema": "1.0.0",
@@ -116,5 +116,5 @@
       "mapping_version": "1.13.0"
     }
   },
-  "generatedAtUtc": "2026-12-30T08:31:13+00:00"
+  "generatedAtUtc": "2027-01-01T06:26:11+00:00"
 }

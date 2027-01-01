@@ -556,7 +556,7 @@
     navHost.innerHTML = stpSh('Eigene Strategie') +
       '<div class="stp-px"><a class="stp-tile stp-tap stp-fl stp-g12" href="/supertrader/hausstrategie/">' + U.hud('supertrader', 40) + '<span class="stp-f1 stp-col"><b class="stp-b8">VU Hausstrategie</b><span class="stp-xs stp-mut">20 Aktien, je 5 %, eigene Regeln, Vorwärtslauf</span></span>' + U.glyph('next', 18) + '</a>' +
       '<a class="stp-tile stp-tap stp-fl stp-g12 stp-mt8" href="/supertrader/strategies/">' + U.hud('supertrader', 40) + '<span class="stp-f1 stp-col"><b class="stp-b8">Methoden</b><span class="stp-xs stp-mut">Was sucht welche Methode?</span></span>' + U.glyph('next', 18) + '</a>' +
-      '<p class="stp-xs stp-mut stp-mt12">' + LEGAL_LINE + '</p></div>' +
+      '</div>' +
       '<div class="stp-px stp-next">' + U.next({ title: 'Technical: Charts und Muster', sub: 'Formationen und Trends im Chart', href: '/technical/' }) + '</div>' +
       '<div class="stp-end"><button type="button" class="stp-lk" data-stp-hinweise>Daten &amp; Hinweise</button></div>';
     /* „Daten & Hinweise“: Datenstand, Methodik und Hinweistext der bisherigen Fußzeile im Fenster. */
@@ -817,7 +817,7 @@
     var host = document.createElement('div'); host.className = 'st-r-accb st-r-legacy'; more.appendChild(host); nl.appendChild(more);
     X.legacy(host, D);
     [].forEach.call(host.querySelectorAll('.st-hero, .st-productline, .st-evbanner'), function (n) { n.remove(); });
-    append(nl, U.next({ title: 'Methoden', sub: 'Was sucht welche Methode?', href: '/supertrader/strategies/' }) + note('Regelbasierte Nachbildung einer Methode. Keine Anlageberatung.'));
+    append(nl, U.next({ title: 'Methoden', sub: 'Was sucht welche Methode?', href: '/supertrader/strategies/' }));
   }
   /* Methodentreue als ein Balken (für jede Methode, auch ohne Musterdepot). */
   function fidelityBox(s) {
@@ -1027,7 +1027,7 @@
       var drawn = false;
       main.addEventListener('click', function (e) { if (drawn || !(e.target.closest && e.target.closest('[data-sheet="st-pilot"]'))) return; drawn = true; setTimeout(function () { drawChart(shp.querySelector('[data-chart]'), pl.curves.strategy, { lines: [{ points: pl.curves.spy }], extent: pl.curves.spy.map(function (p) { return p[1]; }), label: 'Pilot', height: 170, log: true }); }, 60); });
     }
-    append(main, U.next({ title: 'Quellen', sub: 'Woher die Regeln stammen', href: '/supertrader/sources/' }) + note('Keine Anlageberatung.'));
+    append(main, U.next({ title: 'Quellen', sub: 'Woher die Regeln stammen', href: '/supertrader/sources/' }));
     foot(main, X, D.signals);
   }
 
@@ -1045,7 +1045,7 @@
       sh('Je Methode', { right: withSrc.length + ' Methoden' }) + '<div class="st-k-list st-k-cols st-det-list">' + withSrc.map(function (s, i) {
         return '<button type="button" class="vu-tap st-k-srcm" data-k-src="' + i + '" aria-haspopup="dialog"><span class="st-k-row"><span class="st-k-nm"><b>' + esc(wn(s)) + '</b></span><span class="vu-num st-r-cnt">' + s.sources.length + '</span>' + U.glyph('next', 15) + '</span><span class="st-k-bar" aria-hidden="true"><i style="width:' + (s.sources.length / mx * 100).toFixed(1) + '%"></i></span></button>';
       }).join('') + '</div>' + '<div class="st-k-gap">' + U.help(COPY) + '</div>' +
-      U.next({ title: 'Methoden', sub: 'Was sucht welche Methode?', href: '/supertrader/strategies/' }) + note('Titelangaben, Verlag und Lese-Stand je Quelle. Keine Anlageberatung.'));
+      U.next({ title: 'Methoden', sub: 'Was sucht welche Methode?', href: '/supertrader/strategies/' }) + note('Titelangaben, Verlag und Lese-Stand je Quelle.'));
     onTap(main, 'data-k-src', function (i) { var s = withSrc[+i]; if (!s) return; pop(wn(s), '<p class="vu-sm vu-mu">' + s.sources.length + (s.sources.length === 1 ? ' Quelle' : ' Quellen') + '</p>' + s.sources.map(function (id) { return srcCard(D.srcMap[id] || { title: id }); }).join(''), 'st-k-src'); });
     foot(main, X, D.signals);
   }
@@ -1079,7 +1079,7 @@
     var RULE_T = ['Universum', 'Filter', 'Rang', 'Musterdepot', 'Termin'];
     append(main, sh('Die ' + rules.length + ' Regeln') + '<div class="st-k-card st-x-card--rows">' + rules.map(function (r, i) { var p = String(r).split(': '); return '<div class="st-x-rule"><span class="st-x-stepn">' + (i + 1) + '</span><span><b>' + esc(p.length > 1 ? (p[0] === 'Depot' ? 'Musterdepot' : p[0]) : (RULE_T[i] || 'Regel ' + (i + 1))) + '</b><span>' + esc(p.length > 1 ? p.slice(1).join(': ') : r) + '</span></span></div>'; }).join('') + '</div>');
     chapters(main, [{ id: 'st-house-hist', title: 'Wie wir hierhin gekommen sind', sub: 'Ehrliche Prüfgeschichte der Hausstrategie', glyph: 'book', html: '<p class="vu-sm vu-mu">Ehrliche Prüfgeschichte der Hausstrategie.</p>' + hist.map(function (x, i) { return step(keys[i] || String(i + 1), x[0].replace(/\s*\([^)]*\)$/, ''), x[1]); }).join('') }]);
-    append(main, U.next({ title: 'Forschung', sub: 'Wie belastbar ist welche Methode?', href: '/supertrader/forschung/' }) + '<p class="st-x-foot">Rechenmodell, kein echtes Geld. Keine Anlageberatung.</p>');
+    append(main, U.next({ title: 'Forschung', sub: 'Wie belastbar ist welche Methode?', href: '/supertrader/forschung/' }));
     foot(main, X, D.signals);
   }
   /* ============================================================ SX09 Historisches Beispiel (/supertrader/beispiel/)

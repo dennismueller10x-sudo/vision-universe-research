@@ -1,8 +1,8 @@
 {
   "version": "company-master-1.0.0",
   "masterId": "VU_COMPANY_MASTER",
-  "generatedAt": "2026-12-30T08:31:06.461Z",
-  "asOf": "2026-12-30",
+  "generatedAt": "2027-01-01T06:26:04.045Z",
+  "asOf": "2027-01-01",
   "provider": "tiingo",
   "source": {
     "kind": "COMMITTED_GATE_UNIVERSES",
@@ -14,7 +14,7 @@
       "rows": 109639,
       "note": "Zeilenzahl des Anbieterverzeichnisses, aus dem diese Auszuege stammen."
     },
-    "providerRowsSeen": 7844,
+    "providerRowsSeen": 7846,
     "provenance": [
       {
         "file": "quant/data/market/scale/universe-CANARY.json",
@@ -24,12 +24,12 @@
       {
         "file": "quant/data/market/scale/universe-ELIGIBLE_US_EQUITY.json",
         "gate": "ELIGIBLE_US_EQUITY",
-        "securities": 5739
+        "securities": 5734
       },
       {
         "file": "quant/data/market/scale/universe-FULL_UNIVERSE.json",
         "gate": "FULL_UNIVERSE",
-        "securities": 7837
+        "securities": 7839
       },
       {
         "file": "quant/data/market/scale/universe-GATE_100.json",
@@ -94,11 +94,11 @@
     "maxInstrumentsNote": "Bewusst null, und das ist die wichtigste Zeile dieser Datei. Es gibt keine Zielgroesse: nicht 500, nicht 7.000, nicht 50.000. Wie gross das Universum ist, entscheidet das Anbieterverzeichnis. Eine Zahl an dieser Stelle waere genau die Begrenzung, die der Master aufloest."
   },
   "totals": {
-    "providerRows": 7844,
-    "ingested": 7844,
+    "providerRows": 7846,
+    "ingested": 7846,
     "droppedByIngestRules": 0,
-    "inMaster": 7844,
-    "published": 7843,
+    "inMaster": 7846,
+    "published": 7845,
     "withheldFromPublication": 1
   },
   "shards": {
@@ -199,7 +199,7 @@
       },
       {
         "shard": "AX",
-        "count": 18
+        "count": 19
       },
       {
         "shard": "AY",
@@ -683,7 +683,7 @@
       },
       {
         "shard": "FL",
-        "count": 25
+        "count": 26
       },
       {
         "shard": "FM",
@@ -2692,18 +2692,18 @@
     ]
   },
   "previousState": {
-    "from": "publishedShards",
-    "instruments": 7842
+    "from": "workingStore",
+    "instruments": 7846
   },
   "run": {
     "source": "github-actions",
-    "runId": "52693764439",
-    "commit": "0fd1bae291c47546fed3310c6292308363de23ab",
-    "normalizeMs": 97,
-    "syncMs": 101,
-    "shardsWritten": 5,
-    "shardsUnchanged": 641,
-    "publishedBytes": 10155318
+    "runId": "53099270985",
+    "commit": "dcde417c17b05237695023faf1455f775e293229",
+    "normalizeMs": 81,
+    "syncMs": 113,
+    "shardsWritten": 0,
+    "shardsUnchanged": 646,
+    "publishedBytes": 10157824
   },
   "identifiers": {
     "cikMap": {
@@ -2719,8 +2719,8 @@
     "withIssuerId": 6499,
     "distinctIssuers": 5493,
     "withCik": 6499,
-    "withName": 7619,
-    "withoutName": 224,
+    "withName": 7620,
+    "withoutName": 225,
     "note": "isin/cusip/figi/lei bleiben null: keine der vorhandenen Quellen fuehrt sie, und eine neue kostenpflichtige Quelle ist ausgeschlossen (§32). Die Felder stehen im Schema, damit ein spaeterer Anbieter sie fuellen kann, ohne das Modell zu aendern."
   },
   "quality": {
@@ -2766,7 +2766,7 @@
           ]
         }
       ],
-      "missingName": 224,
+      "missingName": 225,
       "missingExchange": 0,
       "missingCurrency": 0,
       "missingCountry": 0,

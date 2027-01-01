@@ -439,7 +439,7 @@
         '<h1 class="ew-lt">' + nPass + ' ETFs passen zu deinen Antworten</h1><p class="ew-lead">Wir blenden nichts aus. Unter jedem Index steht, welche ETFs nicht ganz passen und warum. Alle ETFs auf einen Index kaufen dieselben Firmen; sie unterscheiden sich vor allem in Kosten und Wertentwicklung.</p>' +
         '<div class="ew-fsort" role="group" aria-label="Sortieren nach">' + FSORT.map(function (x) { return '<a href="#/etfs/finder?s=5&sort=' + x[0] + '" aria-pressed="' + (x[0] === sort) + '">' + esc(x[1]) + '</a>'; }).join("") + '</div>' +
         '<p class="ew-legend">Gleicher Name, zwei Einträge? Das sind Varianten desselben Fonds mit eigener WKN. ' + gl("varianten", "Varianten") + gl("ev", "Dividenden") + gl("repl", "Bauart") + '</p></section>' +
-        secs + '<p class="ew-note">Sortiert nach Fakten aus den Basisinformationsblättern und Kursdaten. Vergangene Wertentwicklung ist kein verlässlicher Hinweis auf künftige. Keine Empfehlung und keine Anlageberatung.</p>';
+        secs + '<p class="ew-note">Sortiert nach Fakten aus den Basisinformationsblättern und Kursdaten.</p>';
       VS.dm([], L.meta.generatedAt);
     }).catch(fail);
   };
@@ -632,7 +632,7 @@
     host.addEventListener("click", function (ev) { if (ev.target.closest("[data-er-reel]")) openReel(); });
     if (reel && /\/reel$/.test(location.hash)) openReel();
     var dm = DM_BASE.concat([["Stand", esc((r.ps === "kurs" && !d.pab ? "Kurs " : "Anteilswert ") + (d.pstand || "–") + ", Bestände " + (A && A.hstand || "–") + ", Register ESMA " + (L.meta.esmaStand || "–"))]]);
-    if (d.hsrc) dm.push(["Bestände", esc(d.hart === "index" ? "Der ETF bildet den Index per Swap nach; sein Trägerkorb sagt über den Index wenig. Gezeigt werden die Indexbestände des größten physischen ETF desselben Index (" + d.hsrc + ")." : d.hart === "indexnah" ? "Der Anbieter stellt keine frei abrufbare Positionsliste bereit. Gezeigt werden die Bestände des größten physischen ETF auf denselben Index (" + d.hsrc + "); die Gewichte dieses ETF können leicht abweichen." : "Von der Schwester-Anteilsklasse " + d.hsrc + " desselben Fonds übernommen.")]);
+    if (d.htext) dm.push(["Bestände", esc(d.htext + ".")]); else if (d.hsrc) dm.push(["Bestände", esc(d.hart === "basis" ? "Der ETF hält Optionen oder Tauschgeschäfte auf einen Index statt einzelner Aktien. Gezeigt sind die Aktien dieses Index laut größtem physischen ETF (" + d.hsrc + ")." : d.hart === "index" ? "Der ETF bildet den Index per Swap nach; sein Trägerkorb sagt über den Index wenig. Gezeigt werden die Indexbestände des größten physischen ETF desselben Index (" + d.hsrc + ")." : d.hart === "indexnah" ? "Der Anbieter stellt keine frei abrufbare Positionsliste bereit. Gezeigt werden die Bestände des größten physischen ETF auf denselben Index (" + d.hsrc + "); die Gewichte dieses ETF können leicht abweichen." : "Von der Schwester-Anteilsklasse " + d.hsrc + " desselben Fonds übernommen.")]);
     VS.dm(dm, L.meta.generatedAt);
     document.title = shortName(r.n) + " · ETF" + (sicht ? "-Analyse" : "") + " — Vision Universe®";
   }

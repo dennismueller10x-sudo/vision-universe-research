@@ -19,17 +19,19 @@ test('index.html ist genau die Ausgabe des Generators', () => {
   assert.doesNotMatch(html, /%%[A-Z0-9_]+%%/);
 });
 
-test('leicht: drei Skripte, keine Dauer-Animation, Bilder je Schema zusammen höchstens 600 KB', () => {
+test('leicht: drei Skripte, keine Dauer-Animation, Bilder zusammen höchstens 600 KB', () => {
   assert.doesNotMatch(css, /infinite/);
   assert.deepEqual([...html.matchAll(/<script\b[^>]*\bsrc="([^"]+)"/g)].map(m => m[1]).sort(), ['/assets/einstieg/einstieg.js', '/assets/pwa.js', '/assets/site-navigation.js']);
   assert.match(html, /<vu-navigation menu-only no-dock/);
   assert.match(html, /data-vu-menu-toggle/);
   const bilder = new Set([...(html + css).matchAll(/\/assets\/einstieg\/([a-z-]+\.webp)/g)].map(m => m[1]));
   assert.ok(bilder.size >= 8);
-  // Je Handy eine helle und eine dunkle Aufnahme; geladen wird nur die sichtbare (display:none und loading="lazy").
-  const hell = [...bilder].filter(b => b.endsWith('-hell.webp')), dunkel = [...bilder].filter(b => !b.endsWith('-hell.webp'));
-  assert.deepEqual(hell.map(b => b.replace('-hell', '')).sort(), dunkel.filter(b => b !== 'erde.webp').sort());
-  for (const satz of [hell, dunkel]) assert.ok(satz.reduce((n, b) => n + statSync(join(root, 'assets/einstieg', b)).size, 0) <= 600e3);
+  // Immer dunkel (Owner 31.12.2026): keine hellen Aufnahmen, keine Regel nach Farbschema, dunkler Grund ab dem ersten Bild.
+  assert.deepEqual([...bilder].filter(b => b.endsWith('-hell.webp')), []);
+  assert.doesNotMatch(css, /data-theme/);
+  assert.match(html, /<meta name="theme-color" content="#02040a">/);
+  assert.match(html, /<style>html,html body\{background:#02040a!important\}/);
+  assert.ok([...bilder].reduce((n, b) => n + statSync(join(root, 'assets/einstieg', b)).size, 0) <= 600e3);
   for (const m of html.matchAll(/<img[^>]*\/assets\/einstieg\/[^>]*>/g)) assert.match(m[0], /loading="lazy"/, m[0]);
   assert.match(css, /prefers-reduced-motion/);
 });

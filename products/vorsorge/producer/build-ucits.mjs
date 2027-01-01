@@ -31,7 +31,9 @@ import { land as normLand, sektor as normSektor } from "./lib/ucits-norm.mjs";
 import { splitBereinigt, lsxLookup, lsxHistory, weekly } from "../../../scripts/vorsorge/lsx-prices.mjs";
 import { makeHttp } from "../../../scripts/vorsorge/lib/issuers.mjs";
 import { perfFromNav } from "../../../scripts/vorsorge/etf-collector.mjs";
-import { letzterSchluss, alter, ehrlichesEnde, kennzahl, istDuenn, NAV_ALT_TAGE, ERLOSCHEN_TAGE } from "../../../scripts/vorsorge/lib/frische.mjs";
+import { letzterSchluss, alter, ehrlichesEnde, kennzahl, bestandKennzahl, istDuenn, istGeschlossen, NAV_ALT_TAGE, ERLOSCHEN_TAGE } from "../../../scripts/vorsorge/lib/frische.mjs";
+import { ersatzFuer, ersatzText, ausschnitt, ladeNport, NPORT_TAGE } from "./ersatzlisten.mjs";
+import { bestandNetto, istKasse } from "../../../scripts/vorsorge/lib/bestand-netto.mjs";
 import { performance as perfOf, parseEcbHist } from "../../../scripts/vorsorge/lib/performance.mjs";
 import { mischePunkte, anschluss, fortschreiben } from "../../../scripts/vorsorge/lib/punkte.mjs";
 import { packWeekly, navInEuro, waehrungAusKurs, gepruefteReihe, tickerZuordnung } from "./lib/ucits-serie.mjs";
@@ -270,6 +272,15 @@ export const INDEXNAH = new Set(["msci-world", "msci-world:h", "msci-acwi", "msc
   "msci-japan", "msci-japan:h", "msci-china", "msci-china-a", "msci-india", "msci-em-exchina", "msci-world-exusa", "msci-world-exusa:h", "msci-world-sc", "sp500", "sp500:h",
   "sp500-ew", "nasdaq100", "nasdaq100:h", "eurostoxx50", "stoxx600", "ftse-allworld", "ftse-devworld", "ftse-em", "ftse100", "mdax", "nikkei225", "topix", "topix:h", "csi300", "russell2000"]);
 const FILTER_RE = /ESG|SRI\b|PAB|CLIMATE|SCREENED|PARIS|ISLAMIC|EQUAL|COVERED|BUFFER|\b[23]X\b|LEVERAGED|SHORT|FACTOR|MOMENTUM|QUALITY|VALUE|DIVIDEND|MIN(IMUM)?\s*VOL|ENHANCED|ACTIVE|SMALL|MID\s*CAP|UNIVERSAL|MEGA|TECH|METAL|ROBOT|LAT\.?\s*AM|\bCLI\b|\bHIG\b|\bSCR\b|\bA\s*50\b|ALL\s*SHARES|STOCK\s*CONNECT|SELECT|SECTOR|INCOME|GROWTH|FILTERED|TILT|SUSTAIN|CTB|\bIMI\b|ISLAM|OPTIM|OPT\s+[A-Z&]+\s+UC|LEVERAG|LEVLER|INVERSE|DAILY|BEAR|BULL|BANKS?\b/i;
+/** Puffer-, Prämien- und Hebel-ETFs, deren Vermoegen ueber Optionen oder Swaps einem Index folgt (31.12.2026): Gezeigt wird der Index
+ *  dahinter, gekennzeichnet als „basis“ und ohne Quant-Wert, weil das Auszahlungsprofil ein anderes ist. Nur Namen, die den Index eindeutig festlegen. */
+const BASIS = [[/^ISHARES US LARGE CAP\b.*\bBUFFER\b/i, "sp500"], [/^FIRST TRUST VEST U\.?S\.? EQUITY\b.*\bBUFFER\b/i, "sp500"], [/^FIRST TRUST VEST NASDAQ-?100\b.*\bBUFFER\b/i, "nasdaq100"], [/^(GLOBAL X )?NASDAQ[- ]?100 COVERED CALL\b/i, "nasdaq100"],
+  [/^L&G DAX DAILY 2X (LONG|SHORT)\b/i, "dax"], [/^L&G FTSE 100 (LEVERAGED|SUPER SHORT STRATEGY) \(DAILY 2X\)/i, "ftse100"]];
+export const basisIndex = (name) => { const n = String(name || "").replace(/[®™]/g, "").trim(); return (BASIS.find(([re]) => re.test(n)) || [])[1] || null; };
+/** Swap-ETFs auf Indizes ohne eigenen Schluessel in der Taxonomie: ISIN -> physischer ETF auf denselben Index. */
+const INDEX_QUELLE = { IE000H444PH5: "IE00B4YBJ215", // S&P MidCap 400
+  IE0000ZUYO74: "IE00B3YLTY66", IE000AXZGHD3: "IE00B3YLTY66", // MSCI ACWI IMI
+  IE00BVDPJP67: "IE00B14X4N27" }; // MSCI Europe ex-UK, in Pfund gesichert
 export function indexNahErlaubt(key, name, quelleName) {
   if (!key || !INDEXNAH.has(key)) return false;
   const a = String(name || "").match(new RegExp(FILTER_RE.source, "gi")) || [], b = String(quelleName || "").match(new RegExp(FILTER_RE.source, "gi")) || [];
@@ -298,7 +309,6 @@ export function stammAusBestaenden(best) {
   const top = (o) => Object.entries(o).sort((a, b) => b[1] - a[1])[0]?.[0] || null;
   return new Map([...z].map(([i, e]) => [i, { l: top(e.l), s: top(e.s) }]));
 }
-const KASSE_RE = /\bcash\b|receivable|payable|\bmargin\b|settlement|spot fx|\bforwards?\b|\bfutures?\b|collateral|\bliquidit|\bkasse\b|bankguthaben|\bdeposit/i;
 const SITZ_NICHT_GESCHAEFT = new Set(["KY", "BM", "VG", "JE", "GG", "IM", "PA", "BS", "CW", "MH", "LR", "XS", "EU", "QS"]);
 /** Land aus dem ISIN-Kennzeichen, nur fuer Aktien (bei Anleihen und Fonds sagt es wenig) und nicht fuer Sitzlaender. */
 export function isinLand(isin, klasse) {
@@ -376,6 +386,8 @@ async function main() {
     writeFileSync(join(d, "nav.json.gz"), gzipSync(JSON.stringify(navs)));
     writeFileSync(join(d, "punkte.json"), JSON.stringify(punkte));
   }
+  // Buchungszeilen und Tauschkoerbe verrechnen; der Stand oben behaelt die Rohlisten.
+  for (const [isin, b] of Object.entries(best)) if (b?.positionen?.length) best[isin] = { ...b, positionen: bestandNetto(b.positionen) };
   const lsx = args.lsx && existsSync(args.lsx) ? J(args.lsx) : {};
   const RECH = ladeRecherche(args.recherche || RECHERCHE_DATEI);
 
@@ -485,12 +497,13 @@ async function main() {
   }
 
   function analyse(isin) {
-    const pos = (best[isin]?.positionen || []).filter((p) => p.gewicht > 0).sort((a, b) => b.gewicht - a.gewicht);
+    const B = best[isin] || zusatz[isin], pos = B?.positionen || [];
     if (!pos.length) return null;
-    const total = pos.reduce((s, p) => s + p.gewicht, 0);
+    // Teilliste (UBS nennt bei Anleihen nur die groessten Papiere): der fehlende Teil zaehlt als "Ohne Angabe".
+    const summe = pos.reduce((s, p) => s + p.gewicht, 0), fehlt = summe < 97 ? 100 - summe : 0, total = summe + fehlt;
     let qw = 0, qs = 0, fw = 0; const ys = { e: [0, 0], s: [0, 0], b: [0, 0], k: [0, 0], f: [0, 0] };
     const fx = FACT.map(() => [0, 0]);
-    const land = {}, sektor = {}, klassen = {}; let fondsW = 0;
+    const land = fehlt ? { "Ohne Angabe": fehlt } : {}, sektor = { ...land }, klassen = {}; let fondsW = 0;
     const h = [];
     pos.forEach((p, j) => {
       const t = tickerFor(p); const A = t ? aktie(t, p) : null; const w = p.gewicht;
@@ -500,7 +513,7 @@ async function main() {
       if (istFonds(p, ETFS)) fondsW += w;
       let l = positionsLand(p, { stamm: isinStamm, etfs: ETFS, usTicker: !!A, euLand: euByIsin.get(p.isin)?.country }), s = A?.s || normSektor(p.sektor) || isinStamm.get(p.isin)?.s || null;
       // Kasse, Forderungen, Margin, Devisengeschaefte (z. B. HSBC "Capital Cash Ctrl"): kein Land, aber auch keine Luecke
-      if (!l && !p.isin && (KASSE_RE.test(p.name || "") || /^cash$/i.test(p.klasse || ""))) { l = "Liquidität"; s = s || "Liquidität & Derivate"; }
+      if (!l && istKasse(p)) { l = "Liquidität"; s = s || "Liquidität & Derivate"; }
       land[l || "Ohne Angabe"] = (land[l || "Ohne Angabe"] || 0) + w;
       sektor[s || "Ohne Angabe"] = (sektor[s || "Ohne Angabe"] || 0) + w;
       const k = /EQUITY|AKTIE|STOCK|SHARE/i.test(p.klasse || "") ? "Aktien" : /BOND|FIXED|ANLEIH|RENTEN|DEBT/i.test(p.klasse || "") ? "Anleihen" : /CASH|MONEY|GELD|LIQU/i.test(p.klasse || "") ? "Liquidität" : p.klasse ? "Sonstige" : null;
@@ -517,13 +530,23 @@ async function main() {
     const top = (o) => Object.entries(o).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([k, v]) => [k, r2((v / total) * 100)]);
     const klPct = Object.fromEntries(Object.entries(klassen).map(([k, v]) => [k, (v / total) * 100]));
     return {
-      h, n: pos.length, stand: best[isin]?.stand || null, rest: r2(Math.max(0, total - pos.slice(0, MAXPOS).reduce((s, p) => s + p.gewicht, 0))),
+      h, n: B.anzahl || pos.length, stand: B.stand || null, rest: r2(Math.max(0, total - pos.slice(0, MAXPOS).reduce((s, p) => s + p.gewicht, 0))),
       q: quantSichtbar(qw, qc) ? r2(qs / qw) : null, qc, fc: r2((fw / total) * 100),
       fx: quantSichtbar(qw, qc) ? fx.map(([a, b]) => (b ? Math.round(a / b) : null)) : null,
       mu: { kgv: hm("e"), evs: hm("s"), eve: hm("b"), kbv: hm("k"), fcf: ys.f[1] ? r2((ys.f[0] / ys.f[1]) * 100) : null, abd: r2((ys.e[1] / total) * 100) },
-      top10: r2(pos.slice(0, 10).reduce((s, p) => s + p.gewicht, 0) / total * 100), la: top(land), se: top(sektor), kl: klPct, misch: istMischfonds((fondsW / total) * 100, klPct),
+      top10: r2(pos.slice(0, 10).reduce((s, p) => s + p.gewicht, 0) / total * 100), la: B.la || top(land), se: top(sektor), kl: klPct, misch: istMischfonds((fondsW / total) * 100, klPct),
     };
   }
+
+  /* Ersatzlisten ohne Abruf beim Anbieter (ersatzlisten.mjs): Ausschnitt, anderer ETF, US-Schwesterfonds laut SEC. */
+  const nport = ladeNport(args.holdings || join(ROOT, "vorsorge/data/holdings"), normLand), traeger = new Map(), zusatz = {}; // zusatz getrennt von best, damit nichts davon in den gespeicherten Sammlerstand geraet
+  const ersatz = (isin, name) => {
+    const e = ersatzFuer(isin, name); if (!e || e.key === isin) return null;
+    if (e.art === "ucits") return best[e.key]?.positionen?.length ? { e, src: e.key, text: ersatzText(e) } : null;
+    const src = e.art + ":" + e.key;
+    if (!(src in zusatz)) zusatz[src] = e.art === "teil" ? ausschnitt(best.IE000OL3XN92, e.key) : nport[e.key] && Date.parse(STICHTAG) - Date.parse(nport[e.key].stand) <= NPORT_TAGE * 864e5 ? nport[e.key] : null;
+    return zusatz[src]?.positionen?.length ? { e, src, text: ersatzText(e, zusatz[src]) } : null;
+  };
 
   /* Schwesterklassen: LEI und bereinigter Name */
   const byLei = new Map(), byName = new Map();
@@ -583,8 +606,8 @@ async function main() {
     if (fs) lx = { ...lx, reihe: weekly(fs.reihe), perf: perfOf(fs.reihe) };
     const nm0 = pickName(f?.name, u.nurAnbieter ? null : u.name);
     const ixPhysIsin = ixPhys.get(T.classify(nm0, { index: f?.index }).indexKey)?.[0] || null;
-    const ixSwap = isSynth(f, nm0) ? ixPhysIsin : null;
-    let sib = null, ixProxy = null;
+    const ixSwap = isSynth(f, nm0) ? ixPhysIsin || (best[INDEX_QUELLE[u.isin]] ? INDEX_QUELLE[u.isin] : null) : null;
+    let sib = null, ixProxy = null, basis = null;
     if (ixSwap && ixSwap !== u.isin) sib = ixSwap;
     else if (!best[u.isin]?.positionen?.length) {
       sib = (u.lei && byLei.get(u.lei)) || byName.get(nameKey(f?.name || u.name)) || null;
@@ -593,7 +616,14 @@ async function main() {
       if ((!sib || sib === u.isin) && ixPhysIsin && ixPhysIsin !== u.isin && indexNahErlaubt(T.classify(nm0, { index: f?.index }).indexKey, nm0, fonds.get(ixPhysIsin)?.name)) sib = ixProxy = ixPhysIsin;
       if ((!sib || sib === u.isin) && u.lei && leiProxy.get(u.lei) && leiProxy.get(u.lei) !== u.isin) sib = ixProxy = leiProxy.get(u.lei);
     }
+    if (!best[u.isin]?.positionen?.length && (!sib || sib === u.isin)) {
+      const q = INDEX_QUELLE[u.isin]; if (best[q]?.positionen?.length) sib = ixProxy = q;
+      const b = ixPhys.get(basisIndex(nm0))?.[0]; if (b && !q) sib = basis = b;
+    }
     if (sib === u.isin) sib = null;
+    const er = !sib && !best[u.isin]?.positionen?.length ? ersatz(u.isin, nm0) : null, erUs = er?.e.art === "us";
+    if (er) sib = er.src;
+    const ohneQ = basis || erUs;
     const src = sib && ixSwap === sib ? sib : best[u.isin]?.positionen?.length ? u.isin : sib;
     if (src && !analysed.has(src)) analysed.set(src, analyse(src));
     const A = src ? analysed.get(src) : null;
@@ -601,6 +631,7 @@ async function main() {
     const [eid, elabel] = issuerOf(name, f?.emittent);
     const tax = T.classify(name, { index: f?.index, klassen: A?.kl });
     if (A?.misch) tax.klasse = "Multi-Asset";
+    if (er?.e.klasse) tax.klasse = er.e.klasse; // Stammdatenname nennt nur "VANGUARD FUNDS PLC"
     // Wertentwicklung: Anbieter-NAV vor LS-Kurs
     const z = f?.wertentwicklung?.zeitraeume;
     const navTag = f?.wertentwicklung?.stichtag || null, lxTag = lx?.perf?.stichtag || null;
@@ -640,18 +671,21 @@ async function main() {
       tr: !!u.lsx, sc: !!(u.gettex || u.xetra), xe: !!u.xetra, tg: !!u.tradegate, us: !EU_SITZ.test(u.isin),
       ix: tax.indexKey, kl: KLASSEN.has(RECH[u.isin]?.klasse) ? RECH[u.isin].klasse : tax.klasse, re: RECH[u.isin]?.region || tax.region, th: tax.themen, sti: tax.stil,
       p: Object.fromEntries(K.map((k) => [k, zz[k]?.prozent ?? null])), pa5: zz["5J"]?.proJahr ?? null, ps, st: pstand,
-      q: A?.q ?? null, qc: A?.qc ?? null, fc: A?.fc ?? null, hn: A?.n ?? null, kgv: A?.mu?.kgv ?? null, sib: sib || null,
+      q: ohneQ ? null : A?.q ?? null, qc: ohneQ ? null : A?.qc ?? null, fc: ohneQ ? null : A?.fc ?? null, hn: A?.n ?? null, kgv: ohneQ ? null : A?.mu?.kgv ?? null, sib: er ? null : sib || null,
       d: f ? 2 : A || lx ? 1 : 0,
     };
     rows.push(row);
     const sk = shardOf(u.isin);
+    // Ausschnitt und US-Liste haben keine eigene ETF-Seite: Die erste Klasse traegt die Liste, die uebrigen verweisen auf sie.
+    const eigenSrc = er && er.e.art !== "ucits", erst = eigenSrc ? traeger.get(src) || (traeger.set(src, u.isin), u.isin) : null;
+    const hsrc = eigenSrc ? (erst === u.isin ? null : erst) : src && src !== u.isin ? src : null;
     (detail[sk] ||= {})[u.isin] = {
       kid: f?.kidUrl || null, kidStand: f?.kidStand || f?.recherche?.stand || null, rq: f?.recherche || null, idx: f?.index || null, halte: f?.haltedauerJahre ?? null,
       perf: zz, pstand, // Reiner Anteilswert einer ausschuettenden Klasse: wie ein Boersenkurs ohne Ausschuettungen.
       phinweis: ps === "nav" && (f?.wertentwicklung?.hinweis || (navs[u.isin]?.art === "nav" && evR === "A")) ? "ohne Ausschuettungen" : null,
       pab: ps === "kurs" && fs ? fs.ab : null, // ab hier Anteilswerte des Anbieters statt LS-Kurs
-      serie, ri, h: src === u.isin ? A?.h || null : null, hsrc: src && src !== u.isin ? src : null, hart: src && src !== u.isin ? (src === ixSwap ? "index" : src === ixProxy ? "indexnah" : "klasse") : null,
-      hstand: A?.stand || null, rest: A?.rest ?? null, fx: A?.fx || null, mu: A?.mu || null, top10: A?.top10 ?? null, la: A?.la || null, se: A?.se || null, kl: A?.kl || null,
+      serie, ri, h: src === u.isin || erst === u.isin ? A?.h || null : null, hsrc, htext: er?.text || null, hart: src && src !== u.isin ? (er ? er.e.art : src === basis ? "basis" : src === ixSwap ? "index" : src === ixProxy ? "indexnah" : "klasse") : null,
+      hstand: A?.stand || null, rest: A?.rest ?? null, fx: erUs ? null : A?.fx || null, mu: erUs ? null : A?.mu || null, top10: A?.top10 ?? null, la: A?.la || null, se: A?.se || null, kl: A?.kl || null,
       lsxName: lx?.name || null, esma: u.nurAnbieter ? null : { name: u.name, cfi: u.cfi, lei: u.lei },
     };
   }
@@ -667,7 +701,7 @@ async function main() {
     r.sx = l[Math.floor(l.length / 2)]; r.sq = "index";
     if (r.av == null && !/\b(2x|3x|leveraged|inverse|short|daily)\b/i.test(r.n || "")) r.av = r.sx <= 5;
   }
-  for (const r of rows) r.vz = vollstaendig(r, RECH[r.i]?.auflageNach) && !RECH[r.i]?.aufgeloest ? 1 : 0;
+  for (const r of rows) r.vz = vollstaendig(r, RECH[r.i]?.auflageNach) && !RECH[r.i]?.aufgeloest && !istGeschlossen(r, STICHTAG) ? 1 : 0;
 
   /* Gruppen: gleicher Index, Themen */
   const gruppen = {};
@@ -732,7 +766,7 @@ async function main() {
     schema: "vu-vorsorge-ucits-liste-1.0.0", generatedAt: new Date().toISOString().slice(0, 10), esmaStand: stand,
     quellen: { universum: "ESMA FIRDS", anbieter: "Anbieter-Webseiten und Basisinformationsblaetter", kurse: "LS Exchange (Kurs, ohne Ausschuettungen)", quant: "Vision Universe Quant" },
     regeln: { quantMinAbdeckung: QUANT_MIN_COVER },
-    frische: kennzahl(rows, STICHTAG), anteilswerte,
+    frische: kennzahl(rows, STICHTAG), bestaende: bestandKennzahl(rows.filter((r) => r.vz && best[r.i]?.positionen?.length).map((r) => ({ e: r.e, stand: best[r.i].stand })), STICHTAG), anteilswerte,
     anzahl: { alle: rows.length, tradeRepublic: count((r) => r.tr), scalable: count((r) => r.sc), mitAnbieterdaten: count((r) => r.d === 2), mitBestaenden: count((r) => r.hn), mitWertentwicklung: count((r) => r.ps), mitQuant: count((r) => r.q != null), avd: count((r) => r.av === true), us: count((r) => r.us) },
   };
   writeFileSync(join(out, "liste.json"), JSON.stringify({ ...meta, fields: FIELDS, rows: rows.map((r) => FIELDS.map((k) => r[k] ?? null)) }));
@@ -754,5 +788,6 @@ async function main() {
   for (const [k, v] of Object.entries(detail)) writeFileSync(join(out, "d", k + ".json"), JSON.stringify(v));
   console.log(JSON.stringify(meta.anzahl), "Kursreihen", JSON.stringify(reihen0), "Indexgruppen", idx.length, "Aktien", firmen.size);
   console.log("Frische", JSON.stringify(meta.frische));
+  console.log("Bestaende", JSON.stringify(meta.bestaende));
 }
 if (import.meta.url === `file://${process.argv[1]}`) main().catch((e) => { console.error(e); process.exit(1); });

@@ -1,6 +1,6 @@
 {
  "schemaVersion": "evidence-status-1.0.0",
- "generatedAt": "2026-12-30T09:35:36.296Z",
+ "generatedAt": "2026-12-31T09:59:53.815Z",
  "kinds": [
   {
    "id": "HISTORICAL_REPLAY",
@@ -35,14 +35,14 @@
     "outOfSample": "nicht anwendbar - beschreibt, prüft keine Regel"
    },
    "coverage": {
-    "universe": 5305,
-    "covered": 5022,
-    "available": 4022,
+    "universe": 5304,
+    "covered": 5021,
+    "available": 4021,
     "sufficient": {
-     "m1": 1928,
-     "m3": 1847,
-     "m6": 1792,
-     "m12": 1716
+     "m1": 1927,
+     "m3": 1846,
+     "m6": 1791,
+     "m12": 1715
     },
     "broad": {
      "m6": 654
@@ -78,10 +78,10 @@
     }
    },
    "trust": {
-    "sample": 926429,
+    "sample": 926288,
     "period": [
      "1992-01-31",
-     "2026-12-28"
+     "2026-12-29"
     ],
     "costs": {
      "roundTripBps": 20,
@@ -116,7 +116,7 @@
      "id": "SURVIVORSHIP",
      "label": "Dekotierte Titel mit Kurshistorie, Überlebenden-Kontrolle",
      "required": "Kontrolle aktiv",
-     "measured": "227 Titel mit Historie, Kontrolle nicht aktiv",
+     "measured": "224 Titel mit Historie, Kontrolle nicht aktiv",
      "state": "FAIL"
     },
     {
@@ -130,7 +130,7 @@
      "id": "PIT_FUNDAMENTALS",
      "label": "Fundamentaldaten zeitpunktgenau",
      "required": "datierbar je Wert",
-     "measured": "4917 von 5739 Titeln",
+     "measured": "4915 von 5739 Titeln",
      "state": "PASS"
     },
     {
@@ -169,7 +169,7 @@
      "id": "PIT",
      "label": "Stände unverändert (contentHash)",
      "required": "bestanden",
-     "measured": "64 von 64 geprüft",
+     "measured": "65 von 65 geprüft",
      "state": "PASS"
     },
     {
@@ -183,14 +183,14 @@
      "id": "HISTORYDATES",
      "label": "veröffentlichte Stichtage",
      "required": "120",
-     "measured": "64",
+     "measured": "65",
      "state": "FAIL"
     },
     {
      "id": "HISTORYSPAN",
      "label": "Spanne der Historie",
      "required": "180 Tage",
-     "measured": "110 Tage",
+     "measured": "111 Tage",
      "state": "FAIL"
     },
     {
@@ -263,8 +263,8 @@
     {
      "id": "MOMENTUM_IMPROVED",
      "trust": "LIMITED",
-     "n": 87163,
-     "titles": 4845,
+     "n": 87149,
+     "titles": 4844,
      "displayAllowed": true,
      "failed": [
       "survivorship",
@@ -274,8 +274,8 @@
     {
      "id": "MOMENTUM_DETERIORATED",
      "trust": "LIMITED",
-     "n": 86963,
-     "titles": 4846,
+     "n": 86949,
+     "titles": 4845,
      "displayAllowed": true,
      "failed": [
       "oos",
@@ -287,8 +287,8 @@
     {
      "id": "TREND_UP",
      "trust": "LIMITED",
-     "n": 84505,
-     "titles": 4820,
+     "n": 84495,
+     "titles": 4819,
      "displayAllowed": true,
      "failed": [
       "survivorship",
@@ -298,8 +298,8 @@
     {
      "id": "TREND_DOWN",
      "trust": "LIMITED",
-     "n": 84037,
-     "titles": 4813,
+     "n": 84027,
+     "titles": 4812,
      "displayAllowed": true,
      "failed": [
       "oos",
@@ -312,8 +312,8 @@
     {
      "id": "NEW_52W_HIGH",
      "trust": "LIMITED",
-     "n": 55400,
-     "titles": 4618,
+     "n": 55396,
+     "titles": 4617,
      "displayAllowed": true,
      "failed": [
       "oos",
@@ -337,14 +337,14 @@
    "setupRules": 9
   },
   "HISTORICAL_REPLAY_COVERAGE": {
-   "universe": 5305,
-   "covered": 5022,
-   "available": 4022,
+   "universe": 5304,
+   "covered": 5021,
+   "available": 4021,
    "sufficient": {
-    "m1": 1928,
-    "m3": 1847,
-    "m6": 1792,
-    "m12": 1716
+    "m1": 1927,
+    "m3": 1846,
+    "m6": 1791,
+    "m12": 1715
    },
    "broad": {
     "m6": 654

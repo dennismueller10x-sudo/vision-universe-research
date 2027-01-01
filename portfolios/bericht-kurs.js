@@ -1,4 +1,4 @@
-/* Musterdepot „Bericht plus Kurs“ auf /portfolios/#/bericht (Owner-Freigabe 28.12.2026, Beträge in Euro).
+/* Musterdepot „Bilanz-Depot“ auf /portfolios/#/bericht (Owner-Freigabe 28.12.2026, Beträge in Euro).
    Nur Darstellung von portfolios/data/bericht-kurs-v1.json (Erzeuger products/portfolios/producer/build-bericht-kurs.mjs);
    Regel und Prüfungen: scripts/research/gross/PROTOKOLL.md. Rückrechnung und Live-Teil stehen getrennt. */
 (function (root, factory) {
@@ -19,7 +19,7 @@
   /** Eintrag für die gemeinsame Liste der Musterdepots (Übersicht, Datenstand). */
   function depot(d) {
     var n = d.bestand.length;
-    return { group: "bericht", id: "bericht-plus-kurs", key: "BERICHT_PLUS_KURS", name: "Bericht plus Kurs", short: "Bericht + Kurs", method: "Starke Geschäftsberichte, die der Kurs bestätigt. Einmal im Monat nach fester Regel.", by: "Vision Universe",
+    return { group: "bericht", id: "bericht-plus-kurs", key: "BERICHT_PLUS_KURS", name: "Bilanz-Depot", short: "Bilanz-Depot", method: "Starke Geschäftsberichte, die der Kurs bestätigt. Einmal im Monat nach fester Regel.", by: "Vision Universe",
       liveSince: d.liveAb, asOf: d.asOf, stops: false, seats: null, noPrices: true, perf: null, cashPct: 0, doc: d,
       positions: d.bestand.map(function (x) { return { ticker: x[0], weight: 1 / n, since: x[2], score: x[1], entryPrice: null, lastPrice: null, changePct: null }; }),
       protocol: d.wechsel.reduce(function (a, w) { return a.concat(w.rein.map(function (x) { return { date: w.datum, action: "REIN", ticker: x[0] }; }), w.raus.map(function (x) { return { date: w.datum, action: "RAUS", ticker: x[0] }; })); }, []) };
@@ -43,7 +43,7 @@
   /* Kachel auf der Übersicht. */
   function teaser(d, h) {
     var R = d.rueckrechnung, n = R.depot.length - 1;
-    return '<div class="pfp-px"><a class="pfb-hero pfb-hero--k" href="#/bericht"><span class="pfb-eb">Bericht plus Kurs</span><b class="pfb-z">' + euro(R.depot[n]) + "</b><span>wurden aus " + euro(d.startwert) + ". S&amp;P 500: " + euro(R.sp500[n]) + '.</span><span class="pfb-kl">Rückrechnung ' + h.esc(monat(R.von)) + " bis " + h.esc(monat(R.bis)) + ", kein echtes Geld ›</span></a></div>";
+    return '<div class="pfp-px"><a class="pfb-hero pfb-hero--k" href="#/bericht"><span class="pfb-eb">Bilanz-Depot</span><b class="pfb-z">' + euro(R.depot[n]) + "</b><span>wurden aus " + euro(d.startwert) + ". S&amp;P 500: " + euro(R.sp500[n]) + '.</span><span class="pfb-kl">Rückrechnung ' + h.esc(monat(R.von)) + " bis " + h.esc(monat(R.bis)) + ", kein echtes Geld ›</span></a></div>";
   }
   function zeile(h, t, unten, rechts) {
     var p = { ticker: t };
@@ -62,7 +62,7 @@
     var R = d.rueckrechnung, n = R.depot.length - 1, k = z.kennzahlen, S = R.kennzahlen, sp = ((d.tests && d.tests.gruppen || [])[0] || { zeilen: [] }).zeilen.filter(function (x) { return /einen Monat später/.test(x[0]); })[0], spaet = sp ? "Wer dieselben Aktien erst einen Monat später aufnimmt, kommt nur auf " + euro(sp[1]) + ". " : "", kachel = function (a, b) { return "<div><b>" + a + "</b><span>" + b + "</span></div>"; };
     return '<section class="pfp-px pfp-mt8" id="pfb-zehn"><div class="pfb-ten"><div class="pfp-fl pfp-sb pfp-g8"><span class="pfb-eb">Konzentriert</span><span class="pfb-pi">Rechenmodell</span></div><h2 class="pfb-h1">Nur die 10 besten</h2><p>Aus ' + euro(d.startwert) + ' wurden</p><b class="pfb-z">' + euro(z.depot[n]) + "</b><p>Alle starken: " + euro(R.depot[n]) + ". S&amp;P 500: " + euro(R.sp500[n]) + ".</p>" + verlauf3(d, h) +
       '<div class="pfb-tk">' + kachel(proz1(k.jahr), "im Jahr<br>alle starken " + proz1(S.depot.jahr)) + kachel("−" + proz1(k.rueck), "größter Rückgang<br>alle starken −" + proz1(S.depot.rueck)) + kachel(z.jahreVorn + " von " + S.jahre, "Jahren über dem S&amp;P 500") + "</div>" +
-      '<p class="pfb-warn"><b>Der Preis dafür:</b> Zwischendurch lag dieses Depot ' + proz1(k.rueck) + " unter seinem Höchststand. Es wechselt rund " + z.aufnahmenJeJahr + "-mal im Jahr eine Aktie. " + spaet + "Die strenge Prüfung hat es nicht bestanden, ein Teil des Vorsprungs kann Zufall sein.</p>" +
+      '<p class="pfb-warn"><b>Der Preis dafür:</b> Zwischendurch lag dieses Depot ' + proz1(k.rueck) + " unter seinem Höchststand. Es wechselt rund " + z.aufnahmenJeJahr + "-mal im Jahr eine Aktie. " + spaet + "Die strenge Prüfung hat es nicht bestanden, ein Teil des Vorsprungs kann Zufall sein. Schon kleine Korrekturen an den Daten verschieben den Endwert um Zehntausende Euro.</p>" +
       '<p class="pfb-kl">Rückrechnung, ' + h.esc(monat(R.von)) + " bis " + h.esc(monat(R.bis)) + ". Jeden Monat die 10 höchsten Bilanz-Scores, bei denen der Kurs mitzieht. Nach Handelskosten, vor Steuern. Forschung, nicht zertifiziert.</p></div></section>" +
       h.sh("Die 10 heute") + '<div class="pfp-px"><div class="pfp-tile pfp-list"><ul class="pfp-rows">' + z.bestand.map(function (x) { return zeile(h, x[0], "in den besten 10 seit " + monat(x[2]), x[1]); }).join("") + "</ul></div>" + (z.live === null ? "" : '<p class="pfp-xs pfp-mut pf-cap">Live seit Januar 2027: ' + proz(z.live) + ".</p>") + "</div>";
   }
@@ -84,7 +84,7 @@
   }
   function seite(d, h) {
     var R = d.rueckrechnung, n = R.depot.length - 1, k = R.kennzahlen, w = d.wechsel[0], esc = h.esc, kz = function (v) { return Math.abs(v).toFixed(1).replace(".", ",") + " %"; };
-    var hero = '<section class="pfp-px"><div class="pfb-hero"><div class="pfp-fl pfp-sb pfp-g8"><span class="pfb-eb">Musterdepot</span><span class="pfb-pi">Rechenmodell</span></div><h1 class="pfb-h1">Bericht plus Kurs</h1><p>Aus ' + euro(d.startwert) + ' wurden</p><b class="pfb-z">' + euro(R.depot[n]) + "</b><p><b>S&amp;P 500: " + euro(R.sp500[n]) + "</b></p>" + verlauf(d, h) +
+    var hero = '<section class="pfp-px"><div class="pfb-hero"><div class="pfp-fl pfp-sb pfp-g8"><span class="pfb-eb">Musterdepot</span><span class="pfb-pi">Rechenmodell</span></div><h1 class="pfb-h1">Bilanz-Depot</h1><p>Aus ' + euro(d.startwert) + ' wurden</p><b class="pfb-z">' + euro(R.depot[n]) + "</b><p><b>S&amp;P 500: " + euro(R.sp500[n]) + "</b></p>" + verlauf(d, h) +
       '<p class="pfb-kl">Rückrechnung, ' + esc(monat(R.von)) + " bis " + esc(monat(R.bis)) + ". Nach Handelskosten, vor Steuern. Forschung, nicht zertifiziert.</p></div></section>";
     var zahlen = '<div class="pfp-px pfb-k"><div class="pfp-tile"><b>' + kz(k.depot.jahr) + "</b><span>im Jahr<br>S&amp;P " + kz(k.sp500.jahr) + '</span></div><div class="pfp-tile"><b>−' + kz(k.depot.rueck) + "</b><span>größter Rückgang<br>S&amp;P −" + kz(k.sp500.rueck) + '</span></div><div class="pfp-tile"><b>' + k.jahreVorn + " von " + k.jahre + "</b><span>Jahren über dem S&amp;P 500</span></div></div>";
     var live = h.sh(d.live ? "Live seit Januar 2027" : "Live ab Januar 2027") + '<div class="pfp-px"><div class="pfp-tile"><p class="pfp-sm pfp-sec">' + (d.live ? "Bis " + esc(monat(d.live.bis)) + ": Musterdepot <b>" + proz(d.live.depot) + "</b>, S&amp;P 500 <b>" + proz(d.live.sp500) + "</b>. In Euro, nach Handelskosten." : "Ab hier zählt nur noch, was vorher festgehalten wurde. Die ersten Werte erscheinen im Februar 2027, ein erstes Urteil nach zwölf Monaten.") + "</p></div></div>";
