@@ -1,26 +1,28 @@
 {
   "schemaVersion": "daily-lifecycle-health-1.0.0",
   "auftrag": "Owner 18.09.2026 P0: ein Tageslauf, der den ueberwiegenden Teil des Universums nicht einmal fragt, darf nicht gruen sein",
-  "checkedAt": "2026-12-31T07:22:28.803Z",
+  "checkedAt": "2026-12-31T23:33:46.161Z",
   "verdict": "PASS",
   "reasons": [],
   "universe": 5740,
-  "checked": 5740,
+  "checked": 5738,
   "checkedShare": 1,
-  "deferred": 0,
-  "deferredByClass": {},
+  "deferred": 2,
+  "deferredByClass": {
+    "TEMPORARY_REJECT": 2
+  },
   "retriedAfterRejection": 0,
   "recoveredAfterRejection": 0,
-  "requests": 5740,
+  "requests": 5738,
   "rejectionLedger": {
     "offen": 2,
     "PERMANENT_REJECT": 0,
     "TEMPORARY_REJECT": 2,
     "STALE_REJECT": 0
   },
-  "dailyAsOf": "2026-12-30",
+  "dailyAsOf": "2026-12-31",
   "dailyState": "LAST_SESSION",
-  "expectedSession": "2026-12-30",
+  "expectedSession": "2026-12-31",
   "sessionsBehind": 0,
   "thresholds": {
     "geprueftMin": 0.6,

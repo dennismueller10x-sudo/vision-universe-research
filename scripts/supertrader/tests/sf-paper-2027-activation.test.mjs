@@ -177,3 +177,48 @@ test('PAPER-2027-V13-REF12: zwoelfte Referenz = Turtle S2 plus Korrelationsgrenz
   const real = TURTLE_S2_CORR_LIMIT_REFERENCE.run(ds, { from, to, costs: REFERENCE_COSTS, ...TURTLE_S2_CORR_LIMIT_REFERENCE.prep(ds, { from }) });
   assert.equal(real.run.reconciliation.pass, true);
 });
+
+// Lauf 53076911310 (01.01.2027, 02:37 UTC): erster aktiver Lauf des Jahres, die erste Sitzung (2027-01-04) steht
+// noch aus (due=false), das Protokollverzeichnis gibt es noch nicht. Der Commit-Schritt lief trotzdem und brach mit
+// "fatal: pathspec ... did not match any files" ab. Nachgestellt wird genau dieser Lauf: die Sitzungsbestimmung am
+// 01.01. und danach der echte Commit-Schritt aus der Workflow-Datei in einem Wegwerf-Repository ohne log/.
+test('PAPER-2027-NEW-YEAR: erster Lauf eines Jahres ohne Protokoll ist gruen und committet nichts; mit Protokoll wird committet', async () => {
+  const { execFileSync, spawnSync } = await import('node:child_process');
+  const os = await import('node:os'); const path = await import('node:path');
+  const ROOT = new URL('../../../', import.meta.url).pathname;
+  const RUNNER = path.join(ROOT, 'scripts/supertrader/source-faithful/paper/run-paper-2027.mjs');
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'paper-new-year-'));
+  try {
+    const out = path.join(tmp, 'gh-output');
+    const s = spawnSync(process.execPath, [RUNNER, 'session', '--today', '2027-01-01', '--session', 'auto', '--log', path.join(tmp, 'fehlt', 'SF6-PAPER-2027.jsonl')], { encoding: 'utf8', env: { ...process.env, GITHUB_OUTPUT: out } });
+    assert.equal(s.status, 0, s.stderr);
+    assert.deepEqual(JSON.parse(s.stdout.trim().split('\n').at(-1)), { today: '2027-01-01', session: '2026-12-31', lastRecorded: null, due: false });
+    // den Commit-Schritt aus der Workflow-Datei nehmen, nicht nachbauen
+    const wf = fs.readFileSync(WF, 'utf8');
+    const step = wf.slice(wf.indexOf('- name: Commit (nur das Paper-Protokoll)'));
+    const body = step.slice(step.indexOf('run: |') + 'run: |'.length).split('\n').slice(1);
+    const end = body.findIndex((l) => l.trim() && !l.startsWith('          '));
+    const script = (end < 0 ? body : body.slice(0, end)).map((l) => l.slice(10)).join('\n');
+    assert.match(script, /git add scripts\/supertrader\/source-faithful\/paper\/log/);
+    const repo = path.join(tmp, 'repo');
+    fs.mkdirSync(path.join(repo, 'scripts/ci'), { recursive: true });
+    fs.writeFileSync(path.join(repo, 'scripts/ci/push-with-retry.sh'), '#!/usr/bin/env bash\necho "push $1" > "$(dirname "$0")/pushed"\n', { mode: 0o755 });
+    const git = (...a) => execFileSync('git', a, { cwd: repo, encoding: 'utf8' });
+    git('init', '-q', '-b', 'main'); git('config', 'user.name', 't'); git('config', 'user.email', 't@example.invalid');
+    git('add', '.'); git('commit', '-q', '-m', 'basis');
+    const run = () => spawnSync('bash', ['-e', '-c', script], { cwd: repo, encoding: 'utf8', env: { ...process.env, GITHUB_REF_NAME: 'main' } });
+    const first = run();
+    assert.equal(first.status, 0, 'erster Lauf des Jahres ohne Protokoll: ' + first.stderr);
+    assert.match(first.stdout, /nichts Neues/);
+    assert.equal(git('rev-list', '--count', 'HEAD').trim(), '1', 'kein Commit');
+    assert.ok(!fs.existsSync(path.join(repo, 'scripts/ci/pushed')), 'kein Push');
+    // erste erfasste Sitzung: das Protokoll entsteht, der Schritt committet und schiebt
+    fs.mkdirSync(path.join(repo, 'scripts/supertrader/source-faithful/paper/log'), { recursive: true });
+    fs.writeFileSync(path.join(repo, 'scripts/supertrader/source-faithful/paper/log/SF6-PAPER-2027.jsonl'), JSON.stringify({ type: 'SESSION', session: '2027-01-04', hash: 'ab'.repeat(32) }) + '\n');
+    const second = run();
+    assert.equal(second.status, 0, second.stderr);
+    assert.equal(git('rev-list', '--count', 'HEAD').trim(), '2');
+    assert.match(git('log', '-1', '--format=%s'), /^SF6-PAPER-2027: Sitzung 2027-01-04 /);
+    assert.ok(fs.existsSync(path.join(repo, 'scripts/ci/pushed')));
+  } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+});

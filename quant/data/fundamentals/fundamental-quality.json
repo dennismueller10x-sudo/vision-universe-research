@@ -2,31 +2,31 @@
   "note": "Drei Ebenen, drei Nenner. Sie duerfen NICHT addiert werden - die erste zaehlt aufgeloeste Werte, die zweite rohe XBRL-Fakten, die dritte Titel.",
   "values": {
     "denominator": {
-      "RESOLVED_VALUES": 1904614,
+      "RESOLVED_VALUES": 1904631,
       "ISSUERS_WITH_VALUES": 5351
     },
     "byState": {
-      "VALID": 1733343,
-      "WARNING": 171271
+      "VALID": 1733357,
+      "WARNING": 171274
     },
     "note": "Zustand je aufgeloestem Wert. VALID entspricht der internen Stufe HIGH, WARNING der Stufe MEDIUM."
   },
   "findings": {
     "denominator": {
-      "RAW_XBRL_FACTS_WITH_FINDING": 50465000
+      "RAW_XBRL_FACTS_WITH_FINDING": 50465788
     },
     "byState": {
-      "AMBIGUOUS": 1262945,
-      "RESTATED": 304271,
-      "NON_COMPARABLE": 71213,
-      "MISSING": 48808626,
+      "AMBIGUOUS": 1262991,
+      "RESTATED": 304270,
+      "NON_COMPARABLE": 71246,
+      "MISSING": 48809336,
       "WARNING": 17945
     },
     "byCode": {
-      "UNKNOWN_CONCEPT": 48808626,
-      "CONCEPT_DISAGREEMENT": 1252124,
-      "RESTATEMENT_CONFLICT": 304271,
-      "UNEXPECTED_DURATION": 55021,
+      "UNKNOWN_CONCEPT": 48809336,
+      "CONCEPT_DISAGREEMENT": 1252170,
+      "RESTATEMENT_CONFLICT": 304270,
+      "UNEXPECTED_DURATION": 55054,
       "PERIOD_MISMATCH": 14931,
       "FISCAL_PERIOD_CONFLICT": 12466,
       "FUTURE_DATA_LEAK": 7513,
@@ -41,10 +41,10 @@
   },
   "titles": {
     "denominator": {
-      "PRODUCT_TITLES": 5739
+      "PRODUCT_TITLES": 5734
     },
     "byState": {
-      "AVAILABLE": 4818,
+      "AVAILABLE": 4813,
       "PARTIAL": 450,
       "MISSING": 83,
       "NOT_APPLICABLE": 53,
@@ -116,5 +116,5 @@
       "mapping_version": "1.13.0"
     }
   },
-  "generatedAtUtc": "2026-12-31T08:55:17+00:00"
+  "generatedAtUtc": "2027-01-01T06:26:11+00:00"
 }
