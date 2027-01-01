@@ -57,13 +57,13 @@
      revision includes main's DEBT exclusions and the accepted Tiingo 2.0
      classification safeguards. Old artifact files remain readable. */
   var VERSION = "us-security-master-1.3.0";
-  var CLASSIFICATION_RULE_VERSION = "us-security-master-rules-1.3.3";
+  var CLASSIFICATION_RULE_VERSION = "us-security-master-rules-1.3.4";
 
   /* Die Gattungen. Reihenfolge ist die Berichtsreihenfolge. */
   var CLASSES = [
     "EQUITY_COMMON", "ADR", "REIT", "SPAC", "PREFERRED", "TRUST",
     "ETF", "ETN", "ETP", "MUTUAL_FUND", "CEF", "INDEX",
-    "WARRANT", "UNIT", "RIGHT", "DEBT", "TEST_SECURITY", "OTHER", "UNKNOWN"
+    "WARRANT", "UNIT", "RIGHT", "DEBT", "TEST_SECURITY", "WHEN_ISSUED", "OTHER", "UNKNOWN"
   ];
 
   /* Die Politik aus der Aufgabenstellung, als Daten und nicht als
@@ -76,7 +76,7 @@
     SEPARATE: ["ADR", "REIT", "SPAC", "TRUST", "PREFERRED"],
     /* Keine Aktien. Bleiben im Stamm, zaehlen aber nirgends mit. */
     EXCLUDE: ["ETF", "ETN", "ETP", "MUTUAL_FUND", "CEF", "INDEX",
-              "WARRANT", "UNIT", "RIGHT", "DEBT", "TEST_SECURITY"]
+              "WARRANT", "UNIT", "RIGHT", "DEBT", "TEST_SECURITY", "WHEN_ISSUED"]
   };
 
   function policyBucket(cls) {
@@ -180,7 +180,15 @@
      FCNCN (First Citizens), AGNCN/AGNCM/AGNCO/AGNCP, CHSCP/CHSCO/CHSCN/CHSCM
      standen als Stammaktien in "Qualitaet zum vernuenftigen Preis" - 115
      Titel des Produktuniversums, ausnahmslos Vorzuege. */
-  var FIFTH_LETTER = { W: "WARRANT", R: "RIGHT", U: "UNIT", P: "PREFERRED", O: "PREFERRED", N: "PREFERRED", M: "PREFERRED" };
+  /* V: When-issued / when-distributed (NASDAQ-Suffixcode, 01.01.2027). Eine befristete Handelszeile vor einer
+     Abspaltung oder Neuordnung, keine regulaere Notierung: FLEXV (Flex ex Ausschuettung, Stamm FLEX gelistet), AXMVV
+     (Axiom Solutions vor dem regulaeren Handel, Stamm AXMV noch NICHT gelistet). Anders als bei W/R/U ist der fehlende
+     Stamm hier der Normalfall (die abgespaltene Gesellschaft hat noch keine regulaere Zeile); der Stammbeleg traegt die
+     Gattung deshalb nicht. Beleg ist der Handelsplatz: an der NASDAQ ist V reserviert, alle 24 V-Zeilen im Stamm vom
+     01.01.2027 sind When-issued-Zeilen (LILAV, CMCSV, ILMNV, WDCVV, HONIV ...). Ausserhalb der NASDAQ bleibt es ein
+     Verdacht (REVIEW). Klasse WHEN_ISSUED im Ausschluss: die Zeile ist Stamm, aber kein Produkttitel. */
+  var FIFTH_LETTER = { W: "WARRANT", R: "RIGHT", U: "UNIT", P: "PREFERRED", O: "PREFERRED", N: "PREFERRED", M: "PREFERRED",
+                       V: "WHEN_ISSUED" };
 
   function nasdaqFifthLetter(ticker, listedRoots) {
     var t = upper(ticker);
@@ -385,7 +393,15 @@
       cls = fifth.type;
       var nasdaqVenue = exchange.indexOf("NASDAQ") === 0;
       var explicitCommonName = /\b(COMMON (STOCK|SHARES?)|ORDINARY SHARES?)\b/i.test(name);
-      if (fifth.rootListed && nasdaqVenue && !explicitCommonName) {
+      if (fifth.marker === "V" && nasdaqVenue) {
+        /* Der Handelsplatz belegt die When-issued-Zeile; ein Stammaktien-Name widerspricht ihr nicht
+           ("Common Stock When-Issued"). */
+        confidence = "HIGH";
+        flags.push("NASDAQ_FIFTH_LETTER_WHEN_ISSUED");
+        if (fifth.rootListed) flags.push("NASDAQ_FIFTH_LETTER_ROOT_LISTED");
+        reasons.push("Fuenfstelliger NASDAQ-Ticker auf 'V' (When-issued/when-distributed, Stamm " + fifth.root +
+                     (fifth.rootListed ? " gelistet" : " noch nicht gelistet") + "): befristete Handelszeile, keine regulaere Notierung.");
+      } else if (fifth.rootListed && nasdaqVenue && !explicitCommonName) {
         confidence = "HIGH";
         reasons.push("Fuenfstelliger NASDAQ-Ticker auf '" + fifth.marker + "'; der vierstellige " +
                      "Stamm " + fifth.root + " ist eigenstaendig gelistet - " + fifth.type + ".");
@@ -426,7 +442,7 @@
       /* Issuer metadata (a REIT, trust or depositary issuer) cannot
          change a separately evidenced preferred/warrant/unit/right into
          common equity or an ADR. The security form outranks its issuer. */
-      var securityForm = ["PREFERRED", "WARRANT", "UNIT", "RIGHT", "DEBT"].indexOf(cls) >= 0;
+      var securityForm = ["PREFERRED", "WARRANT", "UNIT", "RIGHT", "DEBT", "WHEN_ISSUED"].indexOf(cls) >= 0;
       var issuerClass = NAME_ONLY_CLASSES.indexOf(byName.type) >= 0;
       if (byName.type === "DEBT" && cls !== "DEBT") {
         // Notes/debentures name the security itself, not its issuer.
@@ -447,7 +463,7 @@
       }
     }
 
-    if (byDescription && ["PREFERRED", "WARRANT", "UNIT", "RIGHT", "DEBT", "TEST_SECURITY", "INDEX", "ETF", "ETN"].indexOf(cls) < 0) {
+    if (byDescription && ["PREFERRED", "WARRANT", "UNIT", "RIGHT", "DEBT", "TEST_SECURITY", "INDEX", "ETF", "ETN", "WHEN_ISSUED"].indexOf(cls) < 0) {
       cls = "CEF"; confidence = "HIGH";
       flags.push("PROVIDER_DESCRIPTION_CLOSED_END_FUND");
       reasons.push("Provider security description explicitly identifies a closed-end investment-company wrapper.");
