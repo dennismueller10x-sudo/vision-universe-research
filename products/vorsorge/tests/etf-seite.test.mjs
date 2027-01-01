@@ -84,3 +84,9 @@ test("ES-8 Puffer-ETF zeigt den Index dahinter mit Hinweis, ohne Quant-Wert und 
   assert.match(ES.seite(ES.modell({ ...A, hn: null, q: null }, leer, null, L, F), {}), /Für diesen ETF liegt keine Positionsliste vor/);
   assert.match(ES.seite(ES.modell({ ...A, kl: "Geldmarkt", sw: true, hn: null, q: null }, leer, null, L, F), {}), /über ein Tauschgeschäft einem Zinssatz/);
 });
+
+test("ES-9 US-Vergleichsfonds: Seite nennt Herkunft und Stand und gibt die Liste nicht als eigene aus", () => {
+  const x = ES.modell({ ...A, n: "WisdomTree Cloud Computing UCITS ETF", q: null, qc: null }, { ...d(), hsrc: null, hart: "us", htext: "Gezeigt sind die Bestände des US-Fonds TEST (WCLD)" }, null, L, F), h = sauber(alles(x));
+  assert.match(h, /US-Vergleichsfonds/); assert.match(h, /US-Börsenaufsicht SEC, Stand/); assert.match(h, /US-Fonds TEST \(WCLD\)/);
+  assert.doesNotMatch(h, /Was in WisdomTree/);
+});

@@ -26,6 +26,12 @@ das Auszahlungsprofil ein anderes ist. ETFs auf einen Tagesgeldzins per Swap hab
 Weiter ohne Liste: Vanguard, WisdomTree, Fidelity, PIMCO, Pictet, BNY, Morgan Stanley und onemarkets (Sperre, wird nicht umgangen) sowie
 Häuser ohne offene Datei (u. a. Allianz, UniActive, Columbia Threadneedle, Nordea, abrdn, Amundi PEA).
 
+**Ersatzlisten (01.01.2027)**, `products/vorsorge/producer/ersatzlisten.mjs`: für ETFs, deren Anbieter Abrufe sperrt (vor allem Vanguard, WisdomTree,
+Fidelity), ohne jeden Abruf dort. `teil`: Vanguards FTSE-Regionen als Ausschnitt der vollen Liste des iShares FTSE All-World. `ucits`: ein anderer ETF
+auf denselben oder einen fast gleichen Index. `us`: US-Schwesterfonds laut SEC N-PORT (`vorsorge/data/holdings`, höchstens 300 Tage alt, die 100 größten
+Positionen), ohne Quant-Wert und KGV, auf der Seite als „US-Vergleichsfonds“. Jede Liste trägt ihren Hinweis in `htext`. Nur eindeutige Paare; eine
+eigene Liste des Anbieters geht immer vor.
+
 **ESMA-Ausfall (31.12.2026)**: Antwortet das Register nicht, versucht der Lauf es dreimal und nimmt dann das Verzeichnis des letzten
 erfolgreichen Laufs, höchstens 16 Tage alt. So fallen die Tageskurse nicht mit aus; neue ETFs kommen mit dem nächsten ESMA-Abruf dazu.
 
