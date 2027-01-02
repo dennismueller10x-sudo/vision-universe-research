@@ -1073,6 +1073,12 @@ Derselbe Neulauf nutzt den geprüften Börsenwert (§4af, Berichtigung). Die Lis
 sich ändern; maßgeblich ist die Liste des Neulaufs, sofern sie vor der ersten Eröffnung steht.
 Neulauf fertig am 01.01.2027 vor der ersten Eröffnung: drei Auslandsfirmen ersetzt, sonst unverändert; die Insider-Listen sind gefüllt.
 
+**Bestand je Strategie (02.01.2027, Owner: alle Strategien mit heutigen Aktien zeigen).** Die Seite „Rückblick“ zeigt jetzt für jede der 316 Kombinationen
+den laufenden Bestand und ab Ende Januar die Rendite seit 31.12.2026, dazu 32 ETF-Regeln (fünfte Welt, feste Auswahlregel in `rotation.mjs`, nicht die
+im Nachhinein besten). Berichtigt vor der ersten Eröffnung: Der Bestand folgt jetzt derselben Rechnung wie der Rückblick (`heldAt`); vorher hätte die Liste bei
+Regeln mit Umschichtung alle 3, 6 oder 12 Monate jeden Monat gewechselt, und bei „Momentum nur im Aufwärtsmarkt“ fehlte der Geldmarkt-Fall. Neuer
+Stand in der Tabelle oben, sobald der Lauf fertig ist; die Momentum-Liste ändert sich dadurch nicht.
+
 ## 5. Ausführung und Veröffentlichung
 
 - Umsetzung: `scripts/research/backtest2/` (Markt, Signale, Depotführung, Suche, Lauf mit Workern). Workflow `research.yml`, Teil

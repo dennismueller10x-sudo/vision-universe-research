@@ -3,8 +3,9 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
-import { build, preview, RULES, WELTEN } from "../../scripts/portfolios/rueckblick-export.mjs";
+import { build, preview, RULES, WELTEN, ETF_NAMEN } from "../../scripts/portfolios/rueckblick-export.mjs";
 import { CATALOG } from "../../scripts/research/backtest2/strategien.mjs";
+import { SETS, SHOW } from "../../scripts/research/backtest2/rotation.mjs";
 const R = createRequire(import.meta.url)("../../portfolios/rueckblick/rueckblick.js");
 const dates = Array.from({ length: 260 }, (_, i) => new Date(Date.UTC(2010, 11, 31) + i * 7 * 864e5).toISOString().slice(0, 10));
 const line = (g) => dates.map((d, i) => [d, +(g ** i).toFixed(6)]), bench = { SPY: line(1.002), QQQ: line(1.003) };
@@ -41,7 +42,15 @@ test("RB-4 · Unvollständige Daten und Rauchtests werden abgelehnt; Vorschau en
   const doc = build(src(), kurven(), bench); assert.match(preview(doc), /VU_RUECKBLICK_VORSCHAU/); doc.welten[0].depots[0].werte.pop(); assert.equal(R.validate(doc), "PUNKTE");
 });
 
-test("RB-5 · Laufendes Depot: vor dem ersten Monatsschluss keine Rendite, danach verkettet; ohne Stand kein Abschnitt", () => {
-  const depot = (monate) => ({ start: "2026-12-31", stichtag: "2027-02-26", momentum: { pruefsumme: "x", monate, liste: [{ ticker: "AAA", momentum: 1.5 }] } }), st = { w: "usa1000", id: "momentum", fam: null, mode: "wert", range: 0, all: false }, v = (m) => R.view(build(src(), kurven(), bench, m && depot(m), () => "Alpha AG"), st);
-  assert.match(v([]), /Der erste Monat läuft/); assert.match(v([]), /Alpha AG/); assert.match(v([{ bis: "a", rendite: 0.1, sp500: 0 }, { bis: "b", rendite: 0.1, sp500: 0.01 }]), /\+21,0 %/); assert.doesNotMatch(v(null), /läuft live mit/);
+test("RB-5 · Laufende Depots: jede Regel zeigt ihren Bestand; vor dem ersten Monatsschluss keine Rendite, danach verkettet; Geldmarkt benannt", () => {
+  const depot = (monate, liste = [{ ticker: "AAA", gewicht: 0.05, neu: true }]) => ({ start: "2026-12-31", stichtag: "2027-02-26", alle: Object.keys(WELTEN).flatMap((welt) => CATALOG.map((c) => ({ welt, id: c.id, monate, liste }))) });
+  const st = { w: "sp500", id: "quality", fam: null, mode: "wert", range: 0, all: false }, v = (x) => R.view(build(src(), kurven(), bench, x, () => "Alpha AG"), st), two = [{ bis: "a", rendite: 0.1, sp500: 0 }, { bis: "b", rendite: 0.1, sp500: 0.01 }];
+  assert.match(v(depot([])), /nach dem nächsten Monatsschluss/); assert.match(v(depot([])), /Alpha AG/); assert.doesNotMatch(v(depot([])), /<em>Rein/); assert.match(v(depot(two)), /\+21,0 %/); assert.match(v(depot(two)), /<em>Rein/); assert.match(v(depot(two)), /Der Rest liegt bar/);
+  assert.match(v(depot([], [])), /das Geld liegt bar/); assert.doesNotMatch(v(null), /hält das Depot/); const d = depot([]); d.alle.pop(); assert.throws(() => v(d), /BESTAND_FEHLT/);
+});
+
+test("RB-6 · ETF-Welt: jede Regel hat Kurve, Satz und deutsche Fondsnamen; Gewichte stehen dabei", () => {
+  assert.equal(new Set(SHOW.map((x) => x[0])).size, SHOW.length); for (const t of Object.values(SETS).flat()) assert.ok(ETF_NAMEN[t], t); for (const x of SHOW) assert.match(x[3], /^Hält .+\.$/);
+  const etf = { stand: dates.at(-2), kurven: SHOW.map(([id, name, familie, regel]) => ({ id, name, familie, regel, punkte: line(1.001), bestand: [["SPY", 0.6], ["IEF", 0.4]] })) }, doc = build(src(), kurven(), bench, null, undefined, etf); assert.equal(R.validate(doc), null);
+  const h = R.view(doc, { w: "etf", id: "6040", fam: null, mode: "wert", range: 0, all: false }); assert.match(h, /data-world="etf"/); assert.match(h, /Diese Fonds hält das Depot/); assert.match(h, /US-Staatsanleihen, mittel/); assert.match(h, /<em>60 %/);
 });

@@ -1,8 +1,8 @@
 /* =========================================================================
    VISION UNIVERSE — portfolios/rueckblick/rueckblick.js    Rückblick: Regeln gegen den S&P 500
 
-   Zeigt Verlaufskurven fester Aktien-Regeln (Rückrechnung) je Aktienwelt als Chart. Liest genau ein Artefakt
-   (portfolio-rueckblick-1.1.0, Erzeuger scripts/portfolios/rueckblick-export.mjs aus dem Forschungslauf
+   Zeigt Verlaufskurven fester Aktien-Regeln (Rückrechnung) je Aktienwelt als Chart, dazu den heutigen Bestand. Liest genau ein Artefakt
+   (portfolio-rueckblick-1.2.0, Erzeuger scripts/portfolios/rueckblick-export.mjs aus dem Forschungslauf
    docs/research/backtest2/PROTOKOLL.md §4af). Öffentliche Renditeaussage: Zahlen erscheinen nur mit
    state = PUBLISHED (Owner-Freigabe, CLAUDE.md); vorher und ohne Datei steht nur ein Satz.
    ========================================================================= */
@@ -14,7 +14,7 @@
   if (root.document && root.document.getElementById("rb-main")) api.start(root.document, root.VU_RUECKBLICK_VORSCHAU || null);
 })(typeof globalThis !== "undefined" ? globalThis : this, function (root) {
   "use strict";
-  var DATA = "/portfolios/data/rueckblick-v1.json", SCHEMA = "portfolio-rueckblick-1.1.0", START = 10000, YEAR = 365.25 * 864e5;
+  var DATA = "/portfolios/data/rueckblick-v1.json", SCHEMA = "portfolio-rueckblick-1.2.0", START = 10000, YEAR = 365.25 * 864e5;
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function num(v, d) { return v.toLocaleString("de-DE", { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
   function pct(v, d, sign) { var t = num(Math.abs(v) * 100, d == null ? 1 : d); return (/^0(,0+)?$/.test(t) ? "" : v < 0 ? "−" : sign ? "+" : "") + t + " %"; }
@@ -86,11 +86,13 @@
     var q = d.probe, r = q && q.welten[w.id], vn = esc(w.vergleich.name); if (!r) return "";
     return '<section class="rb-tile"><h2>Hätte man den Sieger vorher erkannt?</h2><p class="rb-lead">Im Nachhinein ist die beste Regel leicht zu finden. Deshalb die Gegenprobe: jedes Jahr nur die drei Regeln, die bis dahin vorn lagen, zu gleichen Teilen, ab ' + q.ab + '.</p><div class="rb-fig rb-two"><div><span class="rb-key"><i></i>Bisherige Sieger, pro Jahr</span><span class="rb-num">' + pct(r.rendite) + '</span></div><div><span class="rb-key is-ref"><i></i>' + vn + ', pro Jahr</span><span class="rb-num is-ref">' + pct(r.index) + '</span></div></div><p class="rb-lead">Größter Verlust auf Monatsbasis ' + pct(r.verlust, 0) + ". Von " + q.depots + " gerechneten Depots aus allen Aktienwelten " + (q.gesichert ? (q.gesichert === 1 ? "ist eines" : "sind " + q.gesichert) : "ist keines") + " statistisch gegen Zufall gesichert.</p></section>";
   }
-  function live(d) {
-    var q = d.live; if (!q) return ""; var a = 1, b = 1; q.monate.forEach(function (x) { a *= 1 + x[1]; b *= 1 + x[2]; });
-    return '<section class="rb-tile"><h2>' + esc(q.name) + ' läuft live mit</h2><p class="rb-lead">Ab dem Schluss vom ' + dDe(q.start) + " gilt nur noch, was wirklich passiert. Stand " + dDe(q.stichtag) + ".</p>" +
-      (q.monate.length ? '<div class="rb-fig rb-two"><div><span class="rb-key"><i></i>' + esc(q.name) + ' seit Start</span><span class="rb-num">' + pct(a - 1, 1, true) + '</span></div><div><span class="rb-key is-ref"><i></i>S&amp;P 500</span><span class="rb-num is-ref">' + pct(b - 1, 1, true) + "</span></div></div>" : '<p class="rb-lead"><b>Der erste Monat läuft.</b> Die erste Rendite steht nach dem nächsten Monatsschluss hier.</p>') +
-      '<ul class="rb-hold">' + q.aktien.map(function (x) { return "<li><b>" + esc(x[1] || x[0]) + "</b><span>" + esc(x[0]) + "</span><em>" + pct(x[2], 0, true) + "</em></li>"; }).join("") + '</ul><p class="rb-lead">Prozentzahl: Kursanstieg über zwölf Monate ohne den letzten. Rechenmodell, kein echtes Geld.</p></section>';
+  /** Was das gewählte Depot jetzt hält, dazu die Rendite seit dem Start des Mitlaufs (nur echte Monate). */
+  function holdings(d, w, s) {
+    if (!s.bestand) return ""; var q = s.bestand, etf = !s.live, a = 1, b = 1, sum = q.reduce(function (m, x) { return m + x[1]; }, 0), vn = "S&amp;P 500"; (s.live || []).forEach(function (x) { a *= 1 + x[1]; b *= 1 + x[2]; });
+    var same = q.every(function (x) { return Math.abs(x[1] - q[0][1]) < 1e-3; });
+    return '<section class="rb-tile"><h2>' + (etf ? "Diese Fonds hält das Depot" : "Diese Aktien hält das Depot") + '</h2><p class="rb-lead">' + (q.length ? q.length + (etf ? " Fonds" : q.length === 1 ? " Aktie" : " Aktien") + (same && q.length > 1 ? " mit je " + pct(q[0][1], q[0][1] * 100 % 1 > 0.05 ? 1 : 0) : "") + ", Stand " + dDe(w.stand) + "." + (sum < 0.995 ? " Der Rest liegt bar." : "") : "Stand " + dDe(w.stand) + ": Die Regel hält gerade nichts, das Geld liegt bar.") + "</p>" +
+      (q.length ? '<ul class="rb-hold">' + q.map(function (x) { return "<li><b>" + esc(d.namen[x[0]] || x[0].replace("_", ".")) + "</b><span>" + esc(x[0].replace("_", ".")) + "</span>" + (same ? (x[2] ? "<em>Rein</em>" : "") : "<em>" + pct(x[1], x[1] * 100 % 1 > 0.05 ? 1 : 0) + "</em>") + "</li>"; }).join("") + "</ul>" : "") +
+      (etf ? "" : s.live.length ? '<div class="rb-fig rb-two"><div><span class="rb-key"><i></i>Seit ' + dDe(w.start) + ' live</span><span class="rb-num">' + pct(a - 1, 1, true) + '</span></div><div><span class="rb-key is-ref"><i></i>' + vn + '</span><span class="rb-num is-ref">' + pct(b - 1, 1, true) + "</span></div></div>" : '<p class="rb-lead">Das Depot läuft seit ' + dDe(w.start) + " live mit. Die erste echte Rendite steht nach dem nächsten Monatsschluss hier.</p>") + "</section>";
   }
   function view(d, st) {
     var w = pickWorld(d, st), s = pickDepot(w, st), ref = points(d, w.vergleich), vn = esc(w.vergleich.name), full = summary(points(d, s), ref), a = d.dates[0], z = d.dates[d.dates.length - 1], fams = w.depots.map(function (x) { return x.familie; }).filter(function (x, i, l) { return l.indexOf(x) === i; }), fam = st.fam || s.familie;
@@ -102,8 +104,8 @@
       '<section class="rb-tile" aria-label="Verlauf"><p class="rb-lead" style="margin:0 0 14px!important">' + esc(s.rule) + '</p><div class="rb-fig" id="rb-fig"></div><div class="rb-bar">' + seg("Darstellung", [["Wertentwicklung", "wert", "mode"], ["Relativ zum " + vn, "relativ", "mode"]], st.mode) + seg("Zeitraum", RANGES.map(function (r) { return [r[0], String(r[1]), "range"]; }), String(st.range)) +
       '</div><div class="rb-plot"><svg id="rb-c1" tabindex="0" role="img" aria-label="Verlauf ' + esc(s.name) + ' gegen ' + vn + ', Pfeiltasten zeigen Werte"></svg><div class="rb-tip" id="rb-t1" hidden></div></div></section>' +
       '<div class="rb-stats">' + [["Rendite pro Jahr", pct(full.cagr), w.vergleich.name + ": " + pct(cagr(ref))], ["Größter Verlust", pct(full.loss, 0), w.vergleich.name + ": " + pct(maxLoss(ref), 0)], ["Jahre vor dem " + w.vergleich.name, full.ahead + " von " + yr.length, yr[0][0] + " bis " + yr[yr.length - 1][0]], ["Bestes und schlechtestes Jahr", pct(best[1], 0, true), worst[0] + ": " + pct(worst[1], 0, true)]].map(function (x) { return '<div class="rb-tile"><span>' + esc(x[0]) + "</span><strong>" + esc(x[1]) + "</strong><span>" + esc(x[2]) + "</span></div>"; }).join("") + "</div>" +
-      '<section class="rb-tile"><h2>So weit lag das Depot im Minus</h2><p class="rb-lead">Abstand zum letzten Höchststand. Null heißt: neuer Höchststand.</p><div class="rb-plot"><svg id="rb-c2" tabindex="0" role="img" aria-label="Rückgang vom Höchststand ' + esc(s.name) + '"></svg><div class="rb-tip" id="rb-t2" hidden></div></div></section>' +
-      '<section class="rb-tile"><h2>Alle Regeln im Vergleich</h2>' + compare(d, w, s.id, st.all) + "</section>" + probe(d, w) + live(d) +
+      holdings(d, w, s) + '<section class="rb-tile"><h2>So weit lag das Depot im Minus</h2><p class="rb-lead">Abstand zum letzten Höchststand. Null heißt: neuer Höchststand.</p><div class="rb-plot"><svg id="rb-c2" tabindex="0" role="img" aria-label="Rückgang vom Höchststand ' + esc(s.name) + '"></svg><div class="rb-tip" id="rb-t2" hidden></div></div></section>' +
+      '<section class="rb-tile"><h2>Alle Regeln im Vergleich</h2>' + compare(d, w, s.id, st.all) + "</section>" + probe(d, w) +
       '<section class="rb-tile"><h2>Jahr für Jahr</h2><table><thead><tr><th scope="col">Jahr</th><th scope="col">' + esc(s.name) + '</th><th scope="col">' + vn + '</th><th scope="col">Abstand</th></tr></thead><tbody>' + full.years.slice().reverse().map(function (x, i) { var r = yr[yr.length - 1 - i][1], c = function (v) { return '<td class="' + (v < 0 ? "rb-neg" : "") + '">' + pct(v, 0, true) + "</td>"; }; return "<tr><td>" + x[0] + "</td>" + c(x[1]) + c(r) + c(x[1] - r) + "</tr>"; }).join("") + "</tbody></table></section>" +
       '<section class="rb-tile"><h2>So ist gerechnet</h2><ul>' + d.regeln.map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("") + '</ul></section><p class="rb-foot">' + esc(d.hinweis) + "</p>";
   }
@@ -128,7 +130,7 @@
     el.addEventListener("click", function (e) {
       var b = e.target.closest("button"); if (!b) return; var x = b.dataset;
       if (x.id) { var low = !!b.closest(".rb-cmp"); st.id = x.id; st.fam = null; render('.is-rule [data-id="' + x.id + '"]'); var on = el.querySelector(".is-fam [aria-pressed=true]"); if (low && on) on.scrollIntoView({ block: "nearest", inline: "center" }); if (low) el.querySelector(".rb-tile").scrollIntoView({ block: "center" }); }
-      else if (x.world) { st.w = x.world; render('[data-world="' + x.world + '"]'); } else if (x.all) { st.all = !st.all; render("[data-all]"); }
+      else if (x.world) { st.w = x.world; st.fam = null; st.id = pickDepot(pickWorld(d, st), st).id; render('[data-world="' + x.world + '"]'); } else if (x.all) { st.all = !st.all; render("[data-all]"); }
       else if (x.fam) { st.fam = x.fam; st.id = pickWorld(d, st).depots.find(function (q) { return q.familie === x.fam; }).id; render('[data-fam="' + x.fam + '"]'); el.querySelector(".is-rule").scrollLeft = 0; }
       else if (x.mode) { st.mode = x.mode; render('[data-mode="' + x.mode + '"]'); } else if (x.range) { st.range = +x.range; render('[data-range="' + x.range + '"]'); }
     });

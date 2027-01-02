@@ -3,8 +3,8 @@
  * Baut das Artefakt der Seite /portfolios/rueckblick/ aus dem Forschungslauf `merkmale-strategien` (strategien.json und
  * strategie-kurven.json, docs/research/backtest2/PROTOKOLL.md §4af). Rechnet keine Strategie neu; die Vergleichslinien
  * (S&P 500 und Nasdaq-100 mit Dividenden) kommen aus vorsorge/data/series.
- *   node scripts/portfolios/rueckblick-export.mjs --lauf VERZEICHNIS --out rueckblick-v1.json [--depot momentum-depot.json] [--vorschau DATEI.html]
- * --depot: Stand des laufenden Momentum-Depots (§4ag) für den Abschnitt „Läuft live mit“.
+ *   node scripts/portfolios/rueckblick-export.mjs --lauf VERZEICHNIS --out rueckblick-v1.json [--depot momentum-depot.json] [--etf etf-kurven.json] [--vorschau DATEI.html]
+ * --depot: Stand der laufenden Depots (§4ag): heutige Aktien und Rendite seit Start je Strategie. --etf: Ergebnis von rotation.mjs, fünfte Welt „ETFs“.
  * state bleibt INTERN; PUBLISHED setzt nur die Owner-Freigabe (öffentliche Renditeaussage). Ergebnis nicht committen, solange INTERN.
  * --vorschau schreibt zusätzlich eine einzelne HTML-Datei mit denselben Seitendateien (nur für den Owner).
  */
@@ -32,27 +32,33 @@ export const RULES = {
   'quality-momentum': 'bei Kursstärke und Firmenqualität zusammen am besten abschneiden', 'value-momentum': 'bei Kursstärke und günstiger Bewertung zusammen am besten abschneiden', 'quality-value': 'bei Firmenqualität und günstiger Bewertung zusammen am besten abschneiden', qvm: 'bei Qualität, Bewertung und Kursstärke zusammen am besten abschneiden', multifaktor: 'bei Kursstärke, Qualität, Bewertung und ruhigem Kurs zusammen am besten abschneiden', 'momentum-gpa': 'bei Kursstärke und Bruttogewinn zusammen am besten abschneiden', 'momentum-rueckkauf': 'bei Kursstärke und Aktienrückkäufen zusammen am besten abschneiden', ideen: 'bei Kursstärke, Bruttogewinn und Rückkäufen zusammen am besten abschneiden', 'momentum-roic': 'viel auf ihr Kapital verdienen und davon am stärksten steigen', 'gewinner-quality': 'stark gestiegen sind und davon zu den besten Firmen gehören',
   groesste: 'den höchsten Börsenwert haben', kleinste: 'den kleinsten Börsenwert der Liste haben',
 };
-export const WELTEN = { usa1000: ['1.000 größte US-Firmen', 'USA 1.000', 'SPY', 'S&P 500', 20], sp500: ['S&P 500', 'S&P 500', 'SPY', 'S&P 500', 20], ndx: ['Nasdaq-100', 'Nasdaq-100', 'QQQ', 'Nasdaq-100', 10], neben: ['Nebenwerte (Platz 1.001 bis 2.500)', 'Nebenwerte', 'SPY', 'S&P 500', 20] };
+export const ETF_NAMEN = { SPY: 'S&P 500', QQQ: 'Nasdaq-100', IWM: 'US-Nebenwerte', MDY: 'US-Mittelwerte', IWF: 'US-Wachstumswerte', IWD: 'US-Substanzwerte', DIA: 'Dow Jones', RSP: 'S&P 500 gleich gewichtet', PDP: 'Momentum (Invesco)', PKW: 'Aktienrückkäufe (Invesco)', VIG: 'Dividendenwachstum (Vanguard)',
+  XLB: 'Grundstoffe', XLE: 'Energie', XLF: 'Finanzen', XLI: 'Industrie', XLK: 'Technologie', XLP: 'Basiskonsum', XLU: 'Versorger', XLV: 'Gesundheit', XLY: 'Zyklischer Konsum', SMH: 'Halbleiter', IBB: 'Biotechnologie', XBI: 'Biotechnologie gleich gewichtet', IGV: 'Software', KRE: 'Regionalbanken', ITB: 'Hausbau', XRT: 'Einzelhandel', XME: 'Bergbau und Metalle', GDX: 'Goldminen', VNQ: 'US-Immobilien',
+  EFA: 'Industrieländer ohne USA', EEM: 'Schwellenländer', EWG: 'Deutschland', EWU: 'Großbritannien', EWC: 'Kanada', EWA: 'Australien', EWH: 'Hongkong', EWJ: 'Japan', EWS: 'Singapur', EWL: 'Schweiz', EWP: 'Spanien', EWI: 'Italien', EWQ: 'Frankreich', EWZ: 'Brasilien', EWT: 'Taiwan', EWY: 'Südkorea',
+  TLT: 'US-Staatsanleihen, lang', IEF: 'US-Staatsanleihen, mittel', SHY: 'US-Staatsanleihen, kurz', AGG: 'US-Anleihen gesamt', LQD: 'US-Unternehmensanleihen', TIP: 'US-Anleihen mit Inflationsschutz', GLD: 'Gold', DBC: 'Rohstoffe' };
+export const WELTEN = { usa1000: ['1.000 größte US-Firmen', 'USA 1.000', 'SPY', 'S&P 500', 20], sp500: ['S&P 500', 'S&P 500', 'SPY', 'S&P 500', 20], ndx: ['Nasdaq-100', 'Nasdaq', 'QQQ', 'Nasdaq-100', 10], neben: ['Nebenwerte (Platz 1.001 bis 2.500)', 'Nebenwerte', 'SPY', 'S&P 500', 20] };
 
 /** src: strategien.json, curves: strategie-kurven.json, bench: { SPY: [[Datum, Wert]], QQQ: … } */
-export function build(src, curves, bench, depot = null, nameOf = () => null) {
+export function build(src, curves, bench, depot = null, nameOf = () => null, etf = null) {
   if (src?.schema !== 'backtest2-strategien-1.0.0' || src.smoke || curves?.smoke) throw new Error('LAUF_UNGUELTIG');
   const get = (w, id) => { const k = curves.kurven.find((x) => x.welt === w && x.id === id); if (!k) throw new Error(`KURVE_FEHLT ${w} ${id}`); return k.punkte; }, dates = get('usa1000', 'momentum').map((p) => p[0]), sig = (v) => +v.toPrecision(5), line = (k) => { const a = valueAt(bench[k], dates[0]); return dates.map((d) => sig(valueAt(bench[k], d) / a)); };
-  const wahl = (w) => src.auswahl?.['K3-' + w], best = (id) => { const r = src.strategien.filter((x) => x.id === id && x.welt === 'usa1000').sort((a, b) => a.n - b.n)[0]; return r; };
+  const wahl = (w) => src.auswahl?.['K3-' + w], namen = {}, live = new Map((depot?.alle || []).map((x) => [x.welt + ':' + x.id, x])), nenne = (t, n) => { if (n && !namen[t]) namen[t] = n; return t; };
+  const bestand = (w, id) => { const x = live.get(w + ':' + id); if (depot && !x) throw new Error(`BESTAND_FEHLT ${w} ${id}`); return x ? { bestand: x.liste.map((a) => [nenne(a.ticker, nameOf(a.ticker)), +a.gewicht.toFixed(4), x.monate.length && a.neu ? 1 : 0]), live: x.monate.map((a) => [a.bis, a.rendite, a.sp500]) } : {}; };
+  const stand = depot ? { stand: depot.stichtag, start: depot.start } : {};
   return {
-    schema: 'portfolio-rueckblick-1.1.0', state: 'INTERN', label: 'Forschung, nicht zertifiziert', window: src.window, dataFingerprint: src.dataFingerprint, dates,
+    schema: 'portfolio-rueckblick-1.2.0', state: 'INTERN', label: 'Forschung, nicht zertifiziert', window: src.window, dataFingerprint: src.dataFingerprint, dates,
     welten: Object.entries(WELTEN).map(([id, [name, kurz, etf, vname, n]]) => ({
-      id, name, kurz, titel: n, vergleich: { name: vname, werte: line(etf) },
-      depots: CATALOG.map((c) => { const p = get(id, c.id); if (p.length !== dates.length || p.some((x, i) => x[0] !== dates[i])) throw new Error(`TAGE_UNGLEICH ${id} ${c.id}`); return { id: c.id, name: c.name, familie: c.familie, rule: `Hält die ${n} Aktien, die ${RULES[c.id]}.`, werte: p.map((x) => sig(x[1])) }; }),
-    })),
+      id, name, kurz, ...stand, vergleich: { name: vname, werte: line(etf) },
+      depots: CATALOG.map((c) => { const p = get(id, c.id); if (p.length !== dates.length || p.some((x, i) => x[0] !== dates[i])) throw new Error(`TAGE_UNGLEICH ${id} ${c.id}`); return { id: c.id, name: c.name, familie: c.familie, rule: `Hält die ${n} Aktien, die ${RULES[c.id]}.`, werte: p.map((x) => sig(x[1])), ...bestand(id, c.id) }; }),
+    })).concat(etf ? [{ id: 'etf', name: 'Börsengehandelte Fonds', kurz: 'ETFs', stand: etf.stand, vergleich: { name: 'S&P 500', werte: line('SPY') }, depots: etf.kurven.map((k) => { const a = valueAt(k.punkte, dates[0]); return { id: k.id, name: k.name, familie: k.familie, rule: k.regel, werte: dates.map((d) => sig(valueAt(k.punkte, d) / a)), bestand: k.bestand.map(([t, w]) => [nenne(t, ETF_NAMEN[t]), w, 0]) }; }) }] : []),
+    namen,
     probe: { ab: 2016, depots: src.strategien.filter((x) => x.familie !== 'Kontrolle').length, gesichert: src.strategien.filter((x) => x.pKorrigiert < 0.05).length, welten: Object.fromEntries(Object.entries(WELTEN).filter(([w]) => wahl(w)).map(([w, x]) => [w, { rendite: wahl(w).cagr, verlust: wahl(w).maxDd, index: wahl(w)[x[2] === 'QQQ' ? 'qqq' : 'spy'] }])) },
-    tage: best('momentum')?.tage ? { name: 'Momentum', renditen: best('momentum').tage } : null,
-    live: depot ? { name: 'Momentum', start: depot.start, stichtag: depot.stichtag, pruefsumme: depot.momentum.pruefsumme, monate: depot.momentum.monate.map((x) => [x.bis, x.rendite, x.sp500]), aktien: depot.momentum.liste.map((x) => [x.ticker, nameOf(x.ticker), x.momentum]) } : null,
     regeln: [
       'Jede Regel wählt aus der Liste, wie sie am jeweiligen Tag aussah. Beim S&P 500 und beim Nasdaq-100 sind das die damaligen Mitglieder laut Meldungen der Indexfonds an die US-Börsenaufsicht.',
       'Später verschwundene Firmen zählen mit, soweit ihre Kurse vorliegen. Ein Teil fehlt, die Werte können deshalb zu hoch sein.',
       'Alle Aktien mit gleichem Gewicht, einmal im Monat neu, zum nächsten Eröffnungskurs. Handelskosten sind abgezogen, Steuern nicht.',
       'Die Nebenwerte beginnen erst im Sommer 2011, weil vorher zu wenige kleine Firmen Zahlen in lesbarer Form gemeldet haben. Bis dahin liegt das Geld bar.',
+      ...(etf ? ['Die ETF-Regeln sind auf Wochenbasis gerechnet, mit den Kosten der Fonds. Gezeigt wird je Anlagekorb die Regel „zwölf Monate, beste drei“, nicht die im Nachhinein beste.'] : []),
       'Dividenden sind bei allen Regeln und beim Vergleich eingerechnet. Die Linien zeigen Wochenwerte.',
       'Firmendaten zählen erst ab dem Tag, an dem sie veröffentlicht waren.',
     ],
@@ -63,9 +69,9 @@ export function preview(doc) {
   const read = (f) => fs.readFileSync(path.join(ROOT, 'portfolios/rueckblick', f), 'utf8'), json = JSON.stringify(doc).replace(/</g, '\\u003c');
   return `<!DOCTYPE html>\n<html lang="de">\n<head>\n<meta charset="utf-8">\n<title>Rückblick Musterdepots</title>\n<meta name="claude:search" content="Interne Vorschau mit Verlaufscharts: ${CATALOG.length} Aktien-Strategien in vier Aktienwelten (1.000 größte US-Firmen, S&amp;P 500, Nasdaq-100, Nebenwerte), zurückgerechnet gegen den Index. Welt und Strategie wählen, Verlauf, Verluste und Jahre vergleichen.">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<style>:root{color-scheme:dark}body{margin:0;background:#000}:root[data-theme=light]{color-scheme:light}:root[data-theme=light] body{background:#fff}\n${read('rueckblick.css')}</style>\n</head>\n<body>\n<main class="rb" id="rb-main" tabindex="-1"></main>\n<script>window.VU_RUECKBLICK_VORSCHAU=${json};</script>\n<script>${read('rueckblick.js')}</script>\n</body>\n</html>\n`;
 }
-const names = () => { const m = new Map(JSON.parse(fs.readFileSync(path.join(ROOT, 'quant/data/market/security-master/company-names.json'), 'utf8')).rows.map((r) => [r.ticker, r.displayName || r.companyName])); return (t) => m.get(t) || null; };
+const names = () => { const m = new Map(JSON.parse(fs.readFileSync(path.join(ROOT, 'quant/data/market/security-master/company-names.json'), 'utf8')).rows.map((r) => [r.ticker, r.displayName || r.companyName])); return (t) => m.get(t) || m.get(t.replace('_', '.')) || m.get(t.replace('_', '-')) || null; };
 if (import.meta.url === `file://${process.argv[1]}`) {
   const a = {}; for (let i = 2; i < process.argv.length; i += 2) a[process.argv[i].slice(2)] = process.argv[i + 1];
   if (!a.lauf || !a.out) throw new Error('--lauf und --out sind Pflicht');
-  const read = (f) => JSON.parse(fs.readFileSync(path.join(a.lauf, f), 'utf8')), doc = build(read('strategien.json'), read('strategie-kurven.json'), loadBenchmarks(), a.depot ? JSON.parse(fs.readFileSync(a.depot, 'utf8')) : null, a.depot ? names() : undefined); fs.writeFileSync(a.out, JSON.stringify(doc)); if (a.vorschau) fs.writeFileSync(a.vorschau, preview(doc));
+  const read = (f) => JSON.parse(fs.readFileSync(path.join(a.lauf, f), 'utf8')), doc = build(read('strategien.json'), read('strategie-kurven.json'), loadBenchmarks(), a.depot ? JSON.parse(fs.readFileSync(a.depot, 'utf8')) : null, a.depot ? names() : undefined, a.etf ? JSON.parse(fs.readFileSync(a.etf, 'utf8')) : null); fs.writeFileSync(a.out, JSON.stringify(doc)); if (a.vorschau) fs.writeFileSync(a.vorschau, preview(doc));
 }
