@@ -1,0 +1,755 @@
+{
+ "slug": "iphone-safari-luecke-angriffe-update-ios-27",
+ "datum": "2027-01-02",
+ "zeit": "06:00",
+ "stand": "02.01.2027, 06:00 Uhr",
+ "pruefung": "automatisch",
+ "rubrik": "Tagesthema",
+ "titel": "Angriffe auf iPhones über Safari: Forscher warnen vor Massenangriffen, Apple hat die Lücke schon geschlossen",
+ "seoTitel": "iPhone Safari-Lücke: Angriffe über gehackte Webseiten, Update auf iOS 27.3.1 schützt",
+ "googleTitel": "iPhone-Angriffe über Safari: Update schützt",
+ "unterzeile": "Nur 14 Stunden nach der Veröffentlichung von Angriffscode lief auf Webseiten ein Werkzeug, das iPhones mit veralteter Software über den Browser Safari angreift. Apple hat beide Lücken bereits geschlossen, die letzte am 14. Dezember, doch viele Geräte laufen noch mit alten Versionen.",
+ "teaser": "Hacker bauen Angriffscode für eine geschlossene Safari-Lücke in weniger als einem Tag in Webseiten ein. Betroffen sind iPhones ohne aktuelles Update. Was bekannt ist.",
+ "ticker": [
+  "AAPL"
+ ],
+ "themen": [
+  "Cybersecurity"
+ ],
+ "tags": [
+  "Apple",
+  "iPhone",
+  "Safari",
+  "Sicherheitslücke",
+  "iOS",
+  "Cyberangriff"
+ ],
+ "bild": {
+  "src": "/insights/img/smartphone-sicherheitsluecke.jpg",
+  "alt": "Smartphone ohne Logo auf einem dunklen Schreibtisch, auf dem Bildschirm rote und blaue Lichtlinien und ein aufgebrochenes Schloss",
+  "quelle": "KI-Bild, Symbolbild",
+  "ki": true
+ },
+ "quellen": [
+  {
+   "medium": "iVerify",
+   "titel": "We Watched Attackers Build d0wnp0ur, an iOS 27 Exploit Kit",
+   "datum": "31.12.2026",
+   "url": "https://www.iverify.com/blog/attackers-build-d0wnp0ur-ios-27-exploit-kit"
+  },
+  {
+   "medium": "Secure.com",
+   "titel": "d0wnp0ur iOS Exploit Kit Turned Public Safari Exploit Code Into Live Attacks on iPhones Within 14 Hours",
+   "datum": "01.01.2027",
+   "url": "https://www.secure.com/news/d0wnp0ur-ios-exploit-kit"
+  },
+  {
+   "medium": "iDrop News",
+   "titel": "Update Your iPhone Before This New Safari Attack Hijacks Your Logins",
+   "datum": "31.12.2026",
+   "url": "https://www.idropnews.com/psa/update-iphone-ios-27-3-1-safari-attack-logins/273094"
+  },
+  {
+   "medium": "Soap Central (nach Reuters)",
+   "titel": "'Big mass exploitation event' looms as hackers race to edit iPhone exploit code 433 times, researcher warns",
+   "datum": "31.12.2026",
+   "url": "https://www.soapcentral.com/entertainment/big-mass-exploitation-event-looms-hackers-race-edit-iphone-exploit-code-433-times-researcher-warns"
+  },
+  {
+   "medium": "Apple",
+   "titel": "Apple security releases",
+   "datum": "21.12.2026",
+   "url": "https://support.apple.com/en-us/100100"
+  },
+  {
+   "medium": "Apple",
+   "titel": "About the security content of iOS 27.3 and iPadOS 27.3",
+   "datum": "14.12.2026",
+   "url": "https://support.apple.com/en-us/150141"
+  }
+ ],
+ "abschnitte": [
+  {
+   "h": null,
+   "html": "<p>Sicherheitsforscher schlagen Alarm: Auf Webseiten läuft ein Angriffswerkzeug, das iPhones über den Browser Safari angreift. Es nutzt zwei Lücken, die Apple inzwischen geschlossen hat, die wichtigere am 14. Dezember mit iOS 27.3. Ziel des Werkzeugs sind laut der Sicherheitsfirma iVerify Geräte, auf denen noch iOS 27.0 bis 27.2.1 läuft. Austin Larsen, Leiter der Bedrohungsanalyse bei iVerify, warnte laut Reuters: Würden die Angreifer „nur ein bisschen raffinierter“, drohe „in naher Zukunft ein wirklich großer Massenangriff“.</p>"
+  },
+  {
+   "h": "Vom Angriffscode zum Angriff in 14 Stunden",
+   "html": "<p>Apple hatte die Safari-Lücke mit iOS 27.3 am 14. Dezember geschlossen, am 21. Dezember folgte iOS 27.3.1. Am Abend des 27. Dezember erschien laut iVerify funktionierender Angriffscode öffentlich auf der Plattform GitHub. Rund 14 Stunden später, am 28. Dezember, fand die Firma Report URI ein Werkzeug auf Webseiten, in das der Code bereits eingebaut war. Für einen Angriff kann es reichen, eine solche Seite im Browser zu öffnen. Die Angreifer überarbeiteten ihren Code laut iVerify bis zum Abend des 30. Dezember mindestens 449 Mal.</p><p>Ziel sind vor allem die Cookies aus Safari, mit denen man sich ohne Passwort in Konten anmelden kann. Bestätigte Opfer gibt es laut Secure.com bisher nicht. Das Werkzeug arbeitet noch unzuverlässig: In einem Test von iVerify las das Werkzeug auf einem virtuellen iPhone mit iOS 27.0.1 nur in 3 von 21 Versuchen eine harmlose Systemdatei aus. Unter den bisher gefundenen Seiten waren laut iVerify türkischsprachige Streaming-Seiten und eine arabischsprachige Erwachsenenseite.</p>"
+  },
+  {
+   "h": "Warum so viele Geräte betroffen sein könnten",
+   "html": "<p>Im November entfielen laut iVerify nach Daten von Statcounter rund 35,7 Prozent der iPhone-Nutzung auf die betroffenen Versionen iOS 27.0 und 27.2, also noch vor dem Update auf iOS 27.3. Laut Reuters schätzt iVerify, dass bis zu 350 Millionen iPhones weltweit das Update auf iOS 27.3 noch nicht erhalten haben, etwa jedes dritte. Wie viele Nutzer inzwischen aktualisiert haben, ist nicht bekannt. iVerify rät, alle iPhones und iPads mit Version 27 sofort auf iOS 27.3.1 oder neuer zu aktualisieren. Für iPads, die bei iPadOS 26 bleiben, nennt iVerify mindestens iPadOS 26.7.4.</p>",
+   "diagramm": {
+    "titel": "Anteil an der iPhone-Nutzung im November 2026 in Prozent (Statcounter)",
+    "art": "saeulen",
+    "einheit": "%",
+    "werte": [
+     [
+      "iOS 27.0 und 27.2",
+      35.7,
+      true
+     ],
+     [
+      "Alle anderen Versionen",
+      64.3
+     ]
+    ],
+    "quelle": "iVerify nach Statcounter, November 2026"
+   }
+  },
+  {
+   "h": "Was unsere Daten zu Apple zeigen",
+   "daten": "AAPL",
+   "html": "<p>Für Apple sind solche Lücken vor allem eine Frage des Vertrauens in die Sicherheit des iPhones. Die Aktie schloss am letzten Handelstag, Donnerstag, dem 31. Dezember, nach unseren Daten bei 337,33 Dollar. Das sind rund 24 Prozent mehr als vor einem Jahr und rund 6,5 Prozent weniger als das Hoch. Der Börsenwert liegt bei rund 4,9 Billionen Dollar, der Umsatz der vergangenen zwölf Monate bei rund 479 Milliarden Dollar.</p>"
+  },
+  {
+   "h": "Was als Nächstes wichtig wird",
+   "html": "<p>Die US-Börsen öffnen am Montag, dem 4. Januar, wieder. Entscheidend ist, ob das Angriffswerkzeug zuverlässiger wird und ob es erste bestätigte Opfer gibt. Ende Januar legt Apple voraussichtlich die Zahlen für das Weihnachtsquartal vor.</p>"
+  }
+ ],
+ "daten": {
+  "commit": "096f1307bdda02a5938d3ecfd6c98c1cec27c017",
+  "aktien": {
+   "AAPL": {
+    "name": "Apple",
+    "kursStand": "2026-12-31",
+    "kurs": 337.33,
+    "r1m": -0.0395,
+    "r12m": 0.2353,
+    "abstandHoch": -0.0651,
+    "kgv": 37.61,
+    "kuv": 10.24,
+    "wachstum": 0.1506,
+    "nettomarge": 0.276,
+    "fcfMarge": 0.2841,
+    "marktwert": 4902140954060,
+    "umsatzTTM": 478834000000,
+    "ttmBis": "FY2026Q4",
+    "fundStand": "2026-12-29",
+    "gesundheit": [
+     [
+      "Wachstum",
+      "Solide"
+     ],
+     [
+      "Profitabilität",
+      "Sehr stark"
+     ],
+     [
+      "Cashflow",
+      "Sehr stark"
+     ],
+     [
+      "Bilanz",
+      "Solide"
+     ]
+    ],
+    "rs": 83,
+    "trend": "MIXED",
+    "trendStand": "2026-12-31",
+    "logo": "/discover/logos/files/AAPL.png",
+    "serie": [
+     [
+      "2026-06-29",
+      281.74
+     ],
+     [
+      "2026-06-30",
+      289.36
+     ],
+     [
+      "2026-07-01",
+      294.38
+     ],
+     [
+      "2026-07-02",
+      308.63
+     ],
+     [
+      "2026-07-06",
+      312.66
+     ],
+     [
+      "2026-07-07",
+      310.66
+     ],
+     [
+      "2026-07-08",
+      313.39
+     ],
+     [
+      "2026-07-09",
+      316.22
+     ],
+     [
+      "2026-07-10",
+      315.32
+     ],
+     [
+      "2026-07-13",
+      317.31
+     ],
+     [
+      "2026-07-14",
+      314.86
+     ],
+     [
+      "2026-07-15",
+      327.5
+     ],
+     [
+      "2026-07-16",
+      333.26
+     ],
+     [
+      "2026-07-17",
+      333.74
+     ],
+     [
+      "2026-07-20",
+      326.59
+     ],
+     [
+      "2026-07-21",
+      327.74
+     ],
+     [
+      "2026-07-22",
+      325.89
+     ],
+     [
+      "2026-07-23",
+      321.66
+     ],
+     [
+      "2026-07-24",
+      333.02
+     ],
+     [
+      "2026-07-27",
+      336.91
+     ],
+     [
+      "2026-07-28",
+      340.08
+     ],
+     [
+      "2026-07-29",
+      338.19
+     ],
+     [
+      "2026-07-30",
+      333.43
+     ],
+     [
+      "2026-07-31",
+      308.91
+     ],
+     [
+      "2026-08-03",
+      303.42
+     ],
+     [
+      "2026-08-04",
+      309.38
+     ],
+     [
+      "2026-08-05",
+      311
+     ],
+     [
+      "2026-08-06",
+      312.41
+     ],
+     [
+      "2026-08-07",
+      313.33
+     ],
+     [
+      "2026-08-10",
+      308.26
+     ],
+     [
+      "2026-08-11",
+      304.91
+     ],
+     [
+      "2026-08-12",
+      302.25
+     ],
+     [
+      "2026-08-13",
+      305.26
+     ],
+     [
+      "2026-08-14",
+      305.93
+     ],
+     [
+      "2026-08-17",
+      305.59
+     ],
+     [
+      "2026-08-18",
+      310.03
+     ],
+     [
+      "2026-08-19",
+      316.83
+     ],
+     [
+      "2026-08-20",
+      311.3
+     ],
+     [
+      "2026-08-21",
+      309.35
+     ],
+     [
+      "2026-08-24",
+      310.34
+     ],
+     [
+      "2026-08-25",
+      309.9
+     ],
+     [
+      "2026-08-26",
+      313.45
+     ],
+     [
+      "2026-08-27",
+      314.58
+     ],
+     [
+      "2026-08-28",
+      319.7
+     ],
+     [
+      "2026-08-31",
+      316.85
+     ],
+     [
+      "2026-09-01",
+      325.13
+     ],
+     [
+      "2026-09-02",
+      324.96
+     ],
+     [
+      "2026-09-03",
+      328.21
+     ],
+     [
+      "2026-09-04",
+      319.97
+     ],
+     [
+      "2026-09-08",
+      316.22
+     ],
+     [
+      "2026-09-09",
+      315.34
+     ],
+     [
+      "2026-09-10",
+      326.57
+     ],
+     [
+      "2026-09-11",
+      332.27
+     ],
+     [
+      "2026-09-14",
+      333.08
+     ],
+     [
+      "2026-09-15",
+      331.34
+     ],
+     [
+      "2026-09-16",
+      332.41
+     ],
+     [
+      "2026-09-17",
+      337
+     ],
+     [
+      "2026-09-18",
+      336.13
+     ],
+     [
+      "2026-09-21",
+      338.98
+     ],
+     [
+      "2026-09-22",
+      339.75
+     ],
+     [
+      "2026-09-23",
+      337.02
+     ],
+     [
+      "2026-09-24",
+      335.92
+     ],
+     [
+      "2026-09-25",
+      341.07
+     ],
+     [
+      "2026-09-28",
+      338.4
+     ],
+     [
+      "2026-09-29",
+      329.4
+     ],
+     [
+      "2026-09-30",
+      333.02
+     ],
+     [
+      "2026-10-01",
+      330.32
+     ],
+     [
+      "2026-10-02",
+      333.69
+     ],
+     [
+      "2026-10-05",
+      332.89
+     ],
+     [
+      "2026-10-06",
+      333.63
+     ],
+     [
+      "2026-10-07",
+      336.67
+     ],
+     [
+      "2026-10-08",
+      340.42
+     ],
+     [
+      "2026-10-09",
+      336.64
+     ],
+     [
+      "2026-10-12",
+      340.97
+     ],
+     [
+      "2026-10-13",
+      341.27
+     ],
+     [
+      "2026-10-14",
+      342.96
+     ],
+     [
+      "2026-10-15",
+      342
+     ],
+     [
+      "2026-10-16",
+      343.46
+     ],
+     [
+      "2026-10-19",
+      342.94
+     ],
+     [
+      "2026-10-20",
+      339.5
+     ],
+     [
+      "2026-10-21",
+      343.99
+     ],
+     [
+      "2026-10-22",
+      348.22
+     ],
+     [
+      "2026-10-23",
+      347.73
+     ],
+     [
+      "2026-10-26",
+      343.91
+     ],
+     [
+      "2026-10-27",
+      347.1
+     ],
+     [
+      "2026-10-28",
+      343.83
+     ],
+     [
+      "2026-10-29",
+      348.91
+     ],
+     [
+      "2026-10-30",
+      344.63
+     ],
+     [
+      "2026-11-02",
+      338.32
+     ],
+     [
+      "2026-11-03",
+      331.9
+     ],
+     [
+      "2026-11-04",
+      349.51
+     ],
+     [
+      "2026-11-05",
+      344.17
+     ],
+     [
+      "2026-11-06",
+      342.37
+     ],
+     [
+      "2026-11-09",
+      350.69
+     ],
+     [
+      "2026-11-10",
+      348.51
+     ],
+     [
+      "2026-11-11",
+      355.63
+     ],
+     [
+      "2026-11-12",
+      354.88
+     ],
+     [
+      "2026-11-13",
+      356.27
+     ],
+     [
+      "2026-11-16",
+      352.78
+     ],
+     [
+      "2026-11-17",
+      351.91
+     ],
+     [
+      "2026-11-18",
+      352.45
+     ],
+     [
+      "2026-11-19",
+      349.21
+     ],
+     [
+      "2026-11-20",
+      342.56
+     ],
+     [
+      "2026-11-23",
+      349.08
+     ],
+     [
+      "2026-11-24",
+      354.07
+     ],
+     [
+      "2026-11-25",
+      355.58
+     ],
+     [
+      "2026-11-27",
+      358.54
+     ],
+     [
+      "2026-11-30",
+      354
+     ],
+     [
+      "2026-12-01",
+      351.19
+     ],
+     [
+      "2026-12-02",
+      350.95
+     ],
+     [
+      "2026-12-03",
+      346.85
+     ],
+     [
+      "2026-12-04",
+      345.87
+     ],
+     [
+      "2026-12-07",
+      349.46
+     ],
+     [
+      "2026-12-08",
+      354.05
+     ],
+     [
+      "2026-12-09",
+      352.27
+     ],
+     [
+      "2026-12-10",
+      341.43
+     ],
+     [
+      "2026-12-11",
+      338.65
+     ],
+     [
+      "2026-12-14",
+      332.67
+     ],
+     [
+      "2026-12-15",
+      327.68
+     ],
+     [
+      "2026-12-16",
+      326.57
+     ],
+     [
+      "2026-12-17",
+      328.73
+     ],
+     [
+      "2026-12-18",
+      337.76
+     ],
+     [
+      "2026-12-21",
+      342.01
+     ],
+     [
+      "2026-12-22",
+      341.54
+     ],
+     [
+      "2026-12-23",
+      342.43
+     ],
+     [
+      "2026-12-24",
+      345.67
+     ],
+     [
+      "2026-12-28",
+      343.76
+     ],
+     [
+      "2026-12-29",
+      343.4
+     ],
+     [
+      "2026-12-30",
+      339.98
+     ],
+     [
+      "2026-12-31",
+      337.33
+     ]
+    ],
+    "fonds": {
+     "stichtag": "2026-09-30",
+     "quartal": "Q3 2026",
+     "anzahl": 351,
+     "ausgewertet": 119,
+     "kaeufer": 130,
+     "verkaeufer": 187,
+     "wertUSD": 299951557846,
+     "genannt": [
+      {
+       "name": "H&H International Investment",
+       "art": "reduced",
+       "wert": 7060824247,
+       "d": -21.759
+      },
+      {
+       "name": "Berkshire Hathaway",
+       "art": "gehalten",
+       "wert": 75901188420,
+       "d": null
+      },
+      {
+       "name": "Fisher Asset Management",
+       "art": "added",
+       "wert": 19463779038,
+       "d": 1.451
+      },
+      {
+       "name": "Markel Group",
+       "art": "gehalten",
+       "wert": 408712116,
+       "d": null
+      },
+      {
+       "name": "Whale Rock Capital",
+       "art": "verkauft",
+       "wert": 28868290,
+       "d": null
+      },
+      {
+       "name": "Tudor Investment Corp",
+       "art": "verkauft",
+       "wert": 25826537,
+       "d": null
+      },
+      {
+       "name": "BIT Capital",
+       "art": "verkauft",
+       "wert": 973118,
+       "d": null
+      }
+     ]
+    }
+   }
+  }
+ },
+ "appScreens": {
+  "AAPL": [
+   {
+    "id": "kurs",
+    "label": "Kurs",
+    "text": "Kurs und Verlauf",
+    "src": "/insights/img/app/aapl-kurs-2027-01-02.jpg",
+    "href": "/aktie/#/AAPL"
+   },
+   {
+    "id": "analyse",
+    "label": "Analyse",
+    "text": "Was die Module sagen",
+    "src": "/insights/img/app/aapl-analyse-2027-01-02.jpg",
+    "href": "/aktie/#/AAPL"
+   },
+   {
+    "id": "geschaeft",
+    "label": "Geschäft",
+    "text": "Umsatz und Gewinn",
+    "src": "/insights/img/app/aapl-geschaeft-2027-01-02.jpg",
+    "href": "/aktie/#/AAPL"
+   }
+  ]
+ }
+}
