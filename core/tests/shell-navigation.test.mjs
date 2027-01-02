@@ -58,7 +58,7 @@ test('one global dock on every page with a dock: Home, Aktien, Universe button, 
   // Zwei Plaetze links, der runde Knopf in der Mitte, zwei rechts; der Knopf traegt das Ebenen-Symbol und heisst „Alle Module“
   assert.match(source, /const links=DOCK\.slice\(0,2\)\.map\(place\);/);
   assert.match(source, /links\.push\(\.\.\.DOCK\.slice\(2\)\.map\(place\)\);/);
-  assert.deepEqual(Object.keys(DOCK_ICONS), ['home','discover','news','universe','aktien']);
+  assert.deepEqual(Object.keys(DOCK_ICONS), ['home','discover','news','universe','aktien','screener']);
   for (const [id] of DOCK) assert.match(dockIcon(id), /<g class="linie">.*<g class="voll">/, id + ': Linie und ausgefuelltes Symbol');
   // Die Suche steckt im Platz „Aktien“, der runde Suchknopf ist entfallen (Owner 01.01.2027); im Kopf steht sie nur ohne Leiste
   assert.doesNotMatch(source, /className='suche'|\.suche\{/);

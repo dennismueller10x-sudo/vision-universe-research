@@ -114,7 +114,7 @@
   /* Erster Teil der Adresse -> Wörterbuch des Moduls. Ohne Eintrag: Inhalt nur auf Deutsch, das Menü wechselt trotzdem. */
   var MODULE = { "": "home", "index.html": "home", discover: "discover", quant: "quant", technical: "technical", elliott: "elliott", screener: "screener", supertrader: "supertrader", fundamental: "fundamental", hedgefonds: "hedgefonds", portfolios: "portfolios", markt: "markt", reels: "reels", ask: "ask", analysten: "analysten", reports: "reports", academy: "academy", "mein-dashboard": "konto", willkommen: "konto", konto: "konto", preise: "konto", aktie: null, "offline.html": null, "404.html": null };
   var GERMAN_ONLY = /^\/(?:konto\/(?:admin|abo|kuendigen)|reports\/xpeng|discover\/konzept)(?:\/|$)/;
-  var HIDE = ['a[href^="/insights/"]', 'a[href^="/news/"]', 'a[href^="/magazin/"]', 'a[href^="/vorsorge/"]'];
+  var HIDE = ['a[href^="/insights/"]', 'a[href^="/news/"]', 'a[href^="/magazin/"]', 'a[href^="/vorsorge/"]', '.ak .k-sh:has(> a[href="/insights/"])', '.ak .k-sh:has(> a[href="/insights/"]) + .k-rail'];
   var place = root.location.pathname.split("/")[1], german = !(place in MODULE) || GERMAN_ONLY.test(root.location.pathname);
   var html = document.documentElement, T = translator(), ready = false, roots = [], watch = null;
   var texts = new WeakMap(), attrs = new WeakMap(), ATTR = ["aria-label", "title", "placeholder", "alt"];

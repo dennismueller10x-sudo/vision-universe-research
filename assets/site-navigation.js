@@ -404,7 +404,8 @@
     universe: ['<path fill="currentColor" d="m12 2.8 9.2 4.9L12 12.6 2.8 7.7z"/><path d="m2.8 12.2 9.2 4.9 9.2-4.9M2.8 16.5l9.2 4.9 9.2-4.9"/>'],
     aktien: ['<circle cx="10.8" cy="10.8" r="7.3"/><path d="m20.8 20.8-4.7-4.7"/><path d="m7.3 12.4 2.4-2.6 1.9 1.8 2.7-3.2"/>', '<path fill="currentColor" stroke="none" fill-rule="evenodd" d="M10.8 2.4a8.4 8.4 0 1 0 0 16.8 8.4 8.4 0 0 0 0-16.8m4.4 5.3-3.5 4.3-2-1.9-2.2 2.4-1.2-1.1 3.3-3.6 2 1.9 2.4-3z"/><path d="m20.8 20.8-4.2-4.2"/>']
   };
-  DOCK_ICONS.screener = ['<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/>', ''];
+  /* Nur auf Englisch in der Leiste, anstelle von „News“. */
+  DOCK_ICONS.screener = ['<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/>', '<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/>'];
   const dockIcon = id => `<svg viewBox="0 0 24 24" aria-hidden="true"><g class="linie">${DOCK_ICONS[id][0]}</g>${DOCK_ICONS[id][1] ? `<g class="voll">${DOCK_ICONS[id][1]}</g>` : ''}</svg>`;
   const dockStyles = (t) => `
         :host{--h:58px;--i:23px;--f:10.5px;--u:48px;--b:19px;position:fixed;left:0;right:0;bottom:0;z-index:900;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 14px max(8px,calc(env(safe-area-inset-bottom) - 14px));pointer-events:none;font:500 15px Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}

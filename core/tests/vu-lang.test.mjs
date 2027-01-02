@@ -4,6 +4,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { createRequire } from "node:module";
+import { problem } from "../../scripts/lang/lib.mjs";
 const require = createRequire(import.meta.url), ROOT = new URL("../../", import.meta.url).pathname;
 const L = require(ROOT + "assets/vu-lang.js");
 require(ROOT + "assets/lang/en.js");
@@ -40,4 +41,18 @@ test("LANG-5 Firmentexte: Liste vollständig, gleiche Zahlen wie im Deutschen", 
     for (const n of want) assert.ok(have.has(n), `${t}: ${n} fehlt in „${en}“`);
     for (const n of have) assert.ok(want.has(n), `${t}: ${n} zu viel in „${en}“`);
   }
+});
+test("LANG-6 Modul-Wörterbücher: lesbar, Platzhalter stimmen, jedes Modul der Liste hat eine Datei", () => {
+  const src = fs.readFileSync(ROOT + "assets/vu-lang.js", "utf8"), mods = new Set([...src.match(/var MODULE = (\{.*?\});/s)[1].matchAll(/: "([a-z]+)"/g)].map((m) => m[1]));
+  const files = fs.readdirSync(ROOT + "assets/lang/en").map((f) => f.replace(/\.js$/, ""));
+  assert.deepEqual([...mods].sort(), files.sort());
+  for (const f of files) {
+    const g = {}; new Function("globalThis", fs.readFileSync(`${ROOT}assets/lang/en/${f}.js`, "utf8"))(g);
+    for (const [k, v] of Object.entries(g.VULangMore[0].texts)) assert.equal(problem(k, v), null, `${f}: ${k}`);
+  }
+});
+test("LANG-7 Auf Deutsch lädt nichts davon: nur die Navigation kennt den Übersetzer, und nur bei Englisch", () => {
+  const nav = fs.readFileSync(ROOT + "assets/site-navigation.js", "utf8");
+  assert.match(nav, /if \(lang === 'en' && document\.readyState === 'loading'/);
+  assert.doesNotMatch(fs.readFileSync(ROOT + "aktie/index.html", "utf8") + fs.readFileSync(ROOT + "discover/index.html", "utf8"), /vu-lang\.js|lang\/en/);
 });
