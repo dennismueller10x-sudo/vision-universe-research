@@ -206,7 +206,7 @@
     var mods = v.modules || {}, href = x.href || function () { return null; };
     delete mods.discover; /* Discover-Fenster: Reihen gibt es nur für US-Aktien */
     ["fundamental", "quant", "technical"].forEach(function (k) { if (mods[k]) mods[k].href = href(k); });
-    if (mods.quant) mods.quant.moves = null;
+    if (mods.quant) { mods.quant.moves = null; if (M && M.applyScore) M.applyScore(mods.quant, M.scoreOf(x.row && x.row.quantScore)); }
     if (x.elliott) { x.elliott.href = href("elliott"); mods.elliott = x.elliott; } else delete mods.elliott;
     var g = x.fd && x.fd.geschaeftszahlen;
     if (g && g.status === "CALCULATED" && isNum(g.umsatzTTM) && /^[a-z]{3}_m$/.test(g.einheit || "") && g.einheit !== "usd_m" && x.compact)
@@ -296,7 +296,7 @@
       (Owner 22.12.2026, statt des einzelnen Tagesbalkens). */
   function drawDay(el, t, size) {
     var T = root.VUAktieTagesspanne;
-    return T ? T.draw(el, t, size, S.fmt) : { dispose: function () {} };
+    return T ? T.draw(el, t, size, S.fmt, { down: "#ff3348" }) : { dispose: function () {} };
   }
 
   /**

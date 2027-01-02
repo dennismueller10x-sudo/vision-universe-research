@@ -169,7 +169,9 @@ async function main() {
         const kc = await page.evaluate((s) => {
           const zahl = (t) => Number(String(t || "").replace(/[^0-9,]/g, "").replace(",", "."));
           const end = document.querySelector(s + ".vu-day-label-live, " + s + ".vu-day-label-last"), kopf = document.querySelector(s + (s ? "[data-vsk-price]" : "#ak-price"));
-          return { end: end ? zahl(end.textContent) : null, kopf: kopf ? zahl(kopf.textContent) : null };
+          /* Die Bühne der Aktienseite zeichnet keinen Wert am Linienende; er steht als data-last am Chart. */
+          const last = document.querySelector(s + ".vu-day")?.getAttribute("data-last");
+          return { end: end ? zahl(end.textContent) : last ? Number(last) : null, kopf: kopf ? zahl(kopf.textContent) : null };
         }, scope);
         if (!(kc.end > 0) || Math.abs(kc.kopf - kc.end) > 0.005) fails.push("Kopfkurs " + kc.kopf + " ungleich Chartende " + kc.end);
       }

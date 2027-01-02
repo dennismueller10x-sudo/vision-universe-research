@@ -488,10 +488,15 @@ export async function buildRelease({root,output}){
  let reports;
  try{const {writeReportData}=await import('../../products/reports/producer/build-data.mjs');reports=await writeReportData({root,universe:resolve(output,'screener/data/universe-US_REAL.json'),europe:resolve(output,'screener/data/universe-EUROPE.json'),out:resolve(output,'reports/data'),log:()=>{}});}
  catch(e){reports={state:'UNAVAILABLE',reason:String(e&&e.message||e).slice(0,200)};await mkdir(resolve(output,'reports/data'),{recursive:true});await writeFile(resolve(output,'reports/data/status.json'),JSON.stringify(reports));}
+ // Mein Depot (/mein-depot/): eine Datei für alle aus Suchindex, Tagesreihen und ETF-Welt (Datenzweig liegt vor dem Bau im Baum).
+ // Ein Fehler blockiert die Seite nicht; das Modul meldet dann, dass die Daten fehlen.
+ let meinDepot;
+ try{const {writeData}=await import('../../products/mein-depot/producer/build-data.mjs');meinDepot=await writeData({root,out:resolve(output,'mein-depot/data')});}
+ catch(e){meinDepot={state:'UNAVAILABLE',reason:String(e&&e.message||e).slice(0,200)};console.error('::warning title=Mein Depot ohne Daten::'+meinDepot.reason);}
  if(paths.includes('discover/index.html')){const {bundleDiscover}=await import('../mobile/bundle-discover.mjs');await bundleDiscover({root,output});const {writeDiscoverHeroPreview}=await import('../ci/discover-hero-preview.mjs');await writeDiscoverHeroPreview({root,output});}
  const bytes=emitted.reduce((n,f)=>n+f.bytes,0);
  if(bytes>SEC_BUDGET||emitted.some(f=>f.bytes>2*1024*1024))throw Error('SEC_DELIVERY_BUDGET_EXCEEDED');
- const report={schemaVersion:1,sourceCommit:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),storage:'EXISTING_R2_UNCHANGED',secBudget:SEC_BUDGET,secBytes:bytes,files:emitted,excluded:['quant/data/sec/consumer','quant/data/sec/canonical','quant/data/fundamentals'],screener,verzeichnis,reports,quantBundle,status:'PASS'};
+ const report={schemaVersion:1,sourceCommit:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),storage:'EXISTING_R2_UNCHANGED',secBudget:SEC_BUDGET,secBytes:bytes,files:emitted,excluded:['quant/data/sec/consumer','quant/data/sec/canonical','quant/data/fundamentals'],screener,verzeichnis,reports,meinDepot,quantBundle,status:'PASS'};
  // Groessengrenze (fail closed, scripts/vu2/delivery-allowlist.json#sizeLimit): ein Bau ueber der Obergrenze bricht ab, bevor er ein Protokoll schreibt.
  // Das fertige Paket (nach Datenzweig, Company Intelligence und Zugangssperre) misst pages-release.yml mit derselben Grenze noch einmal.
  const packageSize=measurePackage(output),sizeCheck=assessSize(packageSize);

@@ -188,7 +188,7 @@ test("AK-10 · Seite /aktie/: Steckbrief, Auflöser Z2 bleibt, Skripte in Reihen
   assert.match(html, /if \(\/\^#\\\/\.\/\.test\(location\.hash\)\)/, "mit Kürzel im Hash zeichnet die Seite, sonst gilt die Aktienadresse Z2");
   assert.match(html, /<main id="ak-main" class="vsk ak"/);
   const app = read("aktie/app.js");
-  for (const id of ["fundamental", "quant", "technical", "supertrader", "hedgefonds", "elliott", "discover", "hinweise"]) assert.match(app, new RegExp("\\n    " + id + ": function \\(v\\)"), id);
+  for (const id of ["fundamental", "quant", "technical", "supertrader", "hedgefonds", "elliott", "discover", "hinweise"]) assert.match(app, new RegExp("\\n    " + id + ": function \\(v[,)]"), id);
   for (const p of ['"/fundamental/#/"', '"/quant/#/aktie/"', '"/technical/#/chart/"', '"/supertrader/stock/"', '"/hedgefonds/#/aktie/"', '"/elliott/#/"', '"/discover/#/s/US_REAL/"']) assert.ok(read("assets/vu-stock-sheet.js").includes(p), "Weg ins Modul " + p);
   assert.ok(existsSync(join(ROOT, "aktie/app.css")));
 });
@@ -248,8 +248,8 @@ test("AK-13 · 1T „Variante G“ (Owner 12.12.2026): gemeinsamer 1-Tages-Chart
   assert.match(sheet, /id: "1T", custom: function \(el\)/, "1T zeichnet sich selbst");
   assert.match(sheet, /DC\.headBox\(\{ symbol: ticker, after: row, head: row/);
   assert.doesNotMatch(sheet, /XQ\.mountPart\(/, "kein gestrichelter Kasten mehr unter dem Chart");
-  assert.match(app, /S\.chart\.dayHead\(row\.parentNode, st\.ticker, st\.view\.price\)/);
-  assert.match(app, /since\.hidden = day/, "im 1T keine Zeile „… · zum Vortag“");
+  assert.match(app, /S\.chart\.dayHead\(main\.querySelector\("\.ak-b-d"\), st\.ticker, st\.view\.price\)/, "die Box steht unter Kurs und Pille");
+  assert.match(app, /day \? \(q \? q\.label : "1 Tag"\)/, "im 1T steht der Zeitraum neben der Pille, keine Zeile „… · zum Vortag“");
   assert.doesNotMatch(dc, /localStorage\.setItem|published-close/, "speichert nichts, leitet keinen Schluss ab");
 });
 
@@ -280,4 +280,88 @@ test("AK-EU · Europa-Phase 1 (Owner 20.12.2026): Vorschau aus der Discover-Kurs
   const jump = pts.map((p, i) => [p[0], i > 200 ? p[1] * 3 : p[1]]); jump.splice(195, 6);
   const w = SK.model.summarizeEurope({ securityId: "ref_SAP_DE_XETR", series: { currency: "EUR", points: jump }, detail: D, exchanges: E });
   assert.ok(!w.change || w.change.label !== "12 Monate");
+});
+
+test("AK-14 · Quant Score (Owner 01.01.2027): Zahl und Platz statt Zählung in Kachel, Pille und Vorschau; ohne Score bleibt die Zählung", () => {
+  const w = { version: "vu-quant-score-1.0.0", state: "AVAILABLE", value: 67.08, weight: 0.85, place: 553, of: 2380 };
+  assert.deepEqual(M.scoreOf(w), { value: 67, place: 553, of: 2380 });
+  assert.deepEqual(M.scoreOf({ value: 88, place: null, of: null, band: "VERY_STRONG" }), { value: 88, place: null, of: null });
+  assert.equal(M.scoreOf({ ...w, state: "UNAVAILABLE" }), null); assert.equal(M.scoreOf(null), null); assert.equal(M.scoreOf({ value: "67" }), null);
+  const src = { ticker: "TEST", detail: detail(), watch: watch(), tech: tech(), sf: sf(), stNames: NAMES };
+  const mit = M.summarize({ ...src, factors: { weighted: w } }), ohne = M.summarize(src);
+  assert.equal(mit.modules.quant.word, "Platz 553"); assert.ok(mit.pills.some((p) => p.icon === "quant" && p.text === "Score 67"));
+  assert.equal(ohne.modules.quant.score, null); assert.match(ohne.modules.quant.word, / von \d stark$/);
+  const app = read("aktie/app.js"); assert.doesNotMatch(app, /Eine Gesamtnote gibt es bewusst nicht/); assert.match(app, /Platz ' \+ num\(m\.score\.place, 0\)/, "der Score steht nie ohne seinen Platz");
+});
+
+test("AK-15 · Kopf „Bühne“ (Owner 02.01.2027): eine Farbe für Linie, Fläche, Pille und Punkt, Schalter Hell/Dunkel, kein Modulknopf ohne Herkunft", () => {
+  const app = read("aktie/app.js"), css = read("aktie/app.css");
+  assert.match(css, /\.ak-b\{--kc:#c8f531;--kl:#0a0b0d/); assert.match(css, /\.ak-b\[data-dir=down\]\{--kc:#ff3348;--kl:#ff3348/);
+  assert.match(app, /setAttribute\("data-dir", pct < 0 \? "down" : "up"\)/); assert.match(app, /root\.VUTheme/);
+  for (const id of ["ak-price", "ak-move", "ak-since", "ak-chart", "ak-track", "ak-hell", "ak-mini"]) assert.ok(app.includes(`id="${id}"`), id);
+  assert.match(app, /if \(!m\) return "";/); assert.match(app, /\[\?&\]von=/);
+});
+
+test("AK-16 · Supertrader: ein nicht gelisteter Ausschnitt heißt „Keine der 13“, kein Ladefehler", () => {
+  const src = read("assets/vu-stock-sheet.js");
+  assert.match(src, /tickerShards\.indexOf\(shard\(ticker\)\) < 0 \? \{ views: \[\], asOf: sum\.asOf/);
+});
+
+test("AK-17 · ausführliche Fenster: Kapitel der Modulseite aus deren eigenen Diensten, lädt erst beim Öffnen, Weiter-Knopf zum nächsten Modul", () => {
+  const W = require(join(ROOT, "aktie", "fenster.js")), app = read("aktie/app.js"), html = read("aktie/index.html"), src = read("aktie/fenster.js");
+  for (const p of [...W.model.QUANT, ...W.model.FUND, ...W.model.TECH]) { assert.ok(existsSync(join(ROOT, p)), p); assert.ok(!html.includes(`src="${p}?`) || p === "/core/exchanges.js", "erst beim Öffnen: " + p); }
+  assert.match(html, /fenster\.js\?v=\d+[\s\S]*app\.js\?v=/);
+  for (const id of ["fundamental", "quant", "technical", "supertrader", "hedgefonds"]) { assert.ok(W.has(id)); assert.ok(app.includes(`nextBtn(v, "${id}")`)); }
+  assert.match(app, /if \(!W \|\| !W\.has\(id\) \|\| v\.eu\) return;/);
+  assert.match(src, /Rückrechnung, keine Prognose/);
+  const out = W.html([{ id: "a", label: "A<b", title: "T", html: "<p>x</p>" }, { id: "b", label: "B", title: "U", late: Promise.resolve(null) }]);
+  assert.match(out.nav, /data-akf-to="oben" aria-current="true"/); assert.ok(out.nav.includes("A&lt;b")); assert.match(out.body, /data-akf-sec="b"[\s\S]*akf-wait/);
+});
+
+test("AK-18 · Quant-Fenster: Profil nach Rang, Verteilung mit Kennzeichnung, ohne Daten kein Kapitel", () => {
+  const W = require(join(ROOT, "aktie", "fenster.js"));
+  const f = (id, score) => ({ id, name: id.toUpperCase(), state: "AVAILABLE", score, tone: score > 80 ? "good" : "neutral", word: "mittel", rankText: "Platz", measures: "Misst.", components: [{ state: "AVAILABLE", label: "K", value: "1 %", score: 50, weightText: "25 %" }] });
+  const VM = { byProfile: (l) => l, styleName: (id) => id };
+  const base = { factors: [f("a", 40), f("b", 90)], proCon: { pro: [], con: [], middle: [] }, change: { state: "UNAVAILABLE", items: [] }, strategy: { state: "UNAVAILABLE" }, setup: { state: "UNAVAILABLE" }, replay: { levels: [] }, returns: { state: "UNAVAILABLE", rows: [] } };
+  const one = W.model.quantSections(base, { VM });
+  assert.deepEqual(one.map((s) => s.id), ["profil"]); assert.ok(one[0].html.indexOf(">B<") < one[0].html.indexOf(">A<"));
+  const h = { id: "m6", label: "6 Monate", sufficient: true, median: "+1 %", positivePct: "60 %", drawdown: "−9 %", worstDrawdown: "−30 %", completed: 10, distribution: [{ from: null, to: -0.3, count: 4 }, { from: 0.3, to: null, count: 6 }] };
+  const two = W.model.quantSections({ ...base, replay: { levels: [{ id: "SAME_STOCK", state: "AVAILABLE", text: "10 Lagen.", horizons: [h] }] } }, { VM });
+  assert.match(two[1].html, /Rückrechnung, keine Prognose/); assert.match(two[1].html, /&lt; −30|< −30/); assert.match(two[1].html, /Nach 6 Monaten lagen 60 % der Fälle höher/);
+  assert.match(W.model.columns([{ v: -5, label: "’24" }, { v: 10, label: "’25" }], 100), /is-last/);
+});
+
+test("AK-19 · Supertrader-Fenster: Protokoll wie auf der Supertrader-Seite, alle 13 Methoden, Ergebnis nur nach der Abgabe", () => {
+  const W = require(join(ROOT, "aktie", "fenster.js")), ST = require(join(ROOT, "supertrader", "assets", "st-names.js"));
+  const t = (state, date, price, ruleId) => ({ state, date, price, ruleId });
+  const doc = { strategies: { DARVAS_BOX: { open: [], closed: [{ state: "CLOSED", entry: { price: 100 }, transitions: [t("ENTRY_READY", "2026-10-01", 99), t("ACTIVE", "2026-10-02", 100), t("WARNING", "2026-10-03", 97), t("ACTIVE", "2026-10-04", 101), t("CLOSED", "2026-10-08", 98)] }],
+    retired: [{ state: "INVALIDATED", transitions: [t("INVALIDATED", "2026-09-28", 90, "LC-VERSION-RETIRED")] }] } } };
+  const ev = W.model.stEvents(doc, ST);
+  assert.deepEqual(ev.list.map((x) => x.st), ["CLOSED", "ACTIVE_AGAIN", "WARNING", "ACTIVE", "ENTRY_READY"]);
+  assert.ok(Math.abs(ev.list[0].res[0] + 0.02) < 1e-9); assert.equal(ev.open.length, 0);
+  const out = W.model.supertraderSections({ entries: [{ id: "C03", met: [1, 2], notMet: [], pending: [1] }], asOf: "2026-12-31" }, doc, ST);
+  assert.deepEqual(out.map((s) => s.id), ["methoden", "depot", "protokoll"]);
+  assert.equal(out[0].html.match(/akf-d/g).length, ST.ORDER.length); assert.ok(out[0].html.indexOf("Darvas · Box") < out[0].html.indexOf("Weinstein"));
+  assert.match(out[2].html, /Regel-Ergebnis, keine Prognose/); assert.match(out[2].html, /−2,00 %/);
+  assert.deepEqual(W.model.supertraderSections({ entries: [] }, null, ST).map((s) => s.id), ["methoden"]);
+});
+
+test("AK-20 · Hedgefonds-Fenster: nur bekannte Fonds zählen, Stars nach Wert, ohne Insider kein Kapitel; Ausschnitt-Zahl wie im Modul", async () => {
+  const W = require(join(ROOT, "aktie", "fenster.js"));
+  const shards = read("hedgefonds/app.js").match(/STOCK_SHARDS = (\d+)/)[1]; assert.ok(read("aktie/fenster.js").includes("return s % " + shards + ";"));
+  const a = { holders: [{ s: "x", v: 2e6, w: 1, st: "new" }, { s: "y", v: 3e9, w: 2, st: "added", d: 10 }, { s: "fehlt", v: 9e9, w: 1 }, { s: "u", v: 1e6, w: 1, st: "reduced", d: -5 }], sellers: [{ s: "u", v: 1e6, st: "sold" }] };
+  const f = (slug, category) => ({ slug, name: slug.toUpperCase() + " LLC", category });
+  const out = W.model.hedgefondsSections(a, { latestPeriod: "2026-09-30", hedgefondsCount: 9, funds: [f("x", "Investoren"), f("y", "Investoren")] }, null, Promise.resolve({ funds: [f("u", "Hedgefonds")] }));
+  assert.deepEqual(out.map((s) => s.id), ["stars", "fonds"]); assert.ok(out[0].html.indexOf(">Y<") < out[0].html.indexOf(">X<"));
+  const late = await out[1].late; assert.match(late, /Halten<\/span><b>3</); assert.match(late, /davon 1 neu/); assert.match(late, /3,0 Mrd\. \$/);
+});
+
+test("AK-21 · Technical-Fenster: nennt nach dem Laden die Zonen des Moduls, Befunde mit Regel, keine Prognose", async () => {
+  const W = require(join(ROOT, "aktie", "fenster.js")), app = read("aktie/app.js");
+  assert.match(app, /SHEETS\.technical\(v, r\.zones\)/);
+  const M = { price: (v) => v + " $", plain: (s) => s };
+  const out = W.model.technicalSections({ M, close: 100, asOf: "2026-12-31", F: {}, lv: { nearestResistance: { zoneLow: 110, zoneHigh: 112, center: 111, touches: 2 }, nearestSupport: null }, guide: { steps: [{ n: 1, title: "Richtung", text: "x" }], note: "keine Vorhersage" },
+    findings: [{ title: "Boden", text: "y", formation: { direction: "BULLISH", rules: { detect: "a", confirm: "b", invalidate: "c" } } }], hist: Promise.resolve([]) });
+  assert.match(out[1].html, /110–112 \$/); assert.match(out[1].html, /keine unter dem Kurs/); assert.match(out[2].html, /Ungültig, wenn:/); assert.match(out[2].html, /keine Prognose/);
+  assert.equal(await out[3].late, null);
 });

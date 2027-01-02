@@ -95,7 +95,7 @@
     var p = clean(points), o = opt || {};
     if (p.length < 2) return null;
     var w = o.width || 640, h = o.height || 260;
-    var padTop = 14, padBottom = 26, padL = 2, padR = o.axis === false ? 2 : 58;
+    var padTop = 14, padBottom = 26, padL = 2, padR = o.axis === false ? 2 : o.axis === "x" ? 12 : 58; /* "x" (Bühne der Aktienseite): nur die Zeitachse, die Linie läuft über die volle Breite */
     var vals = p.map(function (x) { return x[1]; });
     var base = isNum(o.base) ? o.base : vals[0];
     /* Kursmarken (Einstieg, Stop, Ziel) liegen im Bild, damit keine Linie am Rand klebt. */
@@ -167,7 +167,7 @@
     if (o.axis !== false) {
       /* Der letzte Kurs zuerst; Hoch oder Tief, die naeher als 14 px daneben laegen, entfallen (keine uebereinander gedruckten Zahlen). */
       var used = [];
-      g.yTicks.slice().sort(function (a, b) { return (b.last ? 1 : 0) - (a.last ? 1 : 0); }).forEach(function (t) {
+      if (o.axis !== "x") g.yTicks.slice().sort(function (a, b) { return (b.last ? 1 : 0) - (a.last ? 1 : 0); }).forEach(function (t) {
         if (used.some(function (u) { return Math.abs(u - t.y) < 14; })) return;
         used.push(t.y);
         var tx = el("text", { class: "vu-chart-axis", x: g.w - g.padR + 8, y: (t.y + 4).toFixed(1) });
@@ -175,7 +175,7 @@
         tx.textContent = fmt(t.v); svg.appendChild(tx);
       });
       g.xTicks.forEach(function (t, i) {
-        var tx = el("text", { class: "vu-chart-axis", x: t.x.toFixed(1), y: g.h - 6, "text-anchor": i === 0 ? "start" : i === g.xTicks.length - 1 ? "end" : "middle" });
+        var tx = el("text", { class: "vu-chart-axis", x: (o.axis !== "x" ? t.x : Math.max(18, Math.min(g.w - 18, t.x))).toFixed(1), y: g.h - 6, "text-anchor": i === 0 ? "start" : i === g.xTicks.length - 1 ? "end" : "middle" });
         tx.textContent = tickLabel(t.t, g.intraday, g.spanDays); svg.appendChild(tx);
       });
     }
@@ -190,6 +190,7 @@
    * o.extent: Werte, die im Bild bleiben (eigene Marken des Aufrufers); spaeter ueber api.setExtent(werte).
    * r.custom(el, {w,h}) -> {dispose}: der Zeitraum zeichnet sich selbst in el (Variante G: 1T aus assets/vu-day-chart.js); onRange(id, null).
    * o.onSelect(id): nur bei einer Wahl des Nutzers (Chartstandard: gemerkter Zeitraum, core/chart-standard.js).
+   * o.axis: "x" nur Zeitachse; o.onScrub(punkt|null, geometry): der Aufrufer zeigt den berührten Kurs selbst (dann ohne Hinweisfeld).
    * Ein Zeitraum mit `disabled` bleibt an seinem Platz sichtbar und abgeschaltet, `reason` steht im Titel.
    */
   function mount(host, o) {
@@ -241,7 +242,7 @@
         if (o.onRange) o.onRange(r.id, null);
         return;
       }
-      var node = render(pts, { width: s.w, height: s.h, base: r.base, sessionEnd: r.sessionEnd, label: o.label, log: r.log, levels: r.levels || o.levels, extent: o.extent });
+      var node = render(pts, { width: s.w, height: s.h, base: r.base, sessionEnd: r.sessionEnd, label: o.label, log: r.log, levels: r.levels || o.levels, extent: o.extent, axis: o.axis });
       if (svg) svg.remove();
       tip.hidden = true;
       if (!node) { svg = doc.createElement("div"); svg.className = "vu-chart-empty"; svg.textContent = "Für diesen Zeitraum liegen keine Kurse vor."; plot.appendChild(svg); box.dataset.direction = "flat"; return; }
@@ -268,13 +269,15 @@
       var x = cx * g.w / rect.width, best = g.pts[0];
       g.pts.forEach(function (p) { if (Math.abs(p.x - x) < Math.abs(best.x - x)) best = p; });
       cross.setAttribute("x1", best.x.toFixed(1)); cross.setAttribute("x2", best.x.toFixed(1)); cross.setAttribute("visibility", "visible");
+      if (o.onScrub) { o.onScrub(best, g); return; }
       tip.hidden = false; tip.textContent = money(best.v, o.currency) + " · " + dateLabel(best.t, g.intraday);
       tip.style.left = Math.min(rect.width - 60, Math.max(60, best.x * rect.width / g.w)) + "px";
     }
-    function leave() { tip.hidden = true; if (cross) cross.setAttribute("visibility", "hidden"); }
+    function leave() { tip.hidden = true; if (cross) cross.setAttribute("visibility", "hidden"); if (o.onScrub && svg && svg.__vuGeometry) o.onScrub(null, svg.__vuGeometry); }
     plot.addEventListener("pointermove", scrub);
     plot.addEventListener("pointerdown", scrub);
     plot.addEventListener("pointerleave", leave);
+    if (o.onScrub) { plot.addEventListener("pointerup", function (e) { if (e.pointerType !== "mouse") leave(); }); plot.addEventListener("pointercancel", leave); }
     var ro = root.ResizeObserver ? new root.ResizeObserver(function () { var r = ranges.filter(function (x) { return x.id === current; })[0]; if (r && r.points && svg && svg.__vuGeometry && Math.abs(size().w - svg.__vuGeometry.w) > 4) draw(r, r.points); }) : null;
     if (ro) ro.observe(plot);
     show(o.initial || (ranges[0] && ranges[0].id));

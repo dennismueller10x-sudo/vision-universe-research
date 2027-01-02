@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Gepruefte firmeneigene XBRL-Konzepte (Extension-Taxonomie eines Emittenten), die companyfacts.zip grundsaetzlich nicht enthaelt. Getrennt von der Metric Registry, die nur generische Zuordnungen kennt: eine Regel hier gilt ausschliesslich fuer die genannte CIK und nie fuer ein anderes Unternehmen. Aufgenommen wird ein Konzept nur, wenn es in den Jahren, in denen der Emittent zusaetzlich ein generisch akzeptiertes Konzept meldet, wertgleich ist (evidence.overlap). Die Werte kommen aus den gepinnten Instanzdokumenten der 10-K (Accession + SHA-256); weicht ein Dokument vom Pin ab, wird es nicht gelesen. Generische Konzepte haben immer Vorrang (priority unter allen Registry-Prioritaeten).",
   "extensions": [
     {
@@ -115,6 +115,61 @@
           "filed": "2023-02-24",
           "document": "nvda-20230129_htm.xml",
           "sha256": "6951254b74c59d8b0263604c83b0b494bc43a2565acffcc3645eede1df776644"
+        }
+      ]
+    }
+  ],
+  "not_total_description": "Emittenten, deren us-gaap:Revenues NICHT der Konzernumsatz ist, sondern Umsaetze zwischen eigenen Bereichen mitzaehlt (Bruttoumsatz vor Konsolidierung). Die Regel total_concepts der Metric Registry (groesseres Revenues gilt) greift fuer diese CIK nicht; es gilt die normale Prioritaet, Revenues bleibt Rueckfall. Aufgenommen nur mit Beleg aus den eigenen Meldungen. Messung 02.01.2027 ueber 5.230 Emittenten: 322 melden ein groesseres Revenues, bei 155 bestaetigt eine Gegenrechnung Revenues, nur bei diesen zwei ist es nachweislich der Bruttoumsatz.",
+  "not_total": [
+    {
+      "id": "rsg-gross-revenue",
+      "cik": "0001060391",
+      "issuer": "Republic Services, Inc.",
+      "metric": "revenue",
+      "taxonomy": "us-gaap",
+      "concept": "Revenues",
+      "reason": "Revenues ist die Summe der Umsatztabelle vor Abzug des konzerninternen Umsatzes; die Gewinn- und Verlustrechnung weist RevenueFromContractWithCustomerExcludingAssessedTax als Umsatz aus.",
+      "evidence": [
+        {
+          "accession": "0001060391-26-000094",
+          "fiscalYearEnd": "2025-12-31",
+          "consolidated": 16591000000,
+          "gross": 19027000000
+        },
+        {
+          "accession": "0001060391-26-000327",
+          "periodEnd": "2026-09-30",
+          "quarter": true,
+          "consolidated": 4559000000,
+          "gross": 5205000000
+        }
+      ]
+    },
+    {
+      "id": "has-gross-revenue",
+      "cik": "0000046080",
+      "issuer": "Hasbro, Inc.",
+      "metric": "revenue",
+      "taxonomy": "us-gaap",
+      "concept": "Revenues",
+      "reason": "Revenues enthaelt in der Segmenttabelle die Umsaetze zwischen den Sparten. Operatives Ergebnis plus CostsAndExpenses ergibt in jeder Meldung genau RevenueFromContractWithCustomerExcludingAssessedTax.",
+      "evidence": [
+        {
+          "accession": "0000046080-26-000011",
+          "fiscalYearEnd": "2025-12-28",
+          "consolidated": 4701300000,
+          "gross": 5365900000,
+          "operatingIncome": 11100000,
+          "costsAndExpenses": 4690200000
+        },
+        {
+          "accession": "0000046080-26-000050",
+          "periodEnd": "2026-06-28",
+          "quarter": true,
+          "consolidated": 1139600000,
+          "gross": 1290500000,
+          "operatingIncome": 252500000,
+          "costsAndExpenses": 887100000
         }
       ]
     }
