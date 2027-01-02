@@ -1,9 +1,9 @@
 {
   "schema": "vu-consumer-fundamentals-1.0.0",
-  "generated_at_utc": "2026-12-29T06:59:52+00:00",
+  "generated_at_utc": "2027-01-02T12:13:32+00:00",
   "versions": {
     "normalization_schema": "1.0.0",
-    "normalization_logic": "1.20.0",
+    "normalization_logic": "1.21.0",
     "formula": "1.6.0",
     "provider_adapter": "sec-edgar-1.0.0",
     "quality_rules": "1.1.0",
@@ -12,8 +12,8 @@
       "mapping_version": "1.13.0"
     }
   },
-  "asOf": "2026-12-29",
-  "count": 5123,
+  "asOf": "2027-01-02",
+  "count": 5112,
   "byTicker": {
     "AIR": {
       "cik": "0000001750",
@@ -1174,7 +1174,7 @@
     "SRL": {
       "cik": "0000016859",
       "file": "consumer/CIK0000016859.json",
-      "annualYears": 11,
+      "annualYears": 12,
       "quarterly": 4,
       "ttm": true,
       "h3": true,
@@ -1182,10 +1182,10 @@
       "h10": false,
       "latestAnnualYear": 2024,
       "latestQuarter": {
-        "fy": 2024,
+        "fy": 2025,
         "fp": "Q4",
-        "end": "2024-12-31",
-        "filed": "2025-04-30"
+        "end": "2025-12-31",
+        "filed": "2026-12-31"
       }
     },
     "CNI": {
@@ -2810,9 +2810,9 @@
       "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2026,
-        "fp": "Q3",
-        "end": "2026-06-30",
-        "filed": "2026-08-12"
+        "fp": "Q4",
+        "end": "2026-09-30",
+        "filed": "2026-12-29"
       }
     },
     "GIS": {
@@ -5186,8 +5186,8 @@
       "ttm": true,
       "h3": true,
       "h5": true,
-      "h10": false,
-      "latestAnnualYear": 2024,
+      "h10": true,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2025,
         "fp": "Q4",
@@ -6159,9 +6159,9 @@
       "latestAnnualYear": 2026,
       "latestQuarter": {
         "fy": 2027,
-        "fp": "Q1",
-        "end": "2026-08-31",
-        "filed": "2026-10-02"
+        "fp": "Q2",
+        "end": "2026-11-30",
+        "filed": "2026-12-31"
       }
     },
     "TRC": {
@@ -7898,23 +7898,6 @@
         "filed": "2026-09-01"
       }
     },
-    "VAL": {
-      "cik": "0000314808",
-      "file": "consumer/CIK0000314808.json",
-      "annualYears": 13,
-      "quarterly": 8,
-      "ttm": true,
-      "h3": true,
-      "h5": true,
-      "h10": false,
-      "latestAnnualYear": 2025,
-      "latestQuarter": {
-        "fy": 2026,
-        "fp": "Q3",
-        "end": "2026-09-30",
-        "filed": "2026-11-03"
-      }
-    },
     "DE": {
       "cik": "0000315189",
       "file": "consumer/CIK0000315189.json",
@@ -8233,9 +8216,9 @@
       "latestAnnualYear": 2026,
       "latestQuarter": {
         "fy": 2027,
-        "fp": "Q1",
-        "end": "2026-08-31",
-        "filed": "2026-10-02"
+        "fp": "Q2",
+        "end": "2026-11-30",
+        "filed": "2026-12-30"
       }
     },
     "AAPL": {
@@ -8899,23 +8882,6 @@
         "fp": "Q1",
         "end": "2026-09-23",
         "filed": "2026-10-28"
-      }
-    },
-    "DSGR": {
-      "cik": "0000703604",
-      "file": "consumer/CIK0000703604.json",
-      "annualYears": 13,
-      "quarterly": 8,
-      "ttm": true,
-      "h3": true,
-      "h5": true,
-      "h10": true,
-      "latestAnnualYear": 2025,
-      "latestQuarter": {
-        "fy": 2026,
-        "fp": "Q3",
-        "end": "2026-09-30",
-        "filed": "2026-11-05"
       }
     },
     "KRMD": {
@@ -11612,8 +11578,8 @@
       "ttm": true,
       "h3": true,
       "h5": true,
-      "h10": false,
-      "latestAnnualYear": 2024,
+      "h10": true,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2025,
         "fp": "Q4",
@@ -14418,7 +14384,7 @@
       "h3": true,
       "h5": true,
       "h10": false,
-      "latestAnnualYear": 2025,
+      "latestAnnualYear": 2026,
       "latestQuarter": {
         "fy": 2026,
         "fp": "Q4",
@@ -14560,23 +14526,6 @@
         "fp": "Q3",
         "end": "2026-09-30",
         "filed": "2026-11-10"
-      }
-    },
-    "TECH": {
-      "cik": "0000842023",
-      "file": "consumer/CIK0000842023.json",
-      "annualYears": 13,
-      "quarterly": 8,
-      "ttm": true,
-      "h3": true,
-      "h5": true,
-      "h10": true,
-      "latestAnnualYear": 2026,
-      "latestQuarter": {
-        "fy": 2027,
-        "fp": "Q1",
-        "end": "2026-09-30",
-        "filed": "2026-11-12"
       }
     },
     "LEA": {
@@ -17002,7 +16951,7 @@
       "h3": true,
       "h5": true,
       "h10": false,
-      "latestAnnualYear": 2024,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2025,
         "fp": "Q4",
@@ -17018,8 +16967,8 @@
       "ttm": true,
       "h3": true,
       "h5": true,
-      "h10": false,
-      "latestAnnualYear": 2024,
+      "h10": true,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2025,
         "fp": "Q4",
@@ -17188,8 +17137,8 @@
       "ttm": true,
       "h3": true,
       "h5": true,
-      "h10": false,
-      "latestAnnualYear": 2024,
+      "h10": true,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2025,
         "fp": "Q4",
@@ -17205,8 +17154,8 @@
       "ttm": true,
       "h3": true,
       "h5": true,
-      "h10": false,
-      "latestAnnualYear": 2024,
+      "h10": true,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2025,
         "fp": "Q4",
@@ -17222,8 +17171,8 @@
       "ttm": true,
       "h3": true,
       "h5": true,
-      "h10": false,
-      "latestAnnualYear": 2024,
+      "h10": true,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2025,
         "fp": "Q4",
@@ -17494,8 +17443,8 @@
       "ttm": true,
       "h3": true,
       "h5": true,
-      "h10": false,
-      "latestAnnualYear": 2024,
+      "h10": true,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2025,
         "fp": "Q4",
@@ -18119,12 +18068,12 @@
       "cik": "0000900391",
       "file": "consumer/CIK0000900391.json",
       "annualYears": 10,
-      "quarterly": 4,
+      "quarterly": 5,
       "ttm": true,
       "h3": true,
       "h5": true,
       "h10": false,
-      "latestAnnualYear": 2024,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2025,
         "fp": "Q4",
@@ -19909,12 +19858,12 @@
       "h3": true,
       "h5": true,
       "h10": true,
-      "latestAnnualYear": 2025,
+      "latestAnnualYear": 2026,
       "latestQuarter": {
         "fy": 2026,
-        "fp": "Q3",
-        "end": "2026-06-30",
-        "filed": "2026-08-13"
+        "fp": "Q4",
+        "end": "2026-09-30",
+        "filed": "2026-12-30"
       }
     },
     "NOK": {
@@ -20384,8 +20333,8 @@
       "ttm": true,
       "h3": true,
       "h5": true,
-      "h10": false,
-      "latestAnnualYear": 2024,
+      "h10": true,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2025,
         "fp": "Q4",
@@ -20418,8 +20367,8 @@
       "ttm": true,
       "h3": true,
       "h5": true,
-      "h10": false,
-      "latestAnnualYear": 2024,
+      "h10": true,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2025,
         "fp": "Q4",
@@ -20996,8 +20945,8 @@
       "ttm": true,
       "h3": true,
       "h5": true,
-      "h10": false,
-      "latestAnnualYear": 2024,
+      "h10": true,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2025,
         "fp": "Q4",
@@ -21502,12 +21451,12 @@
       "cik": "0001001290",
       "file": "consumer/CIK0001001290.json",
       "annualYears": 11,
-      "quarterly": 3,
+      "quarterly": 4,
       "ttm": true,
       "h3": true,
       "h5": true,
-      "h10": false,
-      "latestAnnualYear": 2024,
+      "h10": true,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2025,
         "fp": "Q4",
@@ -21569,7 +21518,7 @@
     "TLK": {
       "cik": "0001001807",
       "file": "consumer/CIK0001001807.json",
-      "annualYears": 11,
+      "annualYears": 12,
       "quarterly": 4,
       "ttm": true,
       "h3": false,
@@ -21577,10 +21526,10 @@
       "h10": false,
       "latestAnnualYear": null,
       "latestQuarter": {
-        "fy": 2024,
+        "fy": 2025,
         "fp": "Q4",
-        "end": "2024-12-31",
-        "filed": "2025-04-28"
+        "end": "2025-12-31",
+        "filed": "2026-05-15"
       }
     },
     "SCCO": {
@@ -21744,8 +21693,8 @@
       "ttm": true,
       "h3": true,
       "h5": true,
-      "h10": false,
-      "latestAnnualYear": 2025,
+      "h10": true,
+      "latestAnnualYear": 2026,
       "latestQuarter": {
         "fy": 2026,
         "fp": "Q4",
@@ -22186,8 +22135,8 @@
       "ttm": true,
       "h3": true,
       "h5": true,
-      "h10": false,
-      "latestAnnualYear": 2024,
+      "h10": true,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2025,
         "fp": "Q4",
@@ -22458,8 +22407,8 @@
       "ttm": true,
       "h3": true,
       "h5": true,
-      "h10": false,
-      "latestAnnualYear": 2024,
+      "h10": true,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2025,
         "fp": "Q4",
@@ -22998,7 +22947,7 @@
       "cik": "0001023549",
       "file": "consumer/CIK0001023549.json",
       "annualYears": 12,
-      "quarterly": 4,
+      "quarterly": 5,
       "ttm": true,
       "h3": false,
       "h5": false,
@@ -23240,8 +23189,8 @@
       "ttm": true,
       "h3": true,
       "h5": true,
-      "h10": false,
-      "latestAnnualYear": 2024,
+      "h10": true,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2025,
         "fp": "Q4",
@@ -23563,8 +23512,8 @@
       "ttm": true,
       "h3": true,
       "h5": true,
-      "h10": false,
-      "latestAnnualYear": 2024,
+      "h10": true,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2025,
         "fp": "Q4",
@@ -23920,8 +23869,8 @@
       "ttm": true,
       "h3": true,
       "h5": true,
-      "h10": false,
-      "latestAnnualYear": 2025,
+      "h10": true,
+      "latestAnnualYear": 2026,
       "latestQuarter": {
         "fy": 2026,
         "fp": "Q4",
@@ -24243,8 +24192,8 @@
       "ttm": true,
       "h3": true,
       "h5": true,
-      "h10": false,
-      "latestAnnualYear": 2024,
+      "h10": true,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2025,
         "fp": "Q4",
@@ -24618,7 +24567,7 @@
       "h3": true,
       "h5": true,
       "h10": true,
-      "latestAnnualYear": 2024,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2025,
         "fp": "Q4",
@@ -24685,8 +24634,8 @@
       "ttm": true,
       "h3": true,
       "h5": true,
-      "h10": false,
-      "latestAnnualYear": 2024,
+      "h10": true,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2025,
         "fp": "Q4",
@@ -24974,8 +24923,8 @@
       "ttm": true,
       "h3": true,
       "h5": true,
-      "h10": false,
-      "latestAnnualYear": 2024,
+      "h10": true,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2025,
         "fp": "Q4",
@@ -25406,23 +25355,6 @@
         "fp": "Q3",
         "end": "2026-09-30",
         "filed": "2026-11-06"
-      }
-    },
-    "HZO": {
-      "cik": "0001057060",
-      "file": "consumer/CIK0001057060.json",
-      "annualYears": 13,
-      "quarterly": 8,
-      "ttm": true,
-      "h3": true,
-      "h5": true,
-      "h10": true,
-      "latestAnnualYear": 2026,
-      "latestQuarter": {
-        "fy": 2026,
-        "fp": "Q4",
-        "end": "2026-09-30",
-        "filed": "2026-11-16"
       }
     },
     "CSGP": {
@@ -26028,8 +25960,8 @@
       "ttm": true,
       "h3": true,
       "h5": true,
-      "h10": false,
-      "latestAnnualYear": 2025,
+      "h10": true,
+      "latestAnnualYear": 2026,
       "latestQuarter": {
         "fy": 2026,
         "fp": "Q4",
@@ -26487,8 +26419,8 @@
       "ttm": true,
       "h3": true,
       "h5": true,
-      "h10": false,
-      "latestAnnualYear": 2024,
+      "h10": true,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2025,
         "fp": "Q4",
@@ -26691,8 +26623,8 @@
       "ttm": true,
       "h3": true,
       "h5": true,
-      "h10": false,
-      "latestAnnualYear": 2024,
+      "h10": true,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2025,
         "fp": "Q4",
@@ -27388,8 +27320,8 @@
       "ttm": true,
       "h3": true,
       "h5": true,
-      "h10": false,
-      "latestAnnualYear": 2024,
+      "h10": true,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2025,
         "fp": "Q4",
@@ -27558,8 +27490,8 @@
       "ttm": true,
       "h3": true,
       "h5": true,
-      "h10": false,
-      "latestAnnualYear": 2025,
+      "h10": true,
+      "latestAnnualYear": 2026,
       "latestQuarter": {
         "fy": 2026,
         "fp": "Q4",
@@ -27593,7 +27525,7 @@
       "h3": true,
       "h5": true,
       "h10": true,
-      "latestAnnualYear": 2025,
+      "latestAnnualYear": 2026,
       "latestQuarter": {
         "fy": 2026,
         "fp": "Q4",
@@ -27609,8 +27541,8 @@
       "ttm": true,
       "h3": true,
       "h5": true,
-      "h10": false,
-      "latestAnnualYear": 2024,
+      "h10": true,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2025,
         "fp": "Q4",
@@ -27661,7 +27593,7 @@
       "h3": false,
       "h5": false,
       "h10": false,
-      "latestAnnualYear": null,
+      "latestAnnualYear": 2026,
       "latestQuarter": {
         "fy": 2026,
         "fp": "Q4",
@@ -28731,8 +28663,8 @@
       "ttm": true,
       "h3": true,
       "h5": true,
-      "h10": false,
-      "latestAnnualYear": 2024,
+      "h10": true,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2025,
         "fp": "Q4",
@@ -28748,8 +28680,8 @@
       "ttm": true,
       "h3": true,
       "h5": true,
-      "h10": false,
-      "latestAnnualYear": 2024,
+      "h10": true,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2025,
         "fp": "Q4",
@@ -28969,8 +28901,8 @@
       "ttm": true,
       "h3": true,
       "h5": true,
-      "h10": false,
-      "latestAnnualYear": 2024,
+      "h10": true,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2025,
         "fp": "Q4",
@@ -29037,8 +28969,8 @@
       "ttm": true,
       "h3": true,
       "h5": true,
-      "h10": false,
-      "latestAnnualYear": 2025,
+      "h10": true,
+      "latestAnnualYear": 2026,
       "latestQuarter": {
         "fy": 2026,
         "fp": "Q4",
@@ -29288,12 +29220,12 @@
       "cik": "0001129137",
       "file": "consumer/CIK0001129137.json",
       "annualYears": 12,
-      "quarterly": 3,
+      "quarterly": 4,
       "ttm": true,
       "h3": true,
       "h5": true,
-      "h10": false,
-      "latestAnnualYear": 2024,
+      "h10": true,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2025,
         "fp": "Q4",
@@ -29632,8 +29564,8 @@
       "ttm": true,
       "h3": true,
       "h5": true,
-      "h10": false,
-      "latestAnnualYear": 2025,
+      "h10": true,
+      "latestAnnualYear": 2026,
       "latestQuarter": {
         "fy": 2026,
         "fp": "Q4",
@@ -30491,23 +30423,6 @@
         "filed": "2026-11-04"
       }
     },
-    "LAB": {
-      "cik": "0001162194",
-      "file": "consumer/CIK0001162194.json",
-      "annualYears": 13,
-      "quarterly": 8,
-      "ttm": true,
-      "h3": true,
-      "h5": true,
-      "h10": true,
-      "latestAnnualYear": 2025,
-      "latestQuarter": {
-        "fy": 2026,
-        "fp": "Q3",
-        "end": "2026-09-30",
-        "filed": "2026-11-03"
-      }
-    },
     "PROP": {
       "cik": "0001162896",
       "file": "consumer/CIK0001162896.json",
@@ -30873,8 +30788,8 @@
       "ttm": true,
       "h3": true,
       "h5": true,
-      "h10": false,
-      "latestAnnualYear": 2024,
+      "h10": true,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2025,
         "fp": "Q4",
@@ -31806,10 +31721,10 @@
       "annualYears": 12,
       "quarterly": 4,
       "ttm": true,
-      "h3": false,
-      "h5": true,
-      "h10": false,
-      "latestAnnualYear": 2024,
+      "h3": true,
+      "h5": false,
+      "h10": true,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2025,
         "fp": "Q4",
@@ -33474,8 +33389,8 @@
       "ttm": true,
       "h3": true,
       "h5": true,
-      "h10": false,
-      "latestAnnualYear": 2024,
+      "h10": true,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2025,
         "fp": "Q4",
@@ -34104,7 +34019,7 @@
       "h3": true,
       "h5": true,
       "h10": true,
-      "latestAnnualYear": 2024,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2025,
         "fp": "Q4",
@@ -34124,9 +34039,9 @@
       "latestAnnualYear": null,
       "latestQuarter": {
         "fy": 2026,
-        "fp": "Q3",
-        "end": "2026-06-30",
-        "filed": "2026-08-28"
+        "fp": "Q4",
+        "end": "2026-09-30",
+        "filed": "2026-12-29"
       }
     },
     "EYPT": {
@@ -35718,8 +35633,8 @@
       "ttm": true,
       "h3": true,
       "h5": true,
-      "h10": false,
-      "latestAnnualYear": 2025,
+      "h10": true,
+      "latestAnnualYear": 2026,
       "latestQuarter": {
         "fy": 2026,
         "fp": "Q4",
@@ -37316,8 +37231,8 @@
       "ttm": true,
       "h3": false,
       "h5": false,
-      "h10": false,
-      "latestAnnualYear": 2017,
+      "h10": true,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2025,
         "fp": "Q4",
@@ -39765,12 +39680,12 @@
       "h3": true,
       "h5": true,
       "h10": false,
-      "latestAnnualYear": 2024,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2025,
         "fp": "Q4",
         "end": "2025-12-31",
-        "filed": "2026-10-15"
+        "filed": "2026-04-10"
       }
     },
     "TNXP": {
@@ -40071,12 +39986,12 @@
       "h3": true,
       "h5": true,
       "h10": true,
-      "latestAnnualYear": 2025,
+      "latestAnnualYear": 2026,
       "latestQuarter": {
         "fy": 2026,
-        "fp": "Q3",
-        "end": "2026-06-30",
-        "filed": "2026-08-14"
+        "fp": "Q4",
+        "end": "2026-09-30",
+        "filed": "2026-12-29"
       }
     },
     "MG": {
@@ -40337,18 +40252,18 @@
     "AXICY": {
       "cik": "0001439124",
       "file": "consumer/CIK0001439124.json",
-      "annualYears": 11,
+      "annualYears": 12,
       "quarterly": 4,
       "ttm": true,
       "h3": true,
       "h5": true,
-      "h10": false,
-      "latestAnnualYear": 2024,
+      "h10": true,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
-        "fy": 2024,
+        "fy": 2025,
         "fp": "Q4",
-        "end": "2024-12-31",
-        "filed": "2025-04-17"
+        "end": "2025-12-31",
+        "filed": "2026-04-24"
       }
     },
     "AGIO": {
@@ -40580,8 +40495,8 @@
       "ttm": true,
       "h3": true,
       "h5": true,
-      "h10": false,
-      "latestAnnualYear": 2024,
+      "h10": true,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2025,
         "fp": "Q4",
@@ -42921,8 +42836,8 @@
       "ttm": true,
       "h3": true,
       "h5": true,
-      "h10": false,
-      "latestAnnualYear": 2024,
+      "h10": true,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2025,
         "fp": "Q4",
@@ -43296,7 +43211,7 @@
       "h3": true,
       "h5": true,
       "h10": false,
-      "latestAnnualYear": 2024,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2025,
         "fp": "Q4",
@@ -43455,23 +43370,6 @@
         "fp": "Q3",
         "end": "2026-09-30",
         "filed": "2026-11-12"
-      }
-    },
-    "GCTK": {
-      "cik": "0001506983",
-      "file": "consumer/CIK0001506983.json",
-      "annualYears": 13,
-      "quarterly": 8,
-      "ttm": true,
-      "h3": true,
-      "h5": true,
-      "h10": false,
-      "latestAnnualYear": 2019,
-      "latestQuarter": {
-        "fy": 2026,
-        "fp": "Q2",
-        "end": "2026-06-30",
-        "filed": "2026-08-14"
       }
     },
     "FND": {
@@ -44732,23 +44630,6 @@
         "filed": "2026-11-16"
       }
     },
-    "PSNL": {
-      "cik": "0001527753",
-      "file": "consumer/CIK0001527753.json",
-      "annualYears": 11,
-      "quarterly": 8,
-      "ttm": true,
-      "h3": true,
-      "h5": true,
-      "h10": false,
-      "latestAnnualYear": 2025,
-      "latestQuarter": {
-        "fy": 2026,
-        "fp": "Q3",
-        "end": "2026-09-30",
-        "filed": "2026-11-04"
-      }
-    },
     "CD": {
       "cik": "0001527762",
       "file": "consumer/CIK0001527762.json",
@@ -45138,23 +45019,6 @@
         "fp": "Q3",
         "end": "2026-09-30",
         "filed": "2026-11-05"
-      }
-    },
-    "BEP": {
-      "cik": "0001533232",
-      "file": "consumer/CIK0001533232.json",
-      "annualYears": 12,
-      "quarterly": 4,
-      "ttm": true,
-      "h3": true,
-      "h5": true,
-      "h10": true,
-      "latestAnnualYear": 2025,
-      "latestQuarter": {
-        "fy": 2025,
-        "fp": "Q4",
-        "end": "2025-12-31",
-        "filed": "2026-02-27"
       }
     },
     "XRN": {
@@ -45845,8 +45709,8 @@
       "ttm": true,
       "h3": true,
       "h5": true,
-      "h10": false,
-      "latestAnnualYear": 2024,
+      "h10": true,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2025,
         "fp": "Q4",
@@ -46270,8 +46134,8 @@
       "ttm": true,
       "h3": true,
       "h5": true,
-      "h10": false,
-      "latestAnnualYear": 2024,
+      "h10": true,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2025,
         "fp": "Q4",
@@ -47308,7 +47172,7 @@
       "h3": true,
       "h5": true,
       "h10": false,
-      "latestAnnualYear": 2024,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2025,
         "fp": "Q4",
@@ -47982,13 +47846,13 @@
     "GP": {
       "cik": "0001584547",
       "file": "consumer/CIK0001584547.json",
-      "annualYears": 9,
+      "annualYears": 10,
       "quarterly": 4,
       "ttm": true,
       "h3": true,
       "h5": true,
       "h10": false,
-      "latestAnnualYear": 2024,
+      "latestAnnualYear": 2026,
       "latestQuarter": {
         "fy": 2026,
         "fp": "Q4",
@@ -49330,8 +49194,8 @@
       "ttm": true,
       "h3": true,
       "h5": true,
-      "h10": false,
-      "latestAnnualYear": 2024,
+      "h10": true,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2025,
         "fp": "Q4",
@@ -49770,10 +49634,10 @@
       "annualYears": 12,
       "quarterly": 4,
       "ttm": true,
-      "h3": false,
+      "h3": true,
       "h5": false,
       "h10": false,
-      "latestAnnualYear": 2024,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2025,
         "fp": "Q4",
@@ -52560,8 +52424,8 @@
       "ttm": true,
       "h3": true,
       "h5": true,
-      "h10": false,
-      "latestAnnualYear": 2024,
+      "h10": true,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2025,
         "fp": "Q4",
@@ -52798,8 +52662,8 @@
       "ttm": true,
       "h3": true,
       "h5": true,
-      "h10": false,
-      "latestAnnualYear": 2025,
+      "h10": true,
+      "latestAnnualYear": 2026,
       "latestQuarter": {
         "fy": 2026,
         "fp": "Q4",
@@ -54137,12 +54001,12 @@
       "cik": "0001682241",
       "file": "consumer/CIK0001682241.json",
       "annualYears": 12,
-      "quarterly": 3,
+      "quarterly": 4,
       "ttm": true,
       "h3": true,
       "h5": true,
-      "h10": false,
-      "latestAnnualYear": 2025,
+      "h10": true,
+      "latestAnnualYear": 2026,
       "latestQuarter": {
         "fy": 2026,
         "fp": "Q4",
@@ -55021,12 +54885,12 @@
       "cik": "0001697818",
       "file": "consumer/CIK0001697818.json",
       "annualYears": 12,
-      "quarterly": 4,
+      "quarterly": 5,
       "ttm": true,
       "h3": true,
       "h5": true,
-      "h10": false,
-      "latestAnnualYear": 2024,
+      "h10": true,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2025,
         "fp": "Q4",
@@ -56113,8 +55977,8 @@
       "ttm": true,
       "h3": true,
       "h5": true,
-      "h10": false,
-      "latestAnnualYear": 2024,
+      "h10": true,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2025,
         "fp": "Q4",
@@ -56483,12 +56347,12 @@
       "cik": "0001717161",
       "file": "consumer/CIK0001717161.json",
       "annualYears": 12,
-      "quarterly": 3,
+      "quarterly": 4,
       "ttm": true,
       "h3": true,
       "h5": true,
-      "h10": false,
-      "latestAnnualYear": 2024,
+      "h10": true,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2025,
         "fp": "Q4",
@@ -58234,12 +58098,12 @@
       "cik": "0001744676",
       "file": "consumer/CIK0001744676.json",
       "annualYears": 11,
-      "quarterly": 3,
+      "quarterly": 4,
       "ttm": true,
       "h3": true,
       "h5": true,
       "h10": false,
-      "latestAnnualYear": 2024,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2025,
         "fp": "Q4",
@@ -58919,7 +58783,7 @@
       "h3": true,
       "h5": true,
       "h10": false,
-      "latestAnnualYear": 2024,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2025,
         "fp": "Q4",
@@ -59111,7 +58975,7 @@
         "fy": 2025,
         "fp": "Q4",
         "end": "2025-12-31",
-        "filed": "2026-04-23"
+        "filed": "2026-12-31"
       }
     },
     "TW": {
@@ -59491,18 +59355,18 @@
     "VIST": {
       "cik": "0001762506",
       "file": "consumer/CIK0001762506.json",
-      "annualYears": 9,
+      "annualYears": 10,
       "quarterly": 4,
       "ttm": true,
       "h3": true,
       "h5": true,
       "h10": false,
-      "latestAnnualYear": 2024,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
-        "fy": 2024,
+        "fy": 2025,
         "fp": "Q4",
-        "end": "2024-12-31",
-        "filed": "2025-04-09"
+        "end": "2025-12-31",
+        "filed": "2026-04-28"
       }
     },
     "LTRN": {
@@ -60148,7 +60012,7 @@
         "fy": 2025,
         "fp": "Q4",
         "end": "2025-12-31",
-        "filed": "2026-03-10"
+        "filed": "2026-07-30"
       }
     },
     "CHPT": {
@@ -60772,7 +60636,7 @@
       "h3": true,
       "h5": true,
       "h10": false,
-      "latestAnnualYear": 2024,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2025,
         "fp": "Q4",
@@ -60940,9 +60804,9 @@
       "quarterly": 4,
       "ttm": true,
       "h3": true,
-      "h5": true,
+      "h5": false,
       "h10": false,
-      "latestAnnualYear": 2024,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2025,
         "fp": "Q4",
@@ -61894,7 +61758,7 @@
       "h3": true,
       "h5": true,
       "h10": false,
-      "latestAnnualYear": 2024,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2025,
         "fp": "Q4",
@@ -63234,15 +63098,15 @@
       "annualYears": 8,
       "quarterly": 5,
       "ttm": true,
-      "h3": true,
-      "h5": false,
+      "h3": false,
+      "h5": true,
       "h10": false,
-      "latestAnnualYear": 2024,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2025,
         "fp": "Q4",
         "end": "2025-12-31",
-        "filed": "2026-10-06"
+        "filed": "2026-05-07"
       }
     },
     "GCMG": {
@@ -63962,18 +63826,18 @@
     "PAX": {
       "cik": "0001825570",
       "file": "consumer/CIK0001825570.json",
-      "annualYears": 8,
+      "annualYears": 9,
       "quarterly": 4,
       "ttm": true,
       "h3": true,
       "h5": true,
       "h10": false,
-      "latestAnnualYear": 2024,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
-        "fy": 2024,
+        "fy": 2025,
         "fp": "Q4",
-        "end": "2024-12-31",
-        "filed": "2025-05-15"
+        "end": "2025-12-31",
+        "filed": "2026-04-30"
       }
     },
     "RAYA": {
@@ -64211,7 +64075,7 @@
         "fy": 2025,
         "fp": "Q4",
         "end": "2025-12-31",
-        "filed": "2026-04-02"
+        "filed": "2026-04-13"
       }
     },
     "ENVX": {
@@ -64614,7 +64478,7 @@
       "h3": true,
       "h5": true,
       "h10": false,
-      "latestAnnualYear": 2025,
+      "latestAnnualYear": 2026,
       "latestQuarter": {
         "fy": 2026,
         "fp": "Q4",
@@ -65190,9 +65054,9 @@
       "quarterly": 4,
       "ttm": true,
       "h3": true,
-      "h5": false,
+      "h5": true,
       "h10": false,
-      "latestAnnualYear": 2024,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2025,
         "fp": "Q4",
@@ -65583,7 +65447,7 @@
       "h3": true,
       "h5": false,
       "h10": false,
-      "latestAnnualYear": 2024,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2026,
         "fp": "Q4",
@@ -65887,9 +65751,9 @@
       "quarterly": 4,
       "ttm": true,
       "h3": true,
-      "h5": true,
+      "h5": false,
       "h10": false,
-      "latestAnnualYear": 2024,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2026,
         "fp": "Q4",
@@ -66057,9 +65921,9 @@
       "quarterly": 4,
       "ttm": true,
       "h3": true,
-      "h5": false,
+      "h5": true,
       "h10": false,
-      "latestAnnualYear": 2024,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2025,
         "fp": "Q4",
@@ -66648,13 +66512,13 @@
     "AAPG": {
       "cik": "0002023311",
       "file": "consumer/CIK0002023311.json",
-      "annualYears": 5,
+      "annualYears": 6,
       "quarterly": 3,
       "ttm": true,
-      "h3": false,
+      "h3": true,
       "h5": false,
       "h10": false,
-      "latestAnnualYear": 2024,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2026,
         "fp": "Q1",
@@ -68209,6 +68073,23 @@
         "filed": "2026-11-16"
       }
     },
+    "EIGQ": {
+      "cik": "0002085659",
+      "file": "consumer/CIK0002085659.json",
+      "annualYears": 2,
+      "quarterly": 5,
+      "ttm": true,
+      "h3": false,
+      "h5": false,
+      "h10": false,
+      "latestAnnualYear": null,
+      "latestQuarter": {
+        "fy": 2026,
+        "fp": "Q3",
+        "end": "2026-09-30",
+        "filed": "2026-11-16"
+      }
+    },
     "SVAQ": {
       "cik": "0002085659",
       "file": "consumer/CIK0002085659.json",
@@ -68539,9 +68420,9 @@
       "quarterly": 5,
       "ttm": true,
       "h3": true,
-      "h5": false,
+      "h5": true,
       "h10": false,
-      "latestAnnualYear": 2024,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2025,
         "fp": "Q4",
@@ -68836,23 +68717,6 @@
         "fp": "Q3",
         "end": "2026-09-30",
         "filed": "2026-11-10"
-      }
-    },
-    "AMSS": {
-      "cik": "0001851491",
-      "file": "consumer/CIK0001851491.json",
-      "annualYears": 3,
-      "quarterly": 6,
-      "ttm": true,
-      "h3": false,
-      "h5": false,
-      "h10": false,
-      "latestAnnualYear": null,
-      "latestQuarter": {
-        "fy": 2027,
-        "fp": "Q3",
-        "end": "2026-09-30",
-        "filed": "2026-11-20"
       }
     },
     "MSS": {
@@ -69833,7 +69697,7 @@
       "h3": true,
       "h5": true,
       "h10": false,
-      "latestAnnualYear": 2024,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2025,
         "fp": "Q4",
@@ -71754,7 +71618,7 @@
       "h3": true,
       "h5": true,
       "h10": false,
-      "latestAnnualYear": 2025,
+      "latestAnnualYear": 2026,
       "latestQuarter": {
         "fy": 2026,
         "fp": "Q4",
@@ -71816,7 +71680,7 @@
     "XRTX": {
       "cik": "0001729214",
       "file": "consumer/CIK0001729214.json",
-      "annualYears": 7,
+      "annualYears": 4,
       "quarterly": 4,
       "ttm": true,
       "h3": false,
@@ -71824,10 +71688,10 @@
       "h10": false,
       "latestAnnualYear": null,
       "latestQuarter": {
-        "fy": 2025,
+        "fy": 2021,
         "fp": "Q4",
-        "end": "2025-12-31",
-        "filed": "2026-03-20"
+        "end": "2021-12-31",
+        "filed": "2022-05-03"
       }
     },
     "BXSL": {
@@ -72075,9 +71939,9 @@
       "quarterly": 4,
       "ttm": true,
       "h3": true,
-      "h5": false,
+      "h5": true,
       "h10": false,
-      "latestAnnualYear": 2025,
+      "latestAnnualYear": 2026,
       "latestQuarter": {
         "fy": 2026,
         "fp": "Q4",
@@ -72252,7 +72116,7 @@
         "fy": 2025,
         "fp": "Q4",
         "end": "2025-06-30",
-        "filed": "2025-11-10"
+        "filed": "2026-05-04"
       }
     },
     "MPLT": {
@@ -73006,18 +72870,18 @@
     "HKD": {
       "cik": "0001809691",
       "file": "consumer/CIK0001809691.json",
-      "annualYears": 7,
-      "quarterly": 4,
+      "annualYears": 8,
+      "quarterly": 5,
       "ttm": true,
       "h3": true,
       "h5": true,
       "h10": false,
       "latestAnnualYear": 2025,
       "latestQuarter": {
-        "fy": 2025,
-        "fp": "Q4",
-        "end": "2025-10-31",
-        "filed": "2026-02-27"
+        "fy": 2026,
+        "fp": "Q1",
+        "end": "2025-12-31",
+        "filed": "2026-12-31"
       }
     },
     "EDBL": {
@@ -73177,12 +73041,12 @@
       "cik": "0001815779",
       "file": "consumer/CIK0001815779.json",
       "annualYears": 5,
-      "quarterly": 3,
+      "quarterly": 4,
       "ttm": true,
-      "h3": false,
+      "h3": true,
       "h5": false,
       "h10": false,
-      "latestAnnualYear": 2024,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2025,
         "fp": "Q4",
@@ -73194,17 +73058,17 @@
       "cik": "0001815846",
       "file": "consumer/CIK0001815846.json",
       "annualYears": 8,
-      "quarterly": 4,
+      "quarterly": 5,
       "ttm": true,
       "h3": true,
       "h5": true,
       "h10": false,
-      "latestAnnualYear": 2024,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2025,
         "fp": "Q4",
         "end": "2025-12-31",
-        "filed": "2026-06-29"
+        "filed": "2026-04-24"
       }
     },
     "JANX": {
@@ -73454,7 +73318,7 @@
       "h3": true,
       "h5": true,
       "h10": false,
-      "latestAnnualYear": 2025,
+      "latestAnnualYear": 2026,
       "latestQuarter": {
         "fy": 2026,
         "fp": "Q4",
@@ -73669,7 +73533,7 @@
     "HELP": {
       "cik": "0001833141",
       "file": "consumer/CIK0001833141.json",
-      "annualYears": 7,
+      "annualYears": 6,
       "quarterly": 4,
       "ttm": true,
       "h3": false,
@@ -73677,10 +73541,10 @@
       "h10": false,
       "latestAnnualYear": 2022,
       "latestQuarter": {
-        "fy": 2026,
+        "fy": 2025,
         "fp": "Q4",
-        "end": "2026-03-31",
-        "filed": "2026-06-29"
+        "end": "2025-03-31",
+        "filed": "2025-07-01"
       }
     },
     "MDAI": {
@@ -74264,14 +74128,19 @@
     "PICS": {
       "cik": "0001841644",
       "file": "consumer/CIK0001841644.json",
-      "annualYears": 0,
-      "quarterly": 0,
-      "ttm": false,
+      "annualYears": 4,
+      "quarterly": 4,
+      "ttm": true,
       "h3": false,
       "h5": false,
       "h10": false,
-      "latestAnnualYear": null,
-      "latestQuarter": null
+      "latestAnnualYear": 2025,
+      "latestQuarter": {
+        "fy": 2025,
+        "fp": "Q4",
+        "end": "2025-12-31",
+        "filed": "2026-04-30"
+      }
     },
     "APA": {
       "cik": "0001841666",
@@ -74940,12 +74809,12 @@
       "cik": "0001850235",
       "file": "consumer/CIK0001850235.json",
       "annualYears": 8,
-      "quarterly": 3,
+      "quarterly": 4,
       "ttm": true,
       "h3": true,
       "h5": true,
       "h10": false,
-      "latestAnnualYear": 2024,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2025,
         "fp": "Q4",
@@ -75569,12 +75438,12 @@
       "cik": "0001857030",
       "file": "consumer/CIK0001857030.json",
       "annualYears": 9,
-      "quarterly": 3,
+      "quarterly": 4,
       "ttm": true,
       "h3": true,
       "h5": true,
       "h10": false,
-      "latestAnnualYear": 2024,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2025,
         "fp": "Q4",
@@ -76305,7 +76174,7 @@
       "h3": true,
       "h5": true,
       "h10": false,
-      "latestAnnualYear": 2024,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2025,
         "fp": "Q4",
@@ -77000,14 +76869,14 @@
       "quarterly": 4,
       "ttm": true,
       "h3": true,
-      "h5": false,
+      "h5": true,
       "h10": false,
-      "latestAnnualYear": 2024,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2025,
         "fp": "Q4",
         "end": "2025-12-31",
-        "filed": "2026-09-04"
+        "filed": "2026-04-30"
       }
     },
     "IMPP": {
@@ -77206,7 +77075,7 @@
       "h3": true,
       "h5": true,
       "h10": false,
-      "latestAnnualYear": 2024,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2025,
         "fp": "Q4",
@@ -77442,9 +77311,9 @@
       "quarterly": 4,
       "ttm": true,
       "h3": true,
-      "h5": false,
+      "h5": true,
       "h10": false,
-      "latestAnnualYear": 2025,
+      "latestAnnualYear": 2026,
       "latestQuarter": {
         "fy": 2026,
         "fp": "Q4",
@@ -77952,9 +77821,9 @@
       "quarterly": 4,
       "ttm": true,
       "h3": true,
-      "h5": false,
+      "h5": true,
       "h10": false,
-      "latestAnnualYear": 2024,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2025,
         "fp": "Q4",
@@ -78088,9 +77957,9 @@
       "quarterly": 4,
       "ttm": true,
       "h3": true,
-      "h5": false,
+      "h5": true,
       "h10": false,
-      "latestAnnualYear": 2024,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2025,
         "fp": "Q4",
@@ -78198,23 +78067,6 @@
         "fp": "Q4",
         "end": "2025-12-31",
         "filed": "2026-05-08"
-      }
-    },
-    "HUBC": {
-      "cik": "0001905660",
-      "file": "consumer/CIK0001905660.json",
-      "annualYears": 7,
-      "quarterly": 4,
-      "ttm": true,
-      "h3": true,
-      "h5": false,
-      "h10": false,
-      "latestAnnualYear": 2024,
-      "latestQuarter": {
-        "fy": 2025,
-        "fp": "Q4",
-        "end": "2025-12-31",
-        "filed": "2026-07-17"
       }
     },
     "GLXG": {
@@ -79431,9 +79283,9 @@
       "quarterly": 3,
       "ttm": true,
       "h3": true,
-      "h5": false,
+      "h5": true,
       "h10": false,
-      "latestAnnualYear": 2024,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2026,
         "fp": "Q1",
@@ -79615,12 +79467,12 @@
       "cik": "0001949257",
       "file": "consumer/CIK0001949257.json",
       "annualYears": 5,
-      "quarterly": 3,
+      "quarterly": 4,
       "ttm": true,
-      "h3": false,
+      "h3": true,
       "h5": false,
       "h10": false,
-      "latestAnnualYear": 2025,
+      "latestAnnualYear": 2026,
       "latestQuarter": {
         "fy": 2026,
         "fp": "Q4",
@@ -79666,7 +79518,7 @@
       "cik": "0001951089",
       "file": "consumer/CIK0001951089.json",
       "annualYears": 5,
-      "quarterly": 3,
+      "quarterly": 4,
       "ttm": true,
       "h3": false,
       "h5": false,
@@ -80155,23 +80007,6 @@
         "filed": "2026-05-01"
       }
     },
-    "AXG": {
-      "cik": "0001959224",
-      "file": "consumer/CIK0001959224.json",
-      "annualYears": 6,
-      "quarterly": 4,
-      "ttm": true,
-      "h3": true,
-      "h5": false,
-      "h10": false,
-      "latestAnnualYear": 2026,
-      "latestQuarter": {
-        "fy": 2026,
-        "fp": "Q4",
-        "end": "2026-03-31",
-        "filed": "2026-08-03"
-      }
-    },
     "HSHP": {
       "cik": "0001959455",
       "file": "consumer/CIK0001959455.json",
@@ -80261,12 +80096,12 @@
       "cik": "0001963439",
       "file": "consumer/CIK0001963439.json",
       "annualYears": 6,
-      "quarterly": 3,
+      "quarterly": 4,
       "ttm": true,
       "h3": true,
       "h5": false,
       "h10": false,
-      "latestAnnualYear": 2024,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2025,
         "fp": "Q4",
@@ -80821,13 +80656,13 @@
     "SYNX": {
       "cik": "0001976443",
       "file": "consumer/CIK0001976443.json",
-      "annualYears": 6,
-      "quarterly": 3,
+      "annualYears": 7,
+      "quarterly": 4,
       "ttm": true,
       "h3": true,
       "h5": false,
       "h10": false,
-      "latestAnnualYear": 2024,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2025,
         "fp": "Q4",
@@ -81026,12 +80861,12 @@
       "cik": "0001982448",
       "file": "consumer/CIK0001982448.json",
       "annualYears": 5,
-      "quarterly": 3,
+      "quarterly": 4,
       "ttm": true,
-      "h3": false,
+      "h3": true,
       "h5": false,
       "h10": false,
-      "latestAnnualYear": 2024,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2025,
         "fp": "Q4",
@@ -81145,7 +80980,7 @@
       "cik": "0001985062",
       "file": "consumer/CIK0001985062.json",
       "annualYears": 5,
-      "quarterly": 3,
+      "quarterly": 4,
       "ttm": true,
       "h3": false,
       "h5": false,
@@ -81230,12 +81065,12 @@
       "cik": "0001987240",
       "file": "consumer/CIK0001987240.json",
       "annualYears": 6,
-      "quarterly": 3,
+      "quarterly": 4,
       "ttm": true,
       "h3": true,
       "h5": false,
       "h10": false,
-      "latestAnnualYear": 2024,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2025,
         "fp": "Q4",
@@ -81281,12 +81116,12 @@
       "cik": "0001988776",
       "file": "consumer/CIK0001988776.json",
       "annualYears": 6,
-      "quarterly": 3,
+      "quarterly": 4,
       "ttm": true,
       "h3": true,
       "h5": false,
       "h10": false,
-      "latestAnnualYear": 2024,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2025,
         "fp": "Q4",
@@ -81570,12 +81405,12 @@
       "cik": "0001995306",
       "file": "consumer/CIK0001995306.json",
       "annualYears": 5,
-      "quarterly": 3,
+      "quarterly": 4,
       "ttm": true,
-      "h3": false,
+      "h3": true,
       "h5": false,
       "h10": false,
-      "latestAnnualYear": 2024,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2025,
         "fp": "Q4",
@@ -82092,12 +81927,12 @@
       "cik": "0002007702",
       "file": "consumer/CIK0002007702.json",
       "annualYears": 5,
-      "quarterly": 2,
+      "quarterly": 3,
       "ttm": true,
-      "h3": false,
+      "h3": true,
       "h5": false,
       "h10": false,
-      "latestAnnualYear": 2025,
+      "latestAnnualYear": 2026,
       "latestQuarter": {
         "fy": 2026,
         "fp": "Q4",
@@ -82194,17 +82029,17 @@
       "cik": "0002010499",
       "file": "consumer/CIK0002010499.json",
       "annualYears": 5,
-      "quarterly": 3,
+      "quarterly": 4,
       "ttm": true,
-      "h3": false,
+      "h3": true,
       "h5": false,
       "h10": false,
-      "latestAnnualYear": 2025,
+      "latestAnnualYear": 2026,
       "latestQuarter": {
         "fy": 2026,
         "fp": "Q4",
         "end": "2026-03-31",
-        "filed": "2026-11-25"
+        "filed": "2026-08-13"
       }
     },
     "FVN": {
@@ -82449,12 +82284,12 @@
       "cik": "0002013186",
       "file": "consumer/CIK0002013186.json",
       "annualYears": 5,
-      "quarterly": 3,
+      "quarterly": 4,
       "ttm": true,
-      "h3": false,
+      "h3": true,
       "h5": false,
       "h10": false,
-      "latestAnnualYear": 2024,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2025,
         "fp": "Q4",
@@ -83374,12 +83209,12 @@
       "cik": "0002027815",
       "file": "consumer/CIK0002027815.json",
       "annualYears": 5,
-      "quarterly": 3,
+      "quarterly": 4,
       "ttm": true,
-      "h3": false,
+      "h3": true,
       "h5": false,
       "h10": false,
-      "latestAnnualYear": 2025,
+      "latestAnnualYear": 2026,
       "latestQuarter": {
         "fy": 2026,
         "fp": "Q4",
@@ -84575,13 +84410,13 @@
     "THH": {
       "cik": "0002044241",
       "file": "consumer/CIK0002044241.json",
-      "annualYears": 2,
-      "quarterly": 2,
+      "annualYears": 5,
+      "quarterly": 3,
       "ttm": true,
       "h3": false,
       "h5": false,
       "h10": false,
-      "latestAnnualYear": null,
+      "latestAnnualYear": 2025,
       "latestQuarter": {
         "fy": 2026,
         "fp": "Q4",
@@ -85534,23 +85369,6 @@
         "fp": "Q3",
         "end": "2026-09-30",
         "filed": "2026-11-16"
-      }
-    },
-    "KOYN": {
-      "cik": "0002068454",
-      "file": "consumer/CIK0002068454.json",
-      "annualYears": 3,
-      "quarterly": 8,
-      "ttm": true,
-      "h3": false,
-      "h5": false,
-      "h10": false,
-      "latestAnnualYear": null,
-      "latestQuarter": {
-        "fy": 2026,
-        "fp": "Q3",
-        "end": "2026-09-30",
-        "filed": "2026-11-06"
       }
     },
     "BRCB": {
@@ -89431,6 +89249,23 @@
         "fp": "Q3",
         "end": "2026-09-30",
         "filed": "2026-11-13"
+      }
+    },
+    "SYY": {
+      "cik": "0002134688",
+      "file": "consumer/CIK0002134688.json",
+      "annualYears": 13,
+      "quarterly": 8,
+      "ttm": true,
+      "h3": true,
+      "h5": true,
+      "h10": true,
+      "latestAnnualYear": 2026,
+      "latestQuarter": {
+        "fy": 2027,
+        "fp": "Q1",
+        "end": "2026-09-26",
+        "filed": "2026-11-04"
       }
     }
   }
