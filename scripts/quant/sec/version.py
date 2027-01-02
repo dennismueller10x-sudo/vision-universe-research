@@ -164,7 +164,12 @@ NORMALIZATION_SCHEMA_VERSION = "1.0.0"
 # 1.19.0 — derived.py: ebenso nicht fuer SIC 6199 (Kreditgeber), 6211 (Broker-Haendler) und
 #          6726 (Investmentgesellschaften, BDCs); die Factbook kennt dafuer den SIC-Code (Formel 1.5.2).
 # 1.20.0 — derived.py: Banken-Nettokredite aus brutto minus Risikovorsorge, wenn netto fehlt (Formel 1.6.0).
-NORMALIZATION_LOGIC_VERSION = "1.20.0"
+# 1.21.0 — Umsatz (02.01.2027): (a) Steht derselbe Betrag in EINER Zelle derselben Meldung zweimal, um den Faktor
+#          1.000 oder 1 Mio. versetzt, und bestaetigen Bruttogewinn + Umsatzkosten einen davon, entfaellt der andere
+#          (Plexus-10-Q in Tausend, Tigo-Energy-10-K mit 103,5 Mrd.). Umgerechnet wird nichts. (b) Emittenten, deren
+#          Revenues belegt der Bruttoumsatz vor interner Verrechnung ist, behalten die Prioritaet
+#          (sec-issuer-extensions.json `not_total`: Republic Services, Hasbro).
+NORMALIZATION_LOGIC_VERSION = "1.21.0"
 
 # Bumped by quant/config/sec-metric-registry.json itself; this is the minimum the
 # code understands.
@@ -204,7 +209,7 @@ NORMALIZATION_SOURCES = (
 # sha256 over NORMALIZATION_SOURCES, recorded when the version above was last
 # bumped. Update BOTH together.
 NORMALIZATION_SOURCE_DIGEST = (
-    "b8d909dc6aa5b07ec9b0ea3e7a75e4f10c622faed1d4f23774a8d760d68d0e0a"
+    "e0f7f892a085abb9fa078acd53f91a763c15c404fd94e74c6b4ba45ecec847f6"
 )
 
 

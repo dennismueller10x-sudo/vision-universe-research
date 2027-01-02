@@ -37,6 +37,7 @@ FLAG_COVER_DATE_INSTANT = "COVER_DATE_INSTANT"
 FLAG_CONCEPT_DISAGREEMENT = "CONCEPT_DISAGREEMENT"
 FLAG_DUPLICATE_FACT = "DUPLICATE_FACT"
 FLAG_TOTAL_CONCEPT = "TOTAL_CONCEPT"
+FLAG_SCALE_ERROR = "SCALE_ERROR_REJECTED"
 
 ISSUE_UNIT_MISMATCH = "UNIT_MISMATCH"
 ISSUE_PERIOD_MISMATCH = "PERIOD_MISMATCH"
@@ -46,10 +47,37 @@ ISSUE_DUPLICATE_FACT = "DUPLICATE_FACT"
 ISSUE_CONCEPT_DISAGREEMENT = "CONCEPT_DISAGREEMENT"
 ISSUE_UNPLACEABLE_PERIOD = "UNPLACEABLE_PERIOD"
 ISSUE_FUTURE_PERIOD_END = "FUTURE_PERIOD_END"
+ISSUE_SCALE_ERROR = "SCALE_ERROR"
 
 # Two concepts mapped to the same metric and period that differ by more than
 # this relative amount are reported; the higher-priority concept still wins.
 CONCEPT_DISAGREEMENT_TOLERANCE = 0.005
+
+# A filer's tagging slip: the same amount tagged once in dollars and once in
+# thousands or millions (Plexus 10-Q 2026: 1,304,778 next to 1,304,778,000).
+SCALE_FACTORS = (1e3, 1e6)
+
+
+def reject_scale_errors(entries, confirmation):
+    """(kept, rejected) of [(priority, fact)] for one metric, period and filing.
+
+    A value is rejected only when a second concept of the SAME cell reports the
+    same amount a thousand or a million times larger or smaller AND an
+    independent sum of that filing (gross profit + cost of revenue) confirms the
+    second one. Without that confirmation nothing changes; nothing is rescaled.
+    """
+    def near(a, b):
+        return b != 0 and abs(a / b - 1) <= CONCEPT_DISAGREEMENT_TOLERANCE
+
+    if not confirmation or len(entries) < 2:
+        return entries, []
+    confirmed = [fact.value for _, fact in entries if near(fact.value, confirmation)]
+    if not confirmed:
+        return entries, []
+    rejected = [(priority, fact) for priority, fact in entries
+                if any(near(fact.value * factor, value) or near(fact.value / factor, value)
+                       for factor in SCALE_FACTORS for value in confirmed)]
+    return [entry for entry in entries if entry not in rejected], rejected
 
 
 def period_end_for_cover_date(cover_date, observed_ends):
@@ -254,8 +282,19 @@ def normalize_company(cik, raw_facts, registry, profile=None, filing_metadata=No
 
     for (metric_name, fiscal_year, fiscal_period, accession), entries in candidates.items():
         entries.sort(key=lambda item: item[0])
-        best_priority, fact = entries[0]
         flags = []
+        if metric_name == "revenue":
+            parts = [min(candidates.get((part, fiscal_year, fiscal_period, accession)) or [(0, None)],
+                         key=lambda item: item[0])[1] for part in ("gross_profit", "cost_of_revenue")]
+            confirmation = sum(part.value for part in parts) if all(parts) else None
+            entries, rejected = reject_scale_errors(entries, confirmation)
+            for _, wrong in rejected:
+                flags = [FLAG_SCALE_ERROR]
+                issues.append(_issue(ISSUE_SCALE_ERROR, wrong,
+                                     "off by a factor of a thousand or a million; another concept of the same "
+                                     "filing and gross profit + cost of revenue agree on the amount",
+                                     metric=metric_name))
+        best_priority, fact = entries[0]
 
         # A higher-priority concept can be only a COMPONENT of the metric: for
         # revenue, RevenueFromContractWithCustomer* covers ASC 606 revenue only,
@@ -264,8 +303,9 @@ def normalize_company(cik, raw_facts, registry, profile=None, filing_metadata=No
         # the total for the same cell and it is LARGER, the total is the
         # metric. A smaller or equal total leaves the priority untouched -- it
         # is evidently not the total. Nothing is added up.
-        definition = registry.get(metric_name)
-        totals = getattr(definition, "total_concepts", None)
+        # An issuer whose total concept is refuted (gross revenue before
+        # intercompany elimination) keeps the priority: sec-issuer-extensions.json.
+        totals = registry.total_concepts_for(metric_name, cik)
         if totals and f"{fact.taxonomy}:{fact.concept}" not in totals:
             larger = [other for _, other in entries[1:]
                       if f"{other.taxonomy}:{other.concept}" in totals

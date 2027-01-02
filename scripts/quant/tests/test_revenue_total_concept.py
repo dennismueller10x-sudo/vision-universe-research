@@ -38,8 +38,8 @@ class RevenueTotalConceptTest(unittest.TestCase):
     def setUpClass(cls):
         cls.registry = MetricRegistry.load()
 
-    def revenue(self, payload, industry=None):
-        bundle = consumer.build_consumer_bundle(2000000055, payload, self.registry, as_of="2026-10-25",
+    def revenue(self, payload, industry=None, cik=2000000055):
+        bundle = consumer.build_consumer_bundle(cik, payload, self.registry, as_of="2026-10-25",
                                                 tickers=["REVT"], security_ids=["ref_REVT"], name="Revenue Test",
                                                 fiscal_year_end_hint="1231", industry=industry)
         return [R(r) for r in bundle["quarterly"].get("revenue", [])]
@@ -58,6 +58,38 @@ class RevenueTotalConceptTest(unittest.TestCase):
         rows = self.revenue(filer(2000000055, [("us-gaap", "RevenueFromContractWithCustomerExcludingAssessedTax", 500.0),
                                                ("us-gaap", "Revenues", 500.0)]))
         self.assertEqual([r["v"] for r in rows], [500.0, 500.0, 500.0])
+
+    EXCL = "RevenueFromContractWithCustomerExcludingAssessedTax"
+    INCL = "RevenueFromContractWithCustomerIncludingAssessedTax"
+
+    def test_an_amount_tagged_in_thousands_loses_to_the_confirmed_one(self):
+        # Plexus 10-Q Q3 2026: the same revenue tagged once in dollars and once
+        # in thousands; gross profit + cost of revenue confirm the dollars.
+        rows = self.revenue(filer(2000000055, [("us-gaap", self.EXCL, 1304778.0), ("us-gaap", self.INCL, 1304778000.0),
+                                               ("us-gaap", "GrossProfit", 131379000.0),
+                                               ("us-gaap", "CostOfGoodsAndServicesSold", 1173399000.0)]))
+        self.assertEqual([r["v"] for r in rows], [1304778000.0] * 3)
+
+    def test_an_amount_a_thousand_times_too_large_loses_to_the_confirmed_one(self):
+        # Tigo Energy 10-K 2025: 103.5 bn next to 103.5 m.
+        rows = self.revenue(filer(2000000055, [("us-gaap", self.EXCL, 103536000000.0), ("us-gaap", "Revenues", 103536000.0),
+                                               ("us-gaap", "GrossProfit", 44351000.0), ("us-gaap", "CostOfRevenue", 59185000.0)]))
+        self.assertEqual([r["v"] for r in rows], [103536000.0] * 3)
+
+    def test_a_scale_gap_without_confirmation_changes_nothing(self):
+        for extra in ([], [("us-gaap", "GrossProfit", 5.0), ("us-gaap", "CostOfRevenue", 7.0)]):
+            rows = self.revenue(filer(2000000055, [("us-gaap", self.EXCL, 1000.0), ("us-gaap", self.INCL, 1000000.0), *extra]))
+            self.assertEqual([r["v"] for r in rows], [1000.0] * 3)
+
+    def test_gross_revenue_before_intercompany_elimination_is_not_the_total(self):
+        # Republic Services: Revenues 5,205 m is gross, the income statement shows 4,559 m.
+        facts = [("us-gaap", self.EXCL, 4559.0), ("us-gaap", "Revenues", 5205.0)]
+        for cik in (1060391, 46080):
+            self.assertEqual([r["v"] for r in self.revenue(filer(cik, facts), cik=cik)], [4559.0] * 3)
+        # Only with its own record: every other issuer keeps the larger total,
+        # and Revenues stays the fallback where nothing else is reported.
+        self.assertEqual([r["v"] for r in self.revenue(filer(2000000055, facts))], [5205.0] * 3)
+        self.assertEqual([r["v"] for r in self.revenue(filer(1060391, facts[1:]), cik=1060391)], [5205.0] * 3)
 
     def test_components_are_never_added_up(self):
         rows = self.revenue(filer(2000000055, [("us-gaap", "RevenueFromContractWithCustomerExcludingAssessedTax", 300.0),
