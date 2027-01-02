@@ -2,32 +2,32 @@
   "note": "Drei Ebenen, drei Nenner. Sie duerfen NICHT addiert werden - die erste zaehlt aufgeloeste Werte, die zweite rohe XBRL-Fakten, die dritte Titel.",
   "values": {
     "denominator": {
-      "RESOLVED_VALUES": 1904631,
-      "ISSUERS_WITH_VALUES": 5351
+      "RESOLVED_VALUES": 1904717,
+      "ISSUERS_WITH_VALUES": 5356
     },
     "byState": {
-      "VALID": 1733357,
-      "WARNING": 171274
+      "VALID": 1733440,
+      "WARNING": 171277
     },
     "note": "Zustand je aufgeloestem Wert. VALID entspricht der internen Stufe HIGH, WARNING der Stufe MEDIUM."
   },
   "findings": {
     "denominator": {
-      "RAW_XBRL_FACTS_WITH_FINDING": 50465788
+      "RAW_XBRL_FACTS_WITH_FINDING": 50466612
     },
     "byState": {
-      "AMBIGUOUS": 1262991,
+      "AMBIGUOUS": 1263004,
       "RESTATED": 304270,
-      "NON_COMPARABLE": 71246,
-      "MISSING": 48809336,
+      "NON_COMPARABLE": 71253,
+      "MISSING": 48810140,
       "WARNING": 17945
     },
     "byCode": {
-      "UNKNOWN_CONCEPT": 48809336,
-      "CONCEPT_DISAGREEMENT": 1252170,
+      "UNKNOWN_CONCEPT": 48810140,
+      "CONCEPT_DISAGREEMENT": 1252183,
       "RESTATEMENT_CONFLICT": 304270,
-      "UNEXPECTED_DURATION": 55054,
-      "PERIOD_MISMATCH": 14931,
+      "UNEXPECTED_DURATION": 55060,
+      "PERIOD_MISMATCH": 14932,
       "FISCAL_PERIOD_CONFLICT": 12466,
       "FUTURE_DATA_LEAK": 7513,
       "UNPLACEABLE_PERIOD": 3308,
@@ -45,65 +45,65 @@
     },
     "byState": {
       "AVAILABLE": 4820,
-      "PARTIAL": 454,
-      "MISSING": 83,
+      "PARTIAL": 459,
+      "MISSING": 85,
       "NOT_APPLICABLE": 55,
       "REQUIRES_REVIEW": 0,
-      "UNAVAILABLE": 343
+      "UNAVAILABLE": 336
     },
     "note": "AVAILABLE = mindestens drei Jahre aufloesbare Historie. PARTIAL = Werte, aber kuerzer. MISSING = Einreichungen vorhanden, kein aufloesbarer Wert, und die Struktur muesste welche haben. NOT_APPLICABLE = die Kennzahlen existieren fuer diese Struktur nicht (SPAC, geschlossener Fonds). REQUIRES_REVIEW = nicht belastbar einzuordnen. UNAVAILABLE = kein Factbook."
   },
   "metricsByMissingRate": [
     {
       "metric": "total_debt",
-      "MISSING_COUNT": 2476,
-      "MISSING_RATE": 46.2717
+      "MISSING_COUNT": 2481,
+      "MISSING_RATE": 46.3219
     },
     {
       "metric": "revenue",
-      "MISSING_COUNT": 931,
-      "MISSING_RATE": 17.3986
+      "MISSING_COUNT": 936,
+      "MISSING_RATE": 17.4757
     },
     {
       "metric": "free_cash_flow",
-      "MISSING_COUNT": 819,
-      "MISSING_RATE": 15.3056
+      "MISSING_COUNT": 824,
+      "MISSING_RATE": 15.3846
     },
     {
       "metric": "capital_expenditures",
-      "MISSING_COUNT": 809,
-      "MISSING_RATE": 15.1187
+      "MISSING_COUNT": 814,
+      "MISSING_RATE": 15.1979
     },
     {
       "metric": "eps_diluted",
-      "MISSING_COUNT": 574,
-      "MISSING_RATE": 10.727
+      "MISSING_COUNT": 579,
+      "MISSING_RATE": 10.8103
     },
     {
       "metric": "operating_cash_flow",
-      "MISSING_COUNT": 294,
-      "MISSING_RATE": 5.4943
+      "MISSING_COUNT": 299,
+      "MISSING_RATE": 5.5825
     },
     {
       "metric": "net_income",
-      "MISSING_COUNT": 276,
-      "MISSING_RATE": 5.1579
+      "MISSING_COUNT": 281,
+      "MISSING_RATE": 5.2465
     },
     {
       "metric": "stockholders_equity",
-      "MISSING_COUNT": 77,
-      "MISSING_RATE": 1.439
+      "MISSING_COUNT": 79,
+      "MISSING_RATE": 1.475
     },
     {
       "metric": "total_assets",
-      "MISSING_COUNT": 39,
-      "MISSING_RATE": 0.7288
+      "MISSING_COUNT": 41,
+      "MISSING_RATE": 0.7655
     }
   ],
   "highestMissingRate": {
     "metric": "total_debt",
-    "MISSING_COUNT": 2476,
-    "MISSING_RATE": 46.2717
+    "MISSING_COUNT": 2481,
+    "MISSING_RATE": 46.3219
   },
   "versions": {
     "normalization_schema": "1.0.0",
@@ -116,5 +116,5 @@
       "mapping_version": "1.13.0"
     }
   },
-  "generatedAtUtc": "2027-01-02T06:21:46+00:00"
+  "generatedAtUtc": "2027-01-02T06:26:28+00:00"
 }

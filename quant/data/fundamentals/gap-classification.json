@@ -13,8 +13,8 @@
   "byCause": [
     {
       "cause": "VERY_YOUNG_LISTING",
-      "count": 397,
-      "percent": 6.8983,
+      "count": 402,
+      "percent": 6.9852,
       "recoverability": "RESOLVES_WITH_TIME",
       "examples": [
         {
@@ -89,8 +89,8 @@
     },
     {
       "cause": "SEC_DATA_PRESENT_BUT_NOT_NORMALIZED",
-      "count": 109,
-      "percent": 1.894,
+      "count": 111,
+      "percent": 1.9288,
       "recoverability": "SEC_RECOVERABLE",
       "examples": [
         {
@@ -241,22 +241,10 @@
     },
     {
       "cause": "NO_SEC_COMPANY_FACTS",
-      "count": 10,
-      "percent": 0.1738,
+      "count": 3,
+      "percent": 0.0521,
       "recoverability": "SEC_RECOVERABLE",
       "examples": [
-        {
-          "symbol": "ACCV",
-          "cik": "0002141406",
-          "form": null,
-          "securityType": "COMMON_STOCK"
-        },
-        {
-          "symbol": "ADRX",
-          "cik": "0001802369",
-          "form": null,
-          "securityType": "COMMON_STOCK"
-        },
         {
           "symbol": "ANT",
           "cik": "0002130357",
@@ -270,8 +258,8 @@
           "securityType": "COMMON_STOCK"
         },
         {
-          "symbol": "ETRA",
-          "cik": "0002088082",
+          "symbol": "FFTT",
+          "cik": "0002020228",
           "form": null,
           "securityType": "COMMON_STOCK"
         }
@@ -281,9 +269,9 @@
   "byRecoverability": {
     "SEC_RECOVERABLE": 2,
     "EXTERNAL_PROVIDER_CANDIDATE": 105,
-    "RESOLVES_WITH_TIME": 437,
+    "RESOLVES_WITH_TIME": 444,
     "BY_DESIGN": 356,
-    "REQUIRES_REVIEW": 35
+    "REQUIRES_REVIEW": 28
   },
   "mainGroups": {
     "note": "\u00a77 verlangt zwei Hauptgruppen. Das sind diese beiden - und nur sie tragen die Anbieterfrage.",
@@ -298,13 +286,13 @@
   },
   "providerDecision": "OFFEN. Die Trennung oben ist die Entscheidungsgrundlage und nicht die Entscheidung (\u00a715). Solange die groesste Gruppe SEC_RECOVERABLE heisst, waere ein zugekaufter Anbieter Geld fuer Daten, die bereits bei der SEC liegen und nur nicht gemappt sind.",
   "byRecoverabilityCoarse": {
-    "SEC_RECOVERABLE": 146,
+    "SEC_RECOVERABLE": 141,
     "EXTERNAL_PROVIDER_CANDIDATE": 66,
-    "RESOLVES_WITH_TIME": 397,
+    "RESOLVES_WITH_TIME": 402,
     "BY_DESIGN": 301,
     "REQUIRES_REVIEW": 25
   },
-  "regroupedByFineClassification": 144,
+  "regroupedByFineClassification": 139,
   "versions": {
     "normalization_schema": "1.0.0",
     "normalization_logic": "1.20.0",
@@ -325,8 +313,8 @@
       {
         "priority": "PRIORITY_1_TECHNICAL_WITHOUT_ANY_FUNDAMENTALS",
         "description": "Technisch gedeckt, aber keinerlei Fundamentaldaten",
-        "COUNT": 327,
-        "PERCENT": 5.682,
+        "COUNT": 320,
+        "PERCENT": 5.5604,
         "TOP_CAUSES": [
           {
             "cause": "SPECIAL_SECURITY_STRUCTURE",
@@ -337,12 +325,12 @@
             "count": 20
           },
           {
-            "cause": "NO_SEC_COMPANY_FACTS",
-            "count": 8
-          },
-          {
             "cause": "VERY_YOUNG_LISTING",
             "count": 2
+          },
+          {
+            "cause": "NO_SEC_COMPANY_FACTS",
+            "count": 1
           }
         ],
         "SEC_RECOVERABLE_COUNT": 0,
@@ -351,16 +339,16 @@
       {
         "priority": "PRIORITY_2_FUNDAMENTALS_WITHOUT_CORE_METRICS",
         "description": "Fundamentaldaten vorhanden, aber zentrale Kennzahlen fehlen",
-        "COUNT": 1034,
-        "PERCENT": 17.967,
+        "COUNT": 1041,
+        "PERCENT": 18.0886,
         "TOP_CAUSES": [
           {
             "cause": "VERY_YOUNG_LISTING",
-            "count": 329
+            "count": 334
           },
           {
             "cause": "SEC_DATA_PRESENT_BUT_NOT_NORMALIZED",
-            "count": 109
+            "count": 111
           },
           {
             "cause": "INSUFFICIENT_HISTORY",
@@ -381,12 +369,12 @@
       {
         "priority": "PRIORITY_3_HISTORY_TOO_SHORT",
         "description": "Fundamentaldaten vorhanden, Historie zu kurz",
-        "COUNT": 454,
-        "PERCENT": 7.8888,
+        "COUNT": 459,
+        "PERCENT": 7.9757,
         "TOP_CAUSES": [
           {
             "cause": "VERY_YOUNG_LISTING",
-            "count": 388
+            "count": 393
           },
           {
             "cause": "INSUFFICIENT_HISTORY",
@@ -399,12 +387,12 @@
       {
         "priority": "PRIORITY_4_PIT_INSUFFICIENT",
         "description": "Nicht zeitpunktgenau abfragbar",
-        "COUNT": 138,
-        "PERCENT": 2.3979,
+        "COUNT": 140,
+        "PERCENT": 2.4327,
         "TOP_CAUSES": [
           {
             "cause": "SEC_DATA_PRESENT_BUT_NOT_NORMALIZED",
-            "count": 109
+            "count": 111
           },
           {
             "cause": "FOREIGN_ISSUER",
@@ -450,5 +438,5 @@
       }
     ]
   },
-  "generatedAtUtc": "2027-01-02T06:21:46+00:00"
+  "generatedAtUtc": "2027-01-02T06:26:28+00:00"
 }

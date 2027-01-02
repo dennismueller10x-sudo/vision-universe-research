@@ -1,5 +1,5 @@
 {
-  "generatedAtUtc": "2027-01-02T06:21:45+00:00",
+  "generatedAtUtc": "2027-01-02T06:26:27+00:00",
   "versions": {
     "normalization_schema": "1.0.0",
     "normalization_logic": "1.20.0",
@@ -24,12 +24,12 @@
     "CIK_AMBIGUOUS": 0
   },
   "fundamentals": {
-    "COMPANY_FACTS_AVAILABLE": 5253,
-    "COMPANY_FACTS_UNAVAILABLE": 10,
-    "ISSUERS_INGESTED_TOTAL": 5492,
+    "COMPANY_FACTS_AVAILABLE": 5260,
+    "COMPANY_FACTS_UNAVAILABLE": 3,
+    "ISSUERS_INGESTED_TOTAL": 5499,
     "ISSUERS_INGESTED_OUTSIDE_PRODUCT_UNIVERSE": 239,
     "BY_SOURCE": {
-      "INGESTED": 5491,
+      "INGESTED": 5498,
       "DELIVERED_CANONICAL": 1
     }
   },
@@ -59,27 +59,27 @@
       "PERCENT_OF_PRODUCT_UNIVERSE": 76.1251
     },
     "total_assets": {
-      "COUNT": 5090,
-      "PERCENT_OF_PRODUCT_UNIVERSE": 88.4448
+      "COUNT": 5093,
+      "PERCENT_OF_PRODUCT_UNIVERSE": 88.497
     },
     "total_debt": {
       "COUNT": 2784,
       "PERCENT_OF_PRODUCT_UNIVERSE": 48.3753
     },
     "stockholders_equity": {
-      "COUNT": 5062,
-      "PERCENT_OF_PRODUCT_UNIVERSE": 87.9583
+      "COUNT": 5065,
+      "PERCENT_OF_PRODUCT_UNIVERSE": 88.0104
     }
   },
   "pointInTime": {
     "note": "Ein Wert ist zeitpunktgenau abfragbar, wenn er ein Veroeffentlichungsdatum UND eine Einreichung traegt. PIT_READY verlangt das fuer ALLE aufgeloesten Werte eines Emittenten - bei einem Prozent undatierbarer Werte ist ein Backtest nicht mehr vertrauenswuerdig, und man weiss nicht, welcher Wert es war.",
     "denominator": "PRODUCT_TITLES",
-    "PIT_READY_SECURITIES": 5274,
+    "PIT_READY_SECURITIES": 5279,
     "PIT_PARTIAL_SECURITIES": 0,
-    "PIT_UNAVAILABLE_SECURITIES": 481,
+    "PIT_UNAVAILABLE_SECURITIES": 476,
     "BY_ISSUER": {
-      "PIT_READY": 5351,
-      "PIT_UNAVAILABLE": 141
+      "PIT_READY": 5356,
+      "PIT_UNAVAILABLE": 143
     },
     "SURVIVORSHIP_FREE_UNIVERSE": false,
     "survivorshipNote": "SEC/EDGAR fuehrt kein Wertpapierstamm- und kein Delisting-Ereignisfeed. Ein ueberlebensfreies Universum laesst sich daraus nicht bauen; ein PASS waere eine Falschaussage ueber die Quelle."
