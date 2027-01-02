@@ -379,7 +379,7 @@
 "Wo dreht der Trend nach einem Rückgang?":"Where is the trend turning after a decline?",
 "Welche Aktien bewegen sich gerade ruhig?":"Which stocks are moving calmly right now?",
 "Zeigen Tag, Woche und Monat in dieselbe Richtung?":"Do day, week and month point in the same direction?",
-"Charts lesen":"Reading charts",
+"Charts lesen":"Learn to",
 "8 Lernpfade, 32 kurze Lektionen. Fortschritt bleibt auf diesem Gerät.":"8 learning paths, 32 short lessons. Progress stays on this device.",
 "Weiter mit":"Continue with",
 "Lektionen abgeschlossen":"lessons completed",
@@ -1491,7 +1491,7 @@
 "Was ist das?":"What is it?",
 "Warum ist das wichtig?":"Why does it matter?",
 "Typischer Fehler":"Typical mistake",
-"Gegenbeispiel":"Counterexample",
+"Gegenbeispiel":"Counter-example",
 "Lernziele":"Learning goals",
 "Begriffe vorab":"Terms first",
 "Grundlagen":"Basics",
@@ -3711,5 +3711,6 @@
 "z. B. {x}":"e.g. {x}",
 "Chart wird geladen":"Loading chart",
 "Für diesen Titel liegt kein Tagesverlauf vor.":"No daily price history is available for this stock.",
-"PRO":"PRO"
+"PRO":"PRO",
+"lernen":"read charts"
 }});

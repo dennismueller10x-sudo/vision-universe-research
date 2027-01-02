@@ -1737,5 +1737,6 @@
 "Berechnung: Verwaesserter Gewinn je Aktie, letztes Geschaeftsjahr ggü. Vorjahr (nur bei positivem Vorjahr)":"Calculation: Diluted earnings per share, last fiscal year vs. prior year (only if prior year is positive)",
 "Berechnung: CAGR des verwaesserten EPS ueber 3 Geschaeftsjahre (nur bei positiven Endpunkten)":"Calculation: CAGR of diluted EPS over 3 fiscal years (only if both endpoints are positive)",
 "Berechnung: Free Cashflow, letztes Geschaeftsjahr ggü. Vorjahr (nur bei positivem Vorjahr)":"Calculation: Free cash flow, last fiscal year vs. prior year (only if prior year is positive)",
-"Berechnung: Jahresueberschuss TTM ggü. Vorjahreszeitraum":"Calculation: Net income TTM vs. prior-year period"
+"Berechnung: Jahresueberschuss TTM ggü. Vorjahreszeitraum":"Calculation: Net income TTM vs. prior-year period",
+"und":"and"
 }});

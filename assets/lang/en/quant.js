@@ -4587,9 +4587,7 @@
 "lokal Kursrendite; Pipeline rechnet mit Gesamtrendite":"locally price return; the pipeline uses total return",
 "Universum des jeweiligen Tages; INCOMPLETE wird gezählt":"Universe of the respective day; INCOMPLETE is counted",
 "erst mit abgeschlossenen Ergebnissen messbar":"only measurable with completed results",
-"nicht zertifiziert":"not certified",
 "Indexstände":"Index levels",
-"Forschung, nicht zertifiziert. Keine Backtest-Zahlen.":"Research, not certified. No backtest figures.",
 "Eine KI wählt monatlich 4 bis 20 Titel aus 50 zufällig gezogenen Kandidaten. Sie sieht nur anonymisierte Kennzahlen (kein Name, kein Ticker, keine Branche im Klartext, kein Datum). Dieselbe Regel wird historisch blind geprüft.":"Each month an AI picks 4 to 20 stocks from 50 randomly drawn candidates. It only sees anonymized metrics (no name, no ticker, no plain-text industry, no date). The same rule is tested blind on history.",
 "Wie Depot A, zusätzlich mit Ticker, Analysten-Konsens und aktuellen Nachrichten. Nur vorwärts, ohne historische Prüfung.":"Like portfolio A, plus ticker, analyst consensus and current news. Forward only, without a historical test.",
 "Kauft Firmen mit hoher Qualität, guter Rendite auf das Kapital, ruhigem Kurs und Wachstum.":"Holds companies with high quality, good return on capital, a calm price and growth.",
@@ -4670,7 +4668,6 @@
 "{x} Fälle mit 6-Monats-Ergebnis aus {x} Titeln":"{x} cases with a 6-month result from {x} stocks",
 "Hauptstudie: nur heute gelistete Titel. {x} delistete Listings ab 2016 gehen in die Sensitivitätsrechnung ein, nicht in dieses Ergebnis.":"Main study: only stocks listed today. {x} delisted listings from 2016 are included in the sensitivity calculation, not in this result.",
 "Base Rate derselben Woche und SPY über dasselbe Fenster, beide passiv":"Base rate of the same week and SPY over the same window, both passive",
-"Die Regime-Historie der Market-Regime-Engine ist nicht zertifiziert; keine eigene Ersatz-Einteilung":"The regime history of the market regime engine isn't certified; no substitute classification of our own",
 "{x} Wochen, {x} Quartale, effektiv ≈ {x} unabhängige Fälle":"{x} weeks, {x} quarters, effectively ≈ {x} independent cases",
 "Setup-Stände":"Setup readings",
 "Strategie-Stände":"Strategy readings",
@@ -5975,5 +5972,10 @@
 "wartet":"waiting",
 "nicht gerechnet – Rekonstruktion ist kein Beleg auf späteren Testfenstern":"not calculated – a reconstruction is not evidence on later test windows",
 "✓ hat sich bewährt (besser als der Vergleich) · ◐ nur in bestimmten Marktlagen · ◇ eingeschränkt geprüft (nur heutige Überlebende) · ✗ hat versagt (nicht besser als der Vergleich) · ● gerechnet, noch ohne Einordnung · ◌ Daten fehlen · ○ nicht gerechnet · · passt methodisch nicht":"✓ held up (better than the comparison) · ◐ only in certain market conditions · ◇ checked with limits (only today's survivors) · ✗ failed (not better than the comparison) · ● calculated, not yet classified · ◌ data missing · ○ not calculated · · doesn't fit the method",
-"Arten und Methoden":"Types and methods"
+"Arten und Methoden":"Types and methods",
+"neu Stark":"now Strong",
+"neu Sehr stark":"now Very strong",
+"neu {x}":"now {x}",
+"Mittel → {x}":"Medium → {x}",
+"{x}: Mittel → {x}":"{x}: Medium → {x}"
 }});

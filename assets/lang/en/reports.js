@@ -626,5 +626,7 @@
 "Fr":"Fri",
 "Sa":"Sat",
 "So":"Sun",
-"Profitab.":"Profitab."
+"Profitab.":"Profitab.",
+"Bau":"Construction",
+"von Bau bis {x}":"from construction to {x}"
 }});

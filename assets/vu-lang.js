@@ -58,7 +58,7 @@
         (dict[k].match(WORD) || []).forEach(function (w) { en.add(w); });
         if (key.indexOf("{x}") < 0) { exact[key] = dict[k]; low[key.toLowerCase()] = dict[k]; return; }
         var lit = key.split("{x}");
-        rules.push({ head: lit[0], re: new RegExp("^" + lit.map(function (p) { return p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }).join("(.+?)") + "$"), lit: lit.filter(function (p) { return p.trim(); }), to: dict[k], w: lit.join("").length });
+        rules.push({ head: lit[0], re: new RegExp("^" + lit.map(function (p) { return p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }).join("(.+?)") + "$"), lit: lit.filter(function (p) { return p.trim(); }), to: dict[k], dot: /\{x\}\.$/.test(key) && /\{x\}\.$/.test(dict[k]), w: lit.join("").length });
       });
       rules.sort(function (a, b) { return b.w - a.w; });
       cache.clear(); miss.clear(); loose.clear();
@@ -78,6 +78,7 @@
       if (s in exact) return exact[s];
       if (s.toLowerCase() in low) return s === s.toUpperCase() && /\p{L}{3}/u.test(s) ? low[s.toLowerCase()].toUpperCase() : low[s.toLowerCase()];
       if (!/\p{L}/u.test(s)) return numbers(s);
+      if (/\d\.\d{3} .*\b(?:Notes|Preferred|Pfd|PRF)\b|\bCom Par \d/i.test(s)) return s; // Name einer Anleihe oder Vorzugsaktie: 9.875 ist dort schon englisch
       if (d > 4) return null;
       var m, r, i;
       if ((m = /^([▲▼●◆★✓✦↗]\s*)(.+)$/u.exec(s))) return (r = look(m[2], d + 1)) == null ? null : m[1] + r;
@@ -89,14 +90,16 @@
         if (!hit || !(m = q.re.exec(s))) continue;
         var caps = m.slice(1).map(function (c) { return WIDE.test(c) ? null : part(c, d); });
         if (caps.indexOf(null) >= 0) continue;
-        var k = 0;
-        return q.to.replace(/\{(x|\d)\}/g, function (a, b) { return b === "x" ? caps[k++] : caps[b - 1]; });
+        var k = 0, last = m[m.length - 1], dot = q.dot && /^(?:\d{1,2}\.\d{1,2}|.*\d (?:Bio|Mrd|Mio|Tsd))$/.test(last);
+        if (dot) caps[caps.length - 1] = part(last + ".", d); // „Stand 31.12.“: der Punkt gehört zum Datum
+        return (dot ? q.to.slice(0, -1) : q.to).replace(/\{(x|\d)\}/g, function (a, b) { return b === "x" ? caps[k++] : caps[b - 1]; });
       }
       if (s.indexOf(" · ") > 0 && (r = join(s.split(" · "), " · ", d)) != null) return r;
       var sent = s.split(/(?<=[.!?…])\s+(?=[\p{Lu}„*\d])/u);
       if (sent.length > 1 && (r = join(sent, " ", d)) != null) return r;
       if ((m = /^([^\p{L}\d]+)(.+)$/u.exec(s)) && (r = look(norm(m[2]), d + 1)) != null) return m[1].replace("„", "“") + r;
-      if ((m = /^(.*?[\p{L}\d)%$€])(\s?[^\p{L}\d)%$€]+)$/u.exec(s)) && (r = look(m[1], d + 1)) != null) return r + m[2];
+      /* Der Punkt in „31.12.“ und „2 Mrd.“ gehört zur Zahl, nicht zum Satz. */
+      if ((m = /^(.*?[\p{L}\d)%$€])(\s?[^\p{L}\d)%$€]+)$/u.exec(s)) && !(m[2] === "." && /(?:(?:^|[^\d.])\d{1,2}\.\d{1,2}|\d (?:Bio|Mrd|Mio|Tsd))$/.test(m[1])) && (r = look(m[1], d + 1)) != null) return r + m[2];
       if ((i = s.indexOf(": ")) > 0 && (r = join([s.slice(0, i), s.slice(i + 2)], ": ", d)) != null) return r;
       if (s.indexOf(", ") > 0 && (r = join(s.split(", "), ", ", d)) != null) return r;
       return null;
@@ -133,7 +136,7 @@
     if (p && p.closest && p.closest("body [lang=en],blockquote,[translate=no]")) return; // Originalzitate bleiben, wie sie sind
     var r = own(node, v) || T.say(v);
     if (r == null) return;
-    r = /^\s*/.exec(v)[0] + r + /\s*$/.exec(v)[0];
+    r = (/^[.,;:!?]/.test(r) ? "" : /^\s*/.exec(v)[0]) + r + /\s*$/.exec(v)[0]; // „ ist.“ wird „.“: kein Leerzeichen davor
     if (r !== v && p && p.nodeName === "OPTION" && !p.hasAttribute("value")) p.setAttribute("value", norm(v)); // der Wert bleibt deutsch
     if (r !== v) { texts.set(node, { de: v, en: r }); node.nodeValue = r; }
   }
