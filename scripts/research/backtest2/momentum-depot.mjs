@@ -15,7 +15,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { loadInputs, parseArgs } from './merkmale.mjs';
 import { valueAt } from './search.mjs';
-import { CATALOG, WORLDS, F, table, world, picksAt, runStrategy, loadMembership } from './strategien.mjs';
+import { CATALOG, WORLDS, F, table, world, heldAt, runStrategy, loadMembership } from './strategien.mjs';
 
 export const VERSION = 'backtest2-momentum-depot-1.0.0', START = '2026-12-31', TITEL = 20;
 export const digest = (date, ids) => crypto.createHash('sha256').update(date + '\n' + ids.slice().sort().join('\n')).digest('hex');
@@ -28,12 +28,12 @@ export function forward(m, tab, { spyAt, start = START } = {}) {
   for (const w of WORLDS) {
     const d = world(m, tab, w), E = d.E, n = w.sizes[0];
     for (const st of CATALOG) {
-      const now = picksAt(d, st, E - 1, n), ids = now.map((i) => m.ids[d.sid[i]]), r = E > 1 ? runStrategy(m, { ...d, E: E - 1 }, st, n) : { monthly: [] };
-      const before = E > 1 ? new Set(picksAt(d, st, E - 2, n).map((i) => m.ids[d.sid[i]])) : null;
+      const now = heldAt(d, st, n, E - 1), ids = now.map((x) => m.ids[x.s]), r = E > 1 ? runStrategy(m, { ...d, E: E - 1 }, st, n) : { monthly: [] };
+      const before = E > 1 ? new Set(heldAt(d, st, n, E - 2).map((x) => m.ids[x.s])) : null;
       out.push({
         welt: w.id, id: st.id, name: st.name, stichtag, titel: ids.length, pruefsumme: digest(stichtag, ids),
         monate: r.monthly.map((x, e) => ({ von: dates[e], bis: dates[e + 1], rendite: x, sp500: spyAt(dates[e + 1]) / spyAt(dates[e]) - 1 })),
-        liste: now.map((i, k) => ({ platz: k + 1, ticker: ticker(m.ids[d.sid[i]]), gewicht: 1 / Math.max(now.length, n / 2), boersenwert: d.cap[i], momentum: d.raw[i * d.K + F.momentum12_1], neu: before ? !before.has(m.ids[d.sid[i]]) : true })),
+        liste: now.map((x, k) => ({ platz: k + 1, ticker: ticker(m.ids[x.s]), gewicht: x.w, boersenwert: d.cap[x.i], momentum: d.raw[x.i * d.K + F.momentum12_1], neu: before ? !before.has(m.ids[x.s]) : true })),
       });
     }
   }

@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { allocate, setSecurity, finalize } from './market.mjs';
-import { table, WORLDS, CATALOG } from './strategien.mjs';
+import { table, world, heldAt, picksAt, WORLDS, CATALOG } from './strategien.mjs';
 import { forward, digest, TITEL } from './momentum-depot.mjs';
 
 const DATES = []; for (let d = Date.UTC(2007, 0, 2); DATES.length < 1100; d += 864e5) { const x = new Date(d); if (x.getUTCDay() % 6) DATES.push(x.toISOString().slice(0, 10)); }
@@ -33,4 +33,10 @@ test('Erster Stichtag: Liste ohne Renditen', () => {
 
 test('Ohne neuen Monatsschluss gibt es keinen Eintrag', () => {
   const [m, b] = setup(); assert.throws(() => forward(m, table(m, b, opt), { spyAt: () => 1, start: '2099-01-31' }), /NOCH_KEIN_STICHTAG/);
+});
+
+test('Bestand folgt der Regel: seltene Umschichtung hält die Startliste, Marktregel geht in den Geldmarkt', () => {
+  const [m, b] = setup(), tab = table(m, b, opt), d = world(m, tab, WORLDS[0]), st = (id) => CATALOG.find((c) => c.id === id), s = (id, e) => heldAt(d, st(id), 20, e).map((x) => x.i);
+  assert.equal(st('momentum-quartal').hold, 3); assert.deepEqual(s('momentum-quartal', 2), s('momentum-quartal', 0)); assert.deepEqual(s('momentum-quartal', 0), picksAt(d, st('momentum'), 0, 20)); assert.deepEqual(s('momentum', 2), picksAt(d, st('momentum'), 2, 20));
+  d.on[2] = 0; assert.equal(heldAt(d, st('momentum-trend'), 20, 2).length, 0); assert.ok(heldAt(d, st('momentum-trend'), 20, 1).length || !d.on[1]);
 });

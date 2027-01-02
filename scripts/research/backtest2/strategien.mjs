@@ -187,13 +187,17 @@ export function simulate(m, ends, E, targets, { curve = false } = {}) {
   }
   return { monthly, capped, pts, umschlag: turn / E, titel: names / E };
 }
-export function runStrategy(m, d, st, n, opt) {
-  const ready = (e) => picksAt(d, st, e, n).map((i) => ({ s: d.sid[i], bps: d.bps[i] })); let was = true;
-  return simulate(m, d.ends, d.E, (e) => {
+/** Zielbestand je Monat, der Reihe nach ab e = 0 aufzurufen: [{ i, s, bps, w }], [] = Geldmarkt, null = Bestand halten. */
+function plan(d, st, n) {
+  let was = true;
+  return (e) => {
     const on = !st.trend || !!d.on[e]; if (!on) { was = false; return []; }
-    if (e % st.hold && was) return null; was = true; const p = ready(e), w = 1 / Math.max(p.length, n / 2); return p.map((x) => ({ ...x, w }));
-  }, opt);
+    if (e % st.hold && was) return null; was = true; const p = picksAt(d, st, e, n), w = 1 / Math.max(p.length, n / 2); return p.map((i) => ({ i, s: d.sid[i], bps: d.bps[i], w }));
+  };
 }
+export const runStrategy = (m, d, st, n, opt) => simulate(m, d.ends, d.E, plan(d, st, n), opt);
+/** Was das Depot nach der Entscheidung im Monat e wirklich hält; dieselbe Regel wie im Rückblick (seltene Umschichtung, Geldmarkt). */
+export function heldAt(d, st, n, e) { const f = plan(d, st, n); let h = []; for (let x = 0; x <= e; x++) h = f(x) || h; return h; }
 export const everyone = (d, kind) => (e) => { const b = e * d.top, n = d.len[e]; let tot = 0; for (let j = 0; j < n; j++) tot += kind === 'cap' ? d.cap[b + j] : 1; return Array.from({ length: n }, (_, j) => ({ s: d.sid[b + j], bps: d.bps[b + j], w: (kind === 'cap' ? d.cap[b + j] : 1) / tot })); };
 
 const ann = (a) => (a.length ? cagr(a) : null), lg = (x) => Math.log(1 + Math.max(-0.999, x));
