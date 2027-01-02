@@ -236,7 +236,7 @@
 
   function begin() {
     if (ready) return; ready = true; T.add(root.VULangData.texts);
-    (root.VULangMore || []).forEach(function (m) { T.add(m.texts || {}); HIDE = HIDE.concat(m.hide || []); });
+    (root.VULangMore || []).forEach(function (m) { m.added = true; T.add(m.texts || {}); HIDE = HIDE.concat(m.hide || []); });
   }
   function apply() {
     html.lang = lang; html.setAttribute("data-vu-lang", lang);
@@ -259,6 +259,19 @@
       .then(function () { lang = v; store(v); apply(); return v; });
   }
   api.get = function () { return lang; };
+  /* Die Aktienseite zeigt in ihren Fenstern Kapitel der Module (aktie/fenster.js): deren Wörterbuch kommt erst, wenn ein Fenster aufgeht. */
+  var more = {}, WITH = { fundamental: ["fundamental", "screener"] };
+  api.need = function (id) {
+    if (lang !== "en" || german || !ready) return Promise.resolve();
+    return Promise.all((WITH[id] || [id]).map(function (m) {
+      if (m === MODULE[place]) return null;
+      return more[m] || (more[m] = script("/assets/lang/en/" + m + ".js").catch(function () { delete more[m]; }));
+    })).then(function () {
+      var list = (root.VULangMore || []).filter(function (m) { return !m.added; });
+      list.forEach(function (m) { m.added = true; T.add(m.texts || {}); });
+      if (list.length && watch) { stop(); start(); }
+    });
+  };
   api.set = set;
   /* Suche auf Englisch: also(text) hängt die Übersetzung an, damit beide Sprachen treffen; ask(text) macht aus einem englischen Suchsatz einen deutschen. */
   api.say = function (s) { return lang === "en" && ready ? T.say(s) : null; };

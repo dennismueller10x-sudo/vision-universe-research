@@ -365,7 +365,7 @@
     }, { passive: true });
   }
   var LOAD = { quant: loadQuant, fundamental: loadFundamental, supertrader: loadSupertrader, hedgefonds: loadHedgefonds, technical: loadTechnical };
-  function load(id, ctx) { var f = LOAD[id]; return f ? f(ctx).then(function (r) { return r && r.sections.length ? r : null; }).catch(function () { return null; }) : Promise.resolve(null); }
+  function load(id, ctx) { var f = LOAD[id]; return f ? Promise.all([f(ctx), root.VULang && root.VULang.need ? root.VULang.need(id) : null]).then(function (x) { var r = x[0]; return r && r.sections.length ? r : null; }).catch(function () { return null; }) : Promise.resolve(null); }
 
   var api = Object.freeze({ load: load, mount: mount, html: html, has: function (id) { return !!LOAD[id]; }, model: Object.freeze({ quantSections: quantSections, fundamentalSections: fundamentalSections, columns: columns, supertraderSections: supertraderSections, stEvents: stEvents, hedgefondsSections: hedgefondsSections, technicalSections: technicalSections, QUANT: QUANT, FUND: FUND, TECH: TECH }) });
   if (typeof module !== "undefined" && module.exports) module.exports = api;
