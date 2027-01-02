@@ -1,6 +1,6 @@
 {
   "schema": "sec-concept-census-1.0.0",
-  "generated_at_utc": "2026-12-29T07:01:49+00:00",
+  "generated_at_utc": "2027-01-02T12:15:26+00:00",
   "versions": {
     "census_logic": "1.1.0",
     "metric_registry": {
@@ -14,21 +14,21 @@
   ],
   "pattern": "debt|borrow|notespayable|capitallease|financelease",
   "sic": null,
-  "issuers": 5201,
+  "issuers": 5192,
   "mapped": [
     {
       "concept": "us-gaap:LongTermDebt",
       "servesMetrics": [
         "long_term_debt"
       ],
-      "issuers": 2918
+      "issuers": 2914
     },
     {
       "concept": "us-gaap:LongTermDebtNoncurrent",
       "servesMetrics": [
         "long_term_debt"
       ],
-      "issuers": 2301
+      "issuers": 2297
     },
     {
       "concept": "us-gaap:LongTermNotesPayable",
@@ -42,42 +42,42 @@
       "servesMetrics": [
         "total_debt"
       ],
-      "issuers": 517
+      "issuers": 515
     },
     {
       "concept": "us-gaap:LongTermLineOfCredit",
       "servesMetrics": [
         "long_term_debt"
       ],
-      "issuers": 405
+      "issuers": 404
     },
     {
       "concept": "us-gaap:ConvertibleLongTermNotesPayable",
       "servesMetrics": [
         "long_term_debt"
       ],
-      "issuers": 372
+      "issuers": 370
     },
     {
       "concept": "ifrs-full:Borrowings",
       "servesMetrics": [
         "total_debt"
       ],
-      "issuers": 364
+      "issuers": 362
     },
     {
       "concept": "ifrs-full:LongtermBorrowings",
       "servesMetrics": [
         "long_term_debt"
       ],
-      "issuers": 334
+      "issuers": 333
     },
     {
       "concept": "us-gaap:ConvertibleDebtNoncurrent",
       "servesMetrics": [
         "long_term_debt"
       ],
-      "issuers": 325
+      "issuers": 324
     },
     {
       "concept": "us-gaap:OtherLongTermDebtNoncurrent",
@@ -91,14 +91,14 @@
       "servesMetrics": [
         "long_term_debt"
       ],
-      "issuers": 262
+      "issuers": 260
     },
     {
       "concept": "us-gaap:SecuredLongTermDebt",
       "servesMetrics": [
         "long_term_debt"
       ],
-      "issuers": 212
+      "issuers": 210
     },
     {
       "concept": "us-gaap:SeniorLongTermNotes",
@@ -112,117 +112,117 @@
       "servesMetrics": [
         "long_term_debt"
       ],
-      "issuers": 103
+      "issuers": 102
     }
   ],
   "unmapped": [
     {
       "concept": "us-gaap:LongTermDebtMaturitiesRepaymentsOfPrincipalInYearTwo",
-      "issuers": 2367
+      "issuers": 2363
     },
     {
       "concept": "us-gaap:LongTermDebtMaturitiesRepaymentsOfPrincipalInNextTwelveMonths",
-      "issuers": 2362
+      "issuers": 2359
     },
     {
       "concept": "us-gaap:GainsLossesOnExtinguishmentOfDebt",
-      "issuers": 2358
+      "issuers": 2354
     },
     {
       "concept": "us-gaap:LongTermDebtMaturitiesRepaymentsOfPrincipalInYearThree",
-      "issuers": 2321
+      "issuers": 2318
     },
     {
       "concept": "us-gaap:LongTermDebtMaturitiesRepaymentsOfPrincipalInYearFour",
-      "issuers": 2235
+      "issuers": 2232
     },
     {
       "concept": "us-gaap:LongTermDebtCurrent",
-      "issuers": 2125
+      "issuers": 2120
     },
     {
       "concept": "us-gaap:RepaymentsOfLongTermDebt",
-      "issuers": 2078
+      "issuers": 2075
     },
     {
       "concept": "us-gaap:LongTermDebtMaturitiesRepaymentsOfPrincipalInYearFive",
-      "issuers": 2068
+      "issuers": 2064
     },
     {
       "concept": "us-gaap:PaymentsOfDebtIssuanceCosts",
-      "issuers": 2028
+      "issuers": 2023
     },
     {
       "concept": "us-gaap:ProceedsFromIssuanceOfLongTermDebt",
-      "issuers": 2000
+      "issuers": 1997
     },
     {
       "concept": "us-gaap:DebtInstrumentCarryingAmount",
-      "issuers": 1867
+      "issuers": 1865
     },
     {
       "concept": "us-gaap:LongTermDebtMaturitiesRepaymentsOfPrincipalAfterYearFive",
-      "issuers": 1722
+      "issuers": 1720
     },
     {
       "concept": "us-gaap:FinanceLeaseLiability",
-      "issuers": 1651
+      "issuers": 1649
     },
     {
       "concept": "us-gaap:FinanceLeasePrincipalPayments",
-      "issuers": 1517
+      "issuers": 1516
     },
     {
       "concept": "us-gaap:FinanceLeaseLiabilityPaymentsDue",
-      "issuers": 1469
+      "issuers": 1467
     },
     {
       "concept": "us-gaap:FinanceLeaseRightOfUseAssetAmortization",
-      "issuers": 1422
+      "issuers": 1421
     },
     {
       "concept": "us-gaap:FinanceLeaseWeightedAverageDiscountRatePercent",
-      "issuers": 1420
-    },
-    {
-      "concept": "us-gaap:FinanceLeaseRightOfUseAsset",
-      "issuers": 1411
+      "issuers": 1419
     },
     {
       "concept": "us-gaap:FinanceLeaseLiabilityPaymentsDueNextTwelveMonths",
-      "issuers": 1411
+      "issuers": 1410
+    },
+    {
+      "concept": "us-gaap:FinanceLeaseRightOfUseAsset",
+      "issuers": 1409
     },
     {
       "concept": "us-gaap:FinanceLeaseLiabilityPaymentsDueYearTwo",
-      "issuers": 1408
+      "issuers": 1407
     },
     {
       "concept": "us-gaap:FinanceLeaseLiabilityUndiscountedExcessAmount",
-      "issuers": 1404
-    },
-    {
-      "concept": "us-gaap:LineOfCreditFacilityMaximumBorrowingCapacity",
-      "issuers": 1390
+      "issuers": 1403
     },
     {
       "concept": "us-gaap:FinanceLeaseLiabilityPaymentsDueYearThree",
       "issuers": 1387
     },
     {
+      "concept": "us-gaap:LineOfCreditFacilityMaximumBorrowingCapacity",
+      "issuers": 1384
+    },
+    {
       "concept": "us-gaap:AvailableForSaleSecuritiesDebtSecurities",
-      "issuers": 1372
+      "issuers": 1370
     },
     {
       "concept": "us-gaap:ShortTermBorrowings",
-      "issuers": 1355
-    },
-    {
-      "concept": "us-gaap:FinanceLeaseLiabilityCurrent",
-      "issuers": 1350
+      "issuers": 1351
     },
     {
       "concept": "us-gaap:FinanceLeaseLiabilityNoncurrent",
-      "issuers": 1350
+      "issuers": 1348
+    },
+    {
+      "concept": "us-gaap:FinanceLeaseLiabilityCurrent",
+      "issuers": 1348
     },
     {
       "concept": "us-gaap:FinanceLeaseLiabilityPaymentsDueYearFour",
@@ -230,11 +230,11 @@
     },
     {
       "concept": "us-gaap:FinanceLeaseInterestExpense",
-      "issuers": 1310
+      "issuers": 1309
     },
     {
       "concept": "us-gaap:DebtInstrumentFaceAmount",
-      "issuers": 1296
+      "issuers": 1293
     }
   ],
   "slots": [
@@ -245,7 +245,7 @@
         "us-gaap:LongTermDebt",
         "ifrs-full:LongtermBorrowings"
       ],
-      "issuers": 3524
+      "issuers": 3519
     },
     {
       "slot": "ST",
@@ -256,7 +256,7 @@
         "us-gaap:OtherShortTermBorrowings",
         "ifrs-full:ShorttermBorrowings"
       ],
-      "issuers": 3095
+      "issuers": 3089
     },
     {
       "slot": "FL",
@@ -265,7 +265,7 @@
         "us-gaap:FinanceLeaseLiabilityCurrent",
         "us-gaap:FinanceLeaseLiability"
       ],
-      "issuers": 1780
+      "issuers": 1778
     },
     {
       "slot": "COMBINED",
@@ -273,7 +273,7 @@
         "us-gaap:DebtLongtermAndShorttermCombinedAmount",
         "ifrs-full:Borrowings"
       ],
-      "issuers": 879
+      "issuers": 875
     }
   ],
   "compositions": [
@@ -282,7 +282,7 @@
       "requires": [
         "COMBINED"
       ],
-      "issuers": 879,
+      "issuers": 875,
       "semantics": "Nur die gemeldete Sammelangabe. Der heutige Registry-Stand ohne Ableitung."
     },
     {
@@ -290,7 +290,7 @@
       "requires": [
         "COMBINED|LT+ST"
       ],
-      "issuers": 2980,
+      "issuers": 2974,
       "semantics": "Sammelangabe, sonst long_term_debt + short_term_debt. Das ist der heutige Zustand."
     },
     {
@@ -298,7 +298,7 @@
       "requires": [
         "LT"
       ],
-      "issuers": 3524,
+      "issuers": 3519,
       "semantics": "Nur die langfristige Schuld. Weitere Reichweite, aber eine ANDERE Kennzahl: kurzfristige Schulden fehlen darin, und das ist keine Abdeckungsluecke, sondern eine andere Aussage."
     },
     {
@@ -307,7 +307,7 @@
         "COMBINED|LT+ST",
         "FL"
       ],
-      "issuers": 1305,
+      "issuers": 1303,
       "semantics": "Wie heute, zusaetzlich Finanzierungsleasing-Verbindlichkeiten. Nach ASC 842 schuldaehnlich; ob sie in 'Gesamtverschuldung' gehoeren, ist eine Methodikentscheidung und keine Messung."
     },
     {
@@ -315,7 +315,7 @@
       "requires": [
         "COMBINED|LT+ST|FL"
       ],
-      "issuers": 3455,
+      "issuers": 3449,
       "semantics": "Wie heute, und wo das nicht traegt, ersatzweise Finanzierungsleasing allein. Zur Vollstaendigkeit gemessen; semantisch am wenigsten sauber."
     }
   ],
