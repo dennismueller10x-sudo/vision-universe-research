@@ -29,9 +29,11 @@
     "elektromobilitaet": "e-auto elektroauto e-mobilität", "raumfahrt": "weltraum rakete space", "halbleiter-chips": "chip chips chiphersteller halbleiter",
     "biotechnologie": "biotech", "oel-gas": "erdöl erdgas ölkonzern", "banken-fintech": "bank finanzwerte", "versicherungen": "versicherer rückversicherer"
   };
+  /* Auf Englisch trifft die Suche auch die Übersetzung (assets/vu-lang.js). */
+  function beide(s) { var L = window.VULang; return L && L.also ? L.also(s) : s; }
   function themeHit(t, q) {
     var words = (THEME_WORDS[t.slug] || "").split(" ");
-    return (t.title + " " + t.short + " " + t.line).toLowerCase().indexOf(q) >= 0 || (q.length >= 2 && words.some(function (w) { return w && (q.length < 4 ? w === q : w.indexOf(q) === 0); }));
+    return (beide(t.title) + " " + beide(t.short) + " " + beide(t.line)).toLowerCase().indexOf(q) >= 0 || (q.length >= 2 && words.some(function (w) { return w && (q.length < 4 ? w === q : w.indexOf(q) === 0); }));
   }
   var THEMES = ["kuenstliche-intelligenz", "kernenergie-uran", "raumfahrt", "cybersecurity"];
   /* Handelsplatz in Worten: unterscheidet zwei Notierungen desselben Unternehmens (SAP an Xetra in Euro, SAP in den USA in Dollar). */
@@ -83,7 +85,7 @@
   /** Text mit markierten Suchbuchstaben (nur Textknoten, kein Markup aus Daten). */
   function marked(text, q) {
     var span = el("span"), t = String(text || ""), i = q ? t.toLowerCase().indexOf(q.toLowerCase()) : -1;
-    if (i < 0) { span.textContent = t; return span; }
+    if (i < 0 || (window.VULang && window.VULang.also && window.VULang.get() === "en" && /\s/.test(t))) { span.textContent = t; return span; } // geteilter Text wäre nicht übersetzbar
     span.append(document.createTextNode(t.slice(0, i)), el("mark", { text: t.slice(i, i + q.length) }), document.createTextNode(t.slice(i + q.length)));
     return span;
   }
@@ -214,7 +216,7 @@
       var themes = T ? T.all.filter(function (t) { return themeHit(t, lq); }).slice(0, 4) : [];
       var meta = global.VUDiscoverMeta, u = meta && (meta.rows || []).filter(function (r) { return r.universeId === "US_REAL"; })[0];
       var rows = u ? u.rows.filter(function (r) { return r.returned > 0 && !(T && T.byRow(r.rowId)); }) : [];
-      var strategies = rows.filter(function (r) { return ((D.V3 ? D.V3.rowTitle(r) : r.title) + " " + (r.subtitle || "")).toLowerCase().indexOf(lq) >= 0; }).slice(0, 3);
+      var strategies = rows.filter(function (r) { return (beide(D.V3 ? D.V3.rowTitle(r) : r.title) + " " + beide(r.subtitle || "")).toLowerCase().indexOf(lq) >= 0; }).slice(0, 3);
       if (!treffer.length && (themes.length || strategies.length)) hint.textContent = "Keine Aktie mit diesem Namen, aber passende " + (themes.length ? "Themen" : "Strategien") + ":";
       function num(n) { return Math.round(n).toLocaleString("de-DE"); }
       function links(title, list, href, label, sub) {
@@ -236,7 +238,7 @@
     var begriffBox = el("div", { class: "dx-search-terms" });
     function begriffe(list, q) {
       S.clear(begriffBox);
-      var found = global.VUCore.Search.terms(list, q, 4);
+      var found = global.VUCore.Search.terms(window.VULang && window.VULang.get() === "en" ? (list || []).map(function (t) { return Object.assign({}, t, { t: beide(t.t), de: t }); }) : list, q, 4).map(function (t) { return t.de || t; });
       if (!found.length) return;
       begriffBox.append(el("p", { class: "vu-ltag dx-search-group", text: "Begriffe" }), el("div", { class: "dx-links" }, found.map(function (t) {
         var a = el("a", { class: "dx-link", href: t.href, title: t.d }, [el("span", { class: "nm" }, [marked(t.t, q), el("em", { text: t.g + (t.d ? " · " + t.d : "") })]), svgIcon("next", 16)]);

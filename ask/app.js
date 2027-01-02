@@ -319,7 +319,7 @@
     }
     function start() {
       var rec = active = new Speech();
-      rec.lang = 'de-DE'; rec.interimResults = true; rec.maxAlternatives = 1; rec.continuous = true;
+      rec.lang = english() ? 'en-US' : 'de-DE'; rec.interimResults = true; rec.maxAlternatives = 1; rec.continuous = true;
       rec.onresult = function (e) {
         interim = '';
         for (var i = e.resultIndex; i < e.results.length; i++) {
@@ -366,9 +366,16 @@
     if (!readAloud) stopSpeaking();
   }
   function stopSpeaking() { if (canSpeak) window.speechSynthesis.cancel(); }
+  /* Sprachschalter DE/EN (assets/vu-lang.js): Diktat, Vorlesen und die Sätze des Modells folgen der Oberfläche. */
+  function english() { return !!(window.VULang && window.VULang.say && window.VULang.get() === 'en'); }
   function speak(text) {
     if (!canSpeak || !text || !(readAloud || spokenQuestion)) return;
     stopSpeaking();
+    if (english()) {
+      var en = String(text).split(/(?<=[.!?])\s+/).slice(0, 4).map(function (x) { return window.VULang.say(x); });
+      if (en.indexOf(null) < 0) { var say = new SpeechSynthesisUtterance(en.join(' ')); say.lang = 'en-US'; say.rate = 0.95; window.speechSynthesis.speak(say); }
+      return;
+    }
     var voice = bestVoice();
     /* Gesprochene Sprache statt Bildschirmzeile (VUAskEngine.speechText): Einheiten ausgeschrieben, kurze Saetze.
        Etwas ruhiger als Standard: Systemstimmen klingen bei 0,95 natuerlicher. */
@@ -406,7 +413,7 @@
     var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 45000);
     Promise.all([
       fetch(ENDPOINT + '/v1/ask', { method: 'POST', headers: authHeaders({ 'content-type': 'application/json' }), signal: ctrl ? ctrl.signal : undefined,
-        body: JSON.stringify({ question: question, clientId: clientId(), turnstileToken: turnstileToken, previous: context }) })
+        body: JSON.stringify({ question: question, clientId: clientId(), turnstileToken: turnstileToken, previous: context, language: english() ? 'en' : undefined }) })
         .then(function (r) { return r.json().catch(function () { return null; }).then(function (b) { return { status: r.status, body: b }; }); },
           function (e) { return { status: e && e.name === 'AbortError' ? -1 : 0, body: null }; }),
       adapter.load().catch(function () { return null; })

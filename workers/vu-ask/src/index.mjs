@@ -130,7 +130,7 @@ export default {
       if (raw.length > MAX_BODY) return respond(413, { ok: false, reason: "TOO_LARGE" }, cors);
       let body;
       try { body = JSON.parse(raw); } catch (e) { return respond(400, { ok: false, reason: "INVALID_JSON" }, cors); }
-      return forward("/ask", { method: "POST", body: JSON.stringify({ question: body.question, clientId: body.clientId, turnstileToken: body.turnstileToken, previous: body.previous }) });
+      return forward("/ask", { method: "POST", body: JSON.stringify({ question: body.question, clientId: body.clientId, turnstileToken: body.turnstileToken, previous: body.previous, language: body.language }) });
     }
 
     if (url.pathname === "/v1/quota" && request.method === "GET") {

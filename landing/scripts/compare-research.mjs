@@ -110,7 +110,10 @@ try{
     if(['desktop','iphone','iphone-se'].includes(name))await page.screenshot({path:resolve(review,'after-'+name+'.png'),fullPage:true});
     for(const path of ['impressum/','datenschutz/','newsletter/bestaetigen/','newsletter/bestaetigt/','newsletter/fehler/']){
       await page.goto(base+'/after/'+path,{waitUntil:'networkidle'});
-      const afterText=await page.locator('body').innerText(),afterLinks=await page.locator('a').evaluateAll(es=>es.map(e=>e.getAttribute('href')));
+      // Der Knopf DE/EN in der Kopfzeile (en.mjs) gehört nicht zum Rechtstext; alles andere muss wortgleich bleiben.
+      await page.evaluate(()=>document.querySelectorAll('header .langsw').forEach(e=>{e.style.display='none';}));
+      const afterText=await page.locator('body').innerText(),afterLinks=await page.locator('a:not(header .langsw)').evaluateAll(es=>es.map(e=>e.getAttribute('href')));
+      await page.evaluate(()=>document.querySelectorAll('header .langsw').forEach(e=>{e.style.display='';}));
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width,`${name}: legal overflow`);
       // Hell und Dunkel (Owner 24.12.2026): ohne Wahl ist die Seite hell (Standard); beide Fassungen müssen stimmen.
       assert.equal(await page.locator('body').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(255, 255, 255)');

@@ -11,6 +11,8 @@
    ========================================================================= */
 (function () {
   'use strict';
+  /* Auf Englisch trifft die Suche auch die Übersetzung (assets/vu-lang.js). */
+  function beide(s) { var L = window.VULang; return L && L.also ? L.also(s) : s; }
   var F = window.VUScreenerFields, Q = window.VUScreenerQuery, E = window.VUScreenerEngine,
     A = window.VUScreenerAdapters, St = window.VUScreenerStore, C = window.VUScreenerCharts;
 
@@ -1275,7 +1277,7 @@
       var box = h('div', { class: 'sc-enum', role: 'group', 'aria-label': f.label });
       var paintEnum = function () {
         var t = filterInput ? filterInput.value.trim().toLowerCase() : '';
-        box.replaceChildren.apply(box, opt.filter(function (o) { return !t || o.label.toLowerCase().indexOf(t) >= 0 || o.value.toLowerCase().indexOf(t) >= 0; }).map(function (o) {
+        box.replaceChildren.apply(box, opt.filter(function (o) { return !t || beide(o.label).toLowerCase().indexOf(t) >= 0 || o.value.toLowerCase().indexOf(t) >= 0; }).map(function (o) {
           return h('label', {}, [h('input', { type: 'checkbox', checked: chosen.has(o.value) ? true : null, onchange: function () { if (this.checked) chosen.add(o.value); else chosen.delete(o.value); draft.value = Array.from(chosen); updateLive(); } }), h('span', { text: o.label }), h('small', { class: 'sc-num', text: nf(o.count) })]);
         }));
       };

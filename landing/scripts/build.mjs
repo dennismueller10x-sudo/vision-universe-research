@@ -23,6 +23,7 @@ import {reportSeiten} from './report-mag7.mjs';
 import {kiReport} from './report-ki2027.mjs';
 import {ueberUnsSeite, vergleichHtml, uspHtml} from './ueber-uns.mjs';
 import {WEITERE, RECHT, teilenTags} from './teilen.mjs';
+import {baueEnglisch, EN_SEITEN, enUrl} from './en.mjs';
 
 // Kurzadresse aus Videos und Beiträgen: führt zum jeweils aktuellen Report (302, weil das Ziel mit der nächsten Ausgabe wechselt).
 const KURZADRESSEN = ['/aktienreport', '/aktienreport/', '/Aktienreport', '/Aktienreport/'].map((von) => [von, '/report/ki-trends-2027/']);
@@ -280,6 +281,9 @@ export async function build({output = resolve(root,'dist'), config = {}, product
       if(!RECHT_PFADE.some(r=>pfad.includes(r))){const neu=t.replaceAll('© 2026 Vision Universe',`© ${JAHR} Vision Universe`);if(neu!==t){t=neu;await writeFile(p,t);}}
       if(!t.includes('/web/theme.js')&&!OHNE_SKRIPT.some(o=>p.replaceAll('\\','/').endsWith(o)))await writeFile(p,t.replace(/<head>(\s*<meta http-equiv="Content-Security-Policy"[^>]*>)?/,m=>m+`\n  <script>${THEME_BOOT}</script>\n  <script src="/web/theme.js?v=${themeV}" defer></script>`));}}};
   await alleSeiten(output);
+  // Englische Fassung unter /en/ samt Knopf DE/EN und hreflang auf allen Seiten (scripts/en.mjs, Wörterbuch landing/en/texte.json).
+  const englisch=await baueEnglisch(output);
+  if(englisch.fehlend.length||englisch.veraltet.length)console.warn(`Englische Fassung: ${englisch.fehlend.length} Texte ohne Übersetzung, ${englisch.veraltet.length} veraltete Skripttexte (node --test landing/tests/en.test.mjs).`);
   await writeFile(resolve(output,'.nojekyll'),'');
   // Suche (docs/publishing/HANDBUCH.md §9): llms.txt für KI-Suchen, IndexNow-Schlüssel (derselbe wie auf research, IndexNow
   // prüft ihn je Host unter /<schlüssel>.txt).
@@ -288,7 +292,7 @@ export async function build({output = resolve(root,'dist'), config = {}, product
   await writeFile(resolve(output,'robots.txt'),production?'User-agent: *\nAllow: /\nSitemap: https://www.visionuniverse.de/sitemap.xml\n':'User-agent: *\nDisallow: /\n');
   // News mit Datum (Owner 12.12.2026): lastmod je Artikel aus products/insights/artikel, damit Google neue News schneller holt.
   const newsDatum={};for(const f of await readdir(resolve(root,'../products/insights/artikel')).catch(()=>[]))if(f.endsWith('.json')){const m=f.match(/^(\d{4}-\d{2}-\d{2})-(.+)\.json$/);if(m)newsDatum[`news/${m[2]}/index.html`]=m[1];}
-  if (production) await writeFile(resolve(output,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://www.visionuniverse.de/</loc></url>'+[...SITE_PAGES,...mbPages,...newsPages].map(p=>'<url><loc>https://www.visionuniverse.de/'+p.replace('index.html','')+'</loc>'+(newsDatum[p]?'<lastmod>'+newsDatum[p]+'</lastmod>':'')+'</url>').join('')+[...ratgeber.seiten,...(report.oeffentlich?report.seiten:[]),...(ki.oeffentlich?ki.seiten:[])].map(r=>'<url><loc>https://www.visionuniverse.de/'+r.pfad.replace('index.html','')+'</loc>'+(r.stand?'<lastmod>'+r.stand+'</lastmod>':'')+'</url>').join('')+'</urlset>');
+  if (production) await writeFile(resolve(output,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://www.visionuniverse.de/</loc></url>'+[...SITE_PAGES,...mbPages,...newsPages].map(p=>'<url><loc>https://www.visionuniverse.de/'+p.replace('index.html','')+'</loc>'+(newsDatum[p]?'<lastmod>'+newsDatum[p]+'</lastmod>':'')+'</url>').join('')+[...ratgeber.seiten,...(report.oeffentlich?report.seiten:[]),...(ki.oeffentlich?ki.seiten:[])].map(r=>'<url><loc>https://www.visionuniverse.de/'+r.pfad.replace('index.html','')+'</loc>'+(r.stand?'<lastmod>'+r.stand+'</lastmod>':'')+'</url>').join('')+EN_SEITEN.filter(p=>p!=='partner/index.html').map(p=>'<url><loc>https://www.visionuniverse.de'+enUrl(p)+'</loc></url>').join('')+'</urlset>');
   // Advanced-mode source contains binding names, never credential values.
   await cp(resolve(root,'server/newsletter.mjs'),resolve(output,'_worker.js'));
   await writeFile(resolve(output,'_routes.json'),JSON.stringify({version:1,include:['/api/*','/.newsletter-internal/*','/_worker*','/server/*'],exclude:[]}));

@@ -173,7 +173,8 @@ export class AskGate {
 
     /* 2 — Schon einmal uebersetzt? Dann kostet die Frage nichts und
            verbraucht kein Kontingent. */
-    const prompt = followUpPrompt(question, body.previous);
+    /* Englische Oberflaeche (?lang=en): nur die freien Saetze wechseln die Sprache; der Zusatz steht im Schluessel, deutsche Antworten bleiben getrennt. */
+    const prompt = followUpPrompt(question, body.previous) + (body.language === "en" ? "\n\n(Die Oberflaeche ist Englisch: understood, notes und missing.wish auf Englisch schreiben.)" : "");
     /* Die Fassung der Anweisungen gehoert zum Schluessel: aendert sich der
        Systemprompt oder das Modell, gelten alte Uebersetzungen nicht mehr. */
     const cacheKey = "c:" + (await sha(PROMPT_FINGERPRINT + "|" + limits.model + "|" + cacheText(prompt)));
