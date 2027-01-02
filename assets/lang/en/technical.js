@@ -3712,5 +3712,9 @@
 "Chart wird geladen":"Loading chart",
 "Für diesen Titel liegt kein Tagesverlauf vor.":"No daily price history is available for this stock.",
 "PRO":"PRO",
-"lernen":"read charts"
+"lernen":"read charts",
+"Ausbruch nach oben am {x}, erkannt seit {x}.":"Breakout upward on {x}, detected since {x}.",
+"Ausbruch nach unten am {x}, erkannt seit {x}.":"Breakout downward on {x}, detected since {x}.",
+"Oberkante heute {x}.":"Upper edge today {x}.",
+"Unterkante heute {x}.":"Lower edge today {x}."
 }});

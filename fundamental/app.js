@@ -139,18 +139,11 @@
           var conv = q[0] && q[0].available && q[0].points ? q[0].points : null, last = conv && conv[conv.length - 1], prev = conv && conv.length > 1 ? conv[conv.length - 2] : null;
           var quote = last && isNum(last[1]) ? { price: last[1], date: last[0] } : null;
           var eur = EF.toEur(p, EF.converter(global.VUFx && global.VUFx.layer)), v = EF.valuation(p, eur.projection, quote);
-          var f = Object.assign({}, eur.projection.fundamentals);
-          var ctxV = (p.fundamentals.valuation || {}).context || null, num = function (x) { return isNum(x) ? { value: x, basis: v.epsBasis || 'TTM' } : null; };
-          /* Bewertung in Euro in der Form der Discover-Bewertung (catalog.js#snapshot liest sie). */
-          f.valuation = { available: !!v.available, context: ctxV, price: quote ? quote.price : null, pe: num(v.pe), ps: num(v.ps), fcfYield: num(v.fcfYield),
-            marketCap: isNum(v.marketCap) ? { value: v.marketCap, shares: v.shares } : null, peReason: v.reasons.pe || null };
-          var gz = Object.assign({}, p.geschaeftszahlen || {}, { dividendenRendite: isNum(v.dividendYield) ? v.dividendYield : null, dividendenRenditeStatus: isNum(v.dividendYield) ? 'CALCULATED' : (v.reasons.dividendYield || 'NO_DIVIDEND') });
-          var raw = { symbol: entry.ticker || t, companyName: p.name, fundamentals: f, geschaeftszahlen: gz, metrics: p.metrics || {}, asOf: quote ? quote.date : null, price: quote ? { value: quote.price } : null };
+          /* Form der Discover-Aktiendatei (catalog.js#fromDiscover) und Werte der US-Universumszeile: core/europe-fundamentals.js#discoverRaw. */
+          var made = EF.discoverRaw(p, eur.projection, v, quote, entry.ticker || t), raw = made.raw, urow = made.urow;
           var book = C.fromDiscover(raw);
           if (book) { book.source = 'europe'; book.state = null; }
           var chg = last && prev && isNum(prev[1]) && prev[1] > 0 ? (last[1] / prev[1] - 1) * 100 : null;
-          /* Werte, die das US-Universum je Zeile traegt (KBV, EV, EV/Umsatz, EV/EBITDA, Kurs/FCF): hier aus derselben Euro-Rechnung. */
-          var urow = { pb: v.pb, ev: v.ev, evSales: v.evSales, evEbitda: v.evEbitda, pFcf: v.pFcf, peg: null, mcap: v.marketCap, totalDebt: (f.latest && f.latest.annual && f.latest.annual.total_debt) ? f.latest.annual.total_debt.v : null, nv: [] };
           /* Eingestellter Handel (core/listing-staleness.js#noRecentTrading, Boersenwaehrung): kein „zum Vortag“, der Kurs ist kein aktueller. */
           var still = series && global.VUCore.ListingStaleness ? global.VUCore.ListingStaleness.noRecentTrading(series.points, { today: new Date().toISOString() }) : null;
           if (still) chg = null;
@@ -576,7 +569,7 @@
       [].forEach.call(list.children, function (li, k) { li.classList.toggle('is-active', k === i); li.setAttribute('aria-selected', String(k === i)); });
       if (i >= 0) input.setAttribute('aria-activedescendant', 'fu-hit-' + i); else input.removeAttribute('aria-activedescendant');
     }
-    function go(t, eu) { if (eu) { location.hash = '#/' + encodeURIComponent(eu); return; } fuPreview(t); }
+    function go(t, eu) { if (eu) { location.hash = '#/' + encodeURIComponent(eu); return; } fuOpen(t); }
     function paint() {
       var q = input.value;
       if (!q.trim()) { close(); live.textContent = ''; return; }
@@ -783,19 +776,14 @@
   function fpSh(title, more, to, id) {
     return el('div', { class: 'fp-sh', id: id || null }, [el('h2', { text: title }), more ? el('a', { class: 'fp-more', href: to }, more + ' ›') : null]);
   }
-  /* Aktien-Element: öffnet die Vorschau (assets/vu-stock-sheet.js), ganz geöffnet die Aktienseite. */
-  /* App-Konzept 2 (Owner 16.11.2026): jeder Tipp auf eine Firma (Liste, Suche, Rangliste, Karte) öffnet die Vorschau; Ziel /aktie/#/<T>.
+  /* Aktien-Element: öffnet die gemeinsame Aktienseite. */
+  /* App-Konzept 2 (Owner 16.11.2026): jeder Tipp auf eine Firma (Liste, Suche, Rangliste, Karte) führt auf /aktie/#/<T>.
      Die Unternehmensseite #/<T> bleibt für Lesezeichen und die bewussten Wege („Zahlen“, Kapitel) erreichbar. */
   function fuStock(t, name, attrs) {
     var a = attrs || {}; a.href = '/aktie/#/' + encodeURIComponent(t); a['data-vu-stock'] = t; a['data-vu-stock-name'] = name || t; return a;
   }
-  /** Vorschau aus Code (Enter in der Suche); ohne Vorschau die Unternehmensseite. */
-  function fuPreview(t, name) {
-    var go = function () { location.hash = '#/' + encodeURIComponent(t); };
-    var run = function () { try { global.VUStockSheet.open(t, { name: name || t }).then(function (ok) { if (!ok) go(); }, go); } catch (e) { go(); } };
-    if (global.VUStockSheet && global.VUStockSheet.open) { run(); return; }
-    var sc = document.createElement('script'); sc.src = '/assets/vu-stock-sheet.js'; sc.onload = run; sc.onerror = go; document.head.appendChild(sc);
-  }
+  /** Aktienseite aus Code (Enter in der Suche). */
+  function fuOpen(t) { location.assign('/aktie/#/' + encodeURIComponent(t)); }
   function stockLink(t, name, cls, kids, label) {
     return el('a', { class: cls, href: '/aktie/#/' + encodeURIComponent(t), 'data-vu-stock': t, 'data-vu-stock-name': name || t, 'aria-label': label || null }, kids);
   }
@@ -1070,7 +1058,7 @@
     }
     input.addEventListener('input', paint);
     input.addEventListener('keydown', function (ev) {
-      if (ev.key === 'Enter') { ev.preventDefault(); var t = firstHit ? firstHit.ticker : M.normTicker(input.value); if (firstHit && firstHit.eu) location.hash = '#/' + encodeURIComponent(firstHit.eu); else if (M.validTicker(t)) fuPreview(t, firstHit && firstHit.name); }
+      if (ev.key === 'Enter') { ev.preventDefault(); var t = firstHit ? firstHit.ticker : M.normTicker(input.value); if (firstHit && firstHit.eu) location.hash = '#/' + encodeURIComponent(firstHit.eu); else if (M.validTicker(t)) fuOpen(t); }
       else if (ev.key === 'Escape') location.hash = '#/';
     });
     put(main, el('form', { class: 'fu-bigq', role: 'search', onsubmit: function (e) { e.preventDefault(); } }, [glyph('search', 'fu-glyph'), input, cancel]), out);

@@ -1393,5 +1393,9 @@
 "MERCK Kommanditgesellschaft auf Aktien":"MERCK Kommanditgesellschaft auf Aktien",
 "seit {x} ({x} Jahre)":"since {x} ({x} years)",
 "seit GJ {x} ({x} Jahre).":"since FY {x} ({x} years).",
-"Max: alle verfügbaren Geschäftsjahre – seit GJ {x} ({x} Jahre).":"Max: all available fiscal years – since FY {x} ({x} years)."
+"Max: alle verfügbaren Geschäftsjahre – seit GJ {x} ({x} Jahre).":"Max: all available fiscal years – since FY {x} ({x} years).",
+"Beträge in Euro, umgerechnet aus {x} mit Kursen der EZB.":"Amounts in euros, converted from {x} at ECB rates.",
+"Wachstumsraten enthalten den Wechselkurs.":"Growth rates include the exchange rate.",
+"Beträge in Euro, wie berichtet.":"Amounts in euros, as reported.",
+"Bewertung zum Schlusskurs vom {x}.":"Valuation at the closing price of {x}."
 }});

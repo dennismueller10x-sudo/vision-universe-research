@@ -712,12 +712,13 @@ for(const width of [1440,390]){
   /* Konzept Quant 2026-11 (QX03, #1819): Trefferzeile mit Profil (a.qk-pr); a.qx-row bleibt fuer die Ansicht ohne VUUI. */
   const treffer='main#qx-main a.qk-pr, main#qx-main a.qx-row';
   await page.locator(treffer).first().waitFor({timeout:30000}).catch(()=>bad.push('KEIN_TREFFER'));
-  /* App-Konzept 2 (Owner 16./17.11.2026): ein Tipp auf einen Treffer oeffnet die Aktien-Vorschau des Rahmens; die Quant-Aktienseite
-     erreicht man von dort ueber die Modul-Pille - hier direkt ueber ihre Adresse, damit der Verlauf der Hash-App geprueft bleibt. */
+  /* Owner 02.01.2027: ein Tipp auf einen Treffer oeffnet direkt die gemeinsame Aktienseite /aktie/#/<T>; Zurueck fuehrt wieder in den
+     Screener. Die Quant-Aktienseite wird danach ueber ihre Adresse geoeffnet, damit der Verlauf der Hash-App geprueft bleibt. */
   const tk=await page.locator(treffer).first().getAttribute('data-vu-stock').catch(()=>null);
   await page.locator(treffer).first().click().catch(()=>{});
-  if(!await page.locator('a[data-vsk-open]').first().waitFor({timeout:30000}).then(()=>true,()=>false))bad.push('VORSCHAU_NICHT_GEOEFFNET');
-  await page.keyboard.press('Escape');
+  if(!await page.waitForURL(u=>u.pathname==='/aktie/'&&u.hash==='#/'+tk,{timeout:30000}).then(()=>true,()=>false))bad.push('AKTIENSEITE_NICHT_GEOEFFNET');
+  else{if(!await page.locator('#ak-kopf h1').first().waitFor({timeout:30000}).then(()=>true,()=>false))bad.push('AKTIENSEITE_LEER');await page.waitForLoadState('networkidle',{timeout:20000}).catch(()=>{});await page.goBack();}
+  if(!await ansicht('screener'))bad.push('ZURUECK_VON_AKTIE_NICHT_SCREENER');
   const ziel=tk?'#/aktie/'+tk:null;
   if(ziel)await page.evaluate(h=>{location.hash=h;},ziel);
   if(!await ansicht('aktie'))bad.push('AKTIE_NICHT_ERREICHT');

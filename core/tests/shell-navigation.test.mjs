@@ -16,8 +16,8 @@ const require = createRequire(import.meta.url);
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const source = readFileSync(join(root, 'assets/site-navigation.js'), 'utf8');
 const sandbox = { HTMLElement: class {}, URL, URLSearchParams, customElements: { define() {} } };
-vm.runInNewContext(source.replace(/\}\)\(\);\s*$/, 'globalThis.__nav = { styles, THEMES, PRODUCTS, dockStyles, groups, routeScore, menuState, productIcon, DOCK_PRODUCT_ICONS, dockProductIcon, DOCK_ICONS, dockIcon, DOCK, dockActive, dockPage, tabEntries, tabActive, dockIcons, worldOf, menuGroups, themeWanted, stockSheet, isoDate };})();'), sandbox);
-const { styles, THEMES, PRODUCTS, dockStyles, groups, routeScore, menuState, productIcon, DOCK_PRODUCT_ICONS, dockProductIcon, DOCK_ICONS, dockIcon, DOCK, dockActive, dockPage, tabEntries, tabActive, dockIcons, worldOf, menuGroups, themeWanted, stockSheet, isoDate } = sandbox.__nav;
+vm.runInNewContext(source.replace(/\}\)\(\);\s*$/, 'globalThis.__nav = { styles, THEMES, PRODUCTS, dockStyles, groups, routeScore, menuState, productIcon, DOCK_PRODUCT_ICONS, dockProductIcon, DOCK_ICONS, dockIcon, DOCK, dockActive, dockPage, tabEntries, tabActive, dockIcons, worldOf, menuGroups, themeWanted, stockTap, isoDate };})();'), sandbox);
+const { styles, THEMES, PRODUCTS, dockStyles, groups, routeScore, menuState, productIcon, DOCK_PRODUCT_ICONS, dockProductIcon, DOCK_ICONS, dockIcon, DOCK, dockActive, dockPage, tabEntries, tabActive, dockIcons, worldOf, menuGroups, themeWanted, stockTap, isoDate } = sandbox.__nav;
 
 const loc = (url) => { const u = new URL(url, 'https://research.visionuniverse.de'); return { pathname: u.pathname, hash: u.hash, search: u.search }; };
 
@@ -839,40 +839,26 @@ test('Fenster des Rahmens: „Daten & Hinweise“ aus den Pflicht-Hinweisen, „
   assert.match(source, /const k = j && isoDate\(j\.asOf\); if \(k && !dataBus\.own\)/, 'nur mit gueltigem Datum; die Meldung der Seite geht vor');
 });
 
-test('Aktien-Vorschau: Tipp auf data-vu-stock laedt vu-stock-sheet.js einmal und oeffnet VUStockSheet; sonst gilt der Link', async () => {
+test('Tipp auf eine Aktie (data-vu-stock) fuehrt direkt auf /aktie/#/<T>, ohne Vorschau (Owner 02.01.2027)', () => {
   const el = (attrs, inner) => ({ attrs, getAttribute: k => attrs[k] ?? null, contains: x => x === inner });
-  const click = (target, extra) => { const e = { button: 0, defaultPrevented: false, preventDefault() { this.defaultPrevented = true; }, target, ...extra }; return e; };
+  const click = (target, extra) => ({ button: 0, defaultPrevented: false, preventDefault() { this.defaultPrevented = true; }, target, ...extra });
   const hit = node => ({ closest: sel => sel === '[data-vu-stock]' ? node : null });
-  const link = el({ 'data-vu-stock': 'NVDA', 'data-vu-stock-name': 'NVIDIA', href: '/quant/#/aktie/NVDA' });
-  // 1. Datei vorhanden: einmal laden, dann oeffnen
-  let api = null, loads = 0; const opened = [], went = [];
-  let handler = stockSheet({ has: () => api, load: () => { loads++; api = { open: (t, o) => { opened.push([t, o.name, o.trigger === link]); } }; return Promise.resolve(); }, go: h => went.push(h) });
-  let e = click(hit(link)); assert.equal(handler(e), true); assert.equal(e.defaultPrevented, true);
-  await new Promise(r => setTimeout(r, 0));
-  e = click(hit(link)); handler(e);
-  assert.equal(loads, 1); assert.deepEqual(opened, [['NVDA', 'NVIDIA', true], ['NVDA', 'NVIDIA', true]]); assert.deepEqual(went, []);
-  // 2. Strg/Cmd/Umschalt/Mittelklick und bereits behandelte Klicks: der Browser entscheidet
-  for (const extra of [{ ctrlKey: true }, { metaKey: true }, { shiftKey: true }, { button: 1 }, { defaultPrevented: true }]) { e = click(hit(link), extra); assert.equal(handler(e), false); }
-  // 3. Aktienkopf (kein Ziel) und Tipps daneben oeffnen nichts
-  e = click(hit(el({ 'data-vu-stock': 'NVDA' }))); assert.equal(handler(e), false); assert.equal(e.defaultPrevented, false);
-  assert.equal(handler(click(hit(null))), false);
-  // 4. Eigenes Bedienelement in einer Karte (Herz) behaelt seine Funktion
-  const heart = {}; const card = el({ 'data-vu-stock': 'AAPL', 'data-vu-href': '/quant/#/aktie/AAPL' }, heart);
-  e = click({ closest: sel => sel === '[data-vu-stock]' ? card : heart }); assert.equal(handler(e), false);
-  // 5. Datei fehlt: dem Ziel folgen, danach gilt der normale Link
-  api = null; went.length = 0;
-  handler = stockSheet({ has: () => api, load: () => Promise.reject(new Error('404')), go: h => went.push(h) });
-  e = click(hit(link)); assert.equal(handler(e), true);
-  await new Promise(r => setTimeout(r, 0));
-  assert.deepEqual(went, ['/quant/#/aktie/NVDA']);
-  e = click(hit(link)); assert.equal(handler(e), false); assert.equal(e.defaultPrevented, false, 'zweiter Tipp: normaler Link');
-  // 6. open() meldet false oder wirft: dem Ziel folgen
-  for (const open of [() => false, () => { throw new Error('x'); }]) {
-    went.length = 0; handler = stockSheet({ has: () => ({ open }), load: () => Promise.resolve(), go: h => went.push(h) });
-    handler(click(hit(link))); assert.deepEqual(went, ['/quant/#/aktie/NVDA']);
-  }
-  // Verdrahtung: ein Lader je Seite, vor dem Karten-Einstieg (der behandelte Klicks ueberspringt)
-  assert.match(source, /sc\.src = '\/assets\/vu-stock-sheet\.js'/);
-  assert.match(source, /window\.VUStockSheet && typeof window\.VUStockSheet\.open === 'function'/);
-  assert.ok(source.indexOf('window.__vuStockSheet = true') < source.indexOf('window.__vuCardLink = true'));
+  const went = [], handler = stockTap(h => went.push(h));
+  // 1. Ziel ist schon die Aktienseite: der Link gilt unveraendert
+  let e = click(hit(el({ 'data-vu-stock': 'NVDA', href: '/aktie/#/NVDA' }))); assert.equal(handler(e), false); assert.equal(e.defaultPrevented, false);
+  // 2. Anderes Ziel (z. B. Elliott-Karte): trotzdem dieselbe Aktienseite
+  const link = el({ 'data-vu-stock': 'NVDA', href: '/elliott/#/NVDA' });
+  e = click(hit(link)); assert.equal(handler(e), true); assert.equal(e.defaultPrevented, true);
+  handler(click(hit(el({ 'data-vu-stock': 'ref_SAP_DE_XETR', 'data-vu-href': '/discover/#/s/EUROPE/ref_SAP_DE_XETR' }))));
+  assert.deepEqual(went, ['/aktie/#/NVDA', '/aktie/#/ref_SAP_DE_XETR']); went.length = 0;
+  // 3. Strg/Cmd/Umschalt/Mittelklick und bereits behandelte Klicks: der Browser entscheidet
+  for (const extra of [{ ctrlKey: true }, { metaKey: true }, { shiftKey: true }, { button: 1 }, { defaultPrevented: true }]) assert.equal(handler(click(hit(link), extra)), false);
+  // 4. Aktienkopf (kein Ziel), Tipps daneben und eigene Bedienelemente (Herz) oeffnen nichts
+  assert.equal(handler(click(hit(el({ 'data-vu-stock': 'NVDA' })))), false); assert.equal(handler(click(hit(null))), false);
+  const heart = {}, card = el({ 'data-vu-stock': 'AAPL', 'data-vu-href': '/quant/#/aktie/AAPL' }, heart);
+  assert.equal(handler(click({ closest: sel => sel === '[data-vu-stock]' ? card : heart })), false);
+  assert.deepEqual(went, []);
+  // Verdrahtung: vor dem Karten-Einstieg (der behandelte Klicks ueberspringt); keine Seite laedt dafuer mehr die Vorschau
+  assert.ok(source.indexOf('window.__vuStockTap = true') > 0 && source.indexOf('window.__vuStockTap = true') < source.indexOf('window.__vuCardLink = true'));
+  for (const f of ['assets/site-navigation.js', 'discover/ui/v3.js', 'technical/app.js', 'fundamental/app.js']) assert.doesNotMatch(readFileSync(new URL('../../' + f, import.meta.url), 'utf8'), /VUStockSheet\.open|'\/assets\/vu-stock-sheet\.js'/, f);
 });

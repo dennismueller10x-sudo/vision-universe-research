@@ -329,12 +329,9 @@ for(const width of (engine==='webkit'?[390]:[320,390,1440]))for(const colorSchem
   const v3=await page.locator('.dv3-overview').count();
   /* Konzept „Reihe für Reihe“ (a-full): die nächsten Aktien stehen als Poster in „Mehr wie …“. */const next=page.locator(v3?'.dv3-overview .dv3-next a.dr-poster__a[data-vu-stock]':'.dv2-stock-neighbors .dx-rail a[href^="#/s/"]').first();await next.scrollIntoViewIfNeeded();
   const href=await next.getAttribute('href');assert(href&&!href.endsWith('/AAPL'),'Next stock must differ from current stock');await screenshot(page,key+'-stock-onward');
-  /* App-Konzept 2 (Prototyp: Poster öffnen das Fenster „stock“, „Ganz öffnen“ führt auf #v-aktie; Owner 16.11.2026: jeder Tipp auf eine Aktie):
-     ein Tipp auf ein Aktien-Element mit data-vu-stock öffnet die Vorschau (assets/vu-stock-sheet.js), „Ganz öffnen“ die gemeinsame
-     Aktienseite /aktie/#/<T>. Der Link selbst ist dieses Ziel (Strg/Cmd-Klick, ohne Vorschau). */
+  /* Owner 02.01.2027: ein Tipp auf eine Aktie öffnet überall direkt die gemeinsame Aktienseite /aktie/#/<T>, ohne Vorschau. */
   const sym=await next.getAttribute('data-vu-stock');
-  if(sym){assert.equal(href,'/aktie/#/'+sym,'Poster targets the shared stock page');await next.click();await page.locator('[data-vsk-ticker="'+sym+'"] .vu-sheet-ui').first().waitFor({timeout:15000});
-   await page.locator('[data-vsk-ticker="'+sym+'"] [data-vsk-open]').first().click();
+  if(sym){assert.equal(href,'/aktie/#/'+sym,'Poster targets the shared stock page');await next.click();
    await page.waitForURL(url=>url.pathname==='/aktie/'&&url.hash==='#/'+sym);await page.locator('h1').first().waitFor();
    /* 10.12.2026 (main 48419437441, 48449893711, PR #2803): die Aktienseite laedt nach dem h1 weiter (reel-content, discover-series-long);
       die naechste Pruefung navigierte mitten hinein, WebKit meldete die abgebrochenen Abrufe als Seitenfehler. Erst ruhig werden lassen. */

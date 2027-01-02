@@ -777,9 +777,8 @@ Object.defineProperty(window,'QXPages',{configurable:true,set(pages){
   if(!await dialog.evaluate(d=>d.open))befund('keyboard-navigation',width,'Strg+K oeffnet die Suche nicht');
   await searchInput.fill('TSLA');await dialog.locator('#qx-search-list a.qx-hit').filter({hasText:'TSLA'}).first().waitFor();
   await page.keyboard.press('ArrowDown');await page.keyboard.press('Enter');
-  /* App-Konzept 2 (Owner 16./17.11.2026): Enter wirkt wie ein Tipp auf die Aktie - die Suche schliesst und die Aktien-Vorschau
-     des Rahmens oeffnet („Ganz öffnen“ fuehrt auf /aktie/#/TSLA); ohne Vorschau-Daten geht der Link selbst auf. */
-  await page.waitForFunction(()=>!document.querySelector('dialog.qx-dialog[open]')&&(document.querySelector('a[data-vsk-open]')||/TSLA/.test(location.pathname+location.hash)),null,{timeout:30000});
+  /* Owner 02.01.2027: Enter wirkt wie ein Tipp auf die Aktie und fuehrt direkt auf /aktie/#/TSLA. */
+  await page.waitForURL(u=>u.pathname==='/aktie/'&&u.hash==='#/TSLA',{timeout:30000});await page.locator('#ak-kopf h1').waitFor({timeout:30000});
   if(await dialog.evaluate(d=>d.open).catch(()=>false))befund('keyboard-navigation',width,'Dialog bleibt nach der Auswahl offen');
   await frisch(page,'#/aktie/TSLA','aktie');
   await page.locator('.qx-stock-hero h1').filter({hasText:'Tesla'}).waitFor();

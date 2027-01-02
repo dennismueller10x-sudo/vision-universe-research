@@ -366,6 +366,8 @@
     var rows = b.years.map(function (y) {
       var info = keyInfo(b, 'annual', y);
       if (!(val[y] > 0)) return Object.assign(info, { v: null, gap: true, reason: null });
+      /* Europa: die Dividende liegt oft nur für ein Jahr vor. Ohne Vorjahr ist „0 Jahre“ keine Aussage, sondern eine Lücke. */
+      if (b.source === 'europe' && !(val[y - 1] > 0)) return Object.assign(info, { v: null, gap: true, reason: null });
       var n = 0, z = y;
       while (val[z - 1] > 0) {
         var f = splitRatio(b, z - 1, z);
