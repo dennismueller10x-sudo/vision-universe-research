@@ -188,7 +188,7 @@ test("AK-10 · Seite /aktie/: Steckbrief, Auflöser Z2 bleibt, Skripte in Reihen
   assert.match(html, /if \(\/\^#\\\/\.\/\.test\(location\.hash\)\)/, "mit Kürzel im Hash zeichnet die Seite, sonst gilt die Aktienadresse Z2");
   assert.match(html, /<main id="ak-main" class="vsk ak"/);
   const app = read("aktie/app.js");
-  for (const id of ["fundamental", "quant", "technical", "supertrader", "hedgefonds", "elliott", "discover", "hinweise"]) assert.match(app, new RegExp("\\n    " + id + ": function \\(v\\)"), id);
+  for (const id of ["fundamental", "quant", "technical", "supertrader", "hedgefonds", "elliott", "discover", "hinweise"]) assert.match(app, new RegExp("\\n    " + id + ": function \\(v[,)]"), id);
   for (const p of ['"/fundamental/#/"', '"/quant/#/aktie/"', '"/technical/#/chart/"', '"/supertrader/stock/"', '"/hedgefonds/#/aktie/"', '"/elliott/#/"', '"/discover/#/s/US_REAL/"']) assert.ok(read("assets/vu-stock-sheet.js").includes(p), "Weg ins Modul " + p);
   assert.ok(existsSync(join(ROOT, "aktie/app.css")));
 });
@@ -309,9 +309,9 @@ test("AK-16 · Supertrader: ein nicht gelisteter Ausschnitt heißt „Keine der 
 
 test("AK-17 · ausführliche Fenster: Kapitel der Modulseite aus deren eigenen Diensten, lädt erst beim Öffnen, Weiter-Knopf zum nächsten Modul", () => {
   const W = require(join(ROOT, "aktie", "fenster.js")), app = read("aktie/app.js"), html = read("aktie/index.html"), src = read("aktie/fenster.js");
-  for (const p of [...W.model.QUANT, ...W.model.FUND]) { assert.ok(existsSync(join(ROOT, p)), p); assert.ok(!html.includes(`src="${p}?`) || p === "/core/exchanges.js", "erst beim Öffnen: " + p); }
+  for (const p of [...W.model.QUANT, ...W.model.FUND, ...W.model.TECH]) { assert.ok(existsSync(join(ROOT, p)), p); assert.ok(!html.includes(`src="${p}?`) || p === "/core/exchanges.js", "erst beim Öffnen: " + p); }
   assert.match(html, /fenster\.js\?v=\d+[\s\S]*app\.js\?v=/);
-  for (const id of ["fundamental", "quant"]) { assert.ok(W.has(id)); assert.ok(app.includes(`nextBtn(v, "${id}")`)); }
+  for (const id of ["fundamental", "quant", "technical", "supertrader", "hedgefonds"]) { assert.ok(W.has(id)); assert.ok(app.includes(`nextBtn(v, "${id}")`)); }
   assert.match(app, /if \(!W \|\| !W\.has\(id\) \|\| v\.eu\) return;/);
   assert.match(src, /Rückrechnung, keine Prognose/);
   const out = W.html([{ id: "a", label: "A<b", title: "T", html: "<p>x</p>" }, { id: "b", label: "B", title: "U", late: Promise.resolve(null) }]);
@@ -329,4 +329,39 @@ test("AK-18 · Quant-Fenster: Profil nach Rang, Verteilung mit Kennzeichnung, oh
   const two = W.model.quantSections({ ...base, replay: { levels: [{ id: "SAME_STOCK", state: "AVAILABLE", text: "10 Lagen.", horizons: [h] }] } }, { VM });
   assert.match(two[1].html, /Rückrechnung, keine Prognose/); assert.match(two[1].html, /&lt; −30|< −30/); assert.match(two[1].html, /Nach 6 Monaten lagen 60 % der Fälle höher/);
   assert.match(W.model.columns([{ v: -5, label: "’24" }, { v: 10, label: "’25" }], 100), /is-last/);
+});
+
+test("AK-19 · Supertrader-Fenster: Protokoll wie auf der Supertrader-Seite, alle 13 Methoden, Ergebnis nur nach der Abgabe", () => {
+  const W = require(join(ROOT, "aktie", "fenster.js")), ST = require(join(ROOT, "supertrader", "assets", "st-names.js"));
+  const t = (state, date, price, ruleId) => ({ state, date, price, ruleId });
+  const doc = { strategies: { DARVAS_BOX: { open: [], closed: [{ state: "CLOSED", entry: { price: 100 }, transitions: [t("ENTRY_READY", "2026-10-01", 99), t("ACTIVE", "2026-10-02", 100), t("WARNING", "2026-10-03", 97), t("ACTIVE", "2026-10-04", 101), t("CLOSED", "2026-10-08", 98)] }],
+    retired: [{ state: "INVALIDATED", transitions: [t("INVALIDATED", "2026-09-28", 90, "LC-VERSION-RETIRED")] }] } } };
+  const ev = W.model.stEvents(doc, ST);
+  assert.deepEqual(ev.list.map((x) => x.st), ["CLOSED", "ACTIVE_AGAIN", "WARNING", "ACTIVE", "ENTRY_READY"]);
+  assert.ok(Math.abs(ev.list[0].res[0] + 0.02) < 1e-9); assert.equal(ev.open.length, 0);
+  const out = W.model.supertraderSections({ entries: [{ id: "C03", met: [1, 2], notMet: [], pending: [1] }], asOf: "2026-12-31" }, doc, ST);
+  assert.deepEqual(out.map((s) => s.id), ["methoden", "depot", "protokoll"]);
+  assert.equal(out[0].html.match(/akf-d/g).length, ST.ORDER.length); assert.ok(out[0].html.indexOf("Darvas · Box") < out[0].html.indexOf("Weinstein"));
+  assert.match(out[2].html, /Regel-Ergebnis, keine Prognose/); assert.match(out[2].html, /−2,00 %/);
+  assert.deepEqual(W.model.supertraderSections({ entries: [] }, null, ST).map((s) => s.id), ["methoden"]);
+});
+
+test("AK-20 · Hedgefonds-Fenster: nur bekannte Fonds zählen, Stars nach Wert, ohne Insider kein Kapitel; Ausschnitt-Zahl wie im Modul", async () => {
+  const W = require(join(ROOT, "aktie", "fenster.js"));
+  const shards = read("hedgefonds/app.js").match(/STOCK_SHARDS = (\d+)/)[1]; assert.ok(read("aktie/fenster.js").includes("return s % " + shards + ";"));
+  const a = { holders: [{ s: "x", v: 2e6, w: 1, st: "new" }, { s: "y", v: 3e9, w: 2, st: "added", d: 10 }, { s: "fehlt", v: 9e9, w: 1 }, { s: "u", v: 1e6, w: 1, st: "reduced", d: -5 }], sellers: [{ s: "u", v: 1e6, st: "sold" }] };
+  const f = (slug, category) => ({ slug, name: slug.toUpperCase() + " LLC", category });
+  const out = W.model.hedgefondsSections(a, { latestPeriod: "2026-09-30", hedgefondsCount: 9, funds: [f("x", "Investoren"), f("y", "Investoren")] }, null, Promise.resolve({ funds: [f("u", "Hedgefonds")] }));
+  assert.deepEqual(out.map((s) => s.id), ["stars", "fonds"]); assert.ok(out[0].html.indexOf(">Y<") < out[0].html.indexOf(">X<"));
+  const late = await out[1].late; assert.match(late, /Halten<\/span><b>3</); assert.match(late, /davon 1 neu/); assert.match(late, /3,0 Mrd\. \$/);
+});
+
+test("AK-21 · Technical-Fenster: nennt nach dem Laden die Zonen des Moduls, Befunde mit Regel, keine Prognose", async () => {
+  const W = require(join(ROOT, "aktie", "fenster.js")), app = read("aktie/app.js");
+  assert.match(app, /SHEETS\.technical\(v, r\.zones\)/);
+  const M = { price: (v) => v + " $", plain: (s) => s };
+  const out = W.model.technicalSections({ M, close: 100, asOf: "2026-12-31", F: {}, lv: { nearestResistance: { zoneLow: 110, zoneHigh: 112, center: 111, touches: 2 }, nearestSupport: null }, guide: { steps: [{ n: 1, title: "Richtung", text: "x" }], note: "keine Vorhersage" },
+    findings: [{ title: "Boden", text: "y", formation: { direction: "BULLISH", rules: { detect: "a", confirm: "b", invalidate: "c" } } }], hist: Promise.resolve([]) });
+  assert.match(out[1].html, /110–112 \$/); assert.match(out[1].html, /keine unter dem Kurs/); assert.match(out[2].html, /Ungültig, wenn:/); assert.match(out[2].html, /keine Prognose/);
+  assert.equal(await out[3].late, null);
 });
