@@ -20,6 +20,31 @@ export function quartale(heute, seit) {
   for (let i = q(seit); i <= q(heute); i++) r.push(Math.floor(i / 4) + "/QTR" + ((i % 4) + 1));
   return r;
 }
+/** Holt die Quartalsverzeichnisse der Reihe nach. holen(q) -> {status, text}.
+    Die SEC antwortet auf ein noch nicht angelegtes Verzeichnis mit 403 (wie auf jeden fehlenden Pfad unter Archives).
+    Fehlt nur das laufende Quartal in seinen ersten Tagen, gilt es als noch nicht angelegt: dann zaehlt das Vorquartal
+    (wird nachgeholt, falls es nicht schon in der Liste stand). Eine echte Sperre (User-Agent, Ratenlimit) trifft auch
+    das Vorquartal und bleibt ein Fehler; ebenso jedes aeltere fehlende Quartal. Ergebnis {texte, fehlt} oder {fehler}. */
+export const SCHONFRIST_TAGE = 14;
+export async function verzeichnisse(liste, holen, heute) {
+  const jetzt = quartale(heute, heute)[0], beginn = jetzt.slice(0, 4) + "-" + String((Number(jetzt.slice(-1)) - 1) * 3 + 1).padStart(2, "0") + "-01";
+  const jung = (Date.parse(heute) - Date.parse(beginn)) / 864e5 < SCHONFRIST_TAGE, vor = (q) => { const j = Number(q.slice(0, 4)), n = Number(q.slice(-1)); return n > 1 ? j + "/QTR" + (n - 1) : j - 1 + "/QTR4"; };
+  const texte = new Map(), offen = [...liste];
+  let fehlt = null;
+  while (offen.length) {
+    const q = offen.shift(), r = await holen(q);
+    if (r.status === 200) { texte.set(q, r.text); continue; }
+    if ((r.status === 403 || r.status === 404) && q === jetzt && jung && !fehlt) {
+      fehlt = q;
+      if (!texte.has(vor(q)) && !liste.includes(vor(q))) offen.push(vor(q));
+      continue;
+    }
+    return { fehler: "Verzeichnis " + q + ": HTTP " + r.status };
+  }
+  if (fehlt && !texte.has(vor(fehlt))) return { fehler: "Verzeichnis " + fehlt + " fehlt und Vorquartal " + vor(fehlt) + " nicht geladen" };
+  if (!texte.size) return { fehler: "kein Verzeichnis geladen" };
+  return { texte: [...texte.values()], fehlt };
+}
 /** tickerZuCik: {T: cik}; bekannt: Map T -> Set der gezeigten Berichte. */
 export function faellig(filings, tickerZuCik, bekannt, seit, nurBekannte) {
   const je = new Map();
@@ -49,13 +74,15 @@ if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
     if (c?.cik) { tc[t] = c.cik; bekannt.set(t, new Set(Object.keys(lies("aktie/berichte/" + t + ".json").berichte))); }
   }
   for (const [t, c] of Object.entries(map)) if (["RESOLVED", "PENDING_SUCCESSION_EVIDENCE"].includes(c.status) && universum.has(t) && !tc[t]) tc[t] = c.cik;
-  const alle = [];
-  for (const q of quartale(heute, seit)) {
+  const v = await verzeichnisse(quartale(heute, seit), async (q) => {
     const r = await fetch("https://www.sec.gov/Archives/edgar/full-index/" + q + "/form.idx", { headers: { "User-Agent": ua }, signal: AbortSignal.timeout(120000) });
-    if (!r.ok) { console.error("Verzeichnis " + q + ": HTTP " + r.status); process.exit(1); }
-    alle.push(...zeilen(await r.text()));
+    const text = r.ok ? await r.text() : "";
     await new Promise((x) => setTimeout(x, 500));
-  }
+    return { status: r.status, text };
+  }, heute);
+  if (v.fehler) { console.error(v.fehler); process.exit(1); }
+  if (v.fehlt) console.log("Verzeichnis " + v.fehlt + " noch nicht angelegt (SEC 403/404 am Quartalsanfang), Vorquartal zaehlt");
+  const alle = v.texte.flatMap(zeilen);
   if (!alle.length) { console.error("Verzeichnis ohne 10-K: Format geaendert?"); process.exit(1); }
   const t = faellig(alle, tc, bekannt, seit, process.argv.includes("--bekannt"));
   fs.writeFileSync(out, t.join(","));
