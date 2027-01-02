@@ -1,5 +1,24 @@
 # Git-Sicherung: Speicherbedarf, Grenzen, Ausweichplan
 
+## Stand 02.01.2027: Streaming statt Mirror
+
+Das Research-Repo ist gewachsen: GitHub nennt 59,7 GB, am 30.10.2026 hatte der Mirror 17,2 GB. Die Speicherprobe vom 02.01.2027 (Lauf 53293837938) bricht den Mirror-Klon bei 43,7 GB freiem Platz mit „No space left on device“ ab. Der Bundle-Modus passt also nicht mehr auf den kostenlosen Runner.
+
+**Neu: `VU_GIT_MODE=stream`** (Standard `auto` wählt es, wenn der Mirror nicht passt):
+- kein lokaler Klon: `lib/git_stream.py` fordert über das Git-Protokoll v2 ein Pack mit den Objekten seit dem letzten gesicherten Stand an. Beim ersten Lauf kommt alles.
+- Das Bundle (Kopf + Pack) läuft direkt in `restic backup --stdin`. Auf der Platte liegen nur Ref-Listen.
+- dieselbe Kette `gitb-<name>`; Wiederherstellung (`vu-restore.sh get`) und Kettenprüfung bleiben gleich; ein Wechsel zwischen den Modi setzt die Kette fort.
+- Prüfung beim Sichern: Pack-Kopf und SHA-1-Prüfsumme über das ganze Pack (vom Server), SHA-256 des Bundles in `chain.txt`. Bricht der Strom ab, wird der halbe Stand vergessen, die Kette bleibt unverändert.
+- **Unterschied zum Bundle-Modus:** Dort prüfte `git index-pack` beim Klon jedes Objekt einzeln. Im Streaming-Modus geschieht das erst bei der Wiederherstellung (`index-pack`, `fsck`). Die Restore-Probe auf dem Runner prüft eine zu große Kette gestreamt (SHA-256 je Bundle); das vollständige Einspielen braucht eine Maschine mit mindestens doppelter Repo-Größe an freiem Platz.
+
+**Messung auf dem Runner (02.01.2027, Lauf 53300530871, nur lesend, restic im Trockenlauf):** Voll-Bundle 60,2 GB, 6.596.532 Objekte, 5.078 Refs, in 11 Minuten vollständig gestreamt, SHA-1-Prüfsumme des Packs in Ordnung, Arbeitsverzeichnis unter 1 MB. Der echte erste Lauf braucht zusätzlich die Zeit für den Upload nach B2; die Folgeläufe übertragen nur den Zuwachs.
+
+Was bleibt: Für die vollständige Wiederherstellung des Research-Repos braucht es rund 130 GB freien Platz (Bundle + entpacktes Repo), z. B. eine Cloud-VM für die Dauer der Wiederherstellung.
+
+---
+
+## Stand 30.10.2026 (historisch)
+
 ## Verfahren
 
 | Schritt | Platz auf dem Runner |
