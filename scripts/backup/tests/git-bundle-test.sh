@@ -2,7 +2,7 @@
 # Git-Bundle-Kette: Speicherbedarf, Hardlink, Vollstaendigkeit, Wiederherstellung, Fehlerfaelle.
 # Nur synthetische Daten, lokales restic-Repository, kein Netz.
 #
-#   tests/git-bundle-test.sh          (G01-G19)
+#   tests/git-bundle-test.sh          (G01-G29)
 #   VU_TEST_BLOB_MB=40 tests/...       groesseres Test-Repository fuer die Speichermessung
 set -uo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -157,6 +157,64 @@ restic forget "$S2" >/dev/null 2>&1
 restore_to gitb-demo "$Sg" "$T/rbroken" >/dev/null; rrc=$?
 check "G18 fehlendes Bundle in der Kette: Kettenpruefung und Wiederherstellung melden es, kein halber Mirror" bash -c "
   [ $vrc -ne 0 ] && grep -q 'gitb-demo: Kette UNVOLLSTAENDIG' '$T/chain.out' && [ $rrc -ne 0 ] && grep -q 'fehlt, Kette unvollstaendig' '$T/rbroken.log'"
+
+# ================================================================ Streaming-Modus (kein lokaler Klon)
+snap_latest() { restic snapshots --json --tag "src:$1" | python3 -c 'import json,sys; s=[x for x in json.load(sys.stdin) or [] if "part" not in (x.get("tags") or [])]; s.sort(key=lambda x: x["time"]); print(s[-1]["short_id"] if s else "")'; }
+: > "$VU_DISK_TRACE"
+VU_GIT_MODE=stream VU_GIT_REPOS="demos=file://$T/remote.git" "$ROOT/bin/vu-backup.sh" > "$T/s1.md" 2>&1; rc=$?
+Ss1=$(snap_latest gitb-demos)
+peak_stream=$(peak_kb gitb-demos)
+echo "      Spitzenbelegung Streaming ${peak_stream} KB (Mirror ${mirror_kb} KB)"
+check "G20 Streaming: Voll-Bundle ohne Klon, Arbeitsverzeichnis unter 5 % des Mirrors" bash -c "
+  [ $rc -eq 0 ] && [ '$(manifest_of gitb-demos bundleLayout)' = stream ] && [ '$(manifest_of gitb-demos bundleKind)' = full ] &&
+  [ $peak_stream -lt $(( mirror_kb / 20 + 1024 )) ]"
+ms1=$(restore_to gitb-demos "$Ss1" "$T/rs1")
+check "G21 Streaming: Wiederherstellung = Server (Objekte, Refs, fsck --full)" bash -c "
+  git -C '$ms1' fsck --full --no-progress >/dev/null 2>&1 && [ \"\$(objset '$ms1')\" = \"\$(objset '$T/remote.git')\" ] && [ \"\$(refset '$ms1')\" = \"\$(refset '$T/remote.git')\" ]"
+VU_GIT_MODE=stream VU_GIT_REPOS="demos=file://$T/remote.git" "$ROOT/bin/vu-backup.sh" > "$T/s2.md" 2>&1
+check "G22 Streaming ohne Aenderung: kein Bundle, Kette unveraendert" bash -c "[ '$(manifest_of gitb-demos bundleKind)' = none ] && [ $(manifest_of gitb-demos chainLength) -eq 1 ]"
+old_fb=$(git -C "$T/remote.git" rev-parse feature/b)
+head -c 200000 /dev/urandom > "$T/work-src/s.bin"; G add -A; G commit -qm s1; G push -q -f origin main
+G push -q origin --delete feature/b
+VU_GIT_MODE=stream VU_GIT_REPOS="demos=file://$T/remote.git" "$ROOT/bin/vu-backup.sh" > "$T/s3.md" 2>&1; rc=$?
+Ss3=$(snap_latest gitb-demos)
+ms3=$(restore_to gitb-demos "$Ss3" "$T/rs3"); ms1b=$(restore_to gitb-demos "$Ss1" "$T/rs1b")
+check "G23 Streaming inkrementell nach Force-Push und Branch-Loeschung: klein, neuester Stand = Server, alter Branch im frueheren Stand" bash -c "
+  [ $rc -eq 0 ] && [ '$(manifest_of gitb-demos bundleKind)' = inc ] && [ $(manifest_of gitb-demos bundleBytes) -lt 1000000 ] &&
+  [ \"\$(refset '$ms3')\" = \"\$(refset '$T/remote.git')\" ] && [ \"\$(git -C '$ms1b' rev-parse feature/b)\" = '$old_fb' ]"
+before=$(snap_count gitb-demos)
+head -c 300000 /dev/urandom > "$T/work-src/s2.bin"; G add -A; G commit -qm s2; G push -q origin main
+VU_TEST_STREAM_CUT_BYTES=150000 VU_GIT_MODE=stream VU_GIT_REPOS="demos=file://$T/remote.git" "$ROOT/bin/vu-backup.sh" > "$T/s4.md" 2>&1; rc=$?
+check "G24 Strom bricht ab: rot, halber Stand vergessen, Kette unveraendert" bash -c "
+  [ $rc -ne 0 ] && grep -q 'Bundle-Strom unvollstaendig' '$VU_STATUS_DIR/gitb-demos.json' && [ $(snap_count gitb-demos) -eq $before ] &&
+  [ '$(snap_latest gitb-demos)' = '$Ss3' ]"
+VU_GIT_MODE=stream VU_GIT_REPOS="demos=file://$T/remote.git" "$ROOT/bin/vu-backup.sh" > "$T/s5.md" 2>&1; rc=$?
+ms5=$(restore_to gitb-demos "$(snap_latest gitb-demos)" "$T/rs5")
+check "G25 naechster Lauf nach Abbruch: vollstaendig, Wiederherstellung = Server" bash -c "[ $rc -eq 0 ] && [ \"\$(objset '$ms5')\" = \"\$(objset '$T/remote.git')\" ]"
+# bestehende Kette (klassisches Voll-Bundle) laeuft im Streaming-Modus weiter
+VU_GIT_MODE=stream VU_GIT_REPOS="democ=file://$T/remote.git" "$ROOT/bin/vu-backup.sh" > "$T/s6.md" 2>&1; rc=$?
+mc2=$(restore_to gitb-democ "$(snap_latest gitb-democ)" "$T/rc2")
+check "G26 Wechsel Bundle-Modus -> Streaming auf bestehender Kette: inkrementell, Wiederherstellung = Server" bash -c "
+  [ $rc -eq 0 ] && [ '$(manifest_of gitb-democ bundleKind)' = inc ] && [ \"\$(objset '$mc2')\" = \"\$(objset '$T/remote.git')\" ]"
+# auto: waehlt Streaming, wenn der Mirror nicht passt
+( VU_BACKUP_ROOT="$ROOT"; source "$ROOT/lib/common.sh"; source "$ROOT/sources/git.sh"
+  a=$(VU_GIT_EXPECTED_GB=60 VU_TEST_FREE_KB=$((40*1048576)) git_pick_mode neu "file://$T/remote.git")
+  b=$(VU_GIT_EXPECTED_GB=1 VU_TEST_FREE_KB=$((40*1048576)) git_pick_mode neu "file://$T/remote.git")
+  [ "$a" = stream ] && [ "$b" = bundle ] ) > /dev/null 2>&1
+check "G27 Modus auto: Streaming bei 60 GB Mirror und 40 GB Platz, Bundle bei 1 GB" test $? -eq 0
+# volle Platte: kein wiederholter Klon
+mkdir -p "$T/nospacebin"; realgit=$(command -v git)
+cat > "$T/nospacebin/git" <<EOF
+#!/usr/bin/env bash
+if [ "\$1" = clone ]; then echo x >> "$T/clone-count"; echo "fatal: write error: No space left on device" >&2; exit 128; fi
+exec "$realgit" "\$@"
+EOF
+chmod +x "$T/nospacebin/git"
+PATH="$T/nospacebin:$PATH" VU_RETRY_DELAYS="1 1 1" VU_GIT_MODE=bundle VU_GIT_REPOS="demox=file://$T/remote.git" "$ROOT/bin/vu-backup.sh" > "$T/nospace3.md" 2>&1; rc=$?
+check "G28 volle Platte beim Klon: genau ein Versuch, klare Meldung" bash -c "[ $rc -ne 0 ] && [ \$(wc -l < '$T/clone-count') -eq 1 ] && grep -q 'Speicher erschoepft' '$VU_STATUS_DIR/gitb-demox.json'"
+# Restore-Probe mit zu wenig Platz: Kette gestreamt pruefen
+VU_TEST_FREE_KB=100 "$ROOT/bin/vu-restore.sh" drill "$T/drill-s" > "$T/drill-s.out" 2>&1
+check "G29 Restore-Probe bei zu wenig Platz: Git-Kette gestreamt geprueft (Pruefsummen)" grep -q 'gitb-demos OK Kette mit .* Bundles gestreamt geprueft' "$T/drill-s/drill-report.txt"
 
 echo; echo "Ergebnis: $PASS bestanden, $FAIL fehlgeschlagen"
 echo "Messung: Mirror ${mirror_kb} KB; Spitze geteilt ${peak_split} KB; Spitze klassisch ${peak_classic} KB"

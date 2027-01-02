@@ -83,6 +83,69 @@ for line in sys.stdin:
   echo "$snap"
 }
 
+# Kette pruefen, ohne sie einzuspielen (zu gross fuer die Platte): jedes Bundle aus chain.txt des
+# Ziel-Stands wird aus dem Backup gestreamt und seine SHA-256 verglichen; Bundle-Kopf muss gueltig sein.
+# Ausgabe: Ergebniszeile wie verify_restored.
+# Summe der Bundle-Groessen einer Git-Kette in KB (nur Metadaten)
+gitb_chain_kb() {
+  local src="$1" name="${1#gitb-}"
+  restic snapshots --json --host "$VU_HOST" --tag "src:$src" 2>/dev/null | python3 -c '
+import json, subprocess, sys
+path = sys.argv[1]; seen = {}
+for s in json.load(sys.stdin) or []:
+    out = subprocess.run(["restic", "ls", "--json", s["short_id"], path], capture_output=True, text=True).stdout
+    for line in out.splitlines():
+        try:
+            n = json.loads(line)
+        except ValueError:
+            continue
+        if n.get("type") == "file" and ".bundle" in n.get("name", ""):
+            seen[n["name"]] = n.get("size", 0)
+print(sum(seen.values()) // 1024)' "$VU_WORK/gitb/$name"
+}
+
+gitb_verify_stream() {
+  local src="$1" name="${1#gitb-}" snap="$2"
+  python3 - "$src" "$VU_WORK/gitb/$name" "$snap" "$VU_HOST" <<'PY'
+import hashlib, json, subprocess, sys
+src, path, snap, host = sys.argv[1:5]
+def run(*a):
+    return subprocess.run(["restic", *a], capture_output=True, text=True, check=True).stdout
+snaps = sorted(json.loads(run("snapshots", "--json", "--host", host, "--tag", f"src:{src}")) or [], key=lambda s: s["time"])
+chain = run("dump", snap, f"{path}/chain.txt")
+where = {}
+for s in snaps:
+    for line in run("ls", "--json", s["short_id"], path).splitlines():
+        try:
+            n = json.loads(line)
+        except ValueError:
+            continue
+        if n.get("type") == "file":
+            where[n["name"]] = s["short_id"]
+ok, total = 0, 0
+for line in chain.splitlines():
+    if not line.strip():
+        continue
+    sha, f = line.split()
+    parts = [f] if f in where else [f + ".head", f + ".pack"]
+    if not all(p in where for p in parts):
+        print(f"{src} FEHLER Bundle {f} fehlt in der Kette"); sys.exit(1)
+    h = hashlib.sha256(); first = b""
+    for p in parts:
+        proc = subprocess.Popen(["restic", "dump", where[p], f"{path}/{p}"], stdout=subprocess.PIPE)
+        for block in iter(lambda: proc.stdout.read(1 << 22), b""):
+            if len(first) < 16:
+                first += block[:16]
+            h.update(block); total += len(block)
+        if proc.wait() != 0:
+            print(f"{src} FEHLER Bundle {f} nicht lesbar"); sys.exit(1)
+    if h.hexdigest() != sha or not first.startswith(b"# v2 git bundle"):
+        print(f"{src} FEHLER Pruefsumme von {f}"); sys.exit(1)
+    ok += 1
+print(f"{src} OK Kette mit {ok} Bundles gestreamt geprueft ({total / 1e9:.1f} GB, Pruefsummen = chain.txt; zu gross zum Einspielen auf dieser Platte)")
+PY
+}
+
 verify_restored() {  # quelle wurzel -> Zeile mit Ergebnis
   local src="$1" root="$2" base="$2$VU_WORK"
   case "$src" in
@@ -137,7 +200,11 @@ case "$cmd" in
     sources=$(restic snapshots --json --host "$VU_HOST" | python3 -c 'import json,sys; print(" ".join(sorted({t[4:] for s in json.load(sys.stdin) or [] for t in s.get("tags",[]) if t.startswith("src:")})))')
     for src in $sources; do
       d="$target/$src"; mkdir -p "$d"
-      if snap=$(restore_source "$src" "$d"); then
+      # Git-Kette groesser als die halbe freie Platte: gestreamt pruefen statt einspielen
+      if [[ "$src" == gitb-* ]] && [ "$(gitb_chain_kb "$src")" -gt $(( $(vu_free_kb "$target") / 2 )) ]; then
+        line=$(gitb_verify_stream "$src" "$(latest_snapshot_id "$src")") || rc=1
+        echo "$line" | tee -a "$report"
+      elif snap=$(restore_source "$src" "$d"); then
         line=$(verify_restored "$src" "$d") || rc=1
         echo "$line (Snapshot $snap)" | tee -a "$report"
       else

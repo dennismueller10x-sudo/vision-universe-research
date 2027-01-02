@@ -88,6 +88,38 @@ backup_git_one() {
 #   $VU_WORK/gitb/<name>/refs.txt                alle Refs dieses Stands (sha refname)
 #   $VU_WORK/gitb/<name>/chain.txt               alle Bundles der Kette in Reihenfolge (sha256 datei)
 #   $VU_WORK/gitb/<name>/manifest.json
+# Erwartete Mirror-Groesse in KB ohne Klon: VU_GIT_EXPECTED_GB, sonst GitHub-API ("size", KB), sonst 0.
+git_expected_kb() {
+  local url="${1%.git}"
+  if [ -n "${VU_GIT_EXPECTED_GB:-}" ]; then echo $(( VU_GIT_EXPECTED_GB * 1048576 )); return; fi
+  case "$url" in
+    https://github.com/*/*)
+      python3 - "${VU_GITHUB_API:-https://api.github.com}/repos/${url#https://github.com/}" <<'PY' 2>/dev/null || echo 0
+import json, os, sys, urllib.request
+h = {"Accept": "application/vnd.github+json"}
+t = os.environ.get("VU_GITHUB_TOKEN")
+if t:
+    h["Authorization"] = "Bearer " + t
+print(int(json.load(urllib.request.urlopen(urllib.request.Request(sys.argv[1], headers=h), timeout=30)).get("size", 0)))
+PY
+      ;;
+    *) echo 0 ;;
+  esac
+}
+
+# auto: Bundle-Modus, wenn der Mirror (letztes Manifest bzw. Schaetzung + 15 % + Reserve) auf die Platte
+# passt, sonst Streaming. Ausgabe: bundle|stream
+git_pick_mode() {
+  local name="$1" url="$2" prev exp=0 m
+  prev=$(latest_snapshot_id "gitb-$name")
+  if [ -n "$prev" ] && m=$(restic dump "$prev" "$VU_WORK/gitb/$name/manifest.json" 2>/dev/null); then
+    exp=$(printf '%s' "$m" | python3 -c 'import json,sys; d=json.load(sys.stdin); print(int(d.get("bytes",0)/1024) if d.get("mode")!="stream" else -1)' 2>/dev/null || echo 0)
+  fi
+  [ "$exp" = -1 ] || [ "$exp" = 0 ] && exp=$(git_expected_kb "$url")
+  mkdir -p "$VU_WORK"
+  if [ "$(vu_free_kb "$VU_WORK")" -ge $(( exp * 115 / 100 + ${VU_GIT_RESERVE_GB:-4} * 1048576 )) ]; then echo bundle; else echo stream; fi
+}
+
 backup_git_bundle_one() {
   local name="$1" url="$2"
   local source="gitb-$name" mirror="$VU_WORK/git/$name.git" dir="$VU_WORK/gitb/$name"
@@ -103,8 +135,8 @@ backup_git_bundle_one() {
   if [ -n "$prev" ] && restic dump "$prev" "$manifest" > "$VU_WORK/gitb-$name.prev-manifest" 2>/dev/null; then
     expected_kb=$(python3 -c 'import json,sys; print(int(json.load(open(sys.argv[1])).get("bytes", 0) / 1024 * (1 + int(sys.argv[2]) / 100)))' \
       "$VU_WORK/gitb-$name.prev-manifest" "${VU_GIT_GROWTH_PCT:-15}" 2>/dev/null || echo 0)
-  elif [ -n "${VU_GIT_EXPECTED_GB:-}" ]; then
-    expected_kb=$(( VU_GIT_EXPECTED_GB * 1048576 ))
+  else
+    expected_kb=$(git_expected_kb "$url")
   fi
   free_kb=$(vu_free_kb "$VU_WORK")
   if [ "$free_kb" -lt $(( expected_kb + reserve_kb )) ]; then
@@ -112,11 +144,17 @@ backup_git_bundle_one() {
     rm -rf "$dir"; return 1
   fi
 
-  if ! retry git clone --quiet --mirror "$url" "$mirror" 2> >(redact >&2); then
+  # Klon mit Wiederholung, aber nicht bei voller Platte (jeder Versuch laedt den ganzen Mirror)
+  local delays n=0 err="$VU_WORK/gitb-$name.clone.err"
+  read -r -a delays <<< "${VU_RETRY_DELAYS:-5 20 60}"
+  until git clone --quiet --mirror "$url" "$mirror" 2> >(tee "$err" | redact >&2); do
     rm -rf "$mirror"
-    [ "$(vu_free_kb "$VU_WORK")" -lt "$reserve_kb" ] && { record "$source" failed "git clone: Speicher erschoepft"; rm -rf "$dir"; return 1; }
-    record "$source" failed "git clone fehlgeschlagen"; rm -rf "$dir"; return 1
-  fi
+    if grep -qi 'No space left on device' "$err" 2>/dev/null; then
+      record "$source" failed "git clone: Speicher erschoepft (Mirror groesser als der freie Platz); VU_GIT_MODE=stream oder auto verwenden"; rm -rf "$dir"; return 1
+    fi
+    if [ "$n" -ge "${#delays[@]}" ]; then record "$source" failed "git clone fehlgeschlagen"; rm -rf "$dir"; return 1; fi
+    log "Klon-Versuch $((n + 1)) fehlgeschlagen, neuer Versuch in ${delays[$n]} s"; sleep "${delays[$n]}"; n=$((n + 1))
+  done
   git -C "$mirror" config gc.auto 0
   vu_disk_trace "$source:cloned"
   git -C "$mirror" fsck --connectivity-only --no-progress >/dev/null 2>&1 \
@@ -216,11 +254,85 @@ PY
   [ "${VU_GIT_KEEP_DIR:-false}" = true ] || rm -rf "$dir"   # behalten nur fuer die Runner-Probe
 }
 
+# Streaming-Modus (VU_GIT_MODE=stream): fuer Repositories, deren Mirror nicht auf die Platte passt.
+# Kein lokaler Klon: lib/git_stream.py holt die Refs und fordert beim Server ein Pack an, das nur
+# die Objekte seit dem letzten gesicherten Stand enthaelt (erster Lauf: alles). Das Bundle (Kopf +
+# Pack) laeuft direkt in restic (--stdin) und liegt nie auf der Platte. Dieselbe Kette gitb-<name>
+# wie im Bundle-Modus: Wiederherstellung und Kettenpruefung bleiben gleich.
+# Pruefung beim Sichern: Pack-Kopf, SHA-1-Pruefsumme ueber das ganze Pack (Trailer des Servers),
+# SHA-256 des Bundles in chain.txt. Jedes Objekt (index-pack, fsck) prueft die Wiederherstellung.
+backup_git_stream_one() {
+  local name="$1" url="$2"
+  local source="gitb-$name" dir="$VU_WORK/gitb/$name"
+  local manifest="$dir/manifest.json"
+  VU_SOURCE="$source"
+  rm -rf "$dir"; mkdir -p "$dir"
+  url="${url%.git}"
+
+  if ! retry python3 "$VU_BACKUP_ROOT/lib/git_stream.py" ls-refs "$url" "$dir/refs.txt" "$dir/peeled.txt" > /dev/null 2> >(redact >&2); then
+    record "$source" failed "Refs nicht abrufbar"; rm -rf "$dir"; return 1
+  fi
+  local prev full=false
+  prev=$(latest_snapshot_id "$source")
+  : > "$VU_WORK/gitb-$name.haves"
+  if [ -n "$prev" ] && restic dump "$prev" "$dir/chain.txt" > "$VU_WORK/gitb-$name.prev-chain" 2>/dev/null \
+       && [ -s "$VU_WORK/gitb-$name.prev-chain" ] && [ "${VU_GIT_FULL:-false}" != true ]; then
+    cp "$VU_WORK/gitb-$name.prev-chain" "$dir/chain.txt"
+    # Voraussetzungen: Commits des letzten Stands (peeled.txt; aeltere Staende aus dem Bundle-Modus: refs.txt)
+    restic dump "$prev" "$dir/refs.txt" > "$VU_WORK/gitb-$name.prev-refs" 2>/dev/null
+    restic dump "$prev" "$dir/peeled.txt" > "$VU_WORK/gitb-$name.prev-peeled" 2>/dev/null \
+      || cp "$VU_WORK/gitb-$name.prev-refs" "$VU_WORK/gitb-$name.prev-peeled"
+    awk '{print $1}' "$VU_WORK/gitb-$name.prev-peeled" | sort -u > "$VU_WORK/gitb-$name.haves"
+  else
+    full=true; : > "$dir/chain.txt"
+  fi
+  local kind=inc bname="" st="$VU_WORK/gitb-$name.stream.json" summary="" snap="" rc
+  [ "$full" = true ] && kind=full
+  # Nichts Neues, wenn jeder Ref-Stand schon zum letzten Stand gehoert
+  if [ "$full" = false ] && [ -z "$(awk '{print $1}' "$dir/refs.txt" | sort -u \
+        | comm -23 - <(cat "$VU_WORK/gitb-$name.prev-refs" "$VU_WORK/gitb-$name.prev-peeled" 2>/dev/null | awk '{print $1}' | sort -u))" ]; then
+    kind=none
+  else
+    bname="$(date -u +%Y%m%dT%H%M%SZ)-$kind-$(head -c 6 /dev/urandom | od -An -tx1 | tr -d ' \n').bundle"
+    vu_disk_trace "$source:stream-start"
+    summary=$(set -o pipefail
+      python3 "$VU_BACKUP_ROOT/lib/git_stream.py" bundle "$url" "$dir/refs.txt" "$VU_WORK/gitb-$name.haves" "$st" 2> >(redact >&2) \
+        | VU_SNAPSHOT_EXTRA_TAGS="chain part" restic_backup_source "$source" --stdin --stdin-filename "$dir/$bname"); rc=$?
+    snap=$(python3 -c 'import json,sys; print(json.loads(sys.argv[1] or "{}").get("snapshot_id") or "")' "$summary" 2>/dev/null)
+    if [ "$rc" -ne 0 ] || ! python3 -c 'import json,sys; sys.exit(0 if json.load(open(sys.argv[1])).get("trailerOk") else 1)' "$st" 2>/dev/null; then
+      # Halber Stand: Snapshot vergessen (nur verborgen; Object Lock haelt die Daten), Kette unveraendert
+      [ -n "$snap" ] && restic forget "$snap" >/dev/null 2>&1
+      record "$source" failed "Bundle-Strom unvollstaendig oder Pruefsumme falsch; Kette unveraendert"; rm -rf "$dir"; return 1
+    fi
+    echo "$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["sha256"])' "$st")  $bname" >> "$dir/chain.txt"
+  fi
+  python3 - "$manifest" "$kind" "$st" "$(wc -l < "$dir/chain.txt")" "$(wc -l < "$dir/refs.txt")" "$(wc -l < "$dir/refs.txt")" <<'PY'
+import json, os, sys, time
+path, kind, st, chain, refs, remote = sys.argv[1:7]
+s = json.load(open(st)) if kind != "none" and os.path.exists(st) else {}
+json.dump({"kind": "git", "mode": "stream", "createdAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+           "refs": int(refs), "remoteRefs": int(remote), "bundleKind": kind, "bundleBytes": s.get("bytes", 0),
+           "objects": s.get("objects", 0), "chainLength": int(chain), "bundleLayout": "stream"}, open(path, "w"), indent=2)
+PY
+  local drift
+  drift=$(compare_with_previous "$source" "$manifest")
+  summary=$(VU_SNAPSHOT_EXTRA_TAGS=chain restic_backup_source "$source" "$dir") || { record "$source" failed "restic backup fehlgeschlagen (Kettenstand)"; rm -rf "$dir"; return 1; }
+  local status=ok msg="Bundle ($kind) gestreamt, ohne lokalen Klon"
+  [ "$kind" = none ] && msg="keine neuen Objekte, Refs gesichert"
+  if [ "$(drift_has_findings "$drift")" = yes ]; then status=warn; msg="Quelle deutlich geschrumpft (Refs), bitte pruefen"; fi
+  record "$source" "$status" "$msg" "$(python3 -c 'import json,sys; print(json.dumps({"summary": json.loads(sys.argv[1]), "manifest": json.load(open(sys.argv[2])), "drift": json.loads(sys.argv[3])}))' "$summary" "$manifest" "$drift")"
+  [ "${VU_GIT_KEEP_DIR:-false}" = true ] || rm -rf "$dir"
+}
+
 backup_git() {
   git_auth_env
   local rc=0 entry
   for entry in ${VU_GIT_REPOS:-}; do
-    if [ "${VU_GIT_MODE:-bundle}" = bundle ]; then
+    local mode="${VU_GIT_MODE:-bundle}"
+    [ "$mode" = auto ] && { mode=$(git_pick_mode "${entry%%=*}" "${entry#*=}"); log "Git ${entry%%=*}: Modus $mode (auto)"; }
+    if [ "$mode" = stream ]; then
+      backup_git_stream_one "${entry%%=*}" "${entry#*=}" || rc=1
+    elif [ "$mode" = bundle ]; then
       backup_git_bundle_one "${entry%%=*}" "${entry#*=}" || rc=1
     else
       backup_git_one "${entry%%=*}" "${entry#*=}" || rc=1

@@ -76,9 +76,11 @@ for line in sys.stdin:
 print(json.dumps(summary))'
 }
 
+# Juengster Stand einer Quelle. Teil-Snapshots (Tag "part": gestreamte Bundles) zaehlen nicht:
+# der Kettenstand (chain.txt, refs.txt) liegt im Snapshot danach.
 latest_snapshot_id() {
-  restic snapshots --json --host "$VU_HOST" --tag "src:$1" --latest 1 2>/dev/null \
-    | python3 -c 'import json,sys; s=json.load(sys.stdin) or []; print(s[-1]["short_id"] if s else "")'
+  restic snapshots --json --host "$VU_HOST" --tag "src:$1" 2>/dev/null \
+    | python3 -c 'import json,sys; s=sorted([x for x in (json.load(sys.stdin) or []) if "part" not in (x.get("tags") or [])], key=lambda x: x["time"]); print(s[-1]["short_id"] if s else "")'
 }
 
 # Vergleicht das neue Manifest mit dem im letzten Snapshot der Quelle.

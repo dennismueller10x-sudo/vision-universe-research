@@ -13,6 +13,11 @@ on:
         description: 'Zu messendes Repository (https-URL)'
         required: true
         default: https://github.com/dennismueller10x-sudo/vision-universe-research
+      mode:
+        description: 'bundle (Mirror-Klon) | stream (ohne Klon, direkt in restic)'
+        type: choice
+        options: [stream, bundle]
+        default: stream
 permissions:
   contents: read
 concurrency:
@@ -24,6 +29,7 @@ jobs:
     timeout-minutes: 180
     env:
       REPO_URL: ${{ inputs.repo_url }}
+      MODE: ${{ inputs.mode }}
     steps:
       - uses: actions/checkout@v4
         with: {persist-credentials: false}
@@ -37,7 +43,7 @@ jobs:
         run: |
           set -uo pipefail
           export RESTIC_REPOSITORY="$RUNNER_TEMP/probe-repo" RESTIC_PASSWORD="$(head -c 24 /dev/urandom | base64)"
-          export VU_SOURCES=git VU_GIT_MODE=bundle VU_GIT_REPOS="research=$REPO_URL" VU_RESTIC_DRY_RUN=true VU_GIT_KEEP_DIR=true
+          export VU_SOURCES=git VU_GIT_MODE="$MODE" VU_GIT_REPOS="research=$REPO_URL" VU_RESTIC_DRY_RUN=true VU_GIT_KEEP_DIR=true
           export VU_STATUS_DIR="$RUNNER_TEMP/status" VU_DISK_TRACE="$RUNNER_TEMP/trace.txt" VU_CHECK_SUBSET=1%
           restic init >/dev/null
           base=$(df -Pk "$VU_WORK" | awk 'NR==2 {print $3}'); echo "$base" > "$RUNNER_TEMP/base_kb"
@@ -49,6 +55,7 @@ jobs:
           cat "$RUNNER_TEMP/run.md"; cat "$RUNNER_TEMP/trace.txt"
           exit "$rc"
       - name: Wiederherstellung aus dem Sicherungsverzeichnis
+        if: env.MODE == 'bundle'
         run: |
           set -euo pipefail
           export VU_BACKUP_ROOT="$PWD/scripts/backup" VU_DISK_TRACE="$RUNNER_TEMP/trace.txt"
@@ -102,6 +109,9 @@ jobs:
           rows = [
               ("Status der Sicherung", f"{st.get('status')}: {st.get('message', '')}"),
               ("Bundle-Format", m.get("bundleLayout")),
+              ("Bundle-Groesse (Voll-Bundle)", gb(m.get("bundleBytes", 0) // 1024)),
+              ("Objekte im Pack", m.get("objects", "-")),
+              ("Refs", m.get("refs", "-")),
               ("Mirror", gb(mirror)),
               ("Spitzenbelegung Sicherung (Arbeitsverzeichnis)", gb(peak_backup)),
               ("Spitzenbelegung gesamt inkl. Wiederherstellung (Messer, 5 s)", gb(peak_all)),

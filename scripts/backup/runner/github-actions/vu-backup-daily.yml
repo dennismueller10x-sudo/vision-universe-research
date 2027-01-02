@@ -95,7 +95,7 @@ jobs:
       VU_S3_ENDPOINT: ${{ vars.B2_ENDPOINT }}
       VU_S3_BUCKET: ${{ vars.B2_BUCKET }}
       VU_SOURCES: ${{ vars.VU_SOURCES || 'git github-meta gh-artifacts r2 cf-kv cf-config brevo' }}
-      VU_GIT_MODE: bundle
+      VU_GIT_MODE: ${{ vars.VU_GIT_MODE || 'auto' }}   # auto: Bundle, wenn der Mirror auf die Platte passt, sonst Streaming
       VU_GIT_EXPECTED_GB: ${{ vars.VU_GIT_EXPECTED_GB || '20' }}   # nur Erstlauf; danach aus dem Manifest
       VU_GIT_WARN_GB: ${{ vars.VU_GIT_WARN_GB || '16' }}           # Restplatz nach dem Klon darunter: Speicherwarnung per E-Mail
       VU_GIT_REPOS: ${{ vars.VU_GIT_REPOS }}
