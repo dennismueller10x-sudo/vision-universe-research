@@ -15,7 +15,6 @@ globalThis.VULangData={"firms":["A","AAL","AAOI","AAPL","ABBN.SW","ABBV","ABNB",
 "Einstufungen der Banken":"Bank ratings",
 "Anmelden":"Sign in",
 "Nur nach Anmeldung":"Sign in to view",
-"{x} Bank":"{x} bank",
 "{x} Banken":"{x} banks",
 "Potenzial · Angabe Dritter":"Upside · third-party data",
 "Keine Meldungen":"No updates",
@@ -1693,5 +1692,6 @@ globalThis.VULangData={"firms":["A","AAL","AAOI","AAPL","ABBN.SW","ABBV","ABNB",
 "Die Kursreihe ist wegen einer auffälligen Bewegung oder einer möglichen Kapitalmaßnahme in Prüfung.":"The price series is under review because of an unusual move or a possible corporate action.",
 "Die Aktie bleibt suchbar, erscheint aber nicht in Discovery-Rankings oder im Entdecken-Feed.":"The stock remains searchable but does not appear in Discovery rankings or the Discover feed.",
 "Wächst stark und verdiente im Geschäftsjahr {x} gut, zuletzt mit Verlust.":"Growing strongly and earned well in fiscal year {x}, most recently at a loss.",
-"Nebenwert im Fokus":"Small cap in focus"
+"Nebenwert im Fokus":"Small cap in focus",
+"1 Bank":"1 bank"
 }};

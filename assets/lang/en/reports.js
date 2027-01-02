@@ -626,5 +626,5 @@
 "Fr":"Fri",
 "Sa":"Sat",
 "So":"Sun",
-"Profitab.":"Profit."
+"Profitab.":"Profitab."
 }});
