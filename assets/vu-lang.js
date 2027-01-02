@@ -207,7 +207,7 @@
   if (plain) root.fetch = function (u) {
     var me = this, a = arguments, p = plain.apply(me === undefined ? root : me, a);
     if (lang !== "en") return p;
-    var m = /\/aktie\/(?:reel-content|berichte|netz)\/([^/?]+)\.json|\/discover\/data\/stocks\/[^/]+\/([^/?]+)\.json/.exec(String(u && u.url || u));
+    var m = /\/aktie\/(?:reel-content(?:\/europa)?|berichte|netz)\/([^/?]+)\.json|\/discover\/data\/stocks\/[^/]+\/([^/?]+)\.json/.exec(String(u && u.url || u));
     return m ? Promise.all([p, pack(decodeURIComponent(m[1] || m[2]))]).then(function (r) { return r[0]; }) : p;
   };
 

@@ -43,7 +43,7 @@ test("LANG-5 Firmentexte: Liste vollständig, gleiche Zahlen wie im Deutschen", 
   /* Ziffernfolgen ohne Trennzeichen; Monatszahlen stehen im Englischen als Wort. */
   const digits = (s) => (s.match(/\d+/g) || []).map(Number).sort((a, b) => a - b);
   /* Teile um eine *Hervorhebung* stehen einzeln; die Wortstellung kann eine Zahl in den Nachbarteil schieben. */
-  const part = (t, de) => { const f = `${ROOT}aktie/reel-content/${t}.json`; return fs.existsSync(f) && new RegExp("\\*\\s*" + esc(de) + "|" + esc(de) + "\\s*\\*").test(fs.readFileSync(f, "utf8")); };
+  const part = (t, de) => { const f = [`${ROOT}aktie/reel-content/${t}.json`, `${ROOT}aktie/reel-content/europa/${t}.json`].find((x) => fs.existsSync(x)); return !!f && new RegExp("\\*\\s*" + esc(de) + "|" + esc(de) + "\\s*\\*").test(fs.readFileSync(f, "utf8")); };
   for (const t of files) for (const [de, en] of Object.entries(JSON.parse(fs.readFileSync(`${ROOT}aktie/en/${t}.json`, "utf8")).texts)) {
     const want = new Set(digits(L.numbers(de))), have = new Set(digits(en));
     for (const n of want) assert.ok(have.has(n) || part(t, de), `${t}: ${n} fehlt in „${en}“`);

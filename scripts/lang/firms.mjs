@@ -17,7 +17,7 @@ export function texts(t) {
     else if (o && typeof o === "object") { for (const [k, v] of Object.entries(o)) if (!SKIP.has(k)) walk(v, k); }
     else if (typeof o === "string" && /\p{L}{2}/u.test(o) && !/^https?:/.test(o)) out.add(o.replace(/\s+/g, " ").trim());
   };
-  for (const d of ["reel-content", "berichte", "netz"]) walk(json(`${ROOT}aktie/${d}/${t}.json`));
+  for (const d of ["reel-content", "reel-content/europa", "berichte", "netz"]) walk(json(`${ROOT}aktie/${d}/${t}.json`));
   return [...out];
 }
 const common = read(COMMON), base = L.translator(); base.add(common.texts);
