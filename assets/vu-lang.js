@@ -58,13 +58,13 @@
         (dict[k].match(WORD) || []).forEach(function (w) { en.add(w); });
         if (key.indexOf("{x}") < 0) { exact[key] = dict[k]; low[key.toLowerCase()] = dict[k]; return; }
         var lit = key.split("{x}");
-        rules.push({ head: lit[0], re: new RegExp("^" + lit.map(function (p) { return p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }).join("(.+?)") + "$"), lit: lit.filter(function (p) { return p.trim(); }), to: dict[k], dot: /\{x\}\.$/.test(key) && /\{x\}\.$/.test(dict[k]), w: lit.join("").length });
+        rules.push({ head: lit[0], re: new RegExp("^" + lit.map(function (p) { return p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }).join("(.+?)") + "$"), lit: lit.filter(function (p) { return p.trim(); }), to: dict[k], list: /: \{x\}\.$/.test(key), dot: /\{x\}\.$/.test(key) && /\{x\}\.$/.test(dict[k]), w: lit.join("").length });
       });
       rules.sort(function (a, b) { return b.w - a.w; });
       cache.clear(); miss.clear(); loose.clear();
     }
     /* Ein Teil einer Regel reicht nie über einen Satz oder einen Mittelpunkt hinweg; solche Texte werden erst zerlegt. */
-    var WIDE = / · |\p{L}{4,}[.!?]\s+\p{Lu}/u;
+    var WIDE = / · |\p{L}{4,}[.!?]\s+\p{Lu}/u, SENT = /\p{L}{4,}[.!?]\s+\p{Lu}/u; // Aufzählung nach einem Doppelpunkt darf Mittelpunkte enthalten („Turtle · 20 Tage“)
     function part(s, d) { // Teil einer Regel: bekannt, Zahl oder Eigenname; deutscher Rest lässt die Regel scheitern
       var t = norm(s);
       if (!t) return "";
@@ -88,7 +88,7 @@
         if (q.head && !s.startsWith(q.head)) continue;
         for (var j = 0; j < q.lit.length; j++) if (s.indexOf(q.lit[j]) < 0) { hit = false; break; }
         if (!hit || !(m = q.re.exec(s))) continue;
-        var caps = m.slice(1).map(function (c) { return WIDE.test(c) ? null : part(c, d); });
+        var caps = m.slice(1).map(function (c, x, a) { return (q.list && x === a.length - 1 ? SENT : WIDE).test(c) ? null : part(c, d); });
         if (caps.indexOf(null) >= 0) continue;
         var k = 0, last = m[m.length - 1], dot = q.dot && /^(?:\d{1,2}\.\d{1,2}|.*\d (?:Bio|Mrd|Mio|Tsd))$/.test(last);
         if (dot) caps[caps.length - 1] = part(last + ".", d); // „Stand 31.12.“: der Punkt gehört zum Datum
