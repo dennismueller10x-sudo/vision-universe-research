@@ -103,9 +103,10 @@ class FsdsSupplementTest(unittest.TestCase):
         self.assertEqual(added, [])
 
     def test_a_filing_with_cover_page_facts_only_gets_its_statements(self):
-        # TSMC 20-F 2025 (02.01.2027): companyfacts carries the share count only, the statements are missing.
+        # TSMC 20-F 2025 (02.01.2027): companyfacts carries the share count and one srt fact, the statements are missing.
         builder = history(FactsBuilder(CIK))
         builder.add("dei", "EntityCommonStockSharesOutstanding", "shares", 500.0, "2026-06-30", None, NEW, "10-Q", "2026-08-05")
+        builder.add("srt", "StrayDetail", "shares", 5.0, "2026-06-30", None, NEW, "10-Q", "2026-08-05")
         nums = NEW_NUM + [{"adsh": NEW, "tag": "EntityCommonStockSharesOutstanding", "version": "dei/2026",
                            "ddate": "20260630", "qtrs": 0, "uom": "shares", "value": 999}]
         archive = write_fsds(Path(self.tmp.name, "cover.zip"), [NEW_SUB], nums, TAGS)
@@ -119,6 +120,13 @@ class FsdsSupplementTest(unittest.TestCase):
         only = write_fsds(Path(self.tmp.name, "only.zip"), [NEW_SUB], nums[-1:], TAGS)
         _, added = fsds.supplement_company_facts(builder.company_facts(),
                                                  fsds.load_supplement([only], [CIK])[f"{CIK:010d}"])
+        self.assertEqual(added, [])
+
+    def test_a_filing_in_another_reporting_currency_is_left_out(self):
+        # Enel Chile 2025 (02.01.2027): statements switched from CLP to USD.
+        builder = FactsBuilder(CIK)
+        builder.add("us-gaap", "Revenues", "CLP", 9e9, "2026-03-31", "2026-01-01", "0000000077-26-000001", "10-Q", "2026-05-01")
+        merged, added = fsds.supplement_company_facts(builder.company_facts(), self.supplement()[f"{CIK:010d}"])
         self.assertEqual(added, [])
 
     def test_a_week_based_issuer_is_not_supplemented(self):
