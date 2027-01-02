@@ -1,37 +1,54 @@
 {
  "schemaVersion": "geldfluss-1.1.0",
  "method": "geldfluss-m1",
- "generatedAt": "2027-01-01T05:03:03Z",
+ "generatedAt": "2027-01-02T05:03:31Z",
  "source": "SEC EDGAR XBRL (10-K, 20-F, 40-F, 10-Q): Rechenstruktur, Werte und Bezeichnungen der Berichte",
  "shardBy": "core/identity.js#shardKey",
  "rows": "rows/<shardKey>.json",
  "counts": {
-  "universe": 5257,
-  "withCik": 5241,
-  "withFlow": 3644,
-  "skipped": 1597,
-  "unchanged": 5012,
-  "rebuilt": 229,
+  "universe": 5278,
+  "withCik": 5261,
+  "withFlow": 3653,
+  "skipped": 1608,
+  "unchanged": 5013,
+  "rebuilt": 248,
   "errors": 0,
   "deferred": 0,
-  "requests": 5336,
-  "labelsWithoutGerman": 627,
-  "latestFilings": 5174,
-  "latestFilingsAnnual": 5014,
-  "latestFilingsQuarter": 4181
+  "requests": 5437,
+  "labelsWithoutGerman": 631,
+  "latestFilings": 5192,
+  "latestFilingsAnnual": 5024,
+  "latestFilingsQuarter": 4200
  },
  "validation": {
   "mode": "SEC-Frames",
   "referenceValues": 65812,
   "tolerance": 0.02,
-  "removed": 0,
-  "mismatches": {}
+  "removed": 2,
+  "mismatches": {
+   "RMTX": {
+    "end": "2024-12-31",
+    "art": "Umsatz",
+    "wert": 5633000,
+    "sec": [
+     4827000
+    ]
+   },
+   "SLTE": {
+    "end": "2025-12-31",
+    "art": "Umsatz",
+    "wert": 9889000,
+    "sec": [
+     0
+    ]
+   }
+  }
  },
  "skippedReasons": {
-  "keine Jahreswerte nach US-GAAP (z. B. IFRS-Bericht)": 546,
+  "keine Jahreswerte nach US-GAAP (z. B. IFRS-Bericht)": 545,
   "Abgleich mit der SEC: Ergebnis weicht ab": 310,
-  "Abgleich mit der SEC: Umsatz weicht ab": 253,
-  "kein Jahresbericht (10-K, 20-F, 40-F)": 227,
+  "Abgleich mit der SEC: Umsatz weicht ab": 255,
+  "kein Jahresbericht (10-K, 20-F, 40-F)": 237,
   "keine Jahreswerte (kein 10-K nach US-GAAP)": 114,
   "keine Berechnungsstruktur im Bericht": 79,
   "Einnahmenseite nur als Zwischensumme berichtet": 52,
@@ -136,6 +153,10 @@
     "K2": "0001683541-24-000009"
    }
   },
+  "ACCV": {
+   "grund": "kein Jahresbericht (10-K, 20-F, 40-F)",
+   "basis": {}
+  },
   "ACDC": {
    "grund": "Abgleich mit der SEC: Ergebnis weicht ab",
    "basis": {
@@ -218,6 +239,10 @@
    }
   },
   "ADIG": {
+   "grund": "kein Jahresbericht (10-K, 20-F, 40-F)",
+   "basis": {}
+  },
+  "ADRX": {
    "grund": "kein Jahresbericht (10-K, 20-F, 40-F)",
    "basis": {}
   },
@@ -3460,6 +3485,10 @@
     "K0": "0001213900-26-022034"
    }
   },
+  "ETRA": {
+   "grund": "kein Jahresbericht (10-K, 20-F, 40-F)",
+   "basis": {}
+  },
   "ETSS": {
    "grund": "kein Jahresbericht (10-K, 20-F, 40-F)",
    "basis": {}
@@ -3753,6 +3782,10 @@
     "K2": "0001558370-24-001529",
     "Q": "0001104659-26-118159"
    }
+  },
+  "FJDI": {
+   "grund": "kein Jahresbericht (10-K, 20-F, 40-F)",
+   "basis": {}
   },
   "FJET": {
    "grund": "Abgleich mit der SEC: Umsatz weicht ab",
@@ -4367,6 +4400,10 @@
     "Q": "0001437749-26-036546"
    }
   },
+  "GOW": {
+   "grund": "kein Jahresbericht (10-K, 20-F, 40-F)",
+   "basis": {}
+  },
   "GP": {
    "grund": "keine Jahreswerte nach US-GAAP (z. B. IFRS-Bericht)",
    "basis": {
@@ -4835,13 +4872,6 @@
    "basis": {
     "K0": "0001493152-26-021722",
     "K2": "0001171843-24-002345"
-   }
-  },
-  "HUBC": {
-   "grund": "keine Jahreswerte nach US-GAAP (z. B. IFRS-Bericht)",
-   "basis": {
-    "K0": "0001213900-26-079236",
-    "K2": "0001213900-24-070066"
    }
   },
   "HUHU": {
@@ -7035,6 +7065,10 @@
     "Q": "0001493152-26-050472"
    }
   },
+  "NWCL": {
+   "grund": "kein Jahresbericht (10-K, 20-F, 40-F)",
+   "basis": {}
+  },
   "NWG": {
    "grund": "keine Jahreswerte nach US-GAAP (z. B. IFRS-Bericht)",
    "basis": {
@@ -7234,6 +7268,10 @@
     "K2": "0000888491-24-000007",
     "Q": "0000888491-26-000031"
    }
+  },
+  "OIG": {
+   "grund": "kein Jahresbericht (10-K, 20-F, 40-F)",
+   "basis": {}
   },
   "OIM": {
    "grund": "keine Jahreswerte (kein 10-K nach US-GAAP)",
@@ -7852,6 +7890,10 @@
     "K0": "0001493152-26-013411",
     "Q": "0001493152-26-051753"
    }
+  },
+  "PNAQ": {
+   "grund": "kein Jahresbericht (10-K, 20-F, 40-F)",
+   "basis": {}
   },
   "POET": {
    "grund": "keine Jahreswerte nach US-GAAP (z. B. IFRS-Bericht)",
@@ -8473,6 +8515,14 @@
    "grund": "kein Jahresbericht (10-K, 20-F, 40-F)",
    "basis": {}
   },
+  "RMTX": {
+   "grund": "Abgleich mit der SEC: Umsatz weicht ab",
+   "basis": {
+    "K0": "0001104659-26-022549",
+    "K2": "0001558370-24-002310",
+    "Q": "0001104659-26-124783"
+   }
+  },
   "RNAQ": {
    "grund": "kein Jahresbericht (10-K, 20-F, 40-F)",
    "basis": {}
@@ -9040,6 +9090,14 @@
    "grund": "keine Jahreswerte nach US-GAAP (z. B. IFRS-Bericht)",
    "basis": {
     "K0": "0001213900-26-034862"
+   }
+  },
+  "SLTE": {
+   "grund": "Abgleich mit der SEC: Umsatz weicht ab",
+   "basis": {
+    "K0": "0001193125-26-065197",
+    "K2": "0000950170-24-021074",
+    "Q": "0001193125-26-458453"
    }
   },
   "SMFG": {
@@ -9778,6 +9836,10 @@
     "K2": "0001562762-24-000038",
     "Q": "0001193125-26-447266"
    }
+  },
+  "TLAC": {
+   "grund": "kein Jahresbericht (10-K, 20-F, 40-F)",
+   "basis": {}
   },
   "TLK": {
    "grund": "keine Jahreswerte nach US-GAAP (z. B. IFRS-Bericht)",
@@ -10808,6 +10870,10 @@
     "K0": "0001185185-26-005654"
    }
   },
+  "XIII": {
+   "grund": "kein Jahresbericht (10-K, 20-F, 40-F)",
+   "basis": {}
+  },
   "XLO": {
    "grund": "keine Berechnungsstruktur im Bericht",
    "basis": {
@@ -11231,6 +11297,7 @@
   "FirstService Residential Segment",
   "Fittings Member",
   "Flanges Member",
+  "Food service/restaurant",
   "Foreign Currency Transaction Gain, before Tax",
   "Foreign currency exchange gain/(loss)",
   "Foreign exchange (loss)",
@@ -11313,6 +11380,7 @@
   "Insurances",
   "Integrated Crossborder Logistics Services Member",
   "Integrated Service Cost",
+  "Interest Due From Everli",
   "Interest Expense Debt and Borrowings",
   "Interest Expense Securities Loaned",
   "Interest Expense, Junior Subordinated Debentures",
@@ -11405,6 +11473,7 @@
   "Offroad Vehicles And Associated Parts Member",
   "Online Stores And Services Member",
   "Online store sales",
+  "Online/eCommerce",
   "Operating Rental Expenses",
   "Operating lease expenses, related party",
   "Operation and Maintenance of Intelligent Projects",
@@ -11516,6 +11585,7 @@
   "Restaurant Bar Sales Member",
   "Restaurant Food Sales Member",
   "Restructuring, Acquisition, Integration And Other Expenses",
+  "Retail Grocery",
   "Retail Sales",
   "Retail Vehicle Sales",
   "Retail and Other",
