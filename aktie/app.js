@@ -282,26 +282,27 @@
         return '<div class="k-mt4"><div class="k-fl k-sb k-xs k-b7 k-g6"><span>' + esc(L[k]) + "</span><span>" + x + '</span></div><div class="k-bar ' + (m.strongKeys && m.strongKeys[k] ? "l" : "") + '" style="height:6px;margin-top:2px"><i style="width:' + x + '%"></i></div></div>';
       }).join("") + '</div></div><p class="k-xs k-mut k-mt12">Werte 0–100 je Eigenschaft. Stark heißt: höher als ' + S.model.STRONG + " % der bewerteten " + (v.quantUniverse || "US-Aktien") + " bei dieser Eigenschaft (Rang, nicht der Wert selbst). " + (m.score ? "Der Quant Score ist ihr gewichteter Durchschnitt; am stärksten zählen „Kurs lief gut“ und „Verdient gut“. " : "") + "Keine Empfehlung.</p>" + movesHtml(m.moves) + '</div><div data-akf></div>' + nextBtn(v, "quant") + mfoot(m.href, "Quant");
     },
-    technical: function (v) {
-      var m = v.modules.technical, vals = (state.daily || []).map(function (p) { return p[1]; }), p = v.price && v.price.value, rows = [];
+    technical: function (v, own) {
+      /* own: Zonen aus der Rechnung des Moduls (aktie/fenster.js), sobald sie da sind; dann nennt das Fenster nur noch diese. */
+      var m = own ? Object.assign({}, v.modules.technical, { support: own.support, resistance: own.resistance, zonesAsOf: null }) : v.modules.technical, vals = (state.daily || []).map(function (p) { return p[1]; }), p = v.price && v.price.value, rows = [];
       var zl = function (z) { return num(z.lo, 0) + "–" + num(z.hi, 0) + (v.eu ? " €" : " $"); };
       if (isNum(m.sma200)) rows.push(["Trend", num(Math.abs(m.sma200) * 100, 1) + " % " + (m.sma200 >= 0 ? "über" : "unter") + " der 200-Tage-Linie"]);
       if (isNum(m.rsi)) rows.push(["Schwung", "RSI " + num(m.rsi, 1) + " (Skala 0 bis 100)"]);
       var nz = S.model.nearestZone(m, p);
       if (nz) rows.push(["Nächste Zone", nz.inside ? "Kurs liegt in der Zone " + nz.inside + " " + zl(nz.zone) : nz.word + ", " + num(nz.pct, nz.pct < 10 ? 1 : 0) + " % entfernt"]);
       var w = Math.round((doc.querySelector("#vsk-m .vu-sheet-ui") || main).clientWidth || 390);
-      return mhead(v, "technical", "Technical", m.word, m.tone) +
+      return mhead(v, "technical", "Technical", m.word, m.tone) + '<div data-akf-nav></div><div data-akf-kurz>' +
         (vals.length > 1 ? '<div class="k-bleed" style="margin-top:12px;position:relative">' + D.line(vals, w, 170, { sw: 2.2, zones: [m.support, m.resistance], fit: true }) + "</div>" : "") +
         '<div class="k-fl k-g6 k-wr k-mt8">' + (m.resistance ? '<span class="k-pill sm wh">Widerstand ' + zl(m.resistance) + "</span>" : "") + (m.support ? '<span class="k-pill sm">Unterstützung ' + zl(m.support) + "</span>" : "") + "</div>" +
         rows.map(function (r) { return '<div class="k-row"><b style="width:104px">' + r[0] + '</b><span class="k-sm k-sec k-f1">' + esc(r[1]) + "</span></div>"; }).join("") +
-        '<p class="k-xs k-mut k-mt8">Trend-Urteil wie im Modul: Kurs über oder unter der 50- und der 200-Tage-Linie' + (m.asOf ? ", Stand " + dateDe(m.asOf) : "") + ". " + (m.support || m.resistance ? "Zonen aus der Strukturanalyse von Discover" + (m.zonesAsOf ? ", Stand " + dateDe(m.zonesAsOf) : "") + "; das Modul berechnet eigene. " : "") + "Keine Prognose.</p>" + mfoot(m.href, "Technical");
+        '<p class="k-xs k-mut k-mt8">Trend-Urteil wie im Modul: Kurs über oder unter der 50- und der 200-Tage-Linie' + (m.asOf ? ", Stand " + dateDe(m.asOf) : "") + ". " + (own ? "" : m.support || m.resistance ? "Zonen aus der Strukturanalyse von Discover" + (m.zonesAsOf ? ", Stand " + dateDe(m.zonesAsOf) : "") + "; das Modul berechnet eigene. " : "") + "Keine Prognose.</p></div>" + '<div data-akf></div>' + nextBtn(v, "technical") + mfoot(m.href, "Technical");
     },
     supertrader: function (v) {
       var m = v.modules.supertrader, names = m.entries.map(function (e) { return e.name; }), ST = root.STNames;
       var today = m.count ? m.count + (m.total ? " von " + m.total : "") + " Methoden " + (m.count === 1 ? "erkennt " : "erkennen ") + v.short + ": " + (names.length <= 2 ? names.join(" und ") : names.slice(0, 2).join(", ") + " und " + (names.length - 2) + " weitere") + "."
         : "Keine der " + (m.total ? m.total + " " : "") + "Methoden erkennt " + v.short + " gerade.";
       return mhead(v, "supertrader", "Supertrader", m.total ? m.count + " von " + m.total : String(m.count), "none") +
-        '<p class="k-sm k-sec k-mt12">' + esc(today) + "</p>" +
+        '<div data-akf-nav></div><div data-akf-kurz><p class="k-sm k-sec k-mt12">' + esc(today) + "</p>" +
         m.entries.map(function (e) {
           var mt = ST && ST.method ? ST.method(e.id) : null;
           return '<div class="k-card k-mt8" style="border-radius:18px"><div class="k-fl k-sb k-g8"><b class="k-f1">' + esc(e.name) + '</b><span class="k-pill dk" style="font-size:11px">Regel erfüllt laut Methode</span></div>' +
@@ -309,15 +310,15 @@
             (mt && mt.plain ? '<div class="k-sm k-sec k-mt4">' + esc(mt.plain) + "</div>" : "") +
             (e.met.length ? '<div class="k-xs k-mut k-b7 k-mt4">' + e.met.length + (e.met.length === 1 ? " Regel" : " Regeln") + " erfüllt" + (e.notMet.length ? ", " + e.notMet.length + " nicht" : "") + (e.pending.length ? ", " + e.pending.length + " offen" : "") + "</div>" : "") + "</div>";
         }).join("") +
-        '<p class="k-xs k-mut k-mt8">Regel-Ergebnis, keine Prognose. Keine Empfehlung.' + (m.asOf ? " Schlusskurse vom " + dateDe(m.asOf) + "." : "") + "</p>" + mfoot(m.href, "Supertrader");
+        '<p class="k-xs k-mut k-mt8">Regel-Ergebnis, keine Prognose. Keine Empfehlung.' + (m.asOf ? " Schlusskurse vom " + dateDe(m.asOf) + "." : "") + "</p></div>" + '<div data-akf></div>' + nextBtn(v, "supertrader") + mfoot(m.href, "Supertrader");
     },
     hedgefonds: function (v) {
       var m = v.modules.hedgefonds, q = m.period ? "Q" + Math.ceil(+m.period.slice(5, 7) / 3) + " " + m.period.slice(0, 4) : "";
       return mhead(v, "hedgefonds", "Hedgefonds", m.word || num(m.funds, 0) + " Fonds", m.word ? m.tone : "none") +
-        '<div class="k-num k-mt12" style="font-size:30.5px">' + num(m.funds, 0) + ' Fonds</div><p class="k-sm k-mut k-b7">' + (m.funds === 1 ? "der beobachteten Fonds hält " : "der beobachteten Fonds halten ") + esc(v.short) + (m.stars ? ", darunter " + num(m.stars, 0) + (m.stars === 1 ? " Star-Investor" : " Star-Investoren") : "") + "</p>" +
+        '<div data-akf-nav></div><div data-akf-kurz><div class="k-num k-mt12" style="font-size:30.5px">' + num(m.funds, 0) + ' Fonds</div><p class="k-sm k-mut k-b7">' + (m.funds === 1 ? "der beobachteten Fonds hält " : "der beobachteten Fonds halten ") + esc(v.short) + (m.stars ? ", darunter " + num(m.stars, 0) + (m.stars === 1 ? " Star-Investor" : " Star-Investoren") : "") + "</p>" +
         (m.buyers != null && m.sellers != null ? '<div class="k-mt12">' + seg2(m, 20) + '</div><div class="k-fl k-sb k-sm k-b8 k-mt8"><span class="k-lc">' + num(m.buyers, 0) + " aufgestockt</span><span>" + num(m.sellers, 0) + " verkauft</span></div>" : "") +
         (m.fresh ? '<div class="k-row"><b class="k-f1">Neue Positionen großer Fonds</b><span class="k-sm k-b8 k-lc">' + m.fresh + "</span></div>" : "") +
-        '<p class="k-xs k-mut k-mt8">' + (q ? "Stand " + q + ". " : "") + "Angabe Dritter aus Pflichtmeldungen (13F).</p>" + mfoot(m.href, "Hedgefonds");
+        '<p class="k-xs k-mut k-mt8">' + (q ? "Stand " + q + ". " : "") + "Angabe Dritter aus Pflichtmeldungen (13F).</p></div>" + '<div data-akf></div>' + nextBtn(v, "hedgefonds") + mfoot(m.href, "Hedgefonds");
     },
     elliott: function (v) {
       var m = v.modules.elliott, DIR = { UP: "nach oben", DOWN: "nach unten" }, sh = m.share;
@@ -326,7 +327,7 @@
             (m.invalid ? '<p class="k-sm k-sec k-mt8">Die Lesart ist ' + esc(m.invalid) + " (Wochenschluss).</p>" : "")
           : '<p class="k-md k-sec k-mt12">Bei ' + esc(v.short) + " lassen sich gerade keine Wellen sauber zählen. Der Chart verläuft zu unruhig für eine belastbare Lesart.</p>" +
             (sh && isNum(sh.count) && isNum(sh.n) ? '<div class="k-card k-mt12 k-fl k-g12" style="border-radius:18px"><span class="k-num k-lc" style="font-size:30.5px">' + num(sh.count, 0) + '</span><b class="k-sm">von ' + num(sh.n, 0) + " Aktien sind heute zählbar. Das ist der Normalfall.</b></div>" : "")) +
-        mfoot(m.href, "Elliott");
+        nextBtn(v, "elliott") + mfoot(m.href, "Elliott");
     },
     discover: function (v) {
       var m = v.modules.discover, st = m.story || {}, best = m.best;
@@ -362,7 +363,8 @@
       if (!r || state !== st || !el.isConnected || el.getAttribute("data-ak-open") !== id) return;
       var k = box.querySelector("[data-akf-kurz]");
       if (k && id === "quant") k.remove();
-      if (k && id === "fundamental") Array.prototype.slice.call(k.children).forEach(function (c, i) { if (i) c.remove(); });
+      if (k && id === "technical" && r.zones) { var tmp = doc.createElement("div"); tmp.innerHTML = SHEETS.technical(v, r.zones); k.innerHTML = tmp.querySelector("[data-akf-kurz]").innerHTML; }
+      if (k && (id === "fundamental" || id === "supertrader")) Array.prototype.slice.call(k.children).forEach(function (c, i) { if (i) c.remove(); });
       W.mount(box, r.sections);
     });
   }
