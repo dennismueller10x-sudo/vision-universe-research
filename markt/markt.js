@@ -77,6 +77,27 @@
     var mid = q.bid > 0 && q.ask >= q.bid ? (q.bid + q.ask) / 2 : 0;
     return mid && (q.ask - q.bid) / mid <= 0.005 && Math.abs(q.price / mid - 1) > 0.003 ? mid : q.price;
   }
+  /* Kurs einer US-Aktie (Owner 02.01.2027): in der Hauptsitzung der laufende Kurs, sonst immer der Schluss des letzten Handelstags mit der
+     Veränderung dieses Tages. Vor- und Nachbörse zählen hier nicht. closes: Schlussstände {date, value, pct}, der jüngste gilt. Ein Titel, der
+     heute noch nicht gehandelt wurde, trägt noch den Vortag als Zeitpunkt und bleibt beim Schluss. */
+  function stockQuote(q, phase, closes) {
+    var v = phase === 'REGULAR' && q && q.prevDate && String(q.at).slice(0, 10) > q.prevDate ? shown(q) : null;
+    if (v && q.prevClose > 0) return { value: v, pct: change(v, q.prevClose), live: true };
+    return (closes || []).filter(function (c) { return c && c.value > 0 && c.date; }).sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; })[0] || null;
+  }
+  /* Letzter Tag mit beendeter US-Hauptsitzung, ohne Feiertage (dort fehlt die Tagesdatei). Am verkürzten Tag meldet der Dienst die Nachbörse. */
+  function closedDay(now, phase, session) {
+    if (phase === 'AFTER_HOURS' && session) return session;
+    var ny = new Date(now).toLocaleString('sv-SE', { timeZone: 'America/New_York' }), d = new Date(ny.slice(0, 10) + 'T12:00:00Z');
+    if (ny.slice(11, 16) < '16:00') d = new Date(d - DAY);
+    while (d.getUTCDay() % 6 === 0) d = new Date(d - DAY);
+    return d.toISOString().slice(0, 10);
+  }
+  /* Tagesdatei -> Stand zum Schluss der Hauptsitzung. Gilt nur, bis die Tagesdaten der Nacht da sind. */
+  function dayClose(d) {
+    var p = d && (d.points || []).filter(function (x) { return x[1] > 0; }).pop();
+    return p && d.previousClose > 0 ? { date: d.sessionDate, value: p[1], pct: change(p[1], d.previousClose), done: d.regularComplete === true } : null;
+  }
   function berlin(ms) { return new Date(ms).toLocaleString('sv-SE', { timeZone: 'Europe/Berlin' }).replace(' ', 'T').slice(0, 16); }
   function dayMonth(iso) { return iso.slice(8, 10) + '.' + iso.slice(5, 7) + '.'; }
   /* Dieselbe Leiste bei jeder Zeile. off: Grund, warum ein Zeitraum hier grau bleibt. */
@@ -142,14 +163,14 @@
     if (m.idx) { var today = x.date === berlin(now).slice(0, 10); return { kind: 'DELAYED', short: today ? 'verzögert' : 'Stand ' + dayMonth(x.date), long: today && x.fetchedAt ? 'Verzögert · abgerufen ' + stamp(Date.parse(x.fetchedAt)) : 'Stand ' + fullDay(x.date) }; }
     return { kind: 'DAILY', short: m.rate ? dayMonth(x.date) : '', long: (m.rate ? 'Tageswert vom ' : 'Schlusskurs vom ') + fullDay(x.date) };
   }
-  var api = { GROUPS: GROUPS, STOCKS: STOCKS, ROWS: ROWS, average: average, dailyName: dailyName, shown: shown, ranges: ranges, cut: cut, toPercent: toPercent, readSeries: readSeries, seriesUrl: seriesUrl, sessionPoints: sessionPoints, freshness: freshness, berlin: berlin, lastClose: lastClose, phase: phase, reference: reference, change: change, pill: pill };
+  var api = { GROUPS: GROUPS, STOCKS: STOCKS, ROWS: ROWS, stockQuote: stockQuote, closedDay: closedDay, dayClose: dayClose, average: average, dailyName: dailyName, shown: shown, ranges: ranges, cut: cut, toPercent: toPercent, readSeries: readSeries, seriesUrl: seriesUrl, sessionPoints: sessionPoints, freshness: freshness, berlin: berlin, lastClose: lastClose, phase: phase, reference: reference, change: change, pill: pill };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   if (!global.document) return;
 
   var doc = global.document, list = doc.getElementById('ml-list'), stand = doc.getElementById('ml-stand'), note = doc.getElementById('ml-phase');
   var U = global.VUUI, esc = function (t) { return String(t).replace(/&/g, '&amp;'); };
   var extra = [], painted = [], backup = {};
-  var history = {}, days = {}, german = {}, px = {}, quotes = {}, phaseLabel = '', at = {}, busy = false, due = {}, indices = {}, yields = {}, open = null;
+  var history = {}, days = {}, german = {}, px = {}, quotes = {}, phase24 = '', session = null, listed = '', ending = {}, noDay = {}, at = {}, busy = false, due = {}, indices = {}, yields = {}, open = null;
   list.innerHTML = GROUPS.map(function (g) {
     return '<details class="ml-card" data-g="' + g.id + '"' + (g.open ? ' open' : '') + '><summary><b>' + g.name + '</b><span class="ml-sum"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="ml-rows"></div></details>';
   }).join('');
@@ -212,7 +233,7 @@
       try {
         var q = await get(QUOTES + g.rows.filter(function (r) { return r.stock; }).map(function (r) { return r.stock; }).sort().join(','));
         if (!Array.isArray(q.items) || !q.items.length) return false;
-        q.items.forEach(function (x) { quotes[x.symbol] = x; }); phaseLabel = q.phaseLabel || ''; due[g.id] = at.stocks = now; return true;
+        q.items.forEach(function (x) { quotes[x.symbol] = x; }); phase24 = q.phase || ''; session = q.sessionDate || null; due[g.id] = at.stocks = now; return true;
       } catch (_) { return false; }
     }));
     return ok.every(Boolean);
@@ -226,6 +247,19 @@
       } catch (_) {}
     }));
   }
+  /* Zwischen Börsenschluss und den Tagesdaten der Nacht: Schlussstand aus dem veröffentlichten Tagesverlauf, nur für Aktien auf dem Schirm. */
+  async function loadEnding(now) {
+    var day = closedDay(now, phase24, session); if (!listed || phase24 === 'REGULAR' || day <= listed || now - (noDay[day] || 0) < 300000) return;
+    var want = STOCKS.concat(extra).filter(function (s, i, l) { var e = ending[s]; return l.indexOf(s) === i && !(e && e.date === day && (e.done || now - e.at < 300000)) && !(e && e.none === day && now - e.at < 300000); });
+    async function one(s) {
+      var e = null; try { e = dayClose(await get('/quant/data/market/intraday/' + day + '/' + encodeURIComponent(global.VUCore.Identity.securityIdForTicker(s)) + '.json')); } catch (_) {}
+      if (e && e.date === day) ending[s] = Object.assign(e, { at: now }); else if (!ending[s] || ending[s].date !== day) ending[s] = { none: day, at: now }; return !!e;
+    }
+    /* Eine Anfrage vorweg: Am Feiertag gibt es keine Dateien, dann bleibt es bei dieser einen. */
+    if (want.length && !(await one(want[0])) && !STOCKS.some(function (s) { return ending[s] && ending[s].date === day; })) { noDay[day] = now; return; }
+    await Promise.all(want.slice(1).map(one));
+  }
+  function closeDate() { return Object.keys(ending).reduce(function (a, s) { return ending[s].date > a ? ending[s].date : a; }, listed); }
   async function loadGerman() {
     await Promise.all(ROWS.filter(function (r) { return r.de && !german[r.de]; }).map(async function (r) {
       try { var d = await get('/discover/data/europe/series/' + r.de + '.json'); if (d.currency === 'EUR' && Array.isArray(d.points)) german[r.de] = d.points; } catch (_) {}
@@ -361,11 +395,13 @@
     var d = got[0].value, stocksOk = got[1].value;
     if (d && d.schemaVersion === 'vu-markets-1.0.0') { px = d.coins || {}; indices = d.indices || {}; yields = d.yields || {}; if (d.coinsAt) at.markets = Date.parse(d.coinsAt); }
     if (!at.markets) await loadBackup(now);
+    await loadEnding(now);
     draw(ref);
     var late = [];
     if (at.markets && now - at.markets > 90000) late.push('Märkte zuletzt ' + clock(at.markets) + ' Uhr');
     if (!at.stocks || (!stocksOk && now - at.stocks > 60000)) late.push('Aktien' + (at.stocks ? ' zuletzt ' + clock(at.stocks) + ' Uhr' : ' nicht erreichbar'));
-    stand.textContent = late.length ? 'Gerade keine neuen Kurse: ' + late.join(', ') + '.' : at.markets ? 'Live · ' + stamp(at.markets, true) + (phaseLabel ? ' · US-Aktien: ' + phaseLabel : '') : 'Aktien: ' + stamp(at.stocks, true) + (phaseLabel ? ' · US-Aktien: ' + phaseLabel : '');
+    var us = phase24 === 'REGULAR' ? 'US-Börse geöffnet' : 'US-Börse geschlossen' + (closeDate() ? ', Schlusskurse vom ' + dayMonth(closeDate()) : '');
+    stand.textContent = late.length ? 'Gerade keine neuen Kurse: ' + late.join(', ') + '.' : at.markets ? 'Live · ' + stamp(at.markets, true) + ' · ' + us : phase24 === 'REGULAR' ? 'Live · ' + stamp(at.stocks, true) + ' · ' + us : us;
     var ph = phase(now); note.hidden = ph === 'OPEN';
     note.textContent = ph === 'WEEKEND' ? 'Wochenende: Die Börsen sind zu. Kurse von Indizes, Rohstoffen und Währungen sind nur eine grobe Orientierung.' : 'Die Futures-Börsen machen gerade ihre tägliche Pause von einer Stunde.';
     try { await Promise.all([at.markets ? loadHistory(now, ref) : null, at.stocks ? loadDays(ref) : null]); } finally { busy = false; }
@@ -373,8 +409,10 @@
   /* Schnittstelle für die Seite „Aktien“ (markt/aktien.js): dieselben Kurse, Bezüge und dieselbe Marktansicht, keine zweite Rechnung.
      watch: US-Kürzel, die gerade zu sehen sind (höchstens 20, die Grenze eines Abrufs); painted: Aufruf nach jedem Kurslauf. */
   global.VUMarkt = { GROUPS: GROUPS, ROWS: ROWS, keyOf: keyOf, show: show, number: number, pill: pill, get: get, sessionPoints: sessionPoints,
-    row: function (m) { return row(m, lastClose(Date.now())); }, quote: function (sym) { var q = quotes[sym], v = shown(q); return v ? { value: v, pct: change(v, q.prevClose), at: q.at } : null; },
-    watch: function (symbols) { var list = symbols.slice(0, 20), same = list.join() === extra.join(); extra = list; if (!same && list.length) loadExtra(Date.now()).then(function () { draw(lastClose(Date.now())); }); }, onPaint: function (fn) { painted.push(fn); } };
+    row: function (m) { return row(m, lastClose(Date.now())); }, quote: function (sym, close) { return stockQuote(quotes[sym], phase24, [close, ending[sym]]); },
+    /* Tag der Schlusskurse im Verzeichnis; erst damit ist klar, ob ein neuerer Schluss fehlt. */
+    closes: function (date) { listed = date || ''; loadEnding(Date.now()).then(function () { draw(lastClose(Date.now())); }); },
+    watch: function (symbols) { var list = symbols.slice(0, 20), same = list.join() === extra.join(); extra = list; if (!same && list.length) Promise.all([loadExtra(Date.now()), loadEnding(Date.now())]).then(function () { draw(lastClose(Date.now())); }); }, onPaint: function (fn) { painted.push(fn); } };
   var lastExtra = '';
   async function loadExtra(now) {
     var want = extra.filter(function (s) { return STOCKS.indexOf(s) < 0; }).sort().join(',');

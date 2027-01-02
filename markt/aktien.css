@@ -3,7 +3,7 @@
 .ak-sr{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
 .ak-stand{margin:8px 0 0;font-size:12.5px;color:var(--vu-mute)}
 #ak{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;margin-top:16px}#ak section{min-width:0}#ak:has(.ak-quick){gap:14px}
-.ak-find{position:sticky;top:var(--ak-top,0px);z-index:5;margin:0 -16px;padding:8px 16px;background:var(--vu-bg);display:flex;gap:10px;align-items:center}
+.ak-find{position:sticky;top:var(--vu-navigation-height);z-index:5;box-shadow:0 calc(-1*var(--vu-navigation-height)) var(--vu-bg);margin:0 -16px;padding:8px 16px;background:var(--vu-bg);display:flex;gap:10px;align-items:center}
 .ak-find label{flex:1;min-width:0;display:flex;align-items:center;gap:10px;height:52px;padding:0 16px;border-radius:999px;background:var(--vu-card)}
 .ak-find label:focus-within{box-shadow:0 0 0 2px var(--vu-ink)}
 .ak-find svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;flex:none}
