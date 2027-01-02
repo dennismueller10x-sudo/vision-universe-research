@@ -39,6 +39,7 @@ Die Test-Schlüssel dürfen ausschließlich den Test-Bucket berühren. Das Abnah
 | `VU_R2_READ_KEY_ID`, `VU_R2_READ_KEY` | Secret | R2-API-Token „Object Read only“ | nur dieser Bucket, nur lesen |
 | `VU_R2_PREFIXES_TIER1` | Variable | `ci-state=v1/company-intelligence/state/ research-snapshots=research-snapshots/ social-assets=social/assets/ tiingo-delisted=v1/tiingo-delisted/ tiingo-holdout=v1/tiingo-holdout/` | täglich |
 | `VU_R2_PREFIXES_TIER2` | Variable | `price-history=v1/tiingo/daily/ sec=v1/sec/fundamentals/` | sonntags |
+| `VU_R2_PREFIXES_IGNORE` | Variable | `v1/company-intelligence/consumer/ v1/market/ v1/ecb/ v1/_usage/` | bewusst nicht gesichert (abgeleitet). Jeder Lauf meldet per E-Mail jeden R2-Präfix, der weder gesichert noch hier steht |
 | `VU_CF_READ_TOKEN` | Secret | Cloudflare-API-Token `vu-backup-read` | Workers KV Storage: Read, Workers Scripts: Read, Zone DNS: Read |
 | `VU_CF_ACCOUNT_ID` | Variable | Cloudflare-Account-ID (Dashboard, rechte Spalte) | nicht geheim |
 | `VU_CF_KV_NAMESPACES` | Variable | `social=582accaa66bf471a833b3813a6d2a45b` | aus `workers/vision-universe-social` |
@@ -46,6 +47,19 @@ Die Test-Schlüssel dürfen ausschließlich den Test-Bucket berühren. Das Abnah
 | `VU_HEALTHCHECK_URL` | Secret | Ping-URL von healthchecks.io | – |
 | `VU_BREVO_ENABLED`, `VU_BREVO_BACKUP_KEY` | Variable / Secret | erst nach Datenschutz-Freigabe: `true` und eigener Brevo-Schlüssel „backup“ | – |
 | `VU_BACKUP_ENABLED` | Variable | **erst nach bestandenen echten Tests** `true`; bis dahin nicht anlegen | schaltet den Zeitplan ein |
+
+## Nur beim Owner (Passwortmanager und Papier), nicht im Backup-Repo
+
+Diese Werte lassen sich nicht aus einer Sicherung zurückholen. Sie liegen heute nur als GitHub-Secrets im öffentlichen Repo. Geht das GitHub-Konto verloren, sind sie weg. Deshalb gehört eine Kopie in den Passwortmanager:
+
+| Wert | Warum unersetzlich |
+|---|---|
+| `V13_ARCHIVE_PRIVATE_KEY` | entschlüsselt die Supertrader-Archive in R2. Ohne ihn sind diese Archive auch aus dem Backup nicht lesbar |
+| `ANDROID_UPLOAD_KEYSTORE_BASE64` + `ANDROID_UPLOAD_KEYSTORE_PASSWORD` | Upload-Schlüssel der Android-App; Ersatz nur über ein Zurücksetzen in der Play Console |
+| privater age-Schlüssel, restic-Passwort | öffnen die Backups selbst |
+| B2-Master-Key, Anker- und Leseschlüssel | Verwaltung und Wiederherstellung des Backups |
+
+Alle anderen Secrets (Datenanbieter, Stripe, Brevo, Cloudflare, Apple-Zertifikate, Firebase) stellt der jeweilige Dienst neu aus.
 
 ## Wer legt was an
 

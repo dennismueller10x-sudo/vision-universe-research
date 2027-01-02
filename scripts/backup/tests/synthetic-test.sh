@@ -104,6 +104,15 @@ check "T40 Stand vor dem Force-Push aus der Bundle-Kette wiederherstellbar" \
   test "$(git -C "$T/pit2$VU_WORK/git/demo.git" rev-parse refs/heads/feature/a 2>/dev/null)" = "$REF2"
 "$ROOT/bin/vu-verify.sh" chain > "$T/chain.out" 2>&1; rc=$?
 check "T42 Kettenpruefung (nur Metadaten): Bundle-Kette vollstaendig" bash -c "[ $rc -eq 0 ] && grep -q 'gitb-demo: Kette vollstaendig (3 Bundles)' '$T/chain.out'"
+check "T47 R2-Abdeckung: alle Praefixe gesichert (erster Lauf)" grep -q '| r2-coverage | OK' "$T/run1.md"
+s3py <<'PY'
+import boto3, os
+boto3.client("s3", endpoint_url=os.environ["VU_S3_ENDPOINT"]).put_object(Bucket="fake-r2", Key="newdata/x/obj.bin", Body=b"neu")
+PY
+"$ROOT/bin/vu-backup.sh" --only r2 > "$T/cov.md" 2>&1
+check "T48 neuer R2-Praefix ohne Sicherung wird gemeldet (warn, Name genannt)" bash -c "grep -q '\"status\": \"warn\"' '$VU_STATUS_DIR/r2-coverage.json' && grep -q 'newdata/' '$VU_STATUS_DIR/r2-coverage.json'"
+VU_R2_PREFIXES_IGNORE="newdata/" "$ROOT/bin/vu-backup.sh" --only r2 > "$T/cov2.md" 2>&1
+check "T49 bewusst ausgenommener Praefix: keine Meldung" grep -q '"status": "ok"' "$VU_STATUS_DIR/r2-coverage.json"
 VU_GIT_MODE=incremental "$ROOT/bin/vu-backup.sh" --only git > "$T/run-inc.md" 2>&1
 check "T41 Modus incremental (Mirror) bleibt nutzbar" grep -q '| git-demo | OK' "$T/run-inc.md"
 
@@ -151,7 +160,17 @@ check "T21 Massenloeschung an der Quelle wird als Warnung gemeldet" grep -q '| r
 
 # ---------------------------------------------------------------- Aufbewahrung und Wartung
 "$ROOT/bin/vu-maintain.sh" plan > "$T/plan.txt" 2>&1
-check "T22 Wartung plan: anchor-Snapshots bleiben" bash -c "! grep -A50 'remove' '$T/plan.txt' | grep -q anchor"
+# nur die "remove"-Abschnitte je Gruppe auswerten (restic: "keep N snapshots:" / "remove N snapshots:")
+check "T22 Wartung plan: anchor-Snapshots bleiben" python3 -c '
+import sys
+state, removed = None, 0
+for line in open(sys.argv[1]):
+    l = line.strip()
+    if l.startswith("snapshots for"): state = None
+    elif l.startswith("keep ") and l.endswith("snapshots:"): state = "keep"
+    elif l.startswith("remove ") and l.endswith("snapshots:"): state = "remove"
+    elif state == "remove" and "anchor" in l: sys.exit(1)
+' "$T/plan.txt"
 versions_before=$(s3py <<'PY'
 import boto3, os
 s3 = boto3.client("s3", endpoint_url=os.environ["VU_S3_ENDPOINT"])

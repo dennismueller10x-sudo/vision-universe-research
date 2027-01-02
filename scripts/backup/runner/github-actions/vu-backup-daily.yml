@@ -86,6 +86,7 @@ jobs:
     environment: backup
     outputs:
       space_warn: ${{ steps.run.outputs.space_warn }}
+      coverage_warn: ${{ steps.run.outputs.coverage_warn }}
     env:
       RESTIC_REPOSITORY: ${{ secrets.RESTIC_REPOSITORY }}
       RESTIC_PASSWORD: ${{ secrets.RESTIC_PASSWORD }}
@@ -107,6 +108,7 @@ jobs:
       VU_R2_SECRET_ACCESS_KEY: ${{ secrets.VU_R2_READ_KEY }}
       VU_R2_PREFIXES_TIER1: ${{ vars.VU_R2_PREFIXES_TIER1 }}
       VU_R2_PREFIXES_TIER2: ${{ vars.VU_R2_PREFIXES_TIER2 }}
+      VU_R2_PREFIXES_IGNORE: ${{ vars.VU_R2_PREFIXES_IGNORE }}
       VU_CF_API_TOKEN: ${{ secrets.VU_CF_READ_TOKEN }}
       VU_CF_ACCOUNT_ID: ${{ vars.VU_CF_ACCOUNT_ID }}
       VU_CF_KV_NAMESPACES: ${{ vars.VU_CF_KV_NAMESPACES }}
@@ -140,6 +142,8 @@ jobs:
           rc=$?
           # Platzwarnung der Git-Sicherung an den Bericht weitergeben (E-Mail ueber den Healthcheck)
           grep -qs 'Speicher knapp\|zu wenig Speicher' "${VU_STATUS_DIR:-$VU_WORK/status}"/gitb-*.json && echo "space_warn=true" >> "$GITHUB_OUTPUT"
+          # neuer, ungesicherter R2-Praefix (Projekt hat einen Datenbestand dazubekommen)
+          grep -qs '"status": "warn"' "${VU_STATUS_DIR:-$VU_WORK/status}/r2-coverage.json" && echo "coverage_warn=true" >> "$GITHUB_OUTPUT"
           exit "$rc"
       - name: Werkzeuge unabhaengig im Ziel ablegen (ohne Secrets, fuer Wiederherstellung ohne GitHub)
         if: needs.gate.outputs.action == 'backup' || needs.gate.outputs.action == 'backup-tier2'
@@ -164,6 +168,7 @@ jobs:
           FILES: ${{ needs.files.result }}
           A: ${{ needs.gate.outputs.action }}
           SPACE_WARN: ${{ needs.files.outputs.space_warn }}
+          COVERAGE_WARN: ${{ needs.files.outputs.coverage_warn }}
           HC: ${{ secrets.VU_HEALTHCHECK_URL }}
           VU_S3_ENDPOINT: ${{ vars.B2_ENDPOINT }}
           VU_S3_BUCKET: ${{ vars.B2_BUCKET }}
@@ -187,10 +192,11 @@ jobs:
           warn=""
           python3 -c "import sys; sys.exit(0 if '$size'=='?' or float('$size')<float('$REPO_SIZE_WARN_GB') else 1)" || warn=" (Repository groesser als ${REPO_SIZE_WARN_GB} GB: Runner-Platz pruefen)"
           [ "${SPACE_WARN:-}" = true ] && warn="$warn (Git-Sicherung: Speicher knapp)"
+          [ "${COVERAGE_WARN:-}" = true ] && warn="$warn (neuer R2-Praefix nicht gesichert: Lauf-Zusammenfassung r2-coverage)"
           if [ -n "${HC:-}" ]; then
             # Speicherwarnung meldet sich wie ein Fehler (E-Mail), obwohl die Sicherung gelungen ist:
             # vor der Runner-Grenze muss der Ausweich-Runner vorbereitet werden (docs/GIT_STORAGE.md).
             suffix=""; [ "$ok" = true ] && [ -z "$warn" ] || suffix="/fail"
-            printf 'VU Backup %s: DB=%s Dateien=%s%s\n' "$A" "$DB" "$FILES" "${warn:+ SPEICHERWARNUNG, Sicherung selbst $([ "$ok" = true ] && echo OK || echo FEHLER):$warn}" | curl -fsS -m 20 --retry 3 --data-binary @- "${HC}${suffix}" >/dev/null || echo "Healthcheck nicht erreichbar"
+            printf 'VU Backup %s: DB=%s Dateien=%s%s\n' "$A" "$DB" "$FILES" "${warn:+ WARNUNG, Sicherung selbst $([ "$ok" = true ] && echo OK || echo FEHLER):$warn}" | curl -fsS -m 20 --retry 3 --data-binary @- "${HC}${suffix}" >/dev/null || echo "Healthcheck nicht erreichbar"
           fi
           [ "$ok" = true ]
