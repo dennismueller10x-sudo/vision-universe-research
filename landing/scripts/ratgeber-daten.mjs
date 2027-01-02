@@ -69,6 +69,23 @@ export function zumStichtag(d, punkte, tag) {
 // Kursreihen (MSFT-Jahresreihe, junge Börsengänge in `serien`) enden am selben Tag; 13F-Depots und Indexverläufe wie gemeldet.
 const lies = (f) => JSON.parse(readFileSync(resolve(repo, f), 'utf8'));
 const reihe = (d) => lies(`quant/data/market/discover-series/${d.securityId}.json`).points;
+// 13F-Verzug: Das letzte Quartal, dessen Meldefrist (45 Tage nach Quartalsende) am Stichtag abgelaufen ist, und jeder
+// gezeigte Fonds, dessen eingefrorene Meldung älter ist. Anlass: Pershing Square meldet seit Q2 2026 unter neuer
+// SEC-Nummer (Pershing Square Inc.); der Ratgeber zeigte Ackman noch mit Stichtag 31.03.2026, ohne dass es auffiel.
+export function faelligesQuartal(tag) {
+  const d = new Date(`${tag}T00:00:00Z`);
+  for (let j = d.getUTCFullYear(), q = 3; ; q--) {
+    if (q < 0) { q = 3; j--; }
+    const ende = new Date(Date.UTC(j, q * 3 + 3, 0));
+    if (ende.getTime() + 45 * 864e5 <= d.getTime()) return ende.toISOString().slice(0, 10);
+  }
+}
+export function fondsVerzug(daten, ids = Object.keys(daten.fonds || {})) {
+  const soll = faelligesQuartal(daten.stand);
+  return ids.filter((id) => !daten.fonds[id] || daten.fonds[id].stichtag < soll)
+    .map((id) => ({id, name: daten.fonds[id]?.name ?? id, stichtag: daten.fonds[id]?.stichtag ?? null, soll}));
+}
+
 export function einfrieren({stichtag = null, alt = {}} = {}) {
   const ms = lies('discover/data/stocks/US_REAL/MSFT.json');
   const tag = (stichtag ? reihe(ms).filter(([t]) => t <= stichtag) : reihe(ms)).at(-1)[0];

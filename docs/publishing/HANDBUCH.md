@@ -327,7 +327,9 @@ deren Zahl sich ändert. Zahlen mit Stichtag stehen im Text nur als Platzhalter 
 `{{=50/MSFT.kurs|d2}}`, `{{stand}}`, `{{markt.kgvMedian}}`, `{{serie.SPCX.hoch}}`; Formate in `FORMATE` in
 `landing/scripts/ratgeber.mjs`); Test RG-11 verbietet den Datenstand als festes Datum und prüft, dass jeder Platzhalter
 sich füllen lässt. Aussagen ohne Zahl (Reihenfolgen, „wertvollste“, „niedriger als der Markt“) liest die Sitzung anhand
-des Berichts gegen. Was wann zu prüfen ist:
+des Berichts gegen. Zeigt ein Artikel einen Fonds, dessen 13F-Stichtag älter ist als das letzte Quartal mit abgelaufener
+Meldefrist, nennt der Bericht ihn als „13F veraltet“ und Test RG-13F schlägt an (Anlass: Pershing Square meldet seit Q2 2026
+unter neuer SEC-Nummer). Was wann zu prüfen ist:
 
 | Gruppe | Seiten | Quelle | Takt |
 |---|---|---|---|
