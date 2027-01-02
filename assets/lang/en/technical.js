@@ -3708,5 +3708,8 @@
 "Beschriftungen: Vorschluss und neue Kerze, Vorschluss 110, Schluss 103, Eröffnung 100, Körper steigt, Tagesvergleich fällt.":"Labels: prior close and new candle, prior close 110, close 103, open 100, body rises, day-over-day falls.",
 "z. B. Dreieck über 200-Tage-Linie mit steigendem Volumen":"e.g. triangle above the 200-day average with rising volume",
 "z. B. Dreieck über der 200-Tage-Linie mit steigendem Volumen":"e.g. triangle above the 200-day average with rising volume",
-"z. B. {x}":"e.g. {x}"
+"z. B. {x}":"e.g. {x}",
+"Chart wird geladen":"Loading chart",
+"Für diesen Titel liegt kein Tagesverlauf vor.":"No daily price history is available for this stock.",
+"PRO":"PRO"
 }});

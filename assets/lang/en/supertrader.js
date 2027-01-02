@@ -3067,5 +3067,8 @@
 "{x} von {x} Methoden erkennen {x}: {x} · {x} und {x} (Regel erfüllt laut Methode).":"{x} of {x} methods detect {x}: {x} · {x} and {x} (rule met per the method).",
 "{x} von {x} Methoden erkennen {x}: {x} und {x} · {x} (Regel erfüllt laut Methode).":"{x} of {x} methods detect {x}: {x} and {x} · {x} (rule met per the method).",
 "{x} von {x} Methoden erkennen {x}: {x}, {x} · {x} und {x} weitere (Regel erfüllt laut Methode).":"{x} of {x} methods detect {x}: {x}, {x} · {x} and {x} more (rule met per the method).",
-"{x} von {x} Methoden erkennen {x}: {x} · {x}, {x} und {x} weitere (Regel erfüllt laut Methode).":"{x} of {x} methods detect {x}: {x} · {x}, {x} and {x} more (rule met per the method)."
+"{x} von {x} Methoden erkennen {x}: {x} · {x}, {x} und {x} weitere (Regel erfüllt laut Methode).":"{x} of {x} methods detect {x}: {x} · {x}, {x} and {x} more (rule met per the method).",
+"Regel erfüllt laut Methode":"Rule met per the method",
+"Volumen ≥ 1,5 × Durchschnitt":"Volume ≥ 1.5 × average",
+"Gap von mindestens 10 %":"Gap of at least 10%"
 }});
