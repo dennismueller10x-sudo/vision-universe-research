@@ -1,5 +1,20 @@
 // Central navigation for every page. Add new menu entries only here.
 (() => {
+  /* Sprache DE/EN (Owner 01./02.01.2027). Auf Deutsch kostet sie nichts: assets/vu-lang.js und das Wörterbuch laden nur, wenn
+     Englisch gewählt ist (?lang=en oder gemerkte Wahl) oder jemand umschaltet. Dieses Skript steht auf jeder Seite synchron am
+     Anfang von <body>; document.write hält den Parser an, bis das Wörterbuch da ist. Bis dahin bleibt die Seite unsichtbar. */
+  if (typeof document !== 'undefined' && typeof location !== 'undefined' && !globalThis.VULang) {
+    const KEY = 'vu-lang-v1', SRC = '/assets/vu-lang.js', ask = /[?&]lang=(de|en)(?:&|$)/.exec(location.search || '');
+    let lang = 'de';
+    try { if (ask) localStorage.setItem(KEY, ask[1]); lang = ask ? ask[1] : localStorage.getItem(KEY) === 'en' ? 'en' : 'de'; } catch (_) { lang = ask ? ask[1] : 'de'; }
+    globalThis.VULang = {stub: true, get: () => 'de', set: code => code !== 'en' ? Promise.resolve('de') : new Promise((ok, no) => {
+      const s = document.createElement('script'); s.src = SRC; s.onload = () => globalThis.VULang.set('en').then(ok, no); s.onerror = no; document.head.append(s);
+    })};
+    if (lang === 'en' && document.readyState === 'loading' && document.write) {
+      const h = document.documentElement; h.style.visibility = 'hidden'; setTimeout(() => { h.style.visibility = ''; }, 3000);
+      document.write('<script src="' + SRC + '"><\/script>');
+    } else if (lang === 'en') globalThis.VULang.set('en').catch(() => {});
+  }
   // No gesture payload in the normal browser (including Discover's budget).
   if (typeof document !== 'undefined' && !document.querySelector('[data-vu-gestures-loader]') && (globalThis.Capacitor?.isNativePlatform?.() || /VUApp\/1/.test(navigator.userAgent) || new URLSearchParams(location.search).get('vuGestures') === '1')) {
     const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = '/assets/vu-gestures.css'; document.head.append(css);
@@ -389,6 +404,8 @@
     universe: ['<path fill="currentColor" d="m12 2.8 9.2 4.9L12 12.6 2.8 7.7z"/><path d="m2.8 12.2 9.2 4.9 9.2-4.9M2.8 16.5l9.2 4.9 9.2-4.9"/>'],
     aktien: ['<circle cx="10.8" cy="10.8" r="7.3"/><path d="m20.8 20.8-4.7-4.7"/><path d="m7.3 12.4 2.4-2.6 1.9 1.8 2.7-3.2"/>', '<path fill="currentColor" stroke="none" fill-rule="evenodd" d="M10.8 2.4a8.4 8.4 0 1 0 0 16.8 8.4 8.4 0 0 0 0-16.8m4.4 5.3-3.5 4.3-2-1.9-2.2 2.4-1.2-1.1 3.3-3.6 2 1.9 2.4-3z"/><path d="m20.8 20.8-4.2-4.2"/>']
   };
+  /* Nur auf Englisch in der Leiste, anstelle von „News“. */
+  DOCK_ICONS.screener = ['<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/>', '<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/>'];
   const dockIcon = id => `<svg viewBox="0 0 24 24" aria-hidden="true"><g class="linie">${DOCK_ICONS[id][0]}</g>${DOCK_ICONS[id][1] ? `<g class="voll">${DOCK_ICONS[id][1]}</g>` : ''}</svg>`;
   const dockStyles = (t) => `
         :host{--h:58px;--i:23px;--f:10.5px;--u:48px;--b:19px;position:fixed;left:0;right:0;bottom:0;z-index:900;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 14px max(8px,calc(env(safe-area-inset-bottom) - 14px));pointer-events:none;font:500 15px Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
@@ -732,6 +749,7 @@
         button{font:inherit;cursor:pointer}
         .hb{position:relative;width:38px;height:38px;flex:none;display:grid;place-items:center;border-radius:99px;border:0;padding:0;background:${t.glass};-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:${t.ink};text-decoration:none}
         .hb svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+        .hb.lang{font-family:inherit;font-weight:800;font-size:13px;line-height:1;letter-spacing:.02em;cursor:pointer}
         .mod::after,.hb::after{content:"";position:absolute;inset:-3px}
         .ki{background:#c8f531;color:#101318;-webkit-backdrop-filter:none;backdrop-filter:none;width:auto;display:flex;align-items:center;gap:6px;padding:0 13px 0 10px}
         .ki svg{width:18px;height:18px;fill:currentColor;stroke:none;flex:none}
@@ -876,7 +894,7 @@
       const SPARK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2c.5 3.9 2.3 6.2 6.4 6.8-4.1.6-5.9 2.9-6.4 6.8-.5-3.9-2.3-6.2-6.4-6.8 4.1-.6 5.9-2.9 6.4-6.8z"/><path d="M18.6 14.6c.2 1.6.9 2.5 2.6 2.8-1.7.3-2.4 1.2-2.6 2.8-.2-1.6-.9-2.5-2.6-2.8 1.7-.3 2.4-1.2 2.6-2.8z"/></svg>';
       /* Kopfzeile nach Prototyp (shell.js .hdr): links der Welten-Wechsler (oeffnet das Menue) oder auf Seiten ausserhalb
          der Welten das Logo, rechts KI, Suche, Profil. Das Farbschema wechselt im Menue (Hell/Dunkel). */
-      root.innerHTML = `<style>${styles(t)}</style><header><a class="skip" href="#main" hidden>Zum Inhalt</a><div class="shell"><div class="row"><a class="brand" href="/" aria-label="Vision Universe Startseite"><img src="/assets/vision-universe-logo-web.png" alt="Vision Universe" width="190" height="63"></a><button class="world mod" type="button" hidden aria-haspopup="true" aria-expanded="false" aria-controls="site-panel"><span class="hud mi"></span><span class="world-t"><span class="world-name"></span> <small class="world-area"></small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg><span class="sr">: Bereiche öffnen</span></button><nav class="quick" aria-label="Direktzugriff"><a href="/discover/">Discover</a><a href="/quant/">Quant</a><a href="/technical/">Technical</a><a href="/elliott/">Elliott</a><a href="/screener/">Screener</a><a class="q-extra" href="/vorsorge/">Vorsorge</a><a class="q-extra" href="/portfolios/">Portfolios</a></nav><div class="tools"><a class="hb ki" href="/ask/?fokus=1" aria-label="Vision Universe KI fragen">${SPARK}<span class="ki-t" aria-hidden="true"><small>Vision Universe</small><b>KI</b></span></a><a class="hb search" href="/markt/#/suche" aria-label="Aktie suchen">${ico(dockIcons.search)}</a><a class="hb profile" href="/mein-dashboard/" aria-label="Mein Bereich">${ico(dockIcons.person)}</a><button class="toggle" type="button" aria-label="Menü öffnen" aria-controls="site-panel" aria-expanded="false">☰<span class="menu-label"> Menü</span></button></div></div></div><nav class="tabs" hidden></nav></header><div class="backdrop"></div><nav class="panel" id="site-panel" aria-label="Vision Universe Menü" aria-hidden="true"><span class="grab" aria-hidden="true"></span><div class="panel-head"><h2 class="uni-title">Dein Universe</h2><button class="close" type="button" aria-label="Menü schließen"><i>${ico(dockIcons.close)}</i></button></div><p class="uni-sub">Alle Module, von jeder Seite aus.</p><section class="areas" aria-label="Bereiche"><p class="areas-sub"></p><div class="areas-list"></div><button class="all-mods" type="button">Anderes Modul wählen${ico(dockIcons.next)}</button></section><div class="groups"></div><form class="find" role="search">${ico(dockIcons.search)}<input type="search" name="q" placeholder="Aktie, Produkt oder Frage …" aria-label="Aktie, Produkt oder Frage" autocomplete="off" enterkeyhint="search"><button type="submit" aria-label="Vision Universe KI fragen">${SPARK}</button></form><section class="here" hidden><h2 class="here-title"></h2><div class="links here-links"></div></section><h2>Mein Bereich</h2><div class="mine">${MINE.map(([label,href,icon])=>`<a href="${href}"><i>${ico(dockIcons[icon])}</i><b>${label}</b>${ico(dockIcons.next)}</a>`).join('')}</div><details class="more"><summary><span>Weitere Produkte</span></summary><div class="links more-links"></div></details><div class="settings" role="group" aria-label="Einstellungen"><div class="choices appearance" role="group" aria-label="Darstellung"></div><div class="choices currency" role="group" aria-label="Anzeigewährung"></div></div>${legalMenu()}</nav>`;
+      root.innerHTML = `<style>${styles(t)}</style><header><a class="skip" href="#main" hidden>Zum Inhalt</a><div class="shell"><div class="row"><a class="brand" href="/" aria-label="Vision Universe Startseite"><img src="/assets/vision-universe-logo-web.png" alt="Vision Universe" width="190" height="63"></a><button class="world mod" type="button" hidden aria-haspopup="true" aria-expanded="false" aria-controls="site-panel"><span class="hud mi"></span><span class="world-t"><span class="world-name"></span> <small class="world-area"></small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg><span class="sr">: Bereiche öffnen</span></button><nav class="quick" aria-label="Direktzugriff"><a href="/discover/">Discover</a><a href="/quant/">Quant</a><a href="/technical/">Technical</a><a href="/elliott/">Elliott</a><a href="/screener/">Screener</a><a class="q-extra" href="/vorsorge/">Vorsorge</a><a class="q-extra" href="/portfolios/">Portfolios</a></nav><div class="tools"><a class="hb ki" href="/ask/?fokus=1" aria-label="Vision Universe KI fragen">${SPARK}<span class="ki-t" aria-hidden="true"><small>Vision Universe</small><b>KI</b></span></a><a class="hb search" href="/markt/#/suche" aria-label="Aktie suchen">${ico(dockIcons.search)}</a><a class="hb profile" href="/mein-dashboard/" aria-label="Mein Bereich">${ico(dockIcons.person)}</a><button class="hb lang" type="button" translate="no"></button><button class="toggle" type="button" aria-label="Menü öffnen" aria-controls="site-panel" aria-expanded="false">☰<span class="menu-label"> Menü</span></button></div></div></div><nav class="tabs" hidden></nav></header><div class="backdrop"></div><nav class="panel" id="site-panel" aria-label="Vision Universe Menü" aria-hidden="true"><span class="grab" aria-hidden="true"></span><div class="panel-head"><h2 class="uni-title">Dein Universe</h2><button class="close" type="button" aria-label="Menü schließen"><i>${ico(dockIcons.close)}</i></button></div><p class="uni-sub">Alle Module, von jeder Seite aus.</p><section class="areas" aria-label="Bereiche"><p class="areas-sub"></p><div class="areas-list"></div><button class="all-mods" type="button">Anderes Modul wählen${ico(dockIcons.next)}</button></section><div class="groups"></div><form class="find" role="search">${ico(dockIcons.search)}<input type="search" name="q" placeholder="Aktie, Produkt oder Frage …" aria-label="Aktie, Produkt oder Frage" autocomplete="off" enterkeyhint="search"><button type="submit" aria-label="Vision Universe KI fragen">${SPARK}</button></form><section class="here" hidden><h2 class="here-title"></h2><div class="links here-links"></div></section><h2>Mein Bereich</h2><div class="mine">${MINE.map(([label,href,icon])=>`<a href="${href}"><i>${ico(dockIcons[icon])}</i><b>${label}</b>${ico(dockIcons.next)}</a>`).join('')}</div><details class="more"><summary><span>Weitere Produkte</span></summary><div class="links more-links"></div></details><div class="settings" role="group" aria-label="Einstellungen"><div class="choices appearance" role="group" aria-label="Darstellung"></div><div class="choices currency" role="group" aria-label="Anzeigewährung"></div><div class="choices language" role="group" aria-label="Sprache" translate="no"></div></div>${legalMenu()}</nav>`;
       /* Menue „Dein Universe“ (Prototyp build.js T.universe): Titel und Schliessen, vier Gruppen mit je zwei Kacheln
          nebeneinander, darunter - was der Prototyp nicht zeigt, aber bleiben muss - Suche/KI, die Unterseiten der aktuellen
          Welt, Mein Bereich, Weitere Produkte, Darstellung, Rechtliches. Bis 760 px ein Sheet von unten (Griff, runde Ecken,
@@ -1054,6 +1072,7 @@
       document.addEventListener('vu-currency-change',()=>this.renderSettings());
       document.addEventListener('vu-fx-ready',()=>this.renderSettings());
       document.addEventListener('vu-theme-change',()=>this.renderSettings());
+      document.addEventListener('vu-lang-change',()=>this.renderSettings());
     }
     /* Reiterzeile unter dem Kopf: die Bereiche des Produkts (tabEntries). Aktiver Reiter (tabActive), Ziele (hrefs),
        Trefferzahl (badges) und das abbrechbare Ereignis vu-dock-navigate {product,id,href} gelten wie bei den frueheren
@@ -1145,9 +1164,14 @@
       menu.onclick=()=>this.openMenu(menu);nav.append(menu);this.dockMenuButton=menu;
       links.push(...DOCK.slice(2).map(place));
       if(/VUApp\/1/.test(navigator.userAgent))host.style.paddingBottom='4px';
+      /* Auf Englisch fällt „News“ weg (Artikel gibt es nur auf Deutsch), der Platz führt zum Screener. */
+      const last=links[links.length-1],news=DOCK[DOCK.length-1];
+      const language=()=>{const en=window.VULang&&window.VULang.get()==='en',p=en?['screener','Screener','/screener/']:news;if(last.dataset.id===p[0])return;last.dataset.id=p[0];last.href=p[2];last.innerHTML=`${dockIcon(p[0])}<span class="label">${p[1]}</span>`;paint();};
+      document.addEventListener('vu-lang-change',()=>language());
       const paint=()=>{const current=dockActive(location);links.forEach(a=>{if(a.dataset.id===current)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});};
       window.addEventListener('popstate',paint);
       paint();
+      language();
       const attach=()=>document.body.append(host);
       if(document.body)attach();else document.addEventListener('DOMContentLoaded',attach);
     }
@@ -1166,7 +1190,14 @@
         if(!theme){const a=document.createElement('a');a.href='/discover/#/settings';a.textContent=label;appearance.append(a);continue;}
         const b=document.createElement('button');b.type='button';b.textContent=label;b.setAttribute('aria-pressed',String(theme.mode()===mode));b.onclick=()=>{theme.set(mode);this.renderSettings();};appearance.append(b);
       }
-      if(focusGroup&&focusLabel){const group=focusGroup.includes('currency')?currency:focusGroup.includes('appearance')?appearance:null;const target=group&&[...group.querySelectorAll('button,a')].find(n=>n.textContent===focusLabel);if(target)target.focus();}
+      /* Sprache DE/EN (assets/vu-lang.js, Owner 01.01.2027): Texte tauscht assets/vu-lang.js. */
+      const lang=window.VULang,language=root.querySelector('.language'),quick=root.querySelector('.lang');
+      if(lang&&lang.set&&language){
+        const now=lang.get(),next=now==='en'?'de':'en';
+        language.replaceChildren(...[['de','Deutsch'],['en','English']].map(([code,label])=>{const b=document.createElement('button');b.type='button';b.lang=code;b.textContent=label;b.setAttribute('aria-pressed',String(now===code));b.onclick=()=>lang.set(code).catch(()=>{});return b;}));
+        quick.textContent=next.toUpperCase();quick.lang=next;quick.setAttribute('aria-label',next==='en'?'Switch to English':'Auf Deutsch umschalten');quick.onclick=()=>lang.set(next).catch(()=>{});
+      }
+      if(focusGroup&&focusLabel){const group=focusGroup.includes('currency')?currency:focusGroup.includes('appearance')?appearance:focusGroup.includes('language')?language:null;const target=group&&[...group.querySelectorAll('button,a')].find(n=>n.textContent===focusLabel);if(target)target.focus();}
     }
   }
   customElements.define('vu-navigation', VisionNavigation);

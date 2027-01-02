@@ -4,6 +4,8 @@
  * Daten: Discover-Aktiendatei, SEC-Historie (Release), Screener-Universum, Kursreihen, Analysten – siehe engine/catalog.js. */
 (function (global) {
   'use strict';
+  /* Auf Englisch trifft die Suche auch die Übersetzung (assets/vu-lang.js). */
+  function beide(s) { var L = window.VULang; return L && L.also ? L.also(s) : s; }
   var M = global.VUFundamental.Model, C = global.VUFundamental.Catalog, K = global.VUFundamental.Compare;
   /* Europa (20.12.2026): EU_NOW gilt fuer die gezeichnete Aktie; Gruende ohne Wert nennen dann die Fiscal-Geschaeftszahlen
      statt der SEC-Meldungen. Fuer US-Aktien bleibt C.reason unveraendert. */
@@ -522,7 +524,7 @@
     }
     function paint() {
       var all = C.METRICS.filter(function (m) { return taken.indexOf(m.id) < 0; }).map(function (m) { return { def: m, a: K.availability(b, m, period) }; });
-      var match = function (x) { return (!cat || x.def.cat === cat) && (!q || (x.def.label + ' ' + x.def.desc + ' ' + x.def.id).toLowerCase().indexOf(q) >= 0); };
+      var match = function (x) { return (!cat || x.def.cat === cat) && (!q || (beide(x.def.label) + ' ' + beide(x.def.desc) + ' ' + x.def.id).toLowerCase().indexOf(q) >= 0); };
       var have = all.filter(function (x) { return x.a.ok && match(x); }), off = all.filter(function (x) { return !x.a.ok && match(x); });
       var sug = !q && !cat ? SUGGEST.map(function (id) { return all.filter(function (x) { return x.def.id === id && x.a.ok; })[0]; }).filter(Boolean).slice(0, 6) : [];
       var groups = C.CATS.filter(function (c) { return !cat || c.id === cat; }).map(function (c) {
@@ -1032,7 +1034,7 @@
     function paint() {
       var q = input.value.trim(), my = ++tok; firstHit = null;
       if (!q) { put(out, idle()); return; }
-      var ql = q.toLowerCase(), mets = C.METRICS.filter(function (m) { return (m.label + ' ' + m.id.replace(/_/g, ' ')).toLowerCase().indexOf(ql) >= 0; }).slice(0, 3);
+      var ql = q.toLowerCase(), mets = C.METRICS.filter(function (m) { return (beide(m.label) + ' ' + m.id.replace(/_/g, ' ')).toLowerCase().indexOf(ql) >= 0; }).slice(0, 3);
       Promise.all([loadSearch(), euSearch(q, 3)]).then(function (both) {
         var entries = both[0], eu = both[1];
         if (my !== tok) return;
@@ -1523,7 +1525,7 @@
       put(tiles, frag(UI.tile('Definiert', String(k.defined), 'Kennzahlen')), frag(UI.tile('Mit Wert', String(k.available), 'für ' + (EU_NOW ? co.ticker || t : t))), frag(UI.tile('Verlauf', ys.length ? ys.length + ' J.' : '–', ys.length ? 'GJ ' + ys[0] + '–' + String(ys[ys.length - 1]).slice(2) : 'keine Jahre')));
     }
     function paint() {
-      var match = function (x) { return (!cat || x.def.cat === cat) && (!q || (x.def.label + ' ' + x.def.desc + ' ' + x.def.id).toLowerCase().indexOf(q) >= 0); };
+      var match = function (x) { return (!cat || x.def.cat === cat) && (!q || (beide(x.def.label) + ' ' + beide(x.def.desc) + ' ' + x.def.id).toLowerCase().indexOf(q) >= 0); };
       var have = all.filter(function (x) { return x.available && match(x); }), missing = all.filter(function (x) { return !x.available && match(x); });
       var groups = C.CATS.filter(function (c) { return !cat || c.id === cat; }).map(function (c) {
         var items = have.filter(function (x) { return x.def.cat === c.id; });

@@ -19,6 +19,8 @@ const nurRatgeber = process.argv.includes('--nur-ratgeber');
 const nurWeitere = process.argv.includes('--weitere');
 // --nur-report: nur die Bilder des Aktienreports im Web (Magnificent 7, scripts/report-mag7.mjs).
 const nurReport = process.argv.includes('--nur-report');
+// --en: die englischen Fassungen der Story-Seiten (assets/share/en/<seite>.jpg); schreibt keine Quellseite, die Angaben setzt scripts/en.mjs.
+const en = process.argv.includes('--en');
 import { reportKarten } from './report-mag7.mjs';
 
 import { WEITERE, ICON, RECHT, teilenTags } from './teilen.mjs';
@@ -38,7 +40,7 @@ function describe(path, html) {
   const tagm = html.match(/<span class="tagm">((?:(?!<\/span>\s*<h1)[\s\S])*?)<\/span>\s*<h1/);
   const tag = slug === 'home' ? null : tagm || html.match(/<p class="k pvk">([\s\S]*?)<\/p>/);
   const icon = tagm && slug !== 'home' ? (tagm[1].match(/<use href="#([a-z]+)"/) || [])[1] : undefined;
-  const img = (html.match(/data-img="(?:\.\.\/)*(web\/img\/app\/[a-z]+\.jpg)"/) || [])[1];
+  const img = (html.match(/data-img="(?:\.\.\/)*(web\/img\/app\/(?:en\/)?[a-z]+\.jpg)"/) || [])[1];
   const covers = [...html.matchAll(/src="(?:\.\.\/)*(web\/img\/news\/(?:mag|rep)-[^"]+-cover\.jpg)"/g)].map((m) => m[1]);
   const news = [...html.matchAll(/src="(?:\.\.\/)*(web\/img\/news\/art-[^"]+)"/g)].map((m) => m[1]);
   return { slug, h1: h1 ? h1[1].replace(/<br>/g, ' ').trim() : 'Vision Universe', lead: lead ? text(lead[1]) : '', tag: tag ? text(tag[1]) : '', icon, img, covers, news };
@@ -50,25 +52,26 @@ const server = createServer(async (req, res) => {
 });
 await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const base = `http://127.0.0.1:${server.address().port}/`;
-const index = await readFile(resolve(out, 'index.html'), 'utf8');
+const index = await readFile(resolve(out, en ? 'en/index.html' : 'index.html'), 'utf8');
 const sprite = index.match(/<svg width="0" height="0"[\s\S]*?<\/svg>/)[0];
 const ahdr = index.match(/<div class="ahdr">[\s\S]*?<\/div>/)[0];
-const css = index.match(/href="\.\/(web\/site\.css[^"]*)"/)[1];
+const css = index.match(/href="(?:\.\/|\.\.\/|\/)+(web\/site\.css[^"]*)"/)[1];
 
 const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
-await mkdir(resolve(root, 'assets/share'), { recursive: true });
+await mkdir(resolve(root, en ? 'assets/share/en' : 'assets/share'), { recursive: true });
 const done = [];
 for (const path of nurRatgeber || nurWeitere || nurReport ? [] : ['index.html', ...SITE_PAGES]) {
-  const html = await readFile(resolve(out, path), 'utf8');
+  const html = await readFile(resolve(out, en ? 'en/' + path : path), 'utf8').catch((e) => { if (en) return null; throw e; });
+  if (html === null) continue;
   const d = describe(path, html);
-  const phone = (img) => `<div class="aphone"><div class="in">${ahdr}<div class="scr"><img src="/${img}" alt=""></div><img class="adock" src="/web/img/app/dock.png" alt=""></div></div>`;
+  const phone = (img) => `<div class="aphone"><div class="in">${ahdr}<div class="scr"><img src="/${img}" alt=""></div><img class="adock" src="/web/img/app/${en ? 'en/' : ''}dock.png" alt=""></div></div>`;
   let visual;
   if (d.covers.length && /^(magazin|report)/.test(d.slug)) visual = `<div class="m3 shm">${['p1', 'p2'].map((c) => `<span class="pg ${c}"><img src="/${d.covers[0].replace('-cover', '-s0' + (c === 'p1' ? '2' : '3'))}" alt=""></span>`).join('')}<span class="cv"><img src="/${d.covers[0]}" alt=""></span></div>`;
   // News: allgemeines Bild ohne echte Artikel, weil sich die Artikel täglich ändern (Owner 17.11.2026).
   else if (d.slug === 'news') visual = `<div class="shg">${[['Tagesthema', 'w1'], ['Nebenwert im Fokus', 'w2'], ['Zukunftsthema', 'w3']].map(([k, w], i) => `<div class="c c${i}"><span class="pill">${k}</span><i class="${w}"></i><i class="w4"></i><i class="w5"></i></div>`).join('')}</div>`;
-  else visual = phone(d.img || 'web/img/app/apple.jpg');
-  const kicker = d.icon ? `<span class="tagm"><span class="ic"><svg><use href="#${d.icon}"/></svg></span>${esc(d.tag)}</span>` : `<span class="tagm">${esc(d.tag || 'Die App für iPhone und Android')}</span>`;
+  else visual = phone(d.img || (en ? 'web/img/app/en/apple.jpg' : 'web/img/app/apple.jpg'));
+  const kicker = d.icon ? `<span class="tagm"><span class="ic"><svg><use href="#${d.icon}"/></svg></span>${esc(d.tag)}</span>` : `<span class="tagm">${esc(d.tag || (en ? 'The app for iPhone and Android' : 'Die App für iPhone und Android'))}</span>`;
   await page.setContent(`<!doctype html><html lang="de"><head><meta charset="utf-8"><base href="${base}"><link rel="stylesheet" href="${base}${css}"><style>
 html,body{margin:0}body{width:1200px;height:630px;overflow:hidden;background:#fff;display:grid;grid-template-columns:1fr 430px;align-items:center;padding:0 0 0 64px;box-sizing:border-box;position:relative}
 body::after{content:"";position:absolute;right:-140px;top:-160px;width:640px;height:640px;border-radius:50%;background:radial-gradient(closest-side,rgba(205,255,0,.5),rgba(205,255,0,0));z-index:0}
@@ -84,9 +87,9 @@ p{margin-top:16px;font-size:23px;font-weight:600;color:#333;line-height:1.35;max
 .shg .pill{display:inline-block;padding:6px 12px;border-radius:99px;background:var(--lime);color:#000;font-weight:900;font-size:15px}
 .shg i{display:block;height:14px;margin-top:12px;border-radius:8px;background:currentColor;opacity:.85}.shg .w1{width:90%}.shg .w2{width:80%}.shg .w3{width:86%}.shg .w4{width:70%;opacity:.35}.shg .w5{width:52%;opacity:.35}
 </style></head><body>${sprite}<div class="l"><img class="logo" src="/assets/vision-universe-logo-web.png" alt="">${kicker}<h1>${d.h1}</h1>${d.lead ? `<p>${esc(short(d.lead, 120))}</p>` : ''}
-<div class="st"><img src="/web/img/badge-apple.svg" alt=""><img src="/web/img/badge-google.png" alt=""><span>Bald verfügbar · zum Start kostenlos</span></div></div><div class="r">${visual}</div></body></html>`, { waitUntil: 'networkidle' });
+<div class="st"><img src="/web/img/${en ? 'en/' : ''}badge-apple.svg" alt=""><img src="/web/img/${en ? 'en/' : ''}badge-google.png" alt=""><span>${en ? 'Coming soon · free at launch' : 'Bald verfügbar · zum Start kostenlos'}</span></div></div><div class="r">${visual}</div></body></html>`, { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);
-  const file = `assets/share/${d.slug}.jpg`;
+  const file = `assets/share/${en ? 'en/' : ''}${d.slug}.jpg`;
   await page.screenshot({ path: resolve(root, file), type: 'jpeg', quality: 86 });
   done.push({ path, file, ...d });
 }
@@ -114,16 +117,16 @@ p{margin-top:18px;font-size:23px;font-weight:600;color:#333;line-height:1.35;max
   console.log(`${k.schluessel.padEnd(36)} ${file}`);
   return file;
 }
-if (!nurWeitere && !nurReport) for (const k of teilKarten()) await karte(k);
-if (!nurWeitere && !nurRatgeber) for (const k of reportKarten()) await karte(k);
+if (!nurWeitere && !nurReport && !en) for (const k of teilKarten()) await karte(k);
+if (!nurWeitere && !nurRatgeber && !en) for (const k of reportKarten()) await karte(k);
 const weitere = [];
-if (!nurRatgeber && !nurReport) for (const [path, icon, bereich, h1, satz, bild] of WEITERE) weitere.push({ path, satz, h1, file: await karte({ schluessel: path.replace(/\/index\.html$/, '').replace(/\//g, '-'), icon: ICON[icon], bereich, h1, satz, bild }) });
+if (!nurRatgeber && !nurReport && !en) for (const [path, icon, bereich, h1, satz, bild] of WEITERE) weitere.push({ path, satz, h1, file: await karte({ schluessel: path.replace(/\/index\.html$/, '').replace(/\//g, '-'), icon: ICON[icon], bereich, h1, satz, bild }) });
 await browser.close();
 server.close();
 await rm(out, { recursive: true, force: true });
 
 // Metadaten in die Quellseiten schreiben.
-for (const { path, file, slug, h1, lead } of done) {
+for (const { path, file, slug, h1, lead } of en ? [] : done) {
   const src = resolve(root, path);
   let html = await readFile(src, 'utf8');
   const url = SITE + (path === 'index.html' ? '' : path.replace(/index\.html$/, ''));

@@ -180,3 +180,9 @@ Bezahlte Datenlieferanten werden nie genannt: weder im Video noch im eingeblende
 
 Nicht nehmen: Zahlen, die nur ein Dritter nennt; Vorwürfe gegen Personen; alles, was sich nicht belegen lässt. Lieber eine
 Szene weniger (Feld weglassen) als eine unbelegte Zahl.
+
+## Englisch
+
+Für die Firmen in `aktie/en/` gibt es eine englische Fassung. Ein geänderter deutscher Text fällt dort von selbst auf Deutsch
+zurück. Nach dem Schreiben deshalb `node scripts/lang/firms.mjs stale <Kürzel …>`; ist etwas offen, mit `open`, Übersetzung und
+`pack` nachziehen (`scripts/lang/README.md`).

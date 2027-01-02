@@ -700,7 +700,7 @@
       edit.value = canonical;
       var state = el("p", { class: "tc-note", role: "status" });
       function check() {
-        var r = QT.parse(edit.value), bad = r.errors.filter(function (e) { return e.code !== "EMPTY"; });
+        var r = QT.parse(satz(edit.value)), bad = r.errors.filter(function (e) { return e.code !== "EMPTY"; });
         state.className = "tc-note" + (r.ok ? "" : " is-warn");
         state.textContent = r.ok ? "Abfrage gültig." : (r.unknown.length ? "Nicht erkannt: " + r.unknown.join(", ") : bad.length ? (ERROR_TEXT[bad[0].code] ? ERROR_TEXT[bad[0].code](bad[0].text) : bad[0].code) : "Keine Bedingung.");
         return r;
@@ -710,7 +710,7 @@
         el("button", { class: "vu-btn vu-btn--line vu-btn--sm", type: "button", text: "Abfrage ausführen", onclick: function () { if (check().ok) location.hash = "#/screener?q=" + encodeURIComponent(edit.value.trim()); } }), state]);
     }
     var timer = null;
-    input.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(function () { paint(input.value.trim() ? QT.parse(input.value) : null); }, 120); });
+    input.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(function () { paint(input.value.trim() ? QT.parse(satz(input.value)) : null); }, 120); });
     input.addEventListener("keydown", function (ev) { if (ev.key === "Enter" && !ev.shiftKey) { ev.preventDefault(); form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event("submit", { cancelable: true })); } });
     paint(parsed);
     var form = el("form", { class: "vu-box tc-textsearch tc-satz", role: "search", onsubmit: function (ev) { ev.preventDefault(); var v = input.value.trim(); location.hash = "#/screener" + (v ? "?q=" + encodeURIComponent(v) : ""); } }, [
@@ -721,6 +721,9 @@
     return form;
   }
   /* Filter-Baukasten: jede Kombination aus dem Feldkatalog, Gruppen ODER, Zeilen UND; Ausfuehren ueber #/screener?q=<kanonisch>. */
+  /* Auf Englisch trifft die Suche auch die Übersetzung (assets/vu-lang.js). */
+  function beide(s) { var L = window.VULang; return L && L.also ? L.also(s) : s; }
+  function satz(s) { var L = window.VULang; return L && L.ask ? L.ask(s) : s; }
   var OP_LABEL = { gt: "über", gte: "mindestens", lt: "unter", lte: "höchstens", between: "zwischen", is: "ist", in: "eines von" };
   function builderCard(initial, open) {
     var b = JSON.parse(JSON.stringify(initial)), host = el("div", { class: "tc-builder-body" }), msg = el("p", { class: "tc-note", role: "status" });
@@ -821,7 +824,7 @@
     /* Aus dem Analyse-Assistenten uebernommen: dieselben Kriterien als Baukasten-Filter. */
     var goalFrom = !preset && !textQ && !tplFrom && AS && p.z ? AS.fromParams(p) : null;
     if (goalFrom && goalFrom.template) tplFrom = TPL.toQuery(goalFrom.template); else goalFrom = null;
-    var parsed = textQ && QT ? QT.parse(textQ) : null, table = p.ansicht === "tabelle";
+    var parsed = textQ && QT ? QT.parse(satz(textQ)) : null, table = p.ansicht === "tabelle";
     /* Konzept „Der Chart in drei Sätzen“, TX06: Kopf „Was suchst du?“, Perspektiven-Chips wie im Hauptscreener (Chart aktiv),
        Suche in Worten als schwarze Satz-Karte, fertige Suchen als Schiene, Hauptknopf mit Trefferzahl. Der Technical-Screener
        bleibt (Owner-Änderung 09.11.2026); die anderen Perspektiven öffnen den Hauptscreener. */
@@ -1013,7 +1016,7 @@
     var r = M.parseRoute("#/screener?" + params), p = r.params || {};
     var preset = p.preset && Q.PRESETS.filter(function (x) { return x.id === p.preset; })[0];
     if (preset) return preset.query;
-    if (p.q && QT) return QT.parse(p.q).query;
+    if (p.q && QT) return QT.parse(satz(p.q)).query;
     return M.queryFromState(M.stateFromParams(p)).query;
   }
   /* Gespeicherte Suchen (T04). Gezaehlt wird heute; die Aenderung seit dem letzten Besuch steht in diesem Browser. */
@@ -2089,7 +2092,7 @@
       function paint() {
         var term = q.value.trim().toLowerCase();
         put(listHost, Object.keys(FAMILY).map(function (f) {
-          var items = cat.filter(function (c) { return c.family === f && (!term || (c.name + " " + c.id + " " + (IND_TEXT[c.id] || "") + " " + FAMILY[f]).toLowerCase().indexOf(term) >= 0); });
+          var items = cat.filter(function (c) { return c.family === f && (!term || (beide(c.name) + " " + c.id + " " + beide(IND_TEXT[c.id] || "") + " " + beide(FAMILY[f])).toLowerCase().indexOf(term) >= 0); });
           return items.length ? el("section", { class: "tc-ind-fam" }, [el("p", { class: "vu-ltag", text: FAMILY[f] + " · " + items.length }), el("div", { class: "tc-ind-box" }, items.map(row))]) : null;
         }));
       }

@@ -6,16 +6,19 @@
   var root = document.getElementById('einstieg');
   if (!root) return;
   var start = document.getElementById('es-start'), tour = document.getElementById('tour'), sl = root.querySelector('.es-slides'), bg = root.querySelector('.es-bg');
-  var bars = root.querySelectorAll('.es-bars i'), N = bars.length, at = 0, web = !!root.querySelector('[data-vu-menu-toggle]');
+  var bars = root.querySelectorAll('.es-bars i'), at = 0, web = !!root.querySelector('[data-vu-menu-toggle]');
   var calm = false; try { calm = matchMedia('(prefers-reduced-motion:reduce)').matches; } catch (e) { /* alter Browser */ }
+  /* Auf Englisch fehlt das Bild zur Vorsorge (assets/vu-lang.js blendet es aus). */
+  function count() { return Array.prototype.filter.call(sl.children, function (x) { return getComputedStyle(x).display !== 'none'; }).length; }
   function paint() {
+    var N = count();
     var w = sl.clientWidth || 1, x = sl.scrollLeft / w;
     at = Math.max(0, Math.min(N - 1, Math.round(x)));
     for (var i = 0; i < N; i++) bars[i].className = i <= at ? 'is-on' : '';
     tour.setAttribute('data-es-bild', at === N - 1 ? 'ende' : String(at));
     if (bg) bg.style.transform = tour.hidden ? '' : 'translateX(' + (-Math.max(0, bg.offsetWidth - root.clientWidth) * Math.min(1, x / (N - 1))) + 'px)';
   }
-  function to(i) { sl.scrollTo({ left: Math.max(0, Math.min(N - 1, i)) * sl.clientWidth, behavior: calm ? 'auto' : 'smooth' }); }
+  function to(i) { var N = count(); sl.scrollTo({ left: Math.max(0, Math.min(N - 1, i)) * sl.clientWidth, behavior: calm ? 'auto' : 'smooth' }); }
   function show(t) {
     tour.hidden = !t; start.hidden = t;
     document.documentElement.classList.toggle('es-tour-offen', t);
@@ -36,7 +39,7 @@
     if (z === 'tour') { e.preventDefault(); openTour(); }
     else if (z === 'start') openStart();
     else if (z === 'weiter') to(at + 1);
-    else if (z === 'ende') to(N - 1);
+    else if (z === 'ende') to(count() - 1);
     else {
       if (!root.dispatchEvent(new CustomEvent('es:ziel', { detail: z, cancelable: true }))) e.preventDefault();
     }
