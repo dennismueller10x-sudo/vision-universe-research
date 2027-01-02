@@ -1,12 +1,14 @@
-/* Sprache der Oberfläche, Deutsch oder Englisch (Owner 01.01.2027). Die Seiten bleiben deutsch geschrieben; bei „en“ übersetzt
-   dieses Skript, was auf dem Bildschirm steht: Texte, aria-label/title/placeholder/alt, auch in den Shadow Roots des Menüs.
-   Wörterbuch: /assets/lang/en.js, Firmentexte je Aktie: /aktie/en/<KÜRZEL>.json (beides { Deutsch: Englisch }). Schlüssel dürfen
-   {x} enthalten (beliebiger Teil), der Wert setzt die Teile der Reihe nach ({x}) oder nach Nummer ({2}) ein.
+/* Sprache der Oberfläche, Deutsch oder Englisch (Owner 01./02.01.2027). Die Seiten bleiben deutsch geschrieben; auf Englisch
+   übersetzt dieses Skript, was auf dem Bildschirm steht: Texte, aria-label/title/placeholder/alt, Canvas-Schrift, Rückfragen, auch
+   in den Shadow Roots des Menüs. Geladen wird es nur auf Englisch, von assets/site-navigation.js.
+   Wörterbuch: assets/lang/en.js (gemeinsam, Aktienseite) und je Modul assets/lang/en/<modul>.js, Firmentexte aktie/en/<KÜRZEL>.json.
+   Überall { Deutsch: Englisch }. Schlüssel dürfen {x} enthalten (beliebiger Teil), der Wert setzt die Teile der Reihe nach ({x}) oder
+   nach Nummer ({2}) ein. "hide" nennt Selektoren, die es auf Englisch nicht gibt (deutsche Artikel).
    Fehlt ein Text, bleibt er deutsch und steht in VULang.missing(). Zahlen werden nur umgeschrieben (1.234,5 -> 1,234.5), nie gerechnet.
-   Auf Deutsch tut das Skript nichts, außer den Schalter bereitzustellen. Im <head> ohne defer einbinden, vor allen anderen Skripten. */
+   Pflege: scripts/lang/README.md. */
 (function (root, factory) {
   var api = factory(root);
-  if (typeof module === "object" && module.exports) module.exports = api; else root.VULang = api;
+  if (typeof module === "object" && module.exports) module.exports = api; else root.VULang = Object.assign(api, { stub: false });
 })(typeof globalThis !== "undefined" ? globalThis : this, function (root) {
   "use strict";
   var KEY = "vu-lang-v1", MON = { Jan: "Jan", Feb: "Feb", "Mär": "Mar", Mrz: "Mar", Apr: "Apr", Mai: "May", Jun: "Jun", Jul: "Jul", Aug: "Aug", Sep: "Sep", Okt: "Oct", Nov: "Nov", Dez: "Dec" };
@@ -51,7 +53,7 @@
         var key = norm(k);
         if (key.indexOf("{x}") < 0) { exact[key] = dict[k]; low[key.toLowerCase()] = dict[k]; return; }
         var lit = key.split("{x}");
-        rules.push({ re: new RegExp("^" + lit.map(function (p) { return p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }).join("(.+?)") + "$"), lit: lit.filter(function (p) { return p.trim(); }), to: dict[k], w: lit.join("").length });
+        rules.push({ head: lit[0], re: new RegExp("^" + lit.map(function (p) { return p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }).join("(.+?)") + "$"), lit: lit.filter(function (p) { return p.trim(); }), to: dict[k], w: lit.join("").length });
       });
       rules.sort(function (a, b) { return b.w - a.w; });
       cache.clear(); miss.clear(); loose.clear();
@@ -77,6 +79,7 @@
       if (/^(?:[+\-−±]?\s?[\d.,]+\s?(?:%|Bio\.|Mrd\.|Mio\.|Tsd\.)?\s?[$€£]?|[\d.,]+\s?(?:Bio\.|Mrd\.|Mio\.|Tsd\.))$/.test(s)) return numbers(s);
       for (i = 0; i < rules.length; i++) {
         var q = rules[i], hit = true;
+        if (q.head && !s.startsWith(q.head)) continue;
         for (var j = 0; j < q.lit.length; j++) if (s.indexOf(q.lit[j]) < 0) { hit = false; break; }
         if (!hit || !(m = q.re.exec(s))) continue;
         var caps = m.slice(1).map(function (c) { return WIDE.test(c) ? null : part(c, d); });
@@ -108,6 +111,11 @@
   var api = { KEY: KEY, numbers: numbers, translator: translator, get: function () { return "de"; } };
   if (typeof document === "undefined") return api;
 
+  /* Erster Teil der Adresse -> Wörterbuch des Moduls. Ohne Eintrag: Inhalt nur auf Deutsch, das Menü wechselt trotzdem. */
+  var MODULE = { "": "home", "index.html": "home", discover: "discover", quant: "quant", technical: "technical", elliott: "elliott", screener: "screener", supertrader: "supertrader", fundamental: "fundamental", hedgefonds: "hedgefonds", portfolios: "portfolios", markt: "markt", reels: "reels", ask: "ask", analysten: "analysten", reports: "reports", academy: "academy", "mein-dashboard": "konto", willkommen: "konto", konto: "konto", preise: "konto", aktie: null, "offline.html": null, "404.html": null };
+  var GERMAN_ONLY = /^\/(?:konto\/(?:admin|abo|kuendigen)|reports\/xpeng|discover\/konzept)(?:\/|$)/;
+  var HIDE = ['a[href^="/insights/"]', 'a[href^="/news/"]', 'a[href^="/magazin/"]', 'a[href^="/vorsorge/"]'];
+  var place = root.location.pathname.split("/")[1], german = !(place in MODULE) || GERMAN_ONLY.test(root.location.pathname);
   var html = document.documentElement, T = translator(), ready = false, roots = [], watch = null;
   var texts = new WeakMap(), attrs = new WeakMap(), ATTR = ["aria-label", "title", "placeholder", "alt"];
   function store(v) { try { if (v == null) return root.localStorage.getItem(KEY); root.localStorage.setItem(KEY, v); } catch (e) { return null; } return v; }
@@ -121,6 +129,7 @@
     var r = T.say(v);
     if (r == null) return;
     r = /^\s*/.exec(v)[0] + r + /\s*$/.exec(v)[0];
+    if (r !== v && p && p.nodeName === "OPTION" && !p.hasAttribute("value")) p.setAttribute("value", norm(v)); // der Wert bleibt deutsch
     if (r !== v) { texts.set(node, { de: v, en: r }); node.nodeValue = r; }
   }
   function attr(el, a) {
@@ -145,19 +154,49 @@
     watch = new root.MutationObserver(function (list) {
       list.forEach(function (m) { if (m.type === "attributes") attr(m.target, m.attributeName); else if (m.type === "characterData") text(m.target); else m.addedNodes.forEach(put); });
     });
-    [html].concat(roots).forEach(function (r) { observe(r); put(r); });
+    all().forEach(function (r) { observe(r); put(r); });
   }
-  function stop() { if (watch) watch.disconnect(); watch = null; [html].concat(roots).forEach(back); }
+  /* Nur-deutsche Seiten: Menü englisch, Inhalt unverändert. */
+  function all() { return german ? roots : [html].concat(roots); }
+  function stop() { if (watch) watch.disconnect(); watch = null; all().forEach(back); }
   /* Das Menü und die Leiste zeichnen in Shadow Roots; der Beobachter des Dokuments sieht sie nicht. */
   var attach = root.Element.prototype.attachShadow;
-  root.Element.prototype.attachShadow = function (o) { var s = attach.call(this, o); roots.push(s); if (watch) observe(s); return s; };
+  function adopt(s) { if (roots.indexOf(s) < 0) { roots.push(s); if (watch) { observe(s); put(s); hide(); } } return s; }
+  root.Element.prototype.attachShadow = function (o) { return adopt(attach.call(this, o)); };
+  document.querySelectorAll("vu-navigation,#vu-dock").forEach(function (el) { if (el.shadowRoot) adopt(el.shadowRoot); });
+
+  /* Canvas-Schrift und Rückfragen des Browsers. */
+  var C = root.CanvasRenderingContext2D && root.CanvasRenderingContext2D.prototype;
+  if (C) ["fillText", "strokeText", "measureText"].forEach(function (f) {
+    var was = C[f];
+    C[f] = function (t) { var a = Array.prototype.slice.call(arguments), r = watch && !german ? T.say(String(t)) : null; if (r != null) a[0] = r; return was.apply(this, a); };
+  });
+  ["alert", "confirm", "prompt"].forEach(function (f) { var was = root[f]; if (was) root[f] = function (t) { var a = Array.prototype.slice.call(arguments), r = watch ? T.say(String(t)) : null; if (r != null) a[0] = r; return was.apply(root, a); }; });
+
+  /* Was es auf Englisch nicht gibt, steht auch nicht da. */
+  function hide() {
+    var css = HIDE.join(",") + "{display:none!important}";
+    (german ? roots : [document.head].concat(roots)).forEach(function (r) {
+      var el = r.querySelector("style[data-vu-lang-hide]");
+      if (lang !== "en") { if (el) el.remove(); return; }
+      if (!el) { el = document.createElement("style"); el.setAttribute("data-vu-lang-hide", ""); r.appendChild(el); }
+      if (el.textContent !== css) el.textContent = css;
+    });
+    var note = document.getElementById("vu-lang-note");
+    if (note && (lang !== "en" || !german)) note.remove();
+    if (!note && lang === "en" && german && document.body) {
+      note = document.createElement("p"); note.id = "vu-lang-note"; note.lang = "en"; note.textContent = "This page is only available in German.";
+      note.style.cssText = "margin:12px 16px;padding:12px 16px;border-radius:14px;background:#c8f531;color:#101318;font:700 14px/1.4 Inter,sans-serif;text-align:center";
+      var nav = document.querySelector("vu-navigation"); if (nav) nav.after(note); else document.body.prepend(note);
+    }
+  }
 
   /* Firmentexte: Liste der übersetzten Kürzel im Wörterbuch; die Inhaltsdateien einer Aktie warten auf ihre Übersetzung. */
   var packs = {};
   function pack(t) {
     var list = root.VULangData && root.VULangData.firms || [];
     if (list.indexOf(t) < 0) return Promise.resolve();
-    return packs[t] || (packs[t] = plain.call(root, "/aktie/en/" + encodeURIComponent(t) + ".json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { if (d && d.texts) { T.add(d.texts); if (watch) [html].concat(roots).forEach(put); } }).catch(function () { delete packs[t]; }));
+    return packs[t] || (packs[t] = plain.call(root, "/aktie/en/" + encodeURIComponent(t) + ".json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { if (d && d.texts) { T.add(d.texts); if (watch) all().forEach(put); } }).catch(function () { delete packs[t]; }));
   }
   var plain = root.fetch;
   if (plain) root.fetch = function (u) {
@@ -167,30 +206,37 @@
     return m ? Promise.all([p, pack(decodeURIComponent(m[1] || m[2]))]).then(function (r) { return r[0]; }) : p;
   };
 
-  function begin() { if (ready) return; ready = true; T.add(root.VULangData.texts); }
+  function begin() {
+    if (ready) return; ready = true; T.add(root.VULangData.texts);
+    (root.VULangMore || []).forEach(function (m) { T.add(m.texts || {}); HIDE = HIDE.concat(m.hide || []); });
+  }
   function apply() {
     html.lang = lang; html.setAttribute("data-vu-lang", lang);
     if (watch) stop();
+    if (lang === "en") begin();
+    hide();
     if (lang === "en") {
-      begin(); start();
+      start();
       var h = /^#\/([^/?]+)/.exec(root.location.hash); if (h && /^\/aktie\//.test(root.location.pathname)) pack(decodeURIComponent(h[1]).toUpperCase());
     }
+    html.style.visibility = "";
     document.dispatchEvent(new root.Event("vu-lang-change"));
+    try { root.dispatchEvent(new root.Event("resize")); } catch (e) { /* Canvas-Diagramme zeichnen neu */ }
   }
-  var SRC = "/assets/lang/en.js?v=1";
+  var SRC = ["/assets/lang/en.js"]; if (!german && MODULE[place]) SRC.push("/assets/lang/en/" + MODULE[place] + ".js");
+  function script(src) { return new Promise(function (ok, no) { var s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
   function set(v) {
     if (v !== "de" && v !== "en" || v === lang) return Promise.resolve(lang);
-    return (v === "de" || root.VULangData ? Promise.resolve() : new Promise(function (ok, no) { var s = document.createElement("script"); s.src = SRC; s.onload = ok; s.onerror = no; document.head.appendChild(s); }))
+    return (v === "de" || root.VULangData ? Promise.resolve() : Promise.all([script(SRC[0])].concat(SRC.slice(1).map(function (u) { return script(u).catch(function () {}); }))))
       .then(function () { lang = v; store(v); apply(); return v; });
   }
   api.get = function () { return lang; };
   api.set = set;
   api.missing = function (all) { return T.missing(all); }; // all: auch Texte, die Namen sein können
   api._go = apply;
-  if (lang === "en") {
-    html.lang = "en";
+  if (lang === "en" && document.readyState === "loading") {
     /* Wörterbuch vor dem ersten Bild: vom Parser eingefügt, damit kein deutscher Text aufblitzt. */
-    if (document.readyState === "loading") document.write('<script src="' + SRC + '"><\/script><script>window.VULangData?VULang._go():document.documentElement.lang="de"<\/script>');
-  } else html.setAttribute("data-vu-lang", "de");
+    document.write(SRC.map(function (u) { return '<script src="' + u + '"><\/script>'; }).join("") + '<script>window.VULangData?VULang._go():document.documentElement.style.visibility=""<\/script>');
+  } else { lang = "de"; html.setAttribute("data-vu-lang", "de"); }
   return api;
 });

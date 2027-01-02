@@ -1,5 +1,5 @@
-/* Wörterbuch Deutsch -> Englisch (assets/vu-lang.js). firms: Aktien mit übersetzten Firmentexten (aktie/en/). */
-globalThis.VULangData={"firms":["NKE", "NVDA"],
+/* Gemeinsames Wörterbuch Deutsch -> Englisch (assets/vu-lang.js). firms: Aktien mit übersetzten Firmentexten (aktie/en/). */
+globalThis.VULangData={"firms":["NKE","NVDA"],
 "texts":{
 "Zum Inhalt":"Skip to content",
 "Aktie":"Stock",
@@ -1520,5 +1520,7 @@ globalThis.VULangData={"firms":["NKE", "NVDA"],
 "{x} verkauft":"{x} sold",
 "gleich":"same",
 "Score dreht nach oben":"Score turns up",
-"Score dreht nach unten":"Score turns down"
+"Score dreht nach unten":"Score turns down",
+"Rückrechnung, keine Prognose":"Back-calculation, not a forecast",
+"Regel-Ergebnis, keine Prognose":"Rule result, not a forecast"
 }};
