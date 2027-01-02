@@ -1080,7 +1080,8 @@ im Nachhinein besten). Berichtigt vor der ersten Eröffnung: Der Bestand folgt j
 Regeln mit Umschichtung alle 3, 6 oder 12 Monate jeden Monat gewechselt, und bei „Momentum nur im Aufwärtsmarkt“ fehlte der Geldmarkt-Fall. Neuer
 Stand in der Tabelle oben (Lauf 53267985405, fertig am 02.01.2027 vor der ersten Eröffnung). Die Momentum-Liste ist unverändert, aber 141 andere Listen
 wechselten meist einen Titel: Im Lauf vom 01.01. fehlten rund ein Dutzend größere Firmen (darunter SBUX, MDLZ, MPWR, HST) in allen Listen, im neuen sind sie da. Der
-Lauf zählt deshalb jetzt je Welt den Umfang und alle Titel ohne Kurs am Stichtag (`umfang`, `abdeckung`); ein Kontrolllauf vor der Eröffnung bestätigt den Stand.
+Lauf zählt deshalb jetzt je Welt den Umfang und alle Titel ohne Kurs am Stichtag (`umfang`, `abdeckung`); der Kontrolllauf 53271688358 (02.01.2027)
+bestätigt den Stand: alle 316 Listen gleich, 490 S&P-500- und 97 Nasdaq-100-Titel, 5.172 Titel mit Kurs, 14 ohne Kurs am Stichtag.
 
 
 ## 5. Ausführung und Veröffentlichung
