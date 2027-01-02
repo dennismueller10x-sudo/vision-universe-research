@@ -306,3 +306,27 @@ test("AK-16 · Supertrader: ein nicht gelisteter Ausschnitt heißt „Keine der 
   const src = read("assets/vu-stock-sheet.js");
   assert.match(src, /tickerShards\.indexOf\(shard\(ticker\)\) < 0 \? \{ views: \[\], asOf: sum\.asOf/);
 });
+
+test("AK-17 · ausführliche Fenster: Kapitel der Modulseite aus deren eigenen Diensten, lädt erst beim Öffnen, Weiter-Knopf zum nächsten Modul", () => {
+  const W = require(join(ROOT, "aktie", "fenster.js")), app = read("aktie/app.js"), html = read("aktie/index.html"), src = read("aktie/fenster.js");
+  for (const p of [...W.model.QUANT, ...W.model.FUND]) { assert.ok(existsSync(join(ROOT, p)), p); assert.ok(!html.includes(`src="${p}?`) || p === "/core/exchanges.js", "erst beim Öffnen: " + p); }
+  assert.match(html, /fenster\.js\?v=\d+[\s\S]*app\.js\?v=/);
+  for (const id of ["fundamental", "quant"]) { assert.ok(W.has(id)); assert.ok(app.includes(`nextBtn(v, "${id}")`)); }
+  assert.match(app, /if \(!W \|\| !W\.has\(id\) \|\| v\.eu\) return;/);
+  assert.match(src, /Rückrechnung, keine Prognose/);
+  const out = W.html([{ id: "a", label: "A<b", title: "T", html: "<p>x</p>" }, { id: "b", label: "B", title: "U", late: Promise.resolve(null) }]);
+  assert.match(out.nav, /data-akf-to="oben" aria-current="true"/); assert.ok(out.nav.includes("A&lt;b")); assert.match(out.body, /data-akf-sec="b"[\s\S]*akf-wait/);
+});
+
+test("AK-18 · Quant-Fenster: Profil nach Rang, Verteilung mit Kennzeichnung, ohne Daten kein Kapitel", () => {
+  const W = require(join(ROOT, "aktie", "fenster.js"));
+  const f = (id, score) => ({ id, name: id.toUpperCase(), state: "AVAILABLE", score, tone: score > 80 ? "good" : "neutral", word: "mittel", rankText: "Platz", measures: "Misst.", components: [{ state: "AVAILABLE", label: "K", value: "1 %", score: 50, weightText: "25 %" }] });
+  const VM = { byProfile: (l) => l, styleName: (id) => id };
+  const base = { factors: [f("a", 40), f("b", 90)], proCon: { pro: [], con: [], middle: [] }, change: { state: "UNAVAILABLE", items: [] }, strategy: { state: "UNAVAILABLE" }, setup: { state: "UNAVAILABLE" }, replay: { levels: [] }, returns: { state: "UNAVAILABLE", rows: [] } };
+  const one = W.model.quantSections(base, { VM });
+  assert.deepEqual(one.map((s) => s.id), ["profil"]); assert.ok(one[0].html.indexOf(">B<") < one[0].html.indexOf(">A<"));
+  const h = { id: "m6", label: "6 Monate", sufficient: true, median: "+1 %", positivePct: "60 %", drawdown: "−9 %", worstDrawdown: "−30 %", completed: 10, distribution: [{ from: null, to: -0.3, count: 4 }, { from: 0.3, to: null, count: 6 }] };
+  const two = W.model.quantSections({ ...base, replay: { levels: [{ id: "SAME_STOCK", state: "AVAILABLE", text: "10 Lagen.", horizons: [h] }] } }, { VM });
+  assert.match(two[1].html, /Rückrechnung, keine Prognose/); assert.match(two[1].html, /&lt; −30|< −30/); assert.match(two[1].html, /Nach 6 Monaten lagen 60 % der Fälle höher/);
+  assert.match(W.model.columns([{ v: -5, label: "’24" }, { v: 10, label: "’25" }], 100), /is-last/);
+});

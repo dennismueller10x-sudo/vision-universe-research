@@ -1006,7 +1006,7 @@
     draw: Object.freeze({ line: line, bars: bars, radar: radar, ring: ring, move: move, icon: icon, logo: logo, HEART: HEART, CHEV: CHEV }),
     fmt: Object.freeze({ num: num, pct: pct, money: money, compact: compact, dateShort: dateShort, esc: esc }),
     html: Object.freeze({ preview: previewHtml, compare: compareHtml, europe: europeHtml }),
-    data: Object.freeze({ ready: ready, getJSON: getJSON, load: load, loadWatch: loadWatch, loadSeries: loadSeries, loadIntraday: loadIntraday, loadDetail: loadDetail, seriesPath: seriesPath, script: script, sessionQuote: sessionQuote, dayReady: dayReady }),
+    data: Object.freeze({ ready: ready, getJSON: getJSON, getGz: getGz, load: load, loadWatch: loadWatch, loadSeries: loadSeries, loadIntraday: loadIntraday, loadDetail: loadDetail, seriesPath: seriesPath, script: script, sessionQuote: sessionQuote, dayReady: dayReady }),
     chart: Object.freeze({ mount: mountChart, dayHead: dayHead, dayLive: dayLive }),
     ui: Object.freeze({ popup: popup, bindHearts: bindHearts, toast: toast, watchStore: watchStore, openCompare: openCompare, comparePartner: comparePartner })
   });

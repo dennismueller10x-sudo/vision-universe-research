@@ -210,6 +210,12 @@
       (word ? tonePill(word, tone, ";align-self:center;flex:0 1 auto;margin-left:auto;min-width:0;white-space:normal;height:auto;min-height:26px;padding-block:4px;line-height:1.15") : '<span class="k-f1"></span>') + xbtn() + "</div>";
   }
   function mfoot(href, name) { if (!href) return ""; return '<a class="k-btn k-mt16 k-tap" style="width:100%" href="' + esc(href) + '">Im Modul ' + name + " öffnen</a>"; }
+  /* Am Ende des Fensters geht es mit derselben Aktie weiter zum nächsten Modul (Entwurf „Ein Design für alles“). */
+  var NEXT = ["quant", "fundamental", "technical", "supertrader", "hedgefonds", "elliott"], NAME = { fundamental: "Fundamental", quant: "Quant", technical: "Technical", supertrader: "Supertrader", hedgefonds: "Hedgefonds", elliott: "Elliott" };
+  function nextBtn(v, id) {
+    for (var i = 1; i < NEXT.length; i++) { var n = NEXT[(NEXT.indexOf(id) + i) % NEXT.length]; if (v.modules[n]) return '<button type="button" class="ak-org k-tap k-mt16" data-ak-next="' + n + '"><span class="ak-org-i">' + icon(n, 20) + '</span><span class="k-f1"><b>Weiter zu ' + NAME[n] + "</b><small>" + esc(v.short) + "</small></span>" + D.CHEV + "</button>"; }
+    return "";
+  }
   function dateDe(iso) { return iso ? F.dateShort(iso) + String(iso).slice(0, 4) : ""; }
   function mio(x) { return x >= 1e9 ? num(x / 1e9, 2) + " Mrd." : x >= 1e6 ? num(x / 1e6, 1) + " Mio." : num(x, 0); }
   /* Leerverkäufe (Owner 17.12.2026): Kachel im Modul-Raster und ein knappes Fenster mit großen Bildern statt Text.
@@ -262,18 +268,19 @@
     fundamental: function (v) {
       var m = v.modules.fundamental, tr = v.tracks[0];
       return mhead(v, "fundamental", "Fundamental", m.word, m.tone) +
+        '<div data-akf-nav></div><div data-akf-kurz>' +
         (m.text ? '<p class="k-md k-b8 k-mt12">' + esc(m.text) + ".</p>" : '<p class="k-md k-sec k-mt12">Für ' + esc(v.short) + " fehlen Wachstum oder Marge über mehrere Jahre. Die Zahlen gelten trotzdem.</p>") +
         (tr ? '<div class="k-fl k-g10 k-mt8" style="align-items:flex-end;flex-wrap:wrap"><span class="k-num" style="font-size:28.5px">' + esc(F.compact(tr.value, tr.money || v.money || "USD")) + "</span>" + chg(tr.growthPct, 1) + '</div><div class="k-xs k-mut k-b7">Umsatz GJ ' + tr.fy + '</div><div class="k-mt8 ak-bars">' + D.bars(tr.points.map(function (p) { return p.v; }), 358, 110) + "</div>" : "") +
         v.facts.map(function (f) { return '<div class="k-fl k-g8 k-mt8"><span class="k-sm k-f1">' + esc(f.label) + '</span><b class="k-sm" style="text-align:right">' + esc(f.value) + "</b>" + (f.grade ? '<span class="k-pill sm ' + (f.tone === "strong" ? "" : f.tone === "weak" ? "wh" : "dk") + '" style="text-transform:none;letter-spacing:0">' + esc(f.grade) + "</span>" : "") + "</div>"; }).join("") +
-        '<p class="k-xs k-mut k-mt8">' + (tr ? "Umsatz je Geschäftsjahr " + tr.from + " bis " + tr.fy + ". " : "") + "Urteil wie im Modul: die schwächere Stufe aus Umsatzwachstum und Nettomarge. Quelle: Pflichtmeldungen" + (v.asOf.zahlen ? ", Stand " + dateDe(v.asOf.zahlen) : "") + ".</p>" + mfoot(m.href, "Fundamental");
+        '<p class="k-xs k-mut k-mt8">' + (tr ? "Umsatz je Geschäftsjahr " + tr.from + " bis " + tr.fy + ". " : "") + "Urteil wie im Modul: die schwächere Stufe aus Umsatzwachstum und Nettomarge. Quelle: Pflichtmeldungen" + (v.asOf.zahlen ? ", Stand " + dateDe(v.asOf.zahlen) : "") + ".</p>" + '</div><div data-akf></div>' + nextBtn(v, "fundamental") + mfoot(m.href, "Fundamental");
     },
     quant: function (v) {
       var m = v.modules.quant, K = S.model.PROFILE_KEYS, L = S.model.PROFILE_LABEL;
       var rows = K.filter(function (k) { return m.profile[k] != null; }).sort(function (a, b) { return m.profile[b] - m.profile[a]; });
-      return mhead(v, "quant", "Quant", m.score ? "" : m.word, "mid") + (m.score ? scoreCard(v, m) : "") + '<div class="k-fl k-g12 k-mt12">' + D.radar(K.map(function (k) { return m.profile[k]; }), 140) + '<div class="k-f1" style="min-width:0">' + rows.map(function (k) {
+      return mhead(v, "quant", "Quant", m.score ? "" : m.word, "mid") + (m.score ? scoreCard(v, m) : "") + '<div data-akf-nav></div><div data-akf-kurz><div class="k-fl k-g12 k-mt12">' + D.radar(K.map(function (k) { return m.profile[k]; }), 140) + '<div class="k-f1" style="min-width:0">' + rows.map(function (k) {
         var x = m.profile[k];
         return '<div class="k-mt4"><div class="k-fl k-sb k-xs k-b7 k-g6"><span>' + esc(L[k]) + "</span><span>" + x + '</span></div><div class="k-bar ' + (m.strongKeys && m.strongKeys[k] ? "l" : "") + '" style="height:6px;margin-top:2px"><i style="width:' + x + '%"></i></div></div>';
-      }).join("") + '</div></div><p class="k-xs k-mut k-mt12">Werte 0–100 je Eigenschaft. Stark heißt: höher als ' + S.model.STRONG + " % der bewerteten " + (v.quantUniverse || "US-Aktien") + " bei dieser Eigenschaft (Rang, nicht der Wert selbst). " + (m.score ? "Der Quant Score ist ihr gewichteter Durchschnitt; am stärksten zählen „Kurs lief gut“ und „Verdient gut“. " : "") + "Keine Empfehlung.</p>" + movesHtml(m.moves) + mfoot(m.href, "Quant");
+      }).join("") + '</div></div><p class="k-xs k-mut k-mt12">Werte 0–100 je Eigenschaft. Stark heißt: höher als ' + S.model.STRONG + " % der bewerteten " + (v.quantUniverse || "US-Aktien") + " bei dieser Eigenschaft (Rang, nicht der Wert selbst). " + (m.score ? "Der Quant Score ist ihr gewichteter Durchschnitt; am stärksten zählen „Kurs lief gut“ und „Verdient gut“. " : "") + "Keine Empfehlung.</p>" + movesHtml(m.moves) + '</div><div data-akf></div>' + nextBtn(v, "quant") + mfoot(m.href, "Quant");
     },
     technical: function (v) {
       var m = v.modules.technical, vals = (state.daily || []).map(function (p) { return p[1]; }), p = v.price && v.price.value, rows = [];
@@ -343,15 +350,30 @@
   };
   /** Fenster eines Moduls öffnen (nur mit Daten zur Aktie). Schließt es sich und nennt die Adresse ein Modul (Modul-Kontext),
       kehrt die Adresse auf /aktie/#/<T> zurück – ohne neuen Eintrag im Verlauf und ohne Neuladen. */
+  /* Inhalt des Fensters: zuerst die kurze Fassung, dann die Kapitel der Modulseite (aktie/fenster.js), sobald ihre Daten da sind.
+     Europa behält vorerst die kurze Fassung: die Dienste der Modulseiten lesen US-Aktien. */
+  function fillSheet(el, id, v) {
+    var box = el.querySelector(".vsk"), W = root.VUAktieFenster, st = state;
+    el.setAttribute("data-ak-open", id);
+    box.innerHTML = SHEETS[id](v);
+    var sc = box.closest(".vu-sheet-ui"); if (sc) sc.scrollTop = 0;
+    if (!W || !W.has(id) || v.eu) return;
+    W.load(id, { ticker: v.ticker, view: v, getJSON: S.data.getJSON, getGz: S.data.getGz, script: S.data.script, moves: id === "quant" && v.modules.quant.moves ? movesHtml(v.modules.quant.moves) : "", radar: id === "quant" ? D.radar(S.model.PROFILE_KEYS.map(function (k) { return v.modules.quant.profile[k]; }), 190) : "" }).then(function (r) {
+      if (!r || state !== st || !el.isConnected || el.getAttribute("data-ak-open") !== id) return;
+      var k = box.querySelector("[data-akf-kurz]");
+      if (k && id === "quant") k.remove();
+      if (k && id === "fundamental") Array.prototype.slice.call(k.children).forEach(function (c, i) { if (i) c.remove(); });
+      W.mount(box, r.sections);
+    });
+  }
   function openSheet(id) {
     var v = state && state.view;
     if (!v || !SHEETS[id] || (id === "short" ? !v.shortData : id === "analysten" ? !analystOpenable(v) : id !== "hinweise" && !v.modules[id])) return null;
     /* Erst das leere Fenster, dann der Inhalt: die Grafik des Technical-Fensters richtet sich nach seiner Breite. */
     var el = S.ui.popup("vsk-m", "");
     if (!el) return null;
-    el.setAttribute("data-ak-open", id);
-    el.querySelector(".vsk").innerHTML = SHEETS[id](v);
-    el.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("[data-ak-close]") && root.VUUI) root.VUUI.closeSheet(el); });
+    fillSheet(el, id, v);
+    el.addEventListener("click", function (e) { var n = e.target.closest && e.target.closest("[data-ak-next]"); if (n) { var to = n.getAttribute("data-ak-next"), S0 = root.history && root.history.state; fillSheet(el, to, v); if (S0 && S0.akSheet) root.history.replaceState({ akSheet: to }, ""); else if ((euRoute() || routeOfHash() || {}).mod) root.history.replaceState(S0, "", root.location.hash.replace(/\/[^\/]*$/, "/" + to)); var x = el.querySelector("[data-ak-close]"); if (x) x.focus({ preventScroll: true }); return; } if (e.target.closest && e.target.closest("[data-ak-close]") && root.VUUI) root.VUUI.closeSheet(el); });
     /* Zurück schließt das Fenster statt der Seite: ein Verlaufseintrag je Fenster, mit derselben Adresse. Nennt die Adresse das Modul
        schon (Direktlink), bleibt es bei ihr. Kommt man über Zurück aus dem Modul wieder, trägt der Eintrag das Fenster (start()). */
     var H = root.history, r0 = euRoute() || routeOfHash();
@@ -665,7 +687,7 @@
   function originHtml(v) {
     var id = originId(), m = id && SHEETS[id] && v.modules[id];
     if (!m) return "";
-    var name = { fundamental: "Fundamental", quant: "Quant", technical: "Technical", supertrader: "Supertrader", hedgefonds: "Hedgefonds", elliott: "Elliott", discover: "Discover" }[id];
+    var name = NAME[id] || "Discover";
     var sc = id === "quant" && m.score, line = sc ? "Quant Score " + sc.value + " von 100" : name + (m.word ? ": " + m.word : "");
     return '<div class="k-px k-mt12"><button type="button" class="ak-org k-tap" data-ak-sheet="' + id + '" aria-haspopup="dialog"><span class="ak-org-i">' + icon(id, 20) + '</span><span class="k-f1"><b>' + esc(line) + "</b>" + (sc && sc.place ? "<small>" + esc(placeText(sc)) + "</small>" : "") + "</span>" + D.CHEV + "</button></div>";
   }
