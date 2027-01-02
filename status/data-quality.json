@@ -3,7 +3,7 @@
   "overall": "FAIL",
   "failedBySeverity": {
     "ERROR": 2,
-    "WARN": 16,
+    "WARN": 15,
     "INFO": 1
   },
   "rules": [
@@ -12,7 +12,7 @@
       "title": "securityId folgt der kanonischen Regel",
       "severity": "ERROR",
       "status": "PASS",
-      "checked": 24029,
+      "checked": 24100,
       "failed": 0,
       "samples": [],
       "note": null
@@ -22,7 +22,7 @@
       "title": "Produktuniversum ohne doppelte Ticker/IDs",
       "severity": "ERROR",
       "status": "PASS",
-      "checked": 7839,
+      "checked": 7864,
       "failed": 0,
       "samples": [],
       "note": null
@@ -32,7 +32,7 @@
       "title": "Ein aktives Symbol = ein aktives Instrument (Company Master)",
       "severity": "WARN",
       "status": "PASS",
-      "checked": 7830,
+      "checked": 7855,
       "failed": 0,
       "samples": [],
       "note": "Ticker-Joins (first match wins) haengen sonst Daten an das falsche Instrument."
@@ -42,7 +42,7 @@
       "title": "Kursreihen sortiert, eindeutig, positiv, Kopf = Inhalt",
       "severity": "ERROR",
       "status": "PASS",
-      "checked": 5727,
+      "checked": 5750,
       "failed": 0,
       "samples": [],
       "note": null
@@ -52,8 +52,8 @@
       "title": "Kursreihen tragen die letzte Sitzung (2026-12-31)",
       "severity": "WARN",
       "status": "FAIL",
-      "checked": 5727,
-      "failed": 61,
+      "checked": 5750,
+      "failed": 59,
       "samples": [
         "ref_AES: Stand 2026-12-02 (20 Sitzungen zurueck)",
         "ref_AHT_P_D: Stand 2026-12-03 (19 Sitzungen zurueck)",
@@ -81,23 +81,29 @@
         "ref_GPMT_P_A: Stand 2026-12-03 (19 Sitzungen zurueck)",
         "ref_GWH: Stand 2026-10-01 (60 Sitzungen zurueck)"
       ],
-      "note": "Rueckstand in Sitzungen: {\"0\":5580,\"1\":86,\"3\":3,\"4\":4,\"5+\":54}. Delistete oder ausgesetzte Titel bleiben hier stehen, bis das Universum sie entfernt.",
+      "note": "Rueckstand in Sitzungen: {\"0\":5691,\"3\":3,\"4\":4,\"5+\":52}. Delistete oder ausgesetzte Titel bleiben hier stehen, bis das Universum sie entfernt.",
       "histogram": {
-        "0": 5580,
-        "1": 86,
+        "0": 5691,
         "3": 3,
         "4": 4,
-        "5+": 54
+        "5+": 52
       }
     },
     {
       "id": "DQ-PX-8",
       "title": "Veraltetes Kuerzel mit identischer aktueller Reihe hat einen Nachfolgeeintrag",
       "severity": "WARN",
-      "status": "PASS",
-      "checked": 61,
-      "failed": 0,
-      "samples": [],
+      "status": "FAIL",
+      "checked": 59,
+      "failed": 6,
+      "samples": [
+        "ref_BCCQ -> ref_IPXX: 102 gleiche Tagesschluesse, alte Reihe endet 2026-12-24",
+        "ref_BKHA -> ref_VESI: 92 gleiche Tagesschluesse, alte Reihe endet 2026-11-19",
+        "ref_MACI -> ref_EVRL: 92 gleiche Tagesschluesse, alte Reihe endet 2026-11-19",
+        "ref_OMEX -> ref_AOMC: 104 gleiche Tagesschluesse, alte Reihe endet 2026-12-08",
+        "ref_RLYB -> ref_AVZO: 92 gleiche Tagesschluesse, alte Reihe endet 2026-11-19",
+        "ref_SLE -> ref_SUPA: 99 gleiche Tagesschluesse, alte Reihe endet 2026-12-01"
+      ],
       "note": "Kuerzelwechsel ohne Eintrag in quant/config/ticker-successions.json (gleiche CIK und Beleg noetig). Nur Bericht - kein Ausschluss."
     },
     {
@@ -105,8 +111,8 @@
       "title": "Keine unplausiblen Tagessprünge (>|60 %|) in split-bereinigten Reihen",
       "severity": "WARN",
       "status": "FAIL",
-      "checked": 5727,
-      "failed": 256,
+      "checked": 5750,
+      "failed": 261,
       "samples": [
         "ref_AARD 2026-10-23: 3.95 -> 1.39",
         "ref_ABOS 2026-10-30: 2.29 -> 0.2101",
@@ -128,11 +134,11 @@
         "ref_ATPC 2025-12-10: 65.75 -> 3.4 (Faktor ~20: Split-Verdacht)",
         "ref_AUID 2026-12-03: 0.1627 -> 0.4237",
         "ref_AUUD 2026-04-24: 70.33 -> 25.44",
+        "ref_AVRX 2026-07-14: 6.54 -> 19.74 (Faktor ~3: Split-Verdacht)",
+        "ref_AVZO 2026-11-23: 15.47 -> 4.19",
         "ref_AZIO 2026-01-12: 0.4631 -> 2.51",
         "ref_AZTR 2026-10-19: 0.715 -> 7.15 (Faktor ~10: Split-Verdacht)",
-        "ref_BATL 2026-01-26: 1.28 -> 3.99 (Faktor ~3: Split-Verdacht)",
-        "ref_BBGI 2025-12-10: 4.05 -> 16.69 (Faktor ~4: Split-Verdacht)",
-        "ref_BDAI 2026-03-23: 4462.5 -> 426.75"
+        "ref_BATL 2026-01-26: 1.28 -> 3.99 (Faktor ~3: Split-Verdacht)"
       ],
       "note": "Ein ganzzahliger Faktor deutet auf einen nicht nachgezogenen Split; Small Caps koennen echt so springen."
     },
@@ -154,7 +160,7 @@
       "title": "Tages- und Wochenreihe zeigen denselben Schlusskurs",
       "severity": "ERROR",
       "status": "PASS",
-      "checked": 5588,
+      "checked": 5605,
       "failed": 0,
       "samples": [],
       "note": "Verglichen wird nur an identischen Stichtagen (Wochenschluss = letzter Handelstag der ISO-Woche, der auch in der Tagesreihe steht). Toleranz: eine Rundungseinheit (published-close.js#roundClose). Typische Ursache: Split nach dem letzten Lauf der Wochenreihe; Reparatur: scripts/market/long-series-repair-plan.mjs und long-series.yml (Reparaturlauf)."
@@ -164,16 +170,15 @@
       "title": "Kein eingefrorenes Kursende bei aktiven Titeln (Tagesreihe, >= 5 gleiche Schluesse)",
       "severity": "WARN",
       "status": "FAIL",
-      "checked": 5703,
-      "failed": 70,
+      "checked": 5722,
+      "failed": 69,
       "samples": [
         "ref_LMNX: 88 gleiche Tagesschluesse seit 2026-08-27 (9.16), Stamm ACTIVE+INACTIVE bis 2026-12-31",
         "ref_DINE: 43 gleiche Tagesschluesse seit 2026-10-30 (24.54), Stamm ACTIVE+INACTIVE bis 2026-12-31",
         "ref_LQ: 43 gleiche Tagesschluesse seit 2026-10-30 (23.95), Stamm ACTIVE+INACTIVE bis 2026-12-31",
         "ref_BIP_P_A: 28 gleiche Tagesschluesse seit 2026-11-20 (15.65), Stamm ACTIVE bis 2026-12-31",
         "ref_BIP_P_B: 28 gleiche Tagesschluesse seit 2026-11-20 (15.45), Stamm ACTIVE bis 2026-12-31",
-        "ref_AHT: 18 gleiche Tagesschluesse seit 2026-12-04 (1.9), Stamm ACTIVE bis 2026-12-31",
-        "ref_LAB: 17 gleiche Tagesschluesse seit 2026-12-08 (21.68), Stamm ACTIVE bis 2026-12-31",
+        "ref_AHT: 19 gleiche Tagesschluesse seit 2026-12-04 (1.9), Stamm ACTIVE bis 2026-12-31",
         "ref_TGHL: 16 gleiche Tagesschluesse seit 2026-12-09 (0.5207), Stamm ACTIVE bis 2026-12-31",
         "ref_TAVI: 15 gleiche Tagesschluesse seit 2026-12-10 (10.89), Stamm ACTIVE bis 2026-12-31",
         "ref_FACT: 13 gleiche Tagesschluesse seit 2026-12-14 (10.78), Stamm ACTIVE bis 2026-12-31",
@@ -191,26 +196,26 @@
         "ref_WLII: 9 gleiche Tagesschluesse seit 2026-12-18 (10.19), Stamm ACTIVE bis 2026-12-31",
         "ref_WPAC: 9 gleiche Tagesschluesse seit 2026-12-18 (10.2), Stamm ACTIVE bis 2026-12-31",
         "ref_ALF: 8 gleiche Tagesschluesse seit 2026-12-21 (10.9), Stamm ACTIVE bis 2026-12-31",
-        "ref_ALOV: 8 gleiche Tagesschluesse seit 2026-12-21 (10.12), Stamm ACTIVE bis 2026-12-31"
+        "ref_ALOV: 8 gleiche Tagesschluesse seit 2026-12-21 (10.12), Stamm ACTIVE bis 2026-12-31",
+        "ref_FVAV: 8 gleiche Tagesschluesse seit 2026-12-21 (10.16), Stamm ACTIVE bis 2026-12-31"
       ],
-      "note": "Endlaeufe gleicher Schluesse ueber alle Reihen: {\"1\":5389,\"2\":192,\"3\":45,\"4\":30,\"5\":10,\"6\":8,\"7\":15,\"8\":15,\"9\":8,\"10\":4,\"11\":1,\"13\":1,\"15\":1,\"16\":1,\"17\":1,\"18\":1,\"28\":2,\"30+\":3}. Nicht geprueft: 1 ohne Stammzeile, 23 im Stamm nur INACTIVE (siehe DQ-ID-4). Typische Ursache: Delisting/Uebernahme, der Anbieter schreibt den letzten Kurs fort. Nur Bericht - kein Ausschluss.",
+      "note": "Endlaeufe gleicher Schluesse ueber alle Reihen: {\"1\":5410,\"2\":191,\"3\":49,\"4\":30,\"5\":10,\"6\":9,\"7\":15,\"8\":14,\"9\":8,\"10\":4,\"11\":1,\"13\":1,\"15\":1,\"16\":1,\"19\":1,\"28\":2,\"30+\":3}. Nicht geprueft: 1 ohne Stammzeile, 27 im Stamm nur INACTIVE (siehe DQ-ID-4). Typische Ursache: Delisting/Uebernahme, der Anbieter schreibt den letzten Kurs fort. Nur Bericht - kein Ausschluss.",
       "histogram": {
-        "1": 5389,
-        "2": 192,
-        "3": 45,
+        "1": 5410,
+        "2": 191,
+        "3": 49,
         "4": 30,
         "5": 10,
-        "6": 8,
+        "6": 9,
         "7": 15,
-        "8": 15,
+        "8": 14,
         "9": 8,
         "10": 4,
         "11": 1,
         "13": 1,
         "15": 1,
         "16": 1,
-        "17": 1,
-        "18": 1,
+        "19": 1,
         "28": 2,
         "30+": 3
       },
@@ -280,23 +285,11 @@
           "securityId": "ref_AHT",
           "ticker": "AHT",
           "grain": "daily",
-          "run": 18,
+          "run": 19,
           "points": 270,
           "since": "2026-12-04",
-          "to": "2026-12-30",
-          "close": 1.9,
-          "master": "ACTIVE",
-          "masterEnd": "2026-12-31"
-        },
-        {
-          "securityId": "ref_LAB",
-          "ticker": "LAB",
-          "grain": "daily",
-          "run": 17,
-          "points": 270,
-          "since": "2026-12-08",
           "to": "2026-12-31",
-          "close": 21.68,
+          "close": 1.9,
           "master": "ACTIVE",
           "masterEnd": "2026-12-31"
         },
@@ -685,18 +678,6 @@
           "masterEnd": "2026-12-31"
         },
         {
-          "securityId": "ref_EBMT",
-          "ticker": "EBMT",
-          "grain": "daily",
-          "run": 7,
-          "points": 270,
-          "since": "2026-11-23",
-          "to": "2026-12-02",
-          "close": 19.77,
-          "master": "ACTIVE",
-          "masterEnd": "2026-12-02"
-        },
-        {
           "securityId": "ref_GTERA",
           "ticker": "GTERA",
           "grain": "daily",
@@ -889,6 +870,18 @@
           "masterEnd": "2026-12-31"
         },
         {
+          "securityId": "ref_PNAQ",
+          "ticker": "PNAQ",
+          "grain": "daily",
+          "run": 6,
+          "points": 68,
+          "since": "2026-12-23",
+          "to": "2026-12-31",
+          "close": 9.94,
+          "master": "ACTIVE",
+          "masterEnd": "2026-12-31"
+        },
+        {
           "securityId": "ref_RIBB",
           "ticker": "RIBB",
           "grain": "daily",
@@ -1063,27 +1056,28 @@
       "title": "Kein eingefrorenes Kursende bei aktiven Titeln (Wochenreihe, >= 4 gleiche Schluesse)",
       "severity": "WARN",
       "status": "FAIL",
-      "checked": 5567,
+      "checked": 5581,
       "failed": 8,
       "samples": [
-        "ref_LMNX: 18 gleiche Wochenschluesse seit 2026-08-28 (9.16), Stamm ACTIVE+INACTIVE bis 2026-12-31",
-        "ref_DINE: 9 gleiche Wochenschluesse seit 2026-10-30 (24.54), Stamm ACTIVE+INACTIVE bis 2026-12-31",
-        "ref_LQ: 9 gleiche Wochenschluesse seit 2026-10-30 (23.95), Stamm ACTIVE+INACTIVE bis 2026-12-31",
-        "ref_BIP_P_A: 6 gleiche Wochenschluesse seit 2026-11-20 (15.65), Stamm ACTIVE bis 2026-12-31",
-        "ref_BIP_P_B: 6 gleiche Wochenschluesse seit 2026-11-20 (15.45), Stamm ACTIVE bis 2026-12-31",
-        "ref_AHT: 4 gleiche Wochenschluesse seit 2026-12-04 (1.9), Stamm ACTIVE bis 2026-12-31",
-        "ref_DTSQ: 4 gleiche Wochenschluesse seit 2026-12-04 (11.66), Stamm ACTIVE bis 2026-12-31",
-        "ref_RSSS: 4 gleiche Wochenschluesse seit 2026-12-04 (3.15), Stamm ACTIVE bis 2026-12-31"
+        "ref_LMNX: 19 gleiche Wochenschluesse seit 2026-08-28 (9.16), Stamm ACTIVE+INACTIVE bis 2026-12-31",
+        "ref_DINE: 10 gleiche Wochenschluesse seit 2026-10-30 (24.54), Stamm ACTIVE+INACTIVE bis 2026-12-31",
+        "ref_LQ: 10 gleiche Wochenschluesse seit 2026-10-30 (23.95), Stamm ACTIVE+INACTIVE bis 2026-12-31",
+        "ref_BIP_P_A: 7 gleiche Wochenschluesse seit 2026-11-20 (15.65), Stamm ACTIVE bis 2026-12-31",
+        "ref_BIP_P_B: 7 gleiche Wochenschluesse seit 2026-11-20 (15.45), Stamm ACTIVE bis 2026-12-31",
+        "ref_AHT: 5 gleiche Wochenschluesse seit 2026-12-04 (1.9), Stamm ACTIVE bis 2026-12-31",
+        "ref_TAVI: 4 gleiche Wochenschluesse seit 2026-12-11 (10.89), Stamm ACTIVE bis 2026-12-31",
+        "ref_TGHL: 4 gleiche Wochenschluesse seit 2026-12-11 (0.5207), Stamm ACTIVE bis 2026-12-31"
       ],
-      "note": "Endlaeufe gleicher Schluesse ueber alle Reihen: {\"1\":5460,\"2\":110,\"3\":10,\"4\":3,\"6\":2,\"9\":2,\"18\":1}. Nicht geprueft: 0 ohne Stammzeile, 21 im Stamm nur INACTIVE (siehe DQ-ID-4). Typische Ursache: Delisting/Uebernahme, der Anbieter schreibt den letzten Kurs fort. Nur Bericht - kein Ausschluss.",
+      "note": "Endlaeufe gleicher Schluesse ueber alle Reihen: {\"1\":5493,\"2\":88,\"3\":16,\"4\":2,\"5\":1,\"7\":2,\"10\":2,\"19\":1}. Nicht geprueft: 0 ohne Stammzeile, 24 im Stamm nur INACTIVE (siehe DQ-ID-4). Typische Ursache: Delisting/Uebernahme, der Anbieter schreibt den letzten Kurs fort. Nur Bericht - kein Ausschluss.",
       "histogram": {
-        "1": 5460,
-        "2": 110,
-        "3": 10,
-        "4": 3,
-        "6": 2,
-        "9": 2,
-        "18": 1
+        "1": 5493,
+        "2": 88,
+        "3": 16,
+        "4": 2,
+        "5": 1,
+        "7": 2,
+        "10": 2,
+        "19": 1
       },
       "minRun": 4,
       "findings": [
@@ -1091,10 +1085,10 @@
           "securityId": "ref_LMNX",
           "ticker": "LMNX",
           "grain": "weekly",
-          "run": 18,
-          "points": 63,
+          "run": 19,
+          "points": 64,
           "since": "2026-08-28",
-          "to": "2026-12-24",
+          "to": "2026-12-31",
           "close": 9.16,
           "master": "ACTIVE+INACTIVE",
           "masterEnd": "2026-12-31"
@@ -1103,10 +1097,10 @@
           "securityId": "ref_DINE",
           "ticker": "DINE",
           "grain": "weekly",
-          "run": 9,
-          "points": 34,
+          "run": 10,
+          "points": 35,
           "since": "2026-10-30",
-          "to": "2026-12-24",
+          "to": "2026-12-31",
           "close": 24.54,
           "master": "ACTIVE+INACTIVE",
           "masterEnd": "2026-12-31"
@@ -1115,10 +1109,10 @@
           "securityId": "ref_LQ",
           "ticker": "LQ",
           "grain": "weekly",
-          "run": 9,
-          "points": 34,
+          "run": 10,
+          "points": 35,
           "since": "2026-10-30",
-          "to": "2026-12-24",
+          "to": "2026-12-31",
           "close": 23.95,
           "master": "ACTIVE+INACTIVE",
           "masterEnd": "2026-12-31"
@@ -1127,10 +1121,10 @@
           "securityId": "ref_BIP_P_A",
           "ticker": "BIP-P-A",
           "grain": "weekly",
-          "run": 6,
-          "points": 328,
+          "run": 7,
+          "points": 329,
           "since": "2026-11-20",
-          "to": "2026-12-24",
+          "to": "2026-12-31",
           "close": 15.65,
           "master": "ACTIVE",
           "masterEnd": "2026-12-31"
@@ -1139,10 +1133,10 @@
           "securityId": "ref_BIP_P_B",
           "ticker": "BIP-P-B",
           "grain": "weekly",
-          "run": 6,
-          "points": 311,
+          "run": 7,
+          "points": 312,
           "since": "2026-11-20",
-          "to": "2026-12-24",
+          "to": "2026-12-31",
           "close": 15.45,
           "master": "ACTIVE",
           "masterEnd": "2026-12-31"
@@ -1151,35 +1145,35 @@
           "securityId": "ref_AHT",
           "ticker": "AHT",
           "grain": "weekly",
-          "run": 4,
-          "points": 1218,
+          "run": 5,
+          "points": 1219,
           "since": "2026-12-04",
-          "to": "2026-12-24",
+          "to": "2026-12-30",
           "close": 1.9,
           "master": "ACTIVE",
           "masterEnd": "2026-12-31"
         },
         {
-          "securityId": "ref_DTSQ",
-          "ticker": "DTSQ",
+          "securityId": "ref_TAVI",
+          "ticker": "TAVI",
           "grain": "weekly",
           "run": 4,
-          "points": 119,
-          "since": "2026-12-04",
-          "to": "2026-12-24",
-          "close": 11.66,
+          "points": 107,
+          "since": "2026-12-11",
+          "to": "2026-12-31",
+          "close": 10.89,
           "master": "ACTIVE",
           "masterEnd": "2026-12-31"
         },
         {
-          "securityId": "ref_RSSS",
-          "ticker": "RSSS",
+          "securityId": "ref_TGHL",
+          "ticker": "TGHL",
           "grain": "weekly",
           "run": 4,
-          "points": 693,
-          "since": "2026-12-04",
-          "to": "2026-12-24",
-          "close": 3.15,
+          "points": 71,
+          "since": "2026-12-11",
+          "to": "2026-12-31",
+          "close": 0.5207,
           "master": "ACTIVE",
           "masterEnd": "2026-12-31"
         }
@@ -1190,8 +1184,8 @@
       "title": "Wertpapierstamm und Tagesreihe widersprechen sich nicht (aktiv/inaktiv, Ende)",
       "severity": "WARN",
       "status": "FAIL",
-      "checked": 5726,
-      "failed": 83,
+      "checked": 5749,
+      "failed": 76,
       "samples": [
         "ref_ACTS: MASTER_INACTIVE_SERIES_CURRENT - Reihe bis 2026-12-31 (0 Sitzungen zurueck), Stamm INACTIVE Ende 2016-12-20",
         "ref_BGC: MASTER_INACTIVE_SERIES_CURRENT - Reihe bis 2026-12-31 (0 Sitzungen zurueck), Stamm INACTIVE Ende 2018-06-06",
@@ -1215,15 +1209,14 @@
         "ref_USX: MASTER_INACTIVE_SERIES_CURRENT - Reihe bis 2026-12-31 (0 Sitzungen zurueck), Stamm INACTIVE Ende 2023-06-30",
         "ref_WR: MASTER_INACTIVE_SERIES_CURRENT - Reihe bis 2026-12-31 (0 Sitzungen zurueck), Stamm INACTIVE Ende 2018-06-05",
         "ref_WX: MASTER_INACTIVE_SERIES_CURRENT - Reihe bis 2026-12-31 (0 Sitzungen zurueck), Stamm INACTIVE Ende 2015-12-10",
-        "ref_TECH: MASTER_INACTIVE_SERIES_FROZEN - Reihe bis 2026-12-10 (14 Sitzungen zurueck), Stamm INACTIVE Ende 2026-12-01",
-        "ref_AES: MASTER_ACTIVE_SERIES_ENDED - Reihe bis 2026-12-02 (20 Sitzungen zurueck), Stamm ACTIVE Ende 2026-12-02",
-        "ref_AHT_P_D: MASTER_ACTIVE_SERIES_ENDED - Reihe bis 2026-12-03 (19 Sitzungen zurueck), Stamm ACTIVE Ende null"
+        "ref_AHT_P_D: MASTER_ACTIVE_SERIES_ENDED - Reihe bis 2026-12-03 (19 Sitzungen zurueck), Stamm ACTIVE Ende null",
+        "ref_AHT_P_F: MASTER_ACTIVE_SERIES_ENDED - Reihe bis 2026-12-07 (17 Sitzungen zurueck), Stamm ACTIVE Ende null",
+        "ref_AHT_P_G: MASTER_ACTIVE_SERIES_ENDED - Reihe bis 2026-12-03 (19 Sitzungen zurueck), Stamm ACTIVE Ende null"
       ],
-      "note": "Klassen: {\"MASTER_INACTIVE_SERIES_CURRENT\":22,\"MASTER_ACTIVE_SERIES_ENDED\":60,\"MASTER_INACTIVE_SERIES_FROZEN\":1}. Stamm: us-security-master-1.3.0 vom 2027-01-01 (ACTIVE-Zeilen tragen als Ende den Stammstand; Titel, die danach delistet wurden, stehen dort noch ACTIVE). Nur Bericht - kein Ausschluss.",
+      "note": "Klassen: {\"MASTER_INACTIVE_SERIES_CURRENT\":22,\"MASTER_ACTIVE_SERIES_ENDED\":54}. Stamm: us-security-master-1.3.0 vom 2027-01-02 (ACTIVE-Zeilen tragen als Ende den Stammstand; Titel, die danach delistet wurden, stehen dort noch ACTIVE). Nur Bericht - kein Ausschluss.",
       "byClass": {
         "MASTER_INACTIVE_SERIES_CURRENT": 22,
-        "MASTER_ACTIVE_SERIES_ENDED": 60,
-        "MASTER_INACTIVE_SERIES_FROZEN": 1
+        "MASTER_ACTIVE_SERIES_ENDED": 54
       },
       "findings": [
         {
@@ -1579,38 +1572,6 @@
           ]
         },
         {
-          "class": "MASTER_INACTIVE_SERIES_FROZEN",
-          "securityId": "ref_TECH",
-          "ticker": "TECH",
-          "to": "2026-12-10",
-          "lag": 14,
-          "run": 8,
-          "since": "2026-12-01",
-          "close": 72.99,
-          "master": "INACTIVE",
-          "masterRows": 1,
-          "masterEnd": "2026-12-01",
-          "masterTickers": [
-            "TECH"
-          ]
-        },
-        {
-          "class": "MASTER_ACTIVE_SERIES_ENDED",
-          "securityId": "ref_AES",
-          "ticker": "AES",
-          "to": "2026-12-02",
-          "lag": 20,
-          "run": 2,
-          "since": "2026-12-01",
-          "close": 15.04,
-          "master": "ACTIVE",
-          "masterRows": 1,
-          "masterEnd": "2026-12-02",
-          "masterTickers": [
-            "AES"
-          ]
-        },
-        {
           "class": "MASTER_ACTIVE_SERIES_ENDED",
           "securityId": "ref_AHT_P_D",
           "ticker": "AHT-P-D",
@@ -1772,22 +1733,6 @@
         },
         {
           "class": "MASTER_ACTIVE_SERIES_ENDED",
-          "securityId": "ref_BNT",
-          "ticker": "BNT",
-          "to": "2026-12-02",
-          "lag": 20,
-          "run": 1,
-          "since": "2026-12-02",
-          "close": 43.05,
-          "master": "ACTIVE",
-          "masterRows": 1,
-          "masterEnd": "2026-12-02",
-          "masterTickers": [
-            "BNT"
-          ]
-        },
-        {
-          "class": "MASTER_ACTIVE_SERIES_ENDED",
           "securityId": "ref_BRAG",
           "ticker": "BRAG",
           "to": "2026-12-24",
@@ -1916,22 +1861,6 @@
         },
         {
           "class": "MASTER_ACTIVE_SERIES_ENDED",
-          "securityId": "ref_EBMT",
-          "ticker": "EBMT",
-          "to": "2026-12-02",
-          "lag": 20,
-          "run": 7,
-          "since": "2026-11-23",
-          "close": 19.77,
-          "master": "ACTIVE",
-          "masterRows": 1,
-          "masterEnd": "2026-12-02",
-          "masterTickers": [
-            "EBMT"
-          ]
-        },
-        {
-          "class": "MASTER_ACTIVE_SERIES_ENDED",
           "securityId": "ref_ECCC",
           "ticker": "ECCC",
           "to": "2026-12-22",
@@ -2056,22 +1985,6 @@
           "masterEnd": "2026-12-03",
           "masterTickers": [
             "IPFX"
-          ]
-        },
-        {
-          "class": "MASTER_ACTIVE_SERIES_ENDED",
-          "securityId": "ref_IPXG",
-          "ticker": "IPXG",
-          "to": "2026-12-02",
-          "lag": 20,
-          "run": 1,
-          "since": "2026-12-02",
-          "close": 6.7,
-          "master": "ACTIVE",
-          "masterRows": 1,
-          "masterEnd": "2026-12-02",
-          "masterTickers": [
-            "IPXG"
           ]
         },
         {
@@ -2300,22 +2213,6 @@
         },
         {
           "class": "MASTER_ACTIVE_SERIES_ENDED",
-          "securityId": "ref_PSKY",
-          "ticker": "PSKY",
-          "to": "2026-10-02",
-          "lag": 60,
-          "run": 1,
-          "since": "2026-10-02",
-          "close": 9.5,
-          "master": "ACTIVE",
-          "masterRows": 1,
-          "masterEnd": null,
-          "masterTickers": [
-            "PSKY"
-          ]
-        },
-        {
-          "class": "MASTER_ACTIVE_SERIES_ENDED",
           "securityId": "ref_PULM",
           "ticker": "PULM",
           "to": "2026-12-23",
@@ -2424,22 +2321,6 @@
           "masterEnd": null,
           "masterTickers": [
             "SLE"
-          ]
-        },
-        {
-          "class": "MASTER_ACTIVE_SERIES_ENDED",
-          "securityId": "ref_SST",
-          "ticker": "SST",
-          "to": "2026-12-02",
-          "lag": 20,
-          "run": 2,
-          "since": "2026-12-01",
-          "close": 0.7101,
-          "master": "ACTIVE",
-          "masterRows": 1,
-          "masterEnd": "2026-12-02",
-          "masterTickers": [
-            "SST"
           ]
         },
         {
@@ -2561,7 +2442,7 @@
       "title": "Aktienseite = letzter Schlusskurs der Reihe",
       "severity": "ERROR",
       "status": "PASS",
-      "checked": 5252,
+      "checked": 5276,
       "failed": 0,
       "samples": [],
       "note": null
@@ -2571,7 +2452,7 @@
       "title": "Discover-Aktienindex und Aktienseiten deckungsgleich",
       "severity": "ERROR",
       "status": "PASS",
-      "checked": 5256,
+      "checked": 5278,
       "failed": 0,
       "samples": [],
       "note": null
@@ -2580,10 +2461,13 @@
       "id": "DQ-PR-2",
       "title": "Ausgelieferte Datenpfade existieren (keine kaputten Charts)",
       "severity": "ERROR",
-      "status": "PASS",
-      "checked": 8665,
-      "failed": 0,
-      "samples": [],
+      "status": "FAIL",
+      "checked": 8687,
+      "failed": 2,
+      "samples": [
+        "supertrader/signals.json -> /quant/data/market/discover-series-long/ref_AVRX.json",
+        "supertrader/signals.json -> /quant/data/market/discover-series-long/ref_TRLN.json"
+      ],
       "note": null
     },
     {
@@ -2610,12 +2494,10 @@
       "id": "DQ-TW-1",
       "title": "Technical-Screener folgt Materialisierung und letzter Sitzung",
       "severity": "WARN",
-      "status": "FAIL",
+      "status": "PASS",
       "checked": 1,
-      "failed": 1,
-      "samples": [
-        "Datensatz aus der Materialisierung 2026-12-31T08:06:15.134Z, vorliegend ist 2026-12-31T09:26:16.455Z (Erzeuger pipeline-daily.yml, Teil technical-world, nicht gelaufen)"
-      ],
+      "failed": 0,
+      "samples": [],
       "note": null
     },
     {
@@ -2632,13 +2514,10 @@
       "id": "DQ-TW-3",
       "title": "Technical-Schluss = Discover-Tagesreihe (eine Preiswahrheit)",
       "severity": "ERROR",
-      "status": "FAIL",
-      "checked": 5263,
-      "failed": 2,
-      "samples": [
-        "LANV 2026-12-30: Technical 1.05 ≠ Reihe 21",
-        "WHLR 2026-12-30: Technical 0.2723 ≠ Reihe 1.36"
-      ],
+      "status": "PASS",
+      "checked": 5275,
+      "failed": 0,
+      "samples": [],
       "note": null
     },
     {
@@ -2646,7 +2525,7 @@
       "title": "Technical-Screener deckt die Materialisierung ab (oder zaehlt den Grund)",
       "severity": "WARN",
       "status": "PASS",
-      "checked": 5304,
+      "checked": 5310,
       "failed": 0,
       "samples": [],
       "note": "Fehlend 4, mit Grund gezaehlt 87 ({\"IDENTITY_QUARANTINED\":4,\"EUROPE_SESSIONS_MISSING\":67,\"EUROPE_PUBLICATION_BLOCKED\":5,\"EUROPE_INSUFFICIENT_HISTORY\":11})."
@@ -2659,28 +2538,28 @@
       "checked": 62,
       "failed": 0,
       "samples": [],
-      "note": "Belegung: aboveSma200@1M 98.9 %, aboveSma200@1W 98.9 %, aboveSma50@1M 98.9 %, aboveSma50@1W 98.9 %, adx@1M 82 %, adx@1W 88 %, atrPct@1M 88 %, atrPct@1W 88 %, candleBearish@1M 86.9 %, candleBearish@1W 87.2 %, candleBullish@1M 86.9 %, candleBullish@1W 87.2 %, candleNeutral@1M 86.9 %, candleNeutral@1W 87.2 %, crossAboveSma200Days@1M 83.2 %, crossAboveSma200Days@1W 84.3 %, crossBelowSma200Days@1M 83.5 %, crossBelowSma200Days@1W 84.5 %, distHigh52w@1M 98.9 %, distHigh52w@1W 98.9 %, distSma200@1M 98.9 %, distSma200@1W 98.9 %, formationActive@1W 99.3 %, formationConfirmed@1W 99.3 %, insideBar@1M 87.2 %, insideBar@1W 87.2 %, macdPositive@1M 80.4 %, macdPositive@1W 88 %, newHigh52w@1M 98 %, newHigh52w@1W 98 %, newLow52w@1M 98 %, newLow52w@1W 98 %, nr7@1M 87.2 %, nr7@1W 87.2 %, relVol@1M 83.9 %, relVol@1W 87.2 %, roc126@1M 98.9 %, roc126@1W 98.9 %, roc21@1M 98.9 %, roc21@1W 98.9 %, roc252@1M 98.9 %, roc252@1W 98.9 %, roc63@1M 98.9 %, roc63@1W 98.9 %, rsi14@1M 98.5 %, rsi14@1W 98.9 %, rsiEventWindow@1M 86.4 %, rsiEventWindow@1W 87.2 %, rsiExitOverboughtDays@1M 57.9 %, rsiExitOverboughtDays@1W 80.1 %, rsiExitOversoldDays@1M 48.5 %, rsiExitOversoldDays@1W 81.3 %, sma200CrossWindow@1M 87.2 %, sma200CrossWindow@1W 87.2 %, sma50AboveSma200@1M 98.9 %, sma50AboveSma200@1W 98.9 %, stochK@1M 87.2 %, stochK@1W 88 %, volAboveAvg@1M 83.9 %, volAboveAvg@1W 87.2 %, volSpike@1M 83.9 %, volSpike@1W 87.2 %."
+      "note": "Belegung: aboveSma200@1M 98.9 %, aboveSma200@1W 98.9 %, aboveSma50@1M 98.9 %, aboveSma50@1W 98.9 %, adx@1M 82.4 %, adx@1W 88.1 %, atrPct@1M 88.1 %, atrPct@1W 88.1 %, candleBearish@1M 87.4 %, candleBearish@1W 87.3 %, candleBullish@1M 87.4 %, candleBullish@1W 87.3 %, candleNeutral@1M 87.4 %, candleNeutral@1W 87.3 %, crossAboveSma200Days@1M 83.5 %, crossAboveSma200Days@1W 84.5 %, crossBelowSma200Days@1M 83.8 %, crossBelowSma200Days@1W 84.7 %, distHigh52w@1M 98.9 %, distHigh52w@1W 98.9 %, distSma200@1M 98.9 %, distSma200@1W 98.9 %, formationActive@1W 99.4 %, formationConfirmed@1W 99.4 %, insideBar@1M 87.4 %, insideBar@1W 87.4 %, macdPositive@1M 80.8 %, macdPositive@1W 88.1 %, newHigh52w@1M 90.8 %, newHigh52w@1W 90.8 %, newLow52w@1M 90.8 %, newLow52w@1W 90.8 %, nr7@1M 87.4 %, nr7@1W 87.4 %, relVol@1M 84.4 %, relVol@1W 87.4 %, roc126@1M 98.9 %, roc126@1W 98.9 %, roc21@1M 98.9 %, roc21@1W 98.9 %, roc252@1M 98.9 %, roc252@1W 98.9 %, roc63@1M 98.9 %, roc63@1W 98.9 %, rsi14@1M 98.9 %, rsi14@1W 98.9 %, rsiEventWindow@1M 87 %, rsiEventWindow@1W 87.4 %, rsiExitOverboughtDays@1M 58.2 %, rsiExitOverboughtDays@1W 80.2 %, rsiExitOversoldDays@1M 48.8 %, rsiExitOversoldDays@1W 81.4 %, sma200CrossWindow@1M 87.4 %, sma200CrossWindow@1W 87.4 %, sma50AboveSma200@1M 98.9 %, sma50AboveSma200@1W 98.9 %, stochK@1M 87.8 %, stochK@1W 88.1 %, volAboveAvg@1M 84.4 %, volAboveAvg@1W 87.4 %, volSpike@1M 84.4 %, volSpike@1W 87.4 %."
     },
     {
       "id": "DQ-TW-6",
       "title": "Technical: veraltete Titel tragen keine Ereignisse und keine Stichtagszustaende",
       "severity": "WARN",
       "status": "FAIL",
-      "checked": 96,
+      "checked": 548,
       "failed": 3,
       "samples": [
         "ref_BOG_DE_XETR: eingefroren laut Tagesbars nein, laut Screener 2026-12-22",
         "ref_HHFA_DE_XETR: eingefroren laut Tagesbars nein, laut Screener 2026-11-25",
         "ref_RHK_DE_XETR: eingefroren laut Tagesbars nein, laut Screener 2026-12-15"
       ],
-      "note": "96 veraltete Titel (davon 42 mit eingefrorenem Kurs), 61 bzw. 199 gepruefte Spalten."
+      "note": "548 veraltete Titel (davon 37 mit eingefrorenem Kurs), 61 bzw. 199 gepruefte Spalten."
     },
     {
       "id": "DQ-TW-7",
       "title": "Technical-Artefakte erfuellen den Datenvertrag",
       "severity": "WARN",
       "status": "PASS",
-      "checked": 5978,
+      "checked": 5982,
       "failed": 0,
       "samples": [],
       "note": "technical-screener-contract-1.3.0"
@@ -2690,7 +2569,7 @@
       "title": "Technical: kein vollstaendiger Vorlagen-Treffer beruht auf einem Lunten-Tief",
       "severity": "WARN",
       "status": "PASS",
-      "checked": 445,
+      "checked": 391,
       "failed": 0,
       "samples": [],
       "note": "7 aktuelle Titel mit Lunten-Tief (IGC, IZM, JL, LXEH, MBRX, MWYN, STFS)."
@@ -2710,7 +2589,7 @@
       "title": "SF8-Aktienidentitaet kanonisch",
       "severity": "ERROR",
       "status": "PASS",
-      "checked": 1273,
+      "checked": 1076,
       "failed": 0,
       "samples": [],
       "note": null
@@ -2720,7 +2599,7 @@
       "title": "SF8-Stufensperren eingehalten",
       "severity": "ERROR",
       "status": "PASS",
-      "checked": 3874,
+      "checked": 3281,
       "failed": 0,
       "samples": [],
       "note": null
@@ -2730,7 +2609,7 @@
       "title": "SF8 ohne Order-/Stopmarken unterhalb des modellierten Ablaufs",
       "severity": "ERROR",
       "status": "PASS",
-      "checked": 2494,
+      "checked": 2120,
       "failed": 0,
       "samples": [],
       "note": null
@@ -2740,7 +2619,7 @@
       "title": "SF8-Quarantaene und Datenqualitaetsgrenzen eingehalten",
       "severity": "ERROR",
       "status": "PASS",
-      "checked": 3874,
+      "checked": 3281,
       "failed": 0,
       "samples": [],
       "note": null
@@ -2750,7 +2629,7 @@
       "title": "SF8-Ergebnisvertraege konsistent",
       "severity": "ERROR",
       "status": "PASS",
-      "checked": 399,
+      "checked": 386,
       "failed": 0,
       "samples": [],
       "note": null
@@ -2760,44 +2639,20 @@
       "title": "SF8-Datenbudget eingehalten",
       "severity": "ERROR",
       "status": "PASS",
-      "checked": 401,
+      "checked": 388,
       "failed": 0,
       "samples": [],
-      "note": "Oeffentliche Teile 4860218 Bytes."
+      "note": "Oeffentliche Teile 4175982 Bytes."
     },
     {
       "id": "DQ-SF8-8",
       "title": "SF8-Schluss = veroeffentlichter Schluss (eine Preiswahrheit)",
       "severity": "ERROR",
       "status": "FAIL",
-      "checked": 1273,
-      "failed": 1269,
+      "checked": 1076,
+      "failed": 1,
       "samples": [
-        "C01 SGLY 2026-12-30: kein zeitgleicher veroeffentlichter Schluss (Reihe 2026-12-31)",
-        "C01 ALLT 2026-12-30: kein zeitgleicher veroeffentlichter Schluss (Reihe 2026-12-31)",
-        "C01 BB 2026-12-30: kein zeitgleicher veroeffentlichter Schluss (Reihe 2026-12-31)",
-        "C01 S 2026-12-30: kein zeitgleicher veroeffentlichter Schluss (Reihe 2026-12-31)",
-        "C01 NRP 2026-12-30: kein zeitgleicher veroeffentlichter Schluss (Reihe 2026-12-31)",
-        "C01 AVPT 2026-12-30: kein zeitgleicher veroeffentlichter Schluss (Reihe 2026-12-31)",
-        "C01 MITK 2026-12-30: kein zeitgleicher veroeffentlichter Schluss (Reihe 2026-12-31)",
-        "C01 NGL 2026-12-30: kein zeitgleicher veroeffentlichter Schluss (Reihe 2026-12-31)",
-        "C01 RBRK 2026-12-30: kein zeitgleicher veroeffentlichter Schluss (Reihe 2026-12-31)",
-        "C01 PBT 2026-12-30: kein zeitgleicher veroeffentlichter Schluss (Reihe 2026-12-31)",
-        "C01 EE 2026-12-30: kein zeitgleicher veroeffentlichter Schluss (Reihe 2026-12-31)",
-        "C01 PLAY 2026-12-30: kein zeitgleicher veroeffentlichter Schluss (Reihe 2026-12-31)",
-        "C01 NMM 2026-12-30: kein zeitgleicher veroeffentlichter Schluss (Reihe 2026-12-31)",
-        "C01 KODK 2026-12-30: kein zeitgleicher veroeffentlichter Schluss (Reihe 2026-12-31)",
-        "C01 PANL 2026-12-30: kein zeitgleicher veroeffentlichter Schluss (Reihe 2026-12-31)",
-        "C01 OSPN 2026-12-30: kein zeitgleicher veroeffentlichter Schluss (Reihe 2026-12-31)",
-        "C01 SMC 2026-12-30: kein zeitgleicher veroeffentlichter Schluss (Reihe 2026-12-31)",
-        "C01 RSKD 2026-12-30: kein zeitgleicher veroeffentlichter Schluss (Reihe 2026-12-31)",
-        "C01 BWIN 2026-12-30: kein zeitgleicher veroeffentlichter Schluss (Reihe 2026-12-31)",
-        "C01 GRVY 2026-12-30: kein zeitgleicher veroeffentlichter Schluss (Reihe 2026-12-31)",
-        "C01 NTSK 2026-12-30: kein zeitgleicher veroeffentlichter Schluss (Reihe 2026-12-31)",
-        "C01 CVLT 2026-12-30: kein zeitgleicher veroeffentlichter Schluss (Reihe 2026-12-31)",
-        "C01 SGHT 2026-12-30: kein zeitgleicher veroeffentlichter Schluss (Reihe 2026-12-31)",
-        "C01 RPD 2026-12-30: kein zeitgleicher veroeffentlichter Schluss (Reihe 2026-12-31)",
-        "C01 JACK 2026-12-30: kein zeitgleicher veroeffentlichter Schluss (Reihe 2026-12-31)"
+        "C07 LAB 2026-12-31: keine veroeffentlichte Reihe"
       ],
       "note": null
     },
@@ -2939,8 +2794,8 @@
       "title": "Kurssprung über 50 % ohne Split",
       "severity": "WARN",
       "status": "FAIL",
-      "checked": 5252,
-      "failed": 1391,
+      "checked": 5276,
+      "failed": 1408,
       "findings": [
         {
           "ticker": "AACG",
@@ -3251,6 +3106,10 @@
           "text": "2026-12-01: 122.5 %; Verdacht Datenfehler"
         },
         {
+          "ticker": "AMBX",
+          "text": "2026-08-21: 102.6 %; Verdacht Datenfehler"
+        },
+        {
           "ticker": "AMCI",
           "text": "2025-12-15: 168.3 %; Verdacht Datenfehler"
         },
@@ -3317,6 +3176,10 @@
         {
           "ticker": "ANTX",
           "text": "2026-03-09: 84.2 %; Verdacht Datenfehler"
+        },
+        {
+          "ticker": "AOMC",
+          "text": "2026-04-08: 50.3 %; Verdacht Datenfehler"
         },
         {
           "ticker": "APRE",
@@ -3497,6 +3360,18 @@
         {
           "ticker": "AVAT",
           "text": "2026-09-21: 73.1 %; Verdacht Datenfehler"
+        },
+        {
+          "ticker": "AVRX",
+          "text": "2026-07-14: 201.8 %; Verdacht Datenfehler"
+        },
+        {
+          "ticker": "AVZO",
+          "text": "2026-05-04: 50.1 %; Verdacht Datenfehler"
+        },
+        {
+          "ticker": "AVZO",
+          "text": "2026-11-23: -72.9 %; Verdacht Datenfehler"
         },
         {
           "ticker": "AXIL",
@@ -4783,6 +4658,26 @@
           "text": "2026-02-10: 70.9 %; Verdacht Datenfehler"
         },
         {
+          "ticker": "EVRL",
+          "text": "2026-11-20: 62.2 %; Verdacht Datenfehler"
+        },
+        {
+          "ticker": "EVRL",
+          "text": "2026-11-23: -77.5 %; Verdacht Datenfehler"
+        },
+        {
+          "ticker": "EVRL",
+          "text": "2026-11-24: -58.2 %; Verdacht Datenfehler"
+        },
+        {
+          "ticker": "EVRL",
+          "text": "2026-12-04: 170.2 %; Verdacht Datenfehler"
+        },
+        {
+          "ticker": "EVRL",
+          "text": "2026-12-14: -53.3 %; Verdacht Datenfehler"
+        },
+        {
           "ticker": "EYPT",
           "text": "2026-08-17: -67.0 %; Verdacht Datenfehler"
         },
@@ -5145,6 +5040,10 @@
         {
           "ticker": "GOVX",
           "text": "2026-12-07: -51.1 %; Verdacht Datenfehler"
+        },
+        {
+          "ticker": "GOW",
+          "text": "2026-09-30: 75.7 %; Verdacht Datenfehler"
         },
         {
           "ticker": "GP",
@@ -6363,6 +6262,10 @@
           "text": "2026-07-23: 54.8 %; Verdacht Datenfehler"
         },
         {
+          "ticker": "NWCL",
+          "text": "2026-12-18: 61.4 %; Verdacht Datenfehler"
+        },
+        {
           "ticker": "NWGL",
           "text": "2026-10-14: -78.2 %; Verdacht Datenfehler"
         },
@@ -7367,6 +7270,14 @@
           "text": "2026-11-13: 67.2 %; Verdacht Datenfehler"
         },
         {
+          "ticker": "SLTE",
+          "text": "2026-06-02: -51.1 %; Verdacht Datenfehler"
+        },
+        {
+          "ticker": "SLTE",
+          "text": "2026-12-15: -91.0 %; Verdacht Datenfehler"
+        },
+        {
           "ticker": "SLXN",
           "text": "2026-05-20: 96.9 %; Verdacht Datenfehler"
         },
@@ -7581,6 +7492,10 @@
         {
           "ticker": "SUNE",
           "text": "2026-09-09: 90.3 %; Verdacht Datenfehler"
+        },
+        {
+          "ticker": "SUPA",
+          "text": "2026-08-18: 82.1 %; Verdacht Datenfehler"
         },
         {
           "ticker": "SVCO",
@@ -7839,6 +7754,10 @@
           "text": "2026-12-28: 55.8 %; Verdacht Datenfehler"
         },
         {
+          "ticker": "TRLN",
+          "text": "2026-12-07: 91.6 %; Verdacht Datenfehler"
+        },
+        {
           "ticker": "TROO",
           "text": "2026-12-18: -83.4 %; Verdacht Datenfehler"
         },
@@ -7993,6 +7912,10 @@
         {
           "ticker": "VERU",
           "text": "2026-06-04: 88.0 %; Verdacht Datenfehler"
+        },
+        {
+          "ticker": "VESI",
+          "text": "2026-11-20: -71.5 %; Verdacht Datenfehler"
         },
         {
           "ticker": "VGAS",
@@ -8535,15 +8458,15 @@
         "AEI: 2026-11-30: 78.1 %; Verdacht Datenfehler"
       ],
       "note": null,
-      "delta": -5
+      "delta": 17
     },
     {
       "id": "DQ-E8-2",
       "title": "Logo fehlt bei Börsenwert über 10 Mrd.",
       "severity": "WARN",
       "status": "FAIL",
-      "checked": 644,
-      "failed": 32,
+      "checked": 638,
+      "failed": 20,
       "findings": [
         {
           "ticker": "AGI",
@@ -8578,27 +8501,11 @@
           "text": "Kein Logo hinterlegt"
         },
         {
-          "ticker": "FTI",
-          "text": "Kein Logo hinterlegt"
-        },
-        {
           "ticker": "GME",
           "text": "Kein Logo hinterlegt"
         },
         {
-          "ticker": "IFF",
-          "text": "Kein Logo hinterlegt"
-        },
-        {
           "ticker": "INIO",
-          "text": "Kein Logo hinterlegt"
-        },
-        {
-          "ticker": "IRM",
-          "text": "Kein Logo hinterlegt"
-        },
-        {
-          "ticker": "MCD",
           "text": "Kein Logo hinterlegt"
         },
         {
@@ -8611,14 +8518,6 @@
         },
         {
           "ticker": "MPLX",
-          "text": "Kein Logo hinterlegt"
-        },
-        {
-          "ticker": "NRG",
-          "text": "Kein Logo hinterlegt"
-        },
-        {
-          "ticker": "NVT",
           "text": "Kein Logo hinterlegt"
         },
         {
@@ -8635,30 +8534,6 @@
         },
         {
           "ticker": "RDHL",
-          "text": "Kein Logo hinterlegt"
-        },
-        {
-          "ticker": "STE",
-          "text": "Kein Logo hinterlegt"
-        },
-        {
-          "ticker": "STM",
-          "text": "Kein Logo hinterlegt"
-        },
-        {
-          "ticker": "SWKS",
-          "text": "Kein Logo hinterlegt"
-        },
-        {
-          "ticker": "THC",
-          "text": "Kein Logo hinterlegt"
-        },
-        {
-          "ticker": "TTE",
-          "text": "Kein Logo hinterlegt"
-        },
-        {
-          "ticker": "TX",
           "text": "Kein Logo hinterlegt"
         },
         {
@@ -8683,37 +8558,52 @@
         "EMBJ: Kein Logo hinterlegt",
         "ESS: Kein Logo hinterlegt",
         "FDXF: Kein Logo hinterlegt",
-        "FTI: Kein Logo hinterlegt",
         "GME: Kein Logo hinterlegt",
-        "IFF: Kein Logo hinterlegt",
         "INIO: Kein Logo hinterlegt",
-        "IRM: Kein Logo hinterlegt",
-        "MCD: Kein Logo hinterlegt",
         "MEDP: Kein Logo hinterlegt",
         "MOD: Kein Logo hinterlegt",
         "MPLX: Kein Logo hinterlegt",
-        "NRG: Kein Logo hinterlegt",
-        "NVT: Kein Logo hinterlegt",
         "NXT: Kein Logo hinterlegt",
         "OGE: Kein Logo hinterlegt",
         "QXO: Kein Logo hinterlegt",
         "RDHL: Kein Logo hinterlegt",
-        "STE: Kein Logo hinterlegt",
-        "STM: Kein Logo hinterlegt"
+        "TXRH: Kein Logo hinterlegt",
+        "WAT: Kein Logo hinterlegt",
+        "WPM: Kein Logo hinterlegt"
       ],
-      "note": "Börsenwert fehlt bei 1413 Aktien; diese sind nicht prüfbar.",
-      "delta": 5
+      "note": "Börsenwert fehlt bei 1428 Aktien; diese sind nicht prüfbar.",
+      "delta": -12
     },
     {
       "id": "DQ-E8-3",
       "title": "Firmenname fehlt oder ist nur das Kürzel",
       "severity": "WARN",
       "status": "FAIL",
-      "checked": 5256,
-      "failed": 4,
+      "checked": 5278,
+      "failed": 26,
       "findings": [
         {
-          "ticker": "AXMVV",
+          "ticker": "ACCV",
+          "text": "Firmenname fehlt oder entspricht dem Kürzel"
+        },
+        {
+          "ticker": "ADRX",
+          "text": "Firmenname fehlt oder entspricht dem Kürzel"
+        },
+        {
+          "ticker": "AMBX",
+          "text": "Firmenname fehlt oder entspricht dem Kürzel"
+        },
+        {
+          "ticker": "AOMC",
+          "text": "Firmenname fehlt oder entspricht dem Kürzel"
+        },
+        {
+          "ticker": "AVRX",
+          "text": "Firmenname fehlt oder entspricht dem Kürzel"
+        },
+        {
+          "ticker": "AVZO",
           "text": "Firmenname fehlt oder entspricht dem Kürzel"
         },
         {
@@ -8721,30 +8611,119 @@
           "text": "Firmenname fehlt oder entspricht dem Kürzel"
         },
         {
-          "ticker": "FLEXV",
+          "ticker": "ETRA",
+          "text": "Firmenname fehlt oder entspricht dem Kürzel"
+        },
+        {
+          "ticker": "EVRL",
+          "text": "Firmenname fehlt oder entspricht dem Kürzel"
+        },
+        {
+          "ticker": "FJDI",
+          "text": "Firmenname fehlt oder entspricht dem Kürzel"
+        },
+        {
+          "ticker": "GOW",
+          "text": "Firmenname fehlt oder entspricht dem Kürzel"
+        },
+        {
+          "ticker": "HOST",
+          "text": "Firmenname fehlt oder entspricht dem Kürzel"
+        },
+        {
+          "ticker": "IPXX",
+          "text": "Firmenname fehlt oder entspricht dem Kürzel"
+        },
+        {
+          "ticker": "MTXL",
+          "text": "Firmenname fehlt oder entspricht dem Kürzel"
+        },
+        {
+          "ticker": "NWCL",
+          "text": "Firmenname fehlt oder entspricht dem Kürzel"
+        },
+        {
+          "ticker": "OIG",
+          "text": "Firmenname fehlt oder entspricht dem Kürzel"
+        },
+        {
+          "ticker": "ONEN",
+          "text": "Firmenname fehlt oder entspricht dem Kürzel"
+        },
+        {
+          "ticker": "PNAQ",
           "text": "Firmenname fehlt oder entspricht dem Kürzel"
         },
         {
           "ticker": "PTIV",
           "text": "Firmenname fehlt oder entspricht dem Kürzel"
+        },
+        {
+          "ticker": "RMTX",
+          "text": "Firmenname fehlt oder entspricht dem Kürzel"
+        },
+        {
+          "ticker": "SLTE",
+          "text": "Firmenname fehlt oder entspricht dem Kürzel"
+        },
+        {
+          "ticker": "SUPA",
+          "text": "Firmenname fehlt oder entspricht dem Kürzel"
+        },
+        {
+          "ticker": "TLAC",
+          "text": "Firmenname fehlt oder entspricht dem Kürzel"
+        },
+        {
+          "ticker": "TRLN",
+          "text": "Firmenname fehlt oder entspricht dem Kürzel"
+        },
+        {
+          "ticker": "VESI",
+          "text": "Firmenname fehlt oder entspricht dem Kürzel"
+        },
+        {
+          "ticker": "XIII",
+          "text": "Firmenname fehlt oder entspricht dem Kürzel"
         }
       ],
       "samples": [
-        "AXMVV: Firmenname fehlt oder entspricht dem Kürzel",
+        "ACCV: Firmenname fehlt oder entspricht dem Kürzel",
+        "ADRX: Firmenname fehlt oder entspricht dem Kürzel",
+        "AMBX: Firmenname fehlt oder entspricht dem Kürzel",
+        "AOMC: Firmenname fehlt oder entspricht dem Kürzel",
+        "AVRX: Firmenname fehlt oder entspricht dem Kürzel",
+        "AVZO: Firmenname fehlt oder entspricht dem Kürzel",
         "DXF: Firmenname fehlt oder entspricht dem Kürzel",
-        "FLEXV: Firmenname fehlt oder entspricht dem Kürzel",
-        "PTIV: Firmenname fehlt oder entspricht dem Kürzel"
+        "ETRA: Firmenname fehlt oder entspricht dem Kürzel",
+        "EVRL: Firmenname fehlt oder entspricht dem Kürzel",
+        "FJDI: Firmenname fehlt oder entspricht dem Kürzel",
+        "GOW: Firmenname fehlt oder entspricht dem Kürzel",
+        "HOST: Firmenname fehlt oder entspricht dem Kürzel",
+        "IPXX: Firmenname fehlt oder entspricht dem Kürzel",
+        "MTXL: Firmenname fehlt oder entspricht dem Kürzel",
+        "NWCL: Firmenname fehlt oder entspricht dem Kürzel",
+        "OIG: Firmenname fehlt oder entspricht dem Kürzel",
+        "ONEN: Firmenname fehlt oder entspricht dem Kürzel",
+        "PNAQ: Firmenname fehlt oder entspricht dem Kürzel",
+        "PTIV: Firmenname fehlt oder entspricht dem Kürzel",
+        "RMTX: Firmenname fehlt oder entspricht dem Kürzel",
+        "SLTE: Firmenname fehlt oder entspricht dem Kürzel",
+        "SUPA: Firmenname fehlt oder entspricht dem Kürzel",
+        "TLAC: Firmenname fehlt oder entspricht dem Kürzel",
+        "TRLN: Firmenname fehlt oder entspricht dem Kürzel",
+        "VESI: Firmenname fehlt oder entspricht dem Kürzel"
       ],
       "note": null,
-      "delta": 2
+      "delta": 22
     },
     {
       "id": "DQ-E8-4",
       "title": "Analysten-Einstufung älter als 45 Tage",
       "severity": "WARN",
       "status": "FAIL",
-      "checked": 4419,
-      "failed": 346,
+      "checked": 4428,
+      "failed": 348,
       "findings": [
         {
           "ticker": "AACG",
@@ -8797,6 +8776,10 @@
         {
           "ticker": "ANGH",
           "text": "Analysten-Einstufung vom 2023-04-01 ist älter als 45 Tage"
+        },
+        {
+          "ticker": "AOMC",
+          "text": "Analysten-Einstufung vom 2024-07-01 ist älter als 45 Tage"
         },
         {
           "ticker": "AP",
@@ -9256,6 +9239,10 @@
         },
         {
           "ticker": "HOFT",
+          "text": "Analysten-Einstufung vom 2026-08-01 ist älter als 45 Tage"
+        },
+        {
+          "ticker": "HOST",
           "text": "Analysten-Einstufung vom 2026-08-01 ist älter als 45 Tage"
         },
         {
@@ -10145,6 +10132,7 @@
         "AMST: Analysten-Einstufung vom 2022-07-01 ist älter als 45 Tage",
         "AMTD: Analysten-Einstufung vom 2022-04-01 ist älter als 45 Tage",
         "ANGH: Analysten-Einstufung vom 2023-04-01 ist älter als 45 Tage",
+        "AOMC: Analysten-Einstufung vom 2024-07-01 ist älter als 45 Tage",
         "AP: Analysten-Einstufung vom 2021-12-01 ist älter als 45 Tage",
         "APLM: Analysten-Einstufung vom 2024-12-01 ist älter als 45 Tage",
         "APT: Analysten-Einstufung vom 2021-12-01 ist älter als 45 Tage",
@@ -10155,11 +10143,10 @@
         "ATER: Analysten-Einstufung vom 2026-09-01 ist älter als 45 Tage",
         "ATNI: Analysten-Einstufung vom 2026-02-01 ist älter als 45 Tage",
         "AUST: Analysten-Einstufung vom 2024-06-01 ist älter als 45 Tage",
-        "AUUD: Analysten-Einstufung vom 2025-11-01 ist älter als 45 Tage",
-        "AVD: Analysten-Einstufung vom 2026-04-01 ist älter als 45 Tage"
+        "AUUD: Analysten-Einstufung vom 2025-11-01 ist älter als 45 Tage"
       ],
       "note": null,
-      "delta": 0
+      "delta": 2
     },
     {
       "id": "DQ-E8-5",
@@ -10171,14 +10158,14 @@
       "findings": [],
       "samples": [],
       "note": null,
-      "delta": -125
+      "delta": 0
     },
     {
       "id": "DQ-E8-6",
       "title": "Supertrader-Position ohne Stopp",
       "severity": "WARN",
       "status": "PASS",
-      "checked": 25,
+      "checked": 21,
       "failed": 0,
       "findings": [],
       "samples": [],
@@ -10190,7 +10177,7 @@
       "title": "Aktienverzeichnis: Deckung, Kurse, Namen, Bewertungsgrund",
       "severity": "WARN",
       "status": "PASS",
-      "checked": 5736,
+      "checked": 5754,
       "failed": 0,
       "findings": [],
       "samples": [],
@@ -10293,7 +10280,7 @@
       "failed": 0,
       "findings": [],
       "samples": [],
-      "note": "Faktorzeilen 5670 von 5739 (98.8 %)."
+      "note": "Faktorzeilen 5694 von 5755 (98.9 %)."
     },
     {
       "id": "DQ-PQ-15",
@@ -10310,18 +10297,12 @@
       "id": "DQ-PQ-11",
       "title": "Produktdienste: Faehigkeitsliste = Produktuniversum, Technical- und Signal-Deckung mindestens 83.3 %, ein Universum fuer alle",
       "severity": "WARN",
-      "status": "FAIL",
+      "status": "PASS",
       "checked": 1,
-      "failed": 2,
-      "findings": [
-        "Technical zaehlt 5739 Titel, die Faehigkeitsliste 5734 (Halbstand: Materialisierung nach dem Marktlauf ausstehend?)",
-        "Signale angefragt 5739, Faehigkeitsliste 5734"
-      ],
-      "samples": [
-        "Technical zaehlt 5739 Titel, die Faehigkeitsliste 5734 (Halbstand: Materialisierung nach dem Marktlauf ausstehend?)",
-        "Signale angefragt 5739, Faehigkeitsliste 5734"
-      ],
-      "note": "Universum 5734, Technical 5304, Signale 5366, Signale 20 T verfuegbar 5438."
+      "failed": 0,
+      "findings": [],
+      "samples": [],
+      "note": "Universum 5755, Technical 5310, Signale 5373, Signale 20 T verfuegbar 5443."
     },
     {
       "id": "DQ-PQ-12",
@@ -10339,11 +10320,11 @@
       "title": "Handelskalender: jedes 270-Bar-Fenster der Tagesreihen liegt in der Deckung",
       "severity": "WARN",
       "status": "PASS",
-      "checked": 5727,
+      "checked": 5750,
       "failed": 0,
       "findings": [],
       "samples": [],
-      "note": "0 von 5727 Reihen mit Fenster vor 2022-01-01."
+      "note": "0 von 5750 Reihen mit Fenster vor 2022-01-01."
     },
     {
       "id": "DQ-PQ-14",
@@ -10354,26 +10335,29 @@
       "failed": 0,
       "findings": [],
       "samples": [],
-      "note": "Titel 5651, Faktoren 21761, Boersenwerte 3853, Mehrfachnotierungen 107, Snapshots 65."
+      "note": "Titel 5675, Faktoren 21790, Boersenwerte 3859, Mehrfachnotierungen 107, Snapshots 66."
     }
   ],
-  "checkedAt": "2027-01-01T07:15:16.780Z",
+  "checkedAt": "2027-01-02T07:15:14.448Z",
   "expectedSession": "2026-12-31",
   "missingEquityArtifacts": [
+    "/quant/data/market/discover-series-long/ref_ACCV.json",
     "/quant/data/market/discover-series-long/ref_ADIG.json",
+    "/quant/data/market/discover-series-long/ref_ADRX.json",
     "/quant/data/market/discover-series-long/ref_ALPX.json",
     "/quant/data/market/discover-series-long/ref_AMAC.json",
+    "/quant/data/market/discover-series-long/ref_AMBX.json",
+    "/quant/data/market/discover-series-long/ref_AOMC.json",
     "/quant/data/market/discover-series-long/ref_APMD.json",
-    "/quant/data/market/discover-series-long/ref_APUR.json",
     "/quant/data/market/discover-series-long/ref_ATLQ.json",
     "/quant/data/market/discover-series-long/ref_ATTO.json",
     "/quant/data/market/discover-series-long/ref_AUXX.json",
-    "/quant/data/market/discover-series-long/ref_AVAT.json",
+    "/quant/data/market/discover-series-long/ref_AVRX.json",
+    "/quant/data/market/discover-series-long/ref_AVZO.json",
     "/quant/data/market/discover-series-long/ref_AXICY.json",
     "/quant/data/market/discover-series-long/ref_AXNX.json",
     "/quant/data/market/discover-series-long/ref_BCCQ.json",
     "/quant/data/market/discover-series-long/ref_BLSM.json",
-    "/quant/data/market/discover-series-long/ref_BREZ.json",
     "/quant/data/market/discover-series-long/ref_BRTM.json",
     "/quant/data/market/discover-series-long/ref_BRVE.json",
     "/quant/data/market/discover-series-long/ref_BSP.json",
@@ -10384,25 +10368,20 @@
     "/quant/data/market/discover-series-long/ref_CEPL.json",
     "/quant/data/market/discover-series-long/ref_CGCF.json",
     "/quant/data/market/discover-series-long/ref_CNL.json",
-    "/quant/data/market/discover-series-long/ref_CPN.json",
     "/quant/data/market/discover-series-long/ref_CSQR.json",
     "/quant/data/market/discover-series-long/ref_CXII.json",
     "/quant/data/market/discover-series-long/ref_DGAC.json",
     "/quant/data/market/discover-series-long/ref_EDVA.json",
-    "/quant/data/market/discover-series-long/ref_ELOX.json",
-    "/quant/data/market/discover-series-long/ref_ENRD.json",
+    "/quant/data/market/discover-series-long/ref_ETRA.json",
+    "/quant/data/market/discover-series-long/ref_EVRL.json",
     "/quant/data/market/discover-series-long/ref_EWAV.json",
     "/quant/data/market/discover-series-long/ref_FBDT.json",
     "/quant/data/market/discover-series-long/ref_FCBM.json",
     "/quant/data/market/discover-series-long/ref_FDMM.json",
     "/quant/data/market/discover-series-long/ref_FIRY.json",
     "/quant/data/market/discover-series-long/ref_FISN.json",
-    "/quant/data/market/discover-series-long/ref_FPB.json",
-    "/quant/data/market/discover-series-long/ref_FPC.json",
-    "/quant/data/market/discover-series-long/ref_FPD.json",
-    "/quant/data/market/discover-series-long/ref_FRBT.json",
+    "/quant/data/market/discover-series-long/ref_FJDI.json",
     "/quant/data/market/discover-series-long/ref_FRNM.json",
-    "/quant/data/market/discover-series-long/ref_FRTT.json",
     "/quant/data/market/discover-series-long/ref_FTRA.json",
     "/quant/data/market/discover-series-long/ref_FWAC.json",
     "/quant/data/market/discover-series-long/ref_FXAC.json",
@@ -10411,15 +10390,18 @@
     "/quant/data/market/discover-series-long/ref_GFUZ.json",
     "/quant/data/market/discover-series-long/ref_GHXI.json",
     "/quant/data/market/discover-series-long/ref_GIXI.json",
+    "/quant/data/market/discover-series-long/ref_GOW.json",
     "/quant/data/market/discover-series-long/ref_GSRV.json",
     "/quant/data/market/discover-series-long/ref_GUAC.json",
     "/quant/data/market/discover-series-long/ref_GYGY.json",
     "/quant/data/market/discover-series-long/ref_HONA.json",
+    "/quant/data/market/discover-series-long/ref_HOST.json",
     "/quant/data/market/discover-series-long/ref_IACQ.json",
     "/quant/data/market/discover-series-long/ref_IDAC.json",
     "/quant/data/market/discover-series-long/ref_IMC.json",
     "/quant/data/market/discover-series-long/ref_IOND.json",
     "/quant/data/market/discover-series-long/ref_IPVV.json",
+    "/quant/data/market/discover-series-long/ref_IPXX.json",
     "/quant/data/market/discover-series-long/ref_IQMX.json",
     "/quant/data/market/discover-series-long/ref_ISNR.json",
     "/quant/data/market/discover-series-long/ref_JMKE.json",
@@ -10436,24 +10418,26 @@
     "/quant/data/market/discover-series-long/ref_MRCO.json",
     "/quant/data/market/discover-series-long/ref_MTAK.json",
     "/quant/data/market/discover-series-long/ref_MTNE.json",
+    "/quant/data/market/discover-series-long/ref_MTXL.json",
     "/quant/data/market/discover-series-long/ref_NCO.json",
-    "/quant/data/market/discover-series-long/ref_NHIV.json",
     "/quant/data/market/discover-series-long/ref_NIKI.json",
     "/quant/data/market/discover-series-long/ref_NMAD.json",
     "/quant/data/market/discover-series-long/ref_NSAI.json",
-    "/quant/data/market/discover-series-long/ref_NTZ.json",
+    "/quant/data/market/discover-series-long/ref_NWCL.json",
     "/quant/data/market/discover-series-long/ref_NXAT.json",
     "/quant/data/market/discover-series-long/ref_NXH.json",
     "/quant/data/market/discover-series-long/ref_OBX.json",
     "/quant/data/market/discover-series-long/ref_OCAC.json",
     "/quant/data/market/discover-series-long/ref_OCLT.json",
     "/quant/data/market/discover-series-long/ref_OGG.json",
+    "/quant/data/market/discover-series-long/ref_OIG.json",
+    "/quant/data/market/discover-series-long/ref_ONEN.json",
     "/quant/data/market/discover-series-long/ref_PAAI.json",
     "/quant/data/market/discover-series-long/ref_PALX.json",
-    "/quant/data/market/discover-series-long/ref_PBLS.json",
     "/quant/data/market/discover-series-long/ref_PLCI.json",
     "/quant/data/market/discover-series-long/ref_PLUN.json",
     "/quant/data/market/discover-series-long/ref_PMA.json",
+    "/quant/data/market/discover-series-long/ref_PNAQ.json",
     "/quant/data/market/discover-series-long/ref_PSQL.json",
     "/quant/data/market/discover-series-long/ref_PTAC.json",
     "/quant/data/market/discover-series-long/ref_QLEP.json",
@@ -10461,6 +10445,7 @@
     "/quant/data/market/discover-series-long/ref_QVCG.json",
     "/quant/data/market/discover-series-long/ref_RACD.json",
     "/quant/data/market/discover-series-long/ref_REF.json",
+    "/quant/data/market/discover-series-long/ref_RMTX.json",
     "/quant/data/market/discover-series-long/ref_RNAQ.json",
     "/quant/data/market/discover-series-long/ref_RVII.json",
     "/quant/data/market/discover-series-long/ref_SAMO.json",
@@ -10469,58 +10454,59 @@
     "/quant/data/market/discover-series-long/ref_SGLD.json",
     "/quant/data/market/discover-series-long/ref_SGRX.json",
     "/quant/data/market/discover-series-long/ref_SLBT.json",
+    "/quant/data/market/discover-series-long/ref_SLTE.json",
     "/quant/data/market/discover-series-long/ref_SNSC.json",
-    "/quant/data/market/discover-series-long/ref_SPCX.json",
     "/quant/data/market/discover-series-long/ref_STDN.json",
+    "/quant/data/market/discover-series-long/ref_SUPA.json",
     "/quant/data/market/discover-series-long/ref_TCGX.json",
     "/quant/data/market/discover-series-long/ref_THEO.json",
+    "/quant/data/market/discover-series-long/ref_TLAC.json",
     "/quant/data/market/discover-series-long/ref_TMS.json",
     "/quant/data/market/discover-series-long/ref_TP.json",
     "/quant/data/market/discover-series-long/ref_TREO.json",
+    "/quant/data/market/discover-series-long/ref_TRLN.json",
     "/quant/data/market/discover-series-long/ref_TVIV.json",
     "/quant/data/market/discover-series-long/ref_VCRE.json",
+    "/quant/data/market/discover-series-long/ref_VESI.json",
     "/quant/data/market/discover-series-long/ref_VOGX.json",
     "/quant/data/market/discover-series-long/ref_VRSA.json",
-    "/quant/data/market/discover-series-long/ref_VRXA.json",
     "/quant/data/market/discover-series-long/ref_WATR.json",
-    "/quant/data/market/discover-series-long/ref_WHK.json",
     "/quant/data/market/discover-series-long/ref_WLCO.json",
+    "/quant/data/market/discover-series-long/ref_XIII.json",
     "/quant/data/market/discover-series-long/ref_XLAB.json",
     "/quant/data/market/discover-series-long/ref_XTER.json",
     "/quant/data/market/discover-series-long/ref_XTND.json",
     "/quant/data/market/discover-series-long/ref_YICC.json",
     "/quant/data/market/discover-series/ref_ANT.json",
-    "/quant/data/market/discover-series/ref_AXMVV.json",
-    "/quant/data/market/discover-series/ref_EIGQ.json",
-    "/quant/data/market/discover-series/ref_FLEXV.json"
+    "/quant/data/market/discover-series/ref_EIGQ.json"
   ],
   "trendBasis": {
-    "checkedAt": "2026-12-31T07:15:03.320Z",
+    "checkedAt": "2027-01-01T07:15:16.780Z",
     "rules": [
       {
         "id": "DQ-E8-1",
-        "checked": 5256,
-        "failed": 1396
+        "checked": 5252,
+        "failed": 1391
       },
       {
         "id": "DQ-E8-2",
-        "checked": 524,
-        "failed": 27
+        "checked": 644,
+        "failed": 32
       },
       {
         "id": "DQ-E8-3",
-        "checked": 5259,
-        "failed": 2
+        "checked": 5256,
+        "failed": 4
       },
       {
         "id": "DQ-E8-4",
-        "checked": 4421,
+        "checked": 4419,
         "failed": 346
       },
       {
         "id": "DQ-E8-5",
         "checked": 125,
-        "failed": 125
+        "failed": 0
       },
       {
         "id": "DQ-E8-6",
