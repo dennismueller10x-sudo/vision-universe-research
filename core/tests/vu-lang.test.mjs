@@ -31,15 +31,18 @@ test("LANG-4 Platzhalter stimmen überein", () => {
     assert.ok(idx.length ? idx.every((i) => i <= n) && !used : used === n, k);
   }
 });
+const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 test("LANG-5 Firmentexte: Liste vollständig, gleiche Zahlen wie im Deutschen", () => {
   const files = fs.readdirSync(ROOT + "aktie/en").filter((f) => f.endsWith(".json")).map((f) => f.slice(0, -5)).sort();
   assert.deepEqual([...D.firms].sort(), files);
   /* Ziffernfolgen ohne Trennzeichen; Monatszahlen stehen im Englischen als Wort. */
   const digits = (s) => (s.match(/\d+/g) || []).map(Number).sort((a, b) => a - b);
+  /* Teile um eine *Hervorhebung* stehen einzeln; die Wortstellung kann eine Zahl in den Nachbarteil schieben. */
+  const part = (t, de) => { const f = `${ROOT}aktie/reel-content/${t}.json`; return fs.existsSync(f) && new RegExp("\\*\\s*" + esc(de) + "|" + esc(de) + "\\s*\\*").test(fs.readFileSync(f, "utf8")); };
   for (const t of files) for (const [de, en] of Object.entries(JSON.parse(fs.readFileSync(`${ROOT}aktie/en/${t}.json`, "utf8")).texts)) {
     const want = new Set(digits(L.numbers(de))), have = new Set(digits(en));
-    for (const n of want) assert.ok(have.has(n), `${t}: ${n} fehlt in „${en}“`);
-    for (const n of have) assert.ok(want.has(n), `${t}: ${n} zu viel in „${en}“`);
+    for (const n of want) assert.ok(have.has(n) || part(t, de), `${t}: ${n} fehlt in „${en}“`);
+    for (const n of have) assert.ok(want.has(n) || part(t, de), `${t}: ${n} zu viel in „${en}“`);
   }
 });
 test("LANG-6 Modul-Wörterbücher: lesbar, Platzhalter stimmen, jedes Modul der Liste hat eine Datei", () => {
