@@ -65,3 +65,20 @@ test("Ersatz ohne laufenden Kurs nur aus Reihen in der Einheit der Zeile", () =>
 test("Auslieferung: Verzeichnis entsteht im Release, liegt nicht im Repository", () => {
   assert.match(readFileSync("scripts/vu2/build-release.mjs", "utf8"), /writeVerzeichnis\(/); assert.match(readFileSync(".gitignore", "utf8"), /^markt\/data\/$/m);
 });
+
+test("US-Kurs: nur die Hauptsitzung ist live, sonst der letzte Schluss mit seiner Tagesveränderung", () => {
+  const q = { price: 390.5, at: "2027-01-04T15:00:00.000Z", bid: null, ask: null, prevClose: 389.99, prevDate: "2026-12-31" }, close = { date: "2026-12-31", value: 389.99, pct: 0.63 };
+  assert.equal(M.stockQuote(q, "REGULAR", [close]).live, true); assert.equal(M.stockQuote(q, "REGULAR", [close]).value, 390.5);
+  for (const phase of ["CLOSED", "PRE_MARKET", "AFTER_HOURS", "OVERNIGHT", "PAUSE", ""]) assert.equal(M.stockQuote(q, phase, [close]), close, phase);
+  const old = { ...q, price: 389.99, at: "2026-12-31T21:00:00.000Z" };
+  assert.equal(M.stockQuote(old, "REGULAR", [close]), close, "noch nicht gehandelt: kein 0,00 %");
+  const today = { date: "2027-01-04", value: 400, pct: 2.57 }; assert.equal(M.stockQuote(q, "AFTER_HOURS", [close, today]), today);
+  assert.equal(M.stockQuote(null, "CLOSED", [{ date: "2026-12-31", value: null }, undefined]), null);
+});
+test("Letzter beendeter Handelstag und Schluss aus dem Tagesverlauf", () => {
+  const day = (iso, phase, s) => M.closedDay(Date.parse(iso), phase, s);
+  assert.equal(day("2027-01-02T08:00:00Z", "CLOSED"), "2027-01-01"); assert.equal(day("2027-01-04T12:00:00Z", "PRE_MARKET", "2027-01-04"), "2027-01-01");
+  assert.equal(day("2027-01-04T21:05:00Z", "AFTER_HOURS", "2027-01-04"), "2027-01-04"); assert.equal(day("2027-01-05T02:00:00Z", "OVERNIGHT", "2027-01-05"), "2027-01-04");
+  const c = M.dayClose({ sessionDate: "2026-12-31", previousClose: 100, regularComplete: true, points: [["15:50", 101], ["15:55", 102]] });
+  assert.equal(c.value, 102); assert.ok(Math.abs(c.pct - 2) < 1e-9); assert.equal(c.done, true); assert.equal(M.dayClose({ points: [] }), null);
+});
