@@ -1,6 +1,6 @@
 /* =========================================================================
    VISION UNIVERSE – aktie/fenster.js
-   Ausführliche Fenster der Aktienseite (Owner 02.01.2027, „Ein Design für alles“): ein Tipp auf die Kachel Quant oder Fundamental
+   Ausführliche Fenster der Aktienseite (Owner 02.01.2027, „Ein Design für alles“): ein Tipp auf die Modulkachel
    zeigt oben die schnelle Antwort und darunter die Kapitel der Modulseite, mit Sprungleiste und aufklappbaren Zeilen.
 
    Keine eigene Rechnung und keine eigene Schwelle: Quant liest die Dienste der Modulseite (quant/api/product-services.js) und ihre
@@ -196,6 +196,134 @@
   }
   function short(n) { var M = root.VUStockSheet && root.VUStockSheet.model; return M && M.shortName ? M.shortName(n) : n; }
 
+  /* ---------------------------------------------------------- Supertrader */
+  var EVW = { SETUP: "Wartet", ENTRY_READY: "Plan fertig", ACTIVE: "Regel nimmt auf", ACTIVE_AGAIN: "Warnzeichen vorbei", WARNING: "Warnzeichen laut Methode", CLOSED: "Regel gibt ab", INVALIDATED: "Muster zerfallen" };
+  /* Protokoll wie auf der Supertrader-Seite (st-redesign.js#eventsOf, #tradeRes): jeder Zustandswechsel mit Kurs; ACTIVE nach einem
+     Warnzeichen ist die Rückkehr, keine neue Aufnahme. Ergebnis nur beim letzten CLOSED. */
+  function stEvents(doc, ST) {
+    var ev = {}, all = [];
+    Object.keys(doc && doc.strategies || {}).forEach(function (id) { var x = doc.strategies[id]; [].concat(x.open || [], x.closed || [], x.invalidated || [], x.retired || []).forEach(function (s) { all.push([id, s]); }); });
+    all.forEach(function (e) {
+      var tr = e[1].transitions || [], entered = false, inn = e[1].entry && e[1].entry.price;
+      tr.forEach(function (t, i) {
+        if (t.state === "INVALIDATED" && t.ruleId === "LC-VERSION-RETIRED") return;
+        var st = t.state === "TRIGGERED" ? "ACTIVE" : t.state === "EXIT" ? "CLOSED" : t.state;
+        if (t.state === "ACTIVE") { if (entered) st = "ACTIVE_AGAIN"; entered = true; }
+        var k = t.date + "|" + st, m = ST ? ST.name(e[0], e[0]) : e[0], x = ev[k] || (ev[k] = { date: t.date, st: st, methods: [], price: null, res: [], inn: null });
+        if (x.methods.indexOf(m) < 0) x.methods.push(m);
+        if (isNum(t.price)) x.price = t.price;
+        if (t.state === "CLOSED" && i === tr.length - 1 && isNum(inn) && inn > 0) { var out = e[1].exit && isNum(e[1].exit.price) ? e[1].exit.price : t.price; if (isNum(out)) { x.res.push(out / inn - 1); x.inn = inn; } }
+      });
+    });
+    var ord = Object.keys(EVW);
+    return { list: Object.keys(ev).map(function (k) { return ev[k]; }).sort(function (a, b) { return b.date.localeCompare(a.date) || ord.indexOf(b.st) - ord.indexOf(a.st); }), open: all.filter(function (e) { return ["ACTIVE", "WARNING", "TRIGGERED"].indexOf(e[1].state) >= 0; }) };
+  }
+  function pct(v, d) { return (v > 0 ? "+" : v < 0 ? "−" : "") + de(Math.abs(v * 100), d == null ? 1 : d) + " %"; }
+  function events(list) {
+    return list.map(function (x) {
+      return '<div class="akf-ev"><div class="akf-r"><span>' + esc(dateDe(x.date).slice(0, 6) + " · " + (EVW[x.st] || x.st)) + "<small>" + esc(x.methods.join(" und ") + (isNum(x.price) ? " · " + de(x.price, 2) + " $" : "") + (x.res.length === 1 ? " · Aufnahme " + de(x.inn, 2) + " $" : "")) + "</small></span><b>" + x.res.map(function (r) { return pct(r, 2); }).join("<br>") + "</b></div></div>";
+    }).join("");
+  }
+  function loadSupertrader(ctx) {
+    return Promise.all([ctx.getJSON("/supertrader/data/stock/" + encodeURIComponent(ctx.ticker) + ".json"), root.STNames ? true : ctx.script("/supertrader/assets/st-names.js")]).then(function (r) {
+      return root.STNames ? { sections: supertraderSections(ctx.view.modules.supertrader, r[0], root.STNames) } : null;
+    });
+  }
+  function supertraderSections(m, doc, ST) {
+    var hit = {}; m.entries.forEach(function (e) { hit[e.id] = e; });
+    var all = ST.all().slice().sort(function (a, b) { return (hit[b.id] ? 1 : 0) - (hit[a.id] ? 1 : 0); }), out = [];
+    out.push(sec("methoden", "Methoden", "Alle " + all.length + " Methoden", "Tippe auf eine Methode. Dann siehst du, wonach sie sucht.", all.map(function (x) {
+      var e = hit[x.id], think = ST.think(x.id);
+      return more(esc(x.name) + "<small>" + esc(x.style) + "</small>", e ? '<i class="akf-ok">erkannt</i>' : "nein", "<p>" + esc(x.plain) + " Nach " + esc(x.author) + ".</p>" +
+        (e ? (e.stageText ? row("Stand im Ablauf", e.stageText) : "") + row("Regeln erfüllt", String(e.met.length)) + (e.notMet.length ? row("Nicht erfüllt", String(e.notMet.length)) : "") + (e.pending.length ? row("Noch offen", String(e.pending.length)) : "") : "") +
+        (think ? think.map(function (t, i) { return row((i + 1) + ". " + t[0], "", t[1]); }).join("") : "") + '<p><a href="' + esc(ST.href(x.id)) + '">Zur Methode</a></p>');
+    }).join("") + note("Regel-Ergebnis, keine Prognose." + (m.asOf ? " Schlusskurse vom " + dateDe(m.asOf) + "." : ""))));
+    if (!doc) return out;
+    var ev = stEvents(doc, ST), names = ev.open.map(function (e) { return ST.name(e[0], e[0]); });
+    out.push(sec("depot", "Musterdepot", "Im Musterdepot?", "", "<p>" + (names.length ? "Gerade dabei, nach der Regel von: " + esc(names.join(", ")) + "." : "Kein Musterdepot hält die Aktie gerade.") + "</p>" + note("Ein Musterdepot ist ein Rechenmodell. Es zeigt, was die Regel getan hätte, nicht was du tun solltest.")));
+    if (ev.list.length) out.push(sec("protokoll", "Protokoll", "Protokoll", "Was die Regeln zuletzt getan haben", events(ev.list.slice(0, 5)) + (ev.list.length > 5 ? more("Ältere Einträge", String(ev.list.length - 5), events(ev.list.slice(5))) : "") + note("Regel-Ergebnis, keine Prognose.")));
+    return out;
+  }
+
+  /* ----------------------------------------------------------- Hedgefonds */
+  var HF = "/hedgefonds/data/";
+  function hfShard(cusip) { var s = 0; for (var i = 0; i < cusip.length; i++) s += cusip.charCodeAt(i); return s % 32; }
+  function usd(v) { var a = Math.abs(v), s = v < 0 ? "−" : ""; return s + (a >= 1e9 ? de(a / 1e9, 1) + " Mrd. $" : a >= 1e6 ? de(a / 1e6, a >= 1e8 ? 0 : 1) + " Mio. $" : de(a / 1e3, 0) + " Tsd. $"); }
+  function quarter(p) { var m = /^(\d{4})-(\d{2})/.exec(String(p || "")); return m ? "Q" + Math.ceil(+m[2] / 3) + " " + m[1] : ""; }
+  function loadHedgefonds(ctx) {
+    var T = ctx.ticker, ID = root.VUCore && root.VUCore.Identity;
+    return ctx.getJSON(HF + "stocks/index.json").then(function (x) {
+      var r = (x && x.rows || []).filter(function (q) { return q[1] === T; })[0]; if (!r) return null;
+      return Promise.all([ctx.getJSON(HF + "stocks/" + hfShard(r[0]) + ".json"), ctx.getJSON(HF + "hedgefonds.json"), ID ? ctx.getGz("/quant/data/product/ownership-signals-v1/current/" + ID.shardKey(T) + ".json.gz") : null]).then(function (q) {
+        var a = q[0] && q[0][r[0]]; if (!a || !q[1]) return null;
+        return { sections: hedgefondsSections(a, q[1], q[2] && q[2].issuers && q[2].issuers[T], ctx.getJSON(HF + "universe.json"), q[2] && q[2].asOf) };
+      });
+    });
+  }
+  function fund(f) { return f.manager || String(f.name || "").replace(/,?\s+(Inc|LLC|LLP|L\.?P|LP|Ltd|Limited|Corp)\.?$/i, ""); }
+  function hfMove(h) { return h.st === "new" ? "neu" : h.st === "sold" ? "verkauft" : isNum(h.d) ? pct(h.d / 100) : "gleich"; }
+  function hfRow(h, f, extra) { return '<div class="akf-hf"><div class="akf-r"><span>' + esc(fund(f)) + "<small>" + esc([f.manager ? f.name : f.city || f.style, extra || de(h.w, 1) + " % des Depots"].filter(Boolean).join(" · ")) + "</small></span><b>" + esc(usd(h.v)) + "<small>" + esc(hfMove(h)) + "</small></b></div></div>"; }
+  function hedgefondsSections(a, d, own, later, ownAsOf) {
+    var by = {}, out = []; (d.funds || []).forEach(function (f) { by[f.slug] = f; });
+    var stars = a.holders.filter(function (h) { return by[h.s] && by[h.s].category === "Investoren"; }).sort(function (x, y) { return y.v - x.v; });
+    if (stars.length) out.push(sec("stars", "Stars", "Star-Investoren", stars.length + " halten die Aktie, sortiert nach Wert der Position", stars.slice(0, 6).map(function (h) { return hfRow(h, by[h.s]); }).join("") + (stars.length > 6 ? more("Alle weiteren", String(stars.length - 6), stars.slice(6).map(function (h) { return hfRow(h, by[h.s]); }).join("")) : "") + note("Rechts unter dem Wert: Veränderung der Stückzahl zum Vorquartal.")));
+    out.push(sec("fonds", "Alle Fonds", "Alle Hedgefonds", "Stand der Depots: " + dateDe(d.latestPeriod), "", later.then(function (u) {
+      if (!u) return null;
+      (u.funds || []).forEach(function (f) { by[f.slug] = f; });
+      var known = function (h) { return by[h.s]; }, hs = a.holders.filter(known).sort(function (x, y) { return y.v - x.v; }), fresh = hs.filter(function (h) { return h.st === "new"; }), sold = (a.sellers || []).filter(known), part = function (l, x) { return l.slice(0, 30).map(function (h) { return hfRow(h, by[h.s], x); }).join("") + (l.length > 30 ? note("Die 30 größten von " + l.length + ".") : ""); };
+      return tiles([["Halten", de(hs.length), "von " + de(d.hedgefondsCount || 0) + " erfassten Fonds"], ["Aufgestockt", de(hs.filter(function (h) { return h.st === "new" || h.st === "added"; }).length), "davon " + fresh.length + " neu"], ["Verkleinert", de(hs.filter(function (h) { return h.st === "reduced"; }).length), "halten weiter"], ["Ganz raus", de(sold.length), "Position verkauft"]]) +
+        more("Größte Positionen", "", part(hs)) + (fresh.length ? more("Neu eingestiegen", String(fresh.length), part(fresh)) : "") + (sold.length ? more("Komplett ausgestiegen", String(sold.length), part(sold, "Wert im Vorquartal")) : "");
+    })));
+    var i = own && own.insider, n = own && own.institutions;
+    if (i) {
+      var b = i.ib90 || 0, s = i.is90 || 0;
+      out.push(sec("insider", "Insider", "Insider", "Vorstand und Aufsichtsrat, letzte 90 Tage", '<div class="akf-q w"><div class="l"><b>' + b + '</b>Käufer</div><div class="k"><b>' + s + "</b>Verkäufer</div>" + (isNum(i.nbv90) && i.nbv90 ? "<div><b>" + esc(usd(i.nbv90)) + "</b>Käufe minus Verkäufe</div>" : "") + "</div>" +
+        ((i.topBuyers || []).length ? i.topBuyers.map(function (x) { return row(x.name, usd(x.valueUsd), "gemeldet " + dateDe(x.lastFiled)); }).join("") : "") + note((i.complete === false ? "Die jüngsten Wochen sind noch nicht vollständig erfasst. " : "") + "Pflichtmeldungen (Form 4)" + (ownAsOf ? ", Stand " + dateDe(ownAsOf) : "") + ".")));
+    }
+    if (n) out.push(sec("melder", "Alle Melder", "Alle großen Anleger", "Auch Banken, Versicherer und ETF-Anbieter, " + quarter(n.period), row("Halter", de(n.fh), "Vorquartal " + de(n.fhp)) + row("Neu eingestiegen", de(n.fnew)) + row("Ausgestiegen", de(n.fexit)) + row("Aufgestockt", de(n.finc)) + row("Verkleinert", de(n.fdec)) + (n.previousHoldersLow ? note("Im Vorquartal waren wenige Melder erfasst; der Vergleich ist eingeschränkt.") : "")));
+    return out.filter(Boolean);
+  }
+
+  /* ------------------------------------------------------------ Technical */
+  var TQ = Q + "technical/", TECH = [Q + "hash.js", TQ + "feature-store.js", TQ + "pivot-engine.js", TQ + "elliott/patterns.js", TQ + "elliott/elliott-v2.js", TQ + "canonical-bars.js", TQ + "ti/context.js", TQ + "ti/chart-patterns.js", TQ + "ti/levels.js", TQ + "ti/dow-trend.js", TQ + "indicators.js", TQ + "formations.js", TQ + "candlesticks.js", TQ + "timeframe.js", TQ + "multi-timeframe.js",
+    "/core/listing-staleness.js", TQ + "ema-cluster.js", "/technical/engine/chart-explain.js", "/core/query-engine.js", TQ + "price-jumps.js", TQ + "technical-query.js", TQ + "query-text.js", "/technical/engine/templates.js", "/technical/engine/model.js"];
+  /* Dieselbe Rechnung wie die Chartseite (technical/app.js#viewChart): Formationen, Zonen, Befunde und „Chart erklären“. */
+  function loadTechnical(ctx) {
+    var T = ctx.ticker, ID = root.VUCore && root.VUCore.Identity;
+    return Promise.all([scripts(TECH, ctx.script), ctx.getGz("/quant/data/product/technical-signals-v1/by-ticker/" + encodeURIComponent(T) + ".json.gz"), ID ? ctx.getJSON("/technical/data/stock/" + ID.shardKey(T) + ".json") : null]).then(function (r) {
+      var VT = root.VUTechnical, M = root.VUTechnicalModel, inst = r[1] && r[1].instruments && r[1].instruments[T], sum = r[2] && r[2].stocks && r[2].stocks[T];
+      if (!r[0] || !VT || !M || !inst || !inst.bars || sum && sum.frozenSince) return null;
+      var b = inst.bars, bundle = inst.bundle || {}, F = bundle.featuresAtCutoff || {}, S = { dates: b.timestamps, open: b.open, high: b.high, low: b.low, close: b.close, volume: b.volume };
+      var series = VT.CanonicalBars.fromRows(b.timestamps.map(function (d, i) { return { date: d, open: b.open[i], high: b.high[i], low: b.low[i], close: b.close[i], volume: b.volume[i] }; }), { instrumentId: T, exchange: "US", currency: "USD", timeframe: "1D", priceSeriesType: "SPLIT_ADJUSTED", source: "tiingo", sourceRevision: "technical-signals-v1" });
+      var prep = VT.TIContext.prepare(series), t = series.length - 1, an = VT.Formations.analyzeAt(prep, t), c = VT.TIContext.at(prep, t), lv = VT.TILevels.supportResistance(c), c200 = (bundle.chartSeries || {}).sma200 || [], ema = null;
+      M.useCurrency("USD");
+      try { ema = VT.EmaCluster.calculate({ asOf: String(S.dates[t]).slice(0, 10), bars: S.dates.map(function (d, i) { return { date: String(d).slice(0, 10), close: S.close[i], high: S.high[i], low: S.low[i] }; }) }); } catch (e) { ema = null; }
+      var act = (an.formations || []).filter(function (f) { return f.state !== "INVALIDATED"; }).sort(function (x, y) { return String(y.detectedAt).localeCompare(String(x.detectedAt)); })[0];
+      var guide = VT.ChartExplain.explain({ close: S.close[t], sma200: F.sma200, sma200Past: t >= 21 ? c200[t - 21] : null, stage: VT.TIDowTrend.weinsteinStage(c), ema: VT.ChartExplain.emaSummary(ema), rsRank: sum && isNum(sum.rsRank) ? sum.rsRank : null,
+        support: lv.nearestSupport || null, resistance: lv.nearestResistance || null, fib: VT.ChartExplain.fibSwing(c, VT.TILevels), rsi: F.rsi14, formation: act ? { name: M.plain(act.name), sentence: null, direction: act.direction === "BULLISH" ? 1 : act.direction === "BEARISH" ? -1 : 0, confirmed: act.state === "CONFIRMED" } : null });
+      /* Der Verlauf rechnet ein Jahr nach: erst nach dem ersten Bild. */
+      var hist = new Promise(function (done) { setTimeout(function () { try { done(VT.Formations.history(prep, Math.max(0, series.length - 252), t)); } catch (e) { done([]); } }, 250); });
+      var z = function (x) { return x ? { lo: x.zoneLow, hi: x.zoneHigh } : null; };
+      return { zones: { support: z(lv.nearestSupport), resistance: z(lv.nearestResistance) }, sections: technicalSections({ M: M, close: S.close[t], asOf: S.dates[t], F: F, lv: lv, guide: guide, findings: M.findings(an, F, S.close[t]).filter(function (f) { return !(f.formation && f.formation.state === "INVALIDATED"); }), hist: hist }) };
+    });
+  }
+  function technicalSections(x) {
+    var M = x.M, out = [], R = x.lv.nearestResistance, U = x.lv.nearestSupport, zone = function (z) { return de(z.zoneLow, z.zoneHigh < 20 ? 2 : 0) + "–" + de(z.zoneHigh, z.zoneHigh < 20 ? 2 : 0) + " $"; };
+    var mark = function (d) { return ARROW[d > 0 ? "good" : d < 0 ? "bad" : "neutral"]; };
+    out.push(sec("erklaert", "Erklärt", "Der Chart, Schritt für Schritt", x.guide.steps.length + " Schritte, ohne Vorwissen", x.guide.steps.map(function (s) { return more(esc(s.n + ". " + s.title), "", "<p>" + esc(s.text) + "</p>" + (s.meaning ? "<p>" + esc(s.meaning) + "</p>" : "")); }).join("") + note(x.guide.note)));
+    out.push(sec("zonen", "Zonen", "Wo der Kurs zuletzt drehte", "Kurs " + M.price(x.close) + ", Stand " + dateDe(x.asOf), tiles([R ? ["Widerstand", zone(R), pct(R.center / x.close - 1) + " · " + R.touches + "-mal gestoppt"] : ["Widerstand", "–", "keiner über dem Kurs"], U ? ["Unterstützung", zone(U), pct(U.center / x.close - 1) + " · " + U.touches + "-mal gehalten"] : ["Unterstützung", "–", "keine unter dem Kurs"]])));
+    if (x.findings.length) out.push(sec("befunde", "Befunde", "Was die Regeln heute finden", "", x.findings.map(function (f) {
+      var d = f.formation ? f.formation.direction === "BULLISH" ? 1 : f.formation.direction === "BEARISH" ? -1 : 0 : f.tone === "positive" && f.id !== "volume" ? 1 : f.tone === "negative" ? -1 : 0, a = mark(d), q = f.formation && f.formation.rules;
+      return more('<span class="akf-m"><i class="' + a[1] + '" aria-hidden="true">' + a[0] + "</i>" + esc(f.title) + "</span>", "", "<p>" + esc(f.text) + "</p>" + (q ? "<p><b>Erkannt, wenn:</b> " + esc(q.detect) + "</p><p><b>Bestätigt, wenn:</b> " + esc(q.confirm) + "</p><p><b>Ungültig, wenn:</b> " + esc(q.invalidate) + "</p>" : ""));
+    }).join("") + note("Beschreibung nach festen Regeln, keine Prognose.")));
+    var st = { CONFIRMED: "heute aktiv", DETECTED: "heute aktiv", INVALIDATED: "heute ungültig" };
+    out.push(sec("jahr", "12 Monate", "Die letzten 12 Monate", "Jeder Befund an dem Tag, an dem er erkennbar war", "", x.hist.then(function (h) {
+      var l = h.slice().reverse(), r = function (e) { return row(M.plain(e.name), st[e.stateNow] || "nicht mehr aktiv", dateDe(e.detectedAt)); };
+      return l.length ? l.slice(0, 5).map(r).join("") + (l.length > 5 ? more("Ältere Befunde", String(l.length - 5), l.slice(5).map(r).join("")) : "") : null;
+    })));
+    return out.filter(Boolean);
+  }
+
   /* -------------------------------------------------------------- Ausgabe */
   function html(sections) {
     return { nav: '<nav class="akf-nav" aria-label="Kapitel">' + [{ id: "oben", label: "Überblick" }].concat(sections).map(function (s, i) { return '<button type="button" data-akf-to="' + s.id + '"' + (i ? "" : ' aria-current="true"') + ">" + esc(s.label) + "</button>"; }).join("") + "</nav>",
@@ -236,9 +364,10 @@
       mark(id);
     }, { passive: true });
   }
-  function load(id, ctx) { var f = id === "quant" ? loadQuant : id === "fundamental" ? loadFundamental : null; return f ? f(ctx).then(function (r) { return r && r.sections.length ? r : null; }).catch(function () { return null; }) : Promise.resolve(null); }
+  var LOAD = { quant: loadQuant, fundamental: loadFundamental, supertrader: loadSupertrader, hedgefonds: loadHedgefonds, technical: loadTechnical };
+  function load(id, ctx) { var f = LOAD[id]; return f ? f(ctx).then(function (r) { return r && r.sections.length ? r : null; }).catch(function () { return null; }) : Promise.resolve(null); }
 
-  var api = Object.freeze({ load: load, mount: mount, html: html, has: function (id) { return id === "quant" || id === "fundamental"; }, model: Object.freeze({ quantSections: quantSections, fundamentalSections: fundamentalSections, columns: columns, QUANT: QUANT, FUND: FUND }) });
+  var api = Object.freeze({ load: load, mount: mount, html: html, has: function (id) { return !!LOAD[id]; }, model: Object.freeze({ quantSections: quantSections, fundamentalSections: fundamentalSections, columns: columns, supertraderSections: supertraderSections, stEvents: stEvents, hedgefondsSections: hedgefondsSections, technicalSections: technicalSections, QUANT: QUANT, FUND: FUND, TECH: TECH }) });
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.VUAktieFenster = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);
