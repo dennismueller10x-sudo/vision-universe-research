@@ -12,7 +12,7 @@ const D = globalThis.VULangData, T = L.translator();
 T.add(D.texts);
 
 test("LANG-1 Zahlen, Geld und Datum wechseln nur die Schreibweise", () => {
-  for (const [de, en] of [["1.234,5", "1,234.5"], ["46,4 Mrd. $", "$46.4B"], ["−46,98 %", "−46.98%"], ["32,44 $", "$32.44"], ["30.12.2025", "Dec 30, 2025"], ["Dez 25", "Dec 25"], ["18 Mio. €", "€18M"], ["1.016", "1,016"]]) assert.equal(L.numbers(de), en, de);
+  for (const [de, en] of [["1.234,5", "1,234.5"], ["46,4 Mrd. $", "$46.4B"], ["−46,98 %", "−46.98%"], ["32,44 $", "$32.44"], ["30.12.2025", "Dec 30, 2025"], ["Dez 25", "Dec 25"], ["18 Mio. €", "€18M"],["05.01.90", "Jan 5, 1990"], ["1.016", "1,016"]]) assert.equal(L.numbers(de), en, de);
 });
 test("LANG-2 Muster, Aufzählungen und Sätze", () => {
   assert.equal(T.say("1 Jahr · seit 30.12.2025"), "1 year · since Dec 30, 2025");
@@ -24,6 +24,11 @@ test("LANG-3 Unbekanntes bleibt deutsch und wird gemeldet, nie halb übersetzt",
   const s = "Zum Kurs von morgen gibt es keinen Eintrag";
   assert.equal(T.say(s), null);
   assert.ok(T.missing().includes(s));
+});
+test("LANG-3b Ein Muster lässt keinen deutschen Rest stehen", () => {
+  const t = L.translator(); t.add({ "{x} und {x}": "{x} and {x}", "Wächst": "Growing", "verdient dabei gut": "earning well" });
+  assert.equal(t.say("Wächst und verdient dabei Geld"), null);
+  assert.equal(t.say("Wächst und verdient dabei gut"), "Growing and earning well");
 });
 test("LANG-4 Platzhalter stimmen überein", () => {
   for (const [k, v] of Object.entries(D.texts)) {

@@ -27,7 +27,7 @@
     num: new RegExp("(^|[^\\d.,\\p{L}])(" + N + ")(?![\\d]|[.,]\\d)", "gu")
   };
   function n(s) { return s.replace(/[.,]/g, function (c) { return c === "." ? "," : "."; }); }
-  function year(y) { return y.length === 2 ? "20" + y : y; }
+  function year(y) { return y.length === 2 ? (y > "49" ? "19" : "20") + y : y; }
   /** Schreibweise von Zahlen, Geld und Datum; ändert keinen Wert. */
   function numbers(s) {
     var keep = [];
@@ -48,9 +48,14 @@
   /** Übersetzer aus einem oder mehreren Wörterbüchern. say(text) liefert Englisch oder null, wenn etwas fehlt. */
   function translator() {
     var exact = Object.create(null), low = Object.create(null), rules = [], cache = new Map(), miss = new Set(), loose = new Set();
+    /* Kleingeschriebene Wörter, die nur in deutschen Schlüsseln vorkommen: bleibt eines davon übrig, ist der Text nicht übersetzt. */
+    var de = new Set(), en = new Set(), WORD = /(?<![\p{L}\d.\-])\p{Ll}{3,}(?![\p{L}\d])/gu;
+    function german(t) { return GERMAN.test(t) || (t.match(WORD) || []).some(function (w) { return de.has(w) && !en.has(w); }); }
     function add(dict) {
       Object.keys(dict).forEach(function (k) {
         var key = norm(k);
+        (key.match(WORD) || []).forEach(function (w) { de.add(w); });
+        (dict[k].match(WORD) || []).forEach(function (w) { en.add(w); });
         if (key.indexOf("{x}") < 0) { exact[key] = dict[k]; low[key.toLowerCase()] = dict[k]; return; }
         var lit = key.split("{x}");
         rules.push({ head: lit[0], re: new RegExp("^" + lit.map(function (p) { return p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }).join("(.+?)") + "$"), lit: lit.filter(function (p) { return p.trim(); }), to: dict[k], w: lit.join("").length });
@@ -66,7 +71,7 @@
       var r = look(t, d + 1);
       if (r != null) return r;
       r = numbers(t);
-      return GERMAN.test(r) ? null : r;
+      return german(r) ? null : r;
     }
     function join(list, sep, d) { var out = []; for (var i = 0; i < list.length; i++) { var r = part(list[i], d); if (r == null) return null; out.push(r); } return out.join(sep); }
     function look(s, d) {
@@ -101,7 +106,7 @@
       if (!s) return null;
       if (cache.has(s)) return cache.get(s);
       var r = look(s, 0);
-      if (r == null) { r = numbers(s); loose.add(s); if (GERMAN.test(r)) { miss.add(s); r = null; } }
+      if (r == null) { r = numbers(s); loose.add(s); if (german(r)) { miss.add(s); r = null; } }
       cache.set(s, r);
       return r;
     }
