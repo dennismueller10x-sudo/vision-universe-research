@@ -45,6 +45,13 @@ not a registry mapping. A reviewed one lives in `quant/config/sec-issuer-extensi
 ranked below every generic concept of its metric, admitted only with a value-equal overlap against a generic concept, and
 read from pinned instance documents (SHA-256). See `docs/archiv/SEC_ISSUER_EXTENSIONS.md`.
 
+**Revenue (1.21.0, 2027-01-02).** Two refutations, both only with evidence from the same filing. (1) *Scale slip:* when one
+cell carries the same amount twice, a factor of 1,000 or 1,000,000 apart, and gross profit + cost of revenue confirm one of
+them, the other is rejected (`SCALE_ERROR`); nothing is rescaled. (2) *Gross revenue:* `not_total` in
+`quant/config/sec-issuer-extensions.json` names issuers whose `us-gaap:Revenues` is proven to include intercompany revenue
+(Republic Services, Hasbro); for them the larger `Revenues` does not replace the income-statement figure. Before/after over
+5,131 issuers: exactly four change (RSG, HAS, PLXS, TYGO).
+
 **There is no company-specific branch anywhere in `scripts/quant/sec/`.** CI
 enforces this: `sec-fundamentals-ci.yml` fails the build if a validation
 company's ticker, name or CIK appears in the pipeline source.

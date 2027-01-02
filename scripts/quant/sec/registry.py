@@ -227,6 +227,7 @@ class MetricRegistry:
         # Firmeneigene Konzepte (quant/config/sec-issuer-extensions.json): je CIK,
         # nie generisch. Siehe attach_issuer_rules.
         self._by_issuer_concept = {}
+        self._issuer_not_total = {}
         self.issuer_extensions_version = None
 
     @classmethod
@@ -269,8 +270,22 @@ class MetricRegistry:
                 raise RegistryError(f"issuer extension {ext['id']}: unit {ext['unit']} not allowed for {ext['metric']}")
             key = (str(ext["cik"]).zfill(10), ext["taxonomy"], ext["concept"])
             self._by_issuer_concept.setdefault(key, []).append((ext["metric"], int(ext["priority"])))
+        for rule in config.get("not_total") or []:
+            definition = self.get(rule["metric"])
+            qualified = f"{rule['taxonomy']}:{rule['concept']}"
+            if definition is None or qualified not in definition.total_concepts:
+                raise RegistryError(f"issuer rule {rule['id']}: {qualified} is no total concept of {rule['metric']}")
+            self._issuer_not_total.setdefault((str(rule["cik"]).zfill(10), rule["metric"]), set()).add(qualified)
         self.issuer_extensions_version = config.get("version")
         return self
+
+    def total_concepts_for(self, metric_name, cik=None):
+        """The metric's total concepts, without those a reviewed issuer rule refutes for this CIK."""
+        definition = self.get(metric_name)
+        totals = definition.total_concepts if definition is not None else frozenset()
+        if not totals or cik is None:
+            return totals
+        return totals - self._issuer_not_total.get((str(cik).zfill(10), metric_name), set())
 
     def excluded_for(self, metric_name, taxonomy, concept, industry_id):
         """True when the concept does not mean the metric for this industry."""
