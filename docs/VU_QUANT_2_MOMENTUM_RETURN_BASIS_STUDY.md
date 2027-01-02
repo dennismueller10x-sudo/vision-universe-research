@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| Stand der Messung | 2027-01-02T00:13:52.000Z |
+| Stand der Messung | 2027-01-02T06:47:45.000Z |
 | Bestand | `CANONICAL_HISTORY` |
 | Studienlogik | `1.0.0` · Reihen `vu-return-series-1.0.0` · Vergleich `vu-return-basis-comparison-1.0.0` |
 | Entscheidung | **PENDING_METHOD_DECISION** |
@@ -95,8 +95,8 @@ Diese Frage stand im Return-Semantics-Vertrag als `UNKNOWN_UNTIL_MEASURED`. Sie 
 | | |
 |---|---|
 | Artefakt | `quant/data/product/factor-evidence-v1` |
-| Einträge | 5.649 |
-| Preisbasis | `close` 5.649 |
+| Einträge | 5.675 |
+| Preisbasis | `close` 5.675 |
 | gemessene Quant-V2-Momentumbasis | **MIXED_OR_UNCONFIRMED** |
 
 **Befund: Methodiktext und Rechnung sagen nicht dasselbe.**
@@ -193,20 +193,20 @@ Klassifikation: **SIC_DIVISION**, aus `quant/data/product/factor-evidence-v1 (pe
 
 | Sektor | Titel | Δ Rendite (Median) | Δ Rang (Median) | Δ Perzentil (Median) | Δ Perzentil (P95) |
 |---|---:|---:|---:|---:|---:|
-| (unclassified) | 467 | 5,92 % | -155 | 2,91 | 8,88 |
+| (unclassified) | 459 | 5,95 % | -156 | 2,93 | 8,89 |
 | REITs | 183 | 4,81 % | -83 | 1,56 | 7,40 |
 | Utilities | 139 | 2,86 % | -12 | 0,23 | 4,13 |
 | Energy | 146 | 2,06 % | 1 | -0,02 | 6,61 |
 | Consumer Staples | 110 | 0,74 % | 3 | -0,06 | 3,60 |
 | Financials | 862 | 1,46 % | 13 | -0,23 | 3,92 |
 | Real Estate | 65 | 0,00 % | 14 | -0,26 | 9,81 |
-| Communication | 124 | 0,00 % | 19 | -0,36 | 4,03 |
-| Health Care | 904 | 0,00 % | 24 | -0,45 | 3,62 |
+| Communication | 125 | 0,00 % | 18 | -0,34 | 4,03 |
+| Health Care | 908 | 0,00 % | 24 | -0,45 | 3,61 |
 | Consumer Discretionary | 421 | 0,00 % | 24 | -0,45 | 3,58 |
-| Technology | 702 | 0,00 % | 27 | -0,51 | 3,60 |
+| Technology | 703 | 0,00 % | 27 | -0,51 | 3,60 |
+| (other) | 489 | 0,00 % | 27 | -0,51 | 3,71 |
 | Materials | 294 | 0,00 % | 28 | -0,52 | 3,59 |
-| (other) | 488 | 0,00 % | 28 | -0,52 | 3,71 |
-| Industrials | 429 | 0,06 % | 31 | -0,58 | 3,89 |
+| Industrials | 430 | 0,03 % | 31 | -0,57 | 3,88 |
 
 > Einteilung `AUDIT_LOCAL_SIC_RANGES`. Gilt nur fuer diese Studie und ist keine Produkttaxonomie. Die Bereiche stehen hier, damit jede Zuordnung nachrechenbar ist. Die SIC-Bereiche: Energy 1200–1399/2900–2999/4600–4619 · Utilities 4900–4991 · REITs 6798 · Financials 6000–6499/6700–6797/6799 · Real Estate 6500–6599 · Health Care 2833–2836/3826/3841–3851/8000–8099 · Technology 3570–3579/3600–3699/7370–7379 · Communication 2700–2799/4800–4899/7800–7841 · Materials 1000–1099/1400–1499/2600–2699/2800–2824/2840–2899/3200–3399 · Consumer Staples 2000–2199/2825–2832/5400–5499/5912 · Consumer Discretionary 2200–2399/3700–3799/5200–5399/5500–5911/5913–5999/7000–7099/7900–7999 · Industrials 1500–1799/3400–3569/3580–3599/3710–3728/4000–4599/4620–4799/8700–8748.
 
@@ -214,14 +214,14 @@ Klassifikation: **SIC_DIVISION**, aus `quant/data/product/factor-evidence-v1 (pe
 
 | Sektor | Titel | Δ Rendite (Median) | Δ Rang (Median) | Δ Perzentil (Median) | Δ Perzentil (P95) |
 |---|---:|---:|---:|---:|---:|
-| (unclassified) | 467 | 5,92 % | -155 | 2,91 | 8,88 |
-| E · Transportation, Communications, Electric, Gas, And Sanitary Services | 382 | 1,31 % | 4 | -0,08 | 4,42 |
+| (unclassified) | 459 | 5,95 % | -156 | 2,93 | 8,89 |
+| E · Transportation, Communications, Electric, Gas, And Sanitary Services | 384 | 1,28 % | 4 | -0,08 | 4,41 |
 | H · Finance, Insurance, And Real Estate | 1.110 | 1,90 % | 6 | -0,10 | 5,41 |
 | F · Wholesale Trade | 100 | 0,00 % | 19 | -0,35 | 3,22 |
 | B · Mining | 240 | 0,00 % | 20 | -0,38 | 3,99 |
 | G · Retail Trade | 215 | 0,00 % | 22 | -0,41 | 3,64 |
-| D · Manufacturing | 1.881 | 0,00 % | 24 | -0,45 | 3,60 |
-| I · Services | 863 | 0,00 % | 27 | -0,51 | 3,62 |
+| D · Manufacturing | 1.885 | 0,00 % | 24 | -0,45 | 3,60 |
+| I · Services | 865 | 0,00 % | 27 | -0,51 | 3,62 |
 | A · Agriculture, Forestry, And Fishing | 17 | 0,00 % | 38 | -0,71 | 3,56 |
 | C · Construction | 59 | 0,00 % | 60 | -1,13 | 3,88 |
 
@@ -236,18 +236,18 @@ Die Momentumnote wird auf beiden Basen aus denselben sechs Komponenten und dense
 | Grundlage | `EVIDENCE_AT_OR_BEFORE_CUTOFF` |
 | veröffentlichtes Evidence vom | 2026-12-31 (0 Tage nach dem Stichtag) |
 | ausgeschlossen, weil Fundamentaldaten erst nach dem Stichtag öffentlich | 0 |
-| ρ Simulation (Gesamtrendite) zur veröffentlichten Note | 0,9465 |
-| ρ Simulation (Kursrendite) zur veröffentlichten Note | 0,9581 |
-| bewertete Titel: veröffentlicht / Kurs / gesamt | 4.715 / 5.334 / 5.334 |
+| ρ Simulation (Gesamtrendite) zur veröffentlichten Note | 0,9466 |
+| ρ Simulation (Kursrendite) zur veröffentlichten Note | 0,9582 |
+| bewertete Titel: veröffentlicht / Kurs / gesamt | 4.725 / 5.334 / 5.334 |
 
 **Die Momentumnote selbst, Kurs gegen gesamt:** ρ 0,9893 · Median 50 Ränge · P95 279 · Maximum 5.016 · 295 Titel bewegen sich um mindestens 5 Perzentilpunkte, 60 um mindestens 10.
 
 | Strategie | Treffer auf Kursrendite | auf Gesamtrendite | fallen heraus | kommen hinzu | Wechselanteil |
 |---|---:|---:|---:|---:|---:|
-| Momentum Leader (`momentum-leader`) | 391 | 386 | 11 | 6 | 4,4 % |
+| Momentum Leader (`momentum-leader`) | 392 | 387 | 11 | 6 | 4,3 % |
 | Quality Momentum (`quality-momentum`) | 42 | 36 | 6 | 0 | 14,3 % |
 | Future Leader (`future-leader`) | 22 | 21 | 1 | 0 | 4,6 % |
-| Value Momentum (`value-momentum`) | 186 | 184 | 8 | 6 | 7,5 % |
+| Value Momentum (`value-momentum`) | 188 | 185 | 9 | 6 | 8,0 % |
 
 Keine Produktionsstrategie wurde dabei überschrieben. Die Simulation läuft neben der Produktion.
 
