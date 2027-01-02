@@ -407,7 +407,7 @@
       el("p", { class: "dx-puls-schlagzeile", text: p.headline && p.headline.text ? p.headline.text : "Gerade keine belastbare Einordnung." }),
       el("div", { class: "dx-puls-raster" }, kacheln),
       el("details", { class: "dx-puls-details" }, [el("summary", { text: "Unter der Oberfläche: Messwerte und Methodik" })].concat(tiefe).concat([
-        el("p", { class: "dx-puls-methodik", text: "Makro-Umfeld (Inflation, Wachstum, Arbeitsmarkt): noch nicht zertifiziert und deshalb nicht Teil dieser Einordnung. " +
+        el("p", { class: "dx-puls-methodik", text: "Makro-Umfeld (Inflation, Wachstum, Arbeitsmarkt): noch nicht ausreichend geprüft und deshalb nicht Teil dieser Einordnung. " +
           "Sektoren: noch keine belastbare Sektorzuordnung im Datenkern." })
       ])),
       el("p", { class: "dx-maerkte-unter", text: "Stand " + (standText(p.generatedAt) || "unbekannt") +

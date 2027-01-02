@@ -637,7 +637,7 @@
         return [li.length ? el("ul", { class: "cb-list" }, li) : el("p", { class: "cb-small", text: "Keine materiell andere Lesart." }),
           el("p", { class: "cb-small cb-dim", text: "Hauptlesart = derzeit bevorzugte Interpretation, nicht „die richtige Zählung“." })];
       }),
-      ewChapter(3, ewIcon(EW_IC.bars), "Was früher in ähnlichen Lagen geschah", "Forschung, nicht zertifiziert", function () { return [o.evidence, o.replay]; })
+      ewChapter(3, ewIcon(EW_IC.bars), "Was früher in ähnlichen Lagen geschah", "Rückrechnung, keine Prognose", function () { return [o.evidence, o.replay]; })
     ]));
     host.append(o.proOpen, o.proHost);
   }

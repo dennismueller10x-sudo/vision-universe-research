@@ -293,7 +293,7 @@
     return '<span class="st-k-seg" role="img" aria-label="' + esc((label ? label + ': ' : '') + parts.map(function (p) { return n0(p[0]) + ' ' + p[1]; }).join(', ')) + '">' + list.map(function (p) { return '<i class="' + esc(p[2] || 'k') + '" style="flex:' + p[0] + '"></i>'; }).join('') + '</span>';
   }
   function segLegend(parts) { return '<span class="st-k-segl">' + parts.map(function (p) { return '<span><i class="' + esc(p[2] || 'k') + '"></i><b class="vu-num">' + n0(p[0]) + '</b> ' + esc(p[1]) + '</span>'; }).join('') + '</span>'; }
-  function forschTag() { return '<span class="st-x-tag st-x-tag--ink">Forschung, nicht zertifiziert</span>'; }
+  function forschTag(t) { return '<span class="st-x-tag st-x-tag--ink">' + (t || 'Rückrechnung, keine Prognose') + '</span>'; }
   var LEGAL_LINE = 'Rechenmodell nach öffentlich beschriebenen Regeln. Keine Anlageberatung, kein Rat zum Kauf oder Verkauf, kein Kursziel.';
   /* Zonenleiste: drei Punkte auf einer Linie (Ungültig-Marke, Kurs/Aufnahme, Zone/Schluss), mit Beschriftung darunter. */
   function zoneBar(pts, o) {
@@ -425,9 +425,9 @@
       (s.direction === 'SHORT_RESEARCH_ONLY' ? '<div class="stp-mt8">' + U.verdict('none', 'Nur Forschung') + '</div>' : '') +
       '<div class="stp-fl stp-g8 stp-mt16"><a class="stp-btn stp-f1" href="' + esc(sfHref) + '">' + esc(n0(s.counts.published) + (s.counts.published === 1 ? ' Aktie zeigen' : ' Aktien zeigen')) + '</a>' +
       (ST_ALERTS_UI ? bellHtml('method', s.strategyId, cn(s), 'stp-bell--w') + '</div><p class="stp-xs stp-mut stp-c stp-bell-note" role="status" aria-live="polite" hidden></p>' +
-        '<p class="stp-xs stp-mut stp-mt8 stp-c">Forschung, nicht zertifiziert. Ein Vorteil ist nicht belegt.' + (own !== sfHref ? ' <a class="stp-lk" href="' + esc(own) + '">Methode öffnen</a>' : '') + '</p></div>'
+        '<p class="stp-xs stp-mut stp-mt8 stp-c">Regel-Ergebnis, keine Prognose. Ein Vorteil ist nicht belegt.' + (own !== sfHref ? ' <a class="stp-lk" href="' + esc(own) + '">Methode öffnen</a>' : '') + '</p></div>'
         : (own !== sfHref ? '<a class="stp-btn stp-btn--ol" href="' + esc(own) + '">Methode öffnen</a>' : '') + '</div>' +
-        '<p class="stp-xs stp-mut stp-mt8 stp-c">Forschung, nicht zertifiziert. Ein Vorteil ist nicht belegt.</p></div>'), 'st-k-method');
+        '<p class="stp-xs stp-mut stp-mt8 stp-c">Regel-Ergebnis, keine Prognose. Ein Vorteil ist nicht belegt.</p></div>'), 'st-k-method');
     bindBells(document.getElementById('st-k-method'));
   }
   /* Trader-Kachel (Prototyp trader(): 164 px, Monogramm 64 px, Zahl 38 px). */
@@ -550,7 +550,7 @@
         '<a class="stp-btn stp-mt16" href="/supertrader/treffer/">Alle Treffer zeigen</a></div>', 'st-k-dep');
     });
     /* Wie belastbar? (Prototyp: Zahl 40 px, Balken 18 px, Zeile darunter, ein Satz). */
-    forHost.innerHTML = stpSh('Wie belastbar?', { id: 'stp-for', right: 'Forschung, nicht zertifiziert' }) +
+    forHost.innerHTML = stpSh('Wie belastbar?', { id: 'stp-for', right: 'Rückrechnung, keine Prognose' }) +
       '<div class="stp-px"><a class="stp-tile stp-tap stp-bel" href="/supertrader/forschung/"><span data-bt><b class="stp-num" style="font-size:28.5px">…</b></span><span class="stp-sm stp-sec stp-mt8 stp-blk">Supertrader zeigt, wie Profis denken und wo ihre Regeln heute greifen. Ein Renditeversprechen ist es nicht.</span></a></div>';
     /* Weitere Blöcke der bisherigen Startseite im selben Design; danach „Weiter“ und „Daten & Hinweise“ wie im Prototyp. */
     navHost.innerHTML = stpSh('Eigene Strategie') +
@@ -905,7 +905,7 @@
       '<div class="st-x-chips st-k-chips st-r-chips" role="group" aria-label="Methode" data-methods></div>' +
       '<div class="st-x-flowbox st-k-flowbox"></div>' +
       '<div class="st-k-sh st-r-asof"><h2 data-count></h2><span>Schluss ' + dShort(sig.asOf) + '</span></div><p class="vu-xs vu-mu st-x-legend"><span class="st-x-dot"></span> Ungültig-Marke · <span class="st-x-dot st-x-dot--z"></span> Aufnahme · <span class="st-x-dot st-x-dot--me"></span> Schluss</p>' +
-      '<div class="st-k-meta">' + forschTag() + '<span class="vu-xs vu-mu" data-sort></span></div>' +
+      '<div class="st-k-meta">' + forschTag('Regel-Ergebnis, keine Prognose') + '<span class="vu-xs vu-mu" data-sort></span></div>' +
       '<div class="st-k-list st-k-cols" data-list></div><button type="button" class="vu-btn vu-btn--line vu-btn--block st-r-more st-x-gap12">Weitere 25 laden</button>' +
       U.next({ title: 'Forschung', sub: 'Wie belastbar ist welche Methode?', href: '/supertrader/forschung/' }));
     var stepsH = main.querySelector('[data-steps]'), chips = main.querySelector('[data-methods]'), flow = main.querySelector('.st-x-flowbox'), list = main.querySelector('[data-list]'), more = main.querySelector('.st-r-more'), count = main.querySelector('[data-count]'), sortL = main.querySelector('[data-sort]'), legendEl = main.querySelector('.st-x-legend');
@@ -1180,7 +1180,7 @@
     var checks = methodChecks(v, sum.ruleLabels);
     return sh(name) + '<div class="st-k2-mcard"><div class="st-k2-mh"><div><b>' + esc(PATTERN_TXT[v.pattern] || (strat && strat.recognises) || name) + '</b><span>' + esc(sub) + '</span></div><span class="st-k2-tag">Forschung</span></div>' +
       checks.map(function (c) { return '<div class="st-k2-chk' + (c[0] ? ' is-ok' : '') + '">' + checkDot(c[0]) + '<span>' + esc(c[1]) + '</span></div>'; }).join('') +
-      '<p class="st-k2-mf">' + esc((st ? 'Stand im Ablauf: ' + st.name + '. ' : '') + (v.plan ? '' : 'Kein fertiger Plan, ') + 'Forschung, nicht zertifiziert.') + '</p></div>';
+      '<p class="st-k2-mf">' + esc((st ? 'Stand im Ablauf: ' + st.name + '. ' : '') + (v.plan ? '' : 'Kein fertiger Plan, ') + 'Regel-Ergebnis, keine Prognose.') + '</p></div>';
   }
 
   /* ============================================================ ST08 Aktie, Perspektive „Methoden“ */

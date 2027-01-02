@@ -108,7 +108,7 @@ test('runPush: Stufen-Meldungen mit erstem Blick, eine einzelne Meldung woertlic
   assert.equal(events.length, ev.length, 'Watchlist-Ereignisse fehlen, Stufen-Meldungen gehen trotzdem raus');
   assert.ok(events.every(e => e.occurredAt === '2026-11-15T22:10:00.000Z'));
   assert.deepEqual(Object.keys(events[0]).sort(), ['eventId', 'kind', 'occurredAt', 'stage', 'strategyId', 'subtype', 'ticker', 'type'], 'nur Zuordnung, kein Text an die Datenbank');
-  assert.deepEqual(sent[0], ['device-a', 1, {title: TITLE, body: 'NVIDIA: Regel erfüllt laut Methode Minervini · VCP (Stand 14.11.) · Forschung, nicht zertifiziert'}]);
+  assert.deepEqual(sent[0], ['device-a', 1, {title: TITLE, body: 'NVIDIA: Regel erfüllt laut Methode Minervini · VCP (Stand 14.11.) · Regel-Ergebnis, keine Prognose'}]);
   assert.deepEqual(sent[1][2], digestMessage(4, true));
   assert.equal(sent[2][2], null, 'nur Watchlist-Ereignisse: bisherige Tagesuebersicht');
 

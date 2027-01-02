@@ -83,7 +83,7 @@
       "Jeden Monat wurde neu sortiert, jede Gruppe einen Monat gehalten, jede Aktie mit gleichem Gewicht. " +
       "Die Säulen zeigen, was jede Gruppe so von " + b.from + " bis " + b.to + " pro Jahr gebracht hätte, " + b.costs + ". Die gestrichelte Linie ist der " + b.benchmarkLabel + " im selben Zeitraum (" + pct(b.benchmark) + "). " +
       "Die Zahl gilt für die ganze Gruppe aus mehreren hundert Aktien, nicht für eine einzelne Aktie, und nicht für Kaufen und Liegenlassen. " + b.universe + " " +
-      "Rückrechnung, Forschung, nicht zertifiziert. Vergangenheit, keine Prognose und keine Anlageempfehlung.";
+      "Rückrechnung, keine Prognose und keine Anlageempfehlung.";
   }
   function chart(b, label) {
     var U = global.VUUI, H = 200, max = Math.max.apply(null, b.bands.concat([b.benchmark, 0.01])) * 1.08;
@@ -98,7 +98,7 @@
       '<p class="kr-sub">' + esc(b.from + " bis " + b.to + " · " + b.costs + " · jeden Monat neu sortiert") + "</p>" +
       '<div class="kr-cols" role="img" aria-label="' + esc("Rendite pro Jahr je Fünftel nach " + label + ": " + b.bands.map(function (v, i) { return BAND_LABELS[i] + " " + pct(v); }).join(", ") + "; " + b.benchmarkLabel + " " + pct(b.benchmark)) + '">' + cols + line + "</div>" +
       '<div class="kr-x">' + BAND_LABELS.map(function (l) { return "<span>" + l + "</span>"; }).join("") + '</div><p class="kr-xl">Rang nach ' + esc(label) + " · links die höchsten</p>" +
-      '<p class="kr-note">Rückrechnung, Forschung, nicht zertifiziert. Keine Prognose.</p></div>' +
+      '<p class="kr-note">Rückrechnung, keine Prognose.</p></div>' +
       '<details class="vu-more kr-about"><summary>Über dieses Schaubild</summary><div class="vu-more-body"><p>' + esc(bandsExplain(b, label)) + "</p></div></details>");
     if (q) U.bindHelp(box);
     return box;

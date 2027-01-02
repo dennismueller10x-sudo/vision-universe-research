@@ -91,7 +91,7 @@ test("Entscheidung 8: Lernen ist ein Ort; #/akademie und #/assistent leiten weit
 
 test("TX04 / Entscheidung 11: Muster mit Bild, Zahl und Richtung; „Hilft das Muster?“ mit Urteil und Etikett Forschung", () => {
   const muster = app.slice(app.indexOf("  function musterTab(slot) {"), app.indexOf("  function indicatorTab(slot, familie) {"));
-  for (const s of ["Heute im Markt", "Hilft das Muster?", "Forschung, nicht zertifiziert", "\"Belegt\"", "\"Kein Vorteil\"", "\"Gegen die Lesart\"", "mgCell("]) assert.ok(muster.includes(s), s);
+  for (const s of ["Heute im Markt", "Hilft das Muster?", "Rückrechnung, keine Prognose", "\"Belegt\"", "\"Kein Vorteil\"", "\"Gegen die Lesart\"", "mgCell("]) assert.ok(muster.includes(s), s);
   assert.match(app, /Was die Formen<br>im Chart bedeuten/);
 });
 

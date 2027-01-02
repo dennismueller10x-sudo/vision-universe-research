@@ -105,7 +105,7 @@ test("SL12 · Meine Strategien: Stand, Änderungen, Fälligkeit, neuer Stand", (
 });
 test("SL13 · Backtest-Ansicht: Kennzeichnung, Pflichtangaben und Paket; die Seite wirbt ohne Zugang nicht mit Renditen", async () => {
   const b = B.build(raw(), opt), p = await P.unpack({ schemaVersion: "strategy-lab-package-1.0.0", gzip: gzipSync(L.encode(b.head, b.cols)).toString("base64") }), html = P.backtest(p, P.clean({ weights: { momentum: 5 }, n: 20, every: 1, universe: 500 }), 3);
-  assert.match(html, /Forschung, nicht zertifiziert/); assert.match(html, /Ehrlichkeits-Check/); assert.match(html, /Kennzahlen für Profis/); assert.match(html, /Trennt die Regel/); assert.match(html, /Auch der Termin zählt/); assert.match(html, /nur an diesen Terminen gemessen/); assert.match(html, /3 in dieser Sitzung/); assert.match(html, /Interne Ansicht/); assert.doesNotMatch(html, /undefined|NaN/);
+  assert.match(html, /Rückrechnung, keine Prognose/); assert.match(html, /Ehrlichkeits-Check/); assert.match(html, /Kennzahlen für Profis/); assert.match(html, /Trennt die Regel/); assert.match(html, /Auch der Termin zählt/); assert.match(html, /nur an diesen Terminen gemessen/); assert.match(html, /3 in dieser Sitzung/); assert.match(html, /Interne Ansicht/); assert.doesNotMatch(html, /undefined|NaN/);
   assert.doesNotMatch(readFileSync(new URL("../labor/index.html", import.meta.url), "utf8"), /Backtest|Rendite/);
 });
 
@@ -192,4 +192,20 @@ test("SL25 · Depot-Röntgen: Eingabe, Anteile, Abdeckung und Klumpen von Hand",
   near(x.covered, 0.8); assert.deepEqual(x.missing, ["ZZZ"]); near(x.factors.find(f => f.id === "momentum").value, (50 * 90 + 30 * 10) / 80); near(x.effective, 1 / (0.25 + 0.09 + 0.04)); assert.deepEqual(x.sectors[0][0], "Technik"); near(x.sectors[0][1], 50 / 80);
   assert.equal(x.factors.find(f => f.id === "dividend").value, null, "unter der Hälfte belegt");
   const html = P.xrayView(neu, P.parse("A 50, C 30, <IMG 20")); assert.doesNotMatch(html, /<IMG|undefined|NaN|[Kk]aufen|[Ee]mpfehlung/); assert.match(html, /bewertet sie nicht/); assert.match(P.xrayView(neu, P.parse("ZZZ")), /Keine dieser Aktien/); assert.match(P.xrayView(neu, []), /Keine Aktie erkannt/);
+});
+test("SL26 · Branchenvergleich: dieselben vier Regeln wie die Vorlagen der Seite, vorab festgelegt", () => {
+  assert.deepEqual(Object.values(B.SECTOR_RULES), P.PRESETS.map(p => p[1]));
+  const out = B.sectorCheck(done(B.build(raw(), opt)));
+  assert.equal(out.length, 4); assert.deepEqual(Object.keys(out[0]), ["regel", "ohne", "neutral", "grenze25", "neutralUndGrenze"]); assert.ok(Number.isFinite(out[0].neutral.cagr));
+});
+test("SL27 · Herkunft der Rendite: Teile ergeben genau den Abstand, Vorzeichen von Hand, Voreinstellung 25 % je Branche", () => {
+  const names = [["A", 0], ["B", 0], ["C", 0], ["D", 0]], flat = Array.from({ length: 12 }, () => ({ bench: 0.01, rows: [[0, 0.04, 4, 90, null, 6], [1, 0.02, 4, 10, null, 6], [2, 0, 4, 20, null, 11], [3, 0, 4, 30, null, 11]] }));
+  const a = L.attribute(L.run(hand(flat, names), { ...cfg, detail: true })); // A allein: alle 1,5 %, Technik 3 %, A 4 %
+  const total = x => Object.values(x.parts).reduce((s, v) => s + v, 0); near(total(a), a.excess, 1e-9); near(a.parts.pool / a.parts.sectors, 0.5 / 1.5, 1e-6); near(a.parts.stocks / a.parts.sectors, 1 / 1.5, 1e-6); near(a.parts.costs, 0);
+  assert.equal(a.titles.count, 1); near(a.titles.gross, 1.04 ** 12 - 1, 1e-9); near(a.titles.withoutTop, 0, 1e-9); near(a.sectors.find(s => s.sector === 11).base, 0.5); near(a.sectors.find(s => s.sector === 6).weight, 1);
+  let z = 7; const rnd = () => (z = z * 16807 % 2147483647) / 2147483647, wild = Array.from({ length: 30 }, () => ({ bench: rnd() * 0.1 - 0.045, rows: names.map((_, i) => [i, rnd() * 0.3 - 0.14, 20, Math.floor(rnd() * 100), null, [6, 6, 11, 4][i], 100 + i, 0.3]).filter(r => r[0] !== 3 || rnd() > 0.4) }));
+  for (const o of [{}, { n: 2, every: 3, weighting: "size" }, { n: 3, every: 6, maxSector: 40 }]) { const r = L.run(hand(wild, names), { ...cfg, ...o, costs: true, detail: true }), b = L.attribute(r), s = L.summarize(r); near(b.excess, s.portfolio.cagr - s.benchmark.cagr, 1e-9); near(total(b), b.excess, 1e-9); assert.ok(b.parts.costs < 0); near(b.sectors.reduce((x, q) => x + q.allocation, 0), b.parts.sectors, 1e-9); }
+  assert.equal(L.attribute(L.run(hand(flat, names), cfg)), null, "nur auf Anforderung");
+  assert.equal(P.clean({ weights: { momentum: 1 } }).maxSector, 0, "gespeicherte Regeln bleiben, wie sie waren");
+  const p = done(B.build(raw(), opt)), html = P.backtest(p, P.clean({ weights: { momentum: 5 }, universe: 1000, n: 20, maxSector: 25 }), 1); assert.match(html, /Woher kam die Rendite/); assert.match(html, /Branche für Branche/); assert.doesNotMatch(html, /undefined|NaN/);
 });

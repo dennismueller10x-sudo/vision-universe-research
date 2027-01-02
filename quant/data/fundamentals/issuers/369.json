@@ -1,6 +1,6 @@
 {
   "shard": "369",
-  "count": 2,
+  "count": 3,
   "issuers": [
     {
       "cik": "0001628369",
@@ -314,6 +314,161 @@
       },
       "sourceDigest": "2429efc10aba22b764bce156448462fe5eddcf8cb6d9a72995f23fee5e52a078",
       "issuerId": "iss_cik_0001633369"
+    },
+    {
+      "cik": "0001802369",
+      "name": "ADARx Pharmaceuticals, Inc.",
+      "sic": "2834",
+      "rawFacts": 320,
+      "mappedFacts": 98,
+      "unmappedFacts": 225,
+      "calendarYears": 2,
+      "industry": null,
+      "industryMetrics": {},
+      "fiscalYearEnd": "1231",
+      "tickers": [
+        "ADRX"
+      ],
+      "status": "INGESTED",
+      "annualPeriods": 2,
+      "quarterlyPeriods": 8,
+      "firstPeriodEnd": "2024-12-31",
+      "lastPeriodEnd": "2026-09-30",
+      "historyYears": 1.0,
+      "metrics": {
+        "capital_expenditures": {
+          "annualPeriods": 0,
+          "quarterlyPeriods": 0,
+          "firstAvailablePeriod": null,
+          "lastAvailablePeriod": null,
+          "historyYears": 0.0
+        },
+        "eps_diluted": {
+          "annualPeriods": 0,
+          "quarterlyPeriods": 2,
+          "firstAvailablePeriod": null,
+          "lastAvailablePeriod": null,
+          "historyYears": 0.0
+        },
+        "free_cash_flow": {
+          "annualPeriods": 0,
+          "quarterlyPeriods": 0,
+          "firstAvailablePeriod": null,
+          "lastAvailablePeriod": null,
+          "historyYears": 0.0,
+          "derivedFrom": [
+            [
+              "operating_cash_flow",
+              "capital_expenditures"
+            ]
+          ]
+        },
+        "long_term_debt": {
+          "annualPeriods": 1,
+          "quarterlyPeriods": 2,
+          "firstAvailablePeriod": "2025-12-31",
+          "lastAvailablePeriod": "2025-12-31",
+          "historyYears": 0.0
+        },
+        "net_income": {
+          "annualPeriods": 0,
+          "quarterlyPeriods": 6,
+          "firstAvailablePeriod": null,
+          "lastAvailablePeriod": null,
+          "historyYears": 0.0
+        },
+        "operating_cash_flow": {
+          "annualPeriods": 0,
+          "quarterlyPeriods": 0,
+          "firstAvailablePeriod": null,
+          "lastAvailablePeriod": null,
+          "historyYears": 0.0
+        },
+        "revenue": {
+          "annualPeriods": 0,
+          "quarterlyPeriods": 2,
+          "firstAvailablePeriod": null,
+          "lastAvailablePeriod": null,
+          "historyYears": 0.0
+        },
+        "short_term_debt": {
+          "annualPeriods": 0,
+          "quarterlyPeriods": 0,
+          "firstAvailablePeriod": null,
+          "lastAvailablePeriod": null,
+          "historyYears": 0.0
+        },
+        "stockholders_equity": {
+          "annualPeriods": 2,
+          "quarterlyPeriods": 8,
+          "firstAvailablePeriod": "2024-12-31",
+          "lastAvailablePeriod": "2025-12-31",
+          "historyYears": 1.0
+        },
+        "total_assets": {
+          "annualPeriods": 1,
+          "quarterlyPeriods": 2,
+          "firstAvailablePeriod": "2025-12-31",
+          "lastAvailablePeriod": "2025-12-31",
+          "historyYears": 0.0
+        },
+        "total_debt": {
+          "annualPeriods": 0,
+          "quarterlyPeriods": 0,
+          "firstAvailablePeriod": null,
+          "lastAvailablePeriod": null,
+          "historyYears": 0.0,
+          "derivedFrom": [
+            [
+              "total_debt"
+            ],
+            [
+              "long_term_debt",
+              "short_term_debt"
+            ]
+          ]
+        }
+      },
+      "quality": {
+        "HIGH": 26
+      },
+      "pit": {
+        "state": "PIT_READY",
+        "datableValues": 26,
+        "resolvedValues": 26
+      },
+      "qualitySummary": {
+        "rules_version": "1.1.0",
+        "total": 228,
+        "by_severity": {
+          "INFO": 225,
+          "WARNING": 3
+        },
+        "by_code": {
+          "CONCEPT_DISAGREEMENT": 3,
+          "UNKNOWN_CONCEPT": 225
+        }
+      },
+      "latestFiling": {
+        "accession": "0001193125-26-458444",
+        "filing_date": "2026-11-12",
+        "form": "10-Q",
+        "periodic_filings": 1,
+        "acceptance_datetime": "2026-11-12T21:15:45.000Z"
+      },
+      "versions": {
+        "normalization_schema": "1.0.0",
+        "normalization_logic": "1.20.0",
+        "formula": "1.6.0",
+        "provider_adapter": "sec-edgar-1.0.0",
+        "quality_rules": "1.1.0",
+        "metric_registry": {
+          "schema_version": 1,
+          "mapping_version": "1.13.0"
+        }
+      },
+      "sourceDigest": "8f987a13e80ae6027498c36933663a56a4429b1389d29b1d9eda326e29ee3dec",
+      "issuerId": "iss_cik_0001802369"
     }
   ]
 }

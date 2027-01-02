@@ -135,7 +135,7 @@ for (const vp of VIEWPORTS) {
       else check(!!box && box.width >= 600, 'Aktie: Chart nutzt die Breite (' + (box ? Math.round(box.width) : 0) + ' px)');
       check(await page.locator('#el-detail .cb-eps > details.cb-ep').count() === 3 && await page.locator('#el-detail .cb-eps > details.cb-ep[open]').count() === 0, 'Aktie: drei Kapitel-Kacheln, keine klappt auf der Seite auf');
       const sheet = page.locator('#el-detail .cb > .vu-sheet-backdrop.ew-pop:not([hidden])');
-      const chapters = [[1, 'Welle ', '.cb-ew-waves li'], [2, 'Hauptlesart = derzeit bevorzugte Interpretation', '.cb-list, .cb-small'], [3, 'Forschung, nicht zertifiziert', '#evidenz']];
+      const chapters = [[1, 'Welle ', '.cb-ew-waves li'], [2, 'Hauptlesart = derzeit bevorzugte Interpretation', '.cb-list, .cb-small'], [3, 'Rückrechnung, keine Prognose', '#evidenz']];
       for (const [n, text, inside] of chapters) {
         await page.locator('#el-detail .cb-eps > details.cb-ep:nth-child(' + n + ') > summary').click();
         await sheet.waitFor({ timeout: 5000 }).catch(() => {});

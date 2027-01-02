@@ -521,8 +521,16 @@ ACCEPTED_R2 = {
 FREIGABEN_DIR = Path(__file__).resolve().parents[3] / "docs" / "data" / "security-master"
 
 
-def freigegebene_zugaenge(seit_produkttitel, verzeichnis=None):
-    """Mitglieder aus allen Freigaben, deren Ausgangsstand mindestens der abgenommene Produktumfang ist."""
+# Freigaben, die ein Lauf der Dauerregel selbst ablegt (scripts/market/record-auto-expansion.mjs, Steuerung 01.01.2027).
+DAUERREGEL_QUELLE = "DAUERREGEL"
+
+
+def freigegebene_zugaenge(seit_produkttitel, verzeichnis=None, gemessen_am=None):
+    """Mitglieder aus allen Freigaben, deren Ausgangsstand mindestens der abgenommene Produktumfang ist.
+
+    Dazu die Freigaben der Dauerregel, die NACH der Messung entstanden sind (generatedAt > gemessen_am): Ihr Ausgangsstand
+    liegt nach belegten Abgaengen oft unter dem abgenommenen Umfang (30.12.2026: EIGQ bei 5743 - Abgaenge), und gerade sie
+    sind die Zugaenge seit der Messung. Ohne Messzeitpunkt gilt nur die Umfangsregel."""
     verzeichnis = Path(verzeichnis) if verzeichnis else FREIGABEN_DIR
     out = {}
     for path in sorted(verzeichnis.glob("eligibility-expansion-*.json")):
@@ -531,19 +539,33 @@ def freigegebene_zugaenge(seit_produkttitel, verzeichnis=None):
         except (OSError, ValueError):
             continue
         vorher = doc.get("productUniverseBefore")
-        if not isinstance(vorher, int) or vorher < seit_produkttitel:
+        if not isinstance(vorher, int):
+            continue
+        nach_messung = (doc.get("quelle") == DAUERREGEL_QUELLE and isinstance(gemessen_am, str) and gemessen_am
+                        and isinstance(doc.get("generatedAt"), str) and doc["generatedAt"] > gemessen_am)
+        if vorher < seit_produkttitel and not nach_messung:
             continue
         for mid in doc.get("membersAdded") or []:
             out[mid] = doc.get("id") or path.stem
     return out
 
 
-def _zugaenge_im_stand(records, preis_ids, tech_ids):
+def _messzeitpunkt(root=None):
+    """generatedAt der Deckungsmessung (coverage-metrics.json), oder None."""
+    try:
+        cm = json.loads((Path(root or ROOT_DIR) / "quant" / "data" / "market" / "history" / "coverage-metrics.json").read_text())
+    except (OSError, ValueError):
+        return None
+    g = cm.get("generatedAt")
+    return g if isinstance(g, str) else None
+
+
+def _zugaenge_im_stand(records, preis_ids, tech_ids, root=None):
     """Liefert eine Funktion: abgenommener Produktumfang -> Zugaenge (Freigabe, Kurshistorie, technisch bereit)."""
     produkt = {r["memberId"] for r in records}
 
     def fuer(seit_produkttitel, verzeichnis=None):
-        frei = freigegebene_zugaenge(seit_produkttitel, verzeichnis)
+        frei = freigegebene_zugaenge(seit_produkttitel, verzeichnis, gemessen_am=_messzeitpunkt(root))
         im = sorted(m for m in frei if m in produkt)
         return {"members": im, "freigaben": sorted({frei[m] for m in im}),
                 "ohneKurshistorie": [m for m in im if m not in preis_ids],

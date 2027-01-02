@@ -1,24 +1,4343 @@
 {
  "schemaVersion": "vu-elliott-events-1",
- "generatedAt": "2027-01-01T06:04:14.239Z",
+ "generatedAt": "2027-01-02T06:08:41.212Z",
  "comparable": true,
- "count": 2,
+ "count": 507,
  "events": [
   {
-   "t": "LANV",
+   "t": "AACG",
    "asOf": "2026-12-31",
-   "close": 15.6,
-   "type": "INVALIDATED",
-   "level": 2.47,
-   "text": "Zählung ungültig: Schluss über 2.47 – Neuzählung"
+   "close": 0.4547,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [B] statt [C]"
   },
   {
-   "t": "ONCY",
+   "t": "AAMI",
    "asOf": "2026-12-31",
-   "close": 6.11,
+   "close": 77.69,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [4] statt [3]"
+  },
+  {
+   "t": "ABEV",
+   "asOf": "2026-12-31",
+   "close": 2.56,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [C] statt [B]"
+  },
+  {
+   "t": "ABLV",
+   "asOf": "2026-12-31",
+   "close": 2.28,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [4] statt [B]"
+  },
+  {
+   "t": "ABUS",
+   "asOf": "2026-12-31",
+   "close": 3.16,
    "type": "INVALIDATED",
-   "level": 4.03,
-   "text": "Zählung ungültig: Schluss über 4.03 – Neuzählung"
+   "level": 3.35,
+   "text": "Zählung ungültig: Schluss unter 3.35 – Neuzählung"
+  },
+  {
+   "t": "ABUS",
+   "asOf": "2026-12-31",
+   "close": 3.16,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    2.81,
+    3.402
+   ],
+   "wave": "(C)",
+   "text": "Einstiegszone erreicht ((C) 2.81–3.402)"
+  },
+  {
+   "t": "ACON",
+   "asOf": "2026-12-31",
+   "close": 1.29,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [1] statt [3]"
+  },
+  {
+   "t": "ACR",
+   "asOf": "2026-12-31",
+   "close": 7.23,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    5.654,
+    7.746
+   ],
+   "wave": "(C)",
+   "text": "Einstiegszone erreicht ((C) 5.654–7.746)"
+  },
+  {
+   "t": "ADT",
+   "asOf": "2026-12-31",
+   "close": 9.98,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [C] statt [3]"
+  },
+  {
+   "t": "ADXN",
+   "asOf": "2026-12-31",
+   "close": 3.3,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [3] statt [1]"
+  },
+  {
+   "t": "AENT",
+   "asOf": "2026-12-31",
+   "close": 4.55,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [3] statt [C]"
+  },
+  {
+   "t": "AGMH",
+   "asOf": "2026-12-31",
+   "close": 0.3877,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [5] statt [3]"
+  },
+  {
+   "t": "AHRT",
+   "asOf": "2026-12-31",
+   "close": 5.74,
+   "type": "TARGET_REACHED",
+   "zone": [
+    3.112,
+    5.753
+   ],
+   "wave": "(3)",
+   "text": "Kursziel erreicht ((3) 3.112–5.753)"
+  },
+  {
+   "t": "AIN",
+   "asOf": "2026-12-31",
+   "close": 59.26,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [3]"
+  },
+  {
+   "t": "AKAN",
+   "asOf": "2026-12-31",
+   "close": 0.75,
+   "type": "TARGET_REACHED",
+   "zone": [
+    0.6369,
+    0.8401
+   ],
+   "wave": "(5)",
+   "text": "Kursziel erreicht ((5) 0.6369–0.8401)"
+  },
+  {
+   "t": "AKO-A",
+   "asOf": "2026-12-31",
+   "close": 22.43,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [3] statt [2]"
+  },
+  {
+   "t": "AKO-B",
+   "asOf": "2026-12-31",
+   "close": 27.9,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [3]"
+  },
+  {
+   "t": "AKTX",
+   "asOf": "2026-12-31",
+   "close": 4.12,
+   "type": "TARGET_REACHED",
+   "zone": [
+    2.429,
+    4.395
+   ],
+   "wave": "(3)",
+   "text": "Kursziel erreicht ((3) 2.429–4.395)"
+  },
+  {
+   "t": "ALAR",
+   "asOf": "2026-12-31",
+   "close": 0.7385,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [C] statt [3]"
+  },
+  {
+   "t": "ALB",
+   "asOf": "2026-12-31",
+   "close": 81.12,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [C] statt [A]"
+  },
+  {
+   "t": "ALEC",
+   "asOf": "2026-12-31",
+   "close": 2.82,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [3] statt [4]"
+  },
+  {
+   "t": "ALK",
+   "asOf": "2026-12-31",
+   "close": 34.25,
+   "type": "TARGET_REACHED",
+   "zone": [
+    24.23,
+    34.98
+   ],
+   "wave": "(3)",
+   "text": "Kursziel erreicht ((3) 24.23–34.98)"
+  },
+  {
+   "t": "ALLO",
+   "asOf": "2026-12-31",
+   "close": 0.6945,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [1] statt [3]"
+  },
+  {
+   "t": "ALRS",
+   "asOf": "2026-12-31",
+   "close": 28.19,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [C] statt [3]"
+  },
+  {
+   "t": "ALTO",
+   "asOf": "2026-12-31",
+   "close": 2.75,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [C] statt [C]"
+  },
+  {
+   "t": "ALZN",
+   "asOf": "2026-12-31",
+   "close": 0.611,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [1] statt [3]"
+  },
+  {
+   "t": "ALZN",
+   "asOf": "2026-12-31",
+   "close": 0.611,
+   "type": "TARGET_REACHED",
+   "zone": [
+    0.6158,
+    0.7495
+   ],
+   "wave": "(5)",
+   "text": "Kursziel erreicht ((5) 0.6158–0.7495)"
+  },
+  {
+   "t": "AMBA",
+   "asOf": "2026-12-31",
+   "close": 31.16,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    17.69,
+    32.88
+   ],
+   "wave": "(C)",
+   "text": "Einstiegszone erreicht ((C) 17.69–32.88)"
+  },
+  {
+   "t": "AMSC",
+   "asOf": "2026-12-31",
+   "close": 24.5,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [3]"
+  },
+  {
+   "t": "AMWL",
+   "asOf": "2026-12-31",
+   "close": 11.19,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [B] statt [A]"
+  },
+  {
+   "t": "ANIX",
+   "asOf": "2026-12-31",
+   "close": 1.86,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    1.353,
+    1.987
+   ],
+   "wave": "[2]",
+   "text": "Einstiegszone erreicht ([2] 1.353–1.987)"
+  },
+  {
+   "t": "ANL",
+   "asOf": "2026-12-31",
+   "close": 10.89,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [3] statt [B]"
+  },
+  {
+   "t": "AOUT",
+   "asOf": "2026-12-31",
+   "close": 16.07,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [C] statt [B]"
+  },
+  {
+   "t": "APAM",
+   "asOf": "2026-12-31",
+   "close": 30.67,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [3] statt [C]"
+  },
+  {
+   "t": "ARCB",
+   "asOf": "2026-12-31",
+   "close": 125.6,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    105.8,
+    126.4
+   ],
+   "wave": "(C)",
+   "text": "Einstiegszone erreicht ((C) 105.8–126.4)"
+  },
+  {
+   "t": "ARIS",
+   "asOf": "2026-12-31",
+   "close": 12.75,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    8.563,
+    13.26
+   ],
+   "wave": "(C)",
+   "text": "Einstiegszone erreicht ((C) 8.563–13.26)"
+  },
+  {
+   "t": "ARM",
+   "asOf": "2026-12-31",
+   "close": 171.6,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [3]"
+  },
+  {
+   "t": "ARQQ",
+   "asOf": "2026-12-31",
+   "close": 23.39,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [5] statt [C]"
+  },
+  {
+   "t": "ARVN",
+   "asOf": "2026-12-31",
+   "close": 5.78,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    5.845,
+    6.29
+   ],
+   "wave": "(5)",
+   "text": "Einstiegszone erreicht ((5) 5.845–6.29)"
+  },
+  {
+   "t": "ASLE",
+   "asOf": "2026-12-31",
+   "close": 4.97,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [1] statt [3]"
+  },
+  {
+   "t": "ASPS",
+   "asOf": "2026-12-31",
+   "close": 5.06,
+   "type": "TARGET_REACHED",
+   "zone": [
+    4.254,
+    5.3
+   ],
+   "wave": "(5)",
+   "text": "Kursziel erreicht ((5) 4.254–5.3)"
+  },
+  {
+   "t": "ASTS",
+   "asOf": "2026-12-31",
+   "close": 24.83,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [3]"
+  },
+  {
+   "t": "ATAT",
+   "asOf": "2026-12-31",
+   "close": 36.62,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [4] statt [3]"
+  },
+  {
+   "t": "ATER",
+   "asOf": "2026-12-31",
+   "close": 1.18,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [5]"
+  },
+  {
+   "t": "ATLO",
+   "asOf": "2026-12-31",
+   "close": 26.77,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [C] statt [2]"
+  },
+  {
+   "t": "ATLX",
+   "asOf": "2026-12-31",
+   "close": 1.28,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [B] statt [A]"
+  },
+  {
+   "t": "ATMU",
+   "asOf": "2026-12-31",
+   "close": 50.32,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [1]"
+  },
+  {
+   "t": "ATPC",
+   "asOf": "2026-12-31",
+   "close": 1.24,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [1] statt [3]"
+  },
+  {
+   "t": "AUB",
+   "asOf": "2026-12-31",
+   "close": 32,
+   "type": "INVALIDATED",
+   "level": 32.33,
+   "text": "Zählung ungültig: Schluss unter 32.33 – Neuzählung"
+  },
+  {
+   "t": "AZN",
+   "asOf": "2026-12-31",
+   "close": 175.4,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [4] statt [3]"
+  },
+  {
+   "t": "AZZ",
+   "asOf": "2026-12-31",
+   "close": 122.1,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [4] statt [3]"
+  },
+  {
+   "t": "BALY",
+   "asOf": "2026-12-31",
+   "close": 8.06,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [3] statt [1]"
+  },
+  {
+   "t": "BAND",
+   "asOf": "2026-12-31",
+   "close": 41.77,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [C]"
+  },
+  {
+   "t": "BATL",
+   "asOf": "2026-12-31",
+   "close": 0.6948,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [1] statt [1]"
+  },
+  {
+   "t": "BBVA",
+   "asOf": "2026-12-31",
+   "close": 22.89,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [3] statt [C]"
+  },
+  {
+   "t": "BCC",
+   "asOf": "2026-12-31",
+   "close": 55.01,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    40.98,
+    55.59
+   ],
+   "wave": "(C)",
+   "text": "Einstiegszone erreicht ((C) 40.98–55.59)"
+  },
+  {
+   "t": "BCML",
+   "asOf": "2026-12-31",
+   "close": 26.55,
+   "type": "INVALIDATED",
+   "level": 26.68,
+   "text": "Zählung ungültig: Schluss unter 26.68 – Neuzählung"
+  },
+  {
+   "t": "BCSF",
+   "asOf": "2026-12-31",
+   "close": 9.67,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [C] statt [2]"
+  },
+  {
+   "t": "BDN",
+   "asOf": "2026-12-31",
+   "close": 2.87,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    1.768,
+    2.913
+   ],
+   "wave": "(5)",
+   "text": "Einstiegszone erreicht ((5) 1.768–2.913)"
+  },
+  {
+   "t": "BDSX",
+   "asOf": "2026-12-31",
+   "close": 7.83,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [B] statt [C]"
+  },
+  {
+   "t": "BENF",
+   "asOf": "2026-12-31",
+   "close": 0.5501,
+   "type": "TARGET_REACHED",
+   "zone": [
+    0.3805,
+    0.5618
+   ],
+   "wave": "(5)",
+   "text": "Kursziel erreicht ((5) 0.3805–0.5618)"
+  },
+  {
+   "t": "BESS",
+   "asOf": "2026-12-31",
+   "close": 2.25,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [B] statt [C]"
+  },
+  {
+   "t": "BFLY",
+   "asOf": "2026-12-31",
+   "close": 5.11,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [4]"
+  },
+  {
+   "t": "BH-A",
+   "asOf": "2026-12-31",
+   "close": 2197,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [3]"
+  },
+  {
+   "t": "BHR",
+   "asOf": "2026-12-31",
+   "close": 1.66,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    1.703,
+    1.85
+   ],
+   "wave": "(5)",
+   "text": "Einstiegszone erreicht ((5) 1.703–1.85)"
+  },
+  {
+   "t": "BHST",
+   "asOf": "2026-12-31",
+   "close": 0.75,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    0.427,
+    0.8464
+   ],
+   "wave": "(C)",
+   "text": "Einstiegszone erreicht ((C) 0.427–0.8464)"
+  },
+  {
+   "t": "BIVI",
+   "asOf": "2026-12-31",
+   "close": 0.665,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [1] statt [C]"
+  },
+  {
+   "t": "BKR",
+   "asOf": "2026-12-31",
+   "close": 47.83,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    38.38,
+    48.48
+   ],
+   "wave": "(C)",
+   "text": "Einstiegszone erreicht ((C) 38.38–48.48)"
+  },
+  {
+   "t": "BLMN",
+   "asOf": "2026-12-31",
+   "close": 10.12,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [5] statt [4]"
+  },
+  {
+   "t": "BMO",
+   "asOf": "2026-12-31",
+   "close": 146.2,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    122.4,
+    146.7
+   ],
+   "wave": "[4]",
+   "text": "Einstiegszone erreicht ([4] 122.4–146.7)"
+  },
+  {
+   "t": "BNC",
+   "asOf": "2026-12-31",
+   "close": 2.78,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [5] statt [2]"
+  },
+  {
+   "t": "BNGO",
+   "asOf": "2026-12-31",
+   "close": 0.9119,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [1] statt [3]"
+  },
+  {
+   "t": "BNS",
+   "asOf": "2026-12-31",
+   "close": 79.59,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    71.44,
+    80.09
+   ],
+   "wave": "(4)",
+   "text": "Einstiegszone erreicht ((4) 71.44–80.09)"
+  },
+  {
+   "t": "BOF",
+   "asOf": "2026-12-31",
+   "close": 1.8,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [3]"
+  },
+  {
+   "t": "BOLT",
+   "asOf": "2026-12-31",
+   "close": 4.48,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [B]"
+  },
+  {
+   "t": "BOLT",
+   "asOf": "2026-12-31",
+   "close": 4.48,
+   "type": "TARGET_REACHED",
+   "zone": [
+    4.268,
+    4.91
+   ],
+   "wave": "(C)",
+   "text": "Kursziel erreicht ((C) 4.268–4.91)"
+  },
+  {
+   "t": "BOSC",
+   "asOf": "2026-12-31",
+   "close": 3.65,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [B]"
+  },
+  {
+   "t": "BPYPM",
+   "asOf": "2026-12-31",
+   "close": 14.53,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [B]"
+  },
+  {
+   "t": "BQ",
+   "asOf": "2026-12-31",
+   "close": 0.4203,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [5] statt [3]"
+  },
+  {
+   "t": "BRKR",
+   "asOf": "2026-12-31",
+   "close": 55.89,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [C] statt [B]"
+  },
+  {
+   "t": "BSBR",
+   "asOf": "2026-12-31",
+   "close": 4.72,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    2.642,
+    4.819
+   ],
+   "wave": "[C]",
+   "text": "Einstiegszone erreicht ([C] 2.642–4.819)"
+  },
+  {
+   "t": "BSIN",
+   "asOf": "2026-12-31",
+   "close": 1.13,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [3] statt [2]"
+  },
+  {
+   "t": "BTCS",
+   "asOf": "2026-12-31",
+   "close": 0.4527,
+   "type": "TARGET_REACHED",
+   "zone": [
+    0.0554,
+    0.5429
+   ],
+   "wave": "[5]",
+   "text": "Kursziel erreicht ([5] 0.0554–0.5429)"
+  },
+  {
+   "t": "BWIN",
+   "asOf": "2026-12-31",
+   "close": 32.47,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [B] statt [3]"
+  },
+  {
+   "t": "BX",
+   "asOf": "2026-12-31",
+   "close": 111.4,
+   "type": "TARGET_REACHED",
+   "zone": [
+    67.87,
+    113.6
+   ],
+   "wave": "(C)",
+   "text": "Kursziel erreicht ((C) 67.87–113.6)"
+  },
+  {
+   "t": "BYD",
+   "asOf": "2026-12-31",
+   "close": 76.12,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [4] statt [1]"
+  },
+  {
+   "t": "CAAP",
+   "asOf": "2026-12-31",
+   "close": 23.82,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    21.76,
+    23.97
+   ],
+   "wave": "(C)",
+   "text": "Einstiegszone erreicht ((C) 21.76–23.97)"
+  },
+  {
+   "t": "CABO",
+   "asOf": "2026-12-31",
+   "close": 0.452,
+   "type": "TARGET_REACHED",
+   "zone": [
+    0.2178,
+    0.6588
+   ],
+   "wave": "(5)",
+   "text": "Kursziel erreicht ((5) 0.2178–0.6588)"
+  },
+  {
+   "t": "CALX",
+   "asOf": "2026-12-31",
+   "close": 35.92,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [C]"
+  },
+  {
+   "t": "CALX",
+   "asOf": "2026-12-31",
+   "close": 35.92,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    27.9,
+    36.31
+   ],
+   "wave": "(3)",
+   "text": "Einstiegszone erreicht ((3) 27.9–36.31)"
+  },
+  {
+   "t": "CATX",
+   "asOf": "2026-12-31",
+   "close": 0.8175,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [1] statt [3]"
+  },
+  {
+   "t": "CBFV",
+   "asOf": "2026-12-31",
+   "close": 35.1,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    32.36,
+    35.6
+   ],
+   "wave": "(4)",
+   "text": "Einstiegszone erreicht ((4) 32.36–35.6)"
+  },
+  {
+   "t": "CBUS",
+   "asOf": "2026-12-31",
+   "close": 0.5735,
+   "type": "TARGET_REACHED",
+   "zone": [
+    0.327,
+    0.6556
+   ],
+   "wave": "(3)",
+   "text": "Kursziel erreicht ((3) 0.327–0.6556)"
+  },
+  {
+   "t": "CCBG",
+   "asOf": "2026-12-31",
+   "close": 43.32,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [4] statt [3]"
+  },
+  {
+   "t": "CCOI",
+   "asOf": "2026-12-31",
+   "close": 2.74,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [C] statt [4]"
+  },
+  {
+   "t": "CD",
+   "asOf": "2026-12-31",
+   "close": 2.61,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    1.59,
+    2.663
+   ],
+   "wave": "(3)",
+   "text": "Einstiegszone erreicht ((3) 1.59–2.663)"
+  },
+  {
+   "t": "CDE",
+   "asOf": "2026-12-31",
+   "close": 11.57,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [B] statt [C]"
+  },
+  {
+   "t": "CDR-P-C",
+   "asOf": "2026-12-31",
+   "close": 18.45,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    18.2,
+    18.95
+   ],
+   "wave": "(2)",
+   "text": "Einstiegszone erreicht ((2) 18.2–18.95)"
+  },
+  {
+   "t": "CDRO",
+   "asOf": "2026-12-31",
+   "close": 8.23,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [1] statt [2]"
+  },
+  {
+   "t": "CENX",
+   "asOf": "2026-12-31",
+   "close": 27.47,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [3] statt [2]"
+  },
+  {
+   "t": "CGTX",
+   "asOf": "2026-12-31",
+   "close": 0.6289,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [B] statt [C]"
+  },
+  {
+   "t": "CHE",
+   "asOf": "2026-12-31",
+   "close": 501.9,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [4] statt [5]"
+  },
+  {
+   "t": "CHGG",
+   "asOf": "2026-12-31",
+   "close": 0.4275,
+   "type": "INVALIDATED",
+   "level": 0.4622,
+   "text": "Zählung ungültig: Schluss unter 0.4622 – Neuzählung"
+  },
+  {
+   "t": "CHKP",
+   "asOf": "2026-12-31",
+   "close": 192.6,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [5] statt [4]"
+  },
+  {
+   "t": "CHPT",
+   "asOf": "2026-12-31",
+   "close": 11.21,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [5] statt [4]"
+  },
+  {
+   "t": "CIFR",
+   "asOf": "2026-12-31",
+   "close": 6.22,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [3]"
+  },
+  {
+   "t": "CINT",
+   "asOf": "2026-12-31",
+   "close": 2.89,
+   "type": "TARGET_REACHED",
+   "zone": [
+    2.575,
+    3.059
+   ],
+   "wave": "(5)",
+   "text": "Kursziel erreicht ((5) 2.575–3.059)"
+  },
+  {
+   "t": "CLRO",
+   "asOf": "2026-12-31",
+   "close": 4.16,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [1]"
+  },
+  {
+   "t": "CM",
+   "asOf": "2026-12-31",
+   "close": 102.6,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [4] statt [3]"
+  },
+  {
+   "t": "CMBT",
+   "asOf": "2026-12-31",
+   "close": 21.86,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [1] statt [B]"
+  },
+  {
+   "t": "CMCO",
+   "asOf": "2026-12-31",
+   "close": 17.86,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [5] statt [3]"
+  },
+  {
+   "t": "CMCT",
+   "asOf": "2026-12-31",
+   "close": 5.81,
+   "type": "TARGET_REACHED",
+   "zone": [
+    6.376,
+    7.143
+   ],
+   "wave": "(4)",
+   "text": "Kursziel erreicht ((4) 6.376–7.143)"
+  },
+  {
+   "t": "CMRE-P-D",
+   "asOf": "2026-12-31",
+   "close": 25.55,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [1] statt [3]"
+  },
+  {
+   "t": "CNET",
+   "asOf": "2026-12-31",
+   "close": 0.685,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    0.6663,
+    0.6976
+   ],
+   "wave": "[2]",
+   "text": "Einstiegszone erreicht ([2] 0.6663–0.6976)"
+  },
+  {
+   "t": "CNMD",
+   "asOf": "2026-12-31",
+   "close": 39.95,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [4] statt [5]"
+  },
+  {
+   "t": "CNMD",
+   "asOf": "2026-12-31",
+   "close": 39.95,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    39.81,
+    42.04
+   ],
+   "wave": "(2)",
+   "text": "Einstiegszone erreicht ((2) 39.81–42.04)"
+  },
+  {
+   "t": "CNTY",
+   "asOf": "2026-12-31",
+   "close": 0.5474,
+   "type": "TARGET_REACHED",
+   "zone": [
+    0.5314,
+    0.6792
+   ],
+   "wave": "[3]",
+   "text": "Kursziel erreicht ([3] 0.5314–0.6792)"
+  },
+  {
+   "t": "COCP",
+   "asOf": "2026-12-31",
+   "close": 0.9201,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [C] statt [C]"
+  },
+  {
+   "t": "COO",
+   "asOf": "2026-12-31",
+   "close": 58.12,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    26.7,
+    58.72
+   ],
+   "wave": "(C)",
+   "text": "Einstiegszone erreicht ((C) 26.7–58.72)"
+  },
+  {
+   "t": "COSO",
+   "asOf": "2026-12-31",
+   "close": 25.01,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    23.25,
+    25.37
+   ],
+   "wave": "(4)",
+   "text": "Einstiegszone erreicht ((4) 23.25–25.37)"
+  },
+  {
+   "t": "CPIX",
+   "asOf": "2026-12-31",
+   "close": 7.81,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [3] statt [2]"
+  },
+  {
+   "t": "CPRI",
+   "asOf": "2026-12-31",
+   "close": 13.18,
+   "type": "TARGET_REACHED",
+   "zone": [
+    9.052,
+    13.69
+   ],
+   "wave": "(5)",
+   "text": "Kursziel erreicht ((5) 9.052–13.69)"
+  },
+  {
+   "t": "CPS",
+   "asOf": "2026-12-31",
+   "close": 17.44,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    13.15,
+    18.33
+   ],
+   "wave": "(C)",
+   "text": "Einstiegszone erreicht ((C) 13.15–18.33)"
+  },
+  {
+   "t": "CPT",
+   "asOf": "2026-12-31",
+   "close": 97.83,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [3]"
+  },
+  {
+   "t": "CRBG",
+   "asOf": "2026-12-31",
+   "close": 31.88,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [1]"
+  },
+  {
+   "t": "CRNC",
+   "asOf": "2026-12-31",
+   "close": 7.38,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [3]"
+  },
+  {
+   "t": "CRVO",
+   "asOf": "2026-12-31",
+   "close": 1.58,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [B] statt [5]"
+  },
+  {
+   "t": "CSTL",
+   "asOf": "2026-12-31",
+   "close": 33.71,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [C] statt [B]"
+  },
+  {
+   "t": "CSW",
+   "asOf": "2026-12-31",
+   "close": 270.7,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [3]"
+  },
+  {
+   "t": "CTOR",
+   "asOf": "2026-12-31",
+   "close": 0.4921,
+   "type": "TARGET_REACHED",
+   "zone": [
+    0.3297,
+    0.5118
+   ],
+   "wave": "(5)",
+   "text": "Kursziel erreicht ((5) 0.3297–0.5118)"
+  },
+  {
+   "t": "CTRE",
+   "asOf": "2026-12-31",
+   "close": 37.95,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [4] statt [3]"
+  },
+  {
+   "t": "CTRM",
+   "asOf": "2026-12-31",
+   "close": 1.22,
+   "type": "TARGET_REACHED",
+   "zone": [
+    0.4635,
+    1.235
+   ],
+   "wave": "(5)",
+   "text": "Kursziel erreicht ((5) 0.4635–1.235)"
+  },
+  {
+   "t": "CURI",
+   "asOf": "2026-12-31",
+   "close": 2.52,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [5]"
+  },
+  {
+   "t": "CVR",
+   "asOf": "2026-12-31",
+   "close": 7.4,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    5.821,
+    8.228
+   ],
+   "wave": "(5)",
+   "text": "Einstiegszone erreicht ((5) 5.821–8.228)"
+  },
+  {
+   "t": "CWT",
+   "asOf": "2026-12-31",
+   "close": 46.99,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [3]"
+  },
+  {
+   "t": "DAVE",
+   "asOf": "2026-12-31",
+   "close": 216.7,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [A]"
+  },
+  {
+   "t": "DCGO",
+   "asOf": "2026-12-31",
+   "close": 0.2039,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [3] statt [C]"
+  },
+  {
+   "t": "DCOMP",
+   "asOf": "2026-12-31",
+   "close": 15.66,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [1] statt [1]"
+  },
+  {
+   "t": "DFLI",
+   "asOf": "2026-12-31",
+   "close": 5.15,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [3] statt [B]"
+  },
+  {
+   "t": "DHC",
+   "asOf": "2026-12-31",
+   "close": 8.06,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [4] statt [3]"
+  },
+  {
+   "t": "DIT",
+   "asOf": "2026-12-31",
+   "close": 55.33,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    39.64,
+    55.48
+   ],
+   "wave": "(C)",
+   "text": "Einstiegszone erreicht ((C) 39.64–55.48)"
+  },
+  {
+   "t": "DKL",
+   "asOf": "2026-12-31",
+   "close": 53.58,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [B] statt [C]"
+  },
+  {
+   "t": "DKS",
+   "asOf": "2026-12-31",
+   "close": 122,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [4]"
+  },
+  {
+   "t": "DMC",
+   "asOf": "2026-12-31",
+   "close": 26.55,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [3] statt [2]"
+  },
+  {
+   "t": "DNTH",
+   "asOf": "2026-12-31",
+   "close": 94.2,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [4] statt [3]"
+  },
+  {
+   "t": "DRIO",
+   "asOf": "2026-12-31",
+   "close": 1.26,
+   "type": "TARGET_REACHED",
+   "zone": [
+    0.0281,
+    1.272
+   ],
+   "wave": "[3]",
+   "text": "Kursziel erreicht ([3] 0.0281–1.272)"
+  },
+  {
+   "t": "DSP",
+   "asOf": "2026-12-31",
+   "close": 9.28,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [3]"
+  },
+  {
+   "t": "DTCX",
+   "asOf": "2026-12-31",
+   "close": 0.877,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [1] statt [3]"
+  },
+  {
+   "t": "DTCX",
+   "asOf": "2026-12-31",
+   "close": 0.877,
+   "type": "TARGET_REACHED",
+   "zone": [
+    0.5127,
+    0.956
+   ],
+   "wave": "(3)",
+   "text": "Kursziel erreicht ((3) 0.5127–0.956)"
+  },
+  {
+   "t": "DTE",
+   "asOf": "2026-12-31",
+   "close": 134.2,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [4] statt [1]"
+  },
+  {
+   "t": "DTST",
+   "asOf": "2026-12-31",
+   "close": 1.88,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [3] statt [C]"
+  },
+  {
+   "t": "DXLG",
+   "asOf": "2026-12-31",
+   "close": 0.4024,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [B] statt [C]"
+  },
+  {
+   "t": "DXPE",
+   "asOf": "2026-12-31",
+   "close": 154.7,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [4] statt [5]"
+  },
+  {
+   "t": "DXPE",
+   "asOf": "2026-12-31",
+   "close": 154.7,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    130.1,
+    157.1
+   ],
+   "wave": "(4)",
+   "text": "Einstiegszone erreicht ((4) 130.1–157.1)"
+  },
+  {
+   "t": "DYAI",
+   "asOf": "2026-12-31",
+   "close": 0.2235,
+   "type": "TARGET_REACHED",
+   "zone": [
+    0.0784,
+    0.2265
+   ],
+   "wave": "(3)",
+   "text": "Kursziel erreicht ((3) 0.0784–0.2265)"
+  },
+  {
+   "t": "EBAY",
+   "asOf": "2026-12-31",
+   "close": 95.55,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    79.36,
+    95.64
+   ],
+   "wave": "[4]",
+   "text": "Einstiegszone erreicht ([4] 79.36–95.64)"
+  },
+  {
+   "t": "EDIT",
+   "asOf": "2026-12-31",
+   "close": 1.57,
+   "type": "TARGET_REACHED",
+   "zone": [
+    0.9991,
+    1.639
+   ],
+   "wave": "(3)",
+   "text": "Kursziel erreicht ((3) 0.9991–1.639)"
+  },
+  {
+   "t": "EDN",
+   "asOf": "2026-12-31",
+   "close": 14.04,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [3] statt [C]"
+  },
+  {
+   "t": "ELDN",
+   "asOf": "2026-12-31",
+   "close": 1.14,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [5] statt [B]"
+  },
+  {
+   "t": "ELTK",
+   "asOf": "2026-12-31",
+   "close": 5.25,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [3]"
+  },
+  {
+   "t": "ELVN",
+   "asOf": "2026-12-31",
+   "close": 44.72,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [4] statt [3]"
+  },
+  {
+   "t": "EMBC",
+   "asOf": "2026-12-31",
+   "close": 7.18,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [5] statt [4]"
+  },
+  {
+   "t": "ENSC",
+   "asOf": "2026-12-31",
+   "close": 0.416,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [5] statt [2]"
+  },
+  {
+   "t": "ENVX",
+   "asOf": "2026-12-31",
+   "close": 1.09,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [1] statt [2]"
+  },
+  {
+   "t": "ESLA",
+   "asOf": "2026-12-31",
+   "close": 0.231,
+   "type": "TARGET_REACHED",
+   "zone": [
+    0.3406,
+    0.41
+   ],
+   "wave": "(5)",
+   "text": "Kursziel erreicht ((5) 0.3406–0.41)"
+  },
+  {
+   "t": "ESP",
+   "asOf": "2026-12-31",
+   "close": 40.75,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [4]"
+  },
+  {
+   "t": "EVCM",
+   "asOf": "2026-12-31",
+   "close": 5.69,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    5.146,
+    5.747
+   ],
+   "wave": "(5)",
+   "text": "Einstiegszone erreicht ((5) 5.146–5.747)"
+  },
+  {
+   "t": "EXTR",
+   "asOf": "2026-12-31",
+   "close": 34.49,
+   "type": "TARGET_REACHED",
+   "zone": [
+    33.71,
+    35.74
+   ],
+   "wave": "(5)",
+   "text": "Kursziel erreicht ((5) 33.71–35.74)"
+  },
+  {
+   "t": "FBIZ",
+   "asOf": "2026-12-31",
+   "close": 63.49,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [4] statt [3]"
+  },
+  {
+   "t": "FBIZ",
+   "asOf": "2026-12-31",
+   "close": 63.49,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    56.24,
+    63.56
+   ],
+   "wave": "(4)",
+   "text": "Einstiegszone erreicht ((4) 56.24–63.56)"
+  },
+  {
+   "t": "FBK",
+   "asOf": "2026-12-31",
+   "close": 42.37,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    39.23,
+    43.54
+   ],
+   "wave": "(2)",
+   "text": "Einstiegszone erreicht ((2) 39.23–43.54)"
+  },
+  {
+   "t": "FCBC",
+   "asOf": "2026-12-31",
+   "close": 36.08,
+   "type": "INVALIDATED",
+   "level": 36.13,
+   "text": "Zählung ungültig: Schluss unter 36.13 – Neuzählung"
+  },
+  {
+   "t": "FCFS",
+   "asOf": "2026-12-31",
+   "close": 172.9,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [4] statt [3]"
+  },
+  {
+   "t": "FDMT",
+   "asOf": "2026-12-31",
+   "close": 9.17,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [C]"
+  },
+  {
+   "t": "FE",
+   "asOf": "2026-12-31",
+   "close": 44.92,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [C] statt [B]"
+  },
+  {
+   "t": "FER",
+   "asOf": "2026-12-31",
+   "close": 60.39,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [1]"
+  },
+  {
+   "t": "FF",
+   "asOf": "2026-12-31",
+   "close": 3.36,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [5] statt [C]"
+  },
+  {
+   "t": "FFIN",
+   "asOf": "2026-12-31",
+   "close": 24.9,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    18.18,
+    25.21
+   ],
+   "wave": "(C)",
+   "text": "Einstiegszone erreicht ((C) 18.18–25.21)"
+  },
+  {
+   "t": "FGBI",
+   "asOf": "2026-12-31",
+   "close": 8.26,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    7.443,
+    8.38
+   ],
+   "wave": "[2]",
+   "text": "Einstiegszone erreicht ([2] 7.443–8.38)"
+  },
+  {
+   "t": "FHB",
+   "asOf": "2026-12-31",
+   "close": 20.59,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [C]"
+  },
+  {
+   "t": "FHN",
+   "asOf": "2026-12-31",
+   "close": 20.04,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [C] statt [B]"
+  },
+  {
+   "t": "FHTX",
+   "asOf": "2026-12-31",
+   "close": 2.02,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [B] statt [C]"
+  },
+  {
+   "t": "FISV",
+   "asOf": "2026-12-31",
+   "close": 47.99,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [4] statt [5]"
+  },
+  {
+   "t": "FLG-P-A",
+   "asOf": "2026-12-31",
+   "close": 24.28,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    23.57,
+    28.45
+   ],
+   "wave": "(C)",
+   "text": "Einstiegszone erreicht ((C) 23.57–28.45)"
+  },
+  {
+   "t": "FLXS",
+   "asOf": "2026-12-31",
+   "close": 53.02,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [3]"
+  },
+  {
+   "t": "FMBH",
+   "asOf": "2026-12-31",
+   "close": 41.53,
+   "type": "INVALIDATED",
+   "level": 42,
+   "text": "Zählung ungültig: Schluss unter 42 – Neuzählung"
+  },
+  {
+   "t": "FMX",
+   "asOf": "2026-12-31",
+   "close": 119.3,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    114.1,
+    120.9
+   ],
+   "wave": "(4)",
+   "text": "Einstiegszone erreicht ((4) 114.1–120.9)"
+  },
+  {
+   "t": "FND",
+   "asOf": "2026-12-31",
+   "close": 41.21,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    36.14,
+    43.49
+   ],
+   "wave": "(5)",
+   "text": "Einstiegszone erreicht ((5) 36.14–43.49)"
+  },
+  {
+   "t": "FNLC",
+   "asOf": "2026-12-31",
+   "close": 30.7,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [4] statt [3]"
+  },
+  {
+   "t": "FOUR",
+   "asOf": "2026-12-31",
+   "close": 40.73,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [B] statt [C]"
+  },
+  {
+   "t": "FOUR",
+   "asOf": "2026-12-31",
+   "close": 40.73,
+   "type": "TARGET_REACHED",
+   "zone": [
+    32.19,
+    41.01
+   ],
+   "wave": "[1]",
+   "text": "Kursziel erreicht ([1] 32.19–41.01)"
+  },
+  {
+   "t": "FOXF",
+   "asOf": "2026-12-31",
+   "close": 15.46,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [B] statt [C]"
+  },
+  {
+   "t": "FPI",
+   "asOf": "2026-12-31",
+   "close": 9.42,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    7.64,
+    9.752
+   ],
+   "wave": "(C)",
+   "text": "Einstiegszone erreicht ((C) 7.64–9.752)"
+  },
+  {
+   "t": "FR",
+   "asOf": "2026-12-30",
+   "close": 56.08,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [4] statt [3]"
+  },
+  {
+   "t": "FRAF",
+   "asOf": "2026-12-31",
+   "close": 58.03,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [4] statt [3]"
+  },
+  {
+   "t": "FRAF",
+   "asOf": "2026-12-31",
+   "close": 58.03,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    53.5,
+    60.23
+   ],
+   "wave": "(4)",
+   "text": "Einstiegszone erreicht ((4) 53.5–60.23)"
+  },
+  {
+   "t": "FTFT",
+   "asOf": "2026-12-31",
+   "close": 2.24,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [B] statt [C]"
+  },
+  {
+   "t": "FTFT",
+   "asOf": "2026-12-31",
+   "close": 2.24,
+   "type": "TARGET_REACHED",
+   "zone": [
+    1.63,
+    2.845
+   ],
+   "wave": "[1]",
+   "text": "Kursziel erreicht ([1] 1.63–2.845)"
+  },
+  {
+   "t": "FUL",
+   "asOf": "2026-12-31",
+   "close": 45.08,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    37.32,
+    46.09
+   ],
+   "wave": "(C)",
+   "text": "Einstiegszone erreicht ((C) 37.32–46.09)"
+  },
+  {
+   "t": "FULT",
+   "asOf": "2026-12-31",
+   "close": 19.5,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    17.24,
+    20.13
+   ],
+   "wave": "[4]",
+   "text": "Einstiegszone erreicht ([4] 17.24–20.13)"
+  },
+  {
+   "t": "FWRG",
+   "asOf": "2026-12-31",
+   "close": 13.6,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [B]"
+  },
+  {
+   "t": "GAU",
+   "asOf": "2026-12-31",
+   "close": 1.92,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [3]"
+  },
+  {
+   "t": "GBR",
+   "asOf": "2026-12-31",
+   "close": 0.5412,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [1] statt [3]"
+  },
+  {
+   "t": "GENK",
+   "asOf": "2026-12-31",
+   "close": 0.553,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [C] statt [3]"
+  },
+  {
+   "t": "GERN",
+   "asOf": "2026-12-31",
+   "close": 0.9674,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [3] statt [1]"
+  },
+  {
+   "t": "GGG",
+   "asOf": "2026-12-31",
+   "close": 69.3,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    62.87,
+    70.77
+   ],
+   "wave": "(C)",
+   "text": "Einstiegszone erreicht ((C) 62.87–70.77)"
+  },
+  {
+   "t": "GJH",
+   "asOf": "2026-12-31",
+   "close": 9.34,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [1]"
+  },
+  {
+   "t": "GLP",
+   "asOf": "2026-12-31",
+   "close": 45.13,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [4] statt [3]"
+  },
+  {
+   "t": "GLU-P-A",
+   "asOf": "2026-12-31",
+   "close": 220,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [1] statt [4]"
+  },
+  {
+   "t": "GLU-P-A",
+   "asOf": "2026-12-31",
+   "close": 220,
+   "type": "TARGET_REACHED",
+   "zone": [
+    205,
+    216.5
+   ],
+   "wave": "[5]",
+   "text": "Kursziel erreicht ([5] 205–216.5)"
+  },
+  {
+   "t": "GNLX",
+   "asOf": "2026-12-31",
+   "close": 1.72,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [1] statt [3]"
+  },
+  {
+   "t": "GOODO",
+   "asOf": "2026-12-31",
+   "close": 18.21,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [B] statt [2]"
+  },
+  {
+   "t": "GOOG",
+   "asOf": "2026-12-31",
+   "close": 277.7,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    230.5,
+    278.7
+   ],
+   "wave": "(C)",
+   "text": "Einstiegszone erreicht ((C) 230.5–278.7)"
+  },
+  {
+   "t": "GPI",
+   "asOf": "2026-12-31",
+   "close": 250.6,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [4]"
+  },
+  {
+   "t": "GSL",
+   "asOf": "2026-12-31",
+   "close": 42.91,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    42.13,
+    58.46
+   ],
+   "wave": "(C)",
+   "text": "Einstiegszone erreicht ((C) 42.13–58.46)"
+  },
+  {
+   "t": "GXO",
+   "asOf": "2026-12-31",
+   "close": 57.36,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [B]"
+  },
+  {
+   "t": "H",
+   "asOf": "2026-12-31",
+   "close": 177.1,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [4] statt [3]"
+  },
+  {
+   "t": "HAS",
+   "asOf": "2026-12-31",
+   "close": 105.6,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [C] statt [B]"
+  },
+  {
+   "t": "HCAT",
+   "asOf": "2026-12-31",
+   "close": 1.29,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [1]"
+  },
+  {
+   "t": "HNST",
+   "asOf": "2026-12-31",
+   "close": 4.29,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [C] statt [3]"
+  },
+  {
+   "t": "HOLO",
+   "asOf": "2026-12-31",
+   "close": 1,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [C] statt [3]"
+  },
+  {
+   "t": "HOOD",
+   "asOf": "2026-12-31",
+   "close": 69.96,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    54.23,
+    73.94
+   ],
+   "wave": "(C)",
+   "text": "Einstiegszone erreicht ((C) 54.23–73.94)"
+  },
+  {
+   "t": "HSCS",
+   "asOf": "2026-12-31",
+   "close": 2.47,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [3] statt [1]"
+  },
+  {
+   "t": "HTCR",
+   "asOf": "2026-12-31",
+   "close": 1.53,
+   "type": "TARGET_REACHED",
+   "zone": [
+    0.3267,
+    1.642
+   ],
+   "wave": "(3)",
+   "text": "Kursziel erreicht ((3) 0.3267–1.642)"
+  },
+  {
+   "t": "HUBB",
+   "asOf": "2026-12-31",
+   "close": 428.6,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [1]"
+  },
+  {
+   "t": "IBCP",
+   "asOf": "2026-12-31",
+   "close": 30.82,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    27.89,
+    31.87
+   ],
+   "wave": "(C)",
+   "text": "Einstiegszone erreicht ((C) 27.89–31.87)"
+  },
+  {
+   "t": "IBKR",
+   "asOf": "2026-12-31",
+   "close": 77.57,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [4] statt [3]"
+  },
+  {
+   "t": "IDA",
+   "asOf": "2026-12-31",
+   "close": 135.3,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [4] statt [1]"
+  },
+  {
+   "t": "IE",
+   "asOf": "2026-12-31",
+   "close": 6.16,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [C] statt [B]"
+  },
+  {
+   "t": "IHRT",
+   "asOf": "2026-12-31",
+   "close": 0.344,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [1] statt [3]"
+  },
+  {
+   "t": "ILPT",
+   "asOf": "2026-12-31",
+   "close": 6.01,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [4]"
+  },
+  {
+   "t": "IMMR",
+   "asOf": "2026-12-31",
+   "close": 8.79,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [C]"
+  },
+  {
+   "t": "INDI",
+   "asOf": "2026-12-31",
+   "close": 1.73,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [3] statt [C]"
+  },
+  {
+   "t": "INGN",
+   "asOf": "2026-12-31",
+   "close": 6.02,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [5] statt [2]"
+  },
+  {
+   "t": "INLX",
+   "asOf": "2026-12-31",
+   "close": 3.26,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [3] statt [2]"
+  },
+  {
+   "t": "INO",
+   "asOf": "2026-12-31",
+   "close": 1.3,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [1]"
+  },
+  {
+   "t": "INSG",
+   "asOf": "2026-12-31",
+   "close": 2.88,
+   "type": "TARGET_REACHED",
+   "zone": [
+    1.8,
+    2.931
+   ],
+   "wave": "[1]",
+   "text": "Kursziel erreicht ([1] 1.8–2.931)"
+  },
+  {
+   "t": "INTG",
+   "asOf": "2026-12-31",
+   "close": 24.38,
+   "type": "TARGET_REACHED",
+   "zone": [
+    17.5,
+    24.39
+   ],
+   "wave": "(3)",
+   "text": "Kursziel erreicht ((3) 17.5–24.39)"
+  },
+  {
+   "t": "IPDN",
+   "asOf": "2026-12-31",
+   "close": 0.5641,
+   "type": "INVALIDATED",
+   "level": 0.572,
+   "text": "Zählung ungültig: Schluss unter 0.572 – Neuzählung"
+  },
+  {
+   "t": "IPDN",
+   "asOf": "2026-12-31",
+   "close": 0.5641,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    0.6104,
+    0.6222
+   ],
+   "wave": "[2]",
+   "text": "Einstiegszone erreicht ([2] 0.6104–0.6222)"
+  },
+  {
+   "t": "IRLA",
+   "asOf": "2026-12-31",
+   "close": 54.38,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [3] statt [1]"
+  },
+  {
+   "t": "IVT",
+   "asOf": "2026-12-31",
+   "close": 29.62,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [4] statt [3]"
+  },
+  {
+   "t": "IVVD",
+   "asOf": "2026-12-31",
+   "close": 0.4015,
+   "type": "TARGET_REACHED",
+   "zone": [
+    0.2996,
+    0.4742
+   ],
+   "wave": "(5)",
+   "text": "Kursziel erreicht ((5) 0.2996–0.4742)"
+  },
+  {
+   "t": "IVZ",
+   "asOf": "2026-12-31",
+   "close": 27.18,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [3] statt [2]"
+  },
+  {
+   "t": "JBIO",
+   "asOf": "2026-12-31",
+   "close": 15.62,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [3]"
+  },
+  {
+   "t": "JBIO",
+   "asOf": "2026-12-31",
+   "close": 15.62,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    15.57,
+    16.21
+   ],
+   "wave": "(2)",
+   "text": "Einstiegszone erreicht ((2) 15.57–16.21)"
+  },
+  {
+   "t": "JBLU",
+   "asOf": "2026-12-31",
+   "close": 2.91,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [C] statt [3]"
+  },
+  {
+   "t": "JFU",
+   "asOf": "2026-12-31",
+   "close": 1.99,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [C] statt [B]"
+  },
+  {
+   "t": "JOE",
+   "asOf": "2026-12-31",
+   "close": 61.29,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [3] statt [2]"
+  },
+  {
+   "t": "JRSH",
+   "asOf": "2026-12-31",
+   "close": 5.92,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [3] statt [2]"
+  },
+  {
+   "t": "JWEL",
+   "asOf": "2026-12-31",
+   "close": 1.55,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [C] statt [B]"
+  },
+  {
+   "t": "JYD",
+   "asOf": "2026-12-31",
+   "close": 0.182,
+   "type": "TARGET_REACHED",
+   "zone": [
+    0.0832,
+    0.1933
+   ],
+   "wave": "(5)",
+   "text": "Kursziel erreicht ((5) 0.0832–0.1933)"
+  },
+  {
+   "t": "JZ",
+   "asOf": "2026-12-31",
+   "close": 1.03,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [3]"
+  },
+  {
+   "t": "KEN",
+   "asOf": "2026-12-31",
+   "close": 70.27,
+   "type": "INVALIDATED",
+   "level": 70.75,
+   "text": "Zählung ungültig: Schluss unter 70.75 – Neuzählung"
+  },
+  {
+   "t": "KGC",
+   "asOf": "2026-12-31",
+   "close": 17.93,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    9.153,
+    18.17
+   ],
+   "wave": "(C)",
+   "text": "Einstiegszone erreicht ((C) 9.153–18.17)"
+  },
+  {
+   "t": "KOP",
+   "asOf": "2026-12-31",
+   "close": 30.06,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    22.74,
+    31.02
+   ],
+   "wave": "(C)",
+   "text": "Einstiegszone erreicht ((C) 22.74–31.02)"
+  },
+  {
+   "t": "KRNT",
+   "asOf": "2026-12-31",
+   "close": 14,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [B] statt [3]"
+  },
+  {
+   "t": "KTOS",
+   "asOf": "2026-12-31",
+   "close": 31.8,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [B] statt [C]"
+  },
+  {
+   "t": "KULR",
+   "asOf": "2026-12-31",
+   "close": 1.31,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [1] statt [3]"
+  },
+  {
+   "t": "LAUR",
+   "asOf": "2026-12-31",
+   "close": 32.19,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    28.63,
+    33.15
+   ],
+   "wave": "(4)",
+   "text": "Einstiegszone erreicht ((4) 28.63–33.15)"
+  },
+  {
+   "t": "LEVI",
+   "asOf": "2026-12-31",
+   "close": 21.48,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [3] statt [2]"
+  },
+  {
+   "t": "LFT-P-A",
+   "asOf": "2026-12-31",
+   "close": 14.5,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [1]"
+  },
+  {
+   "t": "LFUS",
+   "asOf": "2026-12-31",
+   "close": 384.6,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [4] statt [1]"
+  },
+  {
+   "t": "LGIH",
+   "asOf": "2026-12-31",
+   "close": 31.34,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [5] statt [2]"
+  },
+  {
+   "t": "LGVN",
+   "asOf": "2026-12-31",
+   "close": 1.27,
+   "type": "TARGET_REACHED",
+   "zone": [
+    0.3274,
+    1.279
+   ],
+   "wave": "(3)",
+   "text": "Kursziel erreicht ((3) 0.3274–1.279)"
+  },
+  {
+   "t": "LII",
+   "asOf": "2026-12-31",
+   "close": 332.6,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    199.1,
+    340.8
+   ],
+   "wave": "(C)",
+   "text": "Einstiegszone erreicht ((C) 199.1–340.8)"
+  },
+  {
+   "t": "LITS",
+   "asOf": "2026-12-31",
+   "close": 0.6269,
+   "type": "TARGET_REACHED",
+   "zone": [
+    0.0206,
+    0.7407
+   ],
+   "wave": "[3]",
+   "text": "Kursziel erreicht ([3] 0.0206–0.7407)"
+  },
+  {
+   "t": "LIVE",
+   "asOf": "2026-12-31",
+   "close": 5.38,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [B] statt [C]"
+  },
+  {
+   "t": "LKFN",
+   "asOf": "2026-12-31",
+   "close": 50.59,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [3]"
+  },
+  {
+   "t": "LNN",
+   "asOf": "2026-12-31",
+   "close": 89.89,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [3]"
+  },
+  {
+   "t": "LOB",
+   "asOf": "2026-12-31",
+   "close": 27.23,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [3] statt [C]"
+  },
+  {
+   "t": "LOCO",
+   "asOf": "2026-12-31",
+   "close": 15.38,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [C] statt [B]"
+  },
+  {
+   "t": "LTH",
+   "asOf": "2026-12-31",
+   "close": 42.78,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [4] statt [3]"
+  },
+  {
+   "t": "LUNR",
+   "asOf": "2026-12-31",
+   "close": 8.94,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [3]"
+  },
+  {
+   "t": "LVLU",
+   "asOf": "2026-12-31",
+   "close": 3.71,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [1] statt [3]"
+  },
+  {
+   "t": "LVO",
+   "asOf": "2026-12-31",
+   "close": 1.77,
+   "type": "TARGET_REACHED",
+   "zone": [
+    0.4676,
+    1.978
+   ],
+   "wave": "(3)",
+   "text": "Kursziel erreicht ((3) 0.4676–1.978)"
+  },
+  {
+   "t": "LXRX",
+   "asOf": "2026-12-31",
+   "close": 1.58,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [3]"
+  },
+  {
+   "t": "LYFT",
+   "asOf": "2026-12-31",
+   "close": 15.51,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [3]"
+  },
+  {
+   "t": "MAAS",
+   "asOf": "2026-12-31",
+   "close": 10.96,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [3]"
+  },
+  {
+   "t": "MANH",
+   "asOf": "2026-12-31",
+   "close": 238.9,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [B] statt [4]"
+  },
+  {
+   "t": "MBWM",
+   "asOf": "2026-12-31",
+   "close": 50.75,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [4] statt [3]"
+  },
+  {
+   "t": "MD",
+   "asOf": "2026-12-31",
+   "close": 27.51,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [C] statt [B]"
+  },
+  {
+   "t": "MDLZ",
+   "asOf": "2026-12-30",
+   "close": 63.17,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [1]"
+  },
+  {
+   "t": "MDRR",
+   "asOf": "2026-12-31",
+   "close": 10.3,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [1] statt [3]"
+  },
+  {
+   "t": "MDU",
+   "asOf": "2026-12-31",
+   "close": 18.02,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [4] statt [3]"
+  },
+  {
+   "t": "MESO",
+   "asOf": "2026-12-31",
+   "close": 10.86,
+   "type": "TARGET_REACHED",
+   "zone": [
+    8.243,
+    10.97
+   ],
+   "wave": "(3)",
+   "text": "Kursziel erreicht ((3) 8.243–10.97)"
+  },
+  {
+   "t": "METCB",
+   "asOf": "2026-12-31",
+   "close": 3.27,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [1] statt [2]"
+  },
+  {
+   "t": "MGRX",
+   "asOf": "2026-12-31",
+   "close": 0.2945,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [C] statt [3]"
+  },
+  {
+   "t": "MLGO",
+   "asOf": "2026-12-31",
+   "close": 1.91,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [5] statt [3]"
+  },
+  {
+   "t": "MLM",
+   "asOf": "2026-12-31",
+   "close": 550.8,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [4] statt [3]"
+  },
+  {
+   "t": "MLM",
+   "asOf": "2026-12-31",
+   "close": 550.8,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    485.1,
+    563.4
+   ],
+   "wave": "(4)",
+   "text": "Einstiegszone erreicht ((4) 485.1–563.4)"
+  },
+  {
+   "t": "MNTS",
+   "asOf": "2026-12-31",
+   "close": 1.63,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [B] statt [5]"
+  },
+  {
+   "t": "MOVE",
+   "asOf": "2026-12-31",
+   "close": 2.89,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [1] statt [3]"
+  },
+  {
+   "t": "MPC",
+   "asOf": "2026-12-31",
+   "close": 379.1,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [5] statt [4]"
+  },
+  {
+   "t": "MRSH",
+   "asOf": "2026-12-31",
+   "close": 211.7,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [4] statt [3]"
+  },
+  {
+   "t": "MRTN",
+   "asOf": "2026-12-31",
+   "close": 11.42,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [3]"
+  },
+  {
+   "t": "MSGM",
+   "asOf": "2026-12-31",
+   "close": 3.21,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [C]"
+  },
+  {
+   "t": "MSGM",
+   "asOf": "2026-12-31",
+   "close": 3.21,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    2.659,
+    3.224
+   ],
+   "wave": "(2)",
+   "text": "Einstiegszone erreicht ((2) 2.659–3.224)"
+  },
+  {
+   "t": "MTSI",
+   "asOf": "2026-12-31",
+   "close": 226.2,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [4]"
+  },
+  {
+   "t": "MVBF",
+   "asOf": "2026-12-31",
+   "close": 18.76,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [3]"
+  },
+  {
+   "t": "MWG",
+   "asOf": "2026-12-31",
+   "close": 2.98,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [3]"
+  },
+  {
+   "t": "MYPS",
+   "asOf": "2026-12-31",
+   "close": 5.99,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [3] statt [2]"
+  },
+  {
+   "t": "NA",
+   "asOf": "2026-12-31",
+   "close": 0.8,
+   "type": "INVALIDATED",
+   "level": 0.8053,
+   "text": "Zählung ungültig: Schluss unter 0.8053 – Neuzählung"
+  },
+  {
+   "t": "NA",
+   "asOf": "2026-12-31",
+   "close": 0.8,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    0.8835,
+    0.9077
+   ],
+   "wave": "[2]",
+   "text": "Einstiegszone erreicht ([2] 0.8835–0.9077)"
+  },
+  {
+   "t": "NABL",
+   "asOf": "2026-12-31",
+   "close": 5.39,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    5.37,
+    6.563
+   ],
+   "wave": "(C)",
+   "text": "Einstiegszone erreicht ((C) 5.37–6.563)"
+  },
+  {
+   "t": "NBN",
+   "asOf": "2026-12-31",
+   "close": 112.9,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [4] statt [3]"
+  },
+  {
+   "t": "NBTB",
+   "asOf": "2026-12-31",
+   "close": 43.58,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [4] statt [3]"
+  },
+  {
+   "t": "NCPL",
+   "asOf": "2026-12-31",
+   "close": 0.3416,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [B] statt [5]"
+  },
+  {
+   "t": "NDRA",
+   "asOf": "2026-12-31",
+   "close": 3.98,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [C] statt [3]"
+  },
+  {
+   "t": "NECB",
+   "asOf": "2026-12-31",
+   "close": 25.49,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [4] statt [3]"
+  },
+  {
+   "t": "NEE",
+   "asOf": "2026-12-31",
+   "close": 82.25,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [4] statt [3]"
+  },
+  {
+   "t": "NEGG",
+   "asOf": "2026-12-31",
+   "close": 9.83,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [C] statt [B]"
+  },
+  {
+   "t": "NEOG",
+   "asOf": "2026-12-31",
+   "close": 10.28,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [A] statt [5]"
+  },
+  {
+   "t": "NEWT",
+   "asOf": "2026-12-31",
+   "close": 8.98,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [A] statt [2]"
+  },
+  {
+   "t": "NG",
+   "asOf": "2026-12-31",
+   "close": 4.78,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    3.403,
+    4.881
+   ],
+   "wave": "(C)",
+   "text": "Einstiegszone erreicht ((C) 3.403–4.881)"
+  },
+  {
+   "t": "NMAI",
+   "asOf": "2026-12-31",
+   "close": 11.75,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [1] statt [2]"
+  },
+  {
+   "t": "NRG",
+   "asOf": "2026-12-31",
+   "close": 104.9,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [3]"
+  },
+  {
+   "t": "NRIX",
+   "asOf": "2026-12-31",
+   "close": 15.27,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [C]"
+  },
+  {
+   "t": "NRP",
+   "asOf": "2026-12-31",
+   "close": 135.7,
+   "type": "INVALIDATED",
+   "level": 132.7,
+   "text": "Zählung ungültig: Schluss über 132.7 – Neuzählung"
+  },
+  {
+   "t": "NRXS",
+   "asOf": "2026-12-31",
+   "close": 4.62,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [3]"
+  },
+  {
+   "t": "NTNX",
+   "asOf": "2026-12-31",
+   "close": 53.09,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [B] statt [C]"
+  },
+  {
+   "t": "NTRS",
+   "asOf": "2026-12-31",
+   "close": 153.1,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [4] statt [3]"
+  },
+  {
+   "t": "NTRS",
+   "asOf": "2026-12-31",
+   "close": 153.1,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    131.4,
+    154.3
+   ],
+   "wave": "(4)",
+   "text": "Einstiegszone erreicht ((4) 131.4–154.3)"
+  },
+  {
+   "t": "NUTX",
+   "asOf": "2026-12-31",
+   "close": 152.5,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    139,
+    154.5
+   ],
+   "wave": "(2)",
+   "text": "Einstiegszone erreicht ((2) 139–154.5)"
+  },
+  {
+   "t": "NVCT",
+   "asOf": "2026-12-31",
+   "close": 17.65,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [3]"
+  },
+  {
+   "t": "NVR",
+   "asOf": "2026-12-31",
+   "close": 4663,
+   "type": "TARGET_REACHED",
+   "zone": [
+    3828,
+    4775
+   ],
+   "wave": "(C)",
+   "text": "Kursziel erreicht ((C) 3828–4775)"
+  },
+  {
+   "t": "NVTS",
+   "asOf": "2026-12-31",
+   "close": 6.54,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [3]"
+  },
+  {
+   "t": "NX",
+   "asOf": "2026-12-31",
+   "close": 15.12,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [3] statt [C]"
+  },
+  {
+   "t": "NXRT",
+   "asOf": "2026-12-31",
+   "close": 15.57,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [B] statt [C]"
+  },
+  {
+   "t": "NXXT",
+   "asOf": "2026-12-31",
+   "close": 0.81,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [1] statt [5]"
+  },
+  {
+   "t": "OBT",
+   "asOf": "2026-12-31",
+   "close": 32.93,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    28.94,
+    33.18
+   ],
+   "wave": "[4]",
+   "text": "Einstiegszone erreicht ([4] 28.94–33.18)"
+  },
+  {
+   "t": "OCG",
+   "asOf": "2026-12-31",
+   "close": 1.32,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [B] statt [3]"
+  },
+  {
+   "t": "OCS",
+   "asOf": "2026-12-31",
+   "close": 7.82,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [B] statt [C]"
+  },
+  {
+   "t": "ODD",
+   "asOf": "2026-12-31",
+   "close": 11.06,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [1] statt [2]"
+  },
+  {
+   "t": "OGS",
+   "asOf": "2026-12-31",
+   "close": 83.25,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [1]"
+  },
+  {
+   "t": "OKLO",
+   "asOf": "2026-12-31",
+   "close": 19.24,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [B] statt [C]"
+  },
+  {
+   "t": "OKTA",
+   "asOf": "2026-12-31",
+   "close": 249,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [B] statt [2]"
+  },
+  {
+   "t": "OLP",
+   "asOf": "2026-12-31",
+   "close": 20.87,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [3]"
+  },
+  {
+   "t": "OPBK",
+   "asOf": "2026-12-31",
+   "close": 13.19,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [4] statt [B]"
+  },
+  {
+   "t": "OPBK",
+   "asOf": "2026-12-31",
+   "close": 13.19,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    12.5,
+    13.7
+   ],
+   "wave": "(B)",
+   "text": "Einstiegszone erreicht ((B) 12.5–13.7)"
+  },
+  {
+   "t": "OPFI",
+   "asOf": "2026-12-31",
+   "close": 5.05,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [3] statt [2]"
+  },
+  {
+   "t": "OPRA",
+   "asOf": "2026-12-31",
+   "close": 14.27,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [3]"
+  },
+  {
+   "t": "OPTU",
+   "asOf": "2026-12-31",
+   "close": 0.3736,
+   "type": "TARGET_REACHED",
+   "zone": [
+    0.3337,
+    0.4493
+   ],
+   "wave": "(5)",
+   "text": "Kursziel erreicht ((5) 0.3337–0.4493)"
+  },
+  {
+   "t": "ORA",
+   "asOf": "2026-12-31",
+   "close": 82.96,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    72.34,
+    88.54
+   ],
+   "wave": "(C)",
+   "text": "Einstiegszone erreicht ((C) 72.34–88.54)"
+  },
+  {
+   "t": "ORI",
+   "asOf": "2026-12-31",
+   "close": 38.55,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    33.91,
+    38.75
+   ],
+   "wave": "(4)",
+   "text": "Einstiegszone erreicht ((4) 33.91–38.75)"
+  },
+  {
+   "t": "ORIC",
+   "asOf": "2026-12-31",
+   "close": 8.31,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [C] statt [C]"
+  },
+  {
+   "t": "ORMP",
+   "asOf": "2026-12-31",
+   "close": 3.33,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [C]"
+  },
+  {
+   "t": "OSPN",
+   "asOf": "2026-12-31",
+   "close": 29.18,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [B] statt [2]"
+  },
+  {
+   "t": "PAHC",
+   "asOf": "2026-12-31",
+   "close": 34.51,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [3]"
+  },
+  {
+   "t": "PALI",
+   "asOf": "2026-12-31",
+   "close": 0.8802,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [B] statt [5]"
+  },
+  {
+   "t": "PB",
+   "asOf": "2026-12-31",
+   "close": 61.4,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    53.73,
+    61.87
+   ],
+   "wave": "(C)",
+   "text": "Einstiegszone erreicht ((C) 53.73–61.87)"
+  },
+  {
+   "t": "PBF",
+   "asOf": "2026-12-31",
+   "close": 65.07,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [4] statt [3]"
+  },
+  {
+   "t": "PCAR",
+   "asOf": "2026-12-31",
+   "close": 105,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    90.88,
+    107
+   ],
+   "wave": "(4)",
+   "text": "Einstiegszone erreicht ((4) 90.88–107)"
+  },
+  {
+   "t": "PCB",
+   "asOf": "2026-12-31",
+   "close": 24.35,
+   "type": "INVALIDATED",
+   "level": 24.7,
+   "text": "Zählung ungültig: Schluss unter 24.7 – Neuzählung"
+  },
+  {
+   "t": "PDFS",
+   "asOf": "2026-12-31",
+   "close": 32.62,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [4]"
+  },
+  {
+   "t": "PDM",
+   "asOf": "2026-12-31",
+   "close": 9,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [C] statt [3]"
+  },
+  {
+   "t": "PDM",
+   "asOf": "2026-12-31",
+   "close": 9,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    8.621,
+    9.148
+   ],
+   "wave": "(4)",
+   "text": "Einstiegszone erreicht ((4) 8.621–9.148)"
+  },
+  {
+   "t": "PDX",
+   "asOf": "2026-12-31",
+   "close": 16.46,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    13.5,
+    17.95
+   ],
+   "wave": "(C)",
+   "text": "Einstiegszone erreicht ((C) 13.5–17.95)"
+  },
+  {
+   "t": "PFSI",
+   "asOf": "2026-12-31",
+   "close": 60.92,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    49.9,
+    63.7
+   ],
+   "wave": "(C)",
+   "text": "Einstiegszone erreicht ((C) 49.9–63.7)"
+  },
+  {
+   "t": "PGC",
+   "asOf": "2026-12-31",
+   "close": 36.07,
+   "type": "INVALIDATED",
+   "level": 37.05,
+   "text": "Zählung ungültig: Schluss unter 37.05 – Neuzählung"
+  },
+  {
+   "t": "PHG",
+   "asOf": "2026-12-31",
+   "close": 28.45,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [C] statt [3]"
+  },
+  {
+   "t": "PHM",
+   "asOf": "2026-12-31",
+   "close": 108.5,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    88.05,
+    108.9
+   ],
+   "wave": "(C)",
+   "text": "Einstiegszone erreicht ((C) 88.05–108.9)"
+  },
+  {
+   "t": "PKOH",
+   "asOf": "2026-12-31",
+   "close": 41.55,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [C] statt [B]"
+  },
+  {
+   "t": "PL",
+   "asOf": "2026-12-31",
+   "close": 11.53,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [4] statt [5]"
+  },
+  {
+   "t": "PLD",
+   "asOf": "2026-12-31",
+   "close": 127.8,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [B] statt [2]"
+  },
+  {
+   "t": "POR",
+   "asOf": "2026-12-31",
+   "close": 43.43,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    42.45,
+    45.04
+   ],
+   "wave": "(2)",
+   "text": "Einstiegszone erreicht ((2) 42.45–45.04)"
+  },
+  {
+   "t": "POWL",
+   "asOf": "2026-12-31",
+   "close": 153.3,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [4]"
+  },
+  {
+   "t": "PPLI",
+   "asOf": "2026-12-31",
+   "close": 39.06,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [3]"
+  },
+  {
+   "t": "PPTA",
+   "asOf": "2026-12-31",
+   "close": 15.58,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    11.78,
+    15.87
+   ],
+   "wave": "(C)",
+   "text": "Einstiegszone erreicht ((C) 11.78–15.87)"
+  },
+  {
+   "t": "PRE",
+   "asOf": "2026-12-31",
+   "close": 7.58,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [C] statt [2]"
+  },
+  {
+   "t": "PRFX",
+   "asOf": "2026-12-31",
+   "close": 1.83,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [4] statt [3]"
+  },
+  {
+   "t": "PRI",
+   "asOf": "2026-12-31",
+   "close": 259,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    222.4,
+    260.2
+   ],
+   "wave": "[4]",
+   "text": "Einstiegszone erreicht ([4] 222.4–260.2)"
+  },
+  {
+   "t": "PRM",
+   "asOf": "2026-12-31",
+   "close": 27.64,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [1]"
+  },
+  {
+   "t": "PSA",
+   "asOf": "2026-12-31",
+   "close": 316.6,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [4] statt [5]"
+  },
+  {
+   "t": "PSX",
+   "asOf": "2026-12-31",
+   "close": 260.3,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [3] statt [4]"
+  },
+  {
+   "t": "PW-P-A",
+   "asOf": "2026-12-31",
+   "close": 6.79,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [C] statt [2]"
+  },
+  {
+   "t": "QURE",
+   "asOf": "2026-12-31",
+   "close": 17.99,
+   "type": "TARGET_REACHED",
+   "zone": [
+    10.27,
+    18.62
+   ],
+   "wave": "[C]",
+   "text": "Kursziel erreicht ([C] 10.27–18.62)"
+  },
+  {
+   "t": "RCAT",
+   "asOf": "2026-12-31",
+   "close": 2.22,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [3] statt [C]"
+  },
+  {
+   "t": "RCON",
+   "asOf": "2026-12-31",
+   "close": 1.08,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [1] statt [C]"
+  },
+  {
+   "t": "RDCM",
+   "asOf": "2026-12-31",
+   "close": 11.92,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    11.69,
+    12.23
+   ],
+   "wave": "(4)",
+   "text": "Einstiegszone erreicht ((4) 11.69–12.23)"
+  },
+  {
+   "t": "REBN",
+   "asOf": "2026-12-31",
+   "close": 0.6174,
+   "type": "TARGET_REACHED",
+   "zone": [
+    0.2196,
+    0.7329
+   ],
+   "wave": "(3)",
+   "text": "Kursziel erreicht ((3) 0.2196–0.7329)"
+  },
+  {
+   "t": "REGN",
+   "asOf": "2026-12-31",
+   "close": 1027,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [B]"
+  },
+  {
+   "t": "REI",
+   "asOf": "2026-12-31",
+   "close": 0.935,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [B] statt [C]"
+  },
+  {
+   "t": "RFL",
+   "asOf": "2026-12-31",
+   "close": 1.31,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    1.009,
+    1.306
+   ],
+   "wave": "(4)",
+   "text": "Einstiegszone erreicht ((4) 1.009–1.306)"
+  },
+  {
+   "t": "RGC",
+   "asOf": "2026-12-31",
+   "close": 5.09,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [5] statt [A]"
+  },
+  {
+   "t": "RGLD",
+   "asOf": "2026-12-31",
+   "close": 253.5,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [4] statt [5]"
+  },
+  {
+   "t": "RITM-P-A",
+   "asOf": "2026-12-31",
+   "close": 22.99,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [C] statt [B]"
+  },
+  {
+   "t": "RMD",
+   "asOf": "2026-12-31",
+   "close": 237.4,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [4] statt [3]"
+  },
+  {
+   "t": "ROCK",
+   "asOf": "2026-12-31",
+   "close": 22.99,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [4] statt [2]"
+  },
+  {
+   "t": "RR",
+   "asOf": "2026-12-31",
+   "close": 0.6789,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [3] statt [C]"
+  },
+  {
+   "t": "RRBI",
+   "asOf": "2026-12-31",
+   "close": 87.72,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [1]"
+  },
+  {
+   "t": "RRBI",
+   "asOf": "2026-12-31",
+   "close": 87.72,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    81.73,
+    90.49
+   ],
+   "wave": "(4)",
+   "text": "Einstiegszone erreicht ((4) 81.73–90.49)"
+  },
+  {
+   "t": "RUSHA",
+   "asOf": "2026-12-31",
+   "close": 42.91,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    35.62,
+    42.96
+   ],
+   "wave": "(4)",
+   "text": "Einstiegszone erreicht ((4) 35.62–42.96)"
+  },
+  {
+   "t": "RUSHB",
+   "asOf": "2026-12-31",
+   "close": 49.88,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [4] statt [5]"
+  },
+  {
+   "t": "RVMD",
+   "asOf": "2026-12-31",
+   "close": 172.3,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [4] statt [3]"
+  },
+  {
+   "t": "RYAAY",
+   "asOf": "2026-12-31",
+   "close": 57.06,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [4] statt [3]"
+  },
+  {
+   "t": "SACH-P-A",
+   "asOf": "2026-12-31",
+   "close": 16.61,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [1]"
+  },
+  {
+   "t": "SAIC",
+   "asOf": "2026-12-31",
+   "close": 150.2,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [3] statt [4]"
+  },
+  {
+   "t": "SAMG",
+   "asOf": "2026-12-31",
+   "close": 10.21,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [3]"
+  },
+  {
+   "t": "SBCF",
+   "asOf": "2026-12-31",
+   "close": 26.73,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [C]"
+  },
+  {
+   "t": "SBFG",
+   "asOf": "2026-12-31",
+   "close": 25.71,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [4] statt [3]"
+  },
+  {
+   "t": "SBFG",
+   "asOf": "2026-12-31",
+   "close": 25.71,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    23.74,
+    26.47
+   ],
+   "wave": "(4)",
+   "text": "Einstiegszone erreicht ((4) 23.74–26.47)"
+  },
+  {
+   "t": "SCHW",
+   "asOf": "2026-12-31",
+   "close": 92.25,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [A] statt [5]"
+  },
+  {
+   "t": "SCI",
+   "asOf": "2026-12-31",
+   "close": 74.32,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    67.28,
+    74.5
+   ],
+   "wave": "(C)",
+   "text": "Einstiegszone erreicht ((C) 67.28–74.5)"
+  },
+  {
+   "t": "SCLX",
+   "asOf": "2026-12-31",
+   "close": 0.5536,
+   "type": "TARGET_REACHED",
+   "zone": [
+    0.3807,
+    0.5658
+   ],
+   "wave": "(5)",
+   "text": "Kursziel erreicht ((5) 0.3807–0.5658)"
+  },
+  {
+   "t": "SENEB",
+   "asOf": "2026-12-31",
+   "close": 34.35,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [4] statt [5]"
+  },
+  {
+   "t": "SEVN",
+   "asOf": "2026-12-31",
+   "close": 6.86,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [1] statt [2]"
+  },
+  {
+   "t": "SFM",
+   "asOf": "2026-12-31",
+   "close": 48.45,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    34.18,
+    49.47
+   ],
+   "wave": "(C)",
+   "text": "Einstiegszone erreicht ((C) 34.18–49.47)"
+  },
+  {
+   "t": "SGI",
+   "asOf": "2026-12-31",
+   "close": 56.33,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    44.79,
+    57.64
+   ],
+   "wave": "(C)",
+   "text": "Einstiegszone erreicht ((C) 44.79–57.64)"
+  },
+  {
+   "t": "SGMT",
+   "asOf": "2026-12-31",
+   "close": 8.95,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [3] statt [2]"
+  },
+  {
+   "t": "SHC",
+   "asOf": "2026-12-31",
+   "close": 17.27,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [3] statt [2]"
+  },
+  {
+   "t": "SHLS",
+   "asOf": "2026-12-31",
+   "close": 6.49,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    4.73,
+    6.774
+   ],
+   "wave": "(C)",
+   "text": "Einstiegszone erreicht ((C) 4.73–6.774)"
+  },
+  {
+   "t": "SHW",
+   "asOf": "2026-12-31",
+   "close": 333,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [4] statt [3]"
+  },
+  {
+   "t": "SII",
+   "asOf": "2026-12-31",
+   "close": 95.64,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    73.8,
+    96.43
+   ],
+   "wave": "(C)",
+   "text": "Einstiegszone erreicht ((C) 73.8–96.43)"
+  },
+  {
+   "t": "SIM",
+   "asOf": "2026-12-31",
+   "close": 18,
+   "type": "INVALIDATED",
+   "level": 20.74,
+   "text": "Zählung ungültig: Schluss unter 20.74 – Neuzählung"
+  },
+  {
+   "t": "SITC",
+   "asOf": "2026-12-31",
+   "close": 0.425,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    0.2058,
+    0.4801
+   ],
+   "wave": "(5)",
+   "text": "Einstiegszone erreicht ((5) 0.2058–0.4801)"
+  },
+  {
+   "t": "SLM",
+   "asOf": "2026-12-31",
+   "close": 14.49,
+   "type": "TARGET_REACHED",
+   "zone": [
+    10.76,
+    15.51
+   ],
+   "wave": "(3)",
+   "text": "Kursziel erreicht ((3) 10.76–15.51)"
+  },
+  {
+   "t": "SLMBP",
+   "asOf": "2026-12-31",
+   "close": 69,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    68.98,
+    85.04
+   ],
+   "wave": "[2]",
+   "text": "Einstiegszone erreicht ([2] 68.98–85.04)"
+  },
+  {
+   "t": "SLND",
+   "asOf": "2026-12-31",
+   "close": 0.4989,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [5] statt [1]"
+  },
+  {
+   "t": "SLNH",
+   "asOf": "2026-12-31",
+   "close": 0.2872,
+   "type": "TARGET_REACHED",
+   "zone": [
+    0.0916,
+    0.3094
+   ],
+   "wave": "(3)",
+   "text": "Kursziel erreicht ((3) 0.0916–0.3094)"
+  },
+  {
+   "t": "SLQT",
+   "asOf": "2026-12-31",
+   "close": 6.47,
+   "type": "TARGET_REACHED",
+   "zone": [
+    3.131,
+    6.728
+   ],
+   "wave": "(5)",
+   "text": "Kursziel erreicht ((5) 3.131–6.728)"
+  },
+  {
+   "t": "SLRC",
+   "asOf": "2026-12-31",
+   "close": 10.93,
+   "type": "TARGET_REACHED",
+   "zone": [
+    8.21,
+    11.04
+   ],
+   "wave": "(3)",
+   "text": "Kursziel erreicht ((3) 8.21–11.04)"
+  },
+  {
+   "t": "SLVM",
+   "asOf": "2026-12-31",
+   "close": 35.7,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [B] statt [C]"
+  },
+  {
+   "t": "SMG",
+   "asOf": "2026-12-31",
+   "close": 49.22,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [3]"
+  },
+  {
+   "t": "SMG",
+   "asOf": "2026-12-31",
+   "close": 49.22,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    46.64,
+    51.55
+   ],
+   "wave": "(2)",
+   "text": "Einstiegszone erreicht ((2) 46.64–51.55)"
+  },
+  {
+   "t": "SMRT",
+   "asOf": "2026-12-31",
+   "close": 1.39,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [C]"
+  },
+  {
+   "t": "SMX",
+   "asOf": "2026-12-31",
+   "close": 11.87,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [3] statt [1]"
+  },
+  {
+   "t": "SNDR",
+   "asOf": "2026-12-31",
+   "close": 27.37,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    25.07,
+    27.62
+   ],
+   "wave": "[2]",
+   "text": "Einstiegszone erreicht ([2] 25.07–27.62)"
+  },
+  {
+   "t": "SNWV",
+   "asOf": "2026-12-31",
+   "close": 1.28,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [C] statt [B]"
+  },
+  {
+   "t": "SNX",
+   "asOf": "2026-12-31",
+   "close": 242.6,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [3] statt [4]"
+  },
+  {
+   "t": "SOFI",
+   "asOf": "2026-12-31",
+   "close": 12.65,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    9.957,
+    12.85
+   ],
+   "wave": "(C)",
+   "text": "Einstiegszone erreicht ((C) 9.957–12.85)"
+  },
+  {
+   "t": "SOGP",
+   "asOf": "2026-12-31",
+   "close": 7.16,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [B] statt [2]"
+  },
+  {
+   "t": "SON",
+   "asOf": "2026-12-31",
+   "close": 43.79,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [4]"
+  },
+  {
+   "t": "SPIR",
+   "asOf": "2026-12-31",
+   "close": 7.99,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [3]"
+  },
+  {
+   "t": "SPRO",
+   "asOf": "2026-12-31",
+   "close": 0.8568,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [3] statt [C]"
+  },
+  {
+   "t": "SPT",
+   "asOf": "2026-12-31",
+   "close": 8.86,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [5]"
+  },
+  {
+   "t": "SR",
+   "asOf": "2026-12-31",
+   "close": 77.94,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    71.51,
+    78.13
+   ],
+   "wave": "(C)",
+   "text": "Einstiegszone erreicht ((C) 71.51–78.13)"
+  },
+  {
+   "t": "STEM",
+   "asOf": "2026-12-31",
+   "close": 0.584,
+   "type": "TARGET_REACHED",
+   "zone": [
+    0.4137,
+    0.641
+   ],
+   "wave": "(5)",
+   "text": "Kursziel erreicht ((5) 0.4137–0.641)"
+  },
+  {
+   "t": "STHO",
+   "asOf": "2026-12-31",
+   "close": 6.05,
+   "type": "TARGET_REACHED",
+   "zone": [
+    6.049,
+    6.08
+   ],
+   "wave": "(5)",
+   "text": "Kursziel erreicht ((5) 6.049–6.08)"
+  },
+  {
+   "t": "STOK",
+   "asOf": "2026-12-31",
+   "close": 31.26,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [3] statt [2]"
+  },
+  {
+   "t": "SWIM",
+   "asOf": "2026-12-31",
+   "close": 8.18,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [5] statt [4]"
+  },
+  {
+   "t": "TDOC",
+   "asOf": "2026-12-31",
+   "close": 7.72,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [C] statt [3]"
+  },
+  {
+   "t": "TEL",
+   "asOf": "2026-12-31",
+   "close": 211.1,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [4] statt [3]"
+  },
+  {
+   "t": "TENB",
+   "asOf": "2026-12-31",
+   "close": 61.83,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [1] statt [B]"
+  },
+  {
+   "t": "TEO",
+   "asOf": "2026-12-31",
+   "close": 11.11,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [3] statt [3]"
+  },
+  {
+   "t": "TGB",
+   "asOf": "2026-12-31",
+   "close": 7.19,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [4] statt [3]"
+  },
+  {
+   "t": "TGB",
+   "asOf": "2026-12-31",
+   "close": 7.19,
+   "type": "TARGET_REACHED",
+   "zone": [
+    6.78,
+    10.83
+   ],
+   "wave": "[3]",
+   "text": "Kursziel erreicht ([3] 6.78–10.83)"
+  },
+  {
+   "t": "TGEN",
+   "asOf": "2026-12-31",
+   "close": 1.42,
+   "type": "TARGET_REACHED",
+   "zone": [
+    0.577,
+    1.457
+   ],
+   "wave": "(3)",
+   "text": "Kursziel erreicht ((3) 0.577–1.457)"
+  },
+  {
+   "t": "THCH",
+   "asOf": "2026-12-31",
+   "close": 1.31,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [3] statt [1]"
+  },
+  {
+   "t": "THFF",
+   "asOf": "2026-12-31",
+   "close": 64.09,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    55.97,
+    65.94
+   ],
+   "wave": "[4]",
+   "text": "Einstiegszone erreicht ([4] 55.97–65.94)"
+  },
+  {
+   "t": "THRY",
+   "asOf": "2026-12-31",
+   "close": 0.5878,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [3] statt [1]"
+  },
+  {
+   "t": "TIGR",
+   "asOf": "2026-12-31",
+   "close": 3.9,
+   "type": "TARGET_REACHED",
+   "zone": [
+    3.455,
+    4.078
+   ],
+   "wave": "(5)",
+   "text": "Kursziel erreicht ((5) 3.455–4.078)"
+  },
+  {
+   "t": "TMQ",
+   "asOf": "2026-12-31",
+   "close": 1.44,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [B] statt [A]"
+  },
+  {
+   "t": "TMUS",
+   "asOf": "2026-12-31",
+   "close": 168.8,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    136.8,
+    169.2
+   ],
+   "wave": "(C)",
+   "text": "Einstiegszone erreicht ((C) 136.8–169.2)"
+  },
+  {
+   "t": "TNGX",
+   "asOf": "2026-12-31",
+   "close": 24.19,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [1] statt [1]"
+  },
+  {
+   "t": "TNON",
+   "asOf": "2026-12-31",
+   "close": 1.03,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [5] statt [3]"
+  },
+  {
+   "t": "TOL",
+   "asOf": "2026-12-31",
+   "close": 126.4,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [4] statt [3]"
+  },
+  {
+   "t": "TOPS",
+   "asOf": "2026-12-31",
+   "close": 2.3,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [5]"
+  },
+  {
+   "t": "TPG",
+   "asOf": "2026-12-31",
+   "close": 45.71,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [3]"
+  },
+  {
+   "t": "TRNO",
+   "asOf": "2026-12-31",
+   "close": 63.2,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [3] statt [B]"
+  },
+  {
+   "t": "TRX",
+   "asOf": "2026-12-31",
+   "close": 0.697,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    0.5166,
+    0.7328
+   ],
+   "wave": "(C)",
+   "text": "Einstiegszone erreicht ((C) 0.5166–0.7328)"
+  },
+  {
+   "t": "TSHA",
+   "asOf": "2026-12-31",
+   "close": 3.99,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [4] statt [2]"
+  },
+  {
+   "t": "TTC",
+   "asOf": "2026-12-31",
+   "close": 89.04,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [4] statt [3]"
+  },
+  {
+   "t": "TTWO",
+   "asOf": "2026-12-31",
+   "close": 204.8,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    183.3,
+    210.7
+   ],
+   "wave": "(C)",
+   "text": "Einstiegszone erreicht ((C) 183.3–210.7)"
+  },
+  {
+   "t": "TW",
+   "asOf": "2026-12-31",
+   "close": 125.2,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [4] statt [3]"
+  },
+  {
+   "t": "TWAV",
+   "asOf": "2026-12-31",
+   "close": 0.6497,
+   "type": "INVALIDATED",
+   "level": 0.7004,
+   "text": "Zählung ungültig: Schluss unter 0.7004 – Neuzählung"
+  },
+  {
+   "t": "UBER",
+   "asOf": "2026-12-31",
+   "close": 58.37,
+   "type": "INVALIDATED",
+   "level": 60.63,
+   "text": "Zählung ungültig: Schluss unter 60.63 – Neuzählung"
+  },
+  {
+   "t": "UBER",
+   "asOf": "2026-12-31",
+   "close": 58.37,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    46.25,
+    58.69
+   ],
+   "wave": "(C)",
+   "text": "Einstiegszone erreicht ((C) 46.25–58.69)"
+  },
+  {
+   "t": "UHT",
+   "asOf": "2026-12-31",
+   "close": 36.75,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [3] statt [3]"
+  },
+  {
+   "t": "USAU",
+   "asOf": "2026-12-31",
+   "close": 7.19,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [B] statt [2]"
+  },
+  {
+   "t": "USBC",
+   "asOf": "2026-12-31",
+   "close": 0.2891,
+   "type": "INVALIDATED",
+   "level": 0.3022,
+   "text": "Zählung ungültig: Schluss unter 0.3022 – Neuzählung"
+  },
+  {
+   "t": "USBC",
+   "asOf": "2026-12-31",
+   "close": 0.2891,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    0.3243,
+    0.3311
+   ],
+   "wave": "[2]",
+   "text": "Einstiegszone erreicht ([2] 0.3243–0.3311)"
+  },
+  {
+   "t": "USEA",
+   "asOf": "2026-12-31",
+   "close": 3.46,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [B] statt [3]"
+  },
+  {
+   "t": "UTMD",
+   "asOf": "2026-12-31",
+   "close": 69.54,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    67.14,
+    69.97
+   ],
+   "wave": "(4)",
+   "text": "Einstiegszone erreicht ((4) 67.14–69.97)"
+  },
+  {
+   "t": "VABK",
+   "asOf": "2026-12-31",
+   "close": 43.34,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    39.41,
+    43.42
+   ],
+   "wave": "(4)",
+   "text": "Einstiegszone erreicht ((4) 39.41–43.42)"
+  },
+  {
+   "t": "VALN",
+   "asOf": "2026-12-31",
+   "close": 4.7,
+   "type": "TARGET_REACHED",
+   "zone": [
+    3.56,
+    4.78
+   ],
+   "wave": "(5)",
+   "text": "Kursziel erreicht ((5) 3.56–4.78)"
+  },
+  {
+   "t": "VATE",
+   "asOf": "2026-12-31",
+   "close": 2.54,
+   "type": "TARGET_REACHED",
+   "zone": [
+    1.135,
+    2.803
+   ],
+   "wave": "(3)",
+   "text": "Kursziel erreicht ((3) 1.135–2.803)"
+  },
+  {
+   "t": "VERA",
+   "asOf": "2026-12-31",
+   "close": 30.52,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [B] statt [2]"
+  },
+  {
+   "t": "VIRT",
+   "asOf": "2026-12-31",
+   "close": 50.66,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    46.45,
+    52
+   ],
+   "wave": "(C)",
+   "text": "Einstiegszone erreicht ((C) 46.45–52)"
+  },
+  {
+   "t": "VIVO",
+   "asOf": "2026-12-31",
+   "close": 1.35,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [B] statt [C]"
+  },
+  {
+   "t": "VKTX",
+   "asOf": "2026-12-31",
+   "close": 27.37,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [A]"
+  },
+  {
+   "t": "VMAR",
+   "asOf": "2026-12-31",
+   "close": 6.74,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [4] statt [C]"
+  },
+  {
+   "t": "VRCA",
+   "asOf": "2026-12-31",
+   "close": 4.03,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [C] statt [3]"
+  },
+  {
+   "t": "VSEC",
+   "asOf": "2026-12-31",
+   "close": 184.8,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [4] statt [3]"
+  },
+  {
+   "t": "VST",
+   "asOf": "2026-12-31",
+   "close": 138.7,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [B] statt [3]"
+  },
+  {
+   "t": "VUZI",
+   "asOf": "2026-12-31",
+   "close": 1.14,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [3] statt [C]"
+  },
+  {
+   "t": "WAFD",
+   "asOf": "2026-12-31",
+   "close": 23.34,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    15.04,
+    23.94
+   ],
+   "wave": "(C)",
+   "text": "Einstiegszone erreicht ((C) 15.04–23.94)"
+  },
+  {
+   "t": "WCN",
+   "asOf": "2026-12-31",
+   "close": 173.3,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [4] statt [3]"
+  },
+  {
+   "t": "WETH",
+   "asOf": "2026-12-31",
+   "close": 0.7685,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [1] statt [3]"
+  },
+  {
+   "t": "WFRD",
+   "asOf": "2026-12-31",
+   "close": 83.62,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [A] statt [3]"
+  },
+  {
+   "t": "WGS",
+   "asOf": "2026-12-31",
+   "close": 49.21,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [3]"
+  },
+  {
+   "t": "WHG",
+   "asOf": "2026-12-31",
+   "close": 13.73,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [C]"
+  },
+  {
+   "t": "WNW",
+   "asOf": "2026-12-31",
+   "close": 5.25,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [C] statt [3]"
+  },
+  {
+   "t": "XGN",
+   "asOf": "2026-12-31",
+   "close": 4.8,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [3] statt [C]"
+  },
+  {
+   "t": "XHR",
+   "asOf": "2026-12-31",
+   "close": 19.75,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [C] statt [B]"
+  },
+  {
+   "t": "XLO",
+   "asOf": "2026-12-31",
+   "close": 8.21,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [3] statt [1]"
+  },
+  {
+   "t": "XNCR",
+   "asOf": "2026-12-31",
+   "close": 34.36,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [3] statt [2]"
+  },
+  {
+   "t": "XNET",
+   "asOf": "2026-12-31",
+   "close": 3.1,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [4] statt [5]"
+  },
+  {
+   "t": "XTNT",
+   "asOf": "2026-12-31",
+   "close": 0.129,
+   "type": "TARGET_REACHED",
+   "zone": [
+    0.0358,
+    0.1419
+   ],
+   "wave": "(3)",
+   "text": "Kursziel erreicht ((3) 0.0358–0.1419)"
+  },
+  {
+   "t": "XYL",
+   "asOf": "2026-12-31",
+   "close": 95.29,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    79.59,
+    96.09
+   ],
+   "wave": "(C)",
+   "text": "Einstiegszone erreicht ((C) 79.59–96.09)"
+  },
+  {
+   "t": "YI",
+   "asOf": "2026-12-31",
+   "close": 2.94,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [3] statt [1]"
+  },
+  {
+   "t": "YYAI",
+   "asOf": "2026-12-31",
+   "close": 0.7011,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [2] statt [3]"
+  },
+  {
+   "t": "ZION",
+   "asOf": "2026-12-31",
+   "close": 55.24,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [C] statt [3]"
+  },
+  {
+   "t": "ZSTK",
+   "asOf": "2026-12-31",
+   "close": 0.6948,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [1] statt [5]"
+  },
+  {
+   "t": "ZSTK",
+   "asOf": "2026-12-31",
+   "close": 0.6948,
+   "type": "TARGET_REACHED",
+   "zone": [
+    0.7215,
+    0.8
+   ],
+   "wave": "(5)",
+   "text": "Kursziel erreicht ((5) 0.7215–0.8)"
+  },
+  {
+   "t": "ZVIA",
+   "asOf": "2026-12-31",
+   "close": 0.925,
+   "type": "ENTRY_REACHED",
+   "zone": [
+    0.8545,
+    0.9408
+   ],
+   "wave": "(5)",
+   "text": "Einstiegszone erreicht ((5) 0.8545–0.9408)"
+  },
+  {
+   "t": "ZWS",
+   "asOf": "2026-12-31",
+   "close": 44.73,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [4] statt [3]"
   }
  ]
 }

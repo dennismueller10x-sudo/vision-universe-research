@@ -188,6 +188,40 @@
     var src = o.logo === false ? null : o.logo || (o.ctx.region === "US" ? "/discover/logos/files/" + encodeURIComponent(o.ctx.ticker) + ".png" : null);
     return '<span class="vu-shead-logo" data-mono="' + mono + '">' + (src ? '<img src="' + esc(src) + '" alt="" width="76" height="76" loading="lazy" decoding="async">' : "") + "</span>";
   }
+  /* Europa-Logo (Owner 01.01.2027): nur ein freigegebenes Logo aus discover/logos/index.json (dieselbe geteilte Liste wie
+     assets/vu-ui.js und discover/ui/logos.js, __vuLogoIndex). Schluessel ist der Listing-Ticker (SAP.DE); ohne Ticker im
+     Kontext (Aufruf ueber die securityId) der Eintrag, dessen securityId dazu passt (core/identity.js). */
+  function logoIndex() {
+    if (!root.fetch) return Promise.resolve({});
+    return root.__vuLogoIndex || (root.__vuLogoIndex = root.fetch("/discover/logos/index.json", { cache: "default", priority: "low" })
+      .then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
+      .then(function (m) {
+        if (m && m.t != null) { var f = {}, x = m.x || {}; String(m.t).split(",").forEach(function (s) { if (s) f[s] = x[s] || "files/" + s + ".png"; }); return { files: f, dark: m.d || [] }; }
+        return m;
+      }));
+  }
+  function europeLogoKey(ctx, files) {
+    if (ctx.ticker && files[ctx.ticker]) return ctx.ticker;
+    var Id = root.VUCore && root.VUCore.Identity, keys = Object.keys(files);
+    if (!Id || !Id.securityIdForTicker) return null;
+    for (var i = 0; i < keys.length; i++) {
+      if (keys[i].indexOf(".") < 0) continue;
+      try { if (Id.securityIdForTicker(keys[i]) + "_" + ctx.mic === ctx.securityId) return keys[i]; } catch (e) { /* weiter */ }
+    }
+    return null;
+  }
+  function europeLogo(slot, ctx, key) {
+    logoIndex().then(function (d) {
+      var files = (d && d.files) || {}, k = key && files[key] ? key : europeLogoKey(ctx, files);
+      if (!k || !slot.isConnected || slot.querySelector("img")) return;
+      var im = root.document.createElement("img");
+      im.alt = ""; im.width = 76; im.height = 76; im.decoding = "async";
+      im.addEventListener("error", function () { im.remove(); });
+      im.addEventListener("load", function () { if (im.naturalWidth > im.naturalHeight * 1.6) slot.setAttribute("data-wide", ""); });
+      im.src = "/discover/logos/" + files[k];
+      slot.appendChild(im);
+    });
+  }
   /** Anzeigename aus dem Manifest-Ausschnitt. Der Ausschnitt fuehrt US-Namen unter dem Kuerzel (wie seine Modullisten),
    *  nicht unter dem Kontext-Schluessel (US:ref_<T>); Europa traegt noch keine Namen. */
   function shardName(ctx, m) {
@@ -281,7 +315,7 @@
   }
 
   /**
-   * Einheitlicher Aktienkopf der Modul-Aktienseiten. o: {ctx, current, name, exchange, logo, price:{value,currency,changePct,changeLabel,kind,at},
+   * Einheitlicher Aktienkopf der Modul-Aktienseiten. o: {ctx, current, name, exchange, logo, logoKey (Europa, sonst ctx.ticker), price:{value,currency,changePct,changeLabel,kind,at},
    * actions: Node (ersetzt das Herz), others: false | Element (Ort der Pillen; Standard: Ende des umgebenden <main>, bleibt dort am Ende)}.
    * o.back wird nicht mehr gezeigt: der Zurück-Pfeil führt immer zur Aktienseite /aktie/#/<T>.
    * @returns {{setPrice:function, dispose:function, el:Element, others:{el:Element, place:function}}}
@@ -314,6 +348,7 @@
       if (back.href === root.location.href) { e.preventDefault(); root.location.assign("/willkommen/"); }
     });
     var img = wrap.querySelector(".vu-shead-logo img");
+    if (!img && o.logo !== false && ctx.region === "EUROPE" && !o.logo) europeLogo(wrap.querySelector(".vu-shead-logo"), ctx, o.logoKey);
     if (img) img.addEventListener("error", function () { img.remove(); });
     /* App-Konzept 2 (Owner 14.11.2026, „Logos nicht gequetscht“): Wortmarken (deutlich breiter als hoch) bekommen weniger Rand. */
     function wide() { if (img.naturalWidth > img.naturalHeight * 1.6) img.parentNode.setAttribute("data-wide", ""); }
@@ -387,5 +422,5 @@
     return hit ? mount(host, hit.ctx, hit.product, opts) : null;
   }
 
-  return Object.freeze({ VERSION: VERSION, MODULES: MODULES, PERSPECTIVE: PERSPECTIVE, ORDER: ORDER, OTHERS: OTHERS, html: html, mount: mount, loadShard: loadShard, head: head, others: others, othersHtml: othersHtml, shortName: shortName, subLine: subLine, auto: auto, priceHtml: priceHtml, money: money, shardName: shardName });
+  return Object.freeze({ VERSION: VERSION, MODULES: MODULES, PERSPECTIVE: PERSPECTIVE, ORDER: ORDER, OTHERS: OTHERS, html: html, mount: mount, loadShard: loadShard, head: head, others: others, othersHtml: othersHtml, shortName: shortName, subLine: subLine, auto: auto, priceHtml: priceHtml, money: money, shardName: shardName, europeLogoKey: europeLogoKey });
 });

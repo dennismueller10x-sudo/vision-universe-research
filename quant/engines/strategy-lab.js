@@ -135,27 +135,28 @@
     var head = p.head, w = checkConfig(head, c), P = head.periods, first = 0, K = P.length, k, i;
     if (c.from) while (first < K && P[first].from < c.from) first++;
     while (K > first && P[K - 1].open) K--;
-    var nav = 1, bench = 1, equal = 1, cash = 1, held = new Map(), months = [], rebalances = [], turnover = 0, costs = 0, delistedHeld = 0, since = 0;
+    var nav = 1, bench = 1, equal = 1, cash = 1, held = new Map(), months = [], parts = c.detail && p.extras ? [] : null, rebalances = [], turnover = 0, costs = 0, delistedHeld = 0, since = 0;
     for (k = first; k < K; k++) {
-      var per = P[k];
+      var per = P[k], paid = 0;
       if ((k - first) % c.every === 0) {
         var sel = pick(p, k, w, c), target = new Map(), shares = weigh(sel, c.weighting), traded = 0, cost = 0;
-        sel.forEach(function (x, i) { target.set(x.title, { w: shares[i], hs: p.spread[x.row] }); });
+        sel.forEach(function (x, i) { target.set(x.title, { w: shares[i], hs: p.spread[x.row], s: x.sector }); });
         held.forEach(function (h, t) { var d = Math.abs((target.has(t) ? target.get(t).w : 0) - h.w); traded += d; cost += d * (FLAT_BPS + h.hs) / 1e4; });
         target.forEach(function (x, t) { if (!held.has(t)) { traded += x.w; cost += x.w * (FLAT_BPS + x.hs) / 1e4; } });
         rebalances.push({ k: k, date: per.from, titles: sel.map(function (x) { return x.title; }), sectors: sel.map(function (x) { return x.sector; }), weights: shares, inn: sel.filter(function (x) { return !held.has(x.title); }).length, out: Array.from(held.keys()).filter(function (t) { return !target.has(t); }).length });
         held = target; cash = sel.length ? 0 : 1; turnover += traded / 2;
-        if (c.costs !== false) { nav *= 1 - cost; costs += cost; }
+        if (c.costs !== false) { nav *= 1 - cost; costs += cost; paid = cost; }
       }
       /* Erträge der Periode: gewählte und weiter gehaltene Titel; ein Titel ohne Zeile ist beendet und liegt als Geld. */
-      var ret = new Map(), eqSum = 0, eqN = 0, lastE = per.at + Math.min(per.eligible, c.universe);
+      var ret = new Map(), eqSum = 0, eqN = 0, lastE = per.at + Math.min(per.eligible, c.universe), secSum = [], secN = [];
       for (i = per.at; i < per.at + per.rows; i++) {
         var r = p.ret[i] / SCALE - 1;
-        if (held.has(p.title[i])) ret.set(p.title[i], r);
-        if (i < lastE && !(c.survivorsOnly && head.titles[p.title[i]][1])) { eqSum += r; eqN++; }
+        if (held.has(p.title[i])) { ret.set(p.title[i], r); if (parts && p.sector[i]) held.get(p.title[i]).s = p.sector[i]; }
+        if (i < lastE && !(c.survivorsOnly && head.titles[p.title[i]][1])) { eqSum += r; eqN++; if (parts) { var q = p.sector[i]; secSum[q] = (secSum[q] || 0) + r; secN[q] = (secN[q] || 0) + 1; } }
       }
       var port = 0;
       held.forEach(function (h, t) { if (ret.has(t)) port += h.w * ret.get(t); });
+      if (parts) parts.push({ cost: paid, secSum: secSum, secN: secN, eqN: eqN, held: Array.from(held, function (e) { return { title: e[0], w: e[1].w, s: e[1].s, r: ret.has(e[0]) ? ret.get(e[0]) : 0 }; }) });
       held.forEach(function (h, t) { var g = ret.has(t) ? ret.get(t) : 0; h.w = port > -1 ? h.w * (1 + g) / (1 + port) : 0; });
       var eq = eqN ? eqSum / eqN : 0;
       nav *= 1 + port; bench *= 1 + per.bench; equal *= 1 + eq;
@@ -165,7 +166,7 @@
     if (months.length < 1) return { version: VERSION, state: "NO_HISTORY", months: [] };
     var all = new Set(); rebalances.forEach(function (r) { r.titles.forEach(function (t) { all.add(t); }); });
     all.forEach(function (t) { if (head.titles[t][1]) delistedHeld++; });
-    return { version: VERSION, state: "RUN", config: { weights: w, n: c.n, every: c.every, universe: c.universe, costs: c.costs !== false, survivorsOnly: !!c.survivorsOnly, neutral: !!c.neutral, maxSector: c.maxSector || 0, weighting: c.weighting || "equal" }, months: months, rebalances: rebalances,
+    return { version: VERSION, state: "RUN", config: { weights: w, n: c.n, every: c.every, universe: c.universe, costs: c.costs !== false, survivorsOnly: !!c.survivorsOnly, neutral: !!c.neutral, maxSector: c.maxSector || 0, weighting: c.weighting || "equal" }, months: months, parts: parts, rebalances: rebalances,
       turnoverPerYear: turnover / (months.length / 12), costPerYear: costs / (months.length / 12), distinctTitles: all.size, distinctDelisted: delistedHeld };
   }
 
@@ -197,6 +198,32 @@
     var te = vol(M.map(function (m) { return m.port - m.bench; }));
     return { trackingError: te, informationRatio: te > 0 ? (mp - mb) * 12 / te : null, beta: vb > 0 ? cov / vb : null, monthsAhead: ahead, months: n, worstYear: worst, longestUnderwater: water };
   }
+  /* Woher kam der Abstand zum Vergleichsmaßstab? Je Monat restlos zerlegt (Brinson-Fachler gegen alle Aktien der Auswahl, gleich gewichtet):
+     Auswahlkreis = alle Aktien minus S&P 500; Branchen = Übergewicht mal Branchenertrag gegen alle; Aktien = Ertrag der gewählten
+     Aktien gegen ihre Branche; Kosten. Verkettung nach Carino (logarithmisch), dann auf den Abstand der Jahresrenditen skaliert.
+     Die Teile ergeben zusammen genau diesen Abstand. titles: Beitrag je Aktie zum eigenen Ertrag vor Kosten, ebenso verkettet. */
+  function attribute(run) {
+    if (!run.parts || run.months.length < 12 || run.months.some(function (m) { return m.port <= -1 || m.bench <= -1; })) return null;
+    var M = run.months, n = M.length, sum = { pool: 0, sectors: 0, stocks: 0, costs: 0 }, sec = {}, tit = new Map(), gross = 0;
+    M.forEach(function (m, i) {
+      var q = run.parts[i], R = m.port, B = m.bench, k = Math.abs(R - B) < 1e-12 ? 1 / (1 + R) : (Math.log(1 + R) - Math.log(1 + B)) / (R - B), g = 0, by = {};
+      q.held.forEach(function (h) { var o = by[h.s] || (by[h.s] = { w: 0, c: 0 }); o.w += h.w; o.c += h.w * h.r; g += h.w * h.r; });
+      var kg = Math.abs(g) < 1e-12 ? 1 : Math.log(1 + g) / g; gross += kg * g;
+      q.held.forEach(function (h) { tit.set(h.title, (tit.get(h.title) || 0) + kg * h.w * h.r); });
+      sum.pool += k * (m.equal - B); sum.costs -= k * q.cost * (1 + g);
+      var ids = {}; Object.keys(by).forEach(function (s) { ids[s] = 1; }); q.secN.forEach(function (_, s) { ids[s] = 1; });
+      Object.keys(ids).forEach(function (s) {
+        var o = by[s] || { w: 0, c: 0 }, wb = q.eqN ? (q.secN[s] || 0) / q.eqN : 0, rb = q.secN[s] ? q.secSum[s] / q.secN[s] : m.equal, z = sec[s] || (sec[s] = { sector: Number(s), weight: 0, base: 0, allocation: 0, selection: 0 });
+        var a = k * (o.w - wb) * (rb - m.equal), b = k * (o.c - o.w * rb); z.weight += o.w / n; z.base += wb / n; z.allocation += a; z.selection += b; sum.sectors += a; sum.stocks += b;
+      });
+      if (!q.held.length) sum.stocks -= k * m.equal;
+    });
+    var last = M[n - 1], lp = Math.log(last.nav) * 12 / n, lb = Math.log(last.benchNav) * 12 / n, cp = Math.exp(lp) - 1, cb = Math.exp(lb) - 1, f = (Math.abs(lp - lb) < 1e-12 ? 1 + cp : (cp - cb) / (lp - lb)) * 12 / n;
+    Object.keys(sum).forEach(function (x) { sum[x] *= f; });
+    var list = Array.from(tit, function (e) { return { title: e[0], part: e[1] }; }).sort(function (a, b) { return b.part - a.part; }), top = list.slice(0, 10).reduce(function (a, x) { return a + Math.max(0, x.part); }, 0), year = function (v) { return Math.exp(v * 12 / n) - 1; };
+    return { excess: cp - cb, parts: sum, sectors: Object.keys(sec).map(function (s) { var z = sec[s]; z.allocation *= f; z.selection *= f; return z; }).sort(function (a, b) { return b.allocation + b.selection - a.allocation - a.selection; }),
+      titles: { count: list.length, winners: list.filter(function (x) { return x.part > 0; }).length, gross: year(gross), withoutTop: year(gross - top), top: list.slice(0, 10), bottom: list.slice(-3).reverse() } };
+  }
   /* Mittlere Ränge bei Gleichstand; Grundlage der Rangkorrelation. */
   function ranksOf(v) { var o = v.map(function (_, i) { return i; }).sort(function (a, b) { return v[a] - v[b]; }), r = new Array(v.length), i = 0, j, k; while (i < o.length) { j = i; while (j + 1 < o.length && v[o[j + 1]] === v[o[i]]) j++; for (k = i; k <= j; k++) r[o[k]] = (i + j) / 2; i = j + 1; } return r; }
   function corr(a, b) { var n = a.length, ma = 0, mb = 0, x = 0, y = 0, z = 0, i; for (i = 0; i < n; i++) { ma += a[i] / n; mb += b[i] / n; } for (i = 0; i < n; i++) { x += (a[i] - ma) * (b[i] - mb); y += (a[i] - ma) * (a[i] - ma); z += (b[i] - mb) * (b[i] - mb); } return y > 0 && z > 0 ? x / Math.sqrt(y * z) : null; }
@@ -217,5 +244,5 @@
     return { months: months, cagr: nav.map(function (v) { return Math.pow(v, 12 / months) - 1; }), topAhead: top, ic: m, icT: sd > 0 ? m / sd * Math.sqrt(ics.length) : null };
   }
   return { VERSION: VERSION, SCHEMA: SCHEMA, MISSING: MISSING, RANK: RANK, OPEN: OPEN, SCALE: SCALE, FLAT_BPS: FLAT_BPS, MIN_WEIGHT: MIN_WEIGHT, EVERY: EVERY, UNIVERSES: UNIVERSES, SIZES: SIZES, SECTORS: SECTORS, CAPS: CAPS, WEIGHTINGS: WEIGHTINGS, MIN_SECTOR: MIN_SECTOR,
-    decode: decode, encode: encode, normalize: normalize, score: score, choose: choose, weigh: weigh, needsExtras: needsExtras, pick: pick, run: run, summarize: summarize, relative: relative, layers: layers };
+    decode: decode, encode: encode, normalize: normalize, score: score, choose: choose, weigh: weigh, needsExtras: needsExtras, pick: pick, run: run, summarize: summarize, relative: relative, attribute: attribute, layers: layers };
 });

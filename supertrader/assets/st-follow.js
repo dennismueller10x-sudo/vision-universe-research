@@ -45,7 +45,7 @@
     noPush: 'Meldungen kommen über die App, höchstens eine am Tag. Der Versand ist noch nicht eingerichtet; deine Wahl ist im Konto gespeichert.',
     error: 'Das hat nicht geklappt. Bitte später erneut versuchen.',
     unresolved: 'Diese Aktie lässt sich gerade nicht eindeutig zuordnen.',
-    note: 'Meldungen beschreiben Regel-Ergebnisse der Methode. Forschung, nicht zertifiziert. Keine Empfehlung.'
+    note: 'Meldungen beschreiben, welche Regel der Methode erfüllt ist. Regel-Ergebnis, keine Prognose. Keine Empfehlung.'
   };
 
   /* ------------------------------------------------------------ Zustand (rein, getestet) */

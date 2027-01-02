@@ -13,7 +13,7 @@
                   erfüllt zwischen den zwei veröffentlichten Ständen (historicalEvidence.transitions)
      Supertrader  /supertrader/data/sf-candidates/summary.json + ticker/<shardKey>.json: eine Methode,
                   deren Regel am Stichtag neu erfüllt ist (changes.added bzw. restaged); Forschung,
-                  nicht zertifiziert; ohne die Short-Methode
+                  keine Prognose; ohne die Short-Methode
      Hedgefonds   Watchlist-Übersicht (funds13f): neue Positionen großer Fonds im jüngsten Quartal (13F)
      Discover     /discover/data/membership/US_REAL.json: bester Platz in einer Reihe.
    Europa (Owner 21.12.2026): europäische Aktien stehen in keiner dieser US-Dateien. Ihre Ereignisse kommen aus den

@@ -598,10 +598,32 @@
    }
   },
   {
+   "id": "research-mitlauf-tafel-nachholen",
+   "workflow": "research.yml",
+   "cron": "23 2 8 * *",
+   "timer": "waker",
+   "note": "Zweiter Termin, laeuft nur, wenn der erste am 6. den Vormonat nicht geliefert hat",
+   "inputs": {
+    "teil": "portfolio",
+    "mode": "merkmale-tafel"
+   }
+  },
+  {
    "id": "research-mitlauf",
    "workflow": "research.yml",
    "cron": "23 5 6 * *",
    "timer": "waker",
+   "inputs": {
+    "teil": "berichte",
+    "phase": "these-mitlauf"
+   }
+  },
+  {
+   "id": "research-mitlauf-nachholen",
+   "workflow": "research.yml",
+   "cron": "23 5 8 * *",
+   "timer": "waker",
+   "note": "Zweiter Termin, laeuft nur, wenn der erste am 6. den Vormonat nicht geliefert hat",
    "inputs": {
     "teil": "berichte",
     "phase": "these-mitlauf"

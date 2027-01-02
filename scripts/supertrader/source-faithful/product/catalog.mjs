@@ -26,7 +26,7 @@ const STRATEGY_CATALOG_BASE = [
  * Historischer Test je Methode (Strang B für die Top 5, Strang H für die übrigen acht). Nur der Status, keine Kennzahl und
  * keine Renditeaussage: die Ergebnisse liegen versiegelt beim Owner. Forschung, nicht zertifiziert.
  */
-const HT = (scope, runs) => Object.freeze({ status: 'TESTED', label: 'Forschung, nicht zertifiziert', window: 'DEV 2016-01-04 bis 2026-09-30', scope, runs: Object.freeze(runs), dqK5: true, costLevels: 4, spyComparison: scope === 'TRADE_STUDY_SHORT_WITHOUT_BORROW_DATA' ? 'NOT_COMPARABLE' : 'SPY_TOTAL_RETURN', results: 'SEALED_OWNER_ONLY', publicReturns: false });
+const HT = (scope, runs) => Object.freeze({ status: 'TESTED', label: 'Rückrechnung, keine Prognose', window: 'DEV 2016-01-04 bis 2026-09-30', scope, runs: Object.freeze(runs), dqK5: true, costLevels: 4, spyComparison: scope === 'TRADE_STUDY_SHORT_WITHOUT_BORROW_DATA' ? 'NOT_COMPARABLE' : 'SPY_TOTAL_RETURN', results: 'SEALED_OWNER_ONLY', publicReturns: false });
 export const HISTORICAL_TEST = Object.freeze({
   C01: HT('FULL_UNIVERSE', ['41984749745']), C02: HT('FULL_UNIVERSE', ['41984749745']), C03: HT('FULL_UNIVERSE', ['41984749745']),
   C08: HT('FULL_UNIVERSE', ['41984749745']), C12: HT('FULL_UNIVERSE', ['41984749745']),

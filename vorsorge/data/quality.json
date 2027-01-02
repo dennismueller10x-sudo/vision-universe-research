@@ -7,12 +7,12 @@
   "report": {
    "schemaVersion": "vu-vorsorge-ingest-report-1.0.0",
    "ingest": "vorsorge-ingest-2.0.0",
-   "activeTickers": 310,
+   "activeTickers": 309,
    "extraEtfs": 272,
    "onlyExtra": true,
    "universeRows": 7698,
-   "keptFromPreviousRuns": 7426,
-   "processedOk": 272,
+   "keptFromPreviousRuns": 7427,
+   "processedOk": 271,
    "notFound": 0,
    "noPrices": 38,
    "failed": 38,
@@ -20,16 +20,16 @@
    "complete": true,
    "stoppedBecause": null,
    "thisRun": {
-    "requests": 15,
+    "requests": 1,
     "rateLimited": 0,
     "minutes": 0,
-    "newlyAttempted": 7
+    "newlyAttempted": 0
    }
   },
   "catalog": {
    "schemaVersion": "vu-vorsorge-catalog-stats-1.0.0",
    "source": "https://apimedia.tiingo.com/docs/tiingo/daily/supported_tickers.zip",
-   "catalogRows": 109909,
+   "catalogRows": 109907,
    "etfRows": 10347,
    "malformedRows": 227,
    "activeRows": 7467,
@@ -79,7 +79,7 @@
     "NMFQS": 1
    },
    "otherAssetTypes": {
-    "Stock": 49639,
+    "Stock": 49637,
     "Mutual Fund": 49923
    },
    "staleBefore": "2026-12-01",
@@ -93,19 +93,19 @@
   "listings": 7709,
   "publicAnalysis": 4043,
   "complex": 2170,
-  "archive": 10,
-  "review": 1486
+  "archive": 11,
+  "review": 1485
  },
  "counts": {
-  "rowsRead": 15694,
+  "rowsRead": 15719,
   "listings": 7709,
   "canonicalFunds": 7696,
   "shareClasses": 7696,
   "uniqueTickers": 7708,
   "publicAnalysis": 4043,
   "complex": 2170,
-  "archive": 10,
-  "review": 1486,
+  "archive": 11,
+  "review": 1485,
   "consumerVisible": 6213,
   "withPriceHistory": 7699,
   "withHistory1Y": 5391,
@@ -114,7 +114,7 @@
   "withHistory10Y": 1638,
   "withTotalReturn": 7335,
   "leveragedOrInverse": 845,
-  "inactive": 10
+  "inactive": 11
  },
  "priceCoverage": {
   "withAnyHistory": 7699,
@@ -3483,9 +3483,9 @@
   "T. Rowe Price": 36
  },
  "statuses": {
-  "ACTIVE": 7366,
+  "ACTIVE": 7365,
   "REVIEW": 333,
-  "INACTIVE": 10
+  "INACTIVE": 11
  },
  "unknownClassification": 922,
  "intelligence": {

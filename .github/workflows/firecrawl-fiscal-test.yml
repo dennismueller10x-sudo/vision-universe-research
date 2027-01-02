@@ -14,7 +14,7 @@ on:
         required: true
         default: stichprobe
         type: choice
-        options: [stichprobe, deutschland, schema, plausibel, schluessel, insider]
+        options: [stichprobe, deutschland, schema, plausibel, schluessel, insider, mitschrift, berichte, stories]
       tickers:
         description: "Nur bei plausibel: Ticker mit Komma; leer = alle neu aufgenommenen Titel (manifest.universe.admitted)"
         required: false
@@ -35,6 +35,11 @@ jobs:
   stichprobe:
     runs-on: ubuntu-latest
     timeout-minutes: 150
+    # stories: zwei Teile nebeneinander, zusammen hoechstens rund 7 Abrufe je Sekunde (SEC erlaubt 10)
+    strategy:
+      fail-fast: false
+      matrix:
+        teil: ${{ fromJSON(inputs.modus == 'stories' && '["1/2","2/2"]' || '["1/1"]') }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -49,6 +54,7 @@ jobs:
           MODUS: ${{ inputs.modus }}
         run: |
           set -euo pipefail
+          if [ "$MODUS" = "mitschrift" ] || [ "$MODUS" = "berichte" ] || [ "$MODUS" = "stories" ]; then node --test "scripts/filings/tests/*.test.mjs"; exit 0; fi
           if [ "$MODUS" = "insider" ]; then node --test scripts/firecrawl/tests/fiscal-insider-probe.test.mjs; exit 0; fi
           node --test "scripts/firecrawl/tests/*.test.mjs"
       - name: Stichprobe abrufen
@@ -58,8 +64,14 @@ jobs:
           MODUS: ${{ inputs.modus }}
           TICKERS: ${{ inputs.tickers }}
           COMPANY_IDS: ${{ inputs.keys }}
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          TEIL: ${{ matrix.teil }}
         run: |
           set -euo pipefail
+          # berichte: Aussagen aus SEC-Berichten (oeffentliche Dokumente, 0 Credits, kein Firecrawl)
+          if [ "$MODUS" = "berichte" ]; then node scripts/filings/build-statements.mjs --out="$RUNNER_TEMP/fiscal" --tickers="${TICKERS:-NVDA}" --print; exit 0; fi
+          # stories: Lesestoff fuer "Warum?" aller Aktienanalyse-Stories und Aktualitaetspruefung (SEC, 0 Credits); tickers leer = alle
+          if [ "$MODUS" = "stories" ]; then node scripts/filings/stories.mjs --out="$RUNNER_TEMP/fiscal" --teil="$TEIL" --tickers="$TICKERS"; exit 0; fi
           if [ -z "${FIRECRAWL_API_KEY:-}" ]; then echo "::error::FIRECRAWL_API_KEY secret is not configured"; exit 1; fi
           case "$MODUS" in
             deutschland) script=scripts/firecrawl/fiscal-germany-coverage.mjs ;;
@@ -69,6 +81,8 @@ jobs:
                     cat "$RUNNER_TEMP/plausi/summary.md" >> "$GITHUB_STEP_SUMMARY"; exit 0 ;;
             insider) node scripts/firecrawl/fiscal-insider-probe.mjs --out="$RUNNER_TEMP/insider" --budget="$BUDGET" ${COMPANY_IDS:+--keys="$COMPANY_IDS"}
                     cat "$RUNNER_TEMP/insider/summary.md" >> "$GITHUB_STEP_SUMMARY"; exit 0 ;;
+            mitschrift) node scripts/firecrawl/fiscal-transcript-probe.mjs --out="$RUNNER_TEMP/mitschrift" --budget="$BUDGET" ${COMPANY_IDS:+--keys="$COMPANY_IDS"}
+                    cat "$RUNNER_TEMP/mitschrift/summary.md" >> "$GITHUB_STEP_SUMMARY"; exit 0 ;;
             schluessel) node scripts/firecrawl/fiscal-key-probe.mjs --out="$RUNNER_TEMP/probe" --budget="$BUDGET" --keys="$COMPANY_IDS"
                     cat "$RUNNER_TEMP/probe/summary.md" >> "$GITHUB_STEP_SUMMARY"; exit 0 ;;
             *) script=scripts/firecrawl/fiscal-sample-test.mjs ;;
@@ -78,7 +92,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: firecrawl-fiscal-stichprobe
+          name: firecrawl-fiscal-stichprobe${{ inputs.modus == 'stories' && format('-{0}', strategy.job-index) || '' }}
           path: ${{ runner.temp }}/fiscal/
           retention-days: 7
           if-no-files-found: ignore

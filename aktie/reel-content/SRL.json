@@ -1,39 +1,39 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "SRL",
-  "stand": "2026-12-10",
-  "datenstand": "2025-06-30",
+  "stand": "2027-01-01",
+  "datenstand": "2025-12-31",
   "hook": "7 % vom Erlös einer Mine, die die Firma *nicht* selbst betreibt.",
   "satz": "Scully Royalty kassiert eine Lizenzgebühr auf Eisenerz aus der Scully-Mine in Kanada und betreibt daneben Handelsbank-Geschäfte in Europa.",
   "karte": "Eisenerz-Lizenz und Handelsbank",
   "bausteine": [
     { "icon": "gem", "name": "Erz-Lizenz" },
     { "icon": "bank", "name": "Handelsbank" },
-    { "icon": "building", "name": "Restbestände" }
+    { "icon": "factory", "name": "Industrie" }
   ],
   "geldquellen": {
-    "gj": 2024,
+    "gj": 2025,
     "items": [
-      { "name": "Lizenz Scully-Mine", "icon": "gem", "anteil": 57, "text": "7 % vom Erlös aus verschifftem Eisenerz. 20,1 Mio. kanadische Dollar 2024." },
-      { "name": "Handelsbank", "icon": "bank", "anteil": 18, "text": "Bankdienste in Europa und zwei Gewerbeparks. 6,2 Mio. kanadische Dollar." },
-      { "name": "Übriges", "icon": "dots", "anteil": 25, "text": "Kleinere Beteiligungen, die nach und nach abgegeben werden. 9,0 Mio. kanadische Dollar." }
+      {"name": "Lizenz Scully-Mine", "icon": "gem", "anteil": 56, "text": "7 % vom Erlös aus verschifftem Eisenerz. 24,0 Mio. kanadische Dollar 2025."},
+      {"name": "Industrie", "icon": "factory", "anteil": 29, "text": "Projekte in Rohstoffen und Dienstleistungen, darunter Wertpapierhandel. 12,3 Mio. kanadische Dollar."},
+      {"name": "Handelsbank", "icon": "bank", "anteil": 15, "text": "Finanzgeschäfte in Europa und zwei Gewerbeparks. 6,6 Mio. kanadische Dollar."}
     ]
   },
   "schaetzfrage": {
-    "frage": "Um wie viel Prozent sank der Konzernumsatz 2024 gegenüber 2023?",
-    "antwort": 36,
+    "frage": "Um wie viel Prozent stieg der Konzernumsatz 2025 gegenüber 2024?",
+    "antwort": 22,
     "einheit": "%",
-    "text": "Von 54,9 auf 35,3 Mio. kanadische Dollar, ein Minus von 36 %, vor allem wegen weniger Erz aus der Mine."
+    "text": "Von 35,3 auf 42,9 Mio. kanadische Dollar, vor allem durch mehr Lizenzeinnahmen und mehr Ertrag aus Wertpapierhandel."
   },
   "staerken": [
-    { "icon": "pct", "titel": "Anteil am Umsatz der Mine", "kurz": "7 % vom Erlös, keine Minenkosten.", "text": "Scully Royalty erhält 7 % vom Erlös des verschifften Erzes und 4,2 % aus Abraum, ohne die Mine selbst betreiben zu müssen." },
-    { "icon": "shield", "titel": "Mindestzahlung", "kurz": "3,25 Mio. kanad. $ pro Jahr.", "text": "Der Vertrag sieht eine jährliche Mindestzahlung von 3,25 Mio. kanadischen Dollar vor, auch wenn wenig gefördert wird." },
-    { "icon": "gem", "titel": "Halbjahr 2025 ruhiger", "kurz": "Verlust auf 1,7 Mio. gesunken.", "text": "Im ersten Halbjahr 2025 stieg der Umsatz von 18,1 auf 18,6 Mio. kanadische Dollar. Der Nettoverlust sank von 19,8 auf 1,7 Mio." }
+    {"icon": "pct", "titel": "Anteil am Umsatz der Mine", "kurz": "7 % vom Erlös, keine Minenkosten.", "text": "Scully Royalty erhält 7 % vom Erlös des verschifften Erzes und 4,2 % aus Abraum, ohne die Mine selbst betreiben zu müssen."},
+    {"icon": "shield", "titel": "Mindestzahlung", "kurz": "3,25 Mio. kanad. $ pro Jahr.", "text": "Der Vertrag sieht eine jährliche Mindestzahlung von 3,25 Mio. kanadischen Dollar vor, auch wenn wenig gefördert wird."},
+    {"icon": "wallet", "titel": "Mehr Geld in der Kasse", "kurz": "80,1 Mio. kanad. $ Ende 2025.", "text": "Die Barmittel stiegen 2025 von 51,8 auf 80,1 Mio. kanadische Dollar, laut Firma vor allem durch den Verkauf von Wertpapieren."}
   ],
   "risiken": [
-    { "icon": "factory", "titel": "Ein Betreiber, eine Mine", "kurz": "Alles hängt an Tacora.", "text": "Der Betreiber Tacora Resources musste sich restrukturieren. Ein Kunde aus der Lizenzsparte brachte 2024 rund 57 % des Konzernumsatzes." },
-    { "icon": "down", "titel": "Eisenerzpreis schwankt", "kurz": "Lizenz folgt Preis und Menge.", "text": "2024 fiel die Lizenzeinnahme von 35,3 auf 20,1 Mio. kanadische Dollar, wegen geringerer Förderung und schwankender Erzpreise." },
-    { "icon": "clock", "titel": "Späte Berichte", "kurz": "Jahresbericht 2025 fehlt noch.", "text": "Der 20-F für 2025 liegt nicht vor, der Prüfer trat im März 2026 zurück. Die NYSE gab Zeit bis 31.1.2027; danach kann sie Handelsaussetzung und Streichung einleiten." }
+    {"icon": "factory", "titel": "Ein Betreiber, eine Mine", "kurz": "Die Lizenz liegt derzeit bei Gericht.", "text": "2025 kamen 56 % des Umsatzes aus der Lizenz. Ein Gericht ließ den Betreiber Tacora die Zahlungen ab 2026 hinterlegen: bisher rund 19,8 Mio. kanadische Dollar."},
+    {"icon": "down", "titel": "Deutlicher Verlust", "kurz": "2025: 21,6 Mio. kanad. $ Verlust.", "text": "Der den Aktionären zurechenbare Verlust stieg 2025 von 2,0 auf 21,6 Mio. kanadische Dollar."},
+    {"icon": "users", "titel": "Streit um die Führung", "kurz": "Sondertreffen am 12. Januar 2027.", "text": "Eine Aktionärsgruppe will am 12. Januar 2027 die Mehrheit des Verwaltungsrats ersetzen. Die Mehrheit des Gremiums empfiehlt, dagegen zu stimmen."}
   ],
   "quiz": {
     "frage": "Wo liegt die Scully-Mine?",
@@ -41,11 +41,21 @@
     "richtig": 1,
     "text": "Die Mine liegt in Neufundland und Labrador in Kanada. Die Firma selbst hat ihre Büroadresse in Shanghai."
   },
+  "warum": {
+    "periode": "2025-12-31",
+    "punkte": [
+      {"icon": "up", "frage": "Warum stieg der Umsatz?", "antwort": "Mehr Lizenzeinnahmen und mehr Ertrag aus Wertpapierhandel: 42,9 nach 35,3 Mio. kanadischen Dollar.", "original": "Revenue for 2025 increased to $42.9 million from $35.3 million in 2024, mainly as a result of an increase in royalty income by $4 million and an increase in securities trading income of $2.6 million.", "beleg": [5]},
+      {"icon": "gem", "frage": "Warum brachte die Lizenz mehr?", "antwort": "Laut Firma vor allem, weil der Betreiber der Mine bessere Verkaufspreise erzielte: 24,0 nach 20,1 Mio. kanadischen Dollar.", "original": "Revenue for our Royalty segment for 2025 increased to $24.0 million from $20.1 million in 2024 primarily as a result of improved sales prices achieved by the mine operator.", "beleg": [5]},
+      {"icon": "bank", "frage": "Warum stiegen die Verwaltungskosten?", "antwort": "5,4 Mio. mehr für Anwälte und Berater, vor allem wegen Rechtsstreit: 31,3 nach 25,3 Mio. kanadischen Dollar.", "original": "Selling, general and administrative expenses increased to $31.3 million in 2025 from $25.3 million in 2024 primarily due to $5.4 million in increased legal and professional fees payable in connection with various legal matters, primarily litigation.", "beleg": [5]}
+    ]
+  },
   "belege": [
     { "titel": "Scully Royalty Ltd.: NYSE gewährt zusätzliche Frist für den 20-F 2025 (SEC, Form 6-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/16859/000110465926122300/tm2628959d1_ex99-1.htm", "abgerufen": "2026-12-09" },
     { "titel": "Scully Royalty Ltd.: Jahresbericht Form 20-F für 2024 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/16859/000141057825001054/srl-20241231x20f.htm", "abgerufen": "2026-12-07" },
     { "titel": "Stockwatch: Scully Royalty veröffentlicht Halbjahresbericht (31.12.2025)", "url": "https://www.stockwatch.com/News/Item/U-LA55306-U!SRL-20251231/U/SRL", "abgerufen": "2026-12-07" },
     { "titel": "Scully Royalty Ltd.: Halbjahresbericht zum 30. Juni 2025 (SEC, Form 6-K)", "url": "https://www.sec.gov/Archives/edgar/data/16859/000110465925125651/tm2533791d1_6k.htm", "abgerufen": "2026-12-10" },
-    { "titel": "Scully Royalty Ltd.: Berichtigte Form 6-K/A zu Vorstand und Prüferwechsel (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/16859/000110465926081769/tm2620069d1_6ka.htm", "abgerufen": "2026-12-10" }
+    { "titel": "Scully Royalty Ltd.: Berichtigte Form 6-K/A zu Vorstand und Prüferwechsel (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/16859/000110465926081769/tm2620069d1_6ka.htm", "abgerufen": "2026-12-10" },
+    { "titel": "Scully Royalty Ltd.: Jahresbericht Form 20-F für 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/16859/000110465926141737/srl-20251231x20f.htm", "abgerufen": "2027-01-01" },
+    { "titel": "Scully Royalty Ltd.: Form 6-K vom 18.12.2026, Einladung zur außerordentlichen Hauptversammlung (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/16859/000110465926139082/tm2632299d1_6k.htm", "abgerufen": "2027-01-01" }
   ]
 }

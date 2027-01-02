@@ -196,7 +196,17 @@ function main() {
       const ref = q => { const r = BT.runModelPortfolio(q.panel, { profileId: 'check-' + f, profileFamilies: [f], weighting: 'EQUAL', window: [from, to], ...q.cfg }), m = r.metrics && (r.metrics.portfolio || r.metrics) || {}; return { state: r.state, cagr: m.cagr === undefined ? null : x(m.cagr), maxDrawdown: m.maxDrawdown === undefined ? null : x(m.maxDrawdown) }; };
       console.log('GEGENPROBE ' + f + ' ' + JSON.stringify({ labor: own({}), ohneDelistete: own({ survivorsOnly: true }), referenz: ref({ panel }), gleicherTakt: phases.map(q => ({ labor: q.lab(f), ...(({ cagr, maxDrawdown }) => ({ referenz: [cagr, maxDrawdown] }))(ref({ panel: q.same, cfg: q.cfg })) })) }));
     }
+    // Branchenvergleich: vier vorab festgelegte Regeln (die Vorlagen der Seite), sonst gleiche Einstellungen. Nichts wird nach dem Ergebnis ausgewählt.
+    for (const r of sectorCheck(p)) console.log('BRANCHEN ' + JSON.stringify(r));
   }
 }
+const SECTOR_RULES = { ausgewogen: { momentum: 5, quality: 5, profitability: 5, value: 5, growth: 5, risk: 5 }, momentumQualitaet: { momentum: 8, quality: 5, profitability: 3 }, guenstigSolide: { value: 8, quality: 5, risk: 3 }, dividende: { dividend: 8, quality: 4, risk: 4 } };
+function sectorCheck(p) {
+  const x = v => Number((100 * v).toFixed(1));
+  return Object.entries(SECTOR_RULES).map(([regel, weights]) => {
+    const one = o => { const s = Lab.summarize(Lab.run(p, { weights, n: 20, every: 3, universe: 1000, ...o })); return { cagr: x(s.portfolio.cagr), maxDrawdown: x(s.portfolio.maxDrawdown), benchmark: x(s.benchmark.cagr) }; };
+    return { regel, ohne: one({}), neutral: one({ neutral: 1 }), grenze25: one({ maxSector: 25 }), neutralUndGrenze: one({ neutral: 1, maxSector: 25 }) };
+  });
+}
 if (require.main === module) main();
-module.exports = { build, sameRules, samePhase, current, snapshot, prepare, cleanBundle, splitSince, schedule, periodReturn, FACTORS, MAX_UNIVERSE };
+module.exports = { SECTOR_RULES, sectorCheck, build, sameRules, samePhase, current, snapshot, prepare, cleanBundle, splitSince, schedule, periodReturn, FACTORS, MAX_UNIVERSE };
