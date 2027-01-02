@@ -267,6 +267,19 @@
     return out;
   }
 
-  return Object.freeze({ VERSION: VERSION, SCHEMA: SCHEMA, reportingCurrency: reportingCurrency, converter: converter, toEur: toEur,
+  /* Europa-Aktie in der Form der Discover-Aktiendatei (fundamental/engine/catalog.js#fromDiscover liest sie), dazu die Zeile mit den Werten,
+     die das US-Universum je Aktie traegt (KBV, EV, EV/Umsatz, EV/EBITDA, Kurs/FCF). Leser: fundamental/app.js und das Fundamental-Fenster der
+     Aktienseite (aktie/fenster.js). v = valuation(p, eur, quote), eur = toEur(p, conv).projection. */
+  function discoverRaw(p, eur, v, quote, ticker) {
+    var f = Object.assign({}, eur.fundamentals), num = function (x) { return isNum(x) ? { value: x, basis: v.epsBasis || "TTM" } : null; };
+    f.valuation = { available: !!v.available, context: (p.fundamentals.valuation || {}).context || null, price: quote ? quote.price : null, pe: num(v.pe), ps: num(v.ps), fcfYield: num(v.fcfYield),
+      marketCap: isNum(v.marketCap) ? { value: v.marketCap, shares: v.shares } : null, peReason: v.reasons.pe || null };
+    var gz = Object.assign({}, p.geschaeftszahlen || {}, { dividendenRendite: isNum(v.dividendYield) ? v.dividendYield : null, dividendenRenditeStatus: isNum(v.dividendYield) ? "CALCULATED" : (v.reasons.dividendYield || "NO_DIVIDEND") });
+    var debt = f.latest && f.latest.annual && f.latest.annual.total_debt;
+    return { raw: { symbol: ticker, companyName: p.name, fundamentals: f, geschaeftszahlen: gz, metrics: p.metrics || {}, asOf: quote ? quote.date : null, price: quote ? { value: quote.price } : null },
+      urow: { pb: v.pb, ev: v.ev, evSales: v.evSales, evEbitda: v.evEbitda, pFcf: v.pFcf, peg: null, mcap: v.marketCap, totalDebt: debt ? debt.v : null, nv: [] } };
+  }
+
+  return Object.freeze({ VERSION: VERSION, discoverRaw: discoverRaw, SCHEMA: SCHEMA, reportingCurrency: reportingCurrency, converter: converter, toEur: toEur,
     valuation: valuation, shareBasis: shareBasis, yearStart: yearStart });
 });

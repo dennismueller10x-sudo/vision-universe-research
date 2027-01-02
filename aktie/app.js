@@ -206,7 +206,7 @@
   var XICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   function xbtn() { return '<button type="button" class="k-rnd k-x k-tap" data-ak-close aria-label="Schließen">' + XICON + "</button>"; }
   function mhead(v, id, name, word, tone) {
-    return '<div class="k-fl k-g10"><div class="k-hud">' + icon(id, 22) + '</div><div style="flex:none"><div class="k-xs k-mut k-b7">' + esc(v.short) + ' in</div><h2 style="font-size:20px;white-space:nowrap">' + name + "</h2></div>" +
+    return '<div class="k-fl k-g10"><div class="k-hud">' + icon(id, 22) + '</div><div style="flex:none"><div class="k-xs k-mut k-b7" style="max-width:118px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(v.short) + ' in</div><h2 style="font-size:20px;white-space:nowrap">' + name + "</h2></div>" +
       (word ? tonePill(word, tone, ";align-self:center;flex:0 1 auto;margin-left:auto;min-width:0;white-space:normal;height:auto;min-height:26px;padding-block:4px;line-height:1.15") : '<span class="k-f1"></span>') + xbtn() + "</div>";
   }
   function mfoot(href, name) { if (!href) return ""; return '<a class="k-btn k-mt16 k-tap" style="width:100%" href="' + esc(href) + '">Im Modul ' + name + " öffnen</a>"; }
@@ -285,7 +285,7 @@
     technical: function (v, own) {
       /* own: Zonen aus der Rechnung des Moduls (aktie/fenster.js), sobald sie da sind; dann nennt das Fenster nur noch diese. */
       var m = own ? Object.assign({}, v.modules.technical, { support: own.support, resistance: own.resistance, zonesAsOf: null }) : v.modules.technical, vals = (state.daily || []).map(function (p) { return p[1]; }), p = v.price && v.price.value, rows = [];
-      var zl = function (z) { return num(z.lo, 0) + "–" + num(z.hi, 0) + (v.eu ? " €" : " $"); };
+      var zl = function (z) { var d = z.hi < 20 ? 2 : 0, a = num(z.lo, d), b = num(z.hi, d); return (a === b ? a : a + "–" + b) + (v.eu ? " €" : " $"); };
       if (isNum(m.sma200)) rows.push(["Trend", num(Math.abs(m.sma200) * 100, 1) + " % " + (m.sma200 >= 0 ? "über" : "unter") + " der 200-Tage-Linie"]);
       if (isNum(m.rsi)) rows.push(["Schwung", "RSI " + num(m.rsi, 1) + " (Skala 0 bis 100)"]);
       var nz = S.model.nearestZone(m, p);
@@ -322,12 +322,12 @@
     },
     elliott: function (v) {
       var m = v.modules.elliott, DIR = { UP: "nach oben", DOWN: "nach unten" }, sh = m.share;
-      return mhead(v, "elliott", "Elliott", m.word, m.countable ? "mid" : "none") +
+      return mhead(v, "elliott", "Elliott", m.word, m.countable ? "mid" : "none") + '<div data-akf-nav></div><div data-akf-kurz>' +
         (m.countable ? '<p class="k-md k-sec k-mt12">Das Modell zählt bei ' + esc(v.short) + " gerade eine Struktur" + (DIR[m.direction] ? " " + DIR[m.direction] : "") + '.</p><div class="k-card k-mt12 k-fl k-g12" style="border-radius:18px"><span class="k-num k-lc" style="font-size:30.5px">' + esc(m.wave || "✓") + '</span><b class="k-sm">' + esc(m.line) + ". Experimentelles Strukturmodell.</b></div>" +
             (m.invalid ? '<p class="k-sm k-sec k-mt8">Die Lesart ist ' + esc(m.invalid) + " (Wochenschluss).</p>" : "")
           : '<p class="k-md k-sec k-mt12">Bei ' + esc(v.short) + " lassen sich gerade keine Wellen sauber zählen. Der Chart verläuft zu unruhig für eine belastbare Lesart.</p>" +
             (sh && isNum(sh.count) && isNum(sh.n) ? '<div class="k-card k-mt12 k-fl k-g12" style="border-radius:18px"><span class="k-num k-lc" style="font-size:30.5px">' + num(sh.count, 0) + '</span><b class="k-sm">von ' + num(sh.n, 0) + " Aktien sind heute zählbar. Das ist der Normalfall.</b></div>" : "")) +
-        nextBtn(v, "elliott") + mfoot(m.href, "Elliott");
+        '</div><div data-akf></div>' + nextBtn(v, "elliott") + mfoot(m.href, "Elliott");
     },
     discover: function (v) {
       var m = v.modules.discover, st = m.story || {}, best = m.best;
@@ -336,7 +336,7 @@
         (st.business || st.price ? '<div class="k-fl k-g12 k-mt12" style="align-items:flex-start">' + col("Geschäft", st.business) + col("Kurs", st.price) + "</div>" : "") +
         (m.ranks.length ? '<div class="k-eb k-mt16">Steht in ' + (m.rows === 1 ? "einer Reihe" : m.rows + " Reihen") + "</div>" + m.ranks.map(function (r) {
           return '<div class="k-fl k-g10 k-mt8"><span class="k-num k-lc" style="font-size:22px;width:56px">' + r.rank + '.</span><div class="k-f1" style="min-width:0"><b class="k-sm">' + esc(titleCase(r.title)) + '</b><div class="k-bar l k-mt4" style="height:6px"><i style="width:' + Math.max(3, Math.round((1 - (r.rank - 1) / r.of) * 100)) + '%"></i></div></div><span class="k-xs k-mut">von ' + num(r.of, 0) + "</span></div>";
-        }).join("") + '<p class="k-xs k-mut k-mt12">Platz nach der Regel der Reihe. Die Wörter oben sind Discovers Story. Keine Empfehlung.</p>' : '<p class="k-sm k-sec k-mt12">Anlass, Kurs und Unternehmen im Überblick.</p>') + mfoot(m.href, "Discover");
+        }).join("") + '<p class="k-xs k-mut k-mt12">Platz nach der Regel der Reihe. Die Wörter oben sind Discovers Story. Keine Empfehlung.</p>' : '<p class="k-sm k-sec k-mt12">Anlass, Kurs und Unternehmen im Überblick.</p>') + nextBtn(v, "discover") + mfoot(m.href, "Discover");
     },
     short: function (v) { return shortSheet(v); },
     analysten: function (v) { return root.VUAktieAnalysten.sheet(v, analystState(v), anKit()); },
@@ -352,18 +352,19 @@
   /** Fenster eines Moduls öffnen (nur mit Daten zur Aktie). Schließt es sich und nennt die Adresse ein Modul (Modul-Kontext),
       kehrt die Adresse auf /aktie/#/<T> zurück – ohne neuen Eintrag im Verlauf und ohne Neuladen. */
   /* Inhalt des Fensters: zuerst die kurze Fassung, dann die Kapitel der Modulseite (aktie/fenster.js), sobald ihre Daten da sind.
-     Europa behält vorerst die kurze Fassung: die Dienste der Modulseiten lesen US-Aktien. */
+     Europäische Aktien bekommen dieselben Kapitel aus den Europa-Quellen der Module (ctx.eu = securityId). */
   function fillSheet(el, id, v) {
     var box = el.querySelector(".vsk"), W = root.VUAktieFenster, st = state;
     el.setAttribute("data-ak-open", id);
     box.innerHTML = SHEETS[id](v);
     var sc = box.closest(".vu-sheet-ui"); if (sc) sc.scrollTop = 0;
-    if (!W || !W.has(id) || v.eu) return;
-    W.load(id, { ticker: v.ticker, view: v, getJSON: S.data.getJSON, getGz: S.data.getGz, script: S.data.script, moves: id === "quant" && v.modules.quant.moves ? movesHtml(v.modules.quant.moves) : "", radar: id === "quant" ? D.radar(S.model.PROFILE_KEYS.map(function (k) { return v.modules.quant.profile[k]; }), 190) : "" }).then(function (r) {
+    if (!W || !W.has(id)) return;
+    W.load(id, { ticker: v.ticker, eu: v.eu ? v.eu.securityId : null, view: v, getJSON: S.data.getJSON, getGz: S.data.getGz, script: S.data.script, moves: id === "quant" && v.modules.quant.moves ? movesHtml(v.modules.quant.moves) : "", radar: id === "quant" ? D.radar(S.model.PROFILE_KEYS.map(function (k) { return v.modules.quant.profile[k]; }), 190) : "" }).then(function (r) {
       if (!r || state !== st || !el.isConnected || el.getAttribute("data-ak-open") !== id) return;
       var k = box.querySelector("[data-akf-kurz]");
       if (k && id === "quant") k.remove();
       if (k && id === "technical" && r.zones) { var tmp = doc.createElement("div"); tmp.innerHTML = SHEETS.technical(v, r.zones); k.innerHTML = tmp.querySelector("[data-akf-kurz]").innerHTML; }
+      if (k && r.kurz) k.innerHTML = r.kurz;
       if (k && (id === "fundamental" || id === "supertrader")) Array.prototype.slice.call(k.children).forEach(function (c, i) { if (i) c.remove(); });
       W.mount(box, r.sections);
     });

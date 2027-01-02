@@ -311,8 +311,8 @@ test("AK-17 · ausführliche Fenster: Kapitel der Modulseite aus deren eigenen D
   const W = require(join(ROOT, "aktie", "fenster.js")), app = read("aktie/app.js"), html = read("aktie/index.html"), src = read("aktie/fenster.js");
   for (const p of [...W.model.QUANT, ...W.model.FUND, ...W.model.TECH]) { assert.ok(existsSync(join(ROOT, p)), p); assert.ok(!html.includes(`src="${p}?`) || p === "/core/exchanges.js", "erst beim Öffnen: " + p); }
   assert.match(html, /fenster\.js\?v=\d+[\s\S]*app\.js\?v=/);
-  for (const id of ["fundamental", "quant", "technical", "supertrader", "hedgefonds"]) { assert.ok(W.has(id)); assert.ok(app.includes(`nextBtn(v, "${id}")`)); }
-  assert.match(app, /if \(!W \|\| !W\.has\(id\) \|\| v\.eu\) return;/);
+  for (const id of ["fundamental", "quant", "technical", "supertrader", "hedgefonds", "elliott"]) { assert.ok(W.has(id)); assert.ok(app.includes(`nextBtn(v, "${id}")`)); }
+  assert.match(app, /if \(!W \|\| !W\.has\(id\)\) return;/);
   assert.match(src, /Rückrechnung, keine Prognose/);
   const out = W.html([{ id: "a", label: "A<b", title: "T", html: "<p>x</p>" }, { id: "b", label: "B", title: "U", late: Promise.resolve(null) }]);
   assert.match(out.nav, /data-akf-to="oben" aria-current="true"/); assert.ok(out.nav.includes("A&lt;b")); assert.match(out.body, /data-akf-sec="b"[\s\S]*akf-wait/);
@@ -364,4 +364,33 @@ test("AK-21 · Technical-Fenster: nennt nach dem Laden die Zonen des Moduls, Bef
     findings: [{ title: "Boden", text: "y", formation: { direction: "BULLISH", rules: { detect: "a", confirm: "b", invalidate: "c" } } }], hist: Promise.resolve([]) });
   assert.match(out[1].html, /110–112 \$/); assert.match(out[1].html, /keine unter dem Kurs/); assert.match(out[2].html, /Ungültig, wenn:/); assert.match(out[2].html, /keine Prognose/);
   assert.equal(await out[3].late, null);
+});
+
+test("AK-22 · Elliott-Fenster: Klarheit wie das Elliott-Bild, Lesart mit Grenze, neutrale Worte, ohne Lesart kurze Fassung", () => {
+  const W = require(join(ROOT, "aktie", "fenster.js")).model, Plan = require(join(ROOT, "elliott", "engine", "plan.js")), Home = require(join(ROOT, "elliott", "engine", "home-model.js"));
+  const src = read("quant/app/page-chartbild.js").match(/function ewGrade\(E\) \{[\s\S]*?\n  \}/)[0], theirs = new Function(src + "; return ewGrade;")();
+  for (const level of ["HIGH", "MODERATE", "LOW"]) for (const clarityLevel of ["HIGH", "MODERATE", "LOW"]) for (const abstain of [true, false]) assert.equal(W.ewGrade({ applicability: { level, abstain }, clarityLevel }), theirs({ applicability: { level, abstain }, clarityLevel }));
+  const a = { timeframe: "1W", asOf: "2026-12-31", outlook: { structure: "UPTREND_ADVANCING" }, overlays: { waves: { primary: [{ label: "3", time: "2026-12-04", price: 52.28 }] } }, history: [{ date: "2026-08-07", template: "PULLBACK", outcome: "NO_DATA" }],
+    elliottTopDown: { status: "OK", close: 50, primary: { cur: "3", waves: [{ ft: "2009-03-13" }], inv: { p: 40, d: "below", text: "t" } }, path: [{ dir: "UP", disp: "[3]", tiers: [{ lo: 60, hi: 70 }] }, { dir: "DOWN", disp: "[4]", tiers: [{ lo: 55, hi: 58 }] }] },
+    pro: { elliott: { applicability: { level: "HIGH" }, clarityLevel: "HIGH", primary: { pattern: "IMPULSE", complete: false, currentWave: { label: "3", direction: "UP" }, invalidation: { price: 40, direction: "below" } } }, elliottTransparency: { relabeling: { risk: "LOW", history: [{ d: "2026-12-11", from: "Flat · C", to: "Flat · C", why: "x" }, { d: "2026-12-04", from: "Flat · C", to: "Zigzag · A", why: "y" }] } } } };
+  const r = W.elliottView(a, Plan, Home, { short: "Test" }), all = r.kurz + r.sections.map((s) => s.html).join("");
+  assert.deepEqual(r.sections.map((s) => s.id), ["lesart", "gross", "wellen", "wechsel", "historie"]);
+  assert.match(r.kurz, /Klarheit A/); assert.match(all, /unter 40,00 \$/); assert.match(all, /\+20 % bis zur Zone/); assert.match(all, /noch offen/); assert.match(all, /Zonen laut Methode/);
+  assert.equal(r.sections[3].html.match(/akf-d/g).length, 1, "dieselbe Lesart ist kein Wechsel"); assert.doesNotMatch(all, /Kursziel|Einstieg|NO_DATA|Flat|Zigzag/);
+  assert.match(W.zoneGap("UP", { lo: 11, hi: 13 }, 14), /durchlaufen/); assert.match(W.zoneGap("UP", { lo: 11, hi: 13 }, 12), /in der Zone/); assert.match(W.zoneGap("DOWN", { lo: 25, hi: 33 }, 44), /−25 % bis zur Zone/); assert.match(W.zoneGap("DOWN", { lo: 25, hi: 33 }, 20), /durchlaufen/);
+  assert.equal(W.elliottView({ ...a, withheld: true }, Plan, Home, {}), null); assert.equal(W.elliottView({ pro: {} }, Plan, Home, {}), null);
+});
+
+test("AK-23 · Europa bekommt die ausführlichen Fenster aus denselben Quellen wie die Module, in Euro", () => {
+  const src = read("aktie/fenster.js"), app = read("aktie/app.js"), W = require(join(ROOT, "aktie", "fenster.js")).model;
+  assert.match(app, /eu: v\.eu \? v\.eu\.securityId : null/); assert.doesNotMatch(app, /!W\.has\(id\) \|\| v\.eu/);
+  for (const path of ["/quant/app/stock-europe-source.js", "/core/europe-fundamentals.js", "/technical/engine/europe.js"]) assert.ok(src.includes(path), path);
+  for (const list of src.matchAll(/"(\/(?:core|quant|technical|discover|fundamental|screener|elliott)\/[a-z0-9/-]+\.js)"/g)) assert.ok(existsSync(join(ROOT, list[1])), list[1]);
+  /* Eine Rechnung: Fundamental-Seite und Fenster lesen core/europe-fundamentals.js#discoverRaw. */
+  assert.match(read("fundamental/app.js"), /EF\.discoverRaw\(/); assert.match(src, /EF\.discoverRaw\(/);
+  const EF = require(join(ROOT, "core", "europe-fundamentals.js")), p = JSON.parse(read("core/tests/fixtures/europe-fundamentals/ref_SAP_DE_XETR.json")), quote = { price: 200, date: p.asOf };
+  const eur = EF.toEur(p, EF.converter(null)).projection, v = EF.valuation(p, eur, quote), made = EF.discoverRaw(p, eur, v, quote, "SAP.DE");
+  assert.equal(made.raw.price.value, 200); assert.equal(made.raw.fundamentals.valuation.marketCap.value, v.marketCap); assert.equal(made.urow.evEbitda, v.evEbitda);
+  const z = { zoneLow: 1.511, zoneHigh: 1.512, center: 1.51, touches: 1 }, M = { price: (x) => x + " €", plain: String }, t = W.technicalSections({ M, unit: " €", close: 1.52, asOf: "2026-12-31", F: {}, lv: { nearestSupport: z, nearestResistance: null }, guide: { steps: [], note: "" }, findings: [], hist: Promise.resolve([]) });
+  assert.match(t.map((x) => x.html).join(""), />1,51 €</);
 });

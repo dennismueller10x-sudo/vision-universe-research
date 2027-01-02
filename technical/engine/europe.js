@@ -60,7 +60,8 @@
       }).catch(function (e) { searchP = null; throw e; });
       return searchP;
     }
-    function entry(id) { return entries().then(function (list) { return list.filter(function (e) { return e.s === id; })[0] || null; }).catch(function () { return null; }); }
+    /* deps.entry(id): kennt der Aufrufer Name und Kürzel schon (Aktienseite), entfällt der Suchindex (2 MB). */
+    function entry(id) { if (typeof d.entry === "function") return Promise.resolve(d.entry(id)); return entries().then(function (list) { return list.filter(function (e) { return e.s === id; })[0] || null; }).catch(function () { return null; }); }
     function euro(series) {
       var cur = series.currency;
       if (cur === "EUR") return Promise.resolve({ series: series, original: null });
