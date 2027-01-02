@@ -41,15 +41,11 @@
   /** Merkmale für die Vorschau des Rahmens (nur US-Aktien): als Text (HTML) oder an ein Element. */
   function stockAttrs(ctx, s, nm) { return usStock(ctx) ? ' data-vu-stock="' + esc(s) + '" data-vu-stock-name="' + esc(nm || s) + '"' : ''; }
   function markStock(a, ctx, s, nm) { if (usStock(ctx)) { a.setAttribute('data-vu-stock', s); a.setAttribute('data-vu-stock-name', nm || s); } return a; }
-  /** Vorschau aus Code öffnen (Swipen, Suche): lädt die Vorschau wie der Rahmen; ohne Vorschau folgt es dem Ziel. */
+  /** Aktienseite aus Code öffnen (Swipen, Suche). */
   function openStock(ctx, s, nm) {
     var href = stockHref(ctx, s);
-    if (!usStock(ctx)) { if (href.charAt(0) === '#') location.hash = href; else location.assign(href); return; }
-    if (D.memory) D.memory.recordView(s, { universeId: uid(ctx), companyName: nm || null }); /* „Zuletzt angesehen“ wie bisher auf der Aktienseite */
-    var go = function () { location.assign(href); };
-    var run = function () { try { global.VUStockSheet.open(s, { name: nm || s }).then(function (ok) { if (!ok) go(); }, go); } catch (e) { go(); } };
-    if (global.VUStockSheet && global.VUStockSheet.open) { run(); return; }
-    var sc = document.createElement('script'); sc.src = '/assets/vu-stock-sheet.js'; sc.onload = run; sc.onerror = go; document.head.appendChild(sc);
+    if (usStock(ctx) && D.memory) D.memory.recordView(s, { universeId: uid(ctx), companyName: nm || null }); /* „Zuletzt angesehen“ wie bisher auf der Aktienseite */
+    if (href.charAt(0) === '#') location.hash = href; else location.assign(href);
   }
   function num(v, d) { return U().num(v, d); }
 

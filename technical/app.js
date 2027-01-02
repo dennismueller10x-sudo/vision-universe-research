@@ -319,9 +319,9 @@
       role: "combobox", "aria-expanded": "false", "aria-controls": "tc-results", "aria-autocomplete": "list", "aria-label": "Aktie suchen" });
     var list = el("ul", { id: "tc-results", class: "tc-results", role: "listbox", hidden: true });
     var hits = [], active = -1, eu = null;
-    /* Startseite (words): ein Treffer öffnet die Aktien-Vorschau (App-Konzept 2, tkPreview); im Chart Studio (ohne words) führt er in den Chart.
+    /* Startseite (words): ein Treffer öffnet die gemeinsame Aktienseite; im Chart Studio (ohne words) führt er in den Chart.
        Europäische Aktien (Owner 20.12.2026) führen immer in ihren Chart (#/chart/EUROPE/<securityId>). */
-    function go(t) { if (t && typeof t === "object") { if (t.id) { location.hash = M.chartHref(t.id); return; } t = t.s; } if (words) tkPreview(t, ""); else location.hash = M.chartHref(t); }
+    function go(t) { if (t && typeof t === "object") { if (t.id) { location.hash = M.chartHref(t.id); return; } t = t.s; } if (words) location.assign("/aktie/#/" + encodeURIComponent(t)); else location.hash = M.chartHref(t); }
     function close() { list.hidden = true; input.setAttribute("aria-expanded", "false"); active = -1; }
     function paint() {
       europeEntries().then(function (x) { if (!eu && x.length) { eu = x; if (input.value.trim()) paint(); } });
@@ -566,34 +566,6 @@
       el("span", { class: "tk-form-f", "aria-hidden": "true" }, [el("span", { class: "tk-num", text: de(n) }),
         el("span", { class: "tk-pill tk-pill--sm" + (d > 0 ? "" : d < 0 ? " tk-pill--wh" : " tk-pill--dk"), text: d > 0 ? "▲ auf" : d < 0 ? "▼ ab" : "◆ offen" })])]);
   }
-  /* Aktien-Vorschau (Prototyp-Fenster „stock“, assets/vu-stock-sheet.js) für die Karten „Heute neu im Chart“. Wie der Lader des
-     Rahmens (data-vu-stock), aber: hat die Vorschau für eine Aktie keine Daten (z. B. Vorzugsaktien), führt der Tipp auf den Chart
-     dieser Aktie in Technical statt ins Leere. Strg/Cmd/Mittelklick öffnen wie gewohnt das Ziel (/aktie/#/<T>). */
-  var sheetLibP = null;
-  function stockSheetLib() {
-    if (global.VUStockSheet && global.VUStockSheet.open) return Promise.resolve(global.VUStockSheet);
-    if (!sheetLibP) sheetLibP = new Promise(function (ok) {
-      var sc = doc.createElement("script"); sc.src = "/assets/vu-stock-sheet.js";
-      sc.onload = function () { ok(global.VUStockSheet || null); }; sc.onerror = function () { sheetLibP = null; ok(null); };
-      doc.head.appendChild(sc);
-    });
-    return sheetLibP;
-  }
-  /** Vorschau aus Code (Suche der Startseite); ohne Vorschau-Daten der Chart dieser Aktie. */
-  function tkPreview(t, name) {
-    stockSheetLib().then(function (S) { return S ? S.open(t, { name: name || "" }) : false; })
-      .catch(function () { return false; }).then(function (ok) { if (!ok) location.hash = M.chartHref(t); });
-  }
-  function tkStockTap(host) {
-    host.addEventListener("click", function (e) {
-      var a = e.target.closest && e.target.closest("a[data-vu-stock]");
-      if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      e.preventDefault();
-      var t = a.getAttribute("data-vu-stock");
-      stockSheetLib().then(function (S) { return S ? S.open(t, { name: a.getAttribute("data-vu-stock-name") || "", trigger: a }) : false; })
-        .catch(function () { return false; }).then(function (ok) { if (!ok) location.hash = M.chartHref(t); });
-    });
-  }
   function viewHome(main) {
     var LEAD = "Jeden Tag lesen feste Regeln die Charts aller US-Aktien und sagen in Worten, was auffällt.";
     var stand = "", asOfAll = null, market = null;
@@ -617,7 +589,6 @@
     var cover = el("button", { type: "button", class: "tk-cover", "aria-haspopup": "dialog", "aria-label": "Was zeigt der Chart? Erklärung und Urteil öffnen", onclick: openAbout });
     tile.append(cover);
     var fresh = el("div", { class: "tk-rail", role: "list", "aria-label": "Heute neu im Chart", "aria-busy": "true" }, [el("div", { class: "tc-skel tk-nc-skel" })]);
-    tkStockTap(fresh);
     var forms = el("div", { class: "tk-rail tk-forms", role: "list", "aria-label": "Muster im Markt" });
     var musterHead = tkSh("Muster im Markt", "#/muster", "Alle", "tk-muster");
     var searches = el("div", { class: "tk-rail", role: "list", "aria-label": "Fertige Suchen" }), searchSlot = el("div", { class: "tc-search-slot tk-find" }), chips = el("div", { class: "vu-chips tc-quick", role: "list" });

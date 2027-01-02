@@ -896,7 +896,11 @@
       if (state !== st) return;
       if (!src.detail && !src.watch) {
         st.pending = null;
-        clearContext(ticker); blank("Keine Daten zu " + ticker, "Für dieses Kürzel liegt keine Aktie vor."); return;
+        clearContext(ticker); blank("Keine Daten zu " + ticker, "Für dieses Kürzel liegt keine Aktie vor.");
+        /* Vorzugsaktien u. Ä. führt nur Technical: dann dessen Chart statt einer leeren Seite. */
+        var ID = root.VUCore && root.VUCore.Identity;
+        if (ID) S.data.getJSON("/technical/data/stock/" + ID.shardKey(ticker) + ".json").then(function (d) { if (state === st && d && d.stocks && d.stocks[ticker]) root.location.replace("/technical/#/chart/" + encodeURIComponent(ticker)); });
+        return;
       }
       st.src = src; st.view = S.model.summarize(src);
       fill();
@@ -955,7 +959,6 @@
     var p = S.ui.comparePartner(state.view);
     if (p) S.ui.openCompare(state.view, p.ticker, p.name);
   });
-  S.bind(main);
   root.addEventListener("hashchange", route);
   S.data.ready().then(route);
 })(typeof globalThis !== "undefined" ? globalThis : this);

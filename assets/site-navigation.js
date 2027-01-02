@@ -1178,37 +1178,26 @@
     if (nav && nav.openMenu) nav.openMenu(opener);
   });
 
-  /* Aktien-Vorschau (Prototyp: Fenster „stock“): Ein Tipp auf ein Ziel mit data-vu-stock="<TICKER>" - ein Link (href) oder
-     eine Karte (data-vu-href) - laedt einmalig /assets/vu-stock-sheet.js und ruft
-     VUStockSheet.open(ticker, {name: data-vu-stock-name, trigger: element}). Strg/Cmd/Umschalt/Mittelklick oeffnen wie
-     gewohnt das Ziel. Fehlt die Datei, schlaegt das Laden fehl oder meldet open() false, folgt der Tipp dem Ziel; danach
-     gilt fuer diese Seite wieder der normale Link. Der Aktienkopf traegt data-vu-stock ohne Ziel und oeffnet nichts.
-     Eigene Bedienelemente im Ziel (Knoepfe, Felder, data-vu-card-ignore) behalten ihre Funktion.
-     stockSheet(env) ist ohne Seite pruefbar (Tests): env = {has(), load(), go(href)}. */
-  const stockSheet = env => {
-    let loading = null, failed = false;
-    return e => {
-      if (failed || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return false;
-      const el = e.target && e.target.closest && e.target.closest('[data-vu-stock]');
-      if (!el) return false;
-      const ticker = el.getAttribute('data-vu-stock'), href = el.getAttribute('href') || el.getAttribute('data-vu-href');
-      if (!ticker || !href) return false;
-      const own = e.target.closest('button,input,select,textarea,summary,label,[role=tab],[role=button],[data-vu-card-ignore]');
-      if (own && own !== el && el.contains(own)) return false;
-      e.preventDefault();
-      const follow = () => { failed = true; env.go(href); };
-      const open = () => { let ok = false; try { ok = env.has() && env.has().open(ticker, {name: el.getAttribute('data-vu-stock-name') || null, trigger: el}) !== false; } catch (_) { ok = false; } if (!ok) follow(); };
-      if (env.has()) open(); else (loading || (loading = env.load())).then(open, follow);
-      return true;
-    };
+  /* Eine Aktienseite fuer alle Bereiche (Owner 02.01.2027: ein Tipp oeffnet sie direkt, ohne Vorschau): Ein Tipp auf ein Ziel mit
+     data-vu-stock="<TICKER>" - ein Link (href) oder eine Karte (data-vu-href) - fuehrt auf /aktie/#/<TICKER>. Zeigt das Ziel
+     schon dorthin, folgt der Browser dem Link bzw. der Karten-Einstieg unten. Strg/Cmd/Umschalt/Mittelklick oeffnen das Ziel wie
+     gewohnt. Der Aktienkopf traegt data-vu-stock ohne Ziel und oeffnet nichts; eigene Bedienelemente im Ziel behalten ihre
+     Funktion. stockTap(go) ist ohne Seite pruefbar (Tests). */
+  const stockTap = go => e => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return false;
+    const el = e.target && e.target.closest && e.target.closest('[data-vu-stock]');
+    if (!el) return false;
+    const ticker = el.getAttribute('data-vu-stock'), href = el.getAttribute('href') || el.getAttribute('data-vu-href');
+    if (!ticker || !href || href.startsWith('/aktie/')) return false;
+    const own = e.target.closest('button,input,select,textarea,summary,label,[role=tab],[role=button],[data-vu-card-ignore]');
+    if (own && own !== el && el.contains(own)) return false;
+    e.preventDefault();
+    go('/aktie/#/' + encodeURIComponent(ticker));
+    return true;
   };
-  if (typeof document !== 'undefined' && !window.__vuStockSheet) {
-    window.__vuStockSheet = true;
-    document.addEventListener('click', stockSheet({
-      has: () => window.VUStockSheet && typeof window.VUStockSheet.open === 'function' ? window.VUStockSheet : null,
-      load: () => new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = '/assets/vu-stock-sheet.js'; sc.onload = ok; sc.onerror = no; document.head.appendChild(sc); }),
-      go: href => location.assign(href)
-    }));
+  if (typeof document !== 'undefined' && !window.__vuStockTap) {
+    window.__vuStockTap = true;
+    document.addEventListener('click', stockTap(href => location.assign(href)));
   }
 
   /* VU3: Die ganze Aktienkarte ist der Einstieg in die Aktie. Eine Karte traegt ihr Ziel in data-vu-href;

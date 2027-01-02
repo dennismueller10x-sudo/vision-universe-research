@@ -13,11 +13,12 @@
      Watchlist-Übersicht    /core/data/watchlist-summary-v1/ über core/watchlist-view.js (Kurs, Quant-Eigenschaften,
                             Trend, 52-Wochen-Hoch, Supertrader-Methoden, Fonds, Elliott – mit den Freigaben dieser Ansicht)
 
-   VUStockSheet.open(ticker, {name, trigger})  öffnet die Vorschau (VUUI.popup); liefert Promise<boolean>
+   VUStockSheet.open(ticker, {name, trigger})  öffnet die Vorschau (VUUI.popup); liefert Promise<boolean>.
+                                               Seit 02.01.2027 nur noch für die Tagesrunde (discover/konzept): ein Tipp auf eine
+                                               Aktie führt überall direkt auf /aktie/#/<T> (Rahmen, stockTap).
                                                Europa (Phase 1, Owner 20.12.2026): ticker = securityId (ref_SAP_DE_XETR) bzw.
                                                data-vu-stock-region="EUROPE" am Auslöser – Vorschau aus der Discover-Kursreihe
                                                /discover/data/europe/series/<securityId>.json, „Ganz öffnen“ = Aktienseite /aktie/
-   VUStockSheet.bind(root)                     Klick-Delegation auf [data-vu-stock] (für eigene Seiten)
    VUStockSheet.model / .draw / .data          geteilt mit der Aktienseite /aktie/ (aktie/app.js)
 
    Browser: globalThis.VUStockSheet; Node (Tests): module.exports.
@@ -983,24 +984,8 @@
     return EU_SECURITY_ID.test(String(id || "")) && (!tr || !tr.getAttribute("data-vu-stock-region") || tr.getAttribute("data-vu-stock-region") === "EUROPE");
   }
 
-  /** Klick-Delegation: ein Tipp auf [data-vu-stock] öffnet die Vorschau (Name aus data-vu-stock-name). Einmal je Bereich. */
-  function bind(scope) {
-    var host = scope || root.document;
-    if (!host || host.__vskBound) return;
-    host.__vskBound = true;
-    host.addEventListener("click", function (e) {
-      var n = e.target.closest && e.target.closest("[data-vu-stock]");
-      if (!n || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
-      if (e.target.closest("[data-vsk-heart]") || n.tagName === "HEADER") return;
-      var t = n.getAttribute("data-vu-stock");
-      if (!US_TICKER.test(String(t || "").toUpperCase()) && !isEurope(t, { trigger: n })) return;
-      e.preventDefault();
-      open(t, { name: n.getAttribute("data-vu-stock-name") || "", trigger: n }).then(function (ok) { if (!ok && n.href) root.location.assign(n.href); });
-    });
-  }
-
   return Object.freeze({
-    VERSION: VERSION, open: open, bind: bind, moduleContext: moduleContext, aktieHref: aktieHref, CONTEXT_MODULES: CONTEXT_MODULES,
+    VERSION: VERSION, open: open, moduleContext: moduleContext, aktieHref: aktieHref, CONTEXT_MODULES: CONTEXT_MODULES,
     model: Object.freeze({ scoreOf: scoreOf, applyScore: applyScore, summarize: summarize, summarizeEurope: summarizeEurope, europePills: europePills, EU_HORIZONS: EU_HORIZONS, shortName: shortName, nameRest: nameRest, reportCur: reportCur, recentGrowth: recentGrowth, periodText: periodText, revenueLabel: revenueLabel, rangeLabel: rangeLabel, nearestZone: nearestZone, compare: compare, balance: balance, valuationWord: valuationWord, businessVerdict: businessVerdict, shortOf: shortOf, movesOf: movesOf, chartSummary: chartSummary, techVerdict: techVerdict, supertraderOf: supertraderOf, elliottOf: elliottOf,
       PROFILE_KEYS: PROFILE_KEYS, PROFILE_LABEL: PROFILE_LABEL, BAND_LABEL: BAND_LABEL, SHORT_LEVEL: SHORT_LEVEL, PRESSURE: PRESSURE, STRONG: STRONG, STRONG_BANDS: STRONG_BANDS, GRADE: GRADE, TREND: TREND, F_GRADE: F_GRADE, F_GROW: F_GROW, F_PROF: F_PROF, ST_STAGES: ST_STAGES, ST_STAGE_TXT: ST_STAGE_TXT }),
     draw: Object.freeze({ line: line, bars: bars, radar: radar, ring: ring, move: move, icon: icon, logo: logo, HEART: HEART, CHEV: CHEV }),
