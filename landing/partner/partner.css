@@ -149,3 +149,6 @@ img,video{display:block;max-width:100%}
 .thsw .thsw-sun{display:none}
 :root[data-theme=dark] .thsw .thsw-sun{display:block}:root[data-theme=dark] .thsw .thsw-moon{display:none}
 }
+
+/* Knopf DE/EN (scripts/en.mjs setzt ihn beim Bau in die Kopfzeile) */
+.langsw{display:inline-grid;place-items:center;flex:none;height:38px;min-width:38px;padding:0 9px;border-radius:999px;border:1.5px solid currentColor;color:inherit;font-size:13px;font-weight:800;line-height:1;text-decoration:none}

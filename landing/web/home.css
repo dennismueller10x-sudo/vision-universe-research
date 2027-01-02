@@ -450,3 +450,5 @@ li.on .d3 svg{animation:dr 1.4s ease-out forwards}@keyframes dr{to{stroke-dashof
 /* Die Abschnitte bringen ihren Abstand selbst mit; die Marke data-ch (Fortschrittsleiste) fügt keinen hinzu */
 .vw main>[data-ch]{margin-top:0}
 .vw main>.vw-tv{margin-top:70px}
+/* Englische Fassung: ohne die Kachel Vorsorge bliebe neben Portfolios eine Lücke */
+@media(min-width:1100px){html[lang=en] .vw-tile[data-open=k-portfolios]{grid-column:span 2}}
