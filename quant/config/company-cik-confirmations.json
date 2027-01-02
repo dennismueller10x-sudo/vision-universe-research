@@ -1,0 +1,360 @@
+{
+  "schemaVersion": "company-cik-confirmations-1.0.0",
+  "consumer": "Namensschicht (company-names.json) ueber scripts/market/lib/company-cik-confirmations.mjs",
+  "description": "Belegte SEC-Firmennummern (CIK) fuer Titel, deren Boerse in der SEC-Liste anders heisst als im Wertpapierstamm (Boersenwechsel, oder NYSE American unter dem SEC-Etikett NYSE) und deren Anbietername das nicht von selbst bestaetigt. Ohne Eintrag bleibt das ein Widerspruch: kein SEC-Name, keine CIK, keine Geschaeftszahlen.",
+  "rule": "Ein Eintrag wirkt nur als Rueckfall und nur, wenn unter dem Ticker genau ein SEC-Eintrag mit genau dieser CIK steht. Vergibt die Boerse den Ticker neu, passt die CIK nicht mehr und der Eintrag ist wirkungslos. Jeder Eintrag nennt eine SEC-Meldung derselben CIK.",
+  "checkedAt": "2027-01-02",
+  "records": [
+    {
+      "ticker": "AGIG",
+      "securityId": "ref_AGIG",
+      "cik": "0001156041",
+      "secName": "ABUNDIA GLOBAL IMPACT GROUP, INC.",
+      "secExchange": "NYSE",
+      "masterExchange": "AMEX",
+      "previousName": "Houston American Energy Corp",
+      "evidence": {
+        "title": "Abundia Global Impact Group: Jahresbericht 2025 (Form 10-K)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1156041/000149315226012070/form10-k.htm"
+      }
+    },
+    {
+      "ticker": "AIM",
+      "securityId": "ref_AIM",
+      "cik": "0000946644",
+      "secName": "AIM ImmunoTech Inc.",
+      "secExchange": "NYSE",
+      "masterExchange": "AMEX",
+      "previousName": "AEROSONIC CORP",
+      "evidence": {
+        "title": "AIM ImmunoTech: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)",
+        "url": "https://www.sec.gov/Archives/edgar/data/946644/000149315226051439/form10-q.htm"
+      }
+    },
+    {
+      "ticker": "BGC",
+      "securityId": "ref_BGC",
+      "cik": "0001094831",
+      "secName": "BGC Group, Inc.",
+      "secExchange": "Nasdaq",
+      "masterExchange": "NYSE",
+      "previousName": null,
+      "evidence": {
+        "title": "BGC Group: 8-K mit Ergebnissen zum dritten Quartal 2026 (EX-99.1, SEC)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1094831/000162828026070614/bgc-20260930xexx991.htm"
+      }
+    },
+    {
+      "ticker": "CITR",
+      "securityId": "ref_CITR",
+      "cik": "0000894556",
+      "secName": "CitroTech Inc.",
+      "secExchange": "NYSE",
+      "masterExchange": "AMEX",
+      "previousName": "General Enterprise Ventures Inc",
+      "evidence": {
+        "title": "CitroTech Inc.: Quartalsbericht 10-Q zum 30.09.2026 (SEC)",
+        "url": "https://www.sec.gov/Archives/edgar/data/894556/000168316826008500/citrotech_i10q-093026.htm"
+      }
+    },
+    {
+      "ticker": "CNL",
+      "securityId": "ref_CNL",
+      "cik": "0001953575",
+      "secName": "Collective Mining Ltd.",
+      "secExchange": "Nasdaq",
+      "masterExchange": "AMEX",
+      "previousName": null,
+      "evidence": {
+        "title": "Collective Mining: Lagebericht (MD&A) zum 30.09.2026 (Form 6-K, Anlage 99.2, SEC)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1953575/000121390026118425/ea031162401ex99-2.htm"
+      }
+    },
+    {
+      "ticker": "COHR",
+      "securityId": "ref_COHR",
+      "cik": "0000820318",
+      "secName": "COHERENT CORP.",
+      "secExchange": "NYSE",
+      "masterExchange": "NASDAQ",
+      "previousName": null,
+      "evidence": {
+        "title": "Coherent: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Pressemitteilung, Form 8-K)",
+        "url": "https://www.sec.gov/Archives/edgar/data/0000820318/000119312526346860/d128030dex991.htm"
+      }
+    },
+    {
+      "ticker": "DCOM",
+      "securityId": "ref_DCOM",
+      "cik": "0000846617",
+      "secName": "Dime Commercial Bancshares, Inc. /NY/",
+      "secExchange": "NYSE",
+      "masterExchange": "NASDAQ",
+      "previousName": null,
+      "evidence": {
+        "title": "Dime Community Bancshares: Ergebnisse viertes Quartal 2025 (SEC, 8-K)",
+        "url": "https://www.sec.gov/Archives/edgar/data/846617/000084661726000004/dcom-20260121xex99.htm"
+      }
+    },
+    {
+      "ticker": "DXF",
+      "securityId": "ref_DXF",
+      "cik": "0001499494",
+      "secName": "Eason Technology Ltd",
+      "secExchange": "NYSE",
+      "masterExchange": "AMEX",
+      "previousName": null,
+      "evidence": {
+        "title": "Eason Technology, vormals Dunxin Financial Holdings: Jahresbericht (20-F, SEC)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1499494/000147793225007006/dxf_20f.htm"
+      }
+    },
+    {
+      "ticker": "EFOR",
+      "securityId": "ref_EFOR",
+      "cik": "0000890564",
+      "secName": "Everforth Inc",
+      "secExchange": "NYSE",
+      "masterExchange": "EXPM",
+      "previousName": "ASGN Inc",
+      "evidence": {
+        "title": "ASGN: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, SEC 8-K Anlage 99.1)",
+        "url": "https://www.sec.gov/Archives/edgar/data/890564/000089056426000008/earningsrelease-q425.htm"
+      }
+    },
+    {
+      "ticker": "EONR",
+      "securityId": "ref_EONR",
+      "cik": "0001842556",
+      "secName": "EON Resources Inc.",
+      "secExchange": "NYSE",
+      "masterExchange": "AMEX",
+      "previousName": "HNR Acquisition Corp",
+      "evidence": {
+        "title": "EON Resources, vormals HNR Acquisition Corp: Jahresbericht 2024 (10-K, SEC)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1842556/000121390025032248/0001213900-25-032248-index.html"
+      }
+    },
+    {
+      "ticker": "FITB",
+      "securityId": "ref_FITB",
+      "cik": "0000035527",
+      "secName": "FIFTH THIRD BANCORP",
+      "secExchange": "NYSE",
+      "masterExchange": "NASDAQ",
+      "previousName": null,
+      "evidence": {
+        "title": "Fifth Third Bancorp: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Form 8-K)",
+        "url": "https://www.sec.gov/Archives/edgar/data/0000035527/000003552726000229/q32026earningsrelease.htm"
+      }
+    },
+    {
+      "ticker": "HOST",
+      "securityId": "ref_HOST",
+      "cik": "0001948864",
+      "secName": "Host Digital Inc.",
+      "secExchange": "NYSE",
+      "masterExchange": "NYSE MKT",
+      "previousName": null,
+      "evidence": {
+        "title": "Host Digital, vormals Healthy Choice Wellness Corp: Prospekt 2026 (424B5, SEC)",
+        "url": "https://www.sec.gov/Archives/edgar/data/0001948864/000149315226043454/form424b5.htm"
+      }
+    },
+    {
+      "ticker": "MINE",
+      "securityId": "ref_MINE",
+      "cik": "0001823255",
+      "secName": "MAYFAIR GOLD CORP.",
+      "secExchange": "NYSE",
+      "masterExchange": "AMEX",
+      "previousName": "Minerco Inc",
+      "evidence": {
+        "title": "Mayfair Gold: Condensed Interim Financial Statements zum 30.09.2026 (6-K, SEC)",
+        "url": "https://www.sec.gov/Archives/edgar/data/0001823255/000110465926126371/tm2629661d1_ex99-1.htm"
+      }
+    },
+    {
+      "ticker": "MMA",
+      "securityId": "ref_MMA",
+      "cik": "0001981519",
+      "secName": "MIXED MARTIAL ARTS GROUP LTD",
+      "secExchange": "NYSE",
+      "masterExchange": "AMEX",
+      "previousName": "Alta Global Group Ltd",
+      "evidence": {
+        "title": "SEC: Form 20-F Geschäftsjahr bis 30.06.2026 (Mixed Martial Arts Group)",
+        "url": "https://www.sec.gov/Archives/edgar/data/0001981519/000149315226052888/form20-f.htm"
+      }
+    },
+    {
+      "ticker": "MRT",
+      "securityId": "ref_MRT",
+      "cik": "0001852767",
+      "secName": "Marti Technologies, Inc.",
+      "secExchange": "NYSE",
+      "masterExchange": "AMEX",
+      "previousName": "MedEquities Realty Trust Inc",
+      "evidence": {
+        "title": "Marti Technologies: Ergebnismitteilung bis 30.09.2026 (6-K EX-99.1, SEC)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1852767/000121390026117159/ea031134001ex99-1.htm"
+      }
+    },
+    {
+      "ticker": "NXB",
+      "securityId": "ref_NXB",
+      "cik": "0002067767",
+      "secName": "NextBoat Inc.",
+      "secExchange": "NYSE",
+      "masterExchange": "NYSE MKT",
+      "previousName": "Off The Hook YS Inc",
+      "evidence": {
+        "title": "NextBoat Inc.: Form 10-Q für das Quartal bis 30. September 2026 (SEC, 16. November 2026)",
+        "url": "https://www.sec.gov/Archives/edgar/data/2067767/000149315226052445/form10-q.htm"
+      }
+    },
+    {
+      "ticker": "OPAD",
+      "securityId": "ref_OPAD",
+      "cik": "0001825024",
+      "secName": "Offerpad Solutions Inc.",
+      "secExchange": "Nasdaq",
+      "masterExchange": "NYSE",
+      "previousName": null,
+      "evidence": {
+        "title": "Offerpad: Ergebnisse 4. Quartal und Gesamtjahr 2025 (Form 8-K, Exhibit 99.1)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1825024/000119312526064003/opad-ex99_1.htm"
+      }
+    },
+    {
+      "ticker": "PTIV",
+      "securityId": "ref_PTIV",
+      "cik": "0001938109",
+      "secName": "Pineapple Financial Inc.",
+      "secExchange": "NYSE",
+      "masterExchange": "NYSE MKT",
+      "previousName": null,
+      "evidence": {
+        "title": "PTIV: Quartalsbericht bis 31.05.2026 (10-Q, SEC)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1938109/000149315226033926/form10-q.htm"
+      }
+    },
+    {
+      "ticker": "QBTS",
+      "securityId": "ref_QBTS",
+      "cik": "0001907982",
+      "secName": "D-Wave Quantum Inc.",
+      "secExchange": "Nasdaq",
+      "masterExchange": "NYSE",
+      "previousName": null,
+      "evidence": {
+        "title": "D-Wave Quantum: Ergebnismitteilung bis 30.09.2026 (8-K EX-99.1, SEC)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1907982/000190798226000180/qbts-20261110xexx991.htm"
+      }
+    },
+    {
+      "ticker": "SGI",
+      "securityId": "ref_SGI",
+      "cik": "0001206264",
+      "secName": "SOMNIGROUP INTERNATIONAL INC.",
+      "secExchange": "NYSE",
+      "masterExchange": "NASDAQ",
+      "previousName": "Tempur Sealy International Inc",
+      "evidence": {
+        "title": "Somnigroup: Ergebnisse drittes Quartal 2026 (8-K, Anlage 99.1, 09.11.2026)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1206264/000120626426000129/sgireports3q2026results.htm"
+      }
+    },
+    {
+      "ticker": "SOAR",
+      "securityId": "ref_SOAR",
+      "cik": "0001853070",
+      "secName": "SOAR AI, Inc.",
+      "secExchange": "NYSE",
+      "masterExchange": "AMEX",
+      "previousName": "Volato Group Inc - Class A",
+      "evidence": {
+        "title": "SOAR AI: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1, SEC)",
+        "url": "https://www.sec.gov/Archives/edgar/data/0001853070/000149315226053633/ex99-1.htm"
+      }
+    },
+    {
+      "ticker": "SUNE",
+      "securityId": "ref_SUNE",
+      "cik": "0000022701",
+      "secName": "SUNation Energy, Inc.",
+      "secExchange": "Nasdaq",
+      "masterExchange": "NYSE",
+      "previousName": null,
+      "evidence": {
+        "title": "SUNation Energy: Ergebnisse drittes Quartal 2026 und Suniva-Fusion (8-K, Exhibit 99.1)",
+        "url": "https://www.sec.gov/Archives/edgar/data/0000022701/000121390026122794/ea031315501ex99-1.htm"
+      }
+    },
+    {
+      "ticker": "TGB",
+      "securityId": "ref_TGB",
+      "cik": "0000878518",
+      "secName": "Trekor Metals Ltd",
+      "secExchange": "NYSE",
+      "masterExchange": "AMEX",
+      "previousName": "Taseko Mines Ltd",
+      "evidence": {
+        "title": "Taseko Mines: Lagebericht (MD&A) zum Geschäftsjahr 2025, Form 40-F",
+        "url": "https://www.sec.gov/Archives/edgar/data/878518/000106299326001708/exhibit99-3.htm"
+      }
+    },
+    {
+      "ticker": "TMS",
+      "securityId": "ref_TMS",
+      "cik": "0002048951",
+      "secName": "Teamshares Inc",
+      "secExchange": "Nasdaq",
+      "masterExchange": "NYSE",
+      "previousName": "TMS International Corp",
+      "evidence": {
+        "title": "Teamshares Inc.: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)",
+        "url": "https://www.sec.gov/Archives/edgar/data/2048951/000204895126000041/tms-20260930.htm"
+      }
+    },
+    {
+      "ticker": "TRAK",
+      "securityId": "ref_TRAK",
+      "cik": "0000050471",
+      "secName": "ReposiTrak, Inc.",
+      "secExchange": "NYSE",
+      "masterExchange": "NASDAQ",
+      "previousName": "DealerTrack Technologies Inc",
+      "evidence": {
+        "title": "ReposiTrak, Inc.: Jahresbericht Form 10-K für das Geschäftsjahr bis 30.06.2026 (SEC)",
+        "url": "https://www.sec.gov/Archives/edgar/data/50471/000143774926031392/trak20260630_10k.htm"
+      }
+    },
+    {
+      "ticker": "TRIN",
+      "securityId": "ref_TRIN",
+      "cik": "0001786108",
+      "secName": "Trinity Capital Inc.",
+      "secExchange": "NYSE",
+      "masterExchange": "NASDAQ",
+      "previousName": null,
+      "evidence": {
+        "title": "Trinity Capital: Jahresbericht 2024 (10-K, SEC)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1786108/000095017025027341/0000950170-25-027341-index.html"
+      }
+    },
+    {
+      "ticker": "TRT",
+      "securityId": "ref_TRT",
+      "cik": "0000732026",
+      "secName": "TRIO-TECH INTERNATIONAL",
+      "secExchange": "Nasdaq",
+      "masterExchange": "AMEX",
+      "previousName": null,
+      "evidence": {
+        "title": "Trio-Tech International: Quartalsbericht bis 30.09.2026 (10-Q, SEC)",
+        "url": "https://www.sec.gov/Archives/edgar/data/732026/000143774926036465/trt20260930_10q.htm"
+      }
+    }
+  ]
+}
