@@ -27,10 +27,6 @@ on:
         description: 'Nur die ersten N CIKs (Testlauf); leer = alle'
         type: string
         default: ''
-      pruefung:
-        description: 'umsatz = nur messen: Rohfakten hinter dem Umsatz als Artefakt, es wird nichts geschrieben'
-        type: string
-        default: ''
   push:
     branches:
       - 'claude/**'
@@ -47,39 +43,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # Nur Messung (Vorher/Nachher-Vergleich einer Umsatzregel): liest das Sammelarchiv, schreibt nichts ins Repository.
-  umsatz-messung:
-    if: github.event_name == 'workflow_dispatch' && inputs.pruefung == 'umsatz'
-    runs-on: ubuntu-latest
-    timeout-minutes: 60
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.ref }}
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Rohfakten hinter dem Umsatz
-        env:
-          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
-          SEC_CACHE_DIR: ${{ runner.temp }}/sec-cache
-        run: |
-          set -euo pipefail
-          python3 -c 'import os, pathlib, sys; sys.path.insert(0, "scripts");
-          from quant.sec.provider import SECProvider, BULK_COMPANY_FACTS_URL;
-          SECProvider().client.download_to(BULK_COMPANY_FACTS_URL, pathlib.Path(os.environ["SEC_CACHE_DIR"]) / "bulk" / "companyfacts.zip")'
-          mkdir -p "$RUNNER_TEMP/umsatz"
-          PYTHONPATH=scripts python3 -m quant.sec.revenue_facts --archive "$SEC_CACHE_DIR/bulk/companyfacts.zip" --out "$RUNNER_TEMP/umsatz/umsatz.jsonl.gz"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: umsatz-messung
-          path: ${{ runner.temp }}/umsatz/
-          retention-days: 7
-
   consumer:
-    if: (github.event_name != 'push' || contains(github.event.head_commit.message, '[sec-consumer]')) && inputs.pruefung != 'umsatz'
+    if: github.event_name != 'push' || contains(github.event.head_commit.message, '[sec-consumer]')
     runs-on: ubuntu-latest
     timeout-minutes: 330
     steps:

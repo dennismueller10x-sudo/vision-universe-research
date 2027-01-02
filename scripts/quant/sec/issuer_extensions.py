@@ -76,6 +76,11 @@ def load(path=DEFAULT_PATH):
         for filing in ext["filings"]:
             if not filing.get("accession") or not filing.get("document") or len(filing.get("sha256") or "") != 64:
                 raise ExtensionError(f"extension {ext['id']}: Meldung ohne Accession, Dokument oder SHA-256")
+    for rule in payload.get("not_total") or []:
+        for key in ("id", "cik", "metric", "taxonomy", "concept", "reason", "evidence"):
+            if not rule.get(key):
+                raise ExtensionError(f"not_total {rule.get('id')}: {key} fehlt")
+        rule["cik"] = normalize_cik(rule["cik"])
     return payload
 
 
