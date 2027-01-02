@@ -191,3 +191,20 @@ test('Buffett: Vergangenheitsform, Beleg von Berkshire, Depot heißt Berkshire H
   assert.doesNotMatch(f, /Depots? von Warren Buffett|Was kauft Warren Buffett gerade/);
   assert.match(readFileSync(resolve(root, 'scripts/ratgeber.mjs'), 'utf8'), /id === 'berkshire' \? F\[id\]\.name/);
 });
+
+test('RG-13F · jeder gezeigte Fonds steht auf dem letzten fälligen 13F-Quartal (Ackman-Fehler 12/2026)', async () => {
+  const {faelligesQuartal, fondsVerzug} = await import('../scripts/ratgeber-daten.mjs');
+  assert.equal(faelligesQuartal('2026-12-23'), '2026-09-30');
+  assert.equal(faelligesQuartal('2026-11-13'), '2026-06-30');
+  assert.equal(faelligesQuartal('2026-11-14'), '2026-09-30');
+  assert.equal(faelligesQuartal('2027-02-10'), '2026-09-30');
+  // Nachgestellt: Stand Dezember 2026, Pershing Square noch von der alten Meldestelle (Stichtag 31.03.2026).
+  const alt = {stand: '2026-12-23', fonds: {berkshire: {name: 'Berkshire Hathaway', stichtag: '2026-09-30'},
+    'pershing-square': {name: 'Pershing Square Capital Management', stichtag: '2026-03-31'}}};
+  assert.deepEqual(fondsVerzug(alt).map((v) => v.id), ['pershing-square']);
+  // Heutiger Stand: jeder Fonds, den eine fonds13f-Grafik zeigt, ist aktuell.
+  const gezeigt = [...new Set(Object.values(artikel).flatMap((a) => a.abschnitte.flatMap((s) => (s.grafiken || [])
+    .filter((g) => g.typ === 'fonds13f').flatMap((g) => g.fonds))))];
+  assert.ok(gezeigt.includes('pershing-square'));
+  assert.deepEqual(fondsVerzug(daten, gezeigt), []);
+});
