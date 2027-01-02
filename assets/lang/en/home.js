@@ -14,7 +14,7 @@
 "Finden":"Find",
 "nach deinen Regeln":"by your rules",
 "Vorsorgen":"Check",
-"mit deinen Zahlen":"every number explained",
+"mit deinen Zahlen":"with sources",
 "Neu hier? App entdecken":"New here? Explore the app",
 "Ich bin schon dabei":"I already have an account",
 "Überspringen":"Skip",

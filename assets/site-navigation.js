@@ -1171,6 +1171,7 @@
       const paint=()=>{const current=dockActive(location);links.forEach(a=>{if(a.dataset.id===current)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});};
       window.addEventListener('popstate',paint);
       paint();
+      language();
       const attach=()=>document.body.append(host);
       if(document.body)attach();else document.addEventListener('DOMContentLoaded',attach);
     }
