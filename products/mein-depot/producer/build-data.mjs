@@ -27,7 +27,7 @@ export function bewegung(points) {
   return { d: day(p[n][0]), chg: r2(chg * 100), m1: n >= 21 ? r2((p[n][1] / p[n - 21][1] - 1) * 100) : null, hoch: r2((p[n][1] / Math.max(...jahr) - 1) * 100), seit };
 }
 
-export function buildData({ root = ROOT, ucits = join(root, 'vorsorge/data/ucits'), fondsPath = join(root, 'products/mein-depot/producer/fonds.json') } = {}) {
+export function buildData({ root = ROOT, ucits = join(root, 'vorsorge/data/ucits') } = {}) {
   const { securityIdForTicker } = createRequire(import.meta.url)(join(root, 'core/identity.js'));
   const logos = existsSync(join(root, 'discover/logos/index.json')) ? json(join(root, 'discover/logos/index.json')).files || {} : {};
   const aktien = [], byTicker = new Map(), bySec = new Map();
@@ -59,9 +59,8 @@ export function buildData({ root = ROOT, ucits = join(root, 'vorsorge/data/ucits
     const p = d.perf && d.perf['1T'];
     etfs.push([r[F.i], r[F.wkn], r[F.n], r[F.t], p ? day(d.pstand) : null, p ? p.prozent : null, r[F.v], r[F.ix], r[F.kl], h.flat(), d.hart || null, day(q.hstand), r[F.ev] || null, Number(String(r[F.au] || '').slice(0, 4)) || null]);
   }
-  const fonds = existsSync(fondsPath) ? json(fondsPath).fonds : [];
   const stand = aktien.map((a) => a[3]).filter(Boolean).sort().pop() || null;
-  return { schema: SCHEMA, stand, etfStand: day(liste.generatedAt), aktien, namen, etfs, fonds };
+  return { schema: SCHEMA, stand, etfStand: day(liste.generatedAt), aktien, namen, etfs };
 }
 
 /** Logos der 400 Aktien mit dem größten Gewicht in den ETFs, als ein Paket (base64). Der Rest zeigt sein Kürzel. */
@@ -84,7 +83,7 @@ export async function writeData({ root = ROOT, out, ucits }) {
   const logos = buildLogos(data, { root });
   writeFileSync(join(out, 'data.json'), text);
   writeFileSync(join(out, 'logos.json'), JSON.stringify(logos));
-  return { state: 'OK', stand: data.stand, aktien: data.aktien.length, etfs: data.etfs.length, fonds: data.fonds.length, logos: Object.keys(logos).length, bytes: Buffer.byteLength(text) };
+  return { state: 'OK', stand: data.stand, aktien: data.aktien.length, etfs: data.etfs.length, logos: Object.keys(logos).length, bytes: Buffer.byteLength(text) };
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {

@@ -4,7 +4,7 @@
   'use strict';
   var C = window.VUMeinDepot, KEY = 'vu-mein-depot-v1', el = document.getElementById('de'), live = document.getElementById('de-live');
   var cat = null, pos = [], draft = null, worker = null, hinweis = '', demo = false, logos = {};
-  var DEMO = [['E:IE00B4L5Y983', 40], ['F:DE0008476524', 20], ['A:NVDA', 14], ['A:SAP.DE', 10], ['A:AAPL', 9], ['A:ALV.DE', 7]];
+  var DEMO = [['E:IE00B4L5Y983', 45], ['E:IE00BMC38736', 15], ['A:NVDA', 14], ['A:SAP.DE', 10], ['A:AAPL', 9], ['A:ALV.DE', 7]];
   var I = {
     back: '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
     lock: '<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="3"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
@@ -16,14 +16,13 @@
   function num(v, n) { return v.toLocaleString('de-DE', { minimumFractionDigits: n, maximumFractionDigits: n }); }
   function pct(v, n) { return num(v, n == null ? 1 : n) + '\u00a0%'; }
   function sgn(v, n) { var r = Number(v.toFixed(n == null ? 1 : n)); return (r > 0 ? '+' : r < 0 ? '−' : '') + pct(Math.abs(r), n); }
-  function eur(v) { return num(Math.round(v / 100) * 100, 0) + ' €'; }
   function datum(d) { return d ? d.slice(8, 10) + '.' + d.slice(5, 7) + '.' + d.slice(0, 4) : 'unbekannt'; }
   function nm(o) { return C.kurzname(o.name); }
   function pill(v) { return v === null ? '<span class="de-pill" title="kein Tageskurs">–</span>' : '<span class="de-pill ' + (v >= 0.05 ? 'de-pill--up' : v <= -0.05 ? 'de-pill--dn' : '') + '">' + sgn(v) + '</span>'; }
   function logo(o) {
     /* Nur aus dem gemeinsamen Paket: ein Abruf je Logo würde verraten, welche Aktien jemand hat. */
     if (o.typ === 'A' && logos[o.kurz]) return '<img class="de-logo" alt="" src="data:image/png;base64,' + logos[o.kurz] + '">';
-    return '<span class="de-logo de-logo--t" aria-hidden="true">' + (o.typ === 'E' ? 'ETF' : o.typ === 'F' ? 'FONDS' : esc(o.kurz.replace(/\..*/, '').slice(0, 5))) + '</span>';
+    return '<span class="de-logo de-logo--t" aria-hidden="true">' + (o.typ === 'E' ? 'ETF' : esc(o.kurz.replace(/\..*/, '').slice(0, 5))) + '</span>';
   }
   function load() { try { return C.unpack(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; } }
   function save() { try { if (pos.length) localStorage.setItem(KEY, C.pack(pos)); else localStorage.removeItem(KEY); } catch (e) { /* ohne Speicher gilt das Depot bis zum Schließen */ } }
@@ -91,7 +90,7 @@
       var r = C.parse(cat, txt.join('\n')); txt = null;
       if (!r.rows.length) throw Error('LEER');
       draft = r.rows; hinweis = r.mitAnteil ? '' : 'Die Beträge waren nicht bei allen Werten lesbar. Bitte trag die Anteile selbst ein.';
-      if (r.fremd.length) hinweis += (hinweis ? ' ' : '') + 'Nicht dabei, weil wir es noch nicht kennen: ' + r.fremd.slice(0, 5).join(', ') + '. Die Prozente gelten ohne diese Werte.';
+      if (r.fremd.length) hinweis += (hinweis ? ' ' : '') + 'Nicht dabei, weil wir bisher nur Aktien und ETFs kennen: ' + r.fremd.slice(0, 5).join(', ') + '. Die Prozente gelten ohne diese Werte.';
       go('#/pruefen');
     }).catch(function () { if (document.getElementById('de-msg') !== msg) return; f.disabled = p.disabled = false; f.value = ''; msg.textContent = 'Darauf haben wir keine Werte erkannt. Nimm einen Screenshot, auf dem die Namen gut lesbar sind, oder tippe sie selbst an.'; });
   }
@@ -102,7 +101,7 @@
     var n = draft.length;
     paint('<button class="de-back" data-go="' + (pos.length ? '#/' : neu ? '#/screenshot' : '#/') + '" aria-label="Zurück">' + I.back + '</button><div class="de-stack"><h1>' + (neu ? (n === 1 ? '1 Wert erkannt. Stimmt das so?' : n + ' Werte erkannt. Stimmt das so?') : 'Was hast du im Depot?') + '</h1>' +
       (hinweis ? '<p class="de-soft">' + esc(hinweis) + '</p>' : '') +
-      '<div class="de-gap"><div class="de-find">' + I.find + '<input id="de-q" type="search" autocomplete="off" spellcheck="false" placeholder="Aktie, ETF oder Fonds hinzufügen" aria-label="Aktie, ETF oder Fonds suchen"></div><div id="de-hits"></div></div>' +
+      '<div class="de-gap"><div class="de-find">' + I.find + '<input id="de-q" type="search" autocomplete="off" spellcheck="false" placeholder="Aktie oder ETF hinzufügen" aria-label="Aktie oder ETF suchen"></div><div id="de-hits"></div></div>' +
       '<div id="de-list"></div><div class="de-gap"><button class="de-btn de-btn--ink" data-act="take" id="de-take"></button><p class="de-mu" style="text-align:center" id="de-sum" role="status"></p></div></div>');
     list(); document.getElementById('de-q').addEventListener('input', hits);
   }
@@ -120,7 +119,7 @@
   }
   function hits() {
     var q = document.getElementById('de-q').value, h = C.search(cat, q, 8), box = document.getElementById('de-hits');
-    box.innerHTML = h.map(function (o) { return '<button class="de-row" data-add="' + esc(o.id) + '">' + logo(o) + '<span class="de-row__t"><b>' + esc(nm(o)) + '</b><span>' + esc([{ A: 'Aktie', E: 'ETF', F: 'Fonds' }[o.typ], o.kurz, o.au === 'acc' ? 'thesaurierend' : o.au ? 'ausschüttend' : ''].filter(Boolean).join(' · ')) + '</span></span></button>'; }).join('') || (q.length > 1 ? '<p class="de-mu">Nichts gefunden. Probier die ISIN.</p>' : '');
+    box.innerHTML = h.map(function (o) { return '<button class="de-row" data-add="' + esc(o.id) + '">' + logo(o) + '<span class="de-row__t"><b>' + esc(nm(o)) + '</b><span>' + esc([o.typ === 'E' ? 'ETF' : 'Aktie', o.kurz, o.au === 'acc' ? 'thesaurierend' : o.au ? 'ausschüttend' : ''].filter(Boolean).join(' · ')) + '</span></span></button>'; }).join('') || (q.length > 1 ? '<p class="de-mu">Nichts gefunden. Probier die ISIN.</p>' : '');
   }
 
   /* ---------- Dashboard ---------- */
@@ -145,50 +144,25 @@
     if (v && top.indexOf(v) < 0) top = a.firmen.slice(0, 4).concat(v);
     if (hasFund && top.length) {
       var mx = top[0].w, off = a.ohneDurchsicht;
-      h += '<section class="de-soft de-gap"><div><h2>' + (v && v.versteckt >= 0.002 ? 'Du hast mehr ' + esc(C.kurzname(v.name)) + ', als du denkst' : 'Das sind deine größten Firmen') + '</h2><p class="de-mu" style="margin-top:6px">So viel von deinem Depot steckt in einer Firma, wenn man in deine ETFs und Fonds hineinschaut.</p></div>' + top.map(function (f) {
-        return '<div class="de-x"><div class="de-x__h"><span>' + esc(C.kurzname(f.name)) + '</span><span>' + pct(f.w * 100) + '</span></div><div class="de-x__b">' + (f.direkt ? '<i style="width:' + (f.direkt / mx * 96).toFixed(1) + '%"></i>' : '') + (f.versteckt ? '<i class="v" style="width:' + Math.max(1, f.versteckt / mx * 96).toFixed(1) + '%"></i>' : '') + '</div><p>' + (f.direkt && f.versteckt ? pct(f.direkt * 100) + ' direkt, ' + pct(f.versteckt * 100) + ' über deine Fonds' : f.direkt ? 'Direkt als Aktie' : 'Nur über deine Fonds') + '</p></div>';
-      }).join('') + '<p class="de-foot">Gezählt werden die größten Positionen jedes ETFs und Fonds.' + (off > 0.005 ? ' In ' + pct(off * 100, 0) + ' deines Depots können wir nicht hineinschauen.' : '') + (a.ersatz ? ' Bei einzelnen ETFs nutzen wir die Liste eines sehr ähnlichen ETFs.' : '') + '</p></section>';
+      h += '<section class="de-soft de-gap"><div><h2>' + (v && v.versteckt >= 0.002 ? 'Du hast mehr ' + esc(C.kurzname(v.name)) + ', als du denkst' : 'Das sind deine größten Firmen') + '</h2><p class="de-mu" style="margin-top:6px">So viel von deinem Depot steckt in einer Firma, wenn man in deine ETFs hineinschaut.</p></div>' + top.map(function (f) {
+        return '<div class="de-x"><div class="de-x__h"><span>' + esc(C.kurzname(f.name)) + '</span><span>' + pct(f.w * 100) + '</span></div><div class="de-x__b">' + (f.direkt ? '<i style="width:' + (f.direkt / mx * 96).toFixed(1) + '%"></i>' : '') + (f.versteckt ? '<i class="v" style="width:' + Math.max(1, f.versteckt / mx * 96).toFixed(1) + '%"></i>' : '') + '</div><p>' + (f.direkt && f.versteckt ? pct(f.direkt * 100) + ' direkt, ' + pct(f.versteckt * 100) + ' über deine ETFs' : f.direkt ? 'Direkt als Aktie' : 'Nur über deine ETFs') + '</p></div>';
+      }).join('') + '<p class="de-foot">Gezählt werden die größten Positionen jedes ETFs.' + (off > 0.005 ? ' In ' + pct(off * 100, 0) + ' deines Depots können wir nicht hineinschauen.' : '') + (a.ersatz ? ' Bei einzelnen ETFs nutzen wir die Liste eines sehr ähnlichen ETFs.' : '') + '</p></section>';
     }
     /* Kosten */
     var t = a.teuerster;
     if (t && a.kosten > 0) {
-      var wo = t.r.o, auf = t.anteil > t.r.w + 0.1 && a.rows.length > 1;
-      h += '<section class="de-ink"><h2 style="font-size:24px">' + (auf ? 'Ein ' + (wo.typ === 'F' ? 'Fonds' : 'ETF') + ' macht ' + pct(t.anteil * 100, 0) + ' deiner Kosten aus' : 'Dein Depot kostet ' + pct(a.kosten, 2) + ' im Jahr') + '</h2><p style="margin-top:8px">' + (auf ? esc(nm(wo)) + '. Dein ganzes Depot kostet ' + pct(a.kosten, 2) + ' im Jahr.' : 'Das sind ' + num(a.kosten * 100, 0) + ' € im Jahr je 10.000 €.') + (a.kostenAbdeckung < 0.995 ? ' Für ' + pct((1 - a.kostenAbdeckung) * 100, 0) + ' des Depots kennen wir die Kosten nicht.' : '') + '</p>' +
+      var wo = t.r.o, auf = t.anteil > t.r.w + 0.1 && a.rows.filter(function (r) { return r.k > 0; }).length > 1;
+      h += '<section class="de-ink"><h2 style="font-size:24px">' + (auf ? 'Ein ETF macht ' + pct(t.anteil * 100, 0) + ' deiner Kosten aus' : 'Dein Depot kostet ' + pct(a.kosten, 2) + ' im Jahr') + '</h2><p style="margin-top:8px">' + (auf ? esc(nm(wo)) + '. Dein ganzes Depot kostet ' + pct(a.kosten, 2) + ' im Jahr.' : 'Das sind ' + num(a.kosten * 100, 0) + ' € im Jahr je 10.000 €.') + (a.kostenAbdeckung < 0.995 ? ' Für ' + pct((1 - a.kostenAbdeckung) * 100, 0) + ' des Depots kennen wir die Kosten nicht.' : '') + '</p>' +
         (auf ? '<div class="de-cost"><span>Depot</span><div><i style="width:' + (t.r.w * 100).toFixed(1) + '%"></i></div><b>' + pct(t.r.w * 100, 0) + '</b><span>Kosten</span><div><i style="width:' + (t.anteil * 100).toFixed(1) + '%"></i></div><b>' + pct(t.anteil * 100, 0) + '</b></div>' : '') +
-        (wo.typ === 'F' ? '<button class="de-btn" style="margin-top:18px" data-go="#/fonds/' + wo.isin + '">Fonds prüfen</button>' : '') + '</section>';
+        '</section>';
     }
     h += '<section><h2>' + (a.rows.length === 1 ? 'Dein Wert' : 'Deine ' + a.rows.length + ' Werte') + '</h2><div style="margin-top:6px">' + a.rows.map(function (r) {
       var in1 = logo(r.o) + '<span class="de-row__t"><b>' + esc(nm(r.o)) + '</b><span>' + pct(r.w * 100, r.w < 0.1 ? 1 : 0) + ' vom Depot</span></span>' + pill(r.chg);
-      return r.o.typ === 'F' ? '<button class="de-row" data-go="#/fonds/' + r.o.isin + '">' + in1 + '</button>' : '<a class="de-row" href="' + esc(r.o.href) + '">' + in1 + '</a>';
+      return '<a class="de-row" href="' + esc(r.o.href) + '">' + in1 + '</a>';
     }).join('') + '</div></section>';
     h += '<p class="de-foot">Bewegung in der jeweiligen Handelswährung, aus Schlusskursen. Wechselkurse sind nicht eingerechnet. Kosten sind die laufenden Kosten laut Anbieter. Das ist eine Auswertung deiner Angaben und keine Empfehlung, etwas zu kaufen oder zu verkaufen.</p>';
     h += demo ? '' : '<button class="de-btn de-btn--soft" data-act="wipe">Alles löschen</button>';
     paint(h + '</div>');
-  }
-
-  /* ---------- Fonds-Check ---------- */
-  var VGL = { 'Aktien Welt': ['msci-world', 'MSCI World'], 'Aktien Deutschland': ['dax', 'DAX'], 'Aktien Europa': ['stoxx-europe-600', 'STOXX Europe 600'] }, F = { rate: 200, jahre: 25, auf: true, mantel: 0 };
-  function fonds(isin) {
-    var o = cat.byId['F:' + isin]; if (!o) return go('#/');
-    var f = o.fonds, art = VGL[f.art], etf = art ? cat.list.filter(function (x) { return x.typ === 'E' && x.index === art[0] && x.kosten != null && !x.ersatz; }).sort(function (a, b) { return b.groesse - a.groesse || a.jahr - b.jahr; })[0] : null;
-    var ag = f.ausgabeaufschlagMax || 0, tk = f.transaktionskosten, z = function (v, n) { return v == null ? 'keine Angabe' : pct(v, n); };
-    paint('<button class="de-back" data-act="back" aria-label="Zurück">' + I.back + '</button><div class="de-stack"><div><p class="de-mu" style="font-weight:700">' + esc(f.name) + '</p><h1 style="margin-top:6px">So viel gehen die Kosten ins Geld</h1></div>' +
-      '<section class="de-ink"><div class="de-big" id="f-d"></div><p style="margin-top:8px;font-size:16px" id="f-t"></p><div class="de-bar"><span><span>Dieser Fonds</span><span id="f-a"></span></span><i id="f-aw"></i></div><div class="de-bar de-bar--l"><span><span>' + (etf ? 'ETF auf den ' + art[1] : 'Ohne Kosten') + '</span><span id="f-b"></span></span><i></i></div></section>' +
-      '<section class="de-gap"><label class="de-range"><span>Du sparst im Monat<output id="f-r"></output></span><input type="range" data-f="rate" min="25" max="1000" step="25" value="' + F.rate + '"></label><label class="de-range"><span>So lange<output id="f-j"></output></span><input type="range" data-f="jahre" min="5" max="40" value="' + F.jahre + '"></label>' +
-      (ag ? '<label style="display:flex;align-items:center;gap:10px;min-height:44px;font-weight:700"><input type="checkbox" data-f="auf"' + (F.auf ? ' checked' : '') + ' style="width:22px;height:22px;accent-color:var(--vu-ink)">Gebühr beim Kauf mitrechnen (' + num(ag, ag % 1 ? 2 : 0) + '\u00a0%' + ')</label>' : '') + '</section>' +
-      '<section class="de-soft de-gap"><div><h2>Steckt er in einer Versicherung?</h2><p class="de-mu" style="margin-top:6px">Dann kommen die Kosten des Vertrags dazu. Sie stehen in deiner Police als „Effektivkosten“ oder „Kosten der Versicherung“.</p></div><label class="de-range"><span>Kosten des Vertrags im Jahr<output id="f-m"></output></span><input type="range" data-f="mantel" min="0" max="2.5" step="0.1" value="' + F.mantel + '"></label></section>' +
-      '<section><h2>' + (etf ? 'Der Vergleich' : 'Die Eckdaten') + '</h2><table class="de-table" style="margin-top:4px"><thead><tr><th scope="col"><span class="de-sr">Merkmal</span></th><th scope="col">Fonds</th>' + (etf ? '<th scope="col">ETF</th>' : '') + '</tr></thead><tbody>' +
-      [['Kosten im Jahr', z(f.laufendeKosten, 2), etf && z(etf.kosten, 2)], ['Kosten fürs Handeln im Fonds', z(tk, 2), etf && 'keine Angabe'], ['Gebühr beim Kauf', f.ausgabeaufschlagMax == null ? 'keine Angabe' : ag ? 'bis ' + pct(ag, 2) : 'keine', etf && 'keine, nur Ordergebühr'], ['Extra bei gutem Lauf', f.erfolgsgebuehr ? pct(f.erfolgsgebuehr, 2) + ' zuletzt' : f.erfolgsgebuehr === 0 ? 'keine' : 'keine Angabe', etf && 'keine'], ['Größter Wert', f.top10 && f.top10[0] ? esc(f.top10[0][0]) : 'keine Angabe', etf && (etf.h.length ? esc(C.kurzname(etf.h[0] >= 0 ? cat.aktien[etf.h[0]][1] : cat.namen[-1 - etf.h[0]])) : 'keine Angabe')]].map(function (r) { return '<tr><th scope="row">' + r[0] + '</th><td>' + r[1] + '</td>' + (etf ? '<td>' + r[2] + '</td>' : '') + '</tr>'; }).join('') + '</tbody></table></section>' +
-      '<p class="de-foot">So rechnen wir: ' + (etf ? 'Beide wachsen vor Kosten um 6 % im Jahr.' : 'Der Fonds wächst vor Kosten um 6 % im Jahr.') + ' Steuern, Erfolgsgebühren und die Kosten fürs Handeln im Fonds sind nicht enthalten. In Wirklichkeit kann ein Fonds besser oder schlechter laufen. ' + (etf ? 'Verglichen wird mit dem größten ETF auf den ' + art[1] + ' in unserer Liste: ' + esc(etf.name) + '.' : 'Dieser Fonds mischt Anlagen oder folgt einem eigenen Thema. Ein einzelner ETF wäre kein fairer Vergleich.') + ' Keine Empfehlung.</p>' +
-      '<p class="de-foot">Stand der Kosten: ' + datum(f.kostenStand) + (f.kostenQuelle ? ', <a href="' + esc(f.kostenQuelle) + '" target="_blank" rel="noopener noreferrer">Quelle</a>' : '') + '</p></div>');
-    function calc() {
-      var a = C.sparplan(F.rate, F.jahre, 6, (f.laufendeKosten || 0) + F.mantel, F.auf ? ag : 0), b = C.sparplan(F.rate, F.jahre, 6, etf ? etf.kosten : 0, 0);
-      var s = function (id, t) { document.getElementById(id).textContent = t; };
-      s('f-a', eur(a)); s('f-b', eur(b)); s('f-d', eur(Math.round(b / 100) * 100 - Math.round(a / 100) * 100)); s('f-t', (etf ? 'weniger als mit dem ETF' : 'weniger als ganz ohne Kosten') + ', nach ' + F.jahre + ' Jahren'); s('f-r', F.rate + ' €'); s('f-j', F.jahre + ' Jahre'); s('f-m', pct(F.mantel));
-      document.getElementById('f-aw').style.width = (a / b * 100).toFixed(1) + '%';
-    }
-    el.querySelectorAll('[data-f]').forEach(function (i) { i.addEventListener('input', function () { F[i.dataset.f] = i.type === 'checkbox' ? i.checked : Number(i.value); calc(); }); });
-    calc();
   }
 
   /* ---------- Ablauf ---------- */
@@ -196,7 +170,7 @@
     var h = location.hash || '#/';
     if (h === '#/neu') { demo = false; pos = load(); return go('#/'); }
     if (h === '#/screenshot') shot(); else if (h === '#/auswahl') { hinweis = ''; editor(false); } else if (h === '#/pruefen' && draft) editor(true);
-    else if (h.indexOf('#/fonds/') === 0) fonds(h.slice(8)); else { draft = null; home(); }
+    else { draft = null; home(); }
     if (ev) { window.scrollTo(0, 0); el.focus({ preventScroll: true }); }
   }
   el.addEventListener('click', function (e) {
@@ -210,7 +184,6 @@
     }
     if (b.dataset.act === 'demo') { demo = true; pos = DEMO.filter(function (x) { return cat.byId[x[0]]; }).map(function (x) { return { id: x[0], w: x[1] }; }); window.scrollTo(0, 0); return home(); }
     if (b.dataset.act === 'take') { pos = draft.filter(function (p) { return p.w > 0; }).map(function (p) { return { id: p.id, w: p.w }; }); demo = false; draft = null; save(); return go('#/'); }
-    if (b.dataset.act === 'back') return history.length > 1 ? history.back() : go('#/');
     if (b.dataset.act === 'wipe') {
       if (b.dataset.sure) { pos = []; draft = null; save(); window.scrollTo(0, 0); render(); return say('Alles gelöscht'); }
       b.dataset.sure = '1'; b.textContent = 'Wirklich löschen? Noch einmal tippen'; 

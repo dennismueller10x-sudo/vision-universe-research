@@ -23,7 +23,7 @@
   }
   function tokens(s) { return norm(s).split(' ').filter(Boolean).map(function (t) { return SYN[t] || t; }).filter(function (t, i, a) { return a.indexOf(t) === i; }); }
 
-  /** Ein Verzeichnis über Aktien, ETFs und Fonds. id: "A:<Kürzel>", "E:<ISIN>", "F:<ISIN>". */
+  /** Ein Verzeichnis über Aktien und ETFs. id: "A:<Kürzel>", "E:<ISIN>". */
   function catalog(data) {
     var list = [], byId = {}, post = {};
     function add(o) {
@@ -38,9 +38,6 @@
     });
     (data.etfs || []).forEach(function (e, i) {
       add({ id: 'E:' + e[0], typ: 'E', i: i, name: e[2], kurz: e[0], isin: e[0], wkn: e[1], kosten: e[3], d: e[4], chg: e[5], groesse: e[6] || 0, index: e[7], klasse: e[8], h: e[9] || [], ersatz: e[10], hstand: e[11], au: e[12] === 'T' ? 'acc' : e[12] ? 'dist' : null, jahr: e[13], href: '/vorsorge/#/etf/' + e[0] });
-    });
-    (data.fonds || []).forEach(function (f, i) {
-      add({ id: 'F:' + f.isin, typ: 'F', i: i, name: f.name, kurz: f.isin, isin: f.isin, wkn: f.wkn, kosten: f.laufendeKosten, chg: null, d: null, groesse: 1e6, fonds: f, h: [] });
     });
     var N = list.length, idf = {};
     Object.keys(post).forEach(function (t) { idf[t] = Math.log(1 + N / post[t].length) * (WEAK[t] ? 0.1 : 1); });
@@ -71,13 +68,15 @@
       var k = Object.keys(cat.post); for (var i = 0; i < k.length; i++) if (k[i].length > 5 && near(t, k[i])) return k[i];
       return t;
     });
+    /* „DWS Vermögensbildungsfonds“ oder „Nvidia Turbo Call“ ist nicht die Aktie. */
+    var keinAktie = /fonds|fund\b|turbo|optionsschein|zertifikat|knock|\b(call|put|anleihe|bond|long|short)\b/i.test(raw);
     var haus = q.filter(function (t) { return HAUS[t]; })[0];
     var seen = {}, best = null, sumQ = 0;
     q.forEach(function (t) { sumQ += (cat.idf[t] || (t.length < 3 ? 1 : cat.max * 0.5)); (cat.post[t] || []).forEach(function (i) { seen[i] = 1; }); });
     Object.keys(seen).forEach(function (i) {
       var o = cat.list[i], common = o.core.filter(function (t) { return q.indexOf(t) >= 0; });
       var ruf = o.ruf && o.ruf.some(function (t) { return q.indexOf(t) >= 0 && !o.core.some(function (c) { return c === t && o.core.length > 1 && t.length < 4; }); });
-      if (!common.length && !ruf) return;
+      if (!common.length && !ruf || o.typ === 'A' && keinAktie) return;
       if (o.typ === 'A' && common.length < o.core.length && !ruf) return; // Aktien: der ganze Name muss dastehen
       if (haus && o.typ !== 'A' && o.tok.indexOf(haus) < 0) return; // anderer Anbieter: lieber kein Treffer als ein falscher
       var all = o.tok.concat(o.ruf || []).filter(function (t, k, a) { return a.indexOf(t) === k; }).filter(function (t) { return q.indexOf(t) >= 0; });
@@ -88,7 +87,7 @@
       var rank = score + Math.min(0.06, Math.log(1 + (o.groesse || 0)) / 200) + (o.au && q.indexOf(o.au) >= 0 ? 0.03 : 0) + (o.typ === 'A' && o.isin ? 0.01 : 0) + (o.jahr ? (2100 - o.jahr) / 1e5 : 0);
       if (!best || rank > best.rank) best = { id: o.id, sicher: Math.min(1, score), rank: rank };
     });
-    return best && best.sicher >= 0.52 ? { id: best.id, sicher: Math.round(best.sicher * 100) / 100 } : null;
+    return best && best.sicher >= (best.id[0] === 'A' ? 0.65 : 0.52) ? { id: best.id, sicher: Math.round(best.sicher * 100) / 100 } : null;
   }
 
   function amounts(line) {
@@ -130,7 +129,7 @@
     cat.list.forEach(function (o) {
       var s = 0;
       if (o.isin === u || o.wkn === u || o.kurz === u) s = 100;
-      else if (parts.every(function (p) { return o.tok.some(function (k) { return k.indexOf(p) === 0; }); })) s = 10 + (o.tok[0].indexOf(parts[0]) === 0 ? 5 : 0) + (o.typ === 'F' ? 4 : 0) + (o.core.length === parts.length && o.core[0] === parts[0] ? 8 : 0) + Math.min(6, (o.groesse || 0) / 20000) + (o.typ === 'A' && o.isin ? 1 : 0) - o.tok.length * 0.1;
+      else if (parts.every(function (p) { return o.tok.some(function (k) { return k.indexOf(p) === 0; }); })) s = 10 + (o.tok[0].indexOf(parts[0]) === 0 ? 5 : 0) + (o.core.length === parts.length && o.core[0] === parts[0] ? 8 : 0) + Math.min(6, (o.groesse || 0) / 20000) + (o.typ === 'A' && o.isin ? 1 : 0) - o.tok.length * 0.1;
       if (s) out.push([s, o]);
     });
     return out.sort(function (a, b) { return b[0] - a[0]; }).slice(0, max || 12).map(function (x) { return x[1]; });
@@ -155,7 +154,6 @@
       var o = r.o;
       if (o.typ === 'A') return put(firmKey(o.name), o.name, r.w, true);
       var h = o.h;
-      if (o.typ === 'F') { var t = (o.fonds && o.fonds.top10) || []; if (!t.length) { ohne += r.w; return; } var s = 0; t.forEach(function (x) { s += x[1]; var m = aktie(cat, x[0]); put(firmKey(m ? m.name : x[0]), m ? m.name : x[0], r.w * x[1] / 100, false); }); rest += r.w * Math.max(0, 1 - s / 100); return; }
       if (!h.length) { ohne += r.w; return; }
       if (o.ersatz) ersatz = true;
       var got = 0;
@@ -177,17 +175,10 @@
   }
   /* Eine Firma, ein Schlüssel: „NVIDIA“, „NVIDIA CORP“ und „Nvidia“ sind dieselbe. */
   function firmKey(n) { var t = tokens(n).filter(function (x) { return !FORM[x] && x.length > 1; }); return (t.length ? t : tokens(n)).join(' ').replace(/^alphabet.*/, 'alphabet'); }
-  function aktie(cat, n) { var k = firmKey(n); cat.fk = cat.fk || cat.list.reduce(function (m, o) { if (o.typ === 'A') { var x = firmKey(o.name); if (!m[x]) m[x] = o; } return m; }, {}); return Object.prototype.hasOwnProperty.call(cat.fk, k) ? cat.fk[k] : null; }
-
-  /** Endwert eines Sparplans. rate je Monat, jahre, brutto und kosten in % p. a., aufschlag in % je Kauf. */
-  function sparplan(rate, jahre, brutto, kosten, aufschlag) {
-    var r = (1 + brutto / 100) * (1 - kosten / 100) - 1, i = Math.pow(1 + r, 1 / 12) - 1, n = jahre * 12, m = rate / (1 + (aufschlag || 0) / 100);
-    return Math.abs(i) < 1e-12 ? m * n : m * (Math.pow(1 + i, n) - 1) / i;
-  }
 
   /** Anzeigename ohne Rechtsform. */
   function kurzname(n) {
-    var s = String(n || '').replace(/\s+(Aktiengesellschaft|AG|SE|N\.?V\.?|S\.?A\.?|S\.?p\.?A\.?|A\/S|ASA|PLC|Inc\.?|Corp\.?|Class [A-C]|UCITS ETF|UCITS)(?=\s|$)/gi, '').replace(/\s+(\(?(USD|EUR)\)?)?\s*(Acc|Accumulating|Dist|Distributing|[12][CD])?$/i, '').trim() || String(n);
+    var s = String(n || '').replace(/\s+(GmbH & Co\.? KGaA|Aktiengesellschaft|AG|SE|N\.?V\.?|S\.?A\.?|S\.?p\.?A\.?|A\/S|ASA|PLC|Inc\.?|Corp\.?|Class [A-C]|UCITS ETF|UCITS)(?=\s|$)/gi, '').replace(/\s+(\(?(USD|EUR)\)?)?\s*(Acc|Accumulating|Dist|Distributing|[12][CD])?$/i, '').trim() || String(n);
     if (/^M.nchener R.ckvers/i.test(s)) return 'Münchener Rück';
     if (/^Bayerische Motoren/i.test(s)) return 'BMW';
     return s === s.toUpperCase() && s.length > 4 ? s.toLowerCase().replace(/(^|[\s-])\S/g, function (c) { return c.toUpperCase(); }) : s;
@@ -197,5 +188,5 @@
   function pack(pos) { return JSON.stringify((pos || []).filter(function (p) { return p && p.w > 0; }).map(function (p) { return [p.id, Math.round(p.w * 10) / 10]; })); }
   function unpack(s) { try { return JSON.parse(s).filter(function (x) { return Array.isArray(x) && typeof x[0] === 'string' && x[1] > 0 && x[1] <= 1000; }).map(function (x) { return { id: x[0], w: x[1] }; }); } catch (e) { return []; } }
 
-  return Object.freeze({ norm: norm, tokens: tokens, catalog: catalog, match: match, amounts: amounts, parse: parse, search: search, analyse: analyse, sparplan: sparplan, firmKey: firmKey, kurzname: kurzname, pack: pack, unpack: unpack });
+  return Object.freeze({ norm: norm, tokens: tokens, catalog: catalog, match: match, amounts: amounts, parse: parse, search: search, analyse: analyse, firmKey: firmKey, kurzname: kurzname, pack: pack, unpack: unpack });
 });
