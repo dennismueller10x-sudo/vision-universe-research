@@ -3,7 +3,7 @@
  "engineVersion": "vu-setup-1.0.0",
  "mappingVersion": "setup-mapping-1.0.0",
  "methodologyVersion": "setup-state-v1.0.0",
- "generatedAt": "2027-01-01T20:37:47.000Z",
+ "generatedAt": "2027-01-02T00:24:59.000Z",
  "asOf": "2026-12-31",
  "approval": {
   "state": "APPROVED",
@@ -323,13 +323,13 @@
    "predicateHash": null
   }
  ],
- "universe": 5298,
- "observed": 5298,
+ "universe": 5310,
+ "observed": 5310,
  "unavailable": 0,
  "stateCounts": {
-  "NO_SETUP": 4468,
-  "WATCH": 408,
-  "SETUP_FORMING": 416,
+  "NO_SETUP": 4487,
+  "WATCH": 403,
+  "SETUP_FORMING": 414,
   "CONFIRMED": 6,
   "ACTIVE": 0,
   "RISK_RISING": 0,
@@ -337,10 +337,10 @@
   "EXIT": 0
  },
  "ruleCounts": {
-  "setup.forming.complete-setup-awaiting-trigger": 416,
-  "setup.none.fallback": 4468,
-  "setup.watch.bullish-trend": 314,
-  "setup.watch.confirmed-structure-near-high": 94,
+  "setup.forming.complete-setup-awaiting-trigger": 414,
+  "setup.none.fallback": 4487,
+  "setup.watch.bullish-trend": 312,
+  "setup.watch.confirmed-structure-near-high": 91,
   "setup.confirmed.structure-trend-volume": 6
  },
  "pathTier": {
@@ -432,7 +432,7 @@
  "inputs": {
   "technical": {
    "artifact": "technical-product-artifact-1.0.0",
-   "instruments": 5298
+   "instruments": 5310
   }
  },
  "shards": [
@@ -1066,22 +1066,21 @@
  "observationDrift": {
   "asOf": "2026-12-31",
   "publishedHash": "2cb9fc9a25f86df44d35119b46ec59c4",
-  "recomputedHash": "fa4f7438069462231a3c5b9f1f3374d6",
+  "recomputedHash": "d2a40cf0200878a0f23e61d09adbf448",
   "rowsPublished": 5168,
-  "rowsToday": 5167,
-  "rowsAdded": 0,
+  "rowsToday": 5261,
+  "rowsAdded": 94,
   "rowsChanged": 1,
   "addedOnly": false,
   "columnsDiffer": false,
   "note": "Die veroeffentlichte Beobachtung bleibt unveraendert. Sie wurde an diesem Stichtag veroeffentlicht und wird nicht durch eine heutige Neuberechnung ersetzt - auch nicht durch eine, die nur Zeilen hinzufuegen wuerde."
  },
  "staleBundles": {
-  "count": 131,
+  "count": 49,
   "cutoff": "2026-12-31",
   "rule": "Bundles mit dataCutoff vor dem Stichtag gehen nicht in die Beobachtung dieses Stichtags ein.",
   "byDataCutoff": {
    "2026-12-02": 5,
-   "2026-12-30": 82,
    "2026-12-04": 4,
    "2026-12-08": 2,
    "2026-12-24": 4,
@@ -1113,14 +1112,6 @@
     "dataCutoff": "2026-12-02"
    },
    {
-    "ticker": "AFJK",
-    "dataCutoff": "2026-12-30"
-   },
-   {
-    "ticker": "AHT",
-    "dataCutoff": "2026-12-30"
-   },
-   {
     "ticker": "AHT-P-D",
     "dataCutoff": "2026-12-04"
    },
@@ -1145,10 +1136,6 @@
     "dataCutoff": "2026-12-24"
    },
    {
-    "ticker": "BHR-P-D",
-    "dataCutoff": "2026-12-30"
-   },
-   {
     "ticker": "BKH",
     "dataCutoff": "2026-11-13"
    },
@@ -1157,40 +1144,12 @@
     "dataCutoff": "2026-11-20"
    },
    {
-    "ticker": "BNL",
-    "dataCutoff": "2026-12-30"
-   },
-   {
     "ticker": "BNT",
     "dataCutoff": "2026-12-02"
    },
    {
     "ticker": "BRAG",
     "dataCutoff": "2026-12-24"
-   },
-   {
-    "ticker": "BRSP",
-    "dataCutoff": "2026-12-30"
-   },
-   {
-    "ticker": "BXSL",
-    "dataCutoff": "2026-12-30"
-   },
-   {
-    "ticker": "CCAP",
-    "dataCutoff": "2026-12-30"
-   },
-   {
-    "ticker": "CCZ",
-    "dataCutoff": "2026-12-30"
-   },
-   {
-    "ticker": "CDP",
-    "dataCutoff": "2026-12-30"
-   },
-   {
-    "ticker": "CEPU",
-    "dataCutoff": "2026-12-30"
    },
    {
     "ticker": "CHMI",
@@ -1205,10 +1164,6 @@
     "dataCutoff": "2026-12-18"
    },
    {
-    "ticker": "CNO-P-A",
-    "dataCutoff": "2026-12-30"
-   },
-   {
     "ticker": "CPAC",
     "dataCutoff": "2026-12-24"
    },
@@ -1221,14 +1176,6 @@
     "dataCutoff": "2026-09-18"
    },
    {
-    "ticker": "DX-P-C",
-    "dataCutoff": "2026-12-30"
-   },
-   {
-    "ticker": "EARN",
-    "dataCutoff": "2026-12-30"
-   },
-   {
     "ticker": "EBMT",
     "dataCutoff": "2026-12-02"
    },
@@ -1237,76 +1184,124 @@
     "dataCutoff": "2026-12-22"
    },
    {
-    "ticker": "EFC-P-C",
-    "dataCutoff": "2026-12-30"
-   },
-   {
-    "ticker": "EMP",
-    "dataCutoff": "2026-12-30"
-   },
-   {
-    "ticker": "ENO",
-    "dataCutoff": "2026-12-30"
-   },
-   {
-    "ticker": "EPR",
-    "dataCutoff": "2026-12-30"
-   },
-   {
-    "ticker": "EPR-P-C",
-    "dataCutoff": "2026-12-30"
-   },
-   {
-    "ticker": "EPR-P-E",
-    "dataCutoff": "2026-12-30"
-   },
-   {
-    "ticker": "EPR-P-G",
-    "dataCutoff": "2026-12-30"
-   },
-   {
-    "ticker": "EPRT",
-    "dataCutoff": "2026-12-30"
-   },
-   {
-    "ticker": "ESOA",
-    "dataCutoff": "2026-12-30"
-   },
-   {
-    "ticker": "F-P-B",
-    "dataCutoff": "2026-12-30"
-   },
-   {
-    "ticker": "F-P-D",
-    "dataCutoff": "2026-12-30"
-   },
-   {
-    "ticker": "FBRT",
-    "dataCutoff": "2026-12-30"
-   },
-   {
-    "ticker": "FBRT-P-E",
-    "dataCutoff": "2026-12-30"
-   },
-   {
-    "ticker": "FCPT",
-    "dataCutoff": "2026-12-30"
-   },
-   {
-    "ticker": "FR",
-    "dataCutoff": "2026-12-30"
-   },
-   {
-    "ticker": "FSV",
-    "dataCutoff": "2026-12-30"
-   },
-   {
-    "ticker": "FTHY",
-    "dataCutoff": "2026-12-30"
-   },
-   {
     "ticker": "FULC",
     "dataCutoff": "2026-12-14"
+   },
+   {
+    "ticker": "GPMT-P-A",
+    "dataCutoff": "2026-12-03"
+   },
+   {
+    "ticker": "GWH",
+    "dataCutoff": "2026-10-02"
+   },
+   {
+    "ticker": "HL-P-B",
+    "dataCutoff": "2026-12-10"
+   },
+   {
+    "ticker": "HOWL",
+    "dataCutoff": "2026-12-28"
+   },
+   {
+    "ticker": "HTCO",
+    "dataCutoff": "2026-12-28"
+   },
+   {
+    "ticker": "JACS",
+    "dataCutoff": "2026-12-11"
+   },
+   {
+    "ticker": "KEY-P-I",
+    "dataCutoff": "2026-12-14"
+   },
+   {
+    "ticker": "MACI",
+    "dataCutoff": "2026-11-20"
+   },
+   {
+    "ticker": "MERC",
+    "dataCutoff": "2026-11-19"
+   },
+   {
+    "ticker": "MSGS",
+    "dataCutoff": "2026-10-26"
+   },
+   {
+    "ticker": "NXTC",
+    "dataCutoff": "2026-12-11"
+   },
+   {
+    "ticker": "OGN",
+    "dataCutoff": "2026-12-10"
+   },
+   {
+    "ticker": "OMEX",
+    "dataCutoff": "2026-12-09"
+   },
+   {
+    "ticker": "OMH",
+    "dataCutoff": "2026-12-07"
+   },
+   {
+    "ticker": "PASG",
+    "dataCutoff": "2026-11-24"
+   },
+   {
+    "ticker": "PHGE",
+    "dataCutoff": "2026-09-10"
+   },
+   {
+    "ticker": "PLCE",
+    "dataCutoff": "2026-11-13"
+   },
+   {
+    "ticker": "PULM",
+    "dataCutoff": "2026-12-24"
+   },
+   {
+    "ticker": "RLYB",
+    "dataCutoff": "2026-11-20"
+   },
+   {
+    "ticker": "RPID",
+    "dataCutoff": "2026-12-18"
+   },
+   {
+    "ticker": "RYET",
+    "dataCutoff": "2026-12-14"
+   },
+   {
+    "ticker": "SLE",
+    "dataCutoff": "2026-12-02"
+   },
+   {
+    "ticker": "SST",
+    "dataCutoff": "2026-12-02"
+   },
+   {
+    "ticker": "STRS",
+    "dataCutoff": "2026-12-21"
+   },
+   {
+    "ticker": "TGL",
+    "dataCutoff": "2026-12-08"
+   },
+   {
+    "ticker": "UUU",
+    "dataCutoff": "2026-10-16"
+   },
+   {
+    "ticker": "WALD",
+    "dataCutoff": "2026-10-02"
+   },
+   {
+    "ticker": "XPON",
+    "dataCutoff": "2026-12-21"
+   },
+   {
+    "ticker": "YHNA",
+    "dataCutoff": "2026-10-29"
    }
   ]
  }

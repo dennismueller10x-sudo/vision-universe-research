@@ -1,6 +1,6 @@
 {
  "schemaVersion": "journey-coverage-1.1.0",
- "generatedAt": "2027-01-01T21:09:46.000Z",
+ "generatedAt": "2027-01-02T00:44:27.000Z",
  "universe": 5755,
  "sample": 500,
  "sampling": "jeder 11. Titel der alphabetisch sortierten Liste - deterministisch, damit zwei Laeufe vergleichbar sind",
@@ -20,63 +20,61 @@
   {
    "id": "chart",
    "label": "Kursverlauf",
-   "answered": 496,
+   "answered": 500,
    "findings": 0,
    "findingReasons": {},
-   "withheld": 4,
-   "share": 0.992,
-   "reasons": {
-    "SOURCE_MISSING": 4
-   }
+   "withheld": 0,
+   "share": 1,
+   "reasons": {}
   },
   {
    "id": "factorStrength",
    "label": "Wie stark ist die Aktie",
-   "answered": 489,
+   "answered": 493,
    "findings": 0,
    "findingReasons": {},
-   "withheld": 11,
-   "share": 0.978,
+   "withheld": 7,
+   "share": 0.986,
    "reasons": {
-    "NOT_COVERED_BY_FACTOR_EVIDENCE": 11
+    "NOT_COVERED_BY_FACTOR_EVIDENCE": 7
    }
   },
   {
    "id": "change",
    "label": "Was hat sich veraendert",
-   "answered": 489,
+   "answered": 493,
    "findings": 0,
    "findingReasons": {},
-   "withheld": 11,
-   "share": 0.978,
+   "withheld": 7,
+   "share": 0.986,
    "reasons": {
-    "NO_COMPARABLE_OBSERVATION": 11
+    "NO_COMPARABLE_OBSERVATION": 7
    }
   },
   {
    "id": "setup",
    "label": "Baut sich eine Situation auf",
-   "answered": 459,
+   "answered": 460,
    "findings": 0,
    "findingReasons": {},
-   "withheld": 41,
-   "share": 0.918,
+   "withheld": 40,
+   "share": 0.92,
    "reasons": {
-    "INSUFFICIENT_HISTORY": 36,
-    "SOURCE_MISSING": 5
+    "INSUFFICIENT_HISTORY": 38,
+    "SOURCE_MISSING": 2
    }
   },
   {
    "id": "setupChange",
    "label": "Was diesen Zustand aendern wuerde",
-   "answered": 459,
+   "answered": 460,
    "findings": 0,
    "findingReasons": {},
-   "withheld": 41,
-   "share": 0.918,
+   "withheld": 40,
+   "share": 0.92,
    "reasons": {
-    "INSUFFICIENT_HISTORY": 36,
-    "SOURCE_MISSING": 5
+    "INSUFFICIENT_HISTORY": 38,
+    "SOURCE_MISSING": 2
    }
   },
   {
@@ -96,16 +94,16 @@
   {
    "id": "strategy",
    "label": "Welcher Anlagestil passt",
-   "answered": 415,
+   "answered": 416,
    "findings": 130,
    "findingReasons": {
     "NO_PROFILE_FITS_WELL": 130
    },
-   "withheld": 85,
-   "share": 0.83,
+   "withheld": 84,
+   "share": 0.832,
    "reasons": {
-    "NO_EVIDENCE": 74,
-    "NOT_COVERED_BY_FACTOR_EVIDENCE": 11
+    "NO_EVIDENCE": 77,
+    "NOT_COVERED_BY_FACTOR_EVIDENCE": 7
    }
   },
   {
@@ -123,14 +121,13 @@
   {
    "id": "technical",
    "label": "Kursstruktur",
-   "answered": 459,
+   "answered": 460,
    "findings": 0,
    "findingReasons": {},
-   "withheld": 41,
-   "share": 0.918,
+   "withheld": 40,
+   "share": 0.92,
    "reasons": {
-    "INSUFFICIENT_HISTORY": 37,
-    "SOURCE_MISSING": 4
+    "INSUFFICIENT_HISTORY": 40
    }
   },
   {
@@ -145,41 +142,39 @@
   }
  ],
  "answeredStationsPerTitle": {
-  "3": 4,
   "4": 2,
-  "6": 30,
+  "6": 33,
   "7": 5,
   "8": 5,
   "9": 2,
-  "10": 58,
+  "10": 59,
   "11": 394
  },
  "shapes": {
-  "full": 452,
-  "reduced": 44,
-  "minimal": 4,
-  "noticeBoxesBefore": 386,
-  "noticeBoxesAfter": 205,
-  "worstPageNoticeBoxes": 3,
-  "dataPoorPages": 48,
-  "dataPoorNoticeBoxesBefore": 286,
-  "dataPoorNoticeBoxesAfter": 105,
+  "full": 453,
+  "reduced": 47,
+  "minimal": 0,
+  "noticeBoxesBefore": 368,
+  "noticeBoxesAfter": 204,
+  "worstPageNoticeBoxes": 4,
+  "dataPoorPages": 47,
+  "dataPoorNoticeBoxesBefore": 267,
+  "dataPoorNoticeBoxesAfter": 103,
   "substantiveStationsPerTitle": {
-   "1": 4,
-   "4": 9,
+   "4": 12,
    "5": 22,
    "6": 1,
    "7": 10,
    "8": 2,
    "9": 42,
-   "10": 16,
+   "10": 17,
    "11": 394
   },
   "causes": {
-   "NO_FIGURES": 85,
-   "SHORT_HISTORY": 55,
-   "NO_SERIES": 5,
-   "NO_WEEKLY_SERIES": 18
+   "NO_FIGURES": 84,
+   "SHORT_HISTORY": 58,
+   "NO_WEEKLY_SERIES": 18,
+   "NO_SERIES": 2
   },
   "note": "FULL: hoechstens zwei Absagen, die volle Reise bleibt. REDUCED: verdichtete Auskunft, vorhandene Erkenntnisse zuerst, Absagen zu Ursachen gruppiert. MINIMAL: hoechstens eine gehaltvolle Station - eine eigene Aussage statt einer kurzen Reise."
  },
