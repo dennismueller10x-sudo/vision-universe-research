@@ -111,8 +111,8 @@
   function remember(n, href) { try { global.localStorage.setItem(RECENT, JSON.stringify([{ n: n, href: href }].concat(recent().filter(function (r) { return r.href !== href; })).slice(0, 6))); } catch (_) { /* ohne Speicher keine Liste */ } }
   function day(iso) { return iso ? iso.slice(8, 10) + '.' + iso.slice(5, 7) + '.' : ''; }
   function label(g, v) { return g === 'm7' ? 'Magnificent 7' : g === 'th' ? (TH[v] || [v])[0] : g === 'sec' ? SEC[v] || v : g === 'co' ? CO[v] || v : g === 'ix' ? IX[v] || v : g === 'eth' ? (labels.themen || {})[v] || v : g === 're' ? (labels.region || {})[v] || v : g === 'sti' ? (labels.stil || {})[v] || v : v; }
-  /* Kurs einer Aktie: laufender Kurs, sonst Schlusskurs des Verzeichnisses. fix: Ranglisten bleiben beim Schlusskurs, nach dem sie sortiert sind. */
-  function quote(a, fix) { var q = !fix && !a.eu && M.quote(a.k); return q && q.pct != null ? q : { value: a.p, pct: a.d }; }
+  /* Kurs einer Aktie: in der Hauptsitzung der laufende Kurs, sonst der letzte Schluss (Regel: stockQuote in markt.js). Europa: immer der Schluss. fix: Ranglisten bleiben beim Schlusskurs, nach dem sie sortiert sind. */
+  function quote(a, fix) { return !fix && !a.eu && M.quote(a.k, { date: asOf.us, value: a.p, pct: a.d }) || { value: a.p, pct: a.d }; }
   function price(a, fix) { var v = quote(a, fix).value; return num(v) ? M.number(v, v < 1 ? 4 : 2) + (a.eu ? ' €' : ' $') : '–'; }
   function href(a) { return a.etf ? '/vorsorge/#/etf/' + encodeURIComponent(a.k) : '/aktie/#/' + encodeURIComponent(a.k); }
   function live(a, fix) { return fix ? '' : ' data-live="' + esc(a.k) + '"'; }
@@ -229,7 +229,7 @@
   }
   /* Neue Kurse an Ort und Stelle eintragen: Fokus, Scrollstand und Auswahl bleiben. */
   M.onPaint(function () {
-    [].forEach.call(body.querySelectorAll('[data-live]'), function (n) { var a = byKey[n.getAttribute('data-live')], p = n.querySelector('i'); if (!a || a.eu || !M.quote(a.k)) return; n.innerHTML = (p ? '<i>' + price(a) + '</i>' : '') + M.pill(quote(a).pct); });
+    [].forEach.call(body.querySelectorAll('[data-live]'), function (n) { var a = byKey[n.getAttribute('data-live')], p = n.querySelector('i'); if (!a || a.eu) return; n.innerHTML = (p ? '<i>' + price(a) + '</i>' : '') + M.pill(quote(a).pct); });
     [].forEach.call(body.querySelectorAll('[data-box]'), function (n) { var a = byKey[n.getAttribute('data-box')]; if (!a || a.eu) return; var p = quote(a).pct; n.className = n.className.replace(/\b(z|[ud]\d)\b/, shade(p)); n.lastChild.textContent = pct(p); });
     [].forEach.call(body.querySelectorAll('[data-market]'), function (n) { var m = market(n.getAttribute('data-market')); if (m) n.innerHTML = mval(m, M.row(m)); });
     var s = $('ak-strip'), f = doc.activeElement; if (s && !(f && s.contains(f))) { var x = s.scrollLeft; s.innerHTML = strip(); s.scrollLeft = x; }
@@ -286,6 +286,7 @@
     var back = null, nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
     try { back = JSON.parse(sessionStorage.getItem('vu-markt-zurueck') || 'null'); sessionStorage.removeItem('vu-markt-zurueck'); } catch (_) {}
     if (back && back.h === global.location.hash && nav && nav.type === 'back_forward') { shownRows = back.n; input.value = back.q || ''; draw(); global.scrollTo(0, back.y); } else draw();
+    M.closes(asOf.us);
   });
   global.addEventListener('pageshow', function (e) { if (e.persisted && !searching && st.tab === 'jetzt') { Mem = global.VUDiscover.Memory.create(); var y = global.scrollY; draw(); global.scrollTo(0, y); } });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

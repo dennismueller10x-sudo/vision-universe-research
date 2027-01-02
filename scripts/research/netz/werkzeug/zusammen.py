@@ -1,6 +1,8 @@
 import json,re,os,glob,collections as C
 H=os.path.expanduser('~/.cache/');S='/tmp/claude-0/s/826460634426/scratchpad/'
-F={f['ticker']:f for f in json.load(open(H+'vu-breit/auswahl.json'))['firmen']}
+if os.path.exists(H+'vu-breit/auswahl.json'):F={f['ticker']:f for f in json.load(open(H+'vu-breit/auswahl.json'))['firmen']}
+else:  # Wochenlauf ohne großen Lauf: Firmen mit Aktie aus den Netzdaten
+  import gzip;F={t:{'ticker':t,'name':v,'berichte':[]} for t,v in json.load(gzip.open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../belege/daten.json.gz')))['n'].items() if not t.startswith('x:')}
 def pf(a):
   for d in('vu-breit/text/','vu-berichte/text/'):
     p=H+d+a+'.txt'
