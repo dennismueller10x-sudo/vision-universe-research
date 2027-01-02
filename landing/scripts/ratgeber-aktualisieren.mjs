@@ -7,7 +7,7 @@
 import {readFileSync, writeFileSync, readdirSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {einfrieren} from './ratgeber-daten.mjs';
+import {einfrieren, fondsVerzug} from './ratgeber-daten.mjs';
 import {bauen} from './indizes-daten.mjs';
 import {platzhalter} from './ratgeber.mjs';
 
@@ -42,10 +42,16 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     const a = altIdx.indizes.find((x) => x.id === i.id);
     return `| ${i.id} | ${a?.stichtag} → ${i.stichtag} | ${a?.top[0]?.[0]} → ${i.top[0][0]} | ${a ? (a.top.slice(0, 10).reduce((s, x) => s + x[1], 0) * 100).toFixed(1) : '–'} % → ${(i.top.slice(0, 10).reduce((s, x) => s + x[1], 0) * 100).toFixed(1)} % |`;
   });
+  // Nur Fonds, die ein Artikel zeigt (Scion ist eingestellt und steht in keiner Grafik).
+  const gezeigt = [...new Set(readdirSync(resolve(inhalt, 'artikel')).flatMap((f) =>
+    [...readFileSync(resolve(inhalt, 'artikel', f), 'utf8').matchAll(/"typ":\s*"fonds13f",\s*"fonds":\s*\[([^\]]*)\]/g)]
+      .flatMap((m) => JSON.parse(`[${m[1]}]`))))];
+  const verzug = fondsVerzug(neuDaten, gezeigt);
   const bericht = [
     `# Ratgeber-Aktualisierung: Stand ${altDaten.stand} → ${neuDaten.stand}`, '',
     `- Aktien: ${Object.keys(neuDaten.aktien).length}, KGV-Median ${altDaten.markt?.kgvMedian} → ${neuDaten.markt?.kgvMedian}`,
     `- Indexverläufe bis ${neuDaten.indizes.bis} (vorher ${altDaten.indizes?.bis}), 13F-Stichtage: ${Object.values(neuDaten.fonds).map((f) => `${f.name} ${f.stichtag}`).join(', ')}`,
+    ...verzug.map((v) => `- **13F veraltet:** ${v.name} Stichtag ${v.stichtag}, fällig wäre ${v.soll}. Quelle hedgefonds/data/funds/${v.id}.json prüfen (neue Meldestelle, CIK in products/hedgefonds/producer/fund_meta.py).`),
     `- Kursreihen junger Börsengänge: ${Object.entries(neuDaten.serien).map(([k, p]) => `${k} bis ${p.at(-1)[0]}`).join(', ') || 'keine'}`, '',
     `## Geänderte Zahlen im Text (${t.length} Stellen in ${artikel.length} Artikeln)`, '',
     'Diese Artikel bitte auch auf Aussagen ohne Zahl prüfen (Reihenfolgen, „wertvollste“, „fast verdreifacht“, „niedriger als der Markt“):', '',
