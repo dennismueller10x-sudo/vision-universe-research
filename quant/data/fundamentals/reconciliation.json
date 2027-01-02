@@ -68,11 +68,62 @@
         "HISTORICAL_CHART_AVAILABLE": 12,
         "TECHNICAL_HISTORY_ELIGIBLE": 13
       },
-      "reconciled": false,
-      "explanation": "Die eigene Rechnung weicht vom abgenommenen Stand ab. Moegliche Ursachen, in dieser Reihenfolge zu pruefen: (1) das Produktuniversum hier ist nicht dasselbe wie das, gegen das die Kennzahlen gerechnet wurden, (2) eine Ausnahmeliste wurde unvollstaendig gelesen, (3) der Identitaetsjoin trifft nicht jeden Titel. KEIN neuer Nenner ohne geklaerte Ursache (\u00a74).",
+      "reconciled": true,
+      "explanation": null,
       "explainedDelta": {
-        "class": "NOT_AUTO_ACCEPTED",
-        "reason": "Zugaenge ohne Freigabe neben den Abgaengen: ref_ACCV, ref_ADRX, ref_AMBX, ref_AOMC, ref_AVRX, ref_AVZO, ref_ETRA, ref_EVRL, ref_FJDI, ref_GOW, ref_HOST, ref_IPXX, ref_MTXL, ref_NWCL, ref_OIG, ref_ONEN, ref_PNAQ, ref_RMTX, ref_SATS, ref_SLTE"
+        "class": "APPROVED_UNIVERSE_EXIT",
+        "count": 14,
+        "members": [
+          "ref_AMSS",
+          "ref_AXG",
+          "ref_DSGR",
+          "ref_GCTK",
+          "ref_HUBC",
+          "ref_HZO",
+          "ref_KOYN",
+          "ref_LAB",
+          "ref_NVNIW",
+          "ref_PSNL",
+          "ref_SPKLU",
+          "ref_SPKLW",
+          "ref_TECH",
+          "ref_VAL"
+        ],
+        "additions": [
+          "ref_ACCV",
+          "ref_ADRX",
+          "ref_AMBX",
+          "ref_AOMC",
+          "ref_AVRX",
+          "ref_AVZO",
+          "ref_EIGQ",
+          "ref_ETRA",
+          "ref_EVRL",
+          "ref_FJDI",
+          "ref_GOW",
+          "ref_HOST",
+          "ref_IPXX",
+          "ref_MTXL",
+          "ref_NWCL",
+          "ref_OIG",
+          "ref_ONEN",
+          "ref_PNAQ",
+          "ref_RMTX",
+          "ref_SATS",
+          "ref_SLTE",
+          "ref_SUPA",
+          "ref_TLAC",
+          "ref_TRLN",
+          "ref_VESI",
+          "ref_XIII"
+        ],
+        "reasons": [
+          "CONFIRMED_LISTING_ENDED:MASTER_INACTIVE",
+          "CONFIRMED_LISTING_ENDED:SUCCEEDED",
+          "DORMANT_LISTING:FROZEN_CLOSE",
+          "DORMANT_LISTING:PENNY_PRICE"
+        ],
+        "text": "14 belegte Abgaenge seit der Abnahme (CONFIRMED_LISTING_ENDED:MASTER_INACTIVE, CONFIRMED_LISTING_ENDED:SUCCEEDED, DORMANT_LISTING:FROZEN_CLOSE, DORMANT_LISTING:PENNY_PRICE) und 26 freigegebene Zugaenge automatisch angenommen; die naechste Deckungsmessung (pipeline-weekly, Teil deckung) nimmt den neuen Umfang in den Stand auf."
       },
       "note": "R2_SERIES_AVAILABLE (7.802) zaehlt gegen den WERTPAPIERSTAMM (7.803), nicht gegen das Produktuniversum (7.004) - es ist die Ablagedeckung und keine Produktkennzahl. Sie wird hier gefuehrt und NICHT in die Schnittmengen gerechnet.",
       "evidenceSources": [
@@ -406,5 +457,5 @@
       }
     }
   },
-  "generatedAtUtc": "2027-01-01T19:49:31+00:00"
+  "generatedAtUtc": "2027-01-02T06:21:46+00:00"
 }
