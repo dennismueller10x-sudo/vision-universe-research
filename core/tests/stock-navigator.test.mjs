@@ -172,3 +172,19 @@ test("Kopf (Klickentwurf 17.11.2026) · großer Kurs mit Pille, darunter die Sch
   assert.equal(SC.page(SC.fromUs("NVDA")), "/aktie/#/NVDA", "US: Aktienzentrale /aktie/#/<T>");
   assert.doesNotMatch(src.slice(src.indexOf("function head(")), /vu-shead-nav/, "keine Reiterleiste im Kopf");
 });
+
+test("Aktienkopf · Europa-Logo nur aus der freigegebenen Liste, auch ohne Ticker im Kontext (Owner 01.01.2027)", () => {
+  globalThis.VUCore = globalThis.VUCore || {};
+  globalThis.VUCore.Identity = require(join(ROOT, "core", "identity.js"));
+  const files = { "SAP.DE": "files/SAP.DE.png", "SIE.DE": "files/SIE.DE.png", "RIO.L": "files/RIO.L.png", "EPI-A.ST": "files/EPI-A.ST.png", KO: "files/KO.png" };
+  const mit = SC.fromEurope({ ticker: "SAP.DE", securityId: "ref_SAP_DE_XETR" });
+  assert.equal(NAV.europeLogoKey(mit, files), "SAP.DE");
+  /* Aufruf ueber die Route: nur die securityId. */
+  assert.equal(NAV.europeLogoKey(SC.fromEurope({ securityId: "ref_SIE_DE_XETR" }), files), "SIE.DE");
+  assert.equal(NAV.europeLogoKey(SC.fromEurope({ securityId: "ref_RIO_L_XLON" }), files), "RIO.L");
+  assert.equal(NAV.europeLogoKey(SC.fromEurope({ securityId: "ref_EPI_A_ST_XSTO" }), files), "EPI-A.ST");
+  /* Nicht freigegeben (nicht in der Liste): kein Logo, der Buchstabe bleibt. */
+  assert.equal(NAV.europeLogoKey(SC.fromEurope({ securityId: "ref_GSK_L_XLON" }), files), null);
+  /* Dieselbe Aktie an einem anderen Handelsplatz: dasselbe Logo. */
+  assert.equal(NAV.europeLogoKey(SC.fromEurope({ securityId: "ref_SAP_DE_XFRA" }), files), "SAP.DE");
+});

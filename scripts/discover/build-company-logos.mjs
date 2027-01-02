@@ -36,7 +36,7 @@ import {
 import {
   USER_AGENT, THUMB_WIDTH, SPARQL_BY_CIK, SPARQL_BY_TICKER, SPARQL_SITE_BY_CIK, SPARQL_SITE_BY_TICKER, MIME_EXT,
   collectItems, matchUniverse, checkLicense, safeSymbol, entityToItem, matchByName, searchName, nativeEuropeLogoMembers, europeLogoMembers, sparqlEuropeIds,
-  neueTitel, neueZuerst, watchFortschreiben, eigeneDatei, kuratierteCommons
+  neueTitel, neueZuerst, watchFortschreiben, eigeneDatei, kuratierteCommons, bildGesperrt
 } from "./company-logos-lib.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -174,6 +174,7 @@ async function webIcon(site, sharp, sym, companyName, iconOpts = {}) {
       const { buf } = await holen(c.href, 3 * 1024 * 1024);
       const res = await toPng(buf, sharp, { logo: c.kind === "logo", minIcon: iconOpts.minIcon });
       dbg(sym, c.kind, c.href, res.png ? "OK" : res.reason);
+      if (res.png && hashGesperrt(sha1Of(res.png))) { dbg(sym, c.kind, c.href, "Bild gesperrt (sha1)"); grund = "BILD_GESPERRT"; continue; }
       if (res.png) return { png: res.png, wide: res.wide, iconUrl: c.href, ratio: res.ratio, kind: c.kind };
       grund = res.reason;
     } catch (e) { dbg(sym, c.kind, c.href, "Fehler", e.message); }
@@ -182,6 +183,7 @@ async function webIcon(site, sharp, sym, companyName, iconOpts = {}) {
     try {
       const res = await toPng(Buffer.from(inlineSvg), sharp, { logo: true });
       dbg(sym, "inline-svg", res.png ? "OK" : res.reason);
+      if (res.png && hashGesperrt(sha1Of(res.png))) { dbg(sym, "inline-svg", "Bild gesperrt (sha1)"); return { reason: "BILD_GESPERRT" }; }
       if (res.png) return { png: res.png, wide: res.wide, iconUrl: base + "#inline-svg-logo", ratio: res.ratio, kind: "logo" };
     } catch (e) { dbg(sym, "inline-svg", "Fehler", e.message); }
   }
@@ -237,6 +239,9 @@ const exclusions = readJson(join(root, "discover", "config", "logo-exclusions.js
 const REJECTS = readJson(join(root, "discover", "config", "logo-rejects.json"), { urls: {}, titles: {} });
 const gesperrt = (url) => Boolean(url && (REJECTS.urls || {})[url]);
 const gesperrtTitel = (t) => Boolean(t && (REJECTS.titles || {})[t]);
+/* Gesperrter Bildinhalt (sha1), gleich unter welcher Adresse. */
+const sha1Of = (buf) => createHash("sha1").update(buf).digest("hex");
+const hashGesperrt = (sha1) => bildGesperrt({ hashes: REJECTS.hashes }, { sha1 }) === "HASH";
 /* Firmen mit einem gesperrten SEC-Bild: dort liefert die SEC-Quelle
    erfahrungsgemaess weitere Fehlgriffe (Unterschriften, Stimmzettel). */
 const SEC_GESPERRT = new Set(Object.entries(REJECTS.urls || {})
@@ -409,6 +414,7 @@ for (const [sym, m0] of kandidaten) {
   for (const title of m0.titles || [m0.title]) {
     if (gesperrtTitel(title)) { dbg(sym, "Commons", title, "gesperrt"); continue; }
     const i = infos.get(title), l = checkLicense(i);
+    if (i && hashGesperrt(i.sha1)) { dbg(sym, "Commons", title, "Bild gesperrt (sha1)"); continue; }
     dbg(sym, "Commons", title, i ? JSON.stringify(Object.fromEntries(Object.entries(i.extmetadata || {}).map(([k, v]) => [k, String(v.value).slice(0, 80)]))) : "keine Dateiinfo", "->", l.ok ? "frei" : l.reason);
     if (l.ok) { m = { ...m0, title }; info = i; lic = l; break; }
     if (lic.reason === "KEINE_DATEIINFO") lic = l;
@@ -467,6 +473,7 @@ if (!args["no-web"] && !DRY) {
         const { buf } = istSec ? await secHolen(url, 3 * 1024 * 1024, process.env.SEC_USER_AGENT || WEB_USER_AGENT) : await holen(url, 3 * 1024 * 1024);
         const res = await toPng(buf, sharp, { logo: true });
         if (!res.png) { dbg(sym, "gewaehlt", url, res.reason); continue; }
+        if (hashGesperrt(sha1Of(res.png))) { dbg(sym, "gewaehlt", url, "Bild gesperrt (sha1)"); continue; }
         const path = "files/" + sym + ".png";
         for (const f of readdirSync(FILES)) if (eigeneDatei(f, sym) && f !== sym + ".png") rmSync(join(FILES, f));
         writeFileSync(join(OUT, path), res.png);
@@ -609,6 +616,7 @@ if (!args["no-web"] && !DRY) {
                 const res = await toPng((await secHolen(url, 3 * 1024 * 1024, secUa)).buf, sharp, { logo: true });
                 dbg(r.symbol, "SEC-Logo", url, res.png ? "OK" : res.reason);
                 /* Hochformat wie eine Briefseite (0,65-0,85) ist ein Deckblatt, kein Logo. */
+                if (res.png && hashGesperrt(sha1Of(res.png))) { dbg(r.symbol, "SEC-Logo", url, "Bild gesperrt (sha1)"); continue; }
                 if (res.png && !(res.ratio >= 0.65 && res.ratio <= 0.85)) { treffer = { ...res, url, form: f.form, doc }; break; }
               } catch (e) { dbg(r.symbol, "SEC-Logo", url, "Fehler", e.message); }
             }
@@ -681,6 +689,14 @@ for (const c of Object.values(credits)) if (!c.wide) delete c.wide;
    Oberflaeche (index.json) kennt sie noch nicht. So erscheint kein
    ungesehenes Bild neben einer Aktie (Unterschriften, Partnerlogos, Fotos). */
 const FREIGABE = readJson(join(root, "discover", "config", "logo-reviewed.json"), { symbols: {} }).symbols || {};
+/* Letztes Netz: ein weiterverwendetes oder neu geholtes Bild mit gesperrtem
+   Inhalt (sha1) geht nie live und wartet auch nicht - gleich unter welcher Adresse. */
+for (const [sym, c] of Object.entries(credits)) {
+  if (!hashGesperrt(c.sha1)) continue;
+  for (const p of [c.path, c.wide]) if (p && existsSync(join(OUT, p))) rmSync(join(OUT, p));
+  delete credits[sym]; delete files[sym]; reasons.set(sym, "BILD_GESPERRT");
+  console.log(`     ${sym}: Bild gesperrt (sha1), nicht uebernommen`);
+}
 for(const member of nativeMembers)if(credits[member.symbol]&&credits[member.symbol].source==='WEBSITE')credits[member.symbol].nativeIssuerBinding=member.nativeIssuerBinding;
 /* Emittentenbindung der Europa-Titel: nur ein Logo mit dieser Bindung uebernimmt der Europa-Erzeuger in den Katalog. */
 for (const [sym, e] of europeOf) if (credits[sym]) credits[sym].europeIssuer = { securityId: e.securityId, isin: e.isin, companyId: e.companyId };

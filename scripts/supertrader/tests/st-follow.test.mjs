@@ -82,7 +82,7 @@ test('ST-FOLLOW-3: Wortlaut â€“ Tatsachen nach Regel, keine Entscheidung, kein â
   const texts = allTexts(F.TEXT);
   assert.ok(texts.length > 15);
   for (const t of texts) for (const re of FORBIDDEN) assert.doesNotMatch(t.replace(/keine empfehlung/gi, ''), re, t);
-  assert.match(F.TEXT.note, /Forschung, nicht zertifiziert/);
+  assert.match(F.TEXT.note, /keine Prognose/);
   assert.equal(F.TEXT.account, 'Benachrichtigungen gibt es mit einem Konto.');
   const legal = JSON.parse(SRC('assets/legal-notices.json'));
   assert.ok(F.TEXT.note.includes(legal.labels.research));

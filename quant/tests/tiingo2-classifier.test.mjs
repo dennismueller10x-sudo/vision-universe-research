@@ -12,7 +12,7 @@ const row = (ticker, name, extra = {}) => ({ ticker, name, assetType: 'Stock', e
 
 test('schema compatibility and new classification rule provenance remain independent', () => {
   assert.equal(Master.VERSION, 'us-security-master-1.3.0');
-  assert.equal(Master.CLASSIFICATION_RULE_VERSION, 'us-security-master-rules-1.3.3');
+  assert.equal(Master.CLASSIFICATION_RULE_VERSION, 'us-security-master-rules-1.3.4');
   const input = row('PFBC', 'Preferred Bank');
   assert.equal(Master.classifySecurity(input, opts).classificationRuleVersion, Master.CLASSIFICATION_RULE_VERSION);
   const master = Master.buildSecurityMaster({ providerRows: [input], baseline: [], today: opts.today });
@@ -155,4 +155,46 @@ test('legitimate classes, Test Systems issuer words and bank/REIT industry data 
   for (const ticker of ['TEST', 'ZXZZT', 'MTEST-A']) {
     assert.equal(Master.classifySecurity(row(ticker, null), opts).instrumentType, 'TEST_SECURITY');
   }
+});
+
+/* 01.01.2027: FLEXV und AXMVV kamen ueber die Dauerregel als EQUITY_COMMON ELIGIBLE ins Produkt - Tiingo fuehrt sie als
+   "Stock" ohne Namen, die SEC-Liste nennt sie mit dem CIK des Emittenten (FLEX LTD. 866374, Axiom Solutions 2130999).
+   Der fuenfte NASDAQ-Buchstabe V heisst When-issued/when-distributed: keine regulaere Notierung, nicht im Produkt, mit und
+   ohne gelisteten Stamm (AXMV gibt es noch nicht). EIGQ (EigenQ Holdings, vierstellig, De-SPAC von SVAQ) bleibt im Produkt. */
+test('NASDAQ fifth letter V (when-issued) without provider name is a confirmed non-product line', () => {
+  const o = { today: '2027-01-01', listedRoots: { FLEX: true, EIGQ: true } };
+  const wi = (t, extra = {}) => ({ ticker: t, name: null, assetType: 'Stock', exchange: 'NASDAQ', currency: 'USD',
+    startDate: '2026-12-29', endDate: '2026-12-31', active: true, ...extra });
+  for (const [t, rootListed] of [['FLEXV', true], ['AXMVV', false]]) {
+    const c = Master.classifySecurity(wi(t), o);
+    assert.equal(c.instrumentType, 'WHEN_ISSUED', t);
+    assert.equal(c.classificationStatus, 'CLASSIFIED', t);
+    assert.equal(c.eligibleUsEquity, false, t);
+    assert.ok(c.flags.includes('NASDAQ_FIFTH_LETTER_WHEN_ISSUED'), t);
+    assert.equal(c.flags.includes('NASDAQ_FIFTH_LETTER_ROOT_LISTED'), rootListed, t);
+    const d = Master.decideProductEligibility({ instrumentType: c.instrumentType, classificationStatus: c.classificationStatus,
+      policyBucket: c.policyBucket, eligible: c.eligibleUsEquity, reason: c.eligibilityReason });
+    assert.equal(d.status, 'EXCLUDED', t);
+    assert.equal(d.reason, 'CONFIRMED_NON_EQUITY:WHEN_ISSUED', t);
+    assert.equal(d.inProductUniverse, false, t);
+  }
+  /* Der Name der Zeile aendert die Form nicht, auch nicht ein Stammaktien- oder Trust-Name. */
+  for (const name of ['Flex Ltd. - Ordinary Shares When-Issued', 'Example Realty Trust']) {
+    const c = Master.classifySecurity(wi('FLEXV', { name }), o);
+    assert.equal(c.instrumentType, 'WHEN_ISSUED', name);
+    assert.equal(c.eligibleUsEquity, false, name);
+  }
+  /* Ausserhalb der NASDAQ ist V kein reservierter Code: Verdacht, kein Ausschluss. */
+  const nyse = Master.classifySecurity(wi('ABCDV', { exchange: 'NYSE' }), o);
+  assert.equal(nyse.classificationStatus, 'REVIEW');
+  assert.notEqual(Master.decideProductEligibility({ instrumentType: nyse.instrumentType,
+    classificationStatus: nyse.classificationStatus, eligible: false }).status, 'EXCLUDED');
+  /* Vierstellige Nachbarn bleiben Stammaktien. */
+  for (const t of ['EIGQ', 'FLEX']) {
+    const c = Master.classifySecurity(wi(t), o);
+    assert.equal(c.instrumentType, 'EQUITY_COMMON', t);
+    assert.equal(c.eligibleUsEquity, true, t);
+  }
+  assert.ok(Master.CLASSES.includes('WHEN_ISSUED'));
+  assert.ok(Master.POLICY.EXCLUDE.includes('WHEN_ISSUED'));
 });

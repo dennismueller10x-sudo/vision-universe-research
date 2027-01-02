@@ -1,6 +1,6 @@
 {
   "shard": "955",
-  "count": 10,
+  "count": 11,
   "issuers": [
     {
       "cik": "0000006955",
@@ -1678,6 +1678,164 @@
       },
       "sourceDigest": "f5b0af7af84d444c0ec934100ef8710dafde41f7c7c31a7ff6723e978be9468c",
       "issuerId": "iss_cik_0002015955"
+    },
+    {
+      "cik": "0002123955",
+      "name": "Pinnacle Acquisition Corp",
+      "sic": "6770",
+      "rawFacts": 85,
+      "mappedFacts": 29,
+      "unmappedFacts": 46,
+      "calendarYears": 1,
+      "industry": null,
+      "industryMetrics": {},
+      "fiscalYearEnd": "1231",
+      "tickers": [
+        "PNAQ",
+        "PNAQ-RI",
+        "PNAQ-UN"
+      ],
+      "status": "INGESTED",
+      "annualPeriods": 0,
+      "quarterlyPeriods": 3,
+      "firstPeriodEnd": "2026-03-31",
+      "lastPeriodEnd": "2026-09-30",
+      "historyYears": 0.0,
+      "metrics": {
+        "capital_expenditures": {
+          "annualPeriods": 0,
+          "quarterlyPeriods": 0,
+          "firstAvailablePeriod": null,
+          "lastAvailablePeriod": null,
+          "historyYears": 0.0
+        },
+        "eps_diluted": {
+          "annualPeriods": 0,
+          "quarterlyPeriods": 0,
+          "firstAvailablePeriod": null,
+          "lastAvailablePeriod": null,
+          "historyYears": 0.0
+        },
+        "free_cash_flow": {
+          "annualPeriods": 0,
+          "quarterlyPeriods": 0,
+          "firstAvailablePeriod": null,
+          "lastAvailablePeriod": null,
+          "historyYears": 0.0,
+          "derivedFrom": [
+            [
+              "operating_cash_flow",
+              "capital_expenditures"
+            ]
+          ]
+        },
+        "long_term_debt": {
+          "annualPeriods": 0,
+          "quarterlyPeriods": 0,
+          "firstAvailablePeriod": null,
+          "lastAvailablePeriod": null,
+          "historyYears": 0.0
+        },
+        "net_income": {
+          "annualPeriods": 0,
+          "quarterlyPeriods": 2,
+          "firstAvailablePeriod": null,
+          "lastAvailablePeriod": null,
+          "historyYears": 0.0
+        },
+        "operating_cash_flow": {
+          "annualPeriods": 0,
+          "quarterlyPeriods": 0,
+          "firstAvailablePeriod": null,
+          "lastAvailablePeriod": null,
+          "historyYears": 0.0
+        },
+        "revenue": {
+          "annualPeriods": 0,
+          "quarterlyPeriods": 0,
+          "firstAvailablePeriod": null,
+          "lastAvailablePeriod": null,
+          "historyYears": 0.0
+        },
+        "short_term_debt": {
+          "annualPeriods": 0,
+          "quarterlyPeriods": 1,
+          "firstAvailablePeriod": null,
+          "lastAvailablePeriod": null,
+          "historyYears": 0.0
+        },
+        "stockholders_equity": {
+          "annualPeriods": 0,
+          "quarterlyPeriods": 3,
+          "firstAvailablePeriod": null,
+          "lastAvailablePeriod": null,
+          "historyYears": 0.0
+        },
+        "total_assets": {
+          "annualPeriods": 0,
+          "quarterlyPeriods": 2,
+          "firstAvailablePeriod": null,
+          "lastAvailablePeriod": null,
+          "historyYears": 0.0
+        },
+        "total_debt": {
+          "annualPeriods": 0,
+          "quarterlyPeriods": 0,
+          "firstAvailablePeriod": null,
+          "lastAvailablePeriod": null,
+          "historyYears": 0.0,
+          "derivedFrom": [
+            [
+              "total_debt"
+            ],
+            [
+              "long_term_debt",
+              "short_term_debt"
+            ]
+          ]
+        }
+      },
+      "quality": {
+        "HIGH": 8
+      },
+      "pit": {
+        "state": "PIT_READY",
+        "datableValues": 8,
+        "resolvedValues": 8
+      },
+      "qualitySummary": {
+        "rules_version": "1.1.0",
+        "total": 53,
+        "by_severity": {
+          "INFO": 46,
+          "WARNING": 7
+        },
+        "by_code": {
+          "PERIOD_MISMATCH": 1,
+          "UNEXPECTED_DURATION": 6,
+          "UNKNOWN_CONCEPT": 46
+        }
+      },
+      "latestFiling": {
+        "accession": "0001213900-26-118999",
+        "filing_date": "2026-11-12",
+        "form": "10-Q",
+        "periodic_filings": 2,
+        "acceptance_datetime": "2026-11-12T21:45:36.000Z"
+      },
+      "versions": {
+        "normalization_schema": "1.0.0",
+        "normalization_logic": "1.20.0",
+        "formula": "1.6.0",
+        "provider_adapter": "sec-edgar-1.0.0",
+        "quality_rules": "1.1.0",
+        "metric_registry": {
+          "schema_version": 1,
+          "mapping_version": "1.13.0"
+        }
+      },
+      "sourceDigest": "a38c4a8297c76127affdffc39a87fe98d6da9ec26fe7309e701f0ff43ff0ff47",
+      "issuerId": "iss_cik_0002123955"
     }
   ]
 }

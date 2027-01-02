@@ -35,6 +35,7 @@
 export { VuLive } from "./vu-live.mjs";
 import { handleQuote } from "./extended-quote.mjs";
 import { handleBars } from "./extended-bars.mjs";
+import { handleMarkets, handleMarketBars } from "./markets.mjs";
 
 const VERSION = "vu-live-worker-1.0.0";
 
@@ -114,11 +115,11 @@ function ipLimit(request, env, jetztMs) {
    hoechstens einmal je Minute; 30 lassen mehrere Tabs und Seitenwechsel zu. */
 const QUOTE_IP_PER_MINUTE = 30;
 const quoteFenster = new Map();
-function quoteLimit(request, env, jetztMs) {
+function quoteLimit(request, env, jetztMs, art = "", grenze = 0) {
   const ip = request.headers.get("CF-Connecting-IP");
   if (!ip) return true;
-  const max = Number(env.QUOTE_IP_PER_MINUTE) > 0 ? Number(env.QUOTE_IP_PER_MINUTE) : QUOTE_IP_PER_MINUTE;
-  const k = ip + ":" + Math.floor(jetztMs / 60000);
+  const max = grenze || (Number(env.QUOTE_IP_PER_MINUTE) > 0 ? Number(env.QUOTE_IP_PER_MINUTE) : QUOTE_IP_PER_MINUTE);
+  const k = art + ip + ":" + Math.floor(jetztMs / 60000);
   const n = (quoteFenster.get(k) || 0) + 1;
   quoteFenster.set(k, n);
   if (quoteFenster.size > 5000) for (const x of [...quoteFenster.keys()].slice(0, 2500)) quoteFenster.delete(x);
@@ -147,7 +148,7 @@ export default {
       return json({
         service: "vu-live",
         version: VERSION,
-        endpoints: ["/live (WebSocket)", "/quote?symbols= (24x5, nur Anzeige)", "/quote/bars?symbol= (24x5-Verlauf ausserhalb der Hauptsitzung, nur Anzeige)", "/health", "/version"],
+        endpoints: ["/live (WebSocket)", "/quote?symbols= (24x5, nur Anzeige)", "/quote/bars?symbol= (24x5-Verlauf ausserhalb der Hauptsitzung, nur Anzeige)", "/markets (Seite Markt auf einen Blick, nur Anzeige)", "/markets/bars?coin=&range=", "/health", "/version"],
         priceType: "REALTIME_REFERENCE",
         source: "TIINGO_IEX_LEVEL6",
         note: "Kursreferenz aus einem Teilmarkt, kein offizieller Abschluss."
@@ -192,6 +193,16 @@ export default {
                     429, null);
       }
       return objekt(env).fetch(request);
+    }
+
+    if (pfad === "/markets" || pfad === "/markets/bars") {
+      /* Seite „Markt auf einen Blick“ (markets.mjs, nur Anzeige). Nur eigene Seiten; eigener Zähler, weil die Seite
+         alle 15 Sekunden fragt und je offener Karte Verläufe lädt. */
+      if (request.method !== "GET") return json({ error: "methodNotAllowed" }, 405, ursprung);
+      if (!ursprung) return json({ error: "originNotAllowed", message: "Dieser Ursprung ist fuer vu-live nicht freigegeben." }, 403, null);
+      if (!quoteLimit(request, env, Date.now(), "m:", 120)) return json({ error: "rateLimited" }, 429, ursprung);
+      return (pfad === "/markets" ? handleMarkets : handleMarketBars)(request, env, ctx, (daten, status, maxAge) =>
+        json(daten, status, ursprung, maxAge ? { "cache-control": "public, max-age=" + maxAge } : null));
     }
 
     if (pfad === "/quote/bars") {

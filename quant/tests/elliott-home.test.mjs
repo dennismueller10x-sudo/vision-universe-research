@@ -567,7 +567,7 @@ test("EHV-3 · Aktie, zwei Fälle: zählbar mit drei Sätzen und Kapiteln, nicht
   /* Elliott-Neustart (Owner 22.11.2026): jede Hauptlesart erscheint, eingestuft als Klarheit A–D; „Keine Zählung“ nur ohne Lesart. */
   assert.match(cb, /function ewGrade\(E\) \{/, "Klarheit A–D aus den Einstufungen der Engine");
   assert.match(seg, /if \(!\(E && E\.primary\)\) \{/, "Karte „Keine Zählung“ nur ohne Hauptlesart");
-  for (const t of ["Die Lesart in drei Sätzen", "Struktur", "Grenze", "Klarheit", "Die Wellen im Chart", "Andere Lesarten", "Was früher in ähnlichen Lagen geschah", "Forschung, nicht zertifiziert",
+  for (const t of ["Die Lesart in drei Sätzen", "Struktur", "Grenze", "Klarheit", "Die Wellen im Chart", "Andere Lesarten", "Was früher in ähnlichen Lagen geschah", "Rückrechnung, keine Prognose",
     "Keine Zählung", "lassen sich gerade keine Wellen sauber zählen.", "Chart-Lage in Technical ansehen", "Aktien mit sauberer Zählung", "/technical/#/chart/", "/elliott/#/?zaehlbar=1"]) assert.ok(seg.includes(t), t);
   assert.doesNotMatch(seg, /Zielbereich|Ziel\s*[12]|Zone\s*1|abwarten|Technischer Ausblick/, "keine Ziele, kein zweiter Ausblick");
   const asm = cb.slice(cb.indexOf("    if (inElliott) {\n      /* Konzept EHV"), cb.indexOf("    } else {\n      order.forEach"));
@@ -619,7 +619,7 @@ test("EHV-6 · Aktie nach App-Konzept 2: aktie.js lädt nur mit dem Aktienbild, 
   /* HTML entsteht nur aus den gemeinsamen Bausteinen (VUUI.sheet, .meter, .q, .next), nie aus Seiteninhalt. */
   assert.deepEqual(code.match(/innerHTML = [^;]+;/g), ["innerHTML = html;", 'innerHTML = U.sheet("ew-pop", titel, "");']);
   assert.deepEqual([...code.matchAll(/[^.\w]node\((\w+\.\w+)/g)].map((m) => m[1]).sort(), ["U.meter", "U.next", "U.q", "U.ring"]);
-  /* Die Zeile unter dem Kapiteltitel („Forschung, nicht zertifiziert“) steht im Fenster über dem Inhalt. */
+  /* Die Zeile unter dem Kapiteltitel („Rückrechnung, keine Prognose“) steht im Fenster über dem Inhalt. */
   assert.match(code, /if \(dach\) body\.appendChild\(make\("p", "vu-ltag ew-pop-k", dach\)\);\s*body\.appendChild\(inhalt\);/);
   /* Einzige neue Karte: „Weiter“ mit Wortlaut und Ziel der bestehenden Karte der Aktie ohne Zählung. */
   for (const t of ["Chart-Lage in Technical ansehen", "Trend, Zonen, Befunde", "/technical/#/chart/"]) { assert.ok(js.includes(t), t); assert.ok(cb.includes(t), "bestehender Wortlaut: " + t); }

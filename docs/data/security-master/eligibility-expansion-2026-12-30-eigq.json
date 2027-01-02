@@ -1,0 +1,27 @@
+{
+ "schema": "vu-eligibility-catchup-1",
+ "id": "eligibility-expansion-2026-12-30-eigq",
+ "prevSha256": "d18e6422ea406c5820e9f5d00b21ea92fc8f094c3c376564886d09662393a704",
+ "sourceRun": "security-master-eligibility.yml Lauf 52693764439 (Schnellweg der Dauerregel, neuzugaenge=true, schnell_tage=3, commit) am 30.12.2026, Commit 6dab7eca3d; Vorstand eligibility.json aus Commit 5b11de4dca (productUniverse 5743)",
+ "decidedBy": "Dauerregel (Steuerung 18.11.2026: Neuemissionen gehoeren ins Produkt; expand-us-universe --auto mit SEC-Abgleich an derselben Boersenfamilie, Eignungs-Gate COMMIT). Der Lauf legt seine Aufnahme nur in eligibility-admissions.json ab, nicht als Freigabe unter docs/data/security-master; der Abgleich (scripts/quant/sec/reconciliation.py#freigegebene_zugaenge) las EIGQ deshalb als Zugang ohne Freigabe. Diese Datei haelt die Aufnahme nachtraeglich fest (Auftrag DC, 01.01.2027). AXMVV und FLEXV aus dem Lauf 52914992421 sind NICHT freigegeben: When-issued-Zeilen, seit Klassierregel us-security-master-rules-1.3.4 WHEN_ISSUED und EXCLUDED.",
+ "productUniverseBefore": 5743,
+ "productUniverseAfter": 5739,
+ "counts": {
+  "changes": 0,
+  "leaveProduct": 0,
+  "enterProduct": 1,
+  "membersAdded": 1
+ },
+ "changes": [],
+ "membersAdded": [
+  "ref_EIGQ"
+ ],
+ "evidence": [
+  {
+   "securityId": "ref_EIGQ",
+   "ticker": "EIGQ",
+   "note": "EigenQ Holdings, Inc., CIK 0002085659. SEC company_tickers_exchange (01.01.2027) fuehrt unter diesem CIK EIGQ und EIGQW (Nasdaq) neben den SPAC-Kuerzeln SVAQ, SVAQU, SVAQW: Stammaktie nach dem Zusammenschluss. Tiingo-Beginn 29.12.2026, NASDAQ, Stock; vierstellig, kein Suffixcode."
+  }
+ ],
+ "note": "productUniverseAfter ist der Stand nach dem Lauf 52693764439 (5743 - belegte Abgaenge desselben Laufs + EIGQ). Die uebrigen Wechsel des Laufs sind nicht Teil dieser Freigabe."
+}

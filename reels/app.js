@@ -81,7 +81,7 @@
           if (hits.length === 1 || (hits.length && norm(hits[0].n) === norm(q))) { root.location.href = href(hits[0].t); return; }
           msg.innerHTML = hits.length
             ? "Meinst du " + hits.map(function (x) { return '<a href="' + href(x.t) + '">' + esc(x.n) + " (" + esc(x.t) + ")</a>"; }).join(", ") + "?"
-            : "Zu „" + esc(q) + '“ gibt es noch kein Reel. <a href="/discover/#/suche">In allen Aktien suchen</a>';
+            : "Zu „" + esc(q) + '“ gibt es noch kein Reel. <a href="/markt/#/suche">In allen Aktien suchen</a>';
         });
       });
     });

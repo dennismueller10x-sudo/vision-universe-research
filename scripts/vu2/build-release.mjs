@@ -479,6 +479,10 @@ export async function buildRelease({root,output}){
  try{const {writeEurope}=await import('../../products/screener/producer/build-europe.mjs');screener={...screener,europe:await writeEurope({root,out:resolve(output,'screener/data'),log:()=>{}})};}
  catch(e){screener={...screener,europe:{state:'UNAVAILABLE',reason:String(e&&e.message||e).slice(0,200)}};}
  // Keep inert Discover templates and budgeted view files, concatenate only their dependency runs.
+ // Aktienverzeichnis der Seite „Aktien“ (/markt/) aus denselben beiden Universen; ohne es meldet die Seite, dass die Liste fehlt.
+ let verzeichnis;
+ try{const {writeVerzeichnis}=await import('../../products/markt/producer/build-verzeichnis.mjs');verzeichnis=await writeVerzeichnis({root,us:resolve(output,'screener/data/universe-US_REAL.json'),europe:resolve(output,'screener/data/universe-EUROPE.json'),out:resolve(output,'markt/data'),log:()=>{}});}
+ catch(e){verzeichnis={state:'UNAVAILABLE',reason:String(e&&e.message||e).slice(0,200)};}
  // Reports (/reports/): Datenstand des Moduls aus genau diesem Universum, den Discover-Reihen und den Kursformen.
  // Ein Fehler blockiert die Seite nicht; das Modul meldet dann, dass der Datenstand fehlt.
  let reports;
@@ -492,7 +496,7 @@ export async function buildRelease({root,output}){
  if(paths.includes('discover/index.html')){const {bundleDiscover}=await import('../mobile/bundle-discover.mjs');await bundleDiscover({root,output});const {writeDiscoverHeroPreview}=await import('../ci/discover-hero-preview.mjs');await writeDiscoverHeroPreview({root,output});}
  const bytes=emitted.reduce((n,f)=>n+f.bytes,0);
  if(bytes>SEC_BUDGET||emitted.some(f=>f.bytes>2*1024*1024))throw Error('SEC_DELIVERY_BUDGET_EXCEEDED');
- const report={schemaVersion:1,sourceCommit:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),storage:'EXISTING_R2_UNCHANGED',secBudget:SEC_BUDGET,secBytes:bytes,files:emitted,excluded:['quant/data/sec/consumer','quant/data/sec/canonical','quant/data/fundamentals'],screener,reports,meinDepot,quantBundle,status:'PASS'};
+ const report={schemaVersion:1,sourceCommit:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),storage:'EXISTING_R2_UNCHANGED',secBudget:SEC_BUDGET,secBytes:bytes,files:emitted,excluded:['quant/data/sec/consumer','quant/data/sec/canonical','quant/data/fundamentals'],screener,verzeichnis,reports,meinDepot,quantBundle,status:'PASS'};
  // Groessengrenze (fail closed, scripts/vu2/delivery-allowlist.json#sizeLimit): ein Bau ueber der Obergrenze bricht ab, bevor er ein Protokoll schreibt.
  // Das fertige Paket (nach Datenzweig, Company Intelligence und Zugangssperre) misst pages-release.yml mit derselben Grenze noch einmal.
  const packageSize=measurePackage(output),sizeCheck=assessSize(packageSize);

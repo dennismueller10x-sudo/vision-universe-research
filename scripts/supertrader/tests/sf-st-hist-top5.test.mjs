@@ -310,7 +310,7 @@ test('ST-HIST-18: jede der 13 Methoden trägt den Status „getestet“ als Date
   assert.equal(C.STRATEGY_CATALOG.length, 13);
   for (const c of C.STRATEGY_CATALOG) {
     const h = c.historicalTest;
-    assert.equal(h.status, 'TESTED', c.candidateId); assert.equal(h.label, 'Forschung, nicht zertifiziert');
+    assert.equal(h.status, 'TESTED', c.candidateId); assert.equal(h.label, 'Rückrechnung, keine Prognose');
     assert.equal(h.publicReturns, false); assert.equal(h.results, 'SEALED_OWNER_ONLY');
     for (const f of ['totalReturn', 'cagr', 'maxDrawdown', 'hitRate', 'spyDistance', 'sharpe']) assert.ok(!(f in h));
   }

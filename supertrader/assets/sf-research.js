@@ -137,7 +137,7 @@
   function tested(s) { var t = s && s.historicalTest; return t && t.status === 'TESTED' ? t : null; }
   function v1Tag(s) {
     var t = tested(s);
-    if (t) return h('span', { class: 'st-tag', 'data-t': 'info', text: 'Getestet · ' + (t.label || 'Forschung, nicht zertifiziert') });
+    if (t) return h('span', { class: 'st-tag', 'data-t': 'info', text: 'Getestet · ' + (t.label || 'Rückrechnung, keine Prognose') });
     return V1_TOP5[s.candidateId] ? h('span', { class: 'st-tag', 'data-t': 'info', text: 'Live' }) : h('span', { class: 'st-tag', text: 'In Forschung' });
   }
   function v1First(list) { return list.slice().sort(function (a, b) { return (V1_TOP5[b.candidateId] ? 1 : 0) - (V1_TOP5[a.candidateId] ? 1 : 0); }); }
@@ -239,8 +239,8 @@
         (function () {
           var n = sum.strategies.filter(tested).length;
           return h('p', { class: 'st-hint', text: n
-            ? n + ' von ' + sum.strategies.length + ' Methoden sind historisch getestet (Forschung, nicht zertifiziert)' + (n < sum.strategies.length ? '; die übrigen sind in Forschung.' : '.')
-            : 'Alle 13 Methoden erkennen täglich Kandidaten nach ihren Regeln (Forschung, nicht zertifiziert).' });
+            ? n + ' von ' + sum.strategies.length + ' Methoden sind historisch getestet (Rückrechnung, keine Prognose)' + (n < sum.strategies.length ? '; die übrigen sind in Forschung.' : '.')
+            : 'Alle 13 Methoden erkennen täglich Kandidaten nach ihren Regeln (Regel-Ergebnis, keine Prognose).' });
         })(),
         h('div', { class: 'st-list sf-strats' }, v1First(sum.strategies).map(function (s) { return stratCard(s); })),
         moreBox('Was bedeuten die Stufen?', [stagesLegend()]), provenance(sum), footnote(sum),

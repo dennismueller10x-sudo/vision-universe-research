@@ -7,18 +7,52 @@
   "satz": "GSK aus Großbritannien entwickelt und verkauft Impfstoffe sowie Medikamente gegen HIV, Krebs, Asthma und andere Atemwegsleiden.",
   "karte": "Pharma- und Impfstoffkonzern",
   "bausteine": [
-    { "icon": "shield", "name": "Impfstoffe" },
-    { "icon": "health", "name": "Spezialmittel" },
-    { "icon": "flask", "name": "Forschung" }
+    {
+      "icon": "shield",
+      "name": "Impfstoffe"
+    },
+    {
+      "icon": "health",
+      "name": "Spezialmittel"
+    },
+    {
+      "icon": "flask",
+      "name": "Forschung"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Allgemeine Medizin", "icon": "health", "anteil": 31, "text": "Breite Mittel, etwa das Inhalat Trelegy (3,0 Mrd. £): zusammen 10,0 Mrd. £." },
-      { "name": "Impfstoffe", "icon": "shield", "anteil": 28, "text": "Unter anderem Shingrix gegen Gürtelrose (3,6 Mrd. £) und Meningitis-Impfstoffe: 9,2 Mrd. £." },
-      { "name": "HIV", "icon": "heart", "anteil": 24, "text": "Über die Tochter ViiV, etwa Dovato und das Langzeit-Mittel Cabenuva: 7,7 Mrd. £." },
-      { "name": "Atemwege und Immunologie", "icon": "drop", "anteil": 12, "text": "Spezialmittel wie Nucala gegen schweres Asthma: 3,8 Mrd. £, plus 18 %." },
-      { "name": "Krebs", "icon": "flask", "anteil": 6, "text": "Krebsmittel wie Jemperli und Blenrep: 2,0 Mrd. £, plus 43 %." }
+      {
+        "name": "Allgemeine Medizin",
+        "icon": "health",
+        "anteil": 31,
+        "text": "Breite Mittel, etwa das Inhalat Trelegy (3,0 Mrd. £): zusammen 10,0 Mrd. £."
+      },
+      {
+        "name": "Impfstoffe",
+        "icon": "shield",
+        "anteil": 28,
+        "text": "Unter anderem Shingrix gegen Gürtelrose (3,6 Mrd. £) und Meningitis-Impfstoffe: 9,2 Mrd. £."
+      },
+      {
+        "name": "HIV",
+        "icon": "heart",
+        "anteil": 24,
+        "text": "Über die Tochter ViiV, etwa Dovato und das Langzeit-Mittel Cabenuva: 7,7 Mrd. £."
+      },
+      {
+        "name": "Atemwege und Immunologie",
+        "icon": "drop",
+        "anteil": 12,
+        "text": "Spezialmittel wie Nucala gegen schweres Asthma: 3,8 Mrd. £, plus 18 %."
+      },
+      {
+        "name": "Krebs",
+        "icon": "flask",
+        "anteil": 6,
+        "text": "Krebsmittel wie Jemperli und Blenrep: 2,0 Mrd. £, plus 43 %."
+      }
     ]
   },
   "schaetzfrage": {
@@ -28,25 +62,112 @@
     "text": "52 %: 12.976 von 24.925 Mio. £ Umsatz kamen von Januar bis September 2026 aus den USA."
   },
   "staerken": [
-    { "icon": "shield", "titel": "Starke Impfstoffe", "kurz": "Shingrix: 2,7 Mrd. £ in neun Monaten.", "text": "Der Gürtelrose-Impfstoff Shingrix setzte von Januar bis September 2026 2,7 Mrd. £ um, 6 % mehr als im Vorjahreszeitraum. Alle Impfstoffe zusammen kamen auf 7,0 Mrd. £." },
-    { "icon": "up", "titel": "Wachstum bei Spezialmitteln", "kurz": "Plus 14 % bei Spezialmedizin.", "text": "Mittel gegen HIV, Krebs und Immunleiden setzten von Januar bis September 2026 10,9 Mrd. £ um, 14 % mehr als im Vorjahreszeitraum (konstante Wechselkurse)." },
-    { "icon": "flask", "titel": "Volle Pipeline", "kurz": "Zukäufe: Nuvalent und RAPT.", "text": "2025 erhielt GSK fünf wichtige FDA-Zulassungen. 2026 kaufte GSK RAPT und Nuvalent zu, Nuvalent im dritten Quartal für netto 7,1 Mrd. £." }
+    {
+      "icon": "shield",
+      "titel": "Starke Impfstoffe",
+      "kurz": "Shingrix: 2,7 Mrd. £ in neun Monaten.",
+      "text": "Der Gürtelrose-Impfstoff Shingrix setzte von Januar bis September 2026 2,7 Mrd. £ um, 6 % mehr als im Vorjahreszeitraum. Alle Impfstoffe zusammen kamen auf 7,0 Mrd. £."
+    },
+    {
+      "icon": "up",
+      "titel": "Wachstum bei Spezialmitteln",
+      "kurz": "Plus 14 % bei Spezialmedizin.",
+      "text": "Mittel gegen HIV, Krebs und Immunleiden setzten von Januar bis September 2026 10,9 Mrd. £ um, 14 % mehr als im Vorjahreszeitraum (konstante Wechselkurse)."
+    },
+    {
+      "icon": "flask",
+      "titel": "Volle Pipeline",
+      "kurz": "Zukäufe: Nuvalent und RAPT.",
+      "text": "2025 erhielt GSK fünf wichtige FDA-Zulassungen. 2026 kaufte GSK RAPT und Nuvalent zu, Nuvalent im dritten Quartal für netto 7,1 Mrd. £."
+    }
   ],
   "risiken": [
-    { "icon": "lock", "titel": "Auslaufende Patente", "kurz": "HIV-Wirkstoff Dolutegravir.", "text": "Der Patentschutz von Dolutegravir, dem Wirkstoff wichtiger HIV-Mittel wie Dovato, endet 2028 bis 2030. Bei Ausschreibungen im Ausland drückt das laut GSK schon jetzt." },
-    { "icon": "dollar", "titel": "Preisdruck in den USA", "kurz": "Über die Hälfte des Umsatzes dort.", "text": "Im Dezember 2025 einigte sich GSK mit der US-Regierung auf niedrigere Medikamentenpreise. Die Details sind vertraulich." },
-    { "icon": "scale", "titel": "Teure Rechtsstreite", "kurz": "Zantac-Vergleich kostete 1,8 Mrd. £.", "text": "Für Klagen rund um das Magenmittel Zantac verbuchte GSK 2024 eine Belastung von 1,8 Mrd. £ (Vergleich bis zu 2,2 Mrd. $)." }
+    {
+      "icon": "lock",
+      "titel": "Auslaufende Patente",
+      "kurz": "HIV-Wirkstoff Dolutegravir.",
+      "text": "Der Patentschutz von Dolutegravir, dem Wirkstoff wichtiger HIV-Mittel wie Dovato, endet 2028 bis 2030. Bei Ausschreibungen im Ausland drückt das laut GSK schon jetzt."
+    },
+    {
+      "icon": "dollar",
+      "titel": "Preisdruck in den USA",
+      "kurz": "Über die Hälfte des Umsatzes dort.",
+      "text": "Im Dezember 2025 einigte sich GSK mit der US-Regierung auf niedrigere Medikamentenpreise. Die Details sind vertraulich."
+    },
+    {
+      "icon": "scale",
+      "titel": "Teure Rechtsstreite",
+      "kurz": "Zantac-Vergleich kostete 1,8 Mrd. £.",
+      "text": "Für Klagen rund um das Magenmittel Zantac verbuchte GSK 2024 eine Belastung von 1,8 Mrd. £ (Vergleich bis zu 2,2 Mrd. $)."
+    }
   ],
   "quiz": {
     "frage": "Welcher Bereich wuchs bei GSK in den ersten neun Monaten 2026 am schnellsten?",
-    "optionen": ["Impfstoffe", "Krebsmittel", "Allgemeine Medizin"],
+    "optionen": [
+      "Impfstoffe",
+      "Krebsmittel",
+      "Allgemeine Medizin"
+    ],
     "richtig": 1,
     "text": "Krebsmittel legten um 22 % auf 1,7 Mrd. £ zu (konstante Wechselkurse). Impfstoffe wuchsen um 3 %, Allgemeine Medizin sank um 5 %."
   },
   "belege": [
-    { "titel": "GSK: Ergebnisse drittes Quartal 2026 (Form 6-K vom 28.10.2026, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1131399/000165495426009181/a6993a.htm", "abgerufen": "2026-12-10" },
-    { "titel": "GSK: 2,2-Mrd.-$-Vergleich zu Zantac (pharmaphorum)", "url": "https://pharmaphorum.com/news/gsk-says-22bn-settlement-resolves-most-zantac-litigation", "abgerufen": "2026-12-09" },
-    { "titel": "GSK: Final Results 2025 (Mitteilung mit Regionen und Bereichen)", "url": "https://www.proactiveinvestors.com/rns/details/1824501", "abgerufen": "2026-12-07" },
-    { "titel": "GSK delivers strong 2025 performance (Pressemitteilung)", "url": "https://www.gsk.com/en-gb/media/press-releases/gsk-delivers-strong-2025-performance-and-re-affirms-long-term-outlooks/", "abgerufen": "2026-12-09" }
-  ]
+    {
+      "titel": "GSK: Ergebnisse drittes Quartal 2026 (Form 6-K vom 28.10.2026, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1131399/000165495426009181/a6993a.htm",
+      "abgerufen": "2026-12-10"
+    },
+    {
+      "titel": "GSK: 2,2-Mrd.-$-Vergleich zu Zantac (pharmaphorum)",
+      "url": "https://pharmaphorum.com/news/gsk-says-22bn-settlement-resolves-most-zantac-litigation",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "GSK: Final Results 2025 (Mitteilung mit Regionen und Bereichen)",
+      "url": "https://www.proactiveinvestors.com/rns/details/1824501",
+      "abgerufen": "2026-12-07"
+    },
+    {
+      "titel": "GSK delivers strong 2025 performance (Pressemitteilung)",
+      "url": "https://www.gsk.com/en-gb/media/press-releases/gsk-delivers-strong-2025-performance-and-re-affirms-long-term-outlooks/",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "GSK: 3rd Quarter Results 2026 (RNS vom 28.10.2026, Investegate)",
+      "url": "https://www.investegate.co.uk/announcement/rns/gsk--gsk/3rd-quarter-results/9844531",
+      "abgerufen": "2026-12-25"
+    }
+  ],
+  "warum": {
+    "periode": "2026-09-30",
+    "punkte": [
+      {
+        "icon": "down",
+        "frage": "Warum sank der ausgewiesene Betriebsgewinn?",
+        "antwort": "Vor allem 328 Mio. £ Umbaukosten und weniger sonstige Erträge: 16 % weniger im 3. Quartal.",
+        "original": "Total operating profit -16% and Total EPS -21% driven by Major restructuring charges of £328 million related to the Accelerate Growth programme and lower other net operating income, partly offset by Core operating profit growth",
+        "beleg": [
+          4
+        ]
+      },
+      {
+        "icon": "bank",
+        "frage": "Warum stiegen die Nettoschulden so stark?",
+        "antwort": "Vor allem Übernahmen wie Nuvalent für 7,1 Mrd. £, dazu Dividenden: 6,3 Mrd. £ mehr.",
+        "original": "Net debt increased by £6,286 million primarily due to net acquisition costs for Nuvalent £7,143 million, RAPT £1,404 million and 35Pharma Inc. £700 million, dividends paid to shareholders of £2,052 million, shares purchased as part of the share buyback programme (completed in June 2026) of £634 million and an exchange loss on net debt of £85 million.",
+        "beleg": [
+          4
+        ]
+      },
+      {
+        "icon": "wallet",
+        "frage": "Warum floss mehr freies Geld zu?",
+        "antwort": "Vor allem mehr Geld aus dem Geschäft und weniger Investitionen: 2,1 Mrd. £ im Quartal nach 1,2 Mrd. £.",
+        "original": "Free cash inflow was £2,078 million for the quarter (Q3 2025: £1,246 million). The increase was primarily driven by higher cash generated from operations and lower capital expenditure on intangible assets.",
+        "beleg": [
+          4
+        ]
+      }
+    ]
+  }
 }

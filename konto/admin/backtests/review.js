@@ -213,7 +213,7 @@
     clear(mount);
     mount.hidden = false;
     mount.appendChild(el(doc, 'h2', {text: 'Musterportfolios (VU-Portfolio-Standard)'}));
-    mount.appendChild(el(doc, 'p', {className: 'ka-eyebrow', text: model.label || 'Forschung, nicht zertifiziert'}));
+    mount.appendChild(el(doc, 'p', {className: 'ka-eyebrow', text: 'Rückrechnung, keine Prognose'}));
     if (model.state !== 'COMPUTED') {
       mount.appendChild(el(doc, 'p', {className: 'ka-muted', text: 'Noch nicht gerechnet. Es wird nichts angezeigt.'}));
       mount.appendChild(list(doc, model.limits));

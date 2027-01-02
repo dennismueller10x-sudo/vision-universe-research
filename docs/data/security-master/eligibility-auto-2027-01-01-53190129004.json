@@ -1,0 +1,20 @@
+{
+  "schema": "vu-research-freeze-1",
+  "id": "eligibility-auto-2027-01-01-53190129004",
+  "zweck": "Einfrierliste aus dem Eignungslauf selbst (scripts/market/freeze-research-leavers.mjs, Steuerung 04.12.2026): Abgaenge mit Forschungsreihe ohne Kopie im Fixture. Nur die Forschungsreihen werden kopiert; die Entscheidung trifft der Eignungslauf.",
+  "sourceRun": "53190129004",
+  "leave": [
+    {
+      "ticker": "LAB",
+      "securityId": "ref_LAB",
+      "reason": "ENDED_LISTING:SUCCEEDED",
+      "evidence": "Eignungslauf 53190129004"
+    },
+    {
+      "ticker": "TECH",
+      "securityId": "ref_TECH",
+      "reason": "ENDED_LISTING:MASTER_INACTIVE",
+      "evidence": "Eignungslauf 53190129004"
+    }
+  ]
+}

@@ -8,7 +8,7 @@ const read = (f) => readFileSync(new URL('../../' + f, import.meta.url), 'utf8')
 const script = read('scripts/quality/a11y-axe-qa.mjs');
 
 test('A11Y-1: die geforderten Seiten stehen in der Liste', () => {
-  for (const p of ["'/'", "'/willkommen/'", "'/discover/#/'", "'/discover/#/suche'", "'/discover/#/s/EUROPE/'", "'/quant/#/'", "'/quant/#/aktie/NVDA'",
+  for (const p of ["'/'", "'/willkommen/'", "'/discover/#/'", "'/markt/'", "'/markt/#/suche'", "'/discover/#/s/EUROPE/'", "'/quant/#/'", "'/quant/#/aktie/NVDA'",
     "'/technical/#/'", "'/supertrader/'", "'/mein-dashboard/'", "'/konto/'"]) assert.ok(script.includes(p), 'Seite fehlt: ' + p);
   assert.match(script, /hell|light/);
   assert.ok(script.includes("'1440x900,390x844'"), 'Desktop und 390 px');

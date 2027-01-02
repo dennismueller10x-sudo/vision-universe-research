@@ -908,7 +908,7 @@
     var indBox = el('div', { class: 'fp-px' }, el('div', { class: 'fp-tile fp-racebox fp-wait' }));
     var endLink = el('button', { type: 'button', class: 'fp-lk', 'data-vu-frame-hinweise': '' }, 'Daten & Hinweise');
     var asOfNote = el('p', { class: 'fp-xs fp-mut fp-foot' }, 'Zahlen aus den Pflichtmeldungen der Unternehmen · keine Empfehlung');
-    put(page, tabs, hero,
+    put(page, tabs, hero, el('div', { class: 'fp-px fu-bl' }, benchLink()),
       fpSh('Höchste Margen', 'Rangliste', '#/rangliste/margen', 'fp-rang'), margins,
       CK ? fpSh('Checklisten', 'Alle ' + CK.CHECKLISTS.length, '/screener/', 'fp-check') : null, ckRail,
       fpSh('Weitere Ranglisten', 'Alle ' + C.RANKINGS.length, '#/ranglisten'), ranks, rankState,
@@ -1050,7 +1050,7 @@
         if (my !== tok) return;
         var hits = M.search(entries, q, 6); firstHit = hits[0] || null;
         if (!hits.length && !mets.length && !eu.length) {
-          put(out, emptyState({ id: 'search', verdict: 'Kein Treffer', title: '„' + q + '“: keine US-Firma mit Pflichtmeldungen', text: 'Fundamental zeigt US-Firmen mit Pflichtmeldungen. Kurse und Chart findest du trotzdem.', actions: [el('a', { class: 'vu-btn vu-btn--sm vu-btn--line', href: '/discover/#/suche' }, 'In Discover suchen')] }),
+          put(out, emptyState({ id: 'search', verdict: 'Kein Treffer', title: '„' + q + '“: keine US-Firma mit Pflichtmeldungen', text: 'Fundamental zeigt US-Firmen mit Pflichtmeldungen. Kurse und Chart findest du trotzdem.', actions: [el('a', { class: 'vu-btn vu-btn--sm vu-btn--line', href: '/markt/#/suche' }, 'In Discover suchen')] }),
             el('p', { class: 'vu-ltag fu-gap', text: 'Probier' }), el('div', { class: 'vu-box fu-rows' }, EXAMPLES.slice(0, 3).map(function (e) { return frag(UI.stockRow({ ticker: e[0], name: e[1], sub: e[0], href: '/aktie/#/' + e[0], preview: true, noPrice: true })); })));
           return;
         }
@@ -1119,6 +1119,28 @@
     }
     paint();
   }
+
+  /* ------------------------------------------------------------ Chart-Baukasten (#/baukasten/chart?f=…&k=…, docs/FUNDAMENTAL.md) */
+  function loadStyle(href) { return new Promise(function (ok, fail) { var l = el('link', { rel: 'stylesheet', href: href }); l.onload = ok; l.onerror = function () { fail(new Error('STYLE ' + href)); }; document.head.append(l); }); }
+  function benchName(t) { return loadSearch().then(function (es) { var e = es.filter(function (x) { return x.s === t; })[0], n = e ? fpName(e.n, t).trim() : t; return n.length > 17 ? t : n; }).catch(function () { return t; }); }
+  function loadBenchFirm(t) {
+    return Promise.all([loadHistory(t), loadPeerBook(t, true), benchName(t)]).then(function (r) {
+      if (!r[1] && r[0].state !== 'NOT_IN_SHARD') throw new Error(r[0].state);
+      var path = longPathOf(t, null);
+      return (path && r[1] ? once('s:' + path, function () { return fetchJson(path); }).catch(function () { return null; }) : Promise.resolve(null)).then(function (long) { return { name: r[2], book: r[1], long: long }; });
+    });
+  }
+  function benchView(r) {
+    setTitle('Chart-Baukasten'); main.setAttribute('data-view', 'baukasten');
+    var host = el('div', { class: 'fu-bench' }, skel(260)); put(main, host);
+    once('bench', function () { return Promise.all([loadStyle('/fundamental/bench.css?v=1'), loadScript('/fundamental/engine/bench.js?v=1').then(function () { return loadScript('/fundamental/bench.js?v=1'); })]); }).then(function () {
+      if (!host.isConnected) return null;
+      var start = global.VUFundamental.Bench.parse(r.query); done();
+      return global.VUFundamental.BenchView(host, start, { el: el, sheet: sheet, pickFirm: pickFirm, loadFirm: loadBenchFirm,
+        loadPlayer: function () { return once('player', function () { return Promise.all([global.VUReel ? null : loadScript('/aktie/reel.js?v=8'), loadStyle('/aktie/reel.css?v=7')]); }); } });
+    }).catch(function () { if (host.isConnected) { put(host, notice('Der Chart-Baukasten lädt gerade nicht.'), reloadBtn(render)); done(); } });
+  }
+  function benchLink(t, extra) { return navEl('#/baukasten/chart' + (t ? '?f=' + encodeURIComponent(t) + '&k=' + (extra || 'revenue.b.k~pe.l') : ''), hudGlyph('income'), t ? 'Im Chart-Baukasten vergleichen' : 'Chart-Baukasten', t ? 'Andere Aktien, Kennzahlen und den Kurs dazunehmen' : 'Bis zu vier Aktien, Kennzahlen und Kurs in einem Chart, dazu eine Story'); }
 
   function home(focus, r) {
     if (focus === 'entdecken') { try { history.replaceState(null, '', '#/ranglisten'); } catch (e) { /* alte Adresse bleibt erreichbar */ } return listsView({}); }
@@ -1477,7 +1499,7 @@
       storyCard(co, ctx),
       f.stale && f.stale.stale ? el('p', { class: 'fu-note', role: 'note', text: 'Die Geschäftszahlen sind veraltet: letztes gemeldetes Geschäftsjahr ' + f.latestFiscalYear + '.' }) : null,
       k2Sh('Kennzahlen'), stripHost,
-      fin[0], fin[1],
+      fin[0], fin[1], co.region === 'EUROPE' ? null : el('div', { class: 'fu-bl' }, benchLink(t)),
       CK && co.region !== 'EUROPE' ? k2Sh('Checklisten', 'Tipp zeigt jede Bedingung') : null,
       co.region !== 'EUROPE' ? checklistRows(co) : null,
       k2Sh('Kapitel', 'Alle', href(t, 'mehr')), chapters(co, ctx),
@@ -1795,6 +1817,7 @@
     if (def.snap && !def.hist) out.push(notice('Kein historischer Verlauf', 'Das PEG braucht je Stichtag ein dreijähriges Wachstum des Gewinns je Aktie über Splits hinweg; dafür fehlt die geprüfte Grundlage. Es wird nur zum aktuellen Kurs gezeigt.'));
     else {
       out.push(def.snap ? sec('Nach jedem Jahresbericht', { sub: 'Wie der aktuelle Wert, nur damals: Kurs nach Veröffentlichung des Jahresberichts (10-K), Zahlen dieses Geschäftsjahres' }, [segR, chartCard, ctrl]) : el('div', { class: 'fu-mbody' }, [segR, chartCard, ctrl]));
+      if (co.region !== 'EUROPE' && !def.unit && !def.streak && /^(money|ratio|growth|multiple)$/.test(def.kind)) out.push(el('div', { class: 'fu-bl' }, benchLink(t, def.id + (lineFirst(def) ? '.l.k' : '.b.k'))));
       out.push(cagrBox);
       if (nowCmp) out.push(nowCmp);
       if (def.u && !def.snap) { var cnt = el('span', { class: 'fu-sec-count' }); out.push(sec('Im Branchenvergleich', { count: cnt }, [withUniverse(co, function (U) { return peerBars(co, def, U, cnt); })])); }
@@ -2270,7 +2293,7 @@
     main.setAttribute('data-sub', r.sub || '');
     // Aktie #/<T> (Klickentwurf 17.11.2026): ohne Reiterzeile des Rahmens; Start setzt sie selbst, alle anderen Ansichten zeigen sie.
     if (!(r.view === 'home' && !r.focus)) fpTabsMode(r.view === 'company');
-    if (r.view === 'company') company(r); else if (r.view === 'method') method(); else if (r.view === 'ranking') rankingView(r.id); else if (r.view === 'industry') industryView(r.id); else home(r.focus, r);
+    if (r.view === 'company') company(r); else if (r.view === 'bench') benchView(r); else if (r.view === 'method') method(); else if (r.view === 'ranking') rankingView(r.id); else if (r.view === 'industry') industryView(r.id); else home(r.focus, r);
     if (r.focus === 'suche') { var q = document.getElementById('fu-q'); if (q) q.focus({ preventScroll: true }); }
     if (global.VUNavigation) global.VUNavigation.dock({});
   }
