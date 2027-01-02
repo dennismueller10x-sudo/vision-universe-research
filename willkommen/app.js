@@ -20,7 +20,7 @@
       sub: [['Themen', '/discover/#/welten'], ['Strategien', '/discover/#/strategien'], ['Märkte', '/discover/#/maerkte'], ['Watchlist', '/discover/#/watchlist']] },
     screener: { name: 'Screener', href: '/screener/', frage: 'Welche Aktien erfüllen meine Bedingungen?', text: 'Du legst fest, was dir wichtig ist, zum Beispiel wachsender Umsatz. Die App zeigt alle Firmen, die das erfüllen.', kurz: 'Aktien nach deinen eigenen Regeln finden.', video: 'screener',
       sub: [['Neuer Filter', '/screener/?view=build'], ['Treffer', '/screener/?view=results'], ['Gespeichert', '/screener/?view=saved'], ['Watchlist', '/screener/?view=watchlist']] },
-    reports: { name: 'Reports', href: '/reports/', frage: 'Wie sieht meine Liste als Report aus?', text: 'Aus deinen Bedingungen wird ein fertiges Heft mit Erklärungen, als PDF zum Lesen und Speichern.', kurz: 'Deine Liste als fertiges PDF-Heft.', video: null,
+    reports: { name: 'Reports', href: '/reports/', frage: 'Wie sieht meine Liste als Report aus?', text: 'Aus deinen Bedingungen wird ein fertiges Heft mit Erklärungen, als PDF zum Lesen und Speichern.', kurz: 'Deine Liste als fertiges PDF-Heft.', video: 'reports',
       sub: [['Report bauen', '/reports/#/b/eyJ3byI6ImFsbCIsIkwiOnt9LCJidyI6bnVsbCwibiI6MjUsInQiOiIifQ']] },
     reels: { name: 'Reels', href: '/reels/', frage: 'Wie verdient die Firma ihr Geld?', text: 'Eine Firma in rund zwei Minuten: was sie macht, womit sie verdient und wie die Zahlen aussehen.', kurz: 'Eine Firma in zwei Minuten verstehen.', video: 'reels',
       sub: [['Musterbeispiele', '/reels/#beispiele'], ['Reel suchen', '/reels/#suche']] },

@@ -44,6 +44,7 @@
       wege: [['Report bauen', 1, 'Setze einen Satz zusammen: welche Aktien, welche Bedingungen, wie viele Plätze.', REPORT, 'Report\nbauen'],
         ['Themen', 2, 'Schon fertig: ein Report zu jedem Thema, von KI bis Kernenergie.', '/reports/#/themen'],
         ['Meine Reports', 4, 'Gemerkte Reports liegen hier. Gerechnet wird jedes Mal neu.', '/reports/#/meine', 'Meine\nReports']],
+      video: ['Über 100 fertige Reports', 37, 'reports-v1'],
       fragen: [['Was ist ein Report?', 'Ein kleines Heft über eine Liste von Aktien. Vorn die Rangliste, dahinter Profile der Firmen, dazu kurze Erklärungen.'], ['Kann ich das PDF behalten?', 'Ja. Du liest es im Vollbild oder speicherst es auf deinem Handy.'], ['Wer wählt die Aktien aus?', 'Du, mit deinen Bedingungen. Die App rechnet nur aus, welche Aktien sie erfüllen.']],
       zahlen: { titel: 'Daraus baust du deinen Report', werte: [['33', 'Bedingungen'], ['54', 'Themen'], ['3', 'Stärken je Bedingung']] },
       gruen: ['Dein eigener Report', 'Aus einem Satz wird ein ganzes Heft.', REPORT],
