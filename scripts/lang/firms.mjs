@@ -21,8 +21,14 @@ export function texts(t) {
   return [...out];
 }
 const common = read(COMMON), base = L.translator(); base.add(common.texts);
+/* Wortschatz aller Wörterbücher: Wörter, die nur in deutschen Schlüsseln stehen. So fallen auch halb übersetzte Texte auf. */
+const WORD = /\p{L}{3,}/gu, de = new Set(), en = new Set();
+const learn = (d) => { for (const k in d) { (k.match(WORD) || []).forEach((w) => de.add(w)); (d[k].match(WORD) || []).forEach((w) => en.add(w)); } };
+const dir = (d) => fs.readdirSync(ROOT + d).filter((f) => /\.js(on)?$/.test(f));
+learn(common.texts); dir("assets/lang/en").forEach((f) => learn(read(ROOT + "assets/lang/en/" + f).texts)); dir("aktie/en").forEach((f) => learn(json(`${ROOT}aktie/en/${f}`).texts));
+const german = (s) => (s.match(WORD) || []).some((w) => de.has(w) && !en.has(w));
 /* Nur was ein Muster oder Name nicht schon abdeckt. */
-const open = (t) => { const have = (json(enFile(t)) || { texts: {} }).texts; return texts(t).filter((s) => !(s in have) && !(s.replace(/\*/g, "") in have) && base.say(s) == null || (!(s in have) && /\*/.test(s) && !(s.replace(/\*/g, "") in have))); };
+const open = (t) => { const have = (json(enFile(t)) || { texts: {} }).texts; return texts(t).filter((s) => { if (s in have || s.replace(/\*/g, "") in have) return false; const r = base.say(s); return r == null || german(r) || /\*/.test(s); }); };
 const nums = (s) => new Set((s.match(/\d+/g) || []).map(Number));
 export function check(de, en) {
   if (!en || !en.trim()) return "leer";
@@ -47,7 +53,7 @@ if (cmd === "open") {
     for (const [i, s] of lines) {
       const e = en.get(t) && en.get(t).get(i), p = check(s, e || "");
       if (p) { bad++; console.log(`${t} ${i}: ${p} | ${s} -> ${e || ""}`); continue; }
-      ok++; if (e === s) continue;
+      ok++;
       if (/\*/.test(s)) { const y = e.split("*"); s.split("*").forEach((q, k) => { if (q.trim().replace(/[.!?]/g, "")) add[q.trim()] = y[k].trim(); }); }
       add[s.replace(/\*/g, "")] = e.replace(/\*/g, "");
     }

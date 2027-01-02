@@ -43,7 +43,7 @@
     return s.replace(/\u0002([\uE000-\uF8FF])/g, function (m, c) { return keep[c.charCodeAt(0) - 0xE000]; });
   }
   function norm(s) { return String(s).replace(/\u00AD/g, "").replace(/[\s\u00A0\u202F]+/g, " ").trim(); }
-  var GERMAN = /[äöüß]|(^|[^\p{L}])(der|die|das|den|dem|des|diese|dieser|dieses|und|oder|ist|sind|war|nicht|kein|keine|ein|eine|einer|einem|einen|mit|von|vom|für|bei|beim|im|am|auf|aus|seit|zum|zur|als|nach|über|unter|bis|je|pro|Jahr|Jahre|Monat|Monate|Monaten|Umsatz|Gewinn|Kurs|Stand|heute|sehr|wie|was|wer|sich)(?![\p{L}])/iu;
+  var GERMAN = /[äöüß]|(^|[^\p{L}])(der|die|das|den|dem|des|diese|dieser|dieses|und|oder|ist|sind|war|nicht|kein|keine|ein|eine|einer|einem|einen|mit|von|vom|für|bei|beim|im|am|auf|aus|seit|zum|zur|als|nach|über|unter|bis|je|pro|Jahr|Jahre|Monat|Monate|Monaten|Umsatz|Gewinn|Kurs|Stand|heute|sehr|wie|was|wer|sich)(?![\p{L}]|\.\p{L}{1,2}(?![\p{L}]))/iu;
 
   /** Übersetzer aus einem oder mehreren Wörterbüchern. say(text) liefert Englisch oder null, wenn etwas fehlt. */
   function translator() {
@@ -119,7 +119,7 @@
   /* Erster Teil der Adresse -> Wörterbuch des Moduls. Ohne Eintrag: Inhalt nur auf Deutsch, das Menü wechselt trotzdem. */
   var MODULE = { "": "home", "index.html": "home", discover: "discover", quant: "quant", technical: "technical", elliott: "elliott", screener: "screener", supertrader: "supertrader", fundamental: "fundamental", hedgefonds: "hedgefonds", portfolios: "portfolios", markt: "markt", reels: "reels", ask: "ask", analysten: "analysten", reports: "reports", academy: "academy", "mein-dashboard": "konto", willkommen: "konto", konto: "konto", preise: "konto", aktie: null, "offline.html": null, "404.html": null };
   var GERMAN_ONLY = /^\/(?:konto\/(?:admin|abo|kuendigen)|reports\/xpeng|discover\/konzept)(?:\/|$)/;
-  var HIDE = ['a[href^="/insights/"]', 'a[href^="/news/"]', 'a[href^="/magazin/"]', 'a[href^="/vorsorge/"]', '.ak .k-sh:has(> a[href="/insights/"])', '.ak .k-sh:has(> a[href="/insights/"]) + .k-rail'];
+  var HIDE = ['a[href^="/insights/"]', 'a[href^="/news/"]', 'a[href^="/magazin/"]', 'a[href^="/vorsorge/"]', '.bs-vi', '.ak .k-sh:has(> a[href="/insights/"])', '.ak .k-sh:has(> a[href="/insights/"]) + .k-rail'];
   var place = root.location.pathname.split("/")[1], german = !(place in MODULE) || GERMAN_ONLY.test(root.location.pathname);
   var html = document.documentElement, T = translator(), ready = false, roots = [], watch = null;
   var texts = new WeakMap(), attrs = new WeakMap(), ATTR = ["aria-label", "title", "placeholder", "alt"];
@@ -131,13 +131,14 @@
     var p = node.parentNode, v = node.nodeValue, old = texts.get(node);
     if (!v || !/\S/.test(v) || (p && /^(SCRIPT|STYLE|TEXTAREA|NOSCRIPT)$/i.test(p.nodeName)) || (old && old.en === v)) return;
     if (p && p.closest && p.closest("body [lang=en],blockquote,[translate=no]")) return; // Originalzitate bleiben, wie sie sind
-    var r = T.say(v);
+    var r = own(node, v) || T.say(v);
     if (r == null) return;
     r = /^\s*/.exec(v)[0] + r + /\s*$/.exec(v)[0];
     if (r !== v && p && p.nodeName === "OPTION" && !p.hasAttribute("value")) p.setAttribute("value", norm(v)); // der Wert bleibt deutsch
     if (r !== v) { texts.set(node, { de: v, en: r }); node.nodeValue = r; }
   }
   function attr(el, a) {
+    if (el.closest("body [translate=no]")) return;
     var v = el.getAttribute(a), all = attrs.get(el) || {};
     if (!v || (all[a] && all[a].en === v) || (a === "aria-label" && el.classList.contains("lang"))) return;
     var r = T.say(v);
@@ -148,10 +149,10 @@
     if (node.nodeType === 1) onEl(node);
     for (var c = node.firstChild; c; c = c.nextSibling) each(c, onText, onEl);
   }
-  function put(node) { each(node, text, function (el) { ATTR.forEach(function (a) { if (el.hasAttribute(a)) attr(el, a); }); }); }
+  function put(node) { each(node, text, function (el) { ATTR.forEach(function (a) { if (el.hasAttribute(a)) attr(el, a); }); if (el.nodeName === "IMG") shot(el); }); }
   function back(node) {
     each(node, function (t) { var o = texts.get(t); if (o && t.nodeValue === o.en) t.nodeValue = o.de; texts.delete(t); }, function (el) {
-      var o = attrs.get(el); if (o) Object.keys(o).forEach(function (a) { if (el.getAttribute(a) === o[a].en) el.setAttribute(a, o[a].de); }); attrs.delete(el);
+      var o = attrs.get(el); if (o) Object.keys(o).forEach(function (a) { if (el.getAttribute(a) === o[a].en) el.setAttribute(a, o[a].de); }); attrs.delete(el); if (el.nodeName === "IMG" && el.hasAttribute("data-vu-de")) { el.setAttribute("src", el.getAttribute("data-vu-de")); el.removeAttribute("data-vu-de"); }
     });
   }
   function observe(node) { watch.observe(node, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTR }); }
@@ -160,6 +161,14 @@
       list.forEach(function (m) { if (m.type === "attributes") attr(m.target, m.attributeName); else if (m.type === "characterData") text(m.target); else m.addedNodes.forEach(put); });
     });
     all().forEach(function (r) { observe(r); put(r); });
+  }
+  /* Bildschirmfotos der App gibt es auch mit englischer Oberfläche (scripts/lang/bilder.mjs); fehlt eines, bleibt das deutsche. */
+  function shot(img) {
+    var m = /^\/assets\/(einstieg|bereich)\/([a-z0-9-]+\.webp)$/.exec(img.getAttribute("src") || "");
+    if (!m || /^(?:erde|vorsorge|insights)/.test(m[2]) || img.hasAttribute("data-vu-de")) return;
+    img.setAttribute("data-vu-de", m[0]);
+    img.addEventListener("error", function () { if (/\/assets\/en\//.test(img.getAttribute("src"))) img.setAttribute("src", m[0]); });
+    img.setAttribute("src", "/assets/en/" + m[1] + "/" + m[2].replace(/^plan/, "fundamental"));
   }
   /* Nur-deutsche Seiten: Menü englisch, Inhalt unverändert. */
   function all() { return german ? roots : [html].concat(roots); }
@@ -197,11 +206,22 @@
   }
 
   /* Firmentexte: Liste der übersetzten Kürzel im Wörterbuch; die Inhaltsdateien einer Aktie warten auf ihre Übersetzung. */
-  var packs = {};
+  var packs = {}, seen = Object.create(null), twice = Object.create(null);
+  /* Auf /reels/ liegen mehrere Firmen auf einer Seite: dasselbe deutsche Wort kann je Firma anders übersetzt sein. Dann entscheidet der Satz daneben. */
+  function learn(d) { Object.keys(d).forEach(function (k) { if (k in seen && seen[k][k] !== d[k]) (twice[k] = twice[k] || [seen[k]]).push(d); else seen[k] = d; }); }
+  function own(node, v) {
+    var k = norm(v), list = twice[k], el = node.parentNode;
+    if (!list) return null;
+    for (var up = 0; el && up < 4; up++, el = el.parentNode) {
+      var near = []; each(el, function (t) { var o = texts.get(t); if (t !== node) near.push(norm(o ? o.de : t.nodeValue)); }, function () {});
+      for (var i = 0; i < list.length; i++) if (near.some(function (n) { return n.length > 3 && n in list[i] && !(n in twice); })) return list[i][k];
+    }
+    return null;
+  }
   function pack(t) {
     var list = root.VULangData && root.VULangData.firms || [];
     if (list.indexOf(t) < 0) return Promise.resolve();
-    return packs[t] || (packs[t] = plain.call(root, "/aktie/en/" + encodeURIComponent(t) + ".json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { if (d && d.texts) { T.add(d.texts); if (watch) all().forEach(put); } }).catch(function () { delete packs[t]; }));
+    return packs[t] || (packs[t] = plain.call(root, "/aktie/en/" + encodeURIComponent(t) + ".json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { if (d && d.texts) { learn(d.texts); T.add(d.texts); if (watch) all().forEach(put); } }).catch(function () { delete packs[t]; }));
   }
   var plain = root.fetch;
   if (plain) root.fetch = function (u) {
@@ -238,6 +258,7 @@
   api.get = function () { return lang; };
   api.set = set;
   /* Suche auf Englisch: also(text) hängt die Übersetzung an, damit beide Sprachen treffen; ask(text) macht aus einem englischen Suchsatz einen deutschen. */
+  api.say = function (s) { return lang === "en" && ready ? T.say(s) : null; };
   api.also = function (s) { var r = lang === "en" && ready ? T.say(s) : null; return r && r !== s ? s + " " + r : s; };
   api.ask = function (s) {
     if (lang !== "en") return s;

@@ -1,5 +1,5 @@
 /* Wörterbuch Deutsch -> Englisch, Modul konto (assets/vu-lang.js). */
-(globalThis.VULangMore=globalThis.VULangMore||[]).push({"hide":[".wk-apps li:has(> a[href=\"/news/\"])"],
+(globalThis.VULangMore=globalThis.VULangMore||[]).push({"hide":[".wk-apps li:has(> a[href=\"/news/\"])","#newsletter-field","#ka-newsletter","[data-story]","[data-film]","section[aria-labelledby=\"wk-hl-title\"]","section[aria-labelledby=\"wk-g-vorsorgen\"]",".wk-slide:has(a[href$=\"/#/vorsorge\"])","li:has(> a[href$=\"/#/vorsorge\"])","li:has(> a[href$=\"/#/insights\"])","#wk-dots > button:nth-child(7)"],
 "texts":{
 "Konten sind für Vision Universe noch nicht freigeschaltet.":"Accounts aren't available for Vision Universe yet.",
 "Bitte melde dich an.":"Please sign in.",
@@ -661,7 +661,7 @@
 "Das kann die App":"What the app can do",
 "Willkommen · Vision Universe®":"Welcome · Vision Universe®",
 "Mach mehr aus deinem Vermögen.":"Do more with your money.",
-"Bau es mit System auf: Firmen verstehen, eigene Regeln prüfen, Sparplan durchrechnen. Alles in einer App.":"Build it systematically: understand companies, check your own rules, run the numbers on your savings plan. All in one app.",
+"Bau es mit System auf: Firmen verstehen, eigene Regeln prüfen, Sparplan durchrechnen. Alles in einer App.":"Build it systematically: understand companies, check your own rules, compare methods. All in one app.",
 "Willkommen bei Vision Universe":"Welcome to Vision Universe",
 "Deine Aktien":"Your stocks",
 "In 30 Sekunden erklärt":"Explained in 30 seconds",
