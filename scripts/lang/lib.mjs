@@ -10,7 +10,7 @@ export function read(file) {
   return g.VULangData || g.VULangMore[0];
 }
 export function writeCommon(d) { fs.writeFileSync(COMMON, `/* Gemeinsames Wörterbuch Deutsch -> Englisch (assets/vu-lang.js). firms: Aktien mit übersetzten Firmentexten (aktie/en/). */\nglobalThis.VULangData={"firms":${JSON.stringify(d.firms)},\n"texts":${lines(d.texts)}};\n`); }
-export function writeModule(m, d) { fs.mkdirSync(ROOT + "assets/lang/en", { recursive: true }); fs.writeFileSync(moduleFile(m), `/* Wörterbuch Deutsch -> Englisch, Modul ${m} (assets/vu-lang.js). */\n(globalThis.VULangMore=globalThis.VULangMore||[]).push({"hide":${JSON.stringify(d.hide || [])},\n"texts":${lines(d.texts)}});\n`); }
+export function writeModule(m, d) { fs.mkdirSync(ROOT + "assets/lang/en", { recursive: true }); fs.writeFileSync(moduleFile(m), `/* Wörterbuch Deutsch -> Englisch, Modul ${m} (assets/vu-lang.js). */\n(globalThis.VULangMore=globalThis.VULangMore||[]).push({"hide":${JSON.stringify(d.hide || [])},\n${d.ask ? `"ask":[\n${d.ask.map((r) => JSON.stringify(r)).join(",\n")}\n],\n` : ""}"texts":${lines(d.texts)}});\n`); }
 /** Fehler eines Eintrags oder null. */
 export function problem(de, en) {
   if (typeof en !== "string" || !en.trim()) return "leer";

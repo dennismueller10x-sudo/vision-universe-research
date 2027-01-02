@@ -237,6 +237,13 @@
   }
   api.get = function () { return lang; };
   api.set = set;
+  /* Suche auf Englisch: also(text) hängt die Übersetzung an, damit beide Sprachen treffen; ask(text) macht aus einem englischen Suchsatz einen deutschen. */
+  api.also = function (s) { var r = lang === "en" && ready ? T.say(s) : null; return r && r !== s ? s + " " + r : s; };
+  api.ask = function (s) {
+    if (lang !== "en") return s;
+    (root.VULangMore || []).forEach(function (m) { (m.ask || []).forEach(function (r) { s = s.replace(new RegExp("(^|[^\\p{L}\\d])(?:" + r[0] + ")(?![\\p{L}\\d])", "giu"), function () { var a = arguments; return a[1] + r[1].replace(/\$(\d)/g, function (x, i) { return a[+i + 1] || ""; }); }); }); });
+    return s;
+  };
   api.missing = function (all) { return T.missing(all); }; // all: auch Texte, die Namen sein können
   api._go = apply;
   if (lang === "en" && document.readyState === "loading") {

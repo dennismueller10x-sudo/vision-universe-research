@@ -64,3 +64,17 @@ test("LANG-7 Auf Deutsch lädt nichts davon: nur die Navigation kennt den Übers
   assert.match(nav, /if \(lang === 'en' && document\.readyState === 'loading'/);
   assert.doesNotMatch(fs.readFileSync(ROOT + "aktie/index.html", "utf8") + fs.readFileSync(ROOT + "discover/index.html", "utf8"), /vu-lang\.js|lang\/en/);
 });
+
+test("LANG-8 Die Wortsuche in Technical versteht die englischen Beispielsätze", () => {
+  const QT = createRequire(import.meta.url)("../../quant/engines/technical/query-text.js");
+  const g = {}; new Function("globalThis", fs.readFileSync(`${ROOT}assets/lang/en/technical.js`, "utf8"))(g);
+  const rules = g.VULangMore[0].ask;
+  // gleiche Ersetzung wie VULang.ask in assets/vu-lang.js
+  const ask = (s) => rules.reduce((t, r) => t.replace(new RegExp("(^|[^\\p{L}\\d])(?:" + r[0] + ")(?![\\p{L}\\d])", "giu"), (...a) => a[1] + r[1].replace(/\$(\d)/g, (x, i) => a[+i + 1] || "")), s);
+  const both = [["Dreieck über der 200-Tage-Linie mit steigendem Volumen", "Triangle above the 200-day average with rising volume"],
+    ["Bestätigter Ausbruch mit Volumenspitze und RSI unter 75", "Confirmed breakout with volume spike and RSI below 75"],
+    ["Doppelboden oder Keil über der 50-Tage-Linie", "Double bottom or wedge above the 50-day average"],
+    ["Golden Cross in den letzten 10 Tagen", "Golden cross in the last 10 days"]];
+  for (const [de, en] of both) { const p = QT.parse(ask(en)); assert.ok(p.ok, en); assert.equal(p.canonical, QT.parse(de).canonical, en); }
+  assert.equal(ask("aboveSma200 und rsi14 < 40"), "aboveSma200 und rsi14 < 40");
+});

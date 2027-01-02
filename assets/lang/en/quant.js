@@ -5970,5 +5970,10 @@
 "2. Fünftel":"2nd fifth",
 "3. Fünftel":"3rd fifth",
 "4. Fünftel":"4th fifth",
-"Kurse und Scores aller Aktien":"Prices and scores of all stocks"
+"Kurse und Scores aller Aktien":"Prices and scores of all stocks",
+"gerechnet":"calculated",
+"wartet":"waiting",
+"nicht gerechnet – Rekonstruktion ist kein Beleg auf späteren Testfenstern":"not calculated – a reconstruction is not evidence on later test windows",
+"✓ hat sich bewährt (besser als der Vergleich) · ◐ nur in bestimmten Marktlagen · ◇ eingeschränkt geprüft (nur heutige Überlebende) · ✗ hat versagt (nicht besser als der Vergleich) · ● gerechnet, noch ohne Einordnung · ◌ Daten fehlen · ○ nicht gerechnet · · passt methodisch nicht":"✓ held up (better than the comparison) · ◐ only in certain market conditions · ◇ checked with limits (only today's survivors) · ✗ failed (not better than the comparison) · ● calculated, not yet classified · ◌ data missing · ○ not calculated · · doesn't fit the method",
+"Arten und Methoden":"Types and methods"
 }});

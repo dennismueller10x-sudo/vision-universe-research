@@ -3,6 +3,8 @@
  * ist der des Unternehmens-Reels (aktie/reel.js); er lädt erst beim Start der Story. */
 (function (global) {
   'use strict';
+  /* Auf Englisch trifft die Suche auch die Übersetzung (assets/vu-lang.js). */
+  function beide(s) { var L = window.VULang; return L && L.also ? L.also(s) : s; }
   var B = global.VUFundamental.Bench, C = global.VUFundamental.Catalog, UI = global.VUUI, DEFS = B.DEFS, esc = B.esc, DAY = B.DAY;
   var KEY = 'vu-baukasten-v1', MAX_SAVED = 24, LAST = null;
   var PATHS = { x: 'M6 6l12 12M18 6 6 18', plus: 'M12 5v14M5 12h14', up: 'M12 19V5M6 11l6-6 6 6', share: 'M12 15V4M8 8l4-4 4 4M5 13v7h14v-7', play: 'M7 4v16l13-8z' };
@@ -210,7 +212,7 @@
       var input = H.el('input', { class: 'fu-input fu-input-sm', type: 'search', placeholder: 'Kennzahl suchen, z. B. Cashflow', 'aria-label': 'Kennzahl suchen', autocomplete: 'off' }), list = H.el('div', { class: 'bk-pick' }), d;
       var cats = [{ id: '', label: 'Häufig' }].concat(C.CATS), FIRST = ['revenue', 'net_income', 'free_cash_flow', 'pe', 'operating_margin', 'price', 'market_cap'];
       function fill() {
-        var q = input.value.trim().toLowerCase(), free = Object.keys(DEFS).filter(function (m) { return !S.p.some(function (p) { return p.m === m; }) && (!q || (DEFS[m].l + ' ' + DEFS[m].desc + ' ' + m).toLowerCase().indexOf(q) >= 0); });
+        var q = input.value.trim().toLowerCase(), free = Object.keys(DEFS).filter(function (m) { return !S.p.some(function (p) { return p.m === m; }) && (!q || (beide(DEFS[m].l) + ' ' + beide(DEFS[m].desc) + ' ' + m).toLowerCase().indexOf(q) >= 0); });
         list.innerHTML = cats.map(function (c) { var ms = c.id ? free.filter(function (m) { return DEFS[m].cat === c.id && (q || FIRST.indexOf(m) < 0); }) : q ? [] : FIRST.filter(function (m) { return free.indexOf(m) >= 0; }); return ms.length ? '<h3>' + esc(c.label) + '</h3>' + ms.map(function (m) { var n = S.f.filter(function (f) { return M.pts(f[0], m).length; }).length; return '<button type="button" data-m="' + m + '"' + (n ? '' : ' disabled') + '><b>' + esc(DEFS[m].l) + '</b><small>' + (n ? esc(DEFS[m].desc) : 'keine Werte für diese Auswahl') + (n && n < S.f.length ? ' · für ' + n + ' von ' + S.f.length + ' Aktien' : '') + '</small></button>'; }).join('') : ''; }).join('') || '<p class="bk-note">Keine Kennzahl gefunden.</p>';
       }
       input.addEventListener('input', fill); list.addEventListener('click', function (e) { var b = e.target.closest('[data-m]'); if (!b) return; d.shut(); S.p.push(B.metric(b.dataset.m)); paint(); });

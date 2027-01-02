@@ -3061,5 +3061,11 @@
 "Trend-Vorlage, Punkte {x} bis {x}":"Trend template, points {x} to {x}",
 "Chart-Kandidat":"Chart candidate",
 "Stand im Ablauf: Chart-Kandidat.":"Status in the sequence: chart candidate.",
-"TraderFox entwickelt NEO-DARVAS-SCREENING mit Marktampel und 20-Jahre-Backtest":"TraderFox develops NEO-DARVAS-SCREENING with market light and 20-year backtest"
+"TraderFox entwickelt NEO-DARVAS-SCREENING mit Marktampel und 20-Jahre-Backtest":"TraderFox develops NEO-DARVAS-SCREENING with market light and 20-year backtest",
+"{x} von {x} Methoden erkennen {x}: {x} · {x} und {x} · {x} (Regel erfüllt laut Methode).":"{x} of {x} methods detect {x}: {x} · {x} and {x} · {x} (rule met per the method).",
+"{x} von {x} Methoden erkennen {x}: {x} · {x}, {x} · {x} und {x} weitere (Regel erfüllt laut Methode).":"{x} of {x} methods detect {x}: {x} · {x}, {x} · {x} and {x} more (rule met per the method).",
+"{x} von {x} Methoden erkennen {x}: {x} · {x} und {x} (Regel erfüllt laut Methode).":"{x} of {x} methods detect {x}: {x} · {x} and {x} (rule met per the method).",
+"{x} von {x} Methoden erkennen {x}: {x} und {x} · {x} (Regel erfüllt laut Methode).":"{x} of {x} methods detect {x}: {x} and {x} · {x} (rule met per the method).",
+"{x} von {x} Methoden erkennen {x}: {x}, {x} · {x} und {x} weitere (Regel erfüllt laut Methode).":"{x} of {x} methods detect {x}: {x}, {x} · {x} and {x} more (rule met per the method).",
+"{x} von {x} Methoden erkennen {x}: {x} · {x}, {x} und {x} weitere (Regel erfüllt laut Methode).":"{x} of {x} methods detect {x}: {x} · {x}, {x} and {x} more (rule met per the method)."
 }});
