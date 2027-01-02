@@ -89,11 +89,11 @@ test('EN-7 · Zahlen: englische Schreibweise, nie gerundet', () => {
 test('EN-8 · App-Bilder: englisches Bild ersetzt das deutsche samt Höhe, sobald es da ist', async () => {
   assert.equal(jpegHoehe(await readFile(resolve(root, 'web/img/app/apple.jpg'))), 1833);
   // Platzhalter: ein anderes Bild mit anderer Höhe als „englisches“ Quant-Bild
-  const ziel = resolve(out, 'web/img/app/en/quant.jpg'), vorher = await lies('en/produkte/quant/index.html');
+  const ziel = resolve(out, 'web/img/app/en/quant.jpg'), vorher = await lies('en/produkte/quant/index.html'), echt = await readFile(ziel).catch(() => null);
   await mkdir(resolve(ziel, '..'), {recursive: true}); await writeFile(ziel, await readFile(resolve(root, 'web/img/app/apple.jpg')));
   await baueEnglisch(out);
   const html = await lies('en/produkte/quant/index.html'), start = await lies('en/index.html');
   assert.match(html, /src="\/web\/img\/app\/en\/quant\.jpg"/); assert.match(start, /src="\/web\/img\/app\/en\/quant\.jpg"[^>]*--H:1833/); assert.match(start, /data-apph='[^']*"quant":1833/);
   assert.doesNotMatch(await lies('produkte/quant/index.html'), /img\/app\/en\//);
-  await rm(ziel); await baueEnglisch(out); assert.equal(await lies('en/produkte/quant/index.html'), vorher);
+  echt ? await writeFile(ziel, echt) : await rm(ziel); await baueEnglisch(out); assert.equal(await lies('en/produkte/quant/index.html'), vorher);
 });
