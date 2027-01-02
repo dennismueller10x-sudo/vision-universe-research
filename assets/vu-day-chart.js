@@ -54,12 +54,13 @@
   /* ------------------------------------------------------------ Zeichnung (ohne DOM) */
 
   /**
-   * SVG-Markup des 1T. model: {st (DayView.state), points [[ms,v]], base, live, currency}; opt: {width, height}.
+   * SVG-Markup des 1T. model: {st (DayView.state), points [[ms,v]], base, live, currency}; opt: {width, height, stage}.
+   * stage (Bühne der Aktienseite): volle Breite, Fläche unter der Linie, keine Werte rechts (sie stehen im Kopf).
    * @returns {{svg:string, geometry:object}}
    */
   function svg(model, opt) {
     var D = dv(), o = opt || {}, st = model.st, W = Math.max(260, Math.round(o.width || 640)), H = o.height || HEIGHT;
-    var padT = 12, padB = 22, padL = 2, padR = 62, pw = W - padL - padR, ph = H - padT - padB;
+    var padT = 12, padB = 22, padL = o.stage ? 0 : 2, padR = o.stage ? 12 : 62, pw = W - padL - padR, ph = H - padT - padB;
     var pts = (model.points || []).filter(function (p) { return isNum(p[0]) && isNum(p[1]); });
     var vals = pts.map(function (p) { return p[1]; }).concat(isNum(model.base) ? [model.base] : []);
     var lo = vals.length ? Math.min.apply(null, vals) : 0, hi = vals.length ? Math.max.apply(null, vals) : 1;
@@ -83,6 +84,7 @@
     var last = pts[pts.length - 1], lx = null, ly = null;
     if (pts.length) {
       var d = pts.map(function (p, i) { return (i ? "L" : "M") + X(p[0]).toFixed(1) + " " + Y(p[1]).toFixed(1); }).join(" ");
+      if (pts.length > 1 && o.stage) out.push('<defs><linearGradient id="vu-day-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0"/><stop offset="1"/></linearGradient></defs><path class="vu-day-area" fill="url(#vu-day-fill)" d="' + d + " L" + X(last[0]).toFixed(1) + " " + (H - padB) + " L" + X(pts[0][0]).toFixed(1) + " " + (H - padB) + 'Z"/>');
       if (pts.length > 1) out.push('<path class="vu-day-line" d="' + d + '"/>');
       lx = X(last[0]); ly = Y(last[1]);
       out.push('<g class="vu-day-dot' + (model.live ? " is-live" : "") + '" transform="translate(' + lx.toFixed(1) + " " + ly.toFixed(1) + ')">' +
@@ -91,14 +93,14 @@
     }
     /* Werte rechts: der aktuelle zuerst, der Vortagsschluss weicht nur, wenn er näher als 14 px läge. */
     var used = [];
-    labels.forEach(function (l) {
+    if (!o.stage) labels.forEach(function (l) {
       var y = l.y;
       if (used.some(function (u) { return Math.abs(u - y) < 14; })) y = used[0] + (y >= used[0] ? 14 : -14);
       y = Math.max(padT + 4, Math.min(H - padB - 2, y)); used.push(y);
       out.push('<text class="' + l.cls + '" x="' + (W - padR + 8) + '" y="' + (y + 4).toFixed(1) + '">' + esc(l.text) + "</text>");
     });
     D.axisTicks(st).forEach(function (t, i, all) {
-      var x = padL + t.at * pw, anchor = i === 0 ? "start" : i === all.length - 1 ? "end" : "middle";
+      var x = o.stage ? Math.max(18, Math.min(W - 18, t.at * pw)) : padL + t.at * pw, anchor = i === 0 ? "start" : i === all.length - 1 ? "end" : "middle";
       out.push('<text class="vu-day-tick" x="' + x.toFixed(1) + '" y="' + (H - 5) + '" text-anchor="' + anchor + '">' + t.label + "</text>");
     });
     out.push("</svg>");
@@ -335,12 +337,13 @@
       model = F.model();
       if (!model) return;
       model.currency = o.currency;
-      var r = svg(model, { width: width(), height: o.height || HEIGHT });
+      var r = svg(model, { width: width(), height: o.height || HEIGHT, stage: o.stage });
       geo = r.geometry;
       box.innerHTML = r.svg; box.appendChild(tip);
       box.setAttribute("data-live", model.live ? "true" : "false");
       box.setAttribute("data-day", model.st.day);
       box.setAttribute("data-points", String(model.points.length));
+      if (model.points.length) box.setAttribute("data-last", String(model.points[model.points.length - 1][1]));
       if (o.onUpdate) o.onUpdate(model);
     }
     F.charts++;
@@ -351,11 +354,13 @@
       var s = box.querySelector("svg"), rect = s.getBoundingClientRect(), cx = ((e.touches ? e.touches[0].clientX : e.clientX) - rect.left) * geo.w / rect.width;
       var best = model.points[0];
       model.points.forEach(function (p) { if (Math.abs(geo.x(p[0]) - cx) < Math.abs(geo.x(best[0]) - cx)) best = p; });
+      if (o.onScrub) { o.onScrub({ x: geo.x(best[0]), y: geo.y(best[1]), v: best[1], label: dv().berlinHm(best[0]) + " Uhr" }, geo, model); return; }
       tip.hidden = false; tip.textContent = money(best[1], o.currency) + " · " + dv().berlinHm(best[0]) + " Uhr";
       tip.style.left = Math.min(rect.width - 50, Math.max(50, geo.x(best[0]) * rect.width / geo.w)) + "px";
     }
-    function leave() { tip.hidden = true; }
+    function leave() { tip.hidden = true; if (o.onScrub && geo && model) o.onScrub(null, geo, model); }
     box.addEventListener("pointermove", scrub); box.addEventListener("pointerdown", scrub); box.addEventListener("pointerleave", leave);
+    if (o.onScrub) { box.addEventListener("pointerup", function (e) { if (e.pointerType !== "mouse") leave(); }); box.addEventListener("pointercancel", leave); }
     var ro = root.ResizeObserver ? new root.ResizeObserver(function () { if (geo && Math.abs(width() - geo.w) > 4) draw(); }) : null;
     if (ro) ro.observe(box);
     function dispose() { if (!alive) return; alive = false; F.charts--; unsub(); if (ro) ro.disconnect(); }
