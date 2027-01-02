@@ -87,6 +87,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
   const da = dazu ? lies(path.join(out, "index.json")) : null;
   if (dazu) for (const t of da.ticker) if (!ticker.includes(t) && !da.gattungen?.[t]) ticker.push(t);
   const stocks = "discover/data/stocks/US_REAL", zweit = gattungen(ticker, fs.readdirSync(stocks).filter((f) => f.endsWith(".json")).map((f) => lies(path.join(stocks, f)).symbol), lies("quant/data/universe/cik-map.json").byTicker);
+  /* Zweitgattung nicht mehr im Bestand: ihre Kopie faellt mit dem Verzeichniseintrag weg. */
+  if (dazu) for (const t of Object.keys(da.gattungen || {})) if (!zweit[t] && !ticker.includes(t)) fs.rmSync(path.join(out, t + ".json"), { force: true });
   for (const [neu, alt] of Object.entries(zweit)) { fs.writeFileSync(path.join(out, neu + ".json"), JSON.stringify({ ...lies(path.join(out, alt + ".json")), ticker: neu }) + "\n"); ticker.push(neu); }
   fs.writeFileSync(path.join(out, "index.json"), JSON.stringify({ schema: View.SCHEMA, generatedAt: arg("heute", new Date().toISOString().slice(0, 10)) + "T00:00:00Z", count: ticker.length, ticker: ticker.sort(), gattungen: zweit }) + "\n");
   console.log(JSON.stringify({ firmen: ticker.length, punkte, mitBalken, verworfen: gruende }, null, 1));
