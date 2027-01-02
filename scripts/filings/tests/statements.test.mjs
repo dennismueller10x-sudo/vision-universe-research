@@ -89,13 +89,15 @@ test("6-K: ein juengeres Quartal wird am Periodenende im Text erkannt und ersetz
   const { periodeAus, firma } = await import("../stories.mjs");
   assert.equal(periodeAus("three months ended September 30, 2026 and nine months ended 30 September 2026, nine months ended September 30, 2025", "2026-10-28"), "2026-09-30");
   assert.equal(periodeAus("Results for the third quarter of 2026. In Q3 2026 revenue rose.", "2026-10-28"), "2026-09-30");
+  assert.equal(periodeAus("Three months ended Sep 30, 2026 and nine months ended Sept. 30, 2026", "2026-10-28"), "2026-09-30", "abgekürzter Monat");
+  assert.equal(periodeAus("CET1 as of Sep 30, 2026. Assets as of September 30, 2026. Shares as of October 20, 2026, as of October 20, 2026", "2026-10-28"), "2026-09-30");
   assert.equal(periodeAus("in the quarter ended September 30, 2026", "2026-10-28"), null, "eine einzelne Nennung genuegt nicht");
   assert.equal(periodeAus("year ended December 31, 2025, year ended December 31, 2025", "2026-10-28"), null, "zu alt");
   const satz = "Revenue for the three months ended September 30, 2026 increased by 12% to $120 million, primarily due to higher demand from cloud customers in Europe.";
   const html = "<p>Results</p><p>" + satz + "</p><p>The nine months ended September 30, 2026 are shown below.</p><p>" + "Table text. ".repeat(900) + "</p>";
   const sub = { filings: { recent: { form: ["6-K", "20-F"], filingDate: ["2026-10-28", "2026-03-12"], reportDate: ["", "2025-12-31"], accessionNumber: ["0001-26-2", "0001-26-1"], primaryDocument: ["sechs.htm", "jahr.htm"], items: ["", ""] } } };
   const r = await firma({ t: "XX", cik: 1, ds: "2025-12-31" }, async (u) => u.includes("submissions") ? JSON.stringify(sub) : u.includes("sechs.htm") ? html : "<p>leer</p>");
-  assert.equal(r.neuer, "6-K 2026-09-30"); assert.equal(r.stichtag, "2026-09-30"); assert.ok(r.gruende.some((g) => g.s === satz)); assert.equal(r.docs.length, 1);
+  assert.equal(r.neuer, "6-K 2026-09-30"); assert.equal(r.stichtag, "2026-09-30"); assert.ok(r.gruende.some((g) => g.s === satz)); assert.equal(r.docs.length, 1, "Hauptdokument nur einmal");
 });
 
 test("gruende: umgebrochene Druckzeilen werden ein Satz, Ueberschriften bleiben getrennt", async () => {

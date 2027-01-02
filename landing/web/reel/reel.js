@@ -101,8 +101,8 @@
   /* Kurs-Szenen (Owner 24.12.2026, wie im ETF-Reel): Zeitreise, Jahr für Jahr, Sparplan aus Schlusskursen. Höchstens die
      letzten 20 Jahre, damit Betrag und Sparplan greifbar bleiben. Die ETF-Reels (vorsorge/ui/etf-reel.js) nutzen dieselben Szenen. */
   var KURS_JAHRE = 20, MON = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
-  /* „Warum?“ (Owner 23.12.2026): Gründe hinter den jüngsten Zahlen, so wie die Firma sie nennt. Gehört immer zum Datenstand der
-     Datei; ohne neuen Bericht verschwindet die Szene 270 Tage nach dem Periodenende von selbst
+  /* „Warum?“ (Owner 23.12.2026): Gründe hinter den jüngsten Zahlen, so wie die Firma sie nennt. Gehört zum Datenstand der
+     Datei oder zu einem jüngeren Quartal (Auslandsfirmen: Quartale stehen nur im 6-K, die Zahlentabelle hat noch den Jahresbericht); ohne neuen Bericht verschwindet die Szene 270 Tage nach dem Periodenende von selbst
      (neun Monate: Firmen mit Halbjahresberichten legen erst Ende März nach). */
   var WARUM_TAGE = 270;
 
@@ -293,7 +293,7 @@
     }
     if (c.warum !== undefined) {
       var w0 = c.warum || {}, wz = w0.zitat;
-      if (!c.datenstand || w0.periode !== c.datenstand) e.push("warum.periode: muss dem Datenstand entsprechen (" + (c.datenstand || "fehlt") + "); neuer Bericht = neue Gründe");
+      if (!c.datenstand || !/^\d{4}-\d{2}-\d{2}$/.test(w0.periode || "") || w0.periode < c.datenstand || w0.periode > (c.stand || "")) e.push("warum.periode: muss dem Datenstand entsprechen (" + (c.datenstand || "fehlt") + ") oder jünger sein, höchstens bis zum Stand; neuer Bericht = neue Gründe");
       if (!Array.isArray(w0.punkte) || w0.punkte.length < 1 || w0.punkte.length > 3) e.push("warum.punkte: 1 bis 3");
       else w0.punkte.forEach(function (x, i) {
         var p = "warum.punkte[" + i + "]"; icon(x.icon, p + ".icon"); str(x.frage, 48, p + ".frage", 10); str(x.antwort, 150, p + ".antwort", 25); belegIdx(x.beleg, p + ".beleg");

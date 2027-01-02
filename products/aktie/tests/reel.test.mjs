@@ -317,6 +317,11 @@ test("RL-17 Warum?: Gründe gehören zum Datenstand, Zitat mit Sprecher und Datu
   assert.equal(da("2027-06-27"), true); assert.equal(da("2027-06-28"), false, "271 Tage nach dem Periodenende");
   const fehler = (w) => R.validateContent(Object.assign(base(), { warum: { ...gut.warum, ...w } })).join(" | ");
   assert.match(fehler({ periode: "2026-06-30" }), /muss dem Datenstand entsprechen/);
+  assert.match(fehler({ periode: "2026-12-31" }), /höchstens bis zum Stand/);
+  const auslage = Object.assign(base(), { datenstand: "2025-12-31", warum: gut.warum });
+  assert.deepEqual(R.validateContent(auslage), [], "jüngeres Quartal aus dem 6-K ist erlaubt");
+  const { warumAlt } = await import("../producer/reel-queue.mjs"), alt = warumAlt({ heute: "2099-01-01" });
+  assert.ok(alt.length > 1000 && alt.every((r) => r.periode < "2099")); assert.ok(alt[0].marketCap >= alt[1].marketCap);
   assert.match(fehler({ punkte: [] }), /1 bis 3/);
   assert.match(fehler({ punkte: [{ ...punkt, frage: "Die Bruttomarge stieg" }] }), /Warum …/);
   assert.match(fehler({ punkte: [{ ...punkt, beleg: undefined }] }), /Nummer des Belegs/);
