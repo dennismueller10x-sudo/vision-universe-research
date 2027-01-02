@@ -318,6 +318,12 @@
     var t = detail && detail.fundamentals && detail.fundamentals.journey && detail.fundamentals.journey.available && detail.fundamentals.journey.tracks;
     return ((t && t[id]) || []).filter(function (x) { return x && isNum(x.v); });
   }
+  /* Quant Score (vu-quant-score-1.0.0, freigegeben 19.12.2026): US aus factor-evidence-v1/<Schlüssel>.json.gz (weighted), Europa aus
+     europe-quant-v1.json (quantScore). Immer mit Platz; fehlt er, bleibt es bei der Zählung der Stärken (Owner 01.01.2027). */
+  function scoreOf(w) {
+    if (!w || (w.state && w.state !== "AVAILABLE") || !isNum(w.value)) return null;
+    return { value: Math.round(w.value), place: isNum(w.place) && isNum(w.of) ? w.place : null, of: isNum(w.of) ? w.of : null };
+  }
   function profileOf(watch) {
     var q = watch && watch.quant;
     if (!q || q.state !== "AVAILABLE") return null;
@@ -325,6 +331,7 @@
     (q.factors || []).forEach(function (f) { if (PROFILE_KEYS.indexOf(f.id) >= 0) { out[f.id] = f.state === "AVAILABLE" && isNum(f.score) ? Math.round(f.score) : null; if (out[f.id] != null) any = true; } });
     return any ? out : null;
   }
+  function applyScore(q, sc) { if (q && sc) { q.score = sc; q.word = sc.place ? "Platz " + num(sc.place, 0) : sc.value + " von 100"; } return q; }
   /** Je Eigenschaft: trägt sie die Stufe „Stark“ oder „Sehr stark“? (Stufe der Übersicht; ohne Stufe: nein) */
   function strongOf(watch) {
     var q = watch && watch.quant, out = {};
@@ -423,8 +430,9 @@
     var profile = profileOf(w);
     if (profile) {
       var isStrong = strongOf(w), have = PROFILE_KEYS.filter(function (k) { return profile[k] != null; }), strong = have.filter(function (k) { return isStrong[k] === true; }).length;
-      mod.quant = { profile: profile, strongKeys: isStrong, strong: strong, of: have.length, word: strong + " von " + have.length + " stark", href: "/quant/#/aktie/" + enc, moves: movesOf(s.moves, w) };
+      mod.quant = { profile: profile, strongKeys: isStrong, strong: strong, of: have.length, word: strong + " von " + have.length + " stark", score: null, href: "/quant/#/aktie/" + enc, moves: movesOf(s.moves, w) };
       if (w.quant.asOf) out.asOf.quant = w.quant.asOf;
+      applyScore(mod.quant, scoreOf(s.factors && s.factors.weighted));
     }
     /* Leerverkäufe (Angaben Dritter: FINRA, Börsen) */
     out.shortData = shortOf(s.short);
@@ -470,7 +478,7 @@
 
     /* Pillen „In diesen Modulen“: nur, was es für die Aktie gibt. */
     var pills = out.pills = [];
-    if (mod.quant) pills.push({ icon: "quant", text: mod.quant.word, href: mod.quant.href });
+    if (mod.quant) pills.push({ icon: "quant", text: mod.quant.score ? "Score " + mod.quant.score.value : mod.quant.word, href: mod.quant.href });
     if (mod.supertrader && mod.supertrader.count > 0) pills.push({ icon: "supertrader", text: mod.supertrader.word, href: mod.supertrader.href });
     if (mod.technical && mod.technical.high === "NEW_HIGH") pills.push({ icon: "technical", text: "Jahreshoch", href: mod.technical.href });
     else if (mod.technical && mod.technical.high === "NEAR_HIGH") pills.push({ icon: "technical", text: "Nah am Jahreshoch", href: mod.technical.href });
@@ -696,6 +704,7 @@
       fn(live);
     });
   }
+  function whenText(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}:\d{2}))?/.exec(String(iso || "")); return m ? m[3] + "." + m[2] + "." + m[1] + (m[4] ? ", " + m[4] + " Uhr" : "") : ""; }
   /**
    * Kurschart mit der einen Zeitleiste in host. opt: {onRange({id, pct, label}), height, label}.
    * @returns {Promise<{dispose:function}|null>}
@@ -720,7 +729,8 @@
       /* 1T zeichnet sich selbst (Variante G); ohne Baustein der bisherige Tagesverlauf. */
       var ranges = given ? (o.day ? [{ id: "1T", custom: o.day }] : []) : [DC ? { id: "1T", custom: function (el) {
         var ref = o.extendedReference ? o.extendedReference() : null;
-        return DC.mount(el, { symbol: ticker, currency: "USD", official: ref ? { value: ref.price, date: ref.date } : null });
+        return DC.mount(el, { symbol: ticker, currency: "USD", stage: o.stage, height: o.stage ? o.height : undefined, onUpdate: o.onDay, official: ref ? { value: ref.price, date: ref.date } : null,
+          onScrub: o.onScrub ? function (p, geo, m) { o.onScrub(p, { base: m.base, when: p ? p.label : "", last: geo.lastX == null ? null : { x: geo.lastX, y: geo.lastY } }); } : null });
       } } : { id: "1T", load: function () { var me = this; return loadIntraday(ticker).then(function (d) { if (!d) return []; me.base = d.base; me.sessionEnd = d.sessionEnd; return d.points; }); } }];
       ["1W", "1M", "6M", "1J", "3J", "5J"].forEach(function (id) {
         if (id === "1W" && given && Array.isArray(o.week)) { ranges.push({ id: id, load: function () { return Promise.resolve(o.week); } }); return; }
@@ -733,9 +743,11 @@
       var initial = "1J";
       try { var mem = root.localStorage.getItem(RANGE_KEY); if (mem) initial = C.canonRange(mem === "MAX" ? "Max" : mem); } catch (e) { /* ohne Gedächtnis */ }
       if (C.RANGES.indexOf(initial) < 0 || (given && initial === "1T" && !o.day)) initial = "1J";
-      var chart = C.mount(host, { ranges: ranges, initial: initial, fullBar: true, bleed: o.bleed, currency: o.currency || "USD", label: o.label || ticker, height: o.height,
+      var chart = C.mount(host, { ranges: ranges, initial: initial, fullBar: true, bleed: o.bleed, currency: o.currency || "USD", label: o.label || ticker, height: o.height, axis: o.axis,
+        /* o.onScrub (Bühne der Aktienseite): berührter Punkt mit Bezug des Zeitraums und Datum; der Aufrufer zeigt ihn im Kopf. */
+        onScrub: o.onScrub ? function (p, g) { o.onScrub(p, { base: g.first, when: p ? whenText(p.t) : "", last: g.pts[g.pts.length - 1] }); } : null,
         onSelect: function (id) { try { root.localStorage.setItem(RANGE_KEY, id === "Max" ? "MAX" : id); } catch (e) { /* ohne Gedächtnis */ } },
-        onRange: function (id, g) { if (o.onRange) o.onRange(Object.assign({ id: id }, rangeLabel(id, C.rangeChange(id, g), g && g.pts && g.pts[0] && g.pts[0].t, g && g.pts && g.pts.length && g.pts[g.pts.length - 1].t))); } });
+        onRange: function (id, g) { if (o.onRange) o.onRange(Object.assign({ id: id, values: g && g.pts ? g.pts.map(function (p) { return p.v; }) : null }, rangeLabel(id, C.rangeChange(id, g), g && g.pts && g.pts[0] && g.pts[0].t, g && g.pts && g.pts.length && g.pts[g.pts.length - 1].t))); } });
       return chart;
     });
   }
@@ -744,7 +756,27 @@
   var EW_INDEX = "/quant/data/technical-intelligence/v3/elliott-home.json";
   function shard(ticker) { var I = ident(); return I ? I.shardKey(ticker) : String(ticker).slice(0, 2); }
   function loadTech(ticker) { return getJSON("/technical/data/stock/" + shard(ticker) + ".json").then(function (j) { var x = j && j.stocks && j.stocks[ticker]; return x || null; }); }
-  function loadSf(ticker) { return Promise.all([getJSON("/supertrader/data/sf-candidates/ticker/" + shard(ticker) + ".json"), root.STNames ? null : script("/supertrader/assets/st-names.js")]).then(function (r) { return r[0] ? { views: (r[0].views || []).filter(function (v) { return v && v.ticker === ticker; }), asOf: r[0].asOf || null } : null; }); }
+  /* Ein Ausschnitt ohne Treffer hat keine Datei (z. B. NV). Die Liste der Ausschnitte steht in summary.json (tickerShards) – wie auf
+     der Supertrader-Seite; steht der Schlüssel dort nicht, ist das „Keine der 13“ und kein Ladefehler (02.01.2027). */
+  function loadSf(ticker) {
+    return Promise.all([getJSON("/supertrader/data/sf-candidates/ticker/" + shard(ticker) + ".json"), root.STNames ? null : script("/supertrader/assets/st-names.js")]).then(function (r) {
+      var j = r[0];
+      if (j) return { views: (j.views || []).filter(function (v) { return v && v.ticker === ticker; }), asOf: j.asOf || null };
+      return getJSON("/supertrader/data/sf-candidates/summary.json").then(function (sum) { return sum && Array.isArray(sum.tickerShards) && sum.tickerShards.indexOf(shard(ticker)) < 0 ? { views: [], asOf: sum.asOf || null } : null; });
+    });
+  }
+  /* Faktordaten je Aktie (19 KB, gzip): Quant Score, Platz und die Einzelwerte für das Fenster Quant. Ohne DecompressionStream: null. */
+  function getGz(path) {
+    if (!root.DecompressionStream || !root.Response) return Promise.resolve(null);
+    if (!cache["gz:" + path]) cache["gz:" + path] = root.fetch(path, { credentials: "omit" }).then(function (r) { return r.ok ? r.arrayBuffer() : null; }).then(function (b) {
+      if (!b) return null;
+      var u = new Uint8Array(b);
+      if (u[0] !== 0x1f || u[1] !== 0x8b) return JSON.parse(new TextDecoder().decode(u));
+      return new root.Response(new root.Blob([b]).stream().pipeThrough(new root.DecompressionStream("gzip"))).json();
+    }).catch(function () { return null; });
+    return cache["gz:" + path];
+  }
+  function loadFactors(ticker) { return getGz("/quant/data/product/factor-evidence-v1/" + shard(ticker) + ".json.gz").then(function (j) { var r = j && j.securities && j.securities[ticker]; return r ? Object.assign({ doc: j }, r) : null; }); }
   function loadEw() { return Promise.all([getJSON(EW_INDEX), root.VUElliottHome ? null : script("/elliott/engine/home-model.js")]).then(function (r) { return r[0]; }); }
   function loadShort(ticker) { return getJSON("/quant/data/market/short/rows/" + shard(ticker) + ".json").then(function (j) { return (j && j.rows && j.rows[ticker]) || null; }); }
   function loadMoves(ticker) { return getJSON("/core/data/factor-moves-v1/" + shard(ticker) + ".json").then(function (j) { var r = j && j.rows && j.rows[ticker]; return r ? { row: r, firstDay: j.firstDay || null, asOf: j.asOf || null } : null; }); }
@@ -752,10 +784,10 @@
   /** Alles für die Vorschau und die Aktienseite. */
   function load(ticker, o) {
     return ready().then(function () {
-      return Promise.all([loadDetail(ticker), loadWatch(ticker), loadTech(ticker), loadSf(ticker), loadEw(), loadAvail(ticker), loadShort(ticker), loadMoves(ticker)]);
+      return Promise.all([loadDetail(ticker), loadWatch(ticker), loadTech(ticker), loadSf(ticker), loadEw(), loadAvail(ticker), loadShort(ticker), loadMoves(ticker), loadFactors(ticker)]);
     }).then(function (r) {
       return { ticker: ticker, name: o && o.name, detail: r[0], watch: r[1] && r[1].view, strategies: r[1] && r[1].strategies, meta: r[1] && r[1].meta,
-        tech: r[2], sf: r[3], stNames: root.STNames || null, ew: r[4], ewModel: root.VUElliottHome || null, avail: r[5], short: r[6], moves: r[7] };
+        tech: r[2], sf: r[3], stNames: root.STNames || null, ew: r[4], ewModel: root.VUElliottHome || null, avail: r[5], short: r[6], moves: r[7], factors: r[8] };
     });
   }
 
@@ -969,7 +1001,7 @@
 
   return Object.freeze({
     VERSION: VERSION, open: open, bind: bind, moduleContext: moduleContext, aktieHref: aktieHref, CONTEXT_MODULES: CONTEXT_MODULES,
-    model: Object.freeze({ summarize: summarize, summarizeEurope: summarizeEurope, europePills: europePills, EU_HORIZONS: EU_HORIZONS, shortName: shortName, nameRest: nameRest, reportCur: reportCur, recentGrowth: recentGrowth, periodText: periodText, revenueLabel: revenueLabel, rangeLabel: rangeLabel, nearestZone: nearestZone, compare: compare, balance: balance, valuationWord: valuationWord, businessVerdict: businessVerdict, shortOf: shortOf, movesOf: movesOf, chartSummary: chartSummary, techVerdict: techVerdict, supertraderOf: supertraderOf, elliottOf: elliottOf,
+    model: Object.freeze({ scoreOf: scoreOf, applyScore: applyScore, summarize: summarize, summarizeEurope: summarizeEurope, europePills: europePills, EU_HORIZONS: EU_HORIZONS, shortName: shortName, nameRest: nameRest, reportCur: reportCur, recentGrowth: recentGrowth, periodText: periodText, revenueLabel: revenueLabel, rangeLabel: rangeLabel, nearestZone: nearestZone, compare: compare, balance: balance, valuationWord: valuationWord, businessVerdict: businessVerdict, shortOf: shortOf, movesOf: movesOf, chartSummary: chartSummary, techVerdict: techVerdict, supertraderOf: supertraderOf, elliottOf: elliottOf,
       PROFILE_KEYS: PROFILE_KEYS, PROFILE_LABEL: PROFILE_LABEL, BAND_LABEL: BAND_LABEL, SHORT_LEVEL: SHORT_LEVEL, PRESSURE: PRESSURE, STRONG: STRONG, STRONG_BANDS: STRONG_BANDS, GRADE: GRADE, TREND: TREND, F_GRADE: F_GRADE, F_GROW: F_GROW, F_PROF: F_PROF, ST_STAGES: ST_STAGES, ST_STAGE_TXT: ST_STAGE_TXT }),
     draw: Object.freeze({ line: line, bars: bars, radar: radar, ring: ring, move: move, icon: icon, logo: logo, HEART: HEART, CHEV: CHEV }),
     fmt: Object.freeze({ num: num, pct: pct, money: money, compact: compact, dateShort: dateShort, esc: esc }),

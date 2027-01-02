@@ -66,34 +66,95 @@
     if (!host || !st || !st.view || host.getAttribute("data-mounted") === st.ticker) return;
     host.setAttribute("data-mounted", st.ticker);
     if (st.chart) st.chart.dispose();
-    S.chart.mount(host, st.ticker, { label: st.view.name, height: (host.clientWidth || root.innerWidth) < 560 ? 178 : undefined, points: st.eu ? st.eu.points : undefined, currency: st.eu ? "EUR" : undefined, week: st.eu ? st.eu.week : undefined,
-      day: st.eu && st.eu.session && root.VUAktieEuropa ? function (el, size) { return root.VUAktieEuropa.drawDay(el, st.eu.session, size); } : undefined,
+    S.chart.mount(host, st.ticker, { label: st.view.name, height: (host.clientWidth || root.innerWidth) < 560 ? 190 : 260, axis: "x", stage: true, points: st.eu ? st.eu.points : undefined, currency: st.eu ? "EUR" : undefined, week: st.eu ? st.eu.week : undefined,
+      day: st.eu && st.eu.session && root.VUAktieEuropa ? function (el, size) { st.dayPts = null; return root.VUAktieEuropa.drawDay(el, st.eu.session, size); } : undefined,
       extendedReference: function () { var p = st.view && st.view.price; return p && isNum(p.value) && p.date ? { price: p.value, date: String(p.date).slice(0, 10) } : null; },
-      onRange: function (r) { if (state !== st) return; st.lastRange = r; paintHead(); } }).then(function (c) { if (state === st) st.chart = c; else if (c) c.dispose(); });
+      onDay: function (m) { if (state !== st) return; st.dayPts = m.points.map(function (p) { return p[1]; }); if (!st.scrub) paintTrack(); },
+      onScrub: function (p, info) { if (state !== st) return; st.scrub = p ? { p: p, base: info.base, when: info.when } : null; moveDot(p || info.last); paintHead(); },
+      onRange: function (r) { if (state !== st) return; st.scrub = null; st.lastRange = r; paintHead(); } }).then(function (c) {
+      if (state !== st) { if (c) c.dispose(); return; }
+      st.chart = c;
+      /* Die Spur Tief–Hoch steht zwischen Zeichnung und Zeitleiste (Entwurf „Bühne“). */
+      var bar = c && c.el && c.el.querySelector(".vu-ranges"), tr = doc.getElementById("ak-track");
+      if (bar && tr) { bar.parentNode.insertBefore(tr, bar); paintTrack(); }
+    });
+  }
+  /* Beim Wischen wandert der Punkt des Charts mit dem Finger; losgelassen sitzt er wieder am letzten Kurs. */
+  function moveDot(p) {
+    var d = p && doc.querySelector("#ak-chart .vu-chart-dot, #ak-chart .vu-day-dot");
+    if (!d) return;
+    if (d.tagName === "g" || d.classList.contains("vu-day-dot")) d.setAttribute("transform", "translate(" + p.x.toFixed(1) + " " + p.y.toFixed(1) + ")");
+    else { d.setAttribute("cx", p.x.toFixed(1)); d.setAttribute("cy", p.y.toFixed(1)); }
+  }
+  /* Spur Tief–Hoch: kleinster und größter Kurs der gezeigten Linie, der Punkt ist der aktuelle Kurs. */
+  function paintTrack() {
+    var st = state, el = doc.getElementById("ak-track"), v = st && st.view, r = st && st.lastRange, q = st && (st.live || st.quote);
+    if (!el || !v || !v.price) return;
+    var day = !r || r.id === "1T", s = day && st.eu && st.eu.session, now = q ? q.value : v.price.value;
+    /* Die Tagesspanne Europas zeigt Tief und Hoch schon selbst. */
+    var vals = day ? (s ? [] : st.dayPts || []) : r.values || [];
+    vals = vals.concat(vals.length ? [now] : []).filter(isNum);
+    var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
+    el.hidden = !(vals.length > 1 && hi > lo);
+    if (el.hidden) return;
+    el.querySelector("i").style.left = Math.max(2, Math.min(98, (now - lo) / (hi - lo) * 100)).toFixed(1) + "%";
+    el.querySelector("[data-lo]").textContent = "Tief " + F.money(lo, v.price.currency);
+    el.querySelector("[data-hi]").textContent = "Hoch " + F.money(hi, v.price.currency);
+  }
+  /* Kurs groß, Währung klein hochgestellt. Die Schrift passt sich der Länge an (66 px bei „134,85 $“, kleiner bei „1.262.400 $“). */
+  function priceHtml(text) {
+    var m = /^(.*\d)[\s\u00a0]?(\D+)$/.exec(String(text)), n = m ? m[1].length + m[2].trim().length * 0.6 : 6;
+    return m ? '<span class="ak-b-n" style="--n:' + n.toFixed(1) + '">' + esc(m[1]) + '<span class="ak-b-c">\u00a0' + esc(m[2].trim()) + "</span></span>" : esc(text);
   }
 
   /* Kopf: Kurs, Pille und Bezugszeile. 1T: die Tagesveränderung zum Vortagesschluss - amtlich, oder solange der amtliche
      Schluss der laufenden bzw. eben beendeten Hauptsitzung fehlt, der vorläufige Sitzungskurs (Owner-Lesart 11.12.2026,
-     core/session-quote.js: „vorläufig · Stand HH:MM Uhr MEZ“; nie Vor-/Nachbörse). Andere Zeiträume: Bewegung des Charts. */
+     core/session-quote.js: „vorläufig · Stand HH:MM Uhr MEZ“; nie Vor-/Nachbörse). Andere Zeiträume: Bewegung des Charts.
+     Bühne (Owner 01./02.01.2027): die Richtung des gewählten Zeitraums färbt den ganzen Kopf (data-dir: Plus neongrün, Minus
+     neonrot); beim Wischen zeigt der Kopf den berührten Kurs, der letzte Kurs bleibt in der kleinen Pille beim Scrollen. */
   function paintHead() {
-    var st = state, v = st && st.view, r = st && st.lastRange, q = st && (st.live || st.quote);
+    var st = state, v = st && st.view, r = st && st.lastRange, q = st && (st.live || st.quote), sc = st && st.scrub;
     if (!v || !v.price) return;
-    var px = doc.getElementById("ak-price"), mv = doc.getElementById("ak-move"), since = doc.getElementById("ak-since"), note = doc.getElementById("ak-chart-note");
-    if (px) px.textContent = F.money(q ? q.value : v.price.value, v.price.currency);
+    var px = doc.getElementById("ak-price"), mv = doc.getElementById("ak-move"), since = doc.getElementById("ak-since"), note = doc.getElementById("ak-chart-note"), head = doc.getElementById("ak-kopf");
+    var text = F.money(q ? q.value : v.price.value, v.price.currency);
+    if (px) px.innerHTML = priceHtml(sc ? F.money(sc.p.v, v.price.currency) : text);
     var day = !r || r.id === "1T";
     /* Zeigt der Kopf den vorläufigen Kurs, rechnet jede Spanne gegen genau diesen Kurs (core/session-quote.js#rangePct). */
     var SQ = root.VUCore && root.VUCore.SessionQuote;
     var pct = day ? (q ? q.changePct : isNum(v.price.changePct) ? v.price.changePct : r && r.pct) : q && SQ ? SQ.rangePct(r, q) : r.pct;
-    if (mv && isNum(pct)) mv.innerHTML = D.move(pct, true);
-    /* 1T: Uhrzeiten der Achse in deutscher Zeit (assets/vu-stock-sheet.js#loadIntraday) - die Zone steht dabei. */
-    var CS = root.VUCore && root.VUCore.ChartStandard, zone = r && r.id === "1T" && !q && CS && CS.berlinFromIso ? (CS.berlinFromIso(new Date().toISOString()) || {}).zone : null;
+    var shown = sc ? (isNum(sc.base) && sc.base > 0 ? (sc.p.v / sc.base - 1) * 100 : null) : pct;
+    if (mv && (sc || isNum(pct))) mv.innerHTML = D.move(shown, true);
+    if (head && isNum(pct)) head.setAttribute("data-dir", pct < 0 ? "down" : "up");
     var label = r ? r.label : "1 Tag · zum Vortag";
-    /* Variante G (Owner 12.12.2026): im 1T keine Zeile unter dem Kurs, die Box „Vorbörse“/„Nachbörse“ steht direkt darunter. */
-    void zone;
-    if (since) { since.hidden = day; since.textContent = day ? "" : (q ? label + " · Kurs " + q.label : label) + (v.eu && v.eu.note ? " · " + v.eu.note : ""); }
+    if (since) {
+      since.hidden = false;
+      since.textContent = sc ? sc.when : day ? (q ? q.label : "1 Tag") : (q ? label + " · Kurs " + q.label : label) + (v.eu && v.eu.note ? " · " + v.eu.note : "");
+    }
+    if (sc) return;
     if (st.dayHead) st.dayHead.setRange(day ? "1T" : r.id);
     if (note && isNum(pct) && r) note.textContent = F.pct(pct, 1) + " · " + (day ? "zum Vortag" : r.label);
+    var mini = doc.getElementById("ak-mini");
+    if (mini) mini.innerHTML = "<b>" + esc(text) + "</b>" + (isNum(pct) ? '<span data-dir="' + (pct < 0 ? "down" : "up") + '">' + esc(F.pct(pct, Math.abs(pct) >= 100 ? 0 : 2)) + "</span>" : "");
+    paintTrack();
   }
+  /* Kleine Pille mit Kurs und Prozent, sobald der große Kurs aus dem Bild gescrollt ist. */
+  var miniIo = null;
+  function watchMini() {
+    var px = doc.getElementById("ak-price"), mini = doc.getElementById("ak-mini");
+    if (miniIo) { miniIo.disconnect(); miniIo = null; }
+    if (!px || !mini || !root.IntersectionObserver) return;
+    miniIo = new root.IntersectionObserver(function (es) { var e = es[es.length - 1]; mini.classList.toggle("is-on", !e.isIntersecting && e.boundingClientRect.top < 80); }, { rootMargin: "-64px 0px 0px 0px" });
+    miniIo.observe(px);
+  }
+  /* Hell/Dunkel neben dem Namen: derselbe Schalter wie im Menü (assets/site-navigation.js, VUTheme). */
+  function isDark() { return doc.documentElement.getAttribute("data-theme") === "dark"; }
+  function paintTheme() {
+    var b = doc.getElementById("ak-hell");
+    if (b) { b.setAttribute("aria-label", isDark() ? "Helle Ansicht einschalten" : "Dunkle Ansicht einschalten"); b.innerHTML = isDark() ? SUN : MOON; }
+  }
+  var MOON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.500 8.500 0 1 0 11.100 11.100z"/></svg>';
+  var SUN = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.200" fill="currentColor"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M18.700 5.300l-1.400 1.400M6.700 17.300l-1.400 1.400"/></svg>';
+  doc.addEventListener("vu-theme-change", paintTheme);
 
   /* ------------------------------------------------------------- Kacheln */
   /* Leerverkäufe: kein Produkt, darum kein Symbol im Sprite; Kurve nach unten mit Pfeil, gleiche Strichstärke. */
@@ -115,7 +176,7 @@
     var m = v.modules, t = [];
     if (analyseReady()) t.push(analyseTile());
     if (m.fundamental) t.push(mtile("fundamental", "Fundamental", tonePill(m.fundamental.word, m.fundamental.tone), D.bars(m.fundamental.series, 130, 50)));
-    if (m.quant) t.push(mtile("quant", "Quant", tonePill(m.quant.word, "mid"), D.radar(S.model.PROFILE_KEYS.map(function (k) { return m.quant.profile[k]; }), 80)));
+    if (m.quant) t.push(mtile("quant", "Quant", tonePill(m.quant.word, "mid"), m.quant.score ? '<div class="k-fl k-g8">' + D.radar(S.model.PROFILE_KEYS.map(function (k) { return m.quant.profile[k]; }), 52) + '<b class="k-num" style="font-size:36px">' + m.quant.score.value + "</b></div>" : D.radar(S.model.PROFILE_KEYS.map(function (k) { return m.quant.profile[k]; }), 80)));
     if (m.technical) t.push(mtile("technical", "Technical", tonePill(m.technical.word, m.technical.tone),
       state.daily && state.daily.length > 1 ? D.line(state.daily.map(function (p) { return p[1]; }), 130, 50, { sw: 2.2, zones: [m.technical.support, m.technical.resistance] }) : ""));
     if (m.supertrader) t.push(mtile("supertrader", "Supertrader", tonePill(m.supertrader.word, "none"), D.ring(m.supertrader.total ? m.supertrader.count / m.supertrader.total * 100 : 0, 54, 7, m.supertrader.total ? m.supertrader.count + "/" + m.supertrader.total : String(m.supertrader.count))));
@@ -209,10 +270,10 @@
     quant: function (v) {
       var m = v.modules.quant, K = S.model.PROFILE_KEYS, L = S.model.PROFILE_LABEL;
       var rows = K.filter(function (k) { return m.profile[k] != null; }).sort(function (a, b) { return m.profile[b] - m.profile[a]; });
-      return mhead(v, "quant", "Quant", m.word, "mid") + '<div class="k-fl k-g12 k-mt12">' + D.radar(K.map(function (k) { return m.profile[k]; }), 140) + '<div class="k-f1" style="min-width:0">' + rows.map(function (k) {
+      return mhead(v, "quant", "Quant", m.score ? "" : m.word, "mid") + (m.score ? scoreCard(v, m) : "") + '<div class="k-fl k-g12 k-mt12">' + D.radar(K.map(function (k) { return m.profile[k]; }), 140) + '<div class="k-f1" style="min-width:0">' + rows.map(function (k) {
         var x = m.profile[k];
         return '<div class="k-mt4"><div class="k-fl k-sb k-xs k-b7 k-g6"><span>' + esc(L[k]) + "</span><span>" + x + '</span></div><div class="k-bar ' + (m.strongKeys && m.strongKeys[k] ? "l" : "") + '" style="height:6px;margin-top:2px"><i style="width:' + x + '%"></i></div></div>';
-      }).join("") + '</div></div><p class="k-xs k-mut k-mt12">Werte 0–100 je Eigenschaft. Stark heißt: höher als ' + S.model.STRONG + " % der bewerteten " + (v.quantUniverse || "US-Aktien") + " bei dieser Eigenschaft (Rang, nicht der Wert selbst). Eine Gesamtnote gibt es bewusst nicht.</p>" + movesHtml(m.moves) + mfoot(m.href, "Quant");
+      }).join("") + '</div></div><p class="k-xs k-mut k-mt12">Werte 0–100 je Eigenschaft. Stark heißt: höher als ' + S.model.STRONG + " % der bewerteten " + (v.quantUniverse || "US-Aktien") + " bei dieser Eigenschaft (Rang, nicht der Wert selbst). " + (m.score ? "Der Quant Score ist ihr gewichteter Durchschnitt; am stärksten zählen „Kurs lief gut“ und „Verdient gut“. " : "") + "Keine Empfehlung.</p>" + movesHtml(m.moves) + mfoot(m.href, "Quant");
     },
     technical: function (v) {
       var m = v.modules.technical, vals = (state.daily || []).map(function (p) { return p[1]; }), p = v.price && v.price.value, rows = [];
@@ -567,10 +628,10 @@
     return '<a class="k-tile k-tap" style="width:128px;padding:12px" href="/aktie/#/' + encodeURIComponent(c.ticker) + '"' + (c.eu ? "" : ' data-vu-stock="' + esc(c.ticker) + '" data-vu-stock-name="' + esc(c.name) + '"') + ">" + D.logo(c.ticker) + '<div class="k-b8 k-mt8" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(c.name) + '</div><div class="k-mt8" style="height:38px"' + (c.eu ? "" : ' data-ak-spark="' + esc(c.ticker) + '"') + ' data-up="' + up + '">' + D.line(c.path, 104, 38, { dot: false, sw: 2, fill: up }) + '</div><div class="k-mt8">' + chg(c.return12M) + "</div></a>";
   }
   /* Firmenname im Kopf: 34 px, bei langen Woertern kleiner, damit kein Wort mitten durchbricht ("Semiconduct|or" auf dem Handy,
-     17.12.2026). Breite eines Worts ~0,56 x Schriftgroesse (mit Luft 0,6) je Zeichen; neben Logo und Merken-Knopf bleiben 100vw - 174 px. */
+     17.12.2026). Breite eines Worts ~0,56 x Schriftgroesse (mit Luft 0,6) je Zeichen; neben Logo, Hell/Dunkel und Merken bleiben 100vw - 218 px (Bühne 02.01.2027: 22 px). */
   function nameSize(name) {
     var longest = String(name || "").split(/\s+/).reduce(function (m, w) { return Math.max(m, w.length); }, 0);
-    return longest < 8 ? "34px" : "clamp(20px,calc((100vw - 174px) / " + (0.6 * longest).toFixed(2) + "),34px)";
+    return longest < 9 ? "22px" : "clamp(15px,calc((100vw - 218px) / " + (0.6 * longest).toFixed(2) + "),22px)";
   }
   /* Analysten-Rating (Benzinga, nur angemeldet): Zustand aus assets/vu-analysten.js, Darstellung aus aktie/analysten.js.
      Kachel im Modul-Raster für jede Aktie (USA und Europa); kommen die Daten nach dem Zeichnen, wird nur sie ersetzt.
@@ -598,13 +659,30 @@
     box.innerHTML = SHEETS.analysten(v); panel.scrollTop = top;
   }
   function analystTile(v) { var st = analystState(v); return st ? root.VUAktieAnalysten.tile(v, st, anKit()) : ""; }
+  /* Herkunft (Entwurf „Ein Design für alles“): Wer aus einem Modul kommt (?von=quant), sieht direkt unter dem Chart dessen Urteil
+     und öffnet mit einem Tipp genau dieses Fenster. Ohne Herkunft gibt es den Knopf nicht. */
+  function originId() { var m = /[?&]von=([a-z]+)/.exec(root.location.search || ""); return m ? m[1] : null; }
+  function originHtml(v) {
+    var id = originId(), m = id && SHEETS[id] && v.modules[id];
+    if (!m) return "";
+    var name = { fundamental: "Fundamental", quant: "Quant", technical: "Technical", supertrader: "Supertrader", hedgefonds: "Hedgefonds", elliott: "Elliott", discover: "Discover" }[id];
+    var sc = id === "quant" && m.score, line = sc ? "Quant Score " + sc.value + " von 100" : name + (m.word ? ": " + m.word : "");
+    return '<div class="k-px k-mt12"><button type="button" class="ak-org k-tap" data-ak-sheet="' + id + '" aria-haspopup="dialog"><span class="ak-org-i">' + icon(id, 20) + '</span><span class="k-f1"><b>' + esc(line) + "</b>" + (sc && sc.place ? "<small>" + esc(placeText(sc)) + "</small>" : "") + "</span>" + D.CHEV + "</button></div>";
+  }
+  /* Oben im Fenster Quant: der Score groß, daneben immer sein Platz. */
+  function scoreCard(v, m) {
+    return '<div class="ak-sc k-mt12"><div class="k-eb">Quant Score</div><div class="k-fl k-sb k-g10" style="align-items:flex-end"><div class="k-num ak-sc-n">' + m.score.value + '<span> von 100</span></div>' + (m.score.place ? '<div class="ak-sc-p"><b>Platz ' + num(m.score.place, 0) + "</b>von " + num(m.score.of, 0) + " " + (v.eu ? "europäischen Aktien" : "US-Aktien") + "</div>" : "") + "</div></div>";
+  }
+  function placeText(sc) { return "Platz " + num(sc.place, 0) + " von " + num(sc.of, 0); }
   function pageHtml(v) {
     var n = moduleCount(v), note = moduleNote(v), partner = v.eu ? null : S.ui.comparePartner(v), d = v.modules.discover;
-    return '<header class="k-px k-fl k-g12"' + (v.eu ? "" : ' data-vu-stock="' + esc(v.ticker) + '" data-vu-stock-name="' + esc(v.name) + '"') + ">" + D.logo(v.ticker, "x") + '<div class="k-f1" style="min-width:0"><h1 style="margin:0;font-size:' + nameSize(v.short) + ';line-height:1.02;overflow-wrap:break-word">' + esc(v.short) + '</h1><div class="k-sm k-mut k-mt4">' + esc([v.what || v.rest, v.ticker].filter(Boolean).join(" · ")) + "</div>" + (v.sector || v.industry ? '<div class="k-sm k-mut k-mt4" id="ak-branche">' + esc([v.sector, v.industry].filter(Boolean).join(" · ")) + "</div>" : "") + "</div>" +
-      '<button type="button" class="k-rnd k-tap k-heart" ' + (v.eu ? "data-ak-euheart" : 'data-vsk-heart="' + esc(v.ticker) + '"') + ' aria-pressed="false" style="width:46px;height:46px">' + D.HEART + "</button></header>" +
-      (v.price ? '<div class="k-px k-fl k-g10 k-mt12" style="align-items:flex-end;flex-wrap:wrap"><span class="k-num" style="font-size:35px" id="ak-price">' + esc(F.money(v.price.value, v.price.currency)) + '</span><div style="padding-bottom:4px" id="ak-move">' + D.move(v.price.changePct, true) + "</div></div>" +
-        '<div class="k-px k-xs k-b7 k-mut k-mt4" id="ak-since" hidden></div>' : "") +
-      '<div id="ak-chart" class="k-px" style="margin-top:6px;position:relative;min-height:188px"></div><span id="ak-chart-note" class="ak-sr" aria-live="polite"></span>' +
+    return '<header class="ak-b" id="ak-kopf" data-dir="' + (v.price && v.price.changePct < 0 ? "down" : "up") + '"' + (v.eu ? "" : ' data-vu-stock="' + esc(v.ticker) + '" data-vu-stock-name="' + esc(v.name) + '"') + '><div class="ak-b-id">' + D.logo(v.ticker, "b") + '<div class="k-f1" style="min-width:0"><h1 style="font-size:' + nameSize(v.short) + '">' + esc(v.short) + '</h1><div class="ak-b-s">' + esc([v.ticker, v.what || v.rest || v.industry || v.sector].filter(Boolean).join(" · ")) + "</div></div>" +
+      '<button type="button" class="k-rnd k-tap ak-b-k" id="ak-hell" data-ak-theme></button>' +
+      '<button type="button" class="k-rnd k-tap k-heart ak-b-k" ' + (v.eu ? "data-ak-euheart" : 'data-vsk-heart="' + esc(v.ticker) + '"') + ' aria-pressed="false">' + D.HEART + "</button></div>" +
+      (v.price ? '<div class="ak-b-p" id="ak-price">' + priceHtml(F.money(v.price.value, v.price.currency)) + '</div><div class="ak-b-d"><span id="ak-move">' + D.move(v.price.changePct, true) + '</span><span class="ak-b-w" id="ak-since"></span></div>' : "") +
+      '<div id="ak-chart"></div><div class="ak-b-t" id="ak-track" hidden><div class="t"><i></i></div><div class="l"><span data-lo></span><span data-hi></span></div></div><span id="ak-chart-note" class="ak-sr" aria-live="polite"></span></header>' +
+      (v.price ? '<div class="ak-mini" id="ak-mini" aria-hidden="true"></div>' : "") +
+      originHtml(v) +
       storyHtml(v) +
       '<section class="ak-hs" id="ak-hs" hidden><h2>Was hinter ' + esc(v.short) + ' steckt</h2><div id="ak-bs-slot" hidden></div><div id="ak-gb-slot" hidden></div><div id="ak-nw-slot" hidden></div></section>' +
       (n ? sh("Analyse aus " + n + " Modulen", "") .replace("</h2>", "</h2>" + (note ? '<span style="flex:none;margin-left:10px;white-space:nowrap">' + esc(note) + "</span>" : "")) + '<div class="k-px" id="ak-mods" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">' + modulesHtml(v) + "</div>" : "") +
@@ -638,7 +716,7 @@
     doc.title = v.name + " (" + v.ticker + ") · Aktie — Vision Universe®";
     S.ui.bindHearts(main);
     if (st.eu && root.VUAktieEuropa) root.VUAktieEuropa.bindHeart(main.querySelector("[data-ak-euheart]"), st.eu);
-    paintHead(); drawChart(); storyLine(); sparks(); reelTeaser(); flowSection(); reportSection(); netzSection(); erweitert();
+    paintTheme(); paintHead(); watchMini(); drawChart(); storyLine(); sparks(); reelTeaser(); flowSection(); reportSection(); netzSection(); erweitert();
   }
   /* ------------------------------------------------------- Vorbörse / Nachbörse
      Variante G (Owner 12.12.2026): genau eine Box direkt unter dem Kurs, „Vorbörse“ bzw. „Nachbörse“ mit Kurs und
@@ -648,7 +726,7 @@
     var st = state, row = doc.getElementById("ak-price");
     if (!st || st.eu || !st.view || !st.view.price || !row || st.dayHeadP) return; /* Europa: Schlusskurse, kein Tagesverlauf */
     if (st.dayHead) { if (st.dayHead.el.isConnected) return; st.dayHead.dispose(); st.dayHead = null; }
-    st.dayHeadP = S.chart.dayHead(row.parentNode, st.ticker, st.view.price).then(function (h) {
+    st.dayHeadP = S.chart.dayHead(main.querySelector(".ak-b-d"), st.ticker, st.view.price).then(function (h) {
       st.dayHeadP = null;
       if (!h) return;
       if (state !== st) { h.dispose(); return; }
@@ -834,6 +912,7 @@
   }
 
   main.addEventListener("click", function (e) {
+    if (e.target.closest("[data-ak-theme]")) { var T = root.VUTheme; if (T) T.set(isDark() ? "light" : "dark"); paintTheme(); return; }
     var go = e.target.closest("[data-ak-an-go]");
     if (go) { e.preventDefault(); var to = doc.getElementById(go.getAttribute("data-ak-an-go")); if (to) to.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
     var n = e.target.closest("[data-ak-sheet],[data-ak-track],[data-ak-compare],[data-ak-reel],[data-ak-bericht],[data-ak-score],[data-ak-netz]");

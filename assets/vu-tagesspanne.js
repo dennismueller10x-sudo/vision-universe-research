@@ -119,7 +119,7 @@
       l.nameY = l.side === "top" ? trackY - TRACK_H / 2 - off + 12 : trackY + TRACK_H / 2 + off - 20;
       l.valueY = l.side === "top" ? trackY - TRACK_H / 2 - off + 28 : trackY + TRACK_H / 2 + off - 4;
     });
-    return { w: w, h: h, x0: X(lo), x1: X(hi), trackY: trackY, dir: dir, color: dir === "down" ? DOWN : UP, ohlc: ohlc,
+    return { w: w, h: h, x0: X(lo), x1: X(hi), trackY: trackY, dir: dir, color: dir === "down" ? (opt && opt.down) || DOWN : UP, ohlc: ohlc,
       fill: { from: Math.min(X(from), X(t.close)), to: Math.max(X(from), X(t.close)) }, markers: markers, labels: placed, note: note, noteY: noteY };
   }
 

@@ -248,8 +248,8 @@ test("AK-13 · 1T „Variante G“ (Owner 12.12.2026): gemeinsamer 1-Tages-Chart
   assert.match(sheet, /id: "1T", custom: function \(el\)/, "1T zeichnet sich selbst");
   assert.match(sheet, /DC\.headBox\(\{ symbol: ticker, after: row, head: row/);
   assert.doesNotMatch(sheet, /XQ\.mountPart\(/, "kein gestrichelter Kasten mehr unter dem Chart");
-  assert.match(app, /S\.chart\.dayHead\(row\.parentNode, st\.ticker, st\.view\.price\)/);
-  assert.match(app, /since\.hidden = day/, "im 1T keine Zeile „… · zum Vortag“");
+  assert.match(app, /S\.chart\.dayHead\(main\.querySelector\("\.ak-b-d"\), st\.ticker, st\.view\.price\)/, "die Box steht unter Kurs und Pille");
+  assert.match(app, /day \? \(q \? q\.label : "1 Tag"\)/, "im 1T steht der Zeitraum neben der Pille, keine Zeile „… · zum Vortag“");
   assert.doesNotMatch(dc, /localStorage\.setItem|published-close/, "speichert nichts, leitet keinen Schluss ab");
 });
 
@@ -280,4 +280,29 @@ test("AK-EU · Europa-Phase 1 (Owner 20.12.2026): Vorschau aus der Discover-Kurs
   const jump = pts.map((p, i) => [p[0], i > 200 ? p[1] * 3 : p[1]]); jump.splice(195, 6);
   const w = SK.model.summarizeEurope({ securityId: "ref_SAP_DE_XETR", series: { currency: "EUR", points: jump }, detail: D, exchanges: E });
   assert.ok(!w.change || w.change.label !== "12 Monate");
+});
+
+test("AK-14 · Quant Score (Owner 01.01.2027): Zahl und Platz statt Zählung in Kachel, Pille und Vorschau; ohne Score bleibt die Zählung", () => {
+  const w = { version: "vu-quant-score-1.0.0", state: "AVAILABLE", value: 67.08, weight: 0.85, place: 553, of: 2380 };
+  assert.deepEqual(M.scoreOf(w), { value: 67, place: 553, of: 2380 });
+  assert.deepEqual(M.scoreOf({ value: 88, place: null, of: null, band: "VERY_STRONG" }), { value: 88, place: null, of: null });
+  assert.equal(M.scoreOf({ ...w, state: "UNAVAILABLE" }), null); assert.equal(M.scoreOf(null), null); assert.equal(M.scoreOf({ value: "67" }), null);
+  const src = { ticker: "TEST", detail: detail(), watch: watch(), tech: tech(), sf: sf(), stNames: NAMES };
+  const mit = M.summarize({ ...src, factors: { weighted: w } }), ohne = M.summarize(src);
+  assert.equal(mit.modules.quant.word, "Platz 553"); assert.ok(mit.pills.some((p) => p.icon === "quant" && p.text === "Score 67"));
+  assert.equal(ohne.modules.quant.score, null); assert.match(ohne.modules.quant.word, / von \d stark$/);
+  const app = read("aktie/app.js"); assert.doesNotMatch(app, /Eine Gesamtnote gibt es bewusst nicht/); assert.match(app, /Platz ' \+ num\(m\.score\.place, 0\)/, "der Score steht nie ohne seinen Platz");
+});
+
+test("AK-15 · Kopf „Bühne“ (Owner 02.01.2027): eine Farbe für Linie, Fläche, Pille und Punkt, Schalter Hell/Dunkel, kein Modulknopf ohne Herkunft", () => {
+  const app = read("aktie/app.js"), css = read("aktie/app.css");
+  assert.match(css, /\.ak-b\{--kc:#c8f531;--kl:#0a0b0d/); assert.match(css, /\.ak-b\[data-dir=down\]\{--kc:#ff3348;--kl:#ff3348/);
+  assert.match(app, /setAttribute\("data-dir", pct < 0 \? "down" : "up"\)/); assert.match(app, /root\.VUTheme/);
+  for (const id of ["ak-price", "ak-move", "ak-since", "ak-chart", "ak-track", "ak-hell", "ak-mini"]) assert.ok(app.includes(`id="${id}"`), id);
+  assert.match(app, /if \(!m\) return "";/); assert.match(app, /\[\?&\]von=/);
+});
+
+test("AK-16 · Supertrader: ein nicht gelisteter Ausschnitt heißt „Keine der 13“, kein Ladefehler", () => {
+  const src = read("assets/vu-stock-sheet.js");
+  assert.match(src, /tickerShards\.indexOf\(shard\(ticker\)\) < 0 \? \{ views: \[\], asOf: sum\.asOf/);
 });
