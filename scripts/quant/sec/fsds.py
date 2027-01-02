@@ -16,7 +16,11 @@ Wert ist der der Meldung, nur aus der zweiten SEC-Veroeffentlichung.
 WAS ES NICHT TUT
 
   - Es ersetzt nie einen Fakt aus companyfacts. Ergaenzt werden nur
-    Meldungen (Accessions), von denen companyfacts gar nichts enthaelt.
+    Meldungen (Accessions), von denen companyfacts keine Abschlusszahl
+    enthaelt (us-gaap, ifrs-full). Steht dort nur das Deckblatt (dei, z. B.
+    die Aktienzahl) oder eine einzelne Nebenangabe (srt), fehlt der Abschluss
+    trotzdem: am 02.01.2027 bei rund 130 Auslandsemittenten, deren 20-F/40-F
+    2025 eingereicht war (TSMC, Petrobras, UMC).
   - Die Data Sets runden das Periodenende auf das Monatsende (AMD Q2 2026:
     20260630 statt 2026-06-27) und nennen keinen Periodenbeginn, nur die
     Zahl der Quartale. Exakt ist das nur fuer Emittenten, deren Perioden am
@@ -74,13 +78,17 @@ def recent_quarters(as_of, count=4):
 
 
 def fetch_recent(client, cache_dir, as_of, count=4, log=print):
-    """Download the data sets of the `count` most recent quarters; paths of those that exist.
+    """Download the `count` most recent PUBLISHED data sets; their paths.
 
     A quarter the SEC has not published yet is reported and skipped - the
-    supplement is a completion, never a reason to fail the run.
+    supplement is a completion, never a reason to fail the run. The next older
+    quarter takes its place: on 2027-01-02 the 2026q4 set did not exist yet and
+    the filings that only 2025q4 carries would have vanished for weeks.
     """
     paths = []
-    for quarter in recent_quarters(as_of, count):
+    for quarter in recent_quarters(as_of, count + 1):
+        if len(paths) == count:
+            break
         target = Path(cache_dir) / "fsds" / f"{quarter}.zip"
         try:
             path, size, cached = client.download_to(FSDS_URL.format(quarter=quarter), target)
@@ -222,23 +230,66 @@ def has_duration_facts(company_facts):
                for entry in entries or [])
 
 
+# Taxonomien, in denen ein Abschluss steht; dei ist das Deckblatt, srt Nebenangaben.
+STATEMENT_TAXONOMIES = ("us-gaap", "ifrs-full")
+
+
+def _currency(unit):
+    code = (unit or "").split("/", 1)[0]
+    return code if len(code) == 3 and code.isalpha() and code.isupper() else None
+
+
+def _main_currency(units):
+    from collections import Counter
+    counts = Counter(c for c in map(_currency, units) if c)
+    return counts.most_common(1)[0][0] if counts else None
+
+
+def reporting_currency(company_facts):
+    """Main currency of the issuer's most recently filed statements in companyfacts, or None."""
+    filings = {}
+    for taxonomy, concepts in (company_facts.get("facts") or {}).items():
+        if taxonomy not in STATEMENT_TAXONOMIES:
+            continue
+        for body in (concepts or {}).values():
+            for unit, entries in ((body or {}).get("units") or {}).items():
+                if _currency(unit):
+                    for entry in entries or []:
+                        if (entry.get("form") or "") in PERIODIC_FORMS:
+                            filings.setdefault((entry.get("filed") or "", entry.get("accn") or ""), []).append(unit)
+    return _main_currency(filings[max(filings)]) if filings else None
+
+
 def supplement_company_facts(company_facts, filings, allow_unjudged=False):
-    """(payload, added accessions): FSDS filings companyfacts has nothing of, merged in.
+    """(payload, added accessions): FSDS filings whose statements companyfacts lacks, merged in.
 
     `filings` is one CIK's {accession: Filing} from load_supplement. Nothing
-    already in companyfacts is touched; a week-based issuer gets nothing.
+    already in companyfacts is touched; a week-based issuer gets nothing. A
+    filing present without any us-gaap/ifrs-full fact (cover page, a stray srt
+    fact) lacks its statements: they are added, the taxonomies companyfacts
+    does carry for it stay as they are. A filing in another
+    reporting currency than the issuer's latest statements is left out: a bundle
+    names one unit per metric, and a switch (Enel Chile 2025: CLP to USD) would
+    show dollars as pesos.
     `allow_unjudged`: an issuer without any duration fact in companyfacts has no
     calendar to compare with; True lets its filings in (no caller that feeds
     published fundamentals does).
     """
     if not filings:
         return company_facts, []
-    present = {entry.get("accn")
-               for concepts in (company_facts.get("facts") or {}).values()
-               for body in (concepts or {}).values()
-               for entries in ((body or {}).get("units") or {}).values()
-               for entry in entries or []}
-    missing = sorted(accn for accn in filings if accn not in present)
+    present = {}   # accession -> taxonomies companyfacts carries for it
+    for taxonomy, concepts in (company_facts.get("facts") or {}).items():
+        for body in (concepts or {}).values():
+            for entries in ((body or {}).get("units") or {}).values():
+                for entry in entries or []:
+                    present.setdefault(entry.get("accn"), set()).add(taxonomy)
+    missing = sorted(accn for accn, filing in filings.items()
+                     if not present.get(accn, set()).intersection(STATEMENT_TAXONOMIES)
+                     and any(value[0] not in present.get(accn, ()) for value in filing.values))
+    if missing:
+        currency = reporting_currency(company_facts)
+        missing = [accn for accn in missing
+                   if currency is None or _main_currency(v[2] for v in filings[accn].values) in (None, currency)]
     if not missing or not (month_end_calendar(company_facts) or allow_unjudged and not has_duration_facts(company_facts)):
         return company_facts, []
     import copy
@@ -246,6 +297,8 @@ def supplement_company_facts(company_facts, filings, allow_unjudged=False):
     facts = merged.setdefault("facts", {})
     for accn in missing:
         for taxonomy, concept, unit, entry in filings[accn].entries():
+            if taxonomy in present.get(accn, ()):
+                continue
             units = facts.setdefault(taxonomy, {}).setdefault(concept, {"units": {}}).setdefault("units", {})
             units.setdefault(unit, []).append(entry)
     return merged, missing

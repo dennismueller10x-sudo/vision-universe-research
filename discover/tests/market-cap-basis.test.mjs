@@ -36,8 +36,11 @@ test('Bekannte Faelle: korrigiert oder zurueckgehalten', () => {
   if (has('CHWY')) assert.ok(cap('CHWY') > 1e9, 'Chewy aus aktueller Aktienzahl');
   if (has('HNGE')) assert.ok(cap('HNGE') > 1e9, 'Hinge Health aus verwaesserter Aktienzahl');
   for (const s of ['TSM', 'LTM', 'BHP', 'TEM']) if (has(s)) {
-    const v = load(s).fundamentals.valuation;
-    assert.equal(v.marketCap, undefined, s); assert.ok(REASONS.has(v.marketCapReason), s);
+    const f = load(s).fundamentals, v = f.valuation;
+    /* Zurueckgehalten mit Grund - oder gar keine Bewertung, weil das juengste Geschaeftsjahr aelter als zwei Jahre ist
+       (fundamentals.js#staleness, erstmals am 01.01.2027 bei TSM). */
+    const zuAlt = v.available === false && (Date.parse(f.asOf) - Date.parse(f.latestFiscalYear + '-12-31')) / (365.25 * 864e5) > 2;
+    assert.equal(v.marketCap, undefined, s); assert.ok(REASONS.has(v.marketCapReason) || zuAlt, s);
     assert.equal(v.pe, undefined, s + ' kein KGV aus fremder Basis');
   }
 });

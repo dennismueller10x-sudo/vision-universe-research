@@ -102,6 +102,33 @@ class FsdsSupplementTest(unittest.TestCase):
         merged, added = fsds.supplement_company_facts(builder.company_facts(), self.supplement()[f"{CIK:010d}"])
         self.assertEqual(added, [])
 
+    def test_a_filing_with_cover_page_facts_only_gets_its_statements(self):
+        # TSMC 20-F 2025 (02.01.2027): companyfacts carries the share count and one srt fact, the statements are missing.
+        builder = history(FactsBuilder(CIK))
+        builder.add("dei", "EntityCommonStockSharesOutstanding", "shares", 500.0, "2026-06-30", None, NEW, "10-Q", "2026-08-05")
+        builder.add("srt", "StrayDetail", "shares", 5.0, "2026-06-30", None, NEW, "10-Q", "2026-08-05")
+        nums = NEW_NUM + [{"adsh": NEW, "tag": "EntityCommonStockSharesOutstanding", "version": "dei/2026",
+                           "ddate": "20260630", "qtrs": 0, "uom": "shares", "value": 999}]
+        archive = write_fsds(Path(self.tmp.name, "cover.zip"), [NEW_SUB], nums, TAGS)
+        filings = fsds.load_supplement([archive], [CIK])[f"{CIK:010d}"]
+        merged, added = fsds.supplement_company_facts(builder.company_facts(), filings)
+        self.assertEqual(added, [NEW])
+        self.assertIn(150.0, [e["val"] for e in merged["facts"]["us-gaap"]["Revenues"]["units"]["USD"]])
+        shares = merged["facts"]["dei"]["EntityCommonStockSharesOutstanding"]["units"]["shares"]
+        self.assertEqual([e["val"] for e in shares], [500.0], "the cover page stays that of companyfacts")
+        # Nennt auch das Data Set nur das Deckblatt, gibt es nichts zu ergaenzen.
+        only = write_fsds(Path(self.tmp.name, "only.zip"), [NEW_SUB], nums[-1:], TAGS)
+        _, added = fsds.supplement_company_facts(builder.company_facts(),
+                                                 fsds.load_supplement([only], [CIK])[f"{CIK:010d}"])
+        self.assertEqual(added, [])
+
+    def test_a_filing_in_another_reporting_currency_is_left_out(self):
+        # Enel Chile 2025 (02.01.2027): statements switched from CLP to USD.
+        builder = FactsBuilder(CIK)
+        builder.add("us-gaap", "Revenues", "CLP", 9e9, "2026-03-31", "2026-01-01", "0000000077-26-000001", "10-Q", "2026-05-01")
+        merged, added = fsds.supplement_company_facts(builder.company_facts(), self.supplement()[f"{CIK:010d}"])
+        self.assertEqual(added, [])
+
     def test_a_week_based_issuer_is_not_supplemented(self):
         # 52/53-week calendar: the data sets round the period end to the month end.
         builder = FactsBuilder(CIK)
@@ -154,7 +181,8 @@ class FsdsSupplementTest(unittest.TestCase):
                 Path(path).write_bytes(b"zip")
                 return Path(path), 3, False
         paths = fsds.fetch_recent(Client(), self.tmp.name, date(2026, 10, 2), count=2, log=lambda *_: None)
-        self.assertEqual([Path(p).name for p in paths], ["2026q2.zip"])
+        self.assertEqual([Path(p).name for p in paths], ["2026q2.zip", "2026q1.zip"],
+                         "das naechstaeltere Quartal rueckt nach (Jahreswechsel 2026/27)")
 
 
 if __name__ == "__main__":
