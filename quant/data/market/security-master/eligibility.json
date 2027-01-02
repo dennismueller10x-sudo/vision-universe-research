@@ -1,9 +1,9 @@
 {
- "generatedAt": "2027-01-01T19:49:11.056Z",
+ "generatedAt": "2027-01-02T06:21:30.747Z",
  "version": "us-security-master-1.3.0",
  "classificationRuleVersion": "us-security-master-rules-1.3.4",
  "coverageEngine": "coverage-metrics-1.0.0",
- "today": "2027-01-01",
+ "today": "2027-01-02",
  "phase": "POST_BACKFILL_CLEANUP_NO_PRICE_REQUESTS",
  "tiingoPriceRequests": 0,
  "scope": "US_LISTED_EQUITIES_PRODUCT_ELIGIBILITY",
@@ -27,8 +27,8 @@
   "file": "quant/data/market/security-master/company-names.json",
   "present": true,
   "version": "company-names-1.0.0",
-  "generatedAt": "2027-01-01T06:21:58.452Z",
-  "sha256": "7d4a037de8483d1230022a7920c4b316f13eb974e41f09d65bf4199ec2f29abd",
+  "generatedAt": "2027-01-01T19:49:21.956Z",
+  "sha256": "63e8df8f9577835b6f69df5e76c60a114c0a6449d6c613ee819e21c8dc4f686f",
   "names": 7582,
   "reclassified": {
    "EQUITY_COMMON->TRUST": 116,
@@ -54,17 +54,17 @@
   "universeFile": "quant/data/market/scale/universe-FULL_UNIVERSE.json",
   "universeMembersBefore": 7864,
   "universeMembersAfter": 7864,
-  "universeSha256": "0f15d505888de671342067ab6edcf7dc7757c09e960a813195f343703588ab2f",
+  "universeSha256": "13e5ee4c0f065c8306b2e63b7c950fb8019fb5c3cb87f5b63f5c50957eb238c1",
   "membersRemoved": 0,
   "r2ObjectsDeleted": 0,
   "note": "Die Mitgliedschaft wird nicht angetastet. Eignung ist eine zweite Schicht daneben, kein Eingriff in den Bestand."
  },
  "counts": {
   "universeMembers": 7864,
-  "ELIGIBLE": 5043,
+  "ELIGIBLE": 5038,
   "SEPARATE_CLASS": 680,
   "EXCLUDED": 2109,
-  "REVIEW": 32,
+  "REVIEW": 37,
   "productUniverse": 5755
  },
  "excludedByClass": {
@@ -91,7 +91,7 @@
   "PREFERRED": 406
  },
  "reviewByReason": {
-  "UNCONFIRMED:LISTING_INACTIVE": 363,
+  "UNCONFIRMED:LISTING_INACTIVE": 370,
   "UNCONFIRMED:OTC_VENUE_OUT_OF_CURRENT_POLICY": 10,
   "UNCONFIRMED:CLASS_PREFERRED_SEPARATE_FROM_PRIMARY_COMMON_EQUITY": 35,
   "UNCONFIRMED:CLASS_WARRANT_NOT_AN_EQUITY": 13,
@@ -11341,9 +11341,9 @@
    "instrument_type": "EQUITY_COMMON",
    "classification_status": "CLASSIFIED",
    "classification_confidence": "HIGH",
-   "active_status": "ACTIVE",
-   "product_eligibility": "ELIGIBLE",
-   "product_eligibility_reason": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "active_status": "INACTIVE",
+   "product_eligibility": "REVIEW",
+   "product_eligibility_reason": "UNCONFIRMED:LISTING_INACTIVE",
    "evidence_source": "SECURITY_MASTER_REJUDGED",
    "review_flags": [
     "NAME_MISSING_ADR_REIT_SPAC_UNVERIFIED",
@@ -14209,7 +14209,7 @@
    "review_flags": [
     "NAME_MISSING_ADR_REIT_SPAC_UNVERIFIED",
     "MASTER_REJUDGED:EQUITY_COMMON",
-    "ENDED_LISTING:MASTER_INACTIVE"
+    "ENDED_LISTING:CARRIED"
    ],
    "start_date": "1992-12-09"
   },
@@ -26187,9 +26187,9 @@
    "instrument_type": "EQUITY_COMMON",
    "classification_status": "CLASSIFIED",
    "classification_confidence": "HIGH",
-   "active_status": "ACTIVE",
-   "product_eligibility": "ELIGIBLE",
-   "product_eligibility_reason": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "active_status": "INACTIVE",
+   "product_eligibility": "REVIEW",
+   "product_eligibility_reason": "UNCONFIRMED:LISTING_INACTIVE",
    "evidence_source": "SECURITY_MASTER_REJUDGED",
    "review_flags": [
     "NAME_MISSING_ADR_REIT_SPAC_UNVERIFIED",
@@ -60323,10 +60323,11 @@
    "active_status": "ACTIVE",
    "product_eligibility": "ELIGIBLE",
    "product_eligibility_reason": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
-   "evidence_source": "SECURITY_MASTER_REJUDGED",
+   "evidence_source": "SECURITY_MASTER_REJUDGED+EXCHANGE_DIRECTORY",
    "review_flags": [
     "NAME_MISSING_ADR_REIT_SPAC_UNVERIFIED",
-    "MASTER_REJUDGED:EQUITY_COMMON"
+    "MASTER_REJUDGED:EQUITY_COMMON",
+    "EXCHANGE_DIRECTORY_LISTED_ACTIVE"
    ],
    "start_date": "2018-03-08"
   },
@@ -71294,9 +71295,9 @@
    "instrument_type": "EQUITY_COMMON",
    "classification_status": "CLASSIFIED",
    "classification_confidence": "HIGH",
-   "active_status": "ACTIVE",
-   "product_eligibility": "ELIGIBLE",
-   "product_eligibility_reason": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "active_status": "INACTIVE",
+   "product_eligibility": "REVIEW",
+   "product_eligibility_reason": "UNCONFIRMED:LISTING_INACTIVE",
    "evidence_source": "SECURITY_MASTER_REJUDGED+NAME_LAYER",
    "review_flags": [
     "NAME_LAYER_RECLASSIFIED:ETF"
@@ -76809,7 +76810,7 @@
    "instrument_type": "WARRANT",
    "classification_status": "CLASSIFIED",
    "classification_confidence": "HIGH",
-   "active_status": "ACTIVE",
+   "active_status": "INACTIVE",
    "product_eligibility": "EXCLUDED",
    "product_eligibility_reason": "CONFIRMED_NON_EQUITY:WARRANT",
    "evidence_source": "SECURITY_MASTER_REJUDGED",
@@ -78053,7 +78054,7 @@
    "instrument_type": "WARRANT",
    "classification_status": "CLASSIFIED",
    "classification_confidence": "HIGH",
-   "active_status": "ACTIVE",
+   "active_status": "INACTIVE",
    "product_eligibility": "EXCLUDED",
    "product_eligibility_reason": "CONFIRMED_NON_EQUITY:WARRANT",
    "evidence_source": "SECURITY_MASTER_REJUDGED",
@@ -80955,9 +80956,9 @@
    "instrument_type": "EQUITY_COMMON",
    "classification_status": "CLASSIFIED",
    "classification_confidence": "HIGH",
-   "active_status": "ACTIVE",
-   "product_eligibility": "ELIGIBLE",
-   "product_eligibility_reason": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "active_status": "INACTIVE",
+   "product_eligibility": "REVIEW",
+   "product_eligibility_reason": "UNCONFIRMED:LISTING_INACTIVE",
    "evidence_source": "SECURITY_MASTER_REJUDGED",
    "review_flags": [
     "NAME_MISSING_ADR_REIT_SPAC_UNVERIFIED",
@@ -84970,11 +84971,10 @@
    "active_status": "ACTIVE",
    "product_eligibility": "ELIGIBLE",
    "product_eligibility_reason": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
-   "evidence_source": "SECURITY_MASTER_REJUDGED+EXCHANGE_DIRECTORY",
+   "evidence_source": "SECURITY_MASTER_REJUDGED",
    "review_flags": [
     "NAME_MISSING_ADR_REIT_SPAC_UNVERIFIED",
-    "MASTER_REJUDGED:EQUITY_COMMON",
-    "EXCHANGE_DIRECTORY_LISTED_ACTIVE"
+    "MASTER_REJUDGED:EQUITY_COMMON"
    ],
    "start_date": "2021-10-08"
   },
@@ -87495,7 +87495,7 @@
    "instrument_type": "WARRANT",
    "classification_status": "CLASSIFIED",
    "classification_confidence": "HIGH",
-   "active_status": "ACTIVE",
+   "active_status": "INACTIVE",
    "product_eligibility": "EXCLUDED",
    "product_eligibility_reason": "CONFIRMED_NON_EQUITY:WARRANT",
    "evidence_source": "SECURITY_MASTER_REJUDGED",
@@ -93298,10 +93298,11 @@
    "active_status": "ACTIVE",
    "product_eligibility": "ELIGIBLE",
    "product_eligibility_reason": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
-   "evidence_source": "SECURITY_MASTER_REJUDGED",
+   "evidence_source": "SECURITY_MASTER_REJUDGED+EXCHANGE_DIRECTORY",
    "review_flags": [
     "NAME_MISSING_ADR_REIT_SPAC_UNVERIFIED",
-    "MASTER_REJUDGED:EQUITY_COMMON"
+    "MASTER_REJUDGED:EQUITY_COMMON",
+    "EXCHANGE_DIRECTORY_LISTED_ACTIVE"
    ],
    "start_date": "2022-11-10"
   },
@@ -93518,10 +93519,11 @@
    "active_status": "ACTIVE",
    "product_eligibility": "ELIGIBLE",
    "product_eligibility_reason": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
-   "evidence_source": "SECURITY_MASTER_REJUDGED",
+   "evidence_source": "SECURITY_MASTER_REJUDGED+EXCHANGE_DIRECTORY",
    "review_flags": [
     "NAME_MISSING_ADR_REIT_SPAC_UNVERIFIED",
-    "MASTER_REJUDGED:EQUITY_COMMON"
+    "MASTER_REJUDGED:EQUITY_COMMON",
+    "EXCHANGE_DIRECTORY_LISTED_ACTIVE"
    ],
    "start_date": "2022-12-01"
   },
@@ -113178,9 +113180,9 @@
    "instrument_type": "EQUITY_COMMON",
    "classification_status": "CLASSIFIED",
    "classification_confidence": "HIGH",
-   "active_status": "ACTIVE",
-   "product_eligibility": "ELIGIBLE",
-   "product_eligibility_reason": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "active_status": "INACTIVE",
+   "product_eligibility": "REVIEW",
+   "product_eligibility_reason": "UNCONFIRMED:LISTING_INACTIVE",
    "evidence_source": "SECURITY_MASTER_REJUDGED",
    "review_flags": [
     "NAME_MISSING_ADR_REIT_SPAC_UNVERIFIED",
@@ -113195,7 +113197,7 @@
    "instrument_type": "UNIT",
    "classification_status": "CLASSIFIED",
    "classification_confidence": "HIGH",
-   "active_status": "ACTIVE",
+   "active_status": "INACTIVE",
    "product_eligibility": "EXCLUDED",
    "product_eligibility_reason": "CONFIRMED_NON_EQUITY:UNIT",
    "evidence_source": "SECURITY_MASTER_REJUDGED",
@@ -113212,7 +113214,7 @@
    "instrument_type": "WARRANT",
    "classification_status": "CLASSIFIED",
    "classification_confidence": "HIGH",
-   "active_status": "ACTIVE",
+   "active_status": "INACTIVE",
    "product_eligibility": "EXCLUDED",
    "product_eligibility_reason": "CONFIRMED_NON_EQUITY:WARRANT",
    "evidence_source": "SECURITY_MASTER_REJUDGED",
@@ -133709,7 +133711,7 @@
   }
  ],
  "exchangeDirectoryApplied": {
-  "at": "2027-01-01T19:49:12.411Z",
+  "at": "2027-01-02T06:21:31.833Z",
   "ruleVersion": "exchange-directory-class-1.0.0",
   "source": "NASDAQ_TRADER_SYMBOL_DIRECTORY",
   "directoryAsOf": "2026-12-31",
@@ -133722,10 +133724,10 @@
    "UNIT",
    "ETF"
   ],
-  "changed": 523,
+  "changed": 525,
   "skippedTickerReuse": 17,
   "byTransition": {
-   "EQUITY_COMMON/REVIEW -> EQUITY_COMMON/ELIGIBLE": 36,
+   "EQUITY_COMMON/REVIEW -> EQUITY_COMMON/ELIGIBLE": 38,
    "EQUITY_COMMON/REVIEW -> EQUITY_COMMON/EXCLUDED": 1,
    "EQUITY_COMMON/ELIGIBLE -> ETF/EXCLUDED": 248,
    "EQUITY_COMMON/ELIGIBLE -> DEBT/EXCLUDED": 113,
@@ -133745,25 +133747,24 @@
   },
   "countsBefore": {
    "universeMembers": 7864,
-   "ELIGIBLE": 5567,
+   "ELIGIBLE": 5560,
    "SEPARATE_CLASS": 775,
    "EXCLUDED": 1085,
-   "REVIEW": 437,
+   "REVIEW": 444,
    "productUniverse": 6779
   },
   "script": "scripts/market/apply-exchange-directory.mjs"
  },
  "endedListingsApplied": {
-  "at": "2027-01-01T19:49:13.377Z",
+  "at": "2027-01-02T06:21:32.432Z",
   "ruleVersion": "ended-listings-1.0.0",
   "referenceSession": "2026-12-31",
   "maxLag": 2,
   "graceDays": 7,
   "changed": 362,
   "byRule": {
-   "ENDED_LISTING:CARRIED": 340,
+   "ENDED_LISTING:CARRIED": 341,
    "ENDED_LISTING:SUCCEEDED": 20,
-   "ENDED_LISTING:MASTER_INACTIVE": 1,
    "ENDED_LISTING:NO_SERIES": 1
   },
   "skippedTickerReuse": 16,
@@ -133771,19 +133772,19 @@
   "renameWarnings": [],
   "countsBefore": {
    "universeMembers": 7864,
-   "ELIGIBLE": 5193,
+   "ELIGIBLE": 5188,
    "SEPARATE_CLASS": 781,
    "EXCLUDED": 1527,
-   "REVIEW": 363,
+   "REVIEW": 368,
    "productUniverse": 6337
   },
   "script": "scripts/market/apply-ended-listings.mjs"
  },
  "dormantListingsApplied": {
-  "at": "2027-01-01T19:49:14.166Z",
+  "at": "2027-01-02T06:21:32.934Z",
   "ruleVersion": "dormant-listings-1.0.0",
   "stalenessVersion": "core-listing-staleness-1.1.0",
-  "today": "2027-01-01",
+  "today": "2027-01-02",
   "minRun": 30,
   "belowClose": 0.1,
   "changed": 220,
@@ -133793,16 +133794,16 @@
   "byReasons": {
    "CARRIED": 220
   },
-  "judged": 5708,
+  "judged": 5733,
   "skippedTickerReuse": 16,
   "exempt": [],
   "unusedExempt": [],
   "countsBefore": {
    "universeMembers": 7864,
-   "ELIGIBLE": 5175,
+   "ELIGIBLE": 5170,
    "SEPARATE_CLASS": 713,
    "EXCLUDED": 1889,
-   "REVIEW": 87,
+   "REVIEW": 92,
    "productUniverse": 5975
   },
   "script": "scripts/market/apply-dormant-listings.mjs"
