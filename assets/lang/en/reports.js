@@ -617,5 +617,14 @@
 "Nettogewinn FY(t−2) < 0 und FY(t) > 0. Basis: Umsatz ≥ 100 Mio. $ im letzten Geschäftsjahr, Umsatz-CAGR 3 J ≤ 300 % (kein Basiseffekt).":"Net income FY(t−2) < 0 and FY(t) > 0. Basis: revenue ≥ $100M in the last fiscal year, revenue CAGR 3Y ≤ 300% (no base effect).",
 "Nettogewinn FY(t−2) < 0":"Net income FY(t−2) < 0",
 "BEI.DE · Basiskonsum · Deutschland":"BEI.DE · Consumer staples · Germany",
-"WIE.VI · Grundstoffe · Österreich":"WIE.VI · Materials · Austria"
+"WIE.VI · Grundstoffe · Österreich":"WIE.VI · Materials · Austria",
+"Aufschlagen":"Open",
+"Mo":"Mon",
+"Di":"Tue",
+"Mi":"Wed",
+"Do":"Thu",
+"Fr":"Fri",
+"Sa":"Sat",
+"So":"Sun",
+"Profitab.":"Profit."
 }});

@@ -1390,5 +1390,8 @@
 "Hamburger Hafen und Logistik Aktiengesellschaft":"Hamburger Hafen und Logistik Aktiengesellschaft",
 "Mensch und Maschine Software SE":"Mensch und Maschine Software SE",
 "Borussia Dortmund GmbH & Co. Kommanditgesellschaft auf Aktien":"Borussia Dortmund GmbH & Co. Kommanditgesellschaft auf Aktien",
-"MERCK Kommanditgesellschaft auf Aktien":"MERCK Kommanditgesellschaft auf Aktien"
+"MERCK Kommanditgesellschaft auf Aktien":"MERCK Kommanditgesellschaft auf Aktien",
+"seit {x} ({x} Jahre)":"since {x} ({x} years)",
+"seit GJ {x} ({x} Jahre).":"since FY {x} ({x} years).",
+"Max: alle verfügbaren Geschäftsjahre – seit GJ {x} ({x} Jahre).":"Max: all available fiscal years – since FY {x} ({x} years)."
 }});

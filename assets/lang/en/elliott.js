@@ -2407,6 +2407,12 @@
 "{x} — Welle abgeschlossen → {x} (Fortschritt)":"{x} — wave complete → {x} (progress)",
 "{x} — Welle {x} → {x} (Fortschritt)":"{x} — wave {x} → {x} (progress)",
 "Welle {x} → {x} (Fortschritt)":"Wave {x} → {x} (progress)",
-"abgeschlossen":"complete",
-"beschleunigt":"accelerating"
+"abgeschlossen":"completed",
+"beschleunigt":"accelerating",
+"Trendfortsetzung":"Trend continuation",
+"starke Wochenbewegung (≥ 1 ATR)":"strong weekly move (≥ 1 ATR)",
+"andere Lesart passt besser":"another reading fits better",
+"Ending Diagonal · abgeschlossen — starke Wochenbewegung (≥ 1 ATR) – andere Lesart passt besser":"Ending diagonal · completed — strong weekly move (≥ 1 ATR) – another reading fits better",
+"{x} · abgeschlossen — {x} – andere Lesart passt besser":"{x} · completed — {x} – another reading fits better",
+"NO_DATA":"no data"
 }});
