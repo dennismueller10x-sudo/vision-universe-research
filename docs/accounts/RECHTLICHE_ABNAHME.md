@@ -5,7 +5,8 @@ Fassung `vu-recht-2026-11-06-1`, `LEGAL_STATUS = 'freigegeben'`, `VU_LEGAL_APPRO
 16.11.2026 Fassung `vu-recht-2026-11-16-1`: nur der Produktname „AI Atlas“ → „Vision Universe KI“ in den Risikohinweisen,
 Owner-Freigabe des Namens, Pflicht-Hinweise `vu-hinweise-2026-11-16-1`; seit
 01.01.2027 Fassung `vu-recht-2027-01-01-1` und `vu-hinweise-2027-01-01-1`: nur die Kennzeichnung „Rückrechnung, keine Prognose“
-statt „Forschung, nicht zertifiziert“, Owner-Freigabe 01.01.2027). Inhalt
+statt „Forschung, nicht zertifiziert“, Owner-Freigabe 01.01.2027; seit
+02.01.2027 Konto-Texte `vu-recht-2027-01-02-1`: Mein Depot und Kennung der KI, letzter Abschnitt). Inhalt
 ist Fassung 4 aus #1449, ergänzt um die Owner-Angaben vom 06.11. (USt-IdNr., Kontaktformular statt Telefon, kein
 Datenschutzbeauftragter). Die früheren **[[PRÜFEN: …]]**-Marken stehen nicht mehr im Text; jede Frage steht unverändert in
 [../legal/ANWALTSMAPPE.md](../legal/ANWALTSMAPPE.md), Abschnitt „Offen nach Freischaltung 06.11.“. **Die Anwaltsprüfung ist
@@ -190,3 +191,19 @@ bestehender Konten, Checkout bleibt `testers`, Steuer `automatic`.
 **Datenquellen:** `/infos/#quellen` nennt lizenzierte Kursdatenanbieter nur noch als Kategorie; amtliche und öffentliche
 Quellen (SEC, ESMA, GLEIF, FRED, EZB, IEX als Börse) und die Quellen der Analystenangaben bleiben (Vertragstest
 `core/tests/legal-notices-frontend.test.mjs`).
+
+## Fassung `vu-recht-2027-01-02-1` der Konto-Texte: Mein Depot (Owner-Auftrag 02.01.2027)
+
+Der Owner hat beauftragt, Datenschutz und alle betroffenen Rechtstexte an „Mein Depot“ anzupassen. Geändert sind nur Text und
+Versionsnummer; Checkout bleibt `testers`, Steuer `automatic`. Die Anwaltsprüfung bleibt offen (Anwaltsmappe N22 bis N24).
+
+| Text | Änderung | Beleg |
+|---|---|---|
+| Datenschutz 3, neuer Absatz | Mein Depot: Screenshot wird auf dem Gerät gelesen, nicht übertragen, nicht gespeichert; lokal nur Werte und Anteile | `mein-depot/app.js`, `mein-depot/ocr/`, Browserlauf im Offline-Modus |
+| Datenschutz 3, KI | fehlte bisher: zufällige Browser-Kennung, Tageszählung mit Hashes, vorherige Frage bei Rückfragen | `ask/app.js` (`clientId`, `previous`), `workers/vu-ask/src/gate.mjs` (`identities`, `sweep`) |
+| Datenschutz 3, lokaler Speicher | auch Eingaben (Vorsorge); Ausnahmen ausdrücklich genannt | `vorsorge/app.js` |
+| AGB 2, Risikohinweise 1 | „Wir fragen diese Umstände nicht ab“ traf auf Vorsorge und Mein Depot nicht zu; ersetzt durch eine Einordnung der Werkzeuge mit eigenen Eingaben | `docs/legal/EINORDNUNG.md` |
+| Risikohinweise 3 | automatisch erkannte Angaben können falsch sein; ETF-Durchsicht zählt nur die größten Positionen | `products/mein-depot/producer/build-data.mjs` |
+
+Nicht geändert: der kurze Menüsatz „… sind für alle gleich“ (`assets/legal-notices.json`; AGB 2 erklärt die Werkzeuge mit eigenen
+Eingaben) und www-Datenschutz (Mein Depot liegt nicht auf www; Neufassung mit dem öffentlichen Start, N18).
