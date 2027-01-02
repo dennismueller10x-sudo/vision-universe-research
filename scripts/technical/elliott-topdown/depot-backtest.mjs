@@ -182,10 +182,10 @@ function scoreAt(f, k, withElliott) {
   const s = SIG[f] && SIG[f][pts[a][0]];
   const rs = rsPct(k, c[a] / c[a - 26] - 1);
   const sc = SS.score({ rs, trend: pp.trend, mom: pp.mom, elliott: withElliott ? (s ? s.plan : null) : null });
-  return { sc, s };
+  return { sc, s, rs };
 }
 const SC = {};   // SC[k][f] = { e: score mit Elliott, m: ohne, s: Signal }
-for (const k of sigKeys) { SC[k] = {}; for (const f of uniFiles) { if (!isMember(f, k)) continue; const e = scoreAt(f, k, true); if (!e) continue; const m = scoreAt(f, k, false); SC[k][f] = { e: e.sc, m: m && m.sc, s: e.s }; } }
+for (const k of sigKeys) { SC[k] = {}; for (const f of uniFiles) { if (!isMember(f, k)) continue; const e = scoreAt(f, k, true); if (!e) continue; const m = scoreAt(f, k, false); SC[k][f] = { e: e.sc, m: m && m.sc, s: e.s, rs: e.rs }; } }
 
 /* ---------------------------------------------------------- Depot-Simulation */
 const price = (f, k) => px[f].m.get(k);
@@ -338,16 +338,20 @@ if (process.argv.includes("--lernrunde")) {
   /* --sperrlagen IA,CB: feste Elliott-Regel statt Lernen – in diesen Lagen kein Kauf (nach fünf fertigen Wellen folgt die
      Korrektur A-B-C; in Welle B folgt Welle C; Frost & Prechter, Kap. 1). Lernrunde 1, 29.11.2026. */
   const SPERRLAGEN = String(arg("sperrlagen", "") || "").split(",").filter(Boolean);
+  /* --rs-lernen: je Wellenlage zusätzlich lernbar, ab welchem Rang der relativen Stärke (26 Wochen, Perzentil im Universum) gekauft wird
+     (0 / 0,7 / 0,9). Befund der Elliott-Großsuche 22.12.2026: nur die relative Stärke hielt im S&P 500 zum Zeitpunkt. Lernrunde 2027-01-02. */
+  const RSL = process.argv.includes("--rs-lernen"), RSMIN = RSL ? [0, 0.7, 0.9] : [0];
   const NOAUS = process.argv.includes("--ohne-aus"), SPERRE = Number(arg("sperre", 52)), F = [1, 0.75, 0.5, 0.33, 0.15, 0], lockFrom = cal[Math.max(0, cal.length - SPERRE)];
   const S = [];
   for (const k of sigKeys) for (const [f, x] of Object.entries(SC[k])) {
     if (!(x.e && x.e.v >= 65 && x.s && x.s.zone && x.s.plan === "UP")) continue;
     const P = px[f], i0 = P.wk.get(k); if (i0 === undefined) continue;
-    S.push({ f, k, yr: k.slice(0, 4), cur: x.s.cur || "?", i0, at: x.s.zone.at, near: x.s.zone.near, tgt: x.s.zone.tgt, far: x.s.farLog || null, inv: x.s.inv && x.s.inv < x.s.zone.near ? x.s.inv : x.s.zone.stop });
+    S.push({ f, k, yr: k.slice(0, 4), cur: x.s.cur || "?", rs: x.rs ?? 0, i0, at: x.s.zone.at, near: x.s.zone.near, tgt: x.s.zone.tgt, far: x.s.farLog || null, inv: x.s.inv && x.s.inv < x.s.zone.near ? x.s.inv : x.s.zone.stop });
   }
   /* Ergebnis eines Signals für Einstiegstiefe fe und Ausstieg ex ("kurz" | "fern") */
-  function outcome(sg, fe, ex) {
-    if (ex === "aus") return { fill: false, why: "aus" };   // Lage ohne Kauf (Lernrunde 1, 29.11.2026)
+  function outcome(sg, fe, ex, rm = 0) {
+    if (ex === "aus") return { fill: false, why: "aus" };
+    if (sg.rs < rm) return { fill: false, why: "rs" };   // zu schwach gegenüber dem Markt (--rs-lernen)   // Lage ohne Kauf (Lernrunde 1, 29.11.2026)
     const c = px[sg.f].c, e = sg.at - fe * (sg.at - sg.near);
     let fill = -1;
     for (let i = sg.i0 + 1; i < c.length; i++) { if (c[i] <= sg.inv) return { fill: false, why: "ungültig" }; if (c[i] <= e) { fill = i; break; } if (c[i] >= sg.tgt) return { fill: false, why: "weg" }; }
@@ -359,9 +363,9 @@ if (process.argv.includes("--lernrunde")) {
     }
     return { fill: true, hit: null, r: Math.log(c[c.length - 1] / ep), w: Math.max(1, c.length - 1 - fill) };
   }
-  function score(list, fe, ex) {
+  function score(list, fe, ex, rm = 0) {
     let n = 0, fl = 0, hit = 0, dec = 0, r = 0, w = 0;
-    for (const sg of list) { const o = outcome(sg, fe, ex); n++; if (!o.fill) continue; fl++; r += o.r; w += o.w; if (o.hit !== null) { dec++; if (o.hit) hit++; } }
+    for (const sg of list) { const o = outcome(sg, fe, ex, rm); n++; if (!o.fill) continue; fl++; r += o.r; w += o.w; if (o.hit !== null) { dec++; if (o.hit) hit++; } }
     const wert = fl ? (fl / n) * (r / fl) / Math.max(1, w / fl) * 52 : 0;
     return { n, ausgefuehrt: fl, zoneQuote: n ? fl / n : 0, zielQuote: dec ? hit / dec : null, mittelRendite: fl ? Math.exp(r / fl) - 1 : null, mittelWochen: fl ? w / fl : null, wert };
   }
@@ -372,8 +376,8 @@ if (process.argv.includes("--lernrunde")) {
       if (SPERRLAGEN.includes(st)) { rule[st] = { fe: null, ex: "aus", n: train.filter((x) => x.cur === st).length, gelernt: true, fest: true }; continue; }
       const L = train.filter((x) => x.cur === st); if (L.length < 30) { rule[st] = { fe: 1, ex: "kurz", n: L.length, gelernt: false }; continue; }
       let best = NOAUS ? null : { fe: null, ex: "aus", wert: 0 };   // kein Kauf schlägt jede Regel, die auf den Lerndaten Wert vernichtet
-      for (const fe of F) for (const ex of ["kurz", "fern"]) { const sc = score(L, fe, ex); if (!best || sc.wert > best.wert) best = { fe, ex, wert: sc.wert }; }
-      rule[st] = { fe: best.fe, ex: best.ex, n: L.length, gelernt: true };
+      for (const rm of RSMIN) for (const fe of F) for (const ex of ["kurz", "fern"]) { const sc = score(L, fe, ex, rm); if (!best || sc.wert > best.wert) best = { fe, ex, rm, wert: sc.wert }; }
+      rule[st] = { fe: best.fe, ex: best.ex, n: L.length, gelernt: true }; if (RSL) rule[st].rsMin = best.rm ?? 0;
     }
     return rule;
   }
@@ -388,7 +392,7 @@ if (process.argv.includes("--lernrunde")) {
     const rule = learn(S.filter((x) => x.yr < y));
     const test = S.filter((x) => x.yr === y && x.k < lockFrom), E = agg(), G = agg();
     for (const sg of test) {
-      const oe = outcome(sg, 1, "kurz"), r = rule[sg.cur] || { fe: 1, ex: "kurz" }, og = outcome(sg, r.fe, r.ex);
+      const oe = outcome(sg, 1, "kurz"), r = rule[sg.cur] || { fe: 1, ex: "kurz" }, og = outcome(sg, r.fe, r.ex, r.rsMin || 0);
       add(oos.engine, oe); add(oos.gelernt, og); add(E, oe); add(G, og);
       const L = (jeLage[sg.cur] = jeLage[sg.cur] || { engine: agg(), gelernt: agg() }); add(L.engine, oe); add(L.gelernt, og);
     }
@@ -396,7 +400,7 @@ if (process.argv.includes("--lernrunde")) {
   }
   /* Gesperrter Zeitraum: Regel aus allen Signalen davor */
   const ruleNow = learn(S.filter((x) => x.k < lockFrom)), lock = { engine: agg(), gelernt: agg() };
-  for (const sg of S.filter((x) => x.k >= lockFrom)) { add(lock.engine, outcome(sg, 1, "kurz")); const r = ruleNow[sg.cur] || { fe: 1, ex: "kurz" }; add(lock.gelernt, outcome(sg, r.fe, r.ex)); }
+  for (const sg of S.filter((x) => x.k >= lockFrom)) { add(lock.engine, outcome(sg, 1, "kurz")); const r = ruleNow[sg.cur] || { fe: 1, ex: "kurz" }; add(lock.gelernt, outcome(sg, r.fe, r.ex, r.rsMin || 0)); }
   const out = { schema: "vu-elliott-lernrunde-1", label: "Forschung, nicht zertifiziert", engine: TD.VERSION, setupScore: SS.VERSION, generatedAt: new Date().toISOString(),
     params: { index: INDEX, pit: PIT ? pitStats : null, tickers: TICK, from: FROM, sperreWochen: SPERRE, gesperrtAb: lockFrom, einstiegsTiefen: F, signale: S.length },
     regelAktuell: ruleNow,
