@@ -52,6 +52,11 @@ them, the other is rejected (`SCALE_ERROR`); nothing is rescaled. (2) *Gross rev
 (Republic Services, Hasbro); for them the larger `Revenues` does not replace the income-statement figure. Before/after over
 5,131 issuers: exactly four change (RSG, HAS, PLXS, TYGO).
 
+**Statements missing in companyfacts.** `fsds.py` adds a filing from the SEC Financial Statement Data Sets when
+companyfacts carries no us-gaap/ifrs-full fact of it, even if its cover page is there (since 2027-01-02: about 130
+foreign issuers, e.g. TSMC and Petrobras 20-F 2025). Left out: 52/53-week calendars and a filing in another reporting
+currency than the issuer's latest statements. An unpublished quarter is replaced by the next older data set.
+
 **There is no company-specific branch anywhere in `scripts/quant/sec/`.** CI
 enforces this: `sec-fundamentals-ci.yml` fails the build if a validation
 company's ticker, name or CIK appears in the pipeline source.
