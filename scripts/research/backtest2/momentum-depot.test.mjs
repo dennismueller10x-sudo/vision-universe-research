@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { allocate, setSecurity, finalize } from './market.mjs';
 import { table, world, heldAt, picksAt, WORLDS, CATALOG } from './strategien.mjs';
-import { forward, digest, TITEL } from './momentum-depot.mjs';
+import { forward, coverage, digest, TITEL } from './momentum-depot.mjs';
 
 const DATES = []; for (let d = Date.UTC(2007, 0, 2); DATES.length < 1100; d += 864e5) { const x = new Date(d); if (x.getUTCDay() % 6) DATES.push(x.toISOString().slice(0, 10)); }
 const end = DATES.findLastIndex((d, i) => DATES[i + 1] && DATES[i + 1].slice(0, 7) !== d.slice(0, 7)), dates = DATES.slice(0, end + 1);
@@ -39,4 +39,8 @@ test('Bestand folgt der Regel: seltene Umschichtung hält die Startliste, Marktr
   const [m, b] = setup(), tab = table(m, b, opt), d = world(m, tab, WORLDS[0]), st = (id) => CATALOG.find((c) => c.id === id), s = (id, e) => heldAt(d, st(id), 20, e).map((x) => x.i);
   assert.equal(st('momentum-quartal').hold, 3); assert.deepEqual(s('momentum-quartal', 2), s('momentum-quartal', 0)); assert.deepEqual(s('momentum-quartal', 0), picksAt(d, st('momentum'), 0, 20)); assert.deepEqual(s('momentum', 2), picksAt(d, st('momentum'), 2, 20));
   d.on[2] = 0; assert.equal(heldAt(d, st('momentum-trend'), 20, 2).length, 0); assert.ok(heldAt(d, st('momentum-trend'), 20, 1).length || !d.on[1]);
+});
+
+test('Vollständigkeit: fehlt am Stichtag ein Kurs, wird der Titel gezählt und benannt', () => {
+  const [m, b] = setup(), r = go(m, b), t = m.dates.length - 1; assert.equal(r.abdeckung.ohneKurs, 0); assert.equal(r.umfang.usa1000, 40); m.c[3 * m.T + t] = NaN; assert.deepEqual(coverage(m, m.dates[t]), { mitKurs: 39, ohneKurs: 1, titel: ['T3'] });
 });

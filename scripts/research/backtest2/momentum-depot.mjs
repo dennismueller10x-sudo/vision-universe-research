@@ -21,6 +21,12 @@ export const VERSION = 'backtest2-momentum-depot-1.0.0', START = '2026-12-31', T
 export const digest = (date, ids) => crypto.createHash('sha256').update(date + '\n' + ids.slice().sort().join('\n')).digest('hex');
 const ticker = (id) => id.replace(/^ref_/, '');
 
+/** Vollständigkeit am Stichtag: Titel mit Kurs in den fünf Sitzungen davor, aber ohne Kurs am Stichtag (Lauf 53167490639 hatte solche Lücken). */
+export function coverage(m, date) {
+  const t = m.dates.indexOf(date), fehlt = []; let da = 0;
+  for (let s = 0; s < m.ids.length; s++) { const o = s * m.T; if (m.c[o + t] > 0) { da++; continue; } let p = 0; for (let k = Math.max(0, t - 5); k < t && !p; k++) if (m.c[o + k] > 0) p = m.c[o + k]; if (p) fehlt.push(ticker(m.ids[s])); }
+  return { mitKurs: da, ohneKurs: fehlt.length, titel: fehlt };
+}
 /** Bestand am letzten Stichtag und Renditen der abgeschlossenen Monate ab START für alle Strategien. */
 export function forward(m, tab, { spyAt, start = START } = {}) {
   const dates = tab.months.map((x) => x.date), stichtag = dates.at(-1), out = [];
@@ -38,7 +44,7 @@ export function forward(m, tab, { spyAt, start = START } = {}) {
     }
   }
   const main = out.find((x) => x.welt === 'usa1000' && x.id === 'momentum');
-  return { schema: VERSION, label: 'Forschung, nicht zertifiziert. Rechenmodell, kein echtes Geld.', start, stichtag, momentum: main, alle: out, gesamtPruefsumme: digest(stichtag, out.map((x) => `${x.welt}:${x.id}:${x.pruefsumme}`)) };
+  return { schema: VERSION, label: 'Forschung, nicht zertifiziert. Rechenmodell, kein echtes Geld.', start, stichtag, momentum: main, alle: out, umfang: Object.fromEntries(WORLDS.map((w) => { const d = world(m, tab, w); return [w.id, d.len[d.E - 1]]; })), abdeckung: coverage(m, stichtag), gesamtPruefsumme: digest(stichtag, out.map((x) => `${x.welt}:${x.id}:${x.pruefsumme}`)) };
 }
 
 async function main() {
@@ -49,6 +55,6 @@ async function main() {
   r.sp500Art = tr ? 'mit Dividenden' : 'ohne Dividenden';
   fs.mkdirSync(a.out, { recursive: true });
   fs.writeFileSync(path.join(a.out, 'momentum-depot.json'), JSON.stringify(r, (_, v) => (typeof v === 'number' ? +v.toFixed(6) : v), 1));
-  console.log('MOMDEPOT ' + JSON.stringify({ stichtag: r.stichtag, titel: r.momentum.titel, pruefsumme: r.momentum.pruefsumme, monate: r.momentum.monate.length, strategien: r.alle.length, gesamtPruefsumme: r.gesamtPruefsumme }));
+  console.log('MOMDEPOT ' + JSON.stringify({ stichtag: r.stichtag, titel: r.momentum.titel, pruefsumme: r.momentum.pruefsumme, monate: r.momentum.monate.length, strategien: r.alle.length, umfang: r.umfang, mitKurs: r.abdeckung.mitKurs, ohneKurs: r.abdeckung.ohneKurs, gesamtPruefsumme: r.gesamtPruefsumme }));
 }
 if (import.meta.url === `file://${process.argv[1]}`) main().catch((e) => { console.error(e); process.exit(1); });

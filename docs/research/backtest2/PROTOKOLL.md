@@ -1063,7 +1063,8 @@ Anlass (Owner 01.01.2027: „Ja“ zum Bau des Momentum-Depots, intern). `moment
 | Stichtag | Lauf | Titel | Prüfsumme Momentum | Gesamtprüfsumme (316 Listen) |
 |---|---|---|---|---|
 | 2026-12-31 | 53149095861 | 20 | `c77567c3cbcbb2a9c54792a65a24abe288955c2d1559b1403dcb6bbbb9e93c6f` | `1177462da679f53af4e6f6fdfee9343799c7d7a79e0a8898e2b5fbbd6201de70` |
-| 2026-12-31, maßgeblich | 53167490639 | 20 | `d9f2b23f1166d4d2fba3696879d90c1ee1d0fb9f277b76f8006ef2197009af8c` | `7d2677313186ddd9730bcbcf8bcd2e181f9898cf9ad2fbb00f19c05c192b8244` |
+| 2026-12-31, abgelöst durch den nächsten | 53167490639 | 20 | `d9f2b23f1166d4d2fba3696879d90c1ee1d0fb9f277b76f8006ef2197009af8c` | `7d2677313186ddd9730bcbcf8bcd2e181f9898cf9ad2fbb00f19c05c192b8244` |
+| 2026-12-31, maßgeblich | 53267985405 | 20 | `d9f2b23f1166d4d2fba3696879d90c1ee1d0fb9f277b76f8006ef2197009af8c` | `3fce038d60431a871f8881302fa4f7464f09010556f83f03deecdf407d05eb3b` |
 
 Am ersten Stichtag sind die 16 Insider-Listen (vier Strategien in vier Welten) leer: Die SEC-Datensätze 2026q2 bis 2026q4 waren unter der
 bekannten Adresse nicht abrufbar (HTTP 404), der Sechs-Monats-Zeitraum ist dadurch nicht gedeckt. 300 Listen sind gefüllt.
@@ -1077,7 +1078,10 @@ Neulauf fertig am 01.01.2027 vor der ersten Eröffnung: drei Auslandsfirmen erse
 den laufenden Bestand und ab Ende Januar die Rendite seit 31.12.2026, dazu 32 ETF-Regeln (fünfte Welt, feste Auswahlregel in `rotation.mjs`, nicht die
 im Nachhinein besten). Berichtigt vor der ersten Eröffnung: Der Bestand folgt jetzt derselben Rechnung wie der Rückblick (`heldAt`); vorher hätte die Liste bei
 Regeln mit Umschichtung alle 3, 6 oder 12 Monate jeden Monat gewechselt, und bei „Momentum nur im Aufwärtsmarkt“ fehlte der Geldmarkt-Fall. Neuer
-Stand in der Tabelle oben, sobald der Lauf fertig ist; die Momentum-Liste ändert sich dadurch nicht.
+Stand in der Tabelle oben (Lauf 53267985405, fertig am 02.01.2027 vor der ersten Eröffnung). Die Momentum-Liste ist unverändert, aber 141 andere Listen
+wechselten meist einen Titel: Im Lauf vom 01.01. fehlten rund ein Dutzend größere Firmen (darunter SBUX, MDLZ, MPWR, HST) in allen Listen, im neuen sind sie da. Der
+Lauf zählt deshalb jetzt je Welt den Umfang und alle Titel ohne Kurs am Stichtag (`umfang`, `abdeckung`); ein Kontrolllauf vor der Eröffnung bestätigt den Stand.
+
 
 ## 5. Ausführung und Veröffentlichung
 
