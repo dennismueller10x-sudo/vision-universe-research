@@ -1,0 +1,17 @@
+{
+ "schema": "vu-module-2",
+ "id": "mein-depot",
+ "label": "Mein Depot",
+ "status": "BETA",
+ "route": "/mein-depot/",
+ "access": "intern",
+ "navigation": null,
+ "data": [],
+ "reads": ["discover", "eodPrices", "vorsorgeEtfWelt"],
+ "producers": [
+  "products/mein-depot/producer/build-data.mjs"
+ ],
+ "tests": [
+  "products/mein-depot/tests/*.test.mjs"
+ ]
+}
