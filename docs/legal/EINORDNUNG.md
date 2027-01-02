@@ -458,6 +458,16 @@ Gilt nicht mehr, wenn:
 - Meldungen nach Depotbestand und Risikoprofil verschickt werden,
 - Hinweise im Stil „verkaufe X“ an die Watchlist gehen.
 
+### Mein Depot (`/mein-depot/`, intern) – kritisch (niedrig)
+
+Was es ist: Rechnet mit den eigenen Werten und Anteilen (Tagesbewegung, Durchsicht durch ETFs, laufende Kosten). Alles bleibt auf
+dem Gerät. Regeln sind für alle gleich, das Ergebnis hängt von der Eingabe ab.
+
+Pflichten: Nur beschreiben, nie werten oder vorschlagen; Hinweis auf fehlende Empfehlung auf der Seite.
+
+Zu vermeiden: „Zu viel Nvidia“, „günstigere Alternative: ETF X“, „Depot umschichten“. Das wäre an das eigene Depot geknüpft und damit
+eine persönliche Empfehlung (Prüffrage N24 in der Anwaltsmappe).
+
 ### Broker-Links, Affiliate (heute keine) – zu vermeiden
 
 Was es ist: Ein Link mit Vergütung zu einer Order wäre Anlagevermittlung bzw. Tippgeber und ein Interessenkonflikt.
